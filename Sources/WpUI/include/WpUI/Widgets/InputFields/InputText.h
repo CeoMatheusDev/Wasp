@@ -1,0 +1,41 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <WpTools/Eventing/Event.h>
+
+#include "WpUI/Widgets/DataWidget.h"
+
+namespace WpUI::Widgets::InputFields
+{
+	/**
+	* Input widget of type string
+	*/
+	class InputText : public DataWidget<std::string>
+	{
+	public:
+		/**
+		* Constructor
+		* @param p_content
+		* @param p_label
+		*/
+		InputText(const std::string& p_content = "", const std::string& p_label = "");
+
+	protected:
+		void _Draw_Impl() wperride;
+
+	public:
+		std::string content;
+		std::string label;
+		bool selectAllOnClick = false;
+		bool focusOnNextDraw = false;
+		bool fullWidth = false;
+		uint32_t iconTextureID = 0;
+		WpTools::Eventing::Event<std::string> ContentChangedEvent;
+		WpTools::Eventing::Event<std::string> EnterPressedEvent;
+	};
+}

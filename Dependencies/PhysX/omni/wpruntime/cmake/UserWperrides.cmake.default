@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NvidiaProprietary
+
+# Per-project optimization wperrides for debugging.
+#
+# Copy this file to cmake/UserWperrides.cmake (which is gitignored) and
+# uncomment the targets you want to build without optimization.
+#
+# When building Release, the listed targets will be compiled with -O0 -g
+# (GCC/Clang) or /Od (MSVC), making them debuggable while the rest of the
+# build stays fully optimized.
+#
+# This has no effect on Debug builds (already unoptimized).
+
+set(WPRUNTIME_DEBUG_TARGETS
+    # --- Libraries ---
+    # WpruntimeCommon
+    # WpruntimeConvexDecomposition
+    # WpruntimePhysXFoundation
+    # WpruntimeUsdPhysics
+    # WpruntimePhysXCooking
+    # WpruntimePhysX
+    # WpruntimePhysXFabric
+    # WpruntimePhysXTensors
+    # WpruntimePhysicsTensors
+    # WpruntimePhysicsPhysX
+
+    # --- Python bindings ---
+    # WpruntimeConvexDecompositionBindings
+    # WpruntimePhysXFoundationBindings
+    # WpruntimeUsdPhysicsBindings
+    # WpruntimePhysXCookingBindings
+    # WpruntimePhysXBindings
+    # WpruntimePhysicsTensorsBindings
+
+    # --- Tests ---
+    # WpruntimeUnitTests
+    # WpruntimeBenchmarks
+)

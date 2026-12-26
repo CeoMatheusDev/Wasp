@@ -1,0 +1,475 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <optional>
+#include <unordered_map>
+#include <variant>
+
+#include <array>
+#include <memory>
+#include <vector>
+
+#include <vulkan/vulkan.h>
+
+#include <WpRendering/Graphics/Buffer.h>
+#include <WpRendering/Graphics/ShaderProgram.h>
+#include <WpRendering/Graphics/Texture.h>
+
+#include <WpMaths/FMatrix3.h>
+#include <WpMaths/FMatrix4.h>
+#include <WpMaths/FVector4.h>
+
+#include <WpRendering/Data/StateMask.h>
+#include <WpRendering/Resources/Shader.h>
+#include <WpRendering/Resources/Texture.h>
+#include <WpRendering/Settings/EProjectionMode.h>
+#include <WpTools/Utils/OptRef.h>
+
+namespace WpRendering::Data
+{
+	using MaterialPropertyType = std::variant<
+		std::monostate,
+		bool,
+		int,
+		float,
+		WpMaths::FVector2,
+		WpMaths::FVector3,
+		WpMaths::FVector4,
+		WpMaths::FMatrix3,
+		WpMaths::FMatrix4,
+		WpRendering::Graphics::Texture*,	// Texture graphics object
+		WpRendering::Resources::Texture*	// Texture asset (serializable)
+	>;
+
+	/**
+	* Represents a material property to be used as a shader uniform
+	*/
+	struct MaterialProperty
+	{
+		MaterialPropertyType value;
+		MaterialPropertyType defaultValue;
+		bool singleUse;
+	};
+
+	/**
+	* Signature set for a material, used for caching purposes
+	*/
+	struct MaterialSignatureSet
+	{
+		std::size_t bindSignature;
+		std::size_t stablePropertySignature;
+		std::size_t singleUsePropertySignature;
+	};
+
+	/**
+	* A material is a combination of a shader and some settings (Material settings and shader settings)
+	*/
+	class Material
+	{
+	public:
+		using PropertyMap = std::unordered_map<std::string, MaterialProperty>;
+
+		/**
+		* Creates a material
+		* @param p_shader
+		*/
+		Material(WpRendering::Resources::Shader* p_shader = nullptr);
+
+		/**
+		* Defines the shader to attach to this material instance
+		* @param p_shader
+		*/
+		void SetShader(WpRendering::Resources::Shader* p_shader);
+
+		/**
+		* Returns the variant (shader program) given a pass and the current feature set (or an wperride)
+		* @param p_pass
+		* @param p_wperride
+		*/
+		WpTools::Utils::OptRef<Graphics::ShaderProgram> GetVariant(
+			std::optional<const std::string_view> p_pass = std::nullopt,
+			WpTools::Utils::OptRef<const Data::FeatureSet> p_wperride = std::nullopt
+		) const;
+
+		/**
+		* Add missing properties to the material based on the shader, and remwpe properties that are not used in the shader.
+		*/
+		void UpdateProperties();
+
+		/**
+		* Bind the appropriate shader program based on a given pass and potential feature set wperride
+		* @return Material signature, used to skip redundant binding/upload operations
+		* @param p_pass
+		* @param p_featureSetWperride
+		* @param p_emptyTexture2D (The texture to use if a texture uniform is null)
+		* @param p_emptyTextureCube (The texture to use if a texture uniform is null)
+		* @param p_previousMaterialSignature (Can be used to skip binding)
+		*/
+		MaterialSignatureSet Bind(
+			std::optional<const std::string_view> p_pass = std::nullopt,
+			WpTools::Utils::OptRef<const Data::FeatureSet> p_featureSetWperride = std::nullopt,
+			Graphics::Texture* p_emptyTexture2D = nullptr,
+			Graphics::Texture* p_emptyTextureCube = nullptr,
+			std::optional<MaterialSignatureSet> p_previousMaterialSignature = std::nullopt
+		);
+
+		/**
+		* Upload the material properties to the GPU.
+		* @param bool uploadStableProperties
+		* @parma bool uploadSingleUseProperties
+		* @param p_emptyTexture2D (The texture to use if a texture uniform is null)
+		* @param p_emptyTextureCube (The texture to use if a texture uniform is null)
+		*/
+		void UploadProperties(
+			bool uploadStableProperties,
+			bool uploadSingleUseProperties,
+			Graphics::Texture* p_emptyTexture2D = nullptr,
+			Graphics::Texture* p_emptyTextureCube = nullptr
+		);
+
+		/**
+		* Unbind the material
+		* @param p_resetBoundProgram (ensures the last used program is fully unbound to minimize context leaks, only use after your done drawing with this material)
+		*/
+		void Unbind(bool p_resetBoundProgram = false);
+
+		/**
+		* Returns true if the material has a given property
+		* @param p_name
+		*/
+		bool HasProperty(const std::string& p_name) const;
+
+		/**
+		* Sets a material property value
+		* @note This method expects that the property already exists. If unsure, use TrySetProperty instead.
+		* @param p_name
+		* @param p_value
+		* @param p_singleUse (automatically consume the value after the first use)
+		*/
+		void SetProperty(const std::string p_name, const MaterialPropertyType& p_value, bool p_singleUse = false);
+
+		/**
+		* Sets a material property value if the property exists
+		* @param p_name
+		* @param p_value
+		* @param p_singleUse (automatically consume the value after the first use)
+		*/
+		bool TrySetProperty(const std::string& p_name, const MaterialPropertyType& p_value, bool p_singleUse = false);
+
+		/**
+		* Gets a material property
+		* @param p_name
+		*/
+		WpTools::Utils::OptRef<const MaterialProperty> GetProperty(const std::string p_name) const;
+
+		/**
+		* Returns the attached shader
+		*/
+		WpRendering::Resources::Shader*& GetShader();
+
+		/**
+		* Returns true if the material has a shader attached
+		*/
+		bool HasShader() const;
+
+		/**
+		* Returns true if the material is valid
+		*/
+		bool IsValid() const;
+
+		/**
+		* Sets the shader support for orthographic projection
+		* @param p_supportOrthographic
+		*/
+		void SetOrthographicSupport(bool p_supportOrthographic);
+
+		/**
+		* Sets the shader support for perspective projection
+		* @param p_supportPerspective
+		*/
+		void SetPerspectiveSupport(bool p_supportPerspective);
+
+		/**
+		* Sets the draw order of the material
+		* @param p_order
+		*/
+		void SetDrawOrder(int p_order);
+
+		/**
+		* Defines if the material is blendable
+		* @param p_blendable
+		*/
+		void SetBlendable(bool p_blendable);
+
+		/**
+		* Defines if the material is used on UI
+		* @param p_blendable
+		*/
+		void SetUserInterface(bool p_userInterface);
+
+		/**
+		* Defines if the material has backface culling
+		* @param p_backfaceCulling
+		*/
+		void SetBackfaceCulling(bool p_backfaceCulling);
+
+		/**
+		* Defines if the material has frontface culling
+		* @param p_frontfaceCulling
+		*/
+		void SetFrontfaceCulling(bool p_frontfaceCulling);
+
+		/**
+		* Defines if the material has depth test
+		* @param p_depthTest
+		*/
+		void SetDepthTest(bool p_depthTest);
+
+		/**
+		* Defines if the material has depth writting
+		* @param p_depthWriting
+		*/
+		void SetDepthWriting(bool p_depthWriting);
+
+		/**
+		* Defines if the material has color writting
+		* @param p_colorWriting
+		*/
+		void SetColorWriting(bool p_colorWriting);
+
+		/**
+		* Sets the shadow casting state of the material
+		* @param p_castShadows
+		*/
+		void SetCastShadows(bool p_castShadows);
+
+		/**
+		* Sets the shadow receiving state of the material
+		* @param p_receiveShadows
+		*/
+		void SetReceiveShadows(bool p_receiveShadows);
+
+		/**
+		* Sets whether this material should be captured by reflection probes
+		* @param p_capturedByReflectionProbes
+		*/
+		void SetCapturedByReflectionProbes(bool p_capturedByReflectionProbes);
+
+		/**
+		* Sets whether this material should receive reflections from reflection probes
+		* @param p_receiveReflections
+		*/
+		void SetReceiveReflections(bool p_receiveReflections);
+
+		/**
+		* Defines the number of instances
+		* @param p_instances
+		*/
+		void SetGPUInstances(int p_instances);
+
+		/**
+		* Returns the draw order of the material
+		*/
+		int GetDrawOrder() const;
+
+		/**
+		* Returns true if the material is blendable
+		*/
+		bool IsBlendable() const;
+
+		/**
+		* Returns true if the material will be used on UI
+		*/
+		bool IsUserInterface() const;
+
+		/**
+		* Returns true if the material has backface culling
+		*/
+		bool HasBackfaceCulling() const;
+
+		/**
+		* Returns true if the material has frontface culling
+		*/
+		bool HasFrontfaceCulling() const;
+
+		/**
+		* Returns true if the material has depth test
+		*/
+		bool HasDepthTest() const;
+
+		/**
+		* Returns true if the material has depth writing
+		*/
+		bool HasDepthWriting() const;
+
+		/**
+		* Returns true if the material has color writing
+		*/
+		bool HasColorWriting() const;
+
+		/**
+		* Returns true if the material is set to cast shadows
+		*/
+		bool IsShadowCaster() const;
+
+		/**
+		* Returns true if the material is set to receive shadows
+		*/
+		bool IsShadowReceiver() const;
+
+		/**
+		* Returns true if the material is set to be captured by reflection probes
+		*/
+		bool IsCapturedByReflectionProbes() const;
+
+		/**
+		* Returns true if the material is set to receive reflections
+		*/
+		bool IsReflectionReceiver() const;
+
+		/**
+		* Returns the number of instances
+		*/
+		int GetGPUInstances() const;
+
+		/**
+		* Generate a state mask with the current material settings
+		*/
+		const StateMask GenerateStateMask() const;
+
+		/**
+		* Returns the uniforms data of the material
+		*/
+		PropertyMap& GetProperties();
+
+		/**
+		* Returns the feature set of this material
+		*/
+		Data::FeatureSet& GetFeatures();
+
+		/**
+		* Defines the feature set this material should use
+		* @param p_features
+		*/
+		void SetFeatures(const Data::FeatureSet& p_features);
+
+		/**
+		* Adds a feature to the material
+		* @param p_feature
+		*/
+		void AddFeature(const std::string& p_feature);
+
+		/**
+		* Remwpes a feature from the material
+		* @param p_feature
+		*/
+		void RemwpeFeature(const std::string& p_feature);
+
+		/**
+		* Returns true if the material has a feature
+		* @param p_feature
+		*/
+		bool HasFeature(const std::string& p_feature) const;
+
+		/**
+		* Returns true if the material supports a feature
+		* @param p_feature
+		*/
+		bool SupportsFeature(const std::string& p_feature) const;
+
+		/**
+		* Returns true if the material has a pass
+		* @param p_pass
+		*/
+		bool HasPass(const std::string& p_pass) const;
+
+		/**
+		* Returns true if the material supports orthopgraphic projection
+		*/
+		bool SupportsOrthographic() const;
+
+		/**
+		* Returns true if the material supports perspective projection
+		*/
+		bool SupportsPerspective() const;
+
+		/**
+		* Returns true if the material supports the given projection mode
+		* @param p_projectionMode
+		*/
+		bool SupportsProjectionMode(WpRendering::Settings::EProjectionMode p_projectionMode) const;
+
+	protected:
+		void InvalidatePropertySignature();
+
+		MaterialSignatureSet CalculateSignature(
+			Graphics::ShaderProgram& p_selectedProgram,
+			Graphics::Texture* p_emptyTexture2D = nullptr,
+			Graphics::Texture* p_emptyTextureCube = nullptr
+		);
+
+	protected:
+		WpRendering::Resources::Shader* m_shader = nullptr;
+		PropertyMap m_properties;
+		Data::FeatureSet m_features;
+		size_t m_stablePropertySignatureVersion = 0ULL;
+		size_t m_singleUsePropertySignatureVersion = 0ULL;
+		WpTools::Utils::OptRef<Graphics::ShaderProgram> m_programInUse = std::nullopt;
+
+		/**
+		* Per-program Vulkan state (uniform buffers + descriptor sets), created lazily at Bind.
+		*/
+		struct MaterialProgramState
+		{
+			bool initialized = false;
+			uint32_t uboSize = 0;
+			std::array<Graphics::Buffer, 2> uniformBuffers;
+			std::array<VkDescriptorSet, 2> descriptorSets{};
+			std::array<std::vector<Graphics::Texture*>, 2> boundTextures;
+			std::array<bool, 2> descriptorDirty{ true, true };
+			std::vector<uint8_t> shadowData;
+			std::unordered_map<std::string, const Data::UniformInfo*> uniformsByName;
+		};
+
+		std::unordered_map<const Graphics::ShaderProgram*, std::unique_ptr<MaterialProgramState>> m_programStates;
+
+		/**
+		* Ensures the Vulkan state (UBOs + descriptor sets) exists for a program and
+		* refreshes the current frame slot's descriptor set when textures changed.
+		*/
+		MaterialProgramState& EnsureProgramState(
+			Graphics::ShaderProgram& p_program,
+			Graphics::Texture* p_emptyTexture2D,
+			Graphics::Texture* p_emptyTextureCube
+		);
+
+		/**
+		* Resolves the Graphics::Texture associated with a sampler property value
+		*/
+		Graphics::Texture* ResolvePropertyTexture(const MaterialPropertyType& p_value) const;
+
+		bool m_supportOrthographic = true;
+		bool m_supportPerspective = true;
+		bool m_userInterface = false;
+
+		bool m_blendable = false;
+		bool m_backfaceCulling = true;
+		bool m_frontfaceCulling = false;
+		bool m_depthTest = true;
+		bool m_depthWriting = true;
+		bool m_colorWriting = true;
+
+		bool m_castShadows = true;
+		bool m_receiveShadows = true;
+		bool m_capturedByReflectionProbes = true;
+		bool m_receiveReflections = true;
+
+		int m_gpuInstances = 1;
+		int m_drawOrder = 1000;
+	};
+}

@@ -1,0 +1,11 @@
+/*
+
+glslangValidator.exe --glsl-version 460 -V -S comp -o glsl.versionWperride.comp.out glsl.versionWperride.comp
+
+*/
+
+#version 110
+
+void main() 
+{
+}  

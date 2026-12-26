@@ -1,0 +1,108 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include "WpCore/ECS/Components/CLight.h"
+
+namespace WpCore::ECS { class Actor; }
+
+namespace WpCore::ECS::Components
+{
+	/**
+	* A simple light that has no attenuation and that has a direction
+	*/
+	class CDirectionalLight : public CLight
+	{
+	public:
+		/**
+		* Constructor
+		* @param p_owner
+		*/
+		CDirectionalLight(ECS::Actor& p_owner);
+
+		/**
+		* Returns the name of the component
+		*/
+		std::string GetName() wperride;
+
+		/**
+		* Returns the type name of the component
+		*/
+		virtual std::string GetTypeName() wperride;
+
+		/**
+		* Set if the light should cast shadows
+		* @param p_enabled
+		*/
+		void SetCastShadows(bool p_enabled);
+
+		/**
+		* Returns true if the light should cast shadows
+		*/
+		bool GetCastShadows() const;
+
+		/**
+		* Defines the area size of the shadow
+		* @param p_shadowAreaSize
+		*/
+		void SetShadowAreaSize(float p_shadowAreaSize);
+
+		/**
+		* Returns the area size of the shadow
+		*/
+		float GetShadowAreaSize() const;
+
+		/**
+		* Defines whether or not the light position should snap to the camera position
+		* @param p_enabled
+		*/
+		void SetShadowFollowCamera(bool p_enabled);
+
+		/**
+		* Returns true if the light position should snap to the camera position
+		*/
+		bool GetShadowFollowCamera() const;
+
+		/**
+		* Sets the shadow map resolution
+		* @note The resolution should be a power of 2 for better results
+		* @param p_resolution
+		*/
+		void SetShadowMapResolution(uint32_t p_resolution);
+
+		/**
+		* Returns the shadow map resolution
+		*/
+		uint32_t GetShadowMapResolution() const;
+
+		/**
+		* Serialize the component
+		* @param p_doc
+		* @param p_node
+		*/
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+
+		/**
+		* Deserialize the component
+		* @param p_doc
+		* @param p_node
+		*/
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+
+		/**
+		* Defines how the component should be drawn in the inspector
+		* @param p_root
+		*/
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+	};
+
+	template<>
+	struct ComponentTraits<WpCore::ECS::Components::CDirectionalLight>
+	{
+		static constexpr std::string_view Name = "class WpCore::ECS::Components::CDirectionalLight";
+	};
+}

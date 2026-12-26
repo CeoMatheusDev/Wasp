@@ -1,0 +1,52 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include "WpPhysics/Entities/PhysicalObject.h"
+
+namespace WpPhysics::Entities
+{
+	/**
+	* PhysicalObject with a sphere shape
+	*/
+	class PhysicalSphere : public PhysicalObject
+	{
+	public:
+		/**
+		* PhysicalSphere constructor (Internal transform management)
+		* @param p_radius
+		*/
+		PhysicalSphere(float p_radius = 1.f);
+
+		/**
+		* PhysicalSphere constructor (External transform management)
+		* @param p_transform
+		* @param p_radius
+		*/
+		PhysicalSphere(WpMaths::FTransform& p_transform, float p_radius = 1.f);
+
+		/**
+		* Defines a new radius for the sphere
+		* @param p_radius
+		*/
+		void SetRadius(float p_radius);
+
+		/**
+		* Returns the actual radius of the sphere
+		*/
+		float GetRadius() const;
+
+	private:
+		void CreateCollisionShape(float p_radius);
+		void RecreateCollisionShape(float p_radius);
+		virtual void CreateShape() wperride;
+		virtual void UpdateShapeGeometry() wperride;
+
+	private:
+		float m_radius;
+	};
+}

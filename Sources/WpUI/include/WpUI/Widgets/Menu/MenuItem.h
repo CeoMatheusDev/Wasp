@@ -1,0 +1,44 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <WpTools/Eventing/Event.h>
+
+#include "WpUI/Widgets/DataWidget.h"
+
+namespace WpUI::Widgets::Menu
+{
+	/**
+	* Widget that can be added to a menu list. It is clickable and can be checkable
+	*/
+	class MenuItem : public DataWidget<bool>
+	{
+	public:
+		/**
+		* Constructor
+		* @param p_name
+		* @param p_shortcut
+		* @param p_checkable
+		* @param p_checked
+		*/
+		MenuItem(const std::string& p_name, const std::string& p_shortcut = "", bool p_checkable = false, bool p_checked = false);
+
+	protected:
+		void _Draw_Impl() wperride;
+
+	public:
+		std::string name;
+		std::string shortcut;
+		bool checkable;
+		bool checked;
+		WpTools::Eventing::Event<> ClickedEvent;
+		WpTools::Eventing::Event<bool> ValueChangedEvent;
+
+	private:
+		bool m_selected;
+	};
+}

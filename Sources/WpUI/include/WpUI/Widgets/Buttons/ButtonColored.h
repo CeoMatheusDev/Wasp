@@ -1,0 +1,42 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <string>
+
+#include <WpMaths/FVector2.h>
+
+#include "WpUI/Types/Color.h"
+#include "WpUI/Widgets/Buttons/AButton.h"
+
+namespace WpUI::Widgets::Buttons
+{
+	/**
+	* Button widget of a single color (Color palette element)
+	*/
+	class ButtonColored : public AButton
+	{
+	public:
+		/**
+		* Constructor
+		* @param p_label
+		* @param p_color
+		* @param p_size
+		* @param p_enableAlpha
+		*/
+		ButtonColored(const std::string& p_label = "", const Types::Color& p_color = {}, const WpMaths::FVector2& p_size =WpMaths::FVector2(0.f, 0.f), bool p_enableAlpha = true);
+
+	protected:
+		void _Draw_Impl() wperride;
+
+	public:
+		std::string label;
+		Types::Color color;
+		WpMaths::FVector2 size;
+		bool enableAlpha;
+	};
+}

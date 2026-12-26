@@ -1,0 +1,176 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#include "WpWindowing/Context/Device.h"
+
+#include <stdexcept>
+
+#include <SDL3/SDL.h>
+
+#include "WpWindowing/Window.h"
+
+WpTools::Eventing::Event<WpWindowing::Context::EDeviceError, std::string> WpWindowing::Context::Device::ErrorEvent;
+
+namespace
+{
+	SDL_SystemCursor ToSdlCursor(WpWindowing::Cursor::ECursorShape p_shape)
+	{
+		switch (p_shape)
+		{
+		case WpWindowing::Cursor::ECursorShape::IBEAM:		return SDL_SYSTEM_CURSOR_TEXT;
+		case WpWindowing::Cursor::ECursorShape::CROSSHAIR:	return SDL_SYSTEM_CURSOR_CROSSHAIR;
+		case WpWindowing::Cursor::ECursorShape::HAND:		return SDL_SYSTEM_CURSOR_POINTER;
+		case WpWindowing::Cursor::ECursorShape::HRESIZE:	return SDL_SYSTEM_CURSOR_EW_RESIZE;
+		case WpWindowing::Cursor::ECursorShape::VRESIZE:	return SDL_SYSTEM_CURSOR_NS_RESIZE;
+		case WpWindowing::Cursor::ECursorShape::ARROW:
+		default:											return SDL_SYSTEM_CURSOR_DEFAULT;
+		}
+	}
+}
+
+WpWindowing::Context::Device::Device(const Settings::DeviceSettings& p_deviceSettings) :
+	m_debugProfile(p_deviceSettings.debugProfile)
+{
+	if (SDL_Init(SDL_INIT_VIDEO) == false)
+	{
+		ErrorEvent.Invoke(EDeviceError::NOT_INITIALIZED, SDL_GetError());
+		throw std::runtime_error("Failed to initialize SDL3");
+	}
+
+	CreateCursors();
+	m_isAlive = true;
+}
+
+WpWindowing::Context::Device::~Device()
+{
+	if (m_isAlive)
+	{
+		DestroyCursors();
+		SDL_Quit();
+	}
+}
+
+std::pair<int16_t, int16_t> WpWindowing::Context::Device::GetMonitorSize() const
+{
+	const SDL_DisplayID displayID = SDL_GetPrimaryDisplay();
+	const SDL_DisplayMode* mode = displayID ? SDL_GetCurrentDisplayMode(displayID) : nullptr;
+
+	if (!mode)
+		return { 0, 0 };
+
+	return std::pair<int16_t, int16_t>(static_cast<int16_t>(mode->w), static_cast<int16_t>(mode->h));
+}
+
+std::array<int, 4> WpWindowing::Context::Device::GetWorkAreaSize() const
+{
+	std::array<int, 4> workArea{ 0, 0, 0, 0 };
+
+	const SDL_DisplayID displayID = SDL_GetPrimaryDisplay();
+	SDL_Rect usableBounds;
+	if (displayID && SDL_GetDisplayUsableBounds(displayID, &usableBounds))
+	{
+		workArea = { usableBounds.x, usableBounds.y, usableBounds.w, usableBounds.h };
+	}
+
+	return workArea;
+}
+
+SDL_Cursor* WpWindowing::Context::Device::GetCursorInstance(Cursor::ECursorShape p_cursorShape) const
+{
+	const auto it = m_cursors.find(p_cursorShape);
+	return it != m_cursors.end() ? it->second : nullptr;
+}
+
+bool WpWindowing::Context::Device::HasVsync() const
+{
+	return m_vsync;
+}
+
+void WpWindowing::Context::Device::SetVsync(bool p_value)
+{
+	// Vulkan has no swap interval: the flag is read by the rendering driver
+	// when (re)creating the swapchain presentation mode.
+	m_vsync = p_value;
+}
+
+void WpWindowing::Context::Device::SetEventPreprocessCallback(EventPreprocessCallback p_callback)
+{
+	m_eventPreprocessCallback = std::mwpe(p_callback);
+}
+
+void WpWindowing::Context::Device::PollEvents()
+{
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		if (m_eventPreprocessCallback && m_eventPreprocessCallback(event))
+			continue;
+
+		switch (event.type)
+		{
+		case SDL_EVENT_QUIT:
+		{
+			for (auto& [id, window] : m_windows)
+			{
+				if (window)
+					window->SetShouldClose(true);
+			}
+			break;
+		}
+		default:
+		{
+			// Window events carry a windowID; input events carry one too.
+			const SDL_WindowID windowID = event.window.windowID;
+			if (auto it = m_windows.find(windowID); it != m_windows.end() && it->second)
+			{
+				it->second->HandleSdlEvent(event);
+			}
+			break;
+		}
+		}
+	}
+}
+
+float WpWindowing::Context::Device::GetElapsedTime() const
+{
+	return static_cast<float>(SDL_GetTicksNS()) / 1000000000.0f;
+}
+
+void WpWindowing::Context::Device::RegisterWindow(Window& p_window)
+{
+	if (SDL_Window* sdlWindow = p_window.GetSdlWindow())
+	{
+		m_windows[SDL_GetWindowID(sdlWindow)] = &p_window;
+	}
+}
+
+void WpWindowing::Context::Device::UnregisterWindow(Window& p_window)
+{
+	if (SDL_Window* sdlWindow = p_window.GetSdlWindow())
+	{
+		m_windows.erase(SDL_GetWindowID(sdlWindow));
+	}
+}
+
+void WpWindowing::Context::Device::CreateCursors()
+{
+	m_cursors[Cursor::ECursorShape::ARROW]	= SDL_CreateSystemCursor(ToSdlCursor(Cursor::ECursorShape::ARROW));
+	m_cursors[Cursor::ECursorShape::IBEAM]	= SDL_CreateSystemCursor(ToSdlCursor(Cursor::ECursorShape::IBEAM));
+	m_cursors[Cursor::ECursorShape::CROSSHAIR] = SDL_CreateSystemCursor(ToSdlCursor(Cursor::ECursorShape::CROSSHAIR));
+	m_cursors[Cursor::ECursorShape::HAND]		= SDL_CreateSystemCursor(ToSdlCursor(Cursor::ECursorShape::HAND));
+	m_cursors[Cursor::ECursorShape::HRESIZE]	= SDL_CreateSystemCursor(ToSdlCursor(Cursor::ECursorShape::HRESIZE));
+	m_cursors[Cursor::ECursorShape::VRESIZE]	= SDL_CreateSystemCursor(ToSdlCursor(Cursor::ECursorShape::VRESIZE));
+}
+
+void WpWindowing::Context::Device::DestroyCursors()
+{
+	for (auto& [shape, cursor] : m_cursors)
+	{
+		if (cursor)
+			SDL_DestroyCursor(cursor);
+	}
+	m_cursors.clear();
+}

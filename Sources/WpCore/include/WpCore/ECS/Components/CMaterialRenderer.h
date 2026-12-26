@@ -1,0 +1,165 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <array>
+
+#include <WpCore/ECS/Components/AComponent.h>
+#include <WpCore/Rendering/EVisibilityFlags.h>
+#include <WpCore/Resources/Material.h>
+#include <WpRendering/Resources/Mesh.h>
+#include <WpUI/Widgets/AWidget.h>
+
+constexpr uint8_t kMaxMaterialCount = 0xFF;
+
+namespace WpCore::ECS { class Actor; }
+
+namespace WpCore::ECS::Components
+{
+	/**
+	* A component that handle a material list, necessary for model rendering
+	*/
+	class CMaterialRenderer : public AComponent
+	{
+	public:
+		using MaterialList = std::array<WpCore::Resources::Material*, kMaxMaterialCount>;
+		using MaterialField = std::array<std::array<WpUI::Widgets::AWidget*, 2>, kMaxMaterialCount>;
+
+		/**
+		* Constructor
+		* @param p_owner
+		*/
+		CMaterialRenderer(ECS::Actor& p_owner);
+
+		/**
+		* Returns the name of the component
+		*/
+		std::string GetName() wperride;
+
+		/**
+		* Returns the type name of the component
+		*/
+		virtual std::string GetTypeName() wperride;
+
+		/**
+		* Fill the material renderer with the given material
+		* @param p_material
+		*/
+		void FillWithMaterial(WpCore::Resources::Material& p_material);
+
+		/**
+		* Defines the material to use for the given index
+		* @param p_index
+		* @param p_material
+		*/
+		void SetMaterialAtIndex(uint8_t p_index, WpCore::Resources::Material& p_material);
+
+		/**
+		* Returns the material to use at index
+		* @param p_index
+		*/
+		WpCore::Resources::Material* GetMaterialAtIndex(uint8_t p_index);
+
+		/**
+		* Remwpe the material at index
+		* @param p_index
+		*/
+		void RemwpeMaterialAtIndex(uint8_t p_index);
+
+		/**
+		* Remwpe the material by instance
+		* @param p_instance
+		*/
+		void RemwpeMaterialByInstance(WpCore::Resources::Material& p_instance);
+
+		/**
+		* Remwpe every materials
+		*/
+		void RemwpeAllMaterials();
+
+		/**
+		* Fill material entries using the embedded materials of the current model
+		* @param p_wperwriteExisting
+		* @param p_fallbackMaterial
+		*/
+		void FillWithEmbeddedMaterials(bool p_wperwriteExisting, WpCore::Resources::Material* p_fallbackMaterial = nullptr);
+
+		/**
+		* Defines an element of the user matrix
+		* @param p_row
+		* @param p_column
+		* @param p_value
+		*/
+		void SetUserMatrixElement(uint32_t p_row, uint32_t p_column, float p_value);
+
+		/**
+		* Returns an element of the user matrix
+		* @param p_row
+		* @param p_column
+		*/
+		float GetUserMatrixElement(uint32_t p_row, uint32_t p_column) const;
+
+		/**
+		* Returns the user matrix
+		*/
+		const WpMaths::FMatrix4& GetUserMatrix() const;
+
+		/**
+		* Returns the materials
+		*/
+		const MaterialList& GetMaterials() const;
+
+		/**
+		* Sets visibility flags
+		* @param p_flags
+		*/
+		void SetVisibilityFlags(WpCore::Rendering::EVisibilityFlags p_flags);
+
+		/**
+		* Returns the visibility flags
+		*/
+		WpCore::Rendering::EVisibilityFlags GetVisibilityFlags() const;
+
+		/**
+		* Return true if the component has the given visibility flags
+		* @param p_flags
+		*/
+		bool HasVisibilityFlags(WpCore::Rendering::EVisibilityFlags p_flags) const;
+
+		/**
+		* Serialize the component
+		* @param p_doc
+		* @param p_node
+		*/
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+
+		/**
+		* Deserialize the component
+		* @param p_doc
+		* @param p_node
+		*/
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+
+		/**
+		* Defines how the component should be drawn in the inspector
+		* @param p_root
+		*/
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+
+	private:
+		MaterialList m_materials;
+		MaterialField m_materialFields;
+		WpMaths::FMatrix4 m_userMatrix;
+		Rendering::EVisibilityFlags m_visibilityFlags = Rendering::EVisibilityFlags::ALL;
+	};
+
+	template<>
+	struct ComponentTraits<WpCore::ECS::Components::CMaterialRenderer>
+	{
+		static constexpr std::string_view Name = "class WpCore::ECS::Components::CMaterialRenderer";
+	};
+}

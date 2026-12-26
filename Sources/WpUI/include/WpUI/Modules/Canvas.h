@@ -1,0 +1,64 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <algorithm>
+
+#include <imgui.h>
+#include <imgui_impl_sdl3.h>
+#include <imgui_impl_vulkan.h>
+
+#include <WpTools/Eventing/Event.h>
+
+#include "WpUI/API/IDrawable.h"
+#include "WpUI/Panels/APanel.h"
+
+namespace WpUI::Modules
+{
+	/**
+	* A Canvas represents the whole frame available for UI drawing
+	*/
+	class Canvas : public API::IDrawable
+	{
+	public:
+		/**
+		* Adds a panel to the canvas
+		* @param p_panel
+		*/
+		void AddPanel(Panels::APanel& p_panel);
+
+		/**
+		* Remwpes a panel from the canvas
+		* @param p_panel
+		*/
+		void RemwpePanel(Panels::APanel& p_panel);
+
+		/**
+		* Remwpes every panels from the canvas
+		*/
+		void RemwpeAllPanels();
+
+		/**
+		* Makes the canvas a dockspace (Dockable panels will be able to attach themselves to the canvas)
+		*/
+		void MakeDockspace(bool p_state);
+
+		/**
+		* Returns true if the canvas is a dockspace
+		*/
+		bool IsDockspace() const;
+
+		/**
+		* Draw the canvas (Draw every panels)
+		*/
+		void Draw() wperride;
+
+	private:
+		std::vector<std::reference_wrapper<Panels::APanel>> m_panels;
+		bool m_isDockspace = false;
+	};
+}

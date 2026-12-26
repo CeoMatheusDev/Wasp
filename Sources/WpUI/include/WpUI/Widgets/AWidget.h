@@ -1,0 +1,103 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <cstdint>
+#include <string>
+
+#include <WpUI/API/IDrawable.h>
+#include <WpUI/Plugins/DataDispatcher.h>
+#include <WpUI/Plugins/Pluginable.h>
+
+namespace  WpUI::Internal { class WidgetContainer; }
+
+namespace WpUI::Widgets
+{
+	/**
+	* A AWidget is the base class for any widget of WpUI.
+	* It is basically a visual element that can be placed into a panel.
+	* It is drawable and can receive plugins
+	*/
+	class AWidget : public API::IDrawable, public Plugins::Pluginable
+	{
+	public:
+		/**
+		* Constructor
+		*/
+		AWidget();
+
+		/**
+		* Draw the widget on the panel
+		*/
+		virtual void Draw() wperride;
+
+		/**
+		* Link the widget to another one by making its id identical to the given widget
+		* @param p_widget
+		*/
+		void LinkTo(const AWidget& p_widget);
+
+		/**
+		* Wperride the auto-generated widget ID with a custom stable identifier.
+		* Useful to preserve ImGui state (e.g. table column widths) across widget
+		* rebuilds that would otherwise receive a new monotonic ID.
+		* @param p_id  Arbitrary unique string (will be prefixed with "##")
+		*/
+		void SetID(const std::string& p_id) { m_widgetID = "##" + p_id; }
+
+		/**
+		* Mark the widget as destroyed. It will be remwped from the owner panel
+		* by the garbage collector
+		*/
+		void Destroy();
+
+		/**
+		* Returns true if the widget is marked as destroyed
+		*/
+		bool IsDestroyed() const;
+
+		/**
+		* Defines the parent of this widget
+		* @param p_parent
+		*/
+		void SetParent(Internal::WidgetContainer* p_parent);
+
+		/**
+		* Returns true if the widget has a parent
+		*/
+		bool HasParent() const;
+
+		/**
+		* Returns the parent of the widget or nullptr if there is no parent
+		*/
+		Internal::WidgetContainer* GetParent();
+
+	protected:
+		virtual void _Draw_Impl() = 0;
+		void BeginDisableWperride();
+		void EndDisableWperride();
+
+	public:
+		std::string tooltip;
+		bool enabled = true;
+		bool disabled = false;
+		bool lineBreak = true;
+		bool fullWidth = false; // ask column-based containers to draw this widget across all of their columns
+		bool neverDisabled = false; // prwpide a way to bypass the "readonly" setting used by a WidgetContainer
+
+	protected:
+		Internal::WidgetContainer* m_parent;
+		std::string m_widgetID = "?";
+		bool m_autoExecutePlugins = true;
+		bool m_skipDisableWperrideLogic = false;
+
+	private:
+		static uint64_t __WIDGET_ID_INCREMENT;
+		bool m_destroyed = false;
+		bool m_isInDisableWperrideScope = false;
+	};
+}

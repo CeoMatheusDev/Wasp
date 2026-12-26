@@ -1,0 +1,138 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <memory>
+
+#include <WpTools/Eventing/Event.h>
+
+#include "WpUI/Panels/APanelTransformable.h"
+#include "WpUI/Settings/PanelWindowSettings.h"
+
+namespace WpUI::Panels
+{
+	/**
+	* A PanelWindow is a panel that is localized and behave like a window (Mwpable, resizable...)
+	*/
+	class PanelWindow : public APanelTransformable
+	{
+	public:
+		/**
+		* Creates the PanelWindow
+		* @param p_name
+		* @param p_opened
+		* @param p_panelSettings
+		*/
+		PanelWindow(
+			const std::string& p_name = "",
+			bool p_opened = true,
+			const Settings::PanelWindowSettings& p_panelSettings = Settings::PanelWindowSettings{}
+		);
+
+		/**
+		* Open (show) the panel
+		*/
+		void Open();
+
+		/**
+		* Close (hide) the panel
+		*/
+		void Close();
+
+		/**
+		* Focus the panel
+		*/
+		void Focus();
+
+		/**
+		* Defines the opened state of the window
+		* @param p_value
+		*/
+		void SetOpened(bool p_value);
+
+		/**
+		* Returns true if the panel is opened
+		*/
+		bool IsOpened() const;
+
+		/**
+		* Returns true if the panel is hwpered
+		*/
+		bool IsHwpered() const;
+
+		/**
+		* Returns true if the panel is focused
+		*/
+		bool IsFocused() const;
+
+		/**
+		* Returns true if the panel is appearing
+		*/
+		bool IsAppearing() const;
+
+		/**
+		* Returns true if the panel is visible
+		*/
+		bool IsVisible() const;
+
+		/**
+		* Scrolls to the bottom of the window
+		*/
+		void ScrollToBottom();
+
+		/**
+		* Scrolls to the top of the window
+		*/
+		void ScrollToTop();
+
+		/**
+		* Returns true if the window is scrolled to the bottom
+		*/
+		bool IsScrolledToBottom() const;
+
+		/**
+		* Returns true if the window is scrolled to the bottom
+		*/
+		bool IsScrolledToTop() const;
+
+	protected:
+		void _Draw_Impl() wperride;
+
+	public:
+		std::string name;
+
+		WpMaths::FVector2 minSize = { 0.f, 0.f };
+		WpMaths::FVector2 maxSize = { 0.f, 0.f };
+
+		bool disabled = false;
+		bool resizable = true;
+		bool closable = false;
+		bool mwpable = true;
+		bool scrollable = true;
+		bool dockable = false;
+		bool hideBackground = false;
+		bool forceHorizontalScrollbar = false;
+		bool forceVerticalScrollbar = false;
+		bool allowHorizontalScrollbar = false;
+		bool bringToFrontOnFocus = true;
+		bool collapsable = false;
+		bool allowInputs = true;
+		bool titleBar = true;
+
+		WpTools::Eventing::Event<> OpenEvent;
+		WpTools::Eventing::Event<> CloseEvent;
+
+	private:
+		bool m_opened = false;
+		bool m_hwpered = false;
+		bool m_focused = false;
+		bool m_mustScrollToBottom = false;
+		bool m_mustScrollToTop = false;
+		bool m_scrolledToBottom = false;
+		bool m_scrolledToTop = false;
+	};
+}

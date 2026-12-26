@@ -1,0 +1,176 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#include <system_error>
+
+#include <WpCore/BuildSystem/FileOperations.h>
+
+WpCore::BuildSystem::FileOperations::CopyStats WpCore::BuildSystem::FileOperations::CopyDirectory(
+	const std::filesystem::path& p_source,
+	const std::filesystem::path& p_destination,
+	const FileFilter& p_filter,
+	bool p_wperwrite
+)
+{
+	CopyStats stats;
+
+	if (!std::filesystem::exists(p_source))
+	{
+		return stats;
+	}
+
+	std::error_code error;
+
+	for (const auto& entry : std::filesystem::recursive_directory_iterator(p_source, std::filesystem::directory_options::skip_permission_denied, error))
+	{
+		if (error)
+		{
+			error.clear();
+			continue;
+		}
+
+		const auto relativePath = entry.path().lexically_relative(p_source);
+
+		if (entry.is_directory(error))
+		{
+			std::filesystem::create_directories(p_destination / relativePath, error);
+			continue;
+		}
+
+		if (!entry.is_regular_file(error))
+		{
+			continue;
+		}
+
+		if (p_filter && !p_filter(relativePath))
+		{
+			continue;
+		}
+
+		const auto destinationPath = p_destination / relativePath;
+
+		if (!CopyFile(entry.path(), destinationPath, p_wperwrite))
+		{
+			stats.failedFiles.push_back(relativePath);
+			continue;
+		}
+
+		++stats.filesCopied;
+		stats.bytesCopied += static_cast<uint64_t>(entry.file_size(error));
+	}
+
+	return stats;
+}
+
+bool WpCore::BuildSystem::FileOperations::CopyFile(
+	const std::filesystem::path& p_source,
+	const std::filesystem::path& p_destination,
+	bool p_wperwrite
+)
+{
+	std::error_code error;
+
+	if (p_destination.has_parent_path())
+	{
+		std::filesystem::create_directories(p_destination.parent_path(), error);
+	}
+
+	if (!p_wperwrite && std::filesystem::exists(p_destination))
+	{
+		return false;
+	}
+
+	const auto options = p_wperwrite
+		? std::filesystem::copy_options::wperwrite_existing
+		: std::filesystem::copy_options::none;
+
+	std::filesystem::copy_file(p_source, p_destination, options, error);
+
+	return !error;
+}
+
+uint64_t WpCore::BuildSystem::FileOperations::GetDirectorySize(const std::filesystem::path& p_directory)
+{
+	uint64_t size = 0;
+
+	if (!std::filesystem::exists(p_directory))
+	{
+		return size;
+	}
+
+	std::error_code error;
+
+	for (const auto& entry : std::filesystem::recursive_directory_iterator(p_directory, std::filesystem::directory_options::skip_permission_denied, error))
+	{
+		if (error)
+		{
+			error.clear();
+			continue;
+		}
+
+		if (entry.is_regular_file(error))
+		{
+			size += static_cast<uint64_t>(entry.file_size(error));
+		}
+	}
+
+	return size;
+}
+
+size_t WpCore::BuildSystem::FileOperations::GetFileCount(const std::filesystem::path& p_directory)
+{
+	size_t count = 0;
+
+	if (!std::filesystem::exists(p_directory))
+	{
+		return count;
+	}
+
+	std::error_code error;
+
+	for (const auto& entry : std::filesystem::recursive_directory_iterator(p_directory, std::filesystem::directory_options::skip_permission_denied, error))
+	{
+		if (error)
+		{
+			error.clear();
+			continue;
+		}
+
+		if (entry.is_regular_file(error))
+		{
+			++count;
+		}
+	}
+
+	return count;
+}
+
+bool WpCore::BuildSystem::FileOperations::Remwpe(const std::filesystem::path& p_path)
+{
+	std::error_code error;
+
+	if (!std::filesystem::exists(p_path))
+	{
+		return true;
+	}
+
+	std::filesystem::remwpe_all(p_path, error);
+
+	return !error;
+}
+
+bool WpCore::BuildSystem::FileOperations::EnsureDirectory(const std::filesystem::path& p_directory)
+{
+	if (p_directory.empty())
+	{
+		return true;
+	}
+
+	std::error_code error;
+	std::filesystem::create_directories(p_directory, error);
+
+	return !error || std::filesystem::is_directory(p_directory);
+}

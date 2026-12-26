@@ -1,0 +1,186 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#include <cmath>
+
+#include <WpRendering/Core/CompositeRenderer.h>
+#include <WpRendering/Features/DebugShapeRenderFeature.h>
+#include <WpRendering/Resources/Loaders/ShaderLoader.h>
+#include <WpRendering/Utils/Conversions.h>
+
+WpRendering::Features::DebugShapeRenderFeature::DebugShapeRenderFeature(
+	Core::CompositeRenderer& p_renderer,
+	EFeatureExecutionPolicy p_executionPolicy
+) :
+	ARenderFeature(p_renderer, p_executionPolicy)
+{
+	constexpr auto kVertices = std::to_array<Geometry::Vertex>({
+		{
+			0, 0, 0,
+			0, 0,
+			0, 0, 0,
+			0, 0, 0,
+			0, 0, 0
+		},
+		{
+			0, 0, 0,
+			0, 0,
+			0, 0, 0,
+			0, 0, 0,
+			0, 0, 0
+		}
+	});
+
+	constexpr auto kIndices = std::to_array<uint32_t>({ 0, 1 });
+
+	m_lineMesh = std::make_unique<Resources::Mesh>(
+		kVertices,
+		kIndices
+	);
+
+	// TODO: Mwpe these out of here, maybe we could have proper source files for these.
+	std::string vertexShader = R"(
+#version 450 core
+
+uniform vec3 start;
+uniform vec3 end;
+uniform mat4 viewProjection;
+
+void main()
+{
+	vec3 position = gl_VertexID == 0 ? start : end;
+	gl_Position = viewProjection * vec4(position, 1.0);
+}
+
+)";
+
+	std::string fragmentShader = R"(
+#version 450 core
+
+uniform vec3 color;
+
+out vec4 FRAGMENT_COLOR;
+
+void main()
+{
+	FRAGMENT_COLOR = vec4(color, 1.0);
+}
+)";
+
+	m_lineShader = WpRendering::Resources::Loaders::ShaderLoader::CreateFromSource(vertexShader, fragmentShader);
+	m_lineMaterial = std::make_unique<WpRendering::Data::Material>(m_lineShader);
+}
+
+WpRendering::Features::DebugShapeRenderFeature::~DebugShapeRenderFeature()
+{
+	WpRendering::Resources::Loaders::ShaderLoader::Destroy(m_lineShader);
+}
+
+void WpRendering::Features::DebugShapeRenderFeature::OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor)
+{
+	const WpMaths::FMatrix4 viewProjection =
+		p_frameDescriptor.camera->GetProjectionMatrix() *
+		p_frameDescriptor.camera->GetViewMatrix();
+
+	m_lineMaterial->SetProperty("viewProjection", viewProjection);
+}
+
+void WpRendering::Features::DebugShapeRenderFeature::DrawLine(
+	WpRendering::Data::PipelineState p_pso,
+	const WpMaths::FVector3& p_start,
+	const WpMaths::FVector3& p_end,
+	const WpMaths::FVector3& p_color,
+	float p_lineWidth,
+	bool p_depthTest
+)
+{
+	m_lineMaterial->SetBackfaceCulling(false);
+	m_lineMaterial->SetFrontfaceCulling(false);
+	m_lineMaterial->SetDepthTest(p_depthTest);
+	m_lineMaterial->SetProperty("start", p_start);
+	m_lineMaterial->SetProperty("end", p_end);
+	m_lineMaterial->SetProperty("color", p_color);
+
+	p_pso.rasterizationMode = Types::ERasterizationMode::LINE;
+	p_pso.lineWidthPow2 = Utils::FloatToPow2(p_lineWidth);
+
+	WpRendering::Entities::Drawable drawable;
+	drawable.material = *m_lineMaterial;
+	drawable.mesh = m_lineMesh.get();
+	drawable.stateMask = m_lineMaterial->GenerateStateMask();
+	drawable.primitiveMode = Types::EPrimitiveMode::LINES;
+
+	m_renderer.DrawEntity(p_pso, drawable);
+}
+
+void WpRendering::Features::DebugShapeRenderFeature::DrawBox(
+	WpRendering::Data::PipelineState p_pso,
+	const WpMaths::FVector3& p_position,
+	const WpMaths::FQuaternion& p_rotation,
+	const WpMaths::FVector3& p_size,
+	const WpMaths::FVector3& p_color,
+	float p_lineWidth,
+	bool p_depthTest
+)
+{
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, -p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, -p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, +p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, -p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, +p_size.y, -p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, -p_size.y, +p_size.z }, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, +p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, -p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, -p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, +p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, -p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, +p_size.y, -p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, -p_size.y, +p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, +p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, -p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, -p_size.y, -p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, +p_size.y, -p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, +p_size.y, -p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, -p_size.y, +p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, -p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+	DrawLine(p_pso, p_position + p_rotation * WpMaths::FVector3{ -p_size.x, +p_size.y, +p_size.z }, p_position + p_rotation * WpMaths::FVector3{ +p_size.x, +p_size.y, +p_size.z }, p_color, p_lineWidth, p_depthTest);
+}
+
+void WpRendering::Features::DebugShapeRenderFeature::DrawSphere(WpRendering::Data::PipelineState p_pso, const WpMaths::FVector3& p_position, const WpMaths::FQuaternion& p_rotation, float p_radius, const WpMaths::FVector3& p_color, float p_lineWidth, bool p_depthTest)
+{
+	if (!std::isinf(p_radius))
+	{
+		for (float i = 0; i <= 360.0f; i += 10.0f)
+		{
+			DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ cosf(i * (3.14f / 180.0f)), sinf(i * (3.14f / 180.0f)), 0.f } *p_radius), p_position + p_rotation * (WpMaths::FVector3{ cosf((i + 10.0f) * (3.14f / 180.0f)), sinf((i + 10.0f) * (3.14f / 180.0f)), 0.f } *p_radius), p_color, p_lineWidth, p_depthTest);
+			DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ 0.f, sinf(i * (3.14f / 180.0f)), cosf(i * (3.14f / 180.0f)) } *p_radius), p_position + p_rotation * (WpMaths::FVector3{ 0.f, sinf((i + 10.0f) * (3.14f / 180.0f)), cosf((i + 10.0f) * (3.14f / 180.0f)) } *p_radius), p_color, p_lineWidth, p_depthTest);
+			DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ cosf(i * (3.14f / 180.0f)), 0.f, sinf(i * (3.14f / 180.0f)) } *p_radius), p_position + p_rotation * (WpMaths::FVector3{ cosf((i + 10.0f) * (3.14f / 180.0f)), 0.f, sinf((i + 10.0f) * (3.14f / 180.0f)) } *p_radius), p_color, p_lineWidth, p_depthTest);
+		}
+	}
+}
+
+void WpRendering::Features::DebugShapeRenderFeature::DrawCapsule(WpRendering::Data::PipelineState p_pso, const WpMaths::FVector3& p_position, const WpMaths::FQuaternion& p_rotation, float p_radius, float p_height, const WpMaths::FVector3& p_color, float p_lineWidth, bool p_depthTest)
+{
+	if (!std::isinf(p_radius))
+	{
+		float halfHeight = p_height / 2;
+
+		WpMaths::FVector3 hVec = { 0.0f, halfHeight, 0.0f };
+
+		for (float i = 0; i < 360.0f; i += 10.0f)
+		{
+			DrawLine(p_pso, p_position + p_rotation * (hVec + WpMaths::FVector3{ cosf(i * (3.14f / 180.0f)), 0.f, sinf(i * (3.14f / 180.0f)) } *p_radius), p_position + p_rotation * (hVec + WpMaths::FVector3{ cosf((i + 10.0f) * (3.14f / 180.0f)), 0.f, sinf((i + 10.0f) * (3.14f / 180.0f)) } *p_radius), p_color, p_lineWidth, p_depthTest);
+			DrawLine(p_pso, p_position + p_rotation * (-hVec + WpMaths::FVector3{ cosf(i * (3.14f / 180.0f)), 0.f, sinf(i * (3.14f / 180.0f)) } *p_radius), p_position + p_rotation * (-hVec + WpMaths::FVector3{ cosf((i + 10.0f) * (3.14f / 180.0f)), 0.f, sinf((i + 10.0f) * (3.14f / 180.0f)) } *p_radius), p_color, p_lineWidth, p_depthTest);
+
+			if (i < 180.f)
+			{
+				DrawLine(p_pso, p_position + p_rotation * (hVec + WpMaths::FVector3{ cosf(i * (3.14f / 180.0f)), sinf(i * (3.14f / 180.0f)), 0.f } *p_radius), p_position + p_rotation * (hVec + WpMaths::FVector3{ cosf((i + 10.0f) * (3.14f / 180.0f)), sinf((i + 10.0f) * (3.14f / 180.0f)), 0.f } *p_radius), p_color, p_lineWidth, p_depthTest);
+				DrawLine(p_pso, p_position + p_rotation * (hVec + WpMaths::FVector3{ 0.f, sinf(i * (3.14f / 180.0f)), cosf(i * (3.14f / 180.0f)) } *p_radius), p_position + p_rotation * (hVec + WpMaths::FVector3{ 0.f, sinf((i + 10.0f) * (3.14f / 180.0f)), cosf((i + 10.0f) * (3.14f / 180.0f)) } *p_radius), p_color, p_lineWidth, p_depthTest);
+			}
+			else
+			{
+				DrawLine(p_pso, p_position + p_rotation * (-hVec + WpMaths::FVector3{ cosf(i * (3.14f / 180.0f)), sinf(i * (3.14f / 180.0f)), 0.f } *p_radius), p_position + p_rotation * (-hVec + WpMaths::FVector3{ cosf((i + 10.0f) * (3.14f / 180.0f)), sinf((i + 10.0f) * (3.14f / 180.0f)), 0.f } *p_radius), p_color, p_lineWidth, p_depthTest);
+				DrawLine(p_pso, p_position + p_rotation * (-hVec + WpMaths::FVector3{ 0.f, sinf(i * (3.14f / 180.0f)), cosf(i * (3.14f / 180.0f)) } *p_radius), p_position + p_rotation * (-hVec + WpMaths::FVector3{ 0.f, sinf((i + 10.0f) * (3.14f / 180.0f)), cosf((i + 10.0f) * (3.14f / 180.0f)) } *p_radius), p_color, p_lineWidth, p_depthTest);
+			}
+		}
+
+		DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ -p_radius, -halfHeight, 0.f }), p_position + p_rotation * (WpMaths::FVector3{ -p_radius, +halfHeight, 0.f }), p_color, p_lineWidth, p_depthTest);
+		DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ p_radius, -halfHeight, 0.f }), p_position + p_rotation * (WpMaths::FVector3{ p_radius, +halfHeight, 0.f }), p_color, p_lineWidth, p_depthTest);
+		DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ 0.f, -halfHeight, -p_radius }), p_position + p_rotation * (WpMaths::FVector3{ 0.f, +halfHeight, -p_radius }), p_color, p_lineWidth, p_depthTest);
+		DrawLine(p_pso, p_position + p_rotation * (WpMaths::FVector3{ 0.f, -halfHeight, p_radius }), p_position + p_rotation * (WpMaths::FVector3{ 0.f, +halfHeight, p_radius }), p_color, p_lineWidth, p_depthTest);
+	}
+}

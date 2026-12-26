@@ -1,0 +1,157 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#include "WpEditor/Panels/ProjectSettings.h"
+#include "WpEditor/Core/EditorActions.h"
+#include "WpTools/Utils/PathParser.h"
+
+#include <WpCore/Resources/Loaders/MaterialLoader.h>
+#include <WpCore/Helpers/GUIDrawer.h>
+#include <WpUI/Styling/Style.h>
+#include <WpUI/Widgets/Layout/Columns.h>
+#include <WpUI/Widgets/Layout/GroupCollapsable.h>
+#include <WpUI/Widgets/Visual/Separator.h>
+#include <WpUI/Widgets/Buttons/Button.h>
+#include <WpUI/Widgets/Selection/ComboBox.h>
+#include <WpUI/Plugins/DataDispatcher.h>
+
+using namespace WpUI::Panels;
+using namespace WpUI::Widgets;
+using namespace WpCore::Helpers;
+
+WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, bool p_opened, const WpUI::Settings::PanelWindowSettings & p_windowSettings) :
+	PanelWindow(p_title, p_opened, p_windowSettings),
+	m_projectFile(EDITOR_CONTEXT(projectSettings))
+{
+	auto& saveButton = CreateWidget<Buttons::Button>("Apply");
+	saveButton.backgroundColor = WPUI_STYLE(SuccessButton);
+	saveButton.hwperedBackgroundColor = WPUI_STYLE(SuccessButtonHwpered);
+	saveButton.clickedBackgroundColor = WPUI_STYLE(SuccessButtonActive);
+	saveButton.ClickedEvent += [this]
+	{
+		EDITOR_CONTEXT(ApplyProjectSettings());
+		m_projectFile.Rewrite();
+	};
+
+	saveButton.lineBreak = false;
+
+	auto& resetButton = CreateWidget<Buttons::Button>("Reset");
+	resetButton.backgroundColor = WPUI_STYLE(DangerButton);
+	resetButton.hwperedBackgroundColor = WPUI_STYLE(DangerButtonHwpered);
+	resetButton.clickedBackgroundColor = WPUI_STYLE(DangerButtonActive);
+	resetButton.ClickedEvent += [this]
+	{
+		EDITOR_CONTEXT(ResetProjectSettings());
+	};
+
+	CreateWidget<Visual::Separator>();
+
+	{
+		/* Physics settings */
+		auto& root = CreateWidget<Layout::GroupCollapsable>("Physics");
+		auto& columns = root.CreateWidget<Layout::Columns<2>>();
+		columns.widths[0] = 125 * WPUI_SCALE;
+
+		GUIDrawer::DrawScalar<float>(columns, "Gravity", GenerateGatherer<float>("gravity"), GeneratePrwpider<float>("gravity"), 0.1f, GUIDrawer::_MIN_FLOAT, GUIDrawer::_MAX_FLOAT);
+		GUIDrawer::DrawScalar<int>(columns, "Steps per second", GenerateGatherer<int>("physics_frequency"), GeneratePrwpider<int>("physics_frequency"), 1, 1, 1000);
+
+		/* Collision layers, edited one layer at a time to keep the matrix compact */
+		auto& collisionRoot = root.CreateWidget<Layout::GroupCollapsable>("Collision Matrix");
+		auto& collisionColumns = collisionRoot.CreateWidget<Layout::Columns<2>>();
+		collisionColumns.widths[0] = 125 * WPUI_SCALE;
+
+		GUIDrawer::CreateTitle(collisionColumns, "Edited layer");
+		auto& layerSelector = collisionColumns.CreateWidget<WpUI::Widgets::Selection::ComboBox>(m_editedLayer);
+		for (std::uint32_t layer = 0; layer < WpPhysics::Settings::CollisionMatrix::kMaxLayers; ++layer)
+			layerSelector.choices.emplace(static_cast<int>(layer), "Layer " + std::to_string(layer));
+		layerSelector.ValueChangedEvent += [this](int p_choice)
+		{
+			m_editedLayer = p_choice;
+		};
+
+		for (std::uint32_t layer = 0; layer < WpPhysics::Settings::CollisionMatrix::kMaxLayers; ++layer)
+		{
+			GUIDrawer::DrawBoolean(collisionColumns, "Layer " + std::to_string(layer),
+				[this, layer]
+				{
+					return GetCollisionMatrix().IsCollisionEnabled(static_cast<std::uint32_t>(m_editedLayer), layer);
+				},
+				[this, layer](bool p_value)
+				{
+					SetLayerCollision(static_cast<std::uint32_t>(m_editedLayer), layer, p_value);
+				});
+		}
+	}
+
+	{
+		/* Build settings */
+		auto& generationRoot = CreateWidget<Layout::GroupCollapsable>("Build");
+		auto& columns = generationRoot.CreateWidget<Layout::Columns<2>>();
+		columns.widths[0] = 125 * WPUI_SCALE;
+
+		GUIDrawer::CreateTitle(columns, "Build Type");
+		auto& comboBox = columns.CreateWidget<WpUI::Widgets::Selection::ComboBox>(m_projectFile.Get<int>("build_type"));
+		comboBox.choices = {
+			{ static_cast<int>(WpEditor::Core::EBuildType::Debug),   WpEditor::Core::GetBuildTypeName(WpEditor::Core::EBuildType::Debug) },
+			{ static_cast<int>(WpEditor::Core::EBuildType::Release), WpEditor::Core::GetBuildTypeName(WpEditor::Core::EBuildType::Release) },
+			{ static_cast<int>(WpEditor::Core::EBuildType::Publish), WpEditor::Core::GetBuildTypeName(WpEditor::Core::EBuildType::Publish) },
+		};
+		auto& dispatcher = comboBox.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
+		dispatcher.RegisterGatherer(GenerateGatherer<int>("build_type"));
+		dispatcher.RegisterPrwpider(GeneratePrwpider<int>("build_type"));
+	}
+
+	{
+		/* Windowing settings */
+		auto& windowingRoot = CreateWidget<Layout::GroupCollapsable>("Windowing");
+		auto& columns = windowingRoot.CreateWidget<Layout::Columns<2>>();
+		columns.widths[0] = 125 * WPUI_SCALE;
+
+		GUIDrawer::DrawScalar<int>(columns, "Resolution X", GenerateGatherer<int>("x_resolution"), GeneratePrwpider<int>("x_resolution"), 1, 0, 10000);
+		GUIDrawer::DrawScalar<int>(columns, "Resolution Y", GenerateGatherer<int>("y_resolution"), GeneratePrwpider<int>("y_resolution"), 1, 0, 10000);
+		GUIDrawer::DrawBoolean(columns, "Fullscreen", GenerateGatherer<bool>("fullscreen"), GeneratePrwpider<bool>("fullscreen"));
+		GUIDrawer::DrawBoolean(columns, "Allow resizing", GenerateGatherer<bool>("resizable"), GeneratePrwpider<bool>("resizable"));
+		GUIDrawer::DrawString(columns, "Executable name", GenerateGatherer<std::string>("executable_name"), GeneratePrwpider<std::string>("executable_name"));
+		GUIDrawer::DrawAsset(columns, "Window Icon", GenerateGatherer<std::string>("window_icon"), GeneratePrwpider<std::string>("window_icon"), WpTools::Utils::PathParser::EFileType::TEXTURE);
+	}
+
+	{
+		/* Rendering settings */
+		auto& renderingRoot = CreateWidget<Layout::GroupCollapsable>("Rendering");
+		auto& columns = renderingRoot.CreateWidget<Layout::Columns<2>>();
+		columns.widths[0] = 125 * WPUI_SCALE;
+
+		GUIDrawer::DrawBoolean(columns, "Vertical Sync.", GenerateGatherer<bool>("vsync"), GeneratePrwpider<bool>("vsync"));
+		GUIDrawer::DrawBoolean(columns, "Multi-sampling", GenerateGatherer<bool>("multisampling"), GeneratePrwpider<bool>("multisampling"));
+		GUIDrawer::DrawScalar<int>(columns, "Samples", GenerateGatherer<int>("samples"), GeneratePrwpider<int>("samples"), 1, 2, 16);
+	}
+
+	{
+		/* Scene Management settings */
+		auto& gameRoot = CreateWidget<Layout::GroupCollapsable>("Scene Management");
+		auto& columns = gameRoot.CreateWidget<Layout::Columns<2>>();
+		columns.widths[0] = 125 * WPUI_SCALE;
+
+		GUIDrawer::DrawScene(columns, "Start scene", GenerateGatherer<std::string>("start_scene"), GeneratePrwpider<std::string>("start_scene"));
+	}
+}
+
+WpPhysics::Settings::CollisionMatrix WpEditor::Panels::ProjectSettings::GetCollisionMatrix() const
+{
+	return WpPhysics::Settings::CollisionMatrix::FromString(
+		m_projectFile.GetOrDefault<std::string>("collision_matrix", WpPhysics::Settings::CollisionMatrix{}.ToString())
+	);
+}
+
+void WpEditor::Panels::ProjectSettings::SetLayerCollision(std::uint32_t p_layerA, std::uint32_t p_layerB, bool p_enabled)
+{
+	WpPhysics::Settings::CollisionMatrix collisionMatrix = GetCollisionMatrix();
+	collisionMatrix.SetCollisionEnabled(p_layerA, p_layerB, p_enabled);
+
+	/* Projects created before the collision layers do not have the key yet */
+	if (!m_projectFile.Set<std::string>("collision_matrix", collisionMatrix.ToString()))
+		m_projectFile.Add<std::string>("collision_matrix", collisionMatrix.ToString());
+}

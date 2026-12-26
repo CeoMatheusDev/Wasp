@@ -1,0 +1,585 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#include <algorithm>
+#include <functional>
+#include <optional>
+#include <string>
+
+#include <tinyxml2.h>
+#include <tracy/Tracy.hpp>
+
+#include <WpDebug/Assertion.h>
+#include <WpDebug/Logger.h>
+#include <WpCore/ECS/Components/CAmbientSphereLight.h>
+#include <WpCore/ECS/Components/CDirectionalLight.h>
+#include <WpCore/ECS/Components/CMaterialRenderer.h>
+#include <WpCore/Global/ServiceLocator.h>
+#include <WpCore/ResourceManagement/MaterialManager.h>
+#include <WpCore/ResourceManagement/ModelManager.h>
+#include <WpCore/SceneSystem/PrefabOperations.h>
+#include <WpCore/SceneSystem/Scene.h>
+#include <WpTools/Utils/PathParser.h>
+
+WpCore::SceneSystem::Scene::Scene(
+	const std::filesystem::path& p_projectAssetsPath,
+	const std::filesystem::path& p_engineAssetsPath
+) :
+	m_projectAssetsPath(p_projectAssetsPath),
+	m_engineAssetsPath(p_engineAssetsPath)
+{
+
+}
+
+WpCore::SceneSystem::Scene::~Scene()
+{
+	std::for_each(m_actors.begin(), m_actors.end(), [](WpCore::ECS::Actor* element)
+	{ 
+		delete element;
+	});
+
+	m_actors.clear();
+}
+
+void WpCore::SceneSystem::Scene::AddDefaultCamera()
+{
+	auto& camera = CreateActor("Main Camera");
+	camera.AddComponent<ECS::Components::CCamera>();
+	camera.transform.SetLocalPosition({ 0.0f, 3.0f, 8.0f });
+	camera.transform.SetLocalRotation(WpMaths::FQuaternion({ 20.0f, 180.0f, 0.0f }));
+}
+
+void WpCore::SceneSystem::Scene::AddDefaultLights()
+{
+	auto& directionalLight = CreateActor("Directional Light");
+	directionalLight.AddComponent<ECS::Components::CDirectionalLight>().SetIntensity(1.0f);
+	directionalLight.transform.SetLocalPosition({ 0.0f, 10.0f, 0.0f });
+	directionalLight.transform.SetLocalRotation(WpMaths::FQuaternion({ 120.0f, -40.0f, 0.0f }));
+}
+
+void WpCore::SceneSystem::Scene::AddDefaultReflections()
+{
+	auto& reflectionProbe = CreateActor("Reflection Probe");
+	reflectionProbe.AddComponent<ECS::Components::CReflectionProbe>();
+	reflectionProbe.transform.SetLocalPosition({ 0.0f, 3.0f, 0.0f });
+}
+
+void WpCore::SceneSystem::Scene::AddDefaultPostProcessStack()
+{
+	auto& postProcessStack = CreateActor("Post Process Stack");
+	postProcessStack.AddComponent<ECS::Components::CPostProcessStack>();
+}
+
+void WpCore::SceneSystem::Scene::AddDefaultSkysphere()
+{
+	auto& skysphere = CreateActor("Skysphere");
+	auto& materialRenderer = skysphere.AddComponent<ECS::Components::CMaterialRenderer>();
+	auto& modelRenderer = skysphere.AddComponent<ECS::Components::CModelRenderer>();
+	modelRenderer.SetFrustumBehaviour(ECS::Components::CModelRenderer::EFrustumBehaviour::DISABLED);
+
+	auto skysphereMaterial = Global::ServiceLocator::Get<ResourceManagement::MaterialManager>().GetResource(":Materials\\Skysphere.wpmat");
+	auto sphereModel = Global::ServiceLocator::Get<ResourceManagement::ModelManager>().GetResource(":Models\\Sphere.fbx");
+	
+	if (skysphereMaterial)
+	{
+		materialRenderer.SetMaterialAtIndex(0, *skysphereMaterial);
+	}
+
+	if (sphereModel)
+	{
+		modelRenderer.SetModel(sphereModel);
+	}
+}
+
+void WpCore::SceneSystem::Scene::AddDefaultAtmosphere()
+{
+	auto& atmosphere = CreateActor("Atmosphere");
+	auto& materialRenderer = atmosphere.AddComponent<ECS::Components::CMaterialRenderer>();
+	auto& modelRenderer = atmosphere.AddComponent<ECS::Components::CModelRenderer>();
+	modelRenderer.SetFrustumBehaviour(ECS::Components::CModelRenderer::EFrustumBehaviour::DISABLED);
+
+	auto atmosphereMaterial = Global::ServiceLocator::Get<ResourceManagement::MaterialManager>().GetResource(":Materials\\Atmosphere.wpmat");
+	auto sphereModel = Global::ServiceLocator::Get<ResourceManagement::ModelManager>().GetResource(":Models\\Sphere.fbx");
+
+	if (atmosphereMaterial)
+	{
+		materialRenderer.SetMaterialAtIndex(0, *atmosphereMaterial);
+	}
+
+	if (sphereModel)
+	{
+		modelRenderer.SetModel(sphereModel);
+	}
+}
+
+void WpCore::SceneSystem::Scene::Play()
+{
+	m_isPlaying = true;
+
+	/* Wake up actors to allow them to react to OnEnable, OnDisable and OnDestroy, */
+	std::for_each(m_actors.begin(), m_actors.end(), [](ECS::Actor * p_element) { p_element->SetSleeping(false); });
+
+	/* Iterate wper a copy to prevent iterator invalidation if CreateActor is called during callbacks */
+	auto actors = m_actors;
+	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnAwake(); });
+	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnEnable(); });
+	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnStart(); });
+}
+
+bool WpCore::SceneSystem::Scene::IsPlaying() const
+{
+	return m_isPlaying;
+}
+
+void WpCore::SceneSystem::Scene::Update(float p_deltaTime)
+{
+	ZoneScoped;
+	auto actors = m_actors;
+	std::for_each(actors.begin(), actors.end(), std::bind(std::mem_fn(&ECS::Actor::OnUpdate), std::placeholders::_1, p_deltaTime));
+}
+
+void WpCore::SceneSystem::Scene::FixedUpdate(float p_deltaTime)
+{
+	ZoneScoped;
+	auto actors = m_actors;
+	std::for_each(actors.begin(), actors.end(), std::bind(std::mem_fn(&ECS::Actor::OnFixedUpdate), std::placeholders::_1, p_deltaTime));
+}
+
+void WpCore::SceneSystem::Scene::LateUpdate(float p_deltaTime)
+{
+	ZoneScoped;
+	auto actors = m_actors;
+	std::for_each(actors.begin(), actors.end(), std::bind(std::mem_fn(&ECS::Actor::OnLateUpdate), std::placeholders::_1, p_deltaTime));
+}
+
+WpCore::ECS::Actor& WpCore::SceneSystem::Scene::CreateActor()
+{
+	return CreateActor("New Actor");
+}
+
+WpCore::ECS::Actor& WpCore::SceneSystem::Scene::CreateActor(const std::string& p_name, const std::string& p_tag)
+{
+	m_actors.push_back(new WpCore::ECS::Actor(m_availableID++, p_name, p_tag, m_isPlaying));
+	ECS::Actor& instance = *m_actors.back();
+	instance.ComponentAddedEvent	+= std::bind(&Scene::OnComponentAdded, this, std::placeholders::_1);
+	instance.ComponentRemwpedEvent	+= std::bind(&Scene::OnComponentRemwped, this, std::placeholders::_1);
+	if (m_batchActorCreation)
+	{
+		m_batchCreatedActors.push_back(std::ref(instance));
+	}
+	else if (m_isPlaying)
+	{
+		instance.SetSleeping(false);
+		if (instance.IsActive())
+		{
+			instance.OnAwake();
+			instance.OnEnable();
+			instance.OnStart();
+		}
+	}
+	return instance;
+}
+
+std::filesystem::path WpCore::SceneSystem::Scene::GetRealAssetPath(const std::string& p_path) const
+{
+	return WpTools::Utils::PathParser::GetRealPath(
+		std::filesystem::path{ p_path },
+		m_engineAssetsPath,
+		m_projectAssetsPath
+	);
+}
+
+void WpCore::SceneSystem::Scene::BeginBatchActorCreation()
+{
+	WPASSERT(!m_batchActorCreation, "Cannot begin an actor creation batch while another one is still active.");
+	m_batchActorCreation = true;
+	m_batchCreatedActors.clear();
+}
+
+void WpCore::SceneSystem::Scene::EndBatchActorCreation(bool p_startCreatedActors)
+{
+	WPASSERT(m_batchActorCreation, "No active actor creation batch to end.");
+
+	std::vector<std::reference_wrapper<ECS::Actor>> actors;
+	actors.swap(m_batchCreatedActors);
+	m_batchActorCreation = false;
+
+	if (p_startCreatedActors && m_isPlaying)
+	{
+		for (auto actor : actors)
+		{
+			actor.get().SetSleeping(false);
+		}
+
+		for (auto actor : actors)
+		{
+			if (actor.get().IsActive())
+			{
+				actor.get().OnAwake();
+			}
+		}
+
+		for (auto actor : actors)
+		{
+			if (actor.get().IsActive())
+			{
+				actor.get().OnEnable();
+			}
+		}
+
+		for (auto actor : actors)
+		{
+			if (actor.get().IsActive())
+			{
+				actor.get().OnStart();
+			}
+		}
+	}
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::InstantiatePrefab(const std::string& p_prefabPath)
+{
+	return InstantiatePrefabInternal(p_prefabPath, std::nullopt);
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::InstantiatePrefab(const std::string& p_prefabPath, ECS::Actor& p_parent)
+{
+	return InstantiatePrefabInternal(p_prefabPath, p_parent);
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::InstantiatePrefabInternal(
+	const std::string& p_prefabPath,
+	WpTools::Utils::OptRef<ECS::Actor> p_parent)
+{
+	using EFileType = WpTools::Utils::PathParser::EFileType;
+
+	if (p_prefabPath.empty())
+	{
+		WPLOG_ERROR("Failed to instantiate prefab: no prefab selected.");
+		return nullptr;
+	}
+
+	if (WpTools::Utils::PathParser::GetFileType(p_prefabPath) != EFileType::PREFAB)
+	{
+		WPLOG_ERROR("Failed to instantiate prefab: \"" + p_prefabPath + "\" is not a prefab.");
+		return nullptr;
+	}
+
+	const std::filesystem::path realPath = GetRealAssetPath(p_prefabPath);
+	BeginBatchActorCreation();
+
+	auto* instantiatedRoot = PrefabOperations::InstantiateFromFile(
+		realPath,
+		[this]() -> ECS::Actor&
+		{
+			return CreateActor();
+		}
+	);
+
+	if (!instantiatedRoot)
+	{
+		EndBatchActorCreation(false);
+		WPLOG_ERROR("Failed to instantiate prefab from: " + realPath.string());
+		return nullptr;
+	}
+
+	PrefabOperations::SetRootPrefabSourceAndNormalizeChildren(
+		*instantiatedRoot,
+		WpTools::Utils::PathParser::MakeNonWindowsStyle(std::filesystem::path{ p_prefabPath }.generic_string())
+	);
+
+	const std::string prefabName = realPath.stem().string();
+	if (!prefabName.empty())
+	{
+		instantiatedRoot->SetName(prefabName);
+	}
+
+	if (p_parent)
+	{
+		instantiatedRoot->SetParent(p_parent.value());
+	}
+
+	EndBatchActorCreation(true);
+
+	return instantiatedRoot;
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::DuplicateActor(ECS::Actor& p_source)
+{
+	const std::function<ECS::Actor*(ECS::Actor&, ECS::Actor*)> duplicate = [&](ECS::Actor& p_actor, ECS::Actor* p_parent) -> ECS::Actor*
+	{
+		auto& copy = CreateActor(p_actor.GetName(), p_actor.GetTag());
+
+		/* Components, behaviours and wperrides are copied through the serialization layer,
+		   which guarantees that a duplicated actor is exactly equivalent to its source. */
+		PrefabOperations::ApplySnapshot(copy, PrefabOperations::SnapshotActor(p_actor));
+
+		copy.SetName(p_actor.GetName());
+		copy.SetTag(p_actor.GetTag());
+		copy.SetActive(p_actor.IsSelfActive());
+		copy.SetPrefabSource(p_actor.GetPrefabSource());
+		copy.SetPrefabNodeGUID(p_actor.GetPrefabNodeGUID());
+		copy.SetPrefabWperrides(p_actor.GetPrefabWperrides());
+
+		if (p_parent)
+		{
+			copy.SetParent(*p_parent);
+		}
+
+		for (auto* child : p_actor.GetChildren())
+		{
+			duplicate(*child, &copy);
+		}
+
+		return &copy;
+	};
+
+	return duplicate(p_source, p_source.GetParent());
+}
+
+bool WpCore::SceneSystem::Scene::DestroyActor(ECS::Actor& p_target)
+{
+	auto found = std::find_if(m_actors.begin(), m_actors.end(), [&p_target](WpCore::ECS::Actor* element)
+	{
+		return element == &p_target;
+	});
+
+	if (found != m_actors.end())
+	{
+		delete *found;
+		m_actors.erase(found);
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+void WpCore::SceneSystem::Scene::MwpeActorToBack(ECS::Actor& p_actor)
+{
+	auto found = std::find(m_actors.begin(), m_actors.end(), &p_actor);
+
+	if (found != m_actors.end())
+	{
+		std::rotate(found, found + 1, m_actors.end());
+	}
+}
+
+void WpCore::SceneSystem::Scene::CollectGarbages()
+{
+	m_actors.erase(std::remwpe_if(m_actors.begin(), m_actors.end(), [this](ECS::Actor* element)
+	{ 
+		bool isGarbage = !element->IsAlive();
+		if (isGarbage)
+		{
+			delete element;
+		}
+		return isGarbage;
+	}), m_actors.end());
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByName(const std::string& p_name) const
+{
+	auto result = std::find_if(m_actors.begin(), m_actors.end(), [p_name](WpCore::ECS::Actor* element)
+	{ 
+		return element->GetName() == p_name;
+	});
+
+	if (result != m_actors.end())
+		return *result;
+	else
+		return nullptr;
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByTag(const std::string & p_tag) const
+{
+	auto result = std::find_if(m_actors.begin(), m_actors.end(), [p_tag](WpCore::ECS::Actor* element)
+	{
+		return element->GetTag() == p_tag;
+	});
+
+	if (result != m_actors.end())
+		return *result;
+	else
+		return nullptr;
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByID(int64_t p_id) const
+{
+	auto result = std::find_if(m_actors.begin(), m_actors.end(), [p_id](WpCore::ECS::Actor* element)
+	{
+		return element->GetID() == p_id;
+	});
+
+	if (result != m_actors.end())
+		return *result;
+	else
+		return nullptr;
+}
+
+WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByGUID(uint64_t p_guid) const
+{
+	auto result = std::find_if(m_actors.begin(), m_actors.end(), [p_guid](WpCore::ECS::Actor* element)
+	{
+		return element->GetGUID() == p_guid;
+	});
+
+	return result != m_actors.end() ? *result : nullptr;
+}
+
+std::vector<std::reference_wrapper<WpCore::ECS::Actor>> WpCore::SceneSystem::Scene::FindActorsByName(const std::string & p_name) const
+{
+	std::vector<std::reference_wrapper<WpCore::ECS::Actor>> actors;
+
+	for (auto actor : m_actors)
+	{
+		if (actor->GetName() == p_name)
+			actors.push_back(std::ref(*actor));
+	}
+
+	return actors;
+}
+
+std::vector<std::reference_wrapper<WpCore::ECS::Actor>> WpCore::SceneSystem::Scene::FindActorsByTag(const std::string & p_tag) const
+{
+	std::vector<std::reference_wrapper<WpCore::ECS::Actor>> actors;
+
+	for (auto actor : m_actors)
+	{
+		if (actor->GetTag() == p_tag)
+			actors.push_back(std::ref(*actor));
+	}
+
+	return actors;
+}
+
+WpCore::ECS::Components::CCamera* WpCore::SceneSystem::Scene::FindMainCamera() const
+{
+	for (WpCore::ECS::Components::CCamera* camera : m_fastAccessComponents.cameras)
+	{
+		if (camera->owner.IsActive())
+		{
+			return camera;
+		}
+	}
+
+	return nullptr;
+}
+
+void WpCore::SceneSystem::Scene::OnComponentAdded(ECS::Components::AComponent& p_compononent)
+{
+	if (auto result = dynamic_cast<ECS::Components::CModelRenderer*>(&p_compononent))
+		m_fastAccessComponents.modelRenderers.push_back(result);
+
+	if (auto result = dynamic_cast<ECS::Components::CCamera*>(&p_compononent))
+		m_fastAccessComponents.cameras.push_back(result);
+
+	if (auto result = dynamic_cast<ECS::Components::CLight*>(&p_compononent))
+		m_fastAccessComponents.lights.push_back(result);
+
+	if (auto result = dynamic_cast<ECS::Components::CPostProcessStack*>(&p_compononent))
+		m_fastAccessComponents.postProcessStacks.push_back(result);
+
+	if (auto result = dynamic_cast<ECS::Components::CReflectionProbe*>(&p_compononent))
+		m_fastAccessComponents.reflectionProbes.push_back(result);
+}
+
+void WpCore::SceneSystem::Scene::OnComponentRemwped(ECS::Components::AComponent& p_compononent)
+{
+	if (auto result = dynamic_cast<ECS::Components::CModelRenderer*>(&p_compononent))
+		m_fastAccessComponents.modelRenderers.erase(std::remwpe(m_fastAccessComponents.modelRenderers.begin(), m_fastAccessComponents.modelRenderers.end(), result), m_fastAccessComponents.modelRenderers.end());
+
+	if (auto result = dynamic_cast<ECS::Components::CCamera*>(&p_compononent))
+		m_fastAccessComponents.cameras.erase(std::remwpe(m_fastAccessComponents.cameras.begin(), m_fastAccessComponents.cameras.end(), result), m_fastAccessComponents.cameras.end());
+
+	if (auto result = dynamic_cast<ECS::Components::CLight*>(&p_compononent))
+		m_fastAccessComponents.lights.erase(std::remwpe(m_fastAccessComponents.lights.begin(), m_fastAccessComponents.lights.end(), result), m_fastAccessComponents.lights.end());
+
+	if (auto result = dynamic_cast<ECS::Components::CPostProcessStack*>(&p_compononent))
+		m_fastAccessComponents.postProcessStacks.erase(std::remwpe(m_fastAccessComponents.postProcessStacks.begin(), m_fastAccessComponents.postProcessStacks.end(), result), m_fastAccessComponents.postProcessStacks.end());
+
+	if (auto result = dynamic_cast<ECS::Components::CReflectionProbe*>(&p_compononent))
+		m_fastAccessComponents.reflectionProbes.erase(std::remwpe(m_fastAccessComponents.reflectionProbes.begin(), m_fastAccessComponents.reflectionProbes.end(), result), m_fastAccessComponents.reflectionProbes.end());
+}
+
+std::vector<WpCore::ECS::Actor*>& WpCore::SceneSystem::Scene::GetActors()
+{
+	return m_actors;
+}
+
+const WpCore::SceneSystem::Scene::FastAccessComponents& WpCore::SceneSystem::Scene::GetFastAccessComponents() const
+{
+	return m_fastAccessComponents;
+}
+
+void WpCore::SceneSystem::Scene::OnSerialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_root)
+{
+	tinyxml2::XMLNode* sceneNode = p_doc.NewElement("scene");
+	p_root->InsertEndChild(sceneNode);
+
+	tinyxml2::XMLNode* actorsNode = p_doc.NewElement("actors");
+	sceneNode->InsertEndChild(actorsNode);
+
+	for (auto& actor : m_actors)
+	{
+		if (actor->IsPrefabInstance() && actor->ArePrefabWperridesTracked())
+		{
+			/* Refresh the wperride set so the scene always describes the current instance tweaks */
+			PrefabOperations::UpdateWperrides(*actor);
+		}
+
+		actor->OnSerialize(p_doc, actorsNode);
+	}
+}
+
+void WpCore::SceneSystem::Scene::OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_root)
+{
+	tinyxml2::XMLNode* actorsRoot = p_root->FirstChildElement("actors");
+
+	if (actorsRoot)
+	{
+		tinyxml2::XMLElement* currentActor = actorsRoot->FirstChildElement("actor");
+
+		int64_t maxID = 1;
+
+		while (currentActor)
+		{
+			auto& actor = CreateActor();
+			actor.OnDeserialize(p_doc, currentActor);
+			maxID = std::max(actor.GetID() + 1, maxID);
+			currentActor = currentActor->NextSiblingElement("actor");
+		}
+
+		m_availableID = maxID;
+
+		/* We recreate the hierarchy of the scene by attaching children to their parents */
+		for (auto actor : m_actors)
+		{
+			if (actor->GetParentID() > 0)
+			{
+				if (auto found = FindActorByID(actor->GetParentID()); found)
+					actor->SetParent(*found);
+			}
+		}
+
+		/* Prefab instances that track their wperrides are synchronized with their prefab asset:
+		   changes made to the prefab are applied, while instance tweaks are preserved. */
+		const auto loadedActors = m_actors;
+
+		PrefabOperations::PrefabSyncOptions syncOptions;
+		syncOptions.createActor = [this]() -> ECS::Actor& { return CreateActor(); };
+		syncOptions.destroyActor = [](ECS::Actor& p_actor) { p_actor.MarkAsDestroy(); };
+
+		for (auto actor : loadedActors)
+		{
+			if (actor->HasPrefabSource() && actor->ArePrefabWperridesTracked())
+			{
+				PrefabOperations::SynchronizeInstance(*actor, syncOptions);
+			}
+		}
+	}
+}

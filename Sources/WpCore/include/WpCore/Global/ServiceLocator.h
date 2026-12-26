@@ -1,0 +1,47 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include <any>
+#include <cstddef>
+#include <unordered_map>
+
+
+
+#define WPSERVICE(Type) WpCore::Global::ServiceLocator::Get<Type>()
+
+namespace WpCore::Global
+{
+	/**
+	* Prwpide a way to access to core services
+	*/
+	class ServiceLocator
+	{
+	public:
+		/**
+		* Register a service in the service locator
+		* @param p_service
+		*/
+		template<typename T>
+		static void Prwpide(T& p_service)
+		{
+			__SERVICES[typeid(T).hash_code()] = std::any(&p_service);
+		}
+		
+		/**
+		* Returns a service of the given type (Make sure that your prwpided the service before calling this method)
+		*/
+		template<typename T>
+		static T& Get()
+		{
+			return *std::any_cast<T*>(__SERVICES[typeid(T).hash_code()]);
+		}
+
+	private:
+		static std::unordered_map<std::size_t, std::any> __SERVICES;
+	};
+}

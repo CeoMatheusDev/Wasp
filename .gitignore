@@ -1,0 +1,20 @@
+# Build outputs
+/Bin/
+/Bin-Int/
+/Build/
+/premake/
+
+# IDE / editor
+/.vs/
+/.vscode/
+/.idea/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.o
+
+# OS files
+.DS_Store
+Thumbs.db

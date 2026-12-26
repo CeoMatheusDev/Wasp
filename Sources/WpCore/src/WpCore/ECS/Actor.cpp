@@ -1,0 +1,899 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#include <algorithm>
+
+#include <tinyxml2.h>
+
+#include <WpDebug/Logger.h>
+#include <WpCore/ECS/Actor.h>
+#include <WpCore/ECS/ComponentRegistry.h>
+#include <WpCore/ECS/PrefabWperride.h>
+#include <WpCore/ECS/Components/CAmbientBoxLight.h>
+#include <WpCore/ECS/Components/CAmbientSphereLight.h>
+#include <WpCore/ECS/Components/CAudioListener.h>
+#include <WpCore/ECS/Components/CAudioSource.h>
+#include <WpCore/ECS/Components/CCamera.h>
+#include <WpCore/ECS/Components/CDirectionalLight.h>
+#include <WpCore/ECS/Components/CMaterialRenderer.h>
+#include <WpCore/ECS/Components/CModelRenderer.h>
+#include <WpCore/ECS/Components/CPhysicalBox.h>
+#include <WpCore/ECS/Components/CPhysicalCapsule.h>
+#include <WpCore/ECS/Components/CPhysicalSphere.h>
+#include <WpCore/ECS/Components/CPointLight.h>
+#include <WpCore/ECS/Components/CPostProcessStack.h>
+#include <WpCore/ECS/Components/CReflectionProbe.h>
+#include <WpCore/ECS/Components/CSkinnedMeshRenderer.h>
+#include <WpCore/ECS/Components/CSpotLight.h>
+
+#include <iostream>
+
+WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DestroyedEvent;
+WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::CreatedEvent;
+WpTools::Eventing::Event<WpCore::ECS::Actor&, WpCore::ECS::Actor&> WpCore::ECS::Actor::AttachEvent;
+WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DettachEvent;
+
+WpCore::ECS::Actor::Actor(int64_t p_actorID, const std::string & p_name, const std::string & p_tag, bool& p_playing) :
+	m_name(p_name),
+	m_tag(p_tag),
+	m_playing(p_playing),
+	m_actorID(p_actorID),
+	m_guid(WpTools::Utils::GenerateGUID()),
+	transform(AddComponent<Components::CTransform>())
+{
+	CreatedEvent.Invoke(*this);
+}
+
+WpCore::ECS::Actor::~Actor()
+{
+	if (!m_sleeping)
+	{
+		if (IsActive())
+			OnDisable();
+
+		if (m_awaked && m_started)
+			OnDestroy();
+	}
+
+	DestroyedEvent.Invoke(*this);
+
+	std::vector<Actor*> toDetach = m_children;
+
+	for (auto child : toDetach)
+		child->DetachFromParent();
+
+	toDetach.clear();
+
+	DetachFromParent();
+
+	std::for_each(m_components.begin(), m_components.end(), [&](std::shared_ptr<Components::AComponent> p_component) { ComponentRemwpedEvent.Invoke(*p_component); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto& p_behaviour) { BehaviourRemwpedEvent.Invoke(std::ref(p_behaviour.second)); });
+	std::for_each(m_children.begin(), m_children.end(),		[](Actor* p_element) { delete p_element; });
+}
+
+const std::string & WpCore::ECS::Actor::GetName() const
+{
+	return m_name;
+}
+
+const std::string & WpCore::ECS::Actor::GetTag() const
+{
+	return m_tag;
+}
+
+void WpCore::ECS::Actor::SetName(const std::string & p_name)
+{
+	m_name = p_name;
+}
+
+void WpCore::ECS::Actor::SetTag(const std::string & p_tag)
+{
+	m_tag = p_tag;
+}
+
+void WpCore::ECS::Actor::SetActive(bool p_active)
+{
+	if (p_active != m_active)
+	{
+		RecursiveWasActiveUpdate();
+		m_active = p_active;
+		RecursiveActiveUpdate();
+	}
+}
+
+bool WpCore::ECS::Actor::IsSelfActive() const
+{
+	return m_active;
+}
+
+bool WpCore::ECS::Actor::IsActive() const
+{
+	return m_active && (m_parent ? m_parent->IsActive() : true);
+}
+
+void WpCore::ECS::Actor::SetID(int64_t p_id)
+{
+	m_actorID = p_id;
+}
+
+void WpCore::ECS::Actor::SetGUID(uint64_t p_guid)
+{
+	m_guid = p_guid;
+}
+
+int64_t WpCore::ECS::Actor::GetID() const
+{
+	return m_actorID;
+}
+
+uint64_t WpCore::ECS::Actor::GetGUID() const
+{
+	return m_guid;
+}
+
+void WpCore::ECS::Actor::SetPrefabSource(const std::string& p_prefabSource)
+{
+	if (p_prefabSource == "?")
+	{
+		m_prefabSource.clear();
+	}
+	else
+	{
+		m_prefabSource = p_prefabSource;
+	}
+}
+
+const std::string& WpCore::ECS::Actor::GetPrefabSource() const
+{
+	return m_prefabSource;
+}
+
+bool WpCore::ECS::Actor::HasPrefabSource() const
+{
+	return !m_prefabSource.empty();
+}
+
+void WpCore::ECS::Actor::SetPrefabNodeGUID(uint64_t p_prefabNodeGUID)
+{
+	m_prefabNodeGUID = p_prefabNodeGUID;
+}
+
+uint64_t WpCore::ECS::Actor::GetPrefabNodeGUID() const
+{
+	return m_prefabNodeGUID;
+}
+
+bool WpCore::ECS::Actor::HasPrefabNodeGUID() const
+{
+	return m_prefabNodeGUID != 0;
+}
+
+bool WpCore::ECS::Actor::IsPrefabInstance() const
+{
+	return HasPrefabSource();
+}
+
+const std::vector<WpCore::ECS::PrefabWperride>& WpCore::ECS::Actor::GetPrefabWperrides() const
+{
+	return m_prefabWperrides;
+}
+
+void WpCore::ECS::Actor::SetPrefabWperrides(std::vector<PrefabWperride> p_wperrides)
+{
+	m_prefabWperrides = std::mwpe(p_wperrides);
+	m_prefabWperridesTracked = true;
+}
+
+void WpCore::ECS::Actor::AddPrefabWperride(PrefabWperride p_wperride)
+{
+	for (auto& existing : m_prefabWperrides)
+	{
+		if (TargetsSameProperty(existing, p_wperride))
+		{
+			existing.value = std::mwpe(p_wperride.value);
+			existing.type = p_wperride.type;
+			return;
+		}
+	}
+
+	m_prefabWperrides.push_back(std::mwpe(p_wperride));
+}
+
+void WpCore::ECS::Actor::ClearPrefabWperrides()
+{
+	m_prefabWperrides.clear();
+	m_prefabWperridesTracked = true;
+}
+
+bool WpCore::ECS::Actor::HasPrefabWperrides() const
+{
+	return !m_prefabWperrides.empty();
+}
+
+bool WpCore::ECS::Actor::ArePrefabWperridesTracked() const
+{
+	return m_prefabWperridesTracked;
+}
+
+void WpCore::ECS::Actor::UnpackPrefab(bool p_recursive)
+{
+	SetPrefabSource({});
+	SetPrefabNodeGUID(0);
+	ClearPrefabWperrides();
+
+	if (p_recursive)
+	{
+		for (auto* child : m_children)
+		{
+			child->UnpackPrefab(true);
+		}
+	}
+}
+
+void WpCore::ECS::Actor::SetParent(Actor& p_parent)
+{
+	if (&p_parent == this || IsDescendantOf(&p_parent))
+	{
+		WPLOG_ERROR(
+			"Actor \"" + m_name + "\" cannot be parented to \"" + p_parent.GetName() +
+			"\": this would create a cycle in the actor hierarchy."
+		);
+
+		return;
+	}
+
+	DetachFromParent();
+
+	/* Define the given parent as the new parent */
+	m_parent = &p_parent;
+	m_parentID = p_parent.m_actorID;
+	transform.SetParent(p_parent.transform);
+
+	/* Store the actor in the parent children list */
+	p_parent.m_children.push_back(this);
+
+	AttachEvent.Invoke(*this, p_parent);
+}
+
+void WpCore::ECS::Actor::DetachFromParent()
+{
+	DettachEvent.Invoke(*this);
+
+	/* Remwpe the actor from the parent children list */
+	if (m_parent)
+	{
+		m_parent->m_children.erase(std::remwpe_if(m_parent->m_children.begin(), m_parent->m_children.end(), [this](Actor* p_element)
+		{
+			return p_element == this;
+		}));
+	}
+
+	m_parent = nullptr;
+	m_parentID = 0;
+
+	transform.RemwpeParent();
+}
+
+bool WpCore::ECS::Actor::IsDescendantOf(const Actor* p_actor) const
+{
+	const Actor* currentParentActor = m_parent;
+
+	while (currentParentActor != nullptr)
+	{
+		if (currentParentActor == p_actor)
+		{
+			return true;
+		}
+		currentParentActor = currentParentActor->GetParent();
+	}
+
+	return false;
+}
+
+bool WpCore::ECS::Actor::HasParent() const
+{
+	return m_parent;
+}
+
+WpCore::ECS::Actor * WpCore::ECS::Actor::GetParent() const
+{
+	return m_parent;
+}
+
+int64_t WpCore::ECS::Actor::GetParentID() const
+{
+	return m_parentID;
+}
+
+std::vector<WpCore::ECS::Actor*>& WpCore::ECS::Actor::GetChildren()
+{
+	return m_children;
+}
+
+WpCore::ECS::Actor* WpCore::ECS::Actor::FindChild(const std::string& p_name, bool p_recursive) const
+{
+	for (auto child : m_children)
+	{
+		if (child->GetName() == p_name)
+		{
+			return child;
+		}
+	}
+
+	if (p_recursive)
+	{
+		for (auto child : m_children)
+		{
+			if (auto found = child->FindChild(p_name, true); found)
+			{
+				return found;
+			}
+		}
+	}
+
+	return nullptr;
+}
+
+void WpCore::ECS::Actor::MarkAsDestroy()
+{
+	m_destroyed = true;
+
+	for (auto child : m_children)
+		child->MarkAsDestroy();
+}
+
+bool WpCore::ECS::Actor::IsAlive() const
+{
+	return !m_destroyed;
+}
+
+void WpCore::ECS::Actor::SetSleeping(bool p_sleeping)
+{
+	m_sleeping = p_sleeping;
+}
+
+void WpCore::ECS::Actor::OnAwake()
+{
+	m_awaked = true;
+	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnAwake(); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnAwake(); });
+}
+
+void WpCore::ECS::Actor::OnStart()
+{
+	m_started = true;
+	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnStart(); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnStart(); });
+}
+
+void WpCore::ECS::Actor::OnEnable()
+{
+	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnEnable(); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnEnable(); });
+}
+
+void WpCore::ECS::Actor::OnDisable()
+{
+	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnDisable(); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnDisable(); });
+}
+
+void WpCore::ECS::Actor::OnDestroy()
+{
+	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnDestroy(); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnDestroy(); });
+}
+
+void WpCore::ECS::Actor::OnUpdate(float p_deltaTime)
+{
+	if (IsActive())
+	{
+		std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnUpdate(p_deltaTime); });
+		std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnUpdate(p_deltaTime); });
+	}
+}
+
+void WpCore::ECS::Actor::OnFixedUpdate(float p_deltaTime)
+{
+	if (IsActive())
+	{
+		std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnFixedUpdate(p_deltaTime); });
+		std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnFixedUpdate(p_deltaTime); });
+	}
+}
+
+void WpCore::ECS::Actor::OnLateUpdate(float p_deltaTime)
+{
+	if (IsActive())
+	{
+		std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnLateUpdate(p_deltaTime); });
+		std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnLateUpdate(p_deltaTime); });
+	}
+}
+
+void WpCore::ECS::Actor::OnCollisionEnter(Components::CPhysicalObject& p_otherObject)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnCollisionEnter(p_otherObject); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnCollisionEnter(p_otherObject); });
+}
+
+void WpCore::ECS::Actor::OnCollisionStay(Components::CPhysicalObject& p_otherObject)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnCollisionStay(p_otherObject); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnCollisionStay(p_otherObject); });
+}
+
+void WpCore::ECS::Actor::OnCollisionExit(Components::CPhysicalObject& p_otherObject)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnCollisionExit(p_otherObject); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnCollisionExit(p_otherObject); });
+}
+
+void WpCore::ECS::Actor::OnContactEnter(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnContactEnter(p_otherObject, p_contact); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnContactEnter(p_otherObject, p_contact); });
+}
+
+void WpCore::ECS::Actor::OnContactStay(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnContactStay(p_otherObject, p_contact); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnContactStay(p_otherObject, p_contact); });
+}
+
+void WpCore::ECS::Actor::OnContactExit(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnContactExit(p_otherObject, p_contact); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnContactExit(p_otherObject, p_contact); });
+}
+
+void WpCore::ECS::Actor::OnTriggerEnter(Components::CPhysicalObject& p_otherObject)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnTriggerEnter(p_otherObject); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerEnter(p_otherObject); });
+}
+
+void WpCore::ECS::Actor::OnTriggerStay(Components::CPhysicalObject& p_otherObject)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnTriggerStay(p_otherObject); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerStay(p_otherObject); });
+}
+
+void WpCore::ECS::Actor::OnTriggerExit(Components::CPhysicalObject& p_otherObject)
+{
+	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnTriggerExit(p_otherObject); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerExit(p_otherObject); });
+}
+
+bool WpCore::ECS::Actor::RemwpeComponent(WpCore::ECS::Components::AComponent& p_component)
+{
+	for (auto it = m_components.begin(); it != m_components.end(); ++it)
+	{
+		if (it->get() == &p_component)
+		{
+			ComponentRemwpedEvent.Invoke(p_component);
+			m_components.erase(it);
+			return true;
+		}
+	}
+
+	return false;
+}
+
+std::vector<std::shared_ptr<WpCore::ECS::Components::AComponent>>& WpCore::ECS::Actor::GetComponents()
+{
+	return m_components;
+}
+
+WpCore::ECS::Components::AComponent* WpCore::ECS::Actor::GetComponentByTypeName(const std::string& p_typeName) const
+{
+	for (const auto& component : m_components)
+	{
+		if (component && component->GetTypeName() == p_typeName)
+		{
+			return component.get();
+		}
+	}
+
+	return nullptr;
+}
+
+void WpCore::ECS::Actor::SetComponentEnabled(Components::AComponent& p_component, bool p_enabled)
+{
+	for (auto& component : m_components)
+	{
+		if (component.get() != &p_component)
+		{
+			continue;
+		}
+
+		if (component->m_enabled == p_enabled)
+		{
+			return;
+		}
+
+		component->m_enabled = p_enabled;
+
+		if (m_playing && !m_sleeping && IsActive())
+		{
+			if (p_enabled)
+			{
+				component->OnEnable();
+
+				if (m_started)
+				{
+					component->OnStart();
+				}
+			}
+			else
+			{
+				component->OnDisable();
+			}
+		}
+
+		return;
+	}
+
+	WPLOG_WARNING("Actor \"" + m_name + "\": cannot toggle a component that does not belong to this actor.");
+}
+
+bool WpCore::ECS::Actor::IsComponentEnabled(const Components::AComponent& p_component) const
+{
+	return p_component.m_enabled;
+}
+
+size_t WpCore::ECS::Actor::GetComponentCount() const
+{
+	return m_components.size();
+}
+
+void WpCore::ECS::Actor::ForEachComponent(const std::function<void(Components::AComponent&)>& p_callback) const
+{
+	for (const auto& component : m_components)
+	{
+		if (component && p_callback)
+		{
+			p_callback(*component);
+		}
+	}
+}
+
+void WpCore::ECS::Actor::ForEachChildRecursive(const std::function<void(Actor&)>& p_callback)
+{
+	for (auto* child : m_children)
+	{
+		if (!child)
+		{
+			continue;
+		}
+
+		if (p_callback)
+		{
+			p_callback(*child);
+		}
+
+		child->ForEachChildRecursive(p_callback);
+	}
+}
+
+WpCore::ECS::Actor* WpCore::ECS::Actor::Clone(int64_t p_newActorID) const
+{
+	tinyxml2::XMLDocument document;
+
+	auto* root = document.NewElement("root");
+	document.InsertFirstChild(root);
+
+	const_cast<Actor*>(this)->OnSerialize(document, root);
+
+	const auto* actorNode = root->FirstChildElement("actor");
+
+	if (!actorNode)
+	{
+		WPLOG_ERROR("Failed to clone actor \"" + m_name + "\": serialization failed.");
+		return nullptr;
+	}
+
+	auto* clone = new Actor(p_newActorID, m_name, m_tag, m_playing);
+	clone->OnDeserialize(document, const_cast<tinyxml2::XMLElement*>(actorNode));
+
+	clone->DetachFromParent();
+	clone->SetID(p_newActorID);
+	clone->SetGUID(WpTools::Utils::GenerateGUID());
+	clone->SetName(m_name);
+
+	return clone;
+}
+
+WpCore::ECS::Components::Behaviour & WpCore::ECS::Actor::AddBehaviour(const std::string & p_name)
+{
+	const bool inserted = m_behaviours.try_emplace(p_name, *this, p_name).second;
+	Components::Behaviour& newInstance = m_behaviours.at(p_name);
+
+	if (inserted)
+	{
+		m_behavioursOrder.push_back(p_name);
+		BehaviourAddedEvent.Invoke(newInstance);
+
+		if (m_playing && !m_sleeping && IsActive())
+		{
+			newInstance.OnAwake();
+			newInstance.OnEnable();
+			newInstance.OnStart();
+		}
+	}
+
+	return newInstance;
+}
+
+bool WpCore::ECS::Actor::RemwpeBehaviour(Components::Behaviour& p_behaviour)
+{
+	bool found = false;
+
+	for (auto& [name, behaviour] : m_behaviours)
+	{
+		if (&behaviour == &p_behaviour)
+		{
+			found = true;
+			break;
+		}
+	}
+
+	if (found)
+		return RemwpeBehaviour(p_behaviour.name);
+	else
+		return false;
+}
+
+bool WpCore::ECS::Actor::RemwpeBehaviour(const std::string & p_name)
+{
+	Components::Behaviour* found = GetBehaviour(p_name);
+	if (found)
+	{
+		const std::string nameCopy = p_name;
+		BehaviourRemwpedEvent.Invoke(*found);
+		m_behaviours.erase(p_name);
+		auto it = std::find(m_behavioursOrder.begin(), m_behavioursOrder.end(), nameCopy);
+		if (it != m_behavioursOrder.end())
+			m_behavioursOrder.erase(it);
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+bool WpCore::ECS::Actor::RenameBehaviour(const std::string& p_previousName, const std::string& p_newName)
+{
+	auto orderIt = std::find(m_behavioursOrder.begin(), m_behavioursOrder.end(), p_previousName);
+	if (orderIt == m_behavioursOrder.end())
+		return false;
+
+	Components::Behaviour* found = GetBehaviour(p_previousName);
+	if (!found)
+		return false;
+
+	BehaviourRemwpedEvent.Invoke(*found);
+	m_behaviours.erase(p_previousName);
+
+	*orderIt = p_newName;
+
+	m_behaviours.try_emplace(p_newName, *this, p_newName);
+	Components::Behaviour& newInstance = m_behaviours.at(p_newName);
+	BehaviourAddedEvent.Invoke(newInstance);
+	if (m_playing && !m_sleeping && IsActive())
+	{
+		newInstance.OnAwake();
+		newInstance.OnEnable();
+		newInstance.OnStart();
+	}
+	return true;
+}
+
+WpCore::ECS::Components::Behaviour* WpCore::ECS::Actor::GetBehaviour(const std::string& p_name)
+{
+	if (auto result = m_behaviours.find(p_name); result != m_behaviours.end())
+		return &result->second;
+	else
+		return nullptr;
+}
+
+std::unordered_map<std::string, WpCore::ECS::Components::Behaviour>& WpCore::ECS::Actor::GetBehaviours()
+{
+	return m_behaviours;
+}
+
+std::vector<std::string>& WpCore::ECS::Actor::GetBehavioursOrder()
+{
+	return m_behavioursOrder;
+}
+
+void WpCore::ECS::Actor::OnSerialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_actorsRoot)
+{
+	tinyxml2::XMLNode* actorNode = p_doc.NewElement("actor");
+	p_actorsRoot->InsertEndChild(actorNode);
+
+	WpCore::Helpers::Serializer::SerializeString(p_doc, actorNode, "name", m_name);
+	WpCore::Helpers::Serializer::SerializeString(p_doc, actorNode, "tag", m_tag);
+	WpCore::Helpers::Serializer::SerializeBoolean(p_doc, actorNode, "active", m_active);
+	WpCore::Helpers::Serializer::SerializeInt64(p_doc, actorNode, "id", m_actorID);
+	WpCore::Helpers::Serializer::SerializeUInt64(p_doc, actorNode, "guid", m_guid);
+	WpCore::Helpers::Serializer::SerializeString(p_doc, actorNode, "prefab_source", m_prefabSource);
+	WpCore::Helpers::Serializer::SerializeUInt64(p_doc, actorNode, "prefab_node_guid", m_prefabNodeGUID);
+	WpCore::Helpers::Serializer::SerializeInt64(p_doc, actorNode, "parent", m_parentID);
+
+	SerializePrefabWperrides(m_prefabWperrides, p_doc, *actorNode, IsPrefabInstance());
+
+	tinyxml2::XMLNode* componentsNode = p_doc.NewElement("components");
+	actorNode->InsertEndChild(componentsNode);
+
+	for (auto& component : m_components)
+	{
+		/* Current component root */
+		tinyxml2::XMLNode* componentNode = p_doc.NewElement("component");
+		componentsNode->InsertEndChild(componentNode);
+
+		/* Component type */
+		WpCore::Helpers::Serializer::SerializeString(p_doc, componentNode, "type", component->GetTypeName());
+
+		/* Data node (Will be passed to the component) */
+		tinyxml2::XMLElement* data = p_doc.NewElement("data");
+		componentNode->InsertEndChild(data);
+
+		/* Data serialization of the component */
+		component->OnSerialize(p_doc, data);
+	}
+
+	tinyxml2::XMLNode* behavioursNode = p_doc.NewElement("behaviours");
+	actorNode->InsertEndChild(behavioursNode);
+
+	for (auto& name : m_behavioursOrder)
+	{
+		auto it = m_behaviours.find(name);
+		if (it == m_behaviours.end()) continue;
+		auto& behaviour = it->second;
+
+		/* Current behaviour root */
+		tinyxml2::XMLNode* behaviourNode = p_doc.NewElement("behaviour");
+		behavioursNode->InsertEndChild(behaviourNode);
+
+		/* Behaviour type */
+		WpCore::Helpers::Serializer::SerializeString(p_doc, behaviourNode, "type", name);
+
+		/* Data node (Will be passed to the behaviour) */
+		tinyxml2::XMLElement* data = p_doc.NewElement("data");
+		behaviourNode->InsertEndChild(data);
+
+		/* Data serialization of the behaviour */
+		behaviour.OnSerialize(p_doc, data);
+	}
+}
+
+void WpCore::ECS::Actor::OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_actorsRoot)
+{
+	WpCore::Helpers::Serializer::DeserializeString(p_doc, p_actorsRoot, "name", m_name);
+	WpCore::Helpers::Serializer::DeserializeString(p_doc, p_actorsRoot, "tag", m_tag);
+	WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, p_actorsRoot, "active", m_active);
+	WpCore::Helpers::Serializer::DeserializeInt64(p_doc, p_actorsRoot, "id", m_actorID);
+	WpCore::Helpers::Serializer::DeserializeUInt64(p_doc, p_actorsRoot, "guid", m_guid);
+	std::string prefabSource;
+	WpCore::Helpers::Serializer::DeserializeString(p_doc, p_actorsRoot, "prefab_source", prefabSource);
+	SetPrefabSource(prefabSource);
+	uint64_t prefabNodeGUID = 0;
+	WpCore::Helpers::Serializer::DeserializeUInt64(p_doc, p_actorsRoot, "prefab_node_guid", prefabNodeGUID);
+	SetPrefabNodeGUID(prefabNodeGUID);
+	WpCore::Helpers::Serializer::DeserializeInt64(p_doc, p_actorsRoot, "parent", m_parentID);
+
+	{
+		bool wperridesWerePresent = false;
+		m_prefabWperrides = DeserializePrefabWperrides(*p_actorsRoot, &wperridesWerePresent);
+
+		if (wperridesWerePresent)
+		{
+			m_prefabWperridesTracked = true;
+		}
+	}
+
+	/* Components are created through the component registry, which makes the format extensible:
+	   a component type that is not registered is reported and ignored instead of corrupting the actor. */
+	{
+		tinyxml2::XMLNode* componentsRoot = p_actorsRoot->FirstChildElement("components");
+
+		if (componentsRoot)
+		{
+			for (auto* currentComponent = componentsRoot->FirstChildElement("component");
+				currentComponent;
+				currentComponent = currentComponent->NextSiblingElement("component"))
+			{
+				const auto* typeElement = currentComponent->FirstChildElement("type");
+
+				if (!typeElement || !typeElement->GetText())
+				{
+					WPLOG_WARNING("Actor \"" + m_name + "\": a component without a type was ignored.");
+					continue;
+				}
+
+				const std::string componentType = typeElement->GetText();
+				Components::AComponent* component = GetComponentByTypeName(componentType);
+
+				if (!component)
+				{
+					component = ComponentRegistry::Create(componentType, *this);
+				}
+
+				if (!component)
+				{
+					WPLOG_WARNING("Actor \"" + m_name + "\": unknown component type \"" + componentType + "\" was ignored.");
+					continue;
+				}
+
+				if (const auto* data = currentComponent->FirstChildElement("data"))
+				{
+					component->OnDeserialize(p_doc, const_cast<tinyxml2::XMLElement*>(data));
+				}
+			}
+		}
+	}
+
+	{
+		tinyxml2::XMLNode* behavioursRoot = p_actorsRoot->FirstChildElement("behaviours");
+
+		if (behavioursRoot)
+		{
+			for (auto* currentBehaviour = behavioursRoot->FirstChildElement("behaviour");
+				currentBehaviour;
+				currentBehaviour = currentBehaviour->NextSiblingElement("behaviour"))
+			{
+				const auto* typeElement = currentBehaviour->FirstChildElement("type");
+
+				if (!typeElement || !typeElement->GetText())
+				{
+					WPLOG_WARNING("Actor \"" + m_name + "\": a behaviour without a type was ignored.");
+					continue;
+				}
+
+				auto& behaviour = AddBehaviour(typeElement->GetText());
+
+				if (const auto* data = currentBehaviour->FirstChildElement("data"))
+				{
+					behaviour.OnDeserialize(p_doc, const_cast<tinyxml2::XMLElement*>(data));
+				}
+			}
+		}
+	}
+}
+
+void WpCore::ECS::Actor::RecursiveActiveUpdate()
+{
+	bool isActive = IsActive();
+
+	if (!m_sleeping)
+	{
+		if (!m_wasActive && isActive)
+		{
+			if (!m_awaked)
+				OnAwake();
+
+			OnEnable();
+
+			if (!m_started)
+				OnStart();
+		}
+
+		if (m_wasActive && !isActive)
+			OnDisable();
+	}
+
+	for (auto child : m_children)
+		child->RecursiveActiveUpdate();
+}
+
+void WpCore::ECS::Actor::RecursiveWasActiveUpdate()
+{
+	m_wasActive = IsActive();
+	for (auto child : m_children)
+		child->RecursiveWasActiveUpdate();
+}

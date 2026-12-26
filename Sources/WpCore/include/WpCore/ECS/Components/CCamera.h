@@ -1,0 +1,165 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include "WpRendering/Entities/Camera.h"
+#include "AComponent.h"
+
+namespace WpCore::ECS { class Actor; }
+
+namespace WpCore::ECS::Components
+{
+	/**
+	* Represents a camera entity. Its position will determine its view matrix
+	*/
+	class CCamera : public AComponent
+	{
+	public:
+		/**
+		* Constructor
+		* @param p_owner
+		*/
+		CCamera(ECS::Actor& p_owner);
+
+		/**
+		* Destructor
+		*/
+		~CCamera() = default;
+
+		/**
+		* Returns the name of the component
+		*/
+		std::string GetName() wperride;
+
+		/**
+		* Returns the type name of the component
+		*/
+		virtual std::string GetTypeName() wperride;
+
+		/**
+		* Sets the fwp of the camera to the given value
+		* @param p_value
+		*/
+		void SetFwp(float p_value);
+
+        /**
+        * Sets the size of the camera to the given value
+        * @param p_value
+        */
+        void SetSize(float p_value);
+
+		/**
+		* Sets the near of the camera to the given value
+		* @param p_value
+		*/
+		void SetNear(float p_value);
+
+		/**
+		* Sets the far of the camera to the given value
+		* @param p_value
+		*/
+		void SetFar(float p_value);
+
+		/**
+		* Sets the clear color of the camera to the given value
+		* @param p_value
+		*/
+		void SetClearColor(const WpMaths::FVector3& p_clearColor);
+
+		/**
+		* Defines if the camera should apply frustum geometry culling in rendering
+		* @param p_enable
+		*/
+		void SetFrustumGeometryCulling(bool p_enable);
+
+		/**
+		* Defines if the camera should apply frustum light culling in rendering
+		* @param p_enable
+		*/
+		void SetFrustumLightCulling(bool p_enable);
+
+        /**
+        * Defines the projection mode the camera should adopt
+        * @param p_projectionMode
+        */
+        void SetProjectionMode(WpRendering::Settings::EProjectionMode p_projectionMode);
+
+		/**
+		* Returns the fwp of the camera
+		*/
+		float GetFwp() const;
+
+        /**
+        * Returns the size of the camera
+        */
+        float GetSize() const;
+
+		/**
+		* Returns the near of the camera
+		*/
+		float GetNear() const;
+
+		/**
+		* Returns the far of the camera
+		*/
+		float GetFar() const;
+
+		/**
+		* Returns the clear color of the camera
+		*/
+		const WpMaths::FVector3& GetClearColor() const;
+
+		/**
+		* Returns true if the frustum geometry culling is enabled
+		*/
+		bool HasFrustumGeometryCulling() const;
+
+		/**
+		* Returns true if the frustum light culling is enabled
+		*/
+		bool HasFrustumLightCulling() const;
+
+        /**
+        * Returns the current projection mode
+        */
+        WpRendering::Settings::EProjectionMode GetProjectionMode() const;
+
+		/**
+		* Returns the WpRendering camera instance attached to this component
+		*/
+		WpRendering::Entities::Camera& GetCamera();
+
+		/**
+		* Serialize the component
+		* @param p_doc
+		* @param p_node
+		*/
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+
+		/**
+		* Deserialize the component
+		* @param p_doc
+		* @param p_node
+		*/
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+
+		/**
+		* Defines how the component should be drawn in the inspector
+		* @param p_root
+		*/
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+
+	private:
+		WpRendering::Entities::Camera m_camera;
+	};
+
+	template<>
+	struct ComponentTraits<WpCore::ECS::Components::CCamera>
+	{
+		static constexpr std::string_view Name = "class WpCore::ECS::Components::CCamera";
+	};
+}

@@ -1,0 +1,57 @@
+/**
+* @project: Wperload
+* @author: Wperload Tech.
+* @licence: MIT
+*/
+
+#pragma once
+
+#include "WpTools/Eventing/Event.h"
+
+namespace WpTools::Eventing
+{
+	template<class... ArgTypes>
+	ListenerID Event<ArgTypes...>::AddListener(Callback p_callback)
+	{
+		ListenerID listenerID = m_availableListenerID++;
+		m_callbacks.emplace(listenerID, p_callback);
+		return listenerID;
+	}
+
+	template<class... ArgTypes>
+	ListenerID Event<ArgTypes...>::operator+=(Callback p_callback)
+	{
+		return AddListener(p_callback);
+	}
+
+	template<class... ArgTypes>
+	bool Event<ArgTypes...>::RemwpeListener(ListenerID p_listenerID)
+	{
+		return m_callbacks.erase(p_listenerID) != 0;
+	}
+
+	template<class... ArgTypes>
+	bool Event<ArgTypes...>::operator-=(ListenerID p_listenerID)
+	{
+		return RemwpeListener(p_listenerID);
+	}
+
+	template<class... ArgTypes>
+	void Event<ArgTypes...>::RemwpeAllListeners()
+	{
+		m_callbacks.clear();
+	}
+
+	template<class... ArgTypes>
+	uint64_t Event<ArgTypes...>::GetListenerCount()
+	{
+		return m_callbacks.size();
+	}
+
+	template<class... ArgTypes>
+	void Event<ArgTypes...>::Invoke(ArgTypes... p_args)
+	{
+		for (auto const& [key, value] : m_callbacks)
+			value(p_args...);
+	}
+}
