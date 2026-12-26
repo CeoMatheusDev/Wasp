@@ -1,49 +1,50 @@
 # Third-party dependencies
 
-All vendored SDKs and libraries are resolved from the repository-local `Dependencies/` directory. Premake paths are rooted at `%{wks.location}/Dependencies/`; no machine-specific home-directory paths are required.
+This directory contains the SDKs and libraries vendored by Wasp. Each dependency is pinned to a versioned directory so that source, headers, and build configuration remain reproducible and easy to audit.
 
-## Dependency inventory
+## Dependency catalog
 
-| Directory | Purpose | Integration |
-| --- | --- | --- |
-| `ImGui-1.92.7/` | Editor UI | Premake static library |
-| `PhysX-5.9.1/` | Rigid-body physics and character controllers | Vendored SDK source; built separately |
-| `SDL3-3.2.30/` | Windowing, input, and Vulkan surface integration | Vendored SDK source; built separately |
-| `Vulkan-Headers-1.4.372/` | Vulkan API headers and registry | Header-only include path |
-| `Vulkan-Loader-1.4.372/` | Vulkan loader | Vendored source; built separately or supplied by the system |
-| `glslang-16.7.0/` | GLSL to SPIR-V compilation | Vendored source; built separately |
-| `assimp-6.0.4/` | 3D model import | Premake static library |
-| `freetype-2.14.3/` | Font rasterization | Premake static library |
-| `lua-5.4.7/` | Lua scripting runtime | Premake static library |
-| `sol-3.5.0/` | sol2 Lua/C++ bindings | Header-only integration |
-| `soloud-2020.02/` | Audio playback and mixing | Premake static library |
-| `stb_image-2.26/` | Image decoding | Header-only integration |
-| `tinyxml2-7.0.1/` | XML parsing and serialization | Premake static library |
-| `tracy-0.11.1/` | Profiling and memory instrumentation | Premake static library |
+| Dependency | Version | Responsibility | Wasp integration notes |
+| --- | ---: | --- | --- |
+| [Dear ImGui](ImGui-1.92.7/WASP.md) | 1.92.7 | Immediate-mode editor and tooling UI | Premake static library |
+| [NVIDIA PhysX](PhysX-5.9.1/WASP.md) | 5.9.1 | Physics simulation | Separately built SDK; linked by `WpPhysics` |
+| [SDL3](SDL3-3.2.30/WASP.md) | 3.2.30 | Windowing, input, audio devices, Vulkan surfaces | Separately built SDK |
+| [Vulkan-Headers](Vulkan-Headers-1.4.372/WASP.md) | 1.4.372 | Vulkan API headers and registry | Header-only |
+| [Vulkan-Loader](Vulkan-Loader-1.4.372/WASP.md) | 1.4.372 | Vulkan runtime dispatch | Separately built or system-provided loader |
+| [Assimp](assimp-6.0.4/WASP.md) | 6.0.4 | 3D asset import | Premake static library |
+| [FreeType](freetype-2.14.3/WASP.md) | 2.14.3 | Font loading and glyph rasterization | Premake static library |
+| [glslang](glslang-16.7.0/WASP.md) | 16.7.0 | GLSL/ESSL compilation and SPIR-V generation | Separately built component |
+| [Lua](lua-5.4.7/WASP.md) | 5.4.7 | Embedded scripting runtime | Premake static library |
+| [sol2](sol-3.5.0/WASP.md) | 3.5.0 | C++ bindings for Lua | Header-only |
+| [SoLoud](soloud-2020.02/WASP.md) | 2020.02 | Audio playback and mixing | Premake static library |
+| [stb_image](stb_image-2.26/WASP.md) | 2.26 | Raster image decoding | Header-only |
+| [TinyXML-2](tinyxml2-7.0.1/WASP.md) | 7.0.1 | XML parsing and serialization | Premake static library |
+| [Tracy](tracy-0.11.1/WASP.md) | 0.11.1 | Runtime profiling and instrumentation | Premake client project |
 
-## Premake workspace
+## Documentation conventions
 
-The root `premake5.lua` includes only project definitions that actually exist in the repository. References to generated `premake/*Project` glue projects (SDL, PhysX, Vulkan Loader, and glslang) have been removed. Include directories now point directly into `Dependencies/`, including SDL3, Vulkan-Headers, glslang, PhysX, Assimp, FreeType, and Tracy.
+Every dependency's `WASP.md` follows the same structure:
 
-Removing those generated project references does not build or link the SDKs automatically. SDL3, PhysX, Vulkan-Loader, and glslang still need their own supported build/install step, and the resulting libraries must be linked by the relevant engine targets. In particular, `WpPhysics` still declares the PhysX link dependency. Do not treat a successful Premake project generation as proof that all third-party binaries are available.
+1. **Package information** — pinned version, upstream project, and local path.
+2. **Purpose** — the capability provided by the dependency.
+3. **Integration with Wasp** — how the engine currently consumes the package.
+4. **Integration guidelines** — compatibility, build, ABI, and runtime considerations.
+5. **Upstream documentation** — authoritative references for the full API and build system.
+6. **Licensing** — preservation and redistribution requirements.
 
-The Premake executable itself is a separate build-tool prerequisite; the generation scripts currently expect it at `Dependencies/premake5/bin/`.
+Upstream files such as `README.md`, `LICENSE*`, `CONTRIBUTING.md`, `CHANGELOG.md`, and nested documentation are retained as supplied unless a Wasp-specific correction is explicitly documented. The `WASP.md` files supplement upstream documentation; they do not replace it.
 
-## Updating a dependency
+## Build and maintenance policy
 
-Treat vendor updates as compatibility changes, not simple file replacements.
+- Treat each dependency update as a compatibility change. Record the exact upstream tag or commit.
+- Keep headers, binaries, generated code, and compile-time configuration from compatible revisions.
+- Do not assume that vendored source automatically produces linkable binaries.
+- Keep platform, architecture, compiler, runtime, and build-configuration settings consistent between Wasp and each SDK.
+- Validate relevant engine targets and runtime behavior after changing a dependency.
+- Preserve upstream licenses, copyright notices, and third-party attribution.
 
-1. Identify the upstream project and exact release tag or commit.
-2. Review upstream changelogs and license changes.
-3. Record the upstream URL, tag/commit, and local patches.
-4. Check API, compiler, build-option, and transitive-dependency changes.
-5. Update include and link settings in the owning Premake project.
-6. Build all supported configurations and platforms.
-7. Run engine tests and validate representative projects, assets, shaders, audio, and physics scenes.
-8. Preserve upstream copyright and license files.
+Premake project generation only creates build projects. It does not prove that separately built SDKs or runtime components are installed, linked, or deployable. Consult each dependency's integration notes before building or packaging Wasp.
 
-Avoid combining unrelated vendor updates. Pin each dependency to a known upstream revision.
+## License policy
 
-## License notices
-
-Each vendored project retains its own license. WaspEngine's MIT license does not replace or override third-party licenses. Review the license files in each dependency directory before redistributing source or binary packages.
+Each dependency remains governed by its own license and third-party notices. Wasp's project license does not supersede the licenses of vendored components. Review the license files inside each dependency before redistributing source or binaries.
