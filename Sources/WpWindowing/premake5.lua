@@ -15,22 +15,11 @@ project "WpWindowing"
 	}
 
 	includedirs {
-		-- Dependencies
 		dependdir .. "SDL3/include",
-
-		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpRendering/include",
 		"%{wks.location}/Sources/WpTools/include",
-
-		-- Current Project
 		"include"
 	}
-
-	filter { "system:windows" }
-		includedirs { premakedir .. "SDL3/windows" }
-	filter { "system:linux" }
-		includedirs { premakedir .. "SDL3/linux" }
-	filter {}
 
 	filter { "system:windows" }
 		characterset ("MBCS")
