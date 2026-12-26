@@ -1,9 +1,0 @@
-<project toolsVersion="6.11">
-  <!-- Pulled into wpexts's target-deps so wpruntime (built as a subproject)
-       resolves its ujitso/fabric/blobkey headers and plugins from the same
-       wpruntime_deps package used by standalone wpruntime builds. Version is
-       pinned in omni/wpruntime/deps/wpruntime-deps.packman.xml. -->
-  <import path="../../wpruntime/deps/wpruntime-deps.packman.xml">
-    <filter include="wpruntime_deps_release" linkPath="../_build/target-deps/wpruntime_deps_release" />
-  </import>
-</project>

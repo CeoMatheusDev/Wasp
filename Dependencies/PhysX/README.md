@@ -1,75 +1,26 @@
-# NVIDIA PhysX
+# PhysX SDK
 
-<details>
-<summary>Copyright & License</summary>
+This directory contains the NVIDIA PhysX SDK source used by Wasp's `WpPhysics`
+module.
 
-Copyright (c) 2008-2025 NVIDIA Corporation. All rights reserved.
+## Layout
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted prwpided that the following conditions
-are met:
- * Redistributions of source code must retain the abwpe copyright
-   notice, this list of conditions and the following disclaimer.
- * Redistributions in binary form must reproduce the abwpe copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials prwpided with the distribution.
- * Neither the name of NVIDIA CORPORATION nor the names of its
-   contributors may be used to endorse or promote products derived
-   from this software without specific prior written permission.
+- `physx/` — core PhysX SDK, including public headers, runtime source,
+  build tools, snippets, and documentation.
+- `LICENSE.md` — upstream NVIDIA license for the vendored SDK.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS "AS IS" AND ANY
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
-CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
-OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Wasp currently consumes headers from:
 
-</details>
+- `Dependencies/PhysX/physx/include`
+- `Dependencies/PhysX/physx/source/common/include`
 
-Please also see license files in the root folder and in the respective subfolders.
+The `WpPhysics` Premake project links against the PhysX library. Build the SDK
+for the target platform/configuration and make its library available to the
+Wasp linker before building the engine.
 
-## Content
+Only the core SDK is vendored here. Optional NVIDIA projects and integrations
+that Wasp does not depend on (Blast, Flow, Omniverse extensions, and the
+Python/USD-oriented wpphysx package) are intentionally excluded.
 
-This repo contains:
-
-| Directory | Description |
-|---|---|
-| [`wpphysx/`](wpphysx/) | wpphysx — C API with Python bindings for USD physics simulation with DLPack tensor interop (`pip install wpphysx`) |
-| [`physx/`](physx/) | PhysX SDK — real-time physics simulation engine |
-| [`omni/`](omni/) | Omniverse PhysX extensions for Kit-based applications |
-
-### wpphysx
-
-| Release | Compatibility |
-|---|---|
-| [0.4](https://github.com/NVIDIA-Omniverse/PhysX/tree/wpphysx-0.4.13) | PhysX SDK 5.9.0 |
-| [0.3](https://github.com/NVIDIA-Omniverse/PhysX/tree/wpphysx-0.3.7) | PhysX SDK 5.9.0 |
-| [0.2](https://github.com/NVIDIA-Omniverse/PhysX/tree/wpphysx-0.2.9) | PhysX SDK 5.8.0 |
-
-### Omniverse PhysX Extensions and PhysX SDK
-
-| Release | Compatibility |
-|---|---|
-| [110.3 and 5.9.1](https://github.com/NVIDIA-Omniverse/PhysX/tree/110.3-omni-and-physx-5.9.1) | [IsaacSim 6.1.0](https://github.com/isaac-sim/IsaacSim/tree/v6.1.0) |
-| [110.1 and 5.9.0](https://github.com/NVIDIA-Omniverse/PhysX/tree/110.1-omni-and-physx-5.9.0) | [IsaacSim 6.0.0](https://github.com/isaac-sim/IsaacSim/tree/v6.0.0) |
-| [110.0 and 5.8.0](https://github.com/NVIDIA-Omniverse/PhysX/tree/110.0-omni-and-physx-5.8.0) | [IsaacSim 6.0.0-dev2](https://github.com/isaac-sim/IsaacSim/tree/v6.0.0-dev2) |
-| [109.0 and 5.7.0](https://github.com/NVIDIA-Omniverse/PhysX/tree/109.0-omni-and-physx-5.7.0) | [IsaacSim 6.0.0-dev](https://github.com/isaac-sim/IsaacSim/tree/v6.0.0-dev) |
-| [107.3 and 5.6.1](https://github.com/NVIDIA-Omniverse/PhysX/tree/107.3-omni-and-physx-5.6.1) | [IsaacSim 5.1.0](https://github.com/isaac-sim/IsaacSim/tree/v5.1.0) |
-
-Additional simulation libraries:
-
-| Directory | Description |
-|---|---|
-| [`blast/`](blast/) | Blast SDK — destruction and fracture simulation |
-| [`flow/`](flow/) | Flow SDK — fluid and fire simulation |
-
-## Support
-
-* Please use GitHub [Discussions](https://github.com/NVIDIA-Omniverse/PhysX/discussions/) for questions and comments.
-* GitHub [Issues](https://github.com/NVIDIA-Omniverse/PhysX/issues) should only be used for bug reports or documentation issues.
-* You can also ask questions in the NVIDIA Omniverse #physics [Discord Channel](https://discord.com/invite/XWQNJDNuaC).
+For upstream build instructions and SDK details, see
+[`physx/README.md`](physx/README.md) and the files under `physx/buildtools/`.
