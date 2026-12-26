@@ -13,20 +13,11 @@ project "ImGui"
 	}
 
 	includedirs {
-		-- Dependencies
 		dependdir .. "freetype/include",
 		dependdir .. "SDL3/include",
 		dependdir .. "Vulkan-Headers/include",
-
-		-- Current Project
 		"include"
 	}
-
-filter { "system:windows" }
-	includedirs { premakedir .. "SDL3/windows" }
-filter { "system:linux" }
-	includedirs { premakedir .. "SDL3/linux" }
-filter {}
 
 	defines { "IMGUI_ENABLE_FREETYPE" }
 
