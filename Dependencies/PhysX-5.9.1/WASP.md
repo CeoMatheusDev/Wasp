@@ -1,21 +1,38 @@
-# PhysX SDK vendored by Wasp
+# NVIDIA PhysX SDK
 
-This directory contains the NVIDIA PhysX 5.9.1 SDK source used by Wasp's
-`WpPhysics` module.
+> Wasp integration notes for the vendored NVIDIA PhysX SDK source tree.
 
-The upstream SDK files are stored directly in this directory. Wasp consumes
-public headers from:
+## Package information
 
-- `Dependencies/PhysX-5.9.1/include`
-- `Dependencies/PhysX-5.9.1/source/common/include`
+| Field | Value |
+| --- | --- |
+| Version | `5.9.1` |
+| Upstream | [https://github.com/NVIDIA-Omniverse/PhysX](https://github.com/NVIDIA-Omniverse/PhysX) |
+| Local directory | `Dependencies/PhysX-5.9.1/` |
 
-The `WpPhysics` Premake project links against the separately built PhysX
-library. Build the SDK for the target platform/configuration and make its
-library available to the Wasp linker before building the engine.
+## Purpose
 
-Only the core SDK is vendored here. Optional NVIDIA projects and integrations
-that Wasp does not depend on (Blast, Flow, Omniverse extensions, and the
-Python/USD-oriented wpphysx package) are intentionally excluded.
+Multi-platform physics SDK used by the `WpPhysics` module for simulation and collision functionality.
 
-See the upstream `README.md`, `CHANGELOG.md`, and `buildtools/` for SDK
-documentation and build instructions.
+## Integration with Wasp
+
+The complete core SDK source is vendored directly in this directory. Wasp consumes public headers from `include/` and `source/common/include/`; the PhysX libraries are built separately and linked by `WpPhysics`.
+
+## Integration guidelines
+
+- Build the SDK for the same target platform, architecture, compiler toolchain, and configuration used by Wasp.
+- Make the resulting PhysX libraries available to the linker before building the engine.
+- The SDK's project-generation scripts may download binary packages through NVIDIA Packman; review platform documentation before invoking them.
+- Optional Blast, Flow, Omniverse extensions, and `wpphysx` integrations are intentionally excluded from this vendored copy.
+
+## Upstream documentation
+
+Use the upstream `README.md`, `CHANGELOG.md`, `documentation/`, and `buildtools/` for SDK-specific build and API guidance. This document records Wasp-specific integration context; upstream documentation remains authoritative for the library API and its full build system.
+
+## Licensing
+
+The dependency is distributed under its upstream license. Preserve all upstream copyright notices, license texts, and third-party notices when modifying or redistributing this directory. Review the license files included in this directory before distribution; the Wasp project license does not replace third-party terms.
+
+---
+
+*Maintained as part of the Wasp repository. Update this document whenever the vendored version, build model, or engine integration changes.*
