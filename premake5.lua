@@ -51,7 +51,7 @@ group "Dependencies"
 	include "Dependencies/tracy-0.11.1"
 	include "Dependencies/lua-5.4.7"
 	include "Dependencies/freetype-2.14.3"
-	include "Dependencies/sol-3.5.0oud"
+	include "Dependencies/soloud-2020.02"
 	include "Dependencies/assimp-6.0.4"
 group ""
 
