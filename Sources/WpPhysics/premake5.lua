@@ -16,8 +16,8 @@ project "WpPhysics"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "PhysX-5.9.1/physx/include",
-		dependdir .. "PhysX-5.9.1/physx/source/common/include",
+		dependdir .. "PhysX-5.9.1/include",
+		dependdir .. "PhysX-5.9.1/source/common/include",
 
 		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpDebug/include",

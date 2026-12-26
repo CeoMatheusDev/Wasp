@@ -1,26 +1,41 @@
-# PhysX SDK
+# NVIDIA PhysX SDK 5
 
-This directory contains the NVIDIA PhysX SDK source used by Wasp's `WpPhysics`
-module.
+Copyright (c) 2008-2026 NVIDIA Corporation & Affiliates. All rights reserved.
 
-## Layout
+PhysX is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+The complete license is prwpided in `LICENSE.md`.
 
-- `physx/` — core PhysX SDK, including public headers, runtime source,
-  build tools, snippets, and documentation.
-- `LICENSE.md` — upstream NVIDIA license for the vendored SDK.
+## Introduction
 
-Wasp currently consumes headers from:
+Welcome to the NVIDIA PhysX SDK source code repository.
 
-- `Dependencies/PhysX/physx/include`
-- `Dependencies/PhysX/physx/source/common/include`
+The NVIDIA PhysX SDK is a scalable multi-platform physics solution for CPUs and GPUs.  See [PhysX SDK on developer.nvidia.com](https://developer.nvidia.com/physx-sdk).
 
-The `WpPhysics` Premake project links against the PhysX library. Build the SDK
-for the target platform/configuration and make its library available to the
-Wasp linker before building the engine.
+The [Release Notes](./CHANGELOG.md) contain updates pertaining to the latest version.
 
-Only the core SDK is vendored here. Optional NVIDIA projects and integrations
-that Wasp does not depend on (Blast, Flow, Omniverse extensions, and the
-Python/USD-oriented wpphysx package) are intentionally excluded.
+## User Guide and API Documentation
 
-For upstream build instructions and SDK details, see
-[`physx/README.md`](physx/README.md) and the files under `physx/buildtools/`.
+The user guide and API documentation are available on [GitHub Pages](https://nvidia-omniverse.github.io/PhysX/physx/index.html). Please create an [Issue](https://github.com/NVIDIA-Omniverse/PhysX/issues/) if you find a documentation issue.
+
+## Quick Start Instructions
+
+Platform specific environment and build information can be found in [documentation/platformreadme](./documentation/platformreadme).
+
+To begin, clone this repository onto your local drive.  Then change directory to physx/, run ./generate_projects.[bat|sh] and follow on-screen prompts.  This will let you select a platform specific solution to build.  You can then build from the generated solution/make file in the platform- and configuration-specific folders in the ``compiler`` folder.
+
+Note that the PhysX distribution downloads binary content, such as the PhysX GPU binaries, from Amazon CloudFront on demand, using the packman package manager.
+
+## Acknowledgements
+
+This depot references packages of third party open source software copyright their respective owners.
+For copyright details, please refer to the license files included in the packages.
+
+| Software                  | Copyright Holder                                                                    | Package                          |
+|---------------------------|-------------------------------------------------------------------------------------|----------------------------------|
+| CMake                     | Kitware, Inc. and Contributors                                                      | cmake                            |
+| LLVM                      | University of Illinois at Urbana-Champaign                                          | clang-physxmetadata              |
+| Visual Studio Locator     | Microsoft Corporation                                                               | VsWhere                          |
+| Freeglut                  | Pawel W. Olszta                                                                     | freeglut-windows                 |
+| Mesa 3-D graphics library | Brian Paul                                                                          | OpenGL                           |
+| RapidJSON                 | THL A29 Limited, a Tencent company, and Milo Yip<br>Alexander Chemeris (msinttypes) | rapidjson                        |
+| OpenGL Ext Wrangler Lib   | Nigel Stewart, Milan Ikits, Marcelo E. Magallon, Lev Pwpalahev                      | [SDK_ROOT]/snippets/graphics     |
