@@ -6,20 +6,20 @@ All vendored SDKs and libraries are resolved from the repository-local `Dependen
 
 | Directory | Purpose | Integration |
 | --- | --- | --- |
-| `ImGui/` | Editor UI | Premake static library |
-| `PhysX/` | Rigid-body physics and character controllers | Vendored SDK source; built separately |
-| `SDL3/` | Windowing, input, and Vulkan surface integration | Vendored SDK source; built separately |
-| `Vulkan-Headers/` | Vulkan API headers and registry | Header-only include path |
-| `Vulkan-Loader/` | Vulkan loader | Vendored source; built separately or supplied by the system |
-| `glslang/` | GLSL to SPIR-V compilation | Vendored source; built separately |
-| `assimp/` | 3D model import | Premake static library |
-| `freetype/` | Font rasterization | Premake static library |
-| `lua/` | Lua scripting runtime | Premake static library |
-| `sol/` | sol2 Lua/C++ bindings | Header-only integration |
-| `soloud/` | Audio playback and mixing | Premake static library |
-| `stb_image/` | Image decoding | Header-only integration |
-| `tinyxml2/` | XML parsing and serialization | Premake static library |
-| `tracy/` | Profiling and memory instrumentation | Premake static library |
+| `ImGui-1.92.7/` | Editor UI | Premake static library |
+| `PhysX-5.9.1/` | Rigid-body physics and character controllers | Vendored SDK source; built separately |
+| `SDL3-3.2.30/` | Windowing, input, and Vulkan surface integration | Vendored SDK source; built separately |
+| `Vulkan-Headers-1.4.372/` | Vulkan API headers and registry | Header-only include path |
+| `Vulkan-Loader-1.4.372/` | Vulkan loader | Vendored source; built separately or supplied by the system |
+| `glslang-16.7.0/` | GLSL to SPIR-V compilation | Vendored source; built separately |
+| `assimp-6.0.4/` | 3D model import | Premake static library |
+| `freetype-2.14.3/` | Font rasterization | Premake static library |
+| `lua-5.4.7/` | Lua scripting runtime | Premake static library |
+| `sol-3.5.0/` | sol2 Lua/C++ bindings | Header-only integration |
+| `soloud-2020.02/` | Audio playback and mixing | Premake static library |
+| `stb_image-2.26/` | Image decoding | Header-only integration |
+| `tinyxml2-7.0.1/` | XML parsing and serialization | Premake static library |
+| `tracy-0.11.1/` | Profiling and memory instrumentation | Premake static library |
 
 ## Premake workspace
 

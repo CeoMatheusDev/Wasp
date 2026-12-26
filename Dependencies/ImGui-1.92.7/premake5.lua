@@ -13,9 +13,9 @@ project "ImGui"
 	}
 
 	includedirs {
-		dependdir .. "freetype/include",
-		dependdir .. "SDL3/include",
-		dependdir .. "Vulkan-Headers/include",
+		dependdir .. "freetype-2.14.3/include",
+		dependdir .. "SDL3-3.2.30/include",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
 		"include"
 	}
 

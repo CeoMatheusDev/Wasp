@@ -15,11 +15,11 @@ project "WpRendering"
 	}
 
 	includedirs {
-		dependdir .. "assimp/include",
-		dependdir .. "Vulkan-Headers/include",
-		dependdir .. "SDL3/include",
+		dependdir .. "assimp-6.0.4/include",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
+		dependdir .. "SDL3-3.2.30/include",
 		dependdir .. "glslang",
-		dependdir .. "stb_image/include",
+		dependdir .. "stb_image-2.26/include",
 		dependdir .. "tracy",
 		"%{wks.location}/Sources/WpWindowing/include",
 		"%{wks.location}/Sources/WpDebug/include",

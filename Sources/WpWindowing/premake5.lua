@@ -15,7 +15,7 @@ project "WpWindowing"
 	}
 
 	includedirs {
-		dependdir .. "SDL3/include",
+		dependdir .. "SDL3-3.2.30/include",
 		"%{wks.location}/Sources/WpRendering/include",
 		"%{wks.location}/Sources/WpTools/include",
 		"include"
