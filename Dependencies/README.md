@@ -8,18 +8,59 @@ This directory contains the SDKs and libraries vendored by Wasp. Each dependency
 | --- | ---: | --- | --- |
 | [Dear ImGui](ImGui-1.92.7/WASP.md) | 1.92.7 | Immediate-mode editor and tooling UI | Premake static library |
 | [NVIDIA PhysX](PhysX-5.9.1/WASP.md) | 5.9.1 | Physics simulation | Separately built SDK; linked by `WpPhysics` |
-| [SDL3](SDL3-3.2.30/WASP.md) | 3.2.30 | Windowing, input, audio devices, Vulkan surfaces | Separately built SDK |
-| [Vulkan-Headers](Vulkan-Headers-1.4.372/WASP.md) | 1.4.372 | Vulkan API headers and registry | Header-only |
-| [Vulkan-Loader](Vulkan-Loader-1.4.372/WASP.md) | 1.4.372 | Vulkan runtime dispatch | Separately built or system-provided loader |
+| [SDL3](SDL3-3.2.30/WASP.md) | 3.2.30 | Windowing, input, audio devices, Vulkan surfaces | Platform foundation; build and link before Wasp targets |
+| [Vulkan-Headers](Vulkan-Headers-1.4.372/WASP.md) | 1.4.372 | Vulkan API headers and registry | Header-only; required by the rendering backend |
+| [Vulkan-Loader](Vulkan-Loader-1.4.372/WASP.md) | 1.4.372 | Vulkan runtime dispatch | Required at runtime; separately built or system-provided |
 | [Assimp](assimp-6.0.4/WASP.md) | 6.0.4 | 3D asset import | Premake static library |
 | [FreeType](freetype-2.14.3/WASP.md) | 2.14.3 | Font loading and glyph rasterization | Premake static library |
-| [glslang](glslang-16.7.0/WASP.md) | 16.7.0 | GLSL/ESSL compilation and SPIR-V generation | Separately built component |
-| [Lua](lua-5.4.7/WASP.md) | 5.4.7 | Embedded scripting runtime | Premake static library |
-| [sol2](sol-3.5.0/WASP.md) | 3.5.0 | C++ bindings for Lua | Header-only |
+| [glslang](glslang-16.7.0/WASP.md) | 16.7.0 | GLSL/ESSL compilation and SPIR-V generation | Separately built component; Vulkan shader pipeline |
+| [Lua](lua-5.4.7/WASP.md) | 5.4.7 | Current embedded scripting runtime | Temporary current runtime; planned replacement after Vulkan/SDL3 |
+| [sol2](sol-3.5.0/WASP.md) | 3.5.0 | C++ bindings for Lua | Header-only; must match the selected Lua runtime ABI |
 | [SoLoud](soloud-2020.02/WASP.md) | 2020.02 | Audio playback and mixing | Premake static library |
 | [stb_image](stb_image-2.26/WASP.md) | 2.26 | Raster image decoding | Header-only |
 | [TinyXML-2](tinyxml2-7.0.1/WASP.md) | 7.0.1 | XML parsing and serialization | Premake static library |
 | [Tracy](tracy-0.11.1/WASP.md) | 0.11.1 | Runtime profiling and instrumentation | Premake client project |
+
+## Implementation priority
+
+Wasp's implementation work is deliberately ordered so that the platform and graphics foundation is completed before the scripting runtime migration.
+
+### Priority 1 — Vulkan and SDL3
+
+Treat Vulkan and SDL3 as one foundational milestone. SDL3 owns the desktop platform boundary (window creation, events, input, and Vulkan surface creation); Vulkan owns GPU selection, logical-device and queue setup, swapchain management, synchronization, resource lifetime, and rendering.
+
+Implementation work should proceed through these areas:
+
+1. **Platform bootstrap:** initialize SDL3, create and destroy windows, process events, handle resize/minimize/restore, and expose the SDL-required Vulkan instance extensions.
+2. **Vulkan bootstrap:** create the instance, enable validation in development builds, create SDL-backed surfaces, select a compatible physical device, and create the logical device and queues.
+3. **Presentation:** implement swapchain creation/recreation, image acquisition, presentation, and explicit synchronization with correct handling of out-of-date or suboptimal swapchains.
+4. **GPU resource layer:** define ownership and lifetime rules for buffers, images, memory allocations, views, samplers, descriptors, and shader modules.
+5. **Frame execution:** establish command-buffer recording, frame-in-flight management, barriers, and deterministic resource retirement.
+6. **Renderer integration:** connect the existing rendering abstractions and shader/material pipeline to Vulkan; validate the editor and standalone game paths.
+7. **Platform validation:** verify startup, resizing, presentation, input, shutdown, and device-loss/error paths on each supported desktop platform. Use Vulkan validation layers and GPU captures during development.
+
+Do not treat vendoring Vulkan-Headers, Vulkan-Loader, or SDL3 as completion of this milestone. The engine integration, dependency build/link configuration, runtime deployment, and validation must all work.
+
+**Exit criteria:** the editor and standalone runtime can create an SDL3 window, initialize Vulkan, render and present frames, respond correctly to window/input events, resize safely, and shut down without validation errors in the supported configurations.
+
+### Priority 2 — LuaJIT
+
+Begin the scripting runtime migration only after the Vulkan/SDL3 milestone is stable. LuaJIT is the intended sole scripting runtime; this is a replacement of the current Lua 5.4 runtime, not a dual-runtime design.
+
+The migration must include:
+
+- Pin and vendor a specific LuaJIT 2.1 upstream revision, preserving its license and upstream notices.
+- Remove the Lua 5.4 source dependency and all Lua 5.4-specific build references.
+- Configure the build consistently for each supported compiler, platform, architecture, and configuration.
+- Keep LuaJIT headers, library, compile definitions, and runtime ABI aligned across all Wasp targets.
+- Integrate sol2 against LuaJIT's supported API/ABI; do not mix Lua 5.4 headers or libraries with LuaJIT.
+- Keep JIT and FFI enabled in supported builds; do not disable them through build flags without a documented technical reason.
+- Validate garbage collection, script loading/reloading, error propagation, C++ bindings, and runtime shutdown.
+- Benchmark script execution, C++/Lua calls, allocations, and garbage-collection behavior in representative engine workloads.
+
+LuaJIT is based primarily on the Lua 5.1 API/ABI, so Lua 5.4 compatibility must not be assumed. Audit scripts and bindings for API differences as part of the migration.
+
+**Exit criteria:** Wasp builds and runs with LuaJIT as its only embedded Lua runtime; sol2 bindings and existing engine scripting features pass validation; JIT/FFI are available; and performance measurements are recorded.
 
 ## Documentation conventions
 
@@ -42,6 +83,7 @@ Upstream files such as `README.md`, `LICENSE*`, `CONTRIBUTING.md`, `CHANGELOG.md
 - Keep platform, architecture, compiler, runtime, and build-configuration settings consistent between Wasp and each SDK.
 - Validate relevant engine targets and runtime behavior after changing a dependency.
 - Preserve upstream licenses, copyright notices, and third-party attribution.
+- Follow the implementation priorities above; do not begin the LuaJIT migration ahead of the Vulkan/SDL3 foundation unless the project priorities are explicitly revised.
 
 Premake project generation only creates build projects. It does not prove that separately built SDKs or runtime components are installed, linked, or deployable. Consult each dependency's integration notes before building or packaging Wasp.
 

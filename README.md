@@ -12,21 +12,30 @@
 </p>
 
 > [!IMPORTANT]
-> WaspEngine is a community fork of [Wperload](https://github.com/Wperload-Technologies/Wperload). This fork is rebranded and its rendering/windowing stack has been migrated from OpenGL/GLFW to Vulkan/SDL3. The editor application is branded **Wasp**. Original authorship and third-party notices remain applicable; see [LICENSE](LICENSE) and the notices shipped with each dependency.
+> WaspEngine is a community fork of [Wperload](https://github.com/Wperload-Technologies/Wperload). This fork is rebranded and its rendering/windowing stack is being migrated from OpenGL/GLFW to Vulkan/SDL3. The editor application is branded **Wasp**. Original authorship and third-party notices remain applicable; see [LICENSE](LICENSE) and the notices shipped with each dependency.
 
 ## Overview
 
-WaspEngine is a modular 3D game engine written in modern C++ (C++20). It provides an editor, a standalone game runtime, Lua scripting, a component-based scene model, asset management, prefabs, physics, audio, and a physically based rendering pipeline.
+WaspEngine is a modular 3D game engine written in modern C++ (C++20). It provides an editor, a standalone game runtime, a component-based scene model, asset management, prefabs, physics, audio, and a scripting system.
 
 The project is under active development. APIs, project formats, build configuration, and platform support may change. Treat the current source tree as authoritative when documentation and implementation disagree.
+
+## Implementation priorities
+
+Development is intentionally sequenced to establish the graphics and platform foundation before changing the scripting runtime:
+
+1. **Vulkan + SDL3 first:** complete the window, event, input, Vulkan surface, device, swapchain, synchronization, resource, and rendering paths. Validate the editor and standalone runtime on the supported desktop platforms.
+2. **LuaJIT second:** after the Vulkan/SDL3 foundation is stable, replace the current Lua 5.4 runtime with LuaJIT 2.1 and integrate it consistently with sol2, the build system, and the engine's scripting layer.
+
+See the [implementation roadmap](Docs/ImplementationRoadmap.md) for scope, sequencing, and completion criteria. This is a development priority, not a claim that every listed subsystem is already complete.
 
 ## Features
 
 - C++20 SDK split into reusable libraries.
-- Vulkan rendering backend and SDL3 window/input integration.
+- Vulkan rendering and SDL3 window/input integration (active implementation priorities).
 - Physically based rendering (PBR), image-based lighting, reflection probes, shadows, and post-processing.
 - Component-based actors and hierarchical scenes.
-- Lua scripting through sol2.
+- Lua scripting through sol2 (LuaJIT migration is planned after the Vulkan/SDL3 milestone).
 - Asset database with persistent GUID metadata and dependency tracking.
 - Prefab assets with instance overrides and synchronization.
 - PhysX-based rigid-body physics and character controllers.
@@ -51,7 +60,7 @@ The project is under active development. APIs, project formats, build configurat
 | `Sources/WpGame` | Standalone game runtime |
 | `Resources` | Engine resources, shaders, and editor assets |
 | `Dependencies` | Vendored third-party source code |
-| `Docs` | Architecture and rendering documentation |
+| `Docs` | Architecture, implementation roadmap, and rendering documentation |
 
 ## Architecture
 
@@ -78,7 +87,7 @@ See [Runtime and editor systems](Docs/RuntimeSystems.md), [Rendering](Docs/Rende
 
 The project vendors third-party source code under `Dependencies/`. Major dependencies include SDL3, Vulkan-Headers, Vulkan-Loader, glslang, Assimp, NVIDIA PhysX, SoLoud, Lua, sol2, Dear ImGui, FreeType, tinyxml2, Tracy, and stb_image.
 
-See [Dependencies/README.md](Dependencies/README.md) for the source layout, provenance caveats, and update procedure. Do not update vendor snapshots independently without validating the engine's build integration and platform builds.
+The implementation order is Vulkan/SDL3 first and LuaJIT afterward; the current Lua 5.4 dependency remains in place until that later scripting migration is undertaken. See [Dependencies/README.md](Dependencies/README.md) for the source layout, provenance caveats, and update procedure. Do not update vendor snapshots independently without validating the engine's build integration and platform builds.
 
 ## Building
 
@@ -125,6 +134,7 @@ Open the generated solution in Visual Studio 2022 and select `Debug`, `Release`,
 
 ## Documentation
 
+- [Implementation roadmap](Docs/ImplementationRoadmap.md)
 - [Runtime and editor systems](Docs/RuntimeSystems.md)
 - [Rendering](Docs/Rendering.md)
 - [Third-party dependencies](Dependencies/README.md)
