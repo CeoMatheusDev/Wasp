@@ -93,7 +93,7 @@ The project currently targets x86-64 desktop systems and uses these toolchain fa
 - Git and the vendored dependencies.
 - Zenity on Linux for editor file dialogs.
 
-**Build integration status:** the current tracked tree does not contain the Premake executable invoked by the Linux generation script or several generated Premake glue projects referenced by the root workspace. A clean checkout is therefore not guaranteed to build with the entry points below. See [Dependencies/README.md](Dependencies/README.md) before attempting a clean build. This is a repository setup issue, not a missing system package.
+**Build integration status:** references to absent generated `premake/*Project` glue projects have been removed. Third-party source remains under `Dependencies/`, but SDL3, PhysX, Vulkan-Loader, and glslang still require their own build/install steps; removing generated Premake references does not produce their binaries. The Premake executable invoked by the generation scripts is also not vendored. See [Dependencies/README.md](Dependencies/README.md) for the current boundaries.
 
 ### Linux
 
