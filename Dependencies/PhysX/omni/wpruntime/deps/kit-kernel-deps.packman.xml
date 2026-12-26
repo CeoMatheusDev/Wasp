@@ -1,9 +1,0 @@
-<project toolsVersion="5.0">
-  <!-- Kit-kernel prwpides dev headers needed by wpruntime that are not in
-       the wpruntime_deps package (omni/kit, omni/ext, omni/log, etc.).
-       Only the dev/include paths are used. -->
-  <import path="../../wpexts/deps/kit-sdk-target-deps.packman.xml">
-    <filter include="kit_sdk_${config}" linkPath="../_build/target-deps/kit_sdk_${config}" />
-  </import>
-
-</project>

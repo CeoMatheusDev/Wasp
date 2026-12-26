@@ -1,9 +1,0 @@
-[project]
-name = "wpphysx-visual-rerunio-sample"
-version = "0.0.1"
-requires-python = ">=3.10"
-dependencies = [
-  "wpphysx",
-  "numpy",
-  "rerun-sdk>=0.29",
-]

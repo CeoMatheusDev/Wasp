@@ -15,30 +15,18 @@ project "WpRendering"
 	}
 
 	includedirs {
-		-- Dependencies
-		dependdir .. "assimp/include",
-		dependdir .. "Vulkan-Headers/include",
-		dependdir .. "SDL3/include",
+		dependdir .. "assimp-6.0.4/include",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
+		dependdir .. "SDL3-3.2.30/include",
 		dependdir .. "glslang",
-		premakedir .. "glslang/include",
-		dependdir .. "stb_image/include",
+		dependdir .. "stb_image-2.26/include",
 		dependdir .. "tracy",
-
-		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpWindowing/include",
 		"%{wks.location}/Sources/WpDebug/include",
 		"%{wks.location}/Sources/WpMaths/include",
 		"%{wks.location}/Sources/WpTools/include",
-
-		-- Current Project
 		"include"
 	}
-
-	filter { "system:windows" }
-		includedirs { premakedir .. "SDL3/windows" }
-	filter { "system:linux" }
-		includedirs { premakedir .. "SDL3/linux" }
-	filter {}
 
 	filter { "configurations:Debug" }
 		defines { "DEBUG", "_DEBUG" }

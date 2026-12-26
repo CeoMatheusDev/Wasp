@@ -1,7 +1,0 @@
-<project toolsVersion="6.11">
-  <!-- wpruntime_deps package: prwpides RTX/fabric plugin binaries, headers, and
-       pinned dependency versions for Carbonite, USD, Python, CUDA, etc. -->
-  <dependency name="wpruntime_deps_release" linkPath="../_build/target-deps/wpruntime_deps_release">
-    <package name="wpruntime_deps.release" version="110.1.1+production.305458.6312fa25.gl.${platform_target_abi}" />
-  </dependency>
-</project>

@@ -30,41 +30,34 @@ workspace "WaspEngine"
 		}
 	filter{}
 
-	-- Set toolset based on operating system
 	filter {"system:windows"}
 		toolset("msc")
-		buildoptions { "/FS" } -- Prevent C1041 PDB write conflicts with parallel compilation
+		buildoptions { "/FS" }
 	filter {"system:linux"}
-		toolset("clang") -- Use Clang on Linux (sol2 doesn't work well with GCC)
+		toolset("clang")
 	filter {}
 
-	-- Disable "Hot Reload": Doesn't work with Tracy.
 	editandcontinue "Off"
 
 outputdir = "%{wks.location}/Bin/"
 objoutdir = "%{wks.location}/Bin-Int/"
 dependdir = "%{wks.location}/Dependencies/"
-premakedir = "%{wks.location}/premake/"
 builddir = "%{wks.location}/Build/"
 resdir = "%{wks.location}/Resources/"
 
 group "Dependencies"
-	include "Dependencies/ImGui"
-	include "Dependencies/tinyxml2"
-	include "Dependencies/tracy"
-	include "Dependencies/lua"
-	include "Dependencies/freetype"
-	include "Dependencies/soloud"
-	include "Dependencies/assimp"
-	include "premake/SDL3"
-	include "premake/VulkanLoader"
-	include "premake/glslang"
-	include "premake/PhysX"
+	include "Dependencies/ImGui-1.92.7"
+	include "Dependencies/tinyxml2-7.0.1"
+	include "Dependencies/tracy-0.11.1"
+	include "Dependencies/lua-5.4.7"
+	include "Dependencies/freetype-2.14.3"
+	include "Dependencies/soloud-2020.02"
+	include "Dependencies/assimp-6.0.4"
 group ""
 
 group "Dependencies/Prebuilt"
-	include "Dependencies/stb_image"
-	include "Dependencies/sol"
+	include "Dependencies/stb_image-2.26"
+	include "Dependencies/sol-3.5.0"
 group ""
 
 group "WaspEngine SDK"
