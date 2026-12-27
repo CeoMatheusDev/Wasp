@@ -11,6 +11,7 @@
 #include <Windows.h>
 #include <ShlObj.h>
 #else
+#include <climits>
 #include <cstdlib>
 #include <unistd.h>
 #include <pwd.h>
@@ -275,6 +276,39 @@ std::string WpTools::Utils::SystemCalls::GetPathToAppdata()
 	struct passwd* pw = getpwuid(getuid());
 	assert(pw != nullptr && "Failed to get user home directory");
 	return std::string(pw->pw_dir) + "/.config";
+#endif
+}
+
+std::filesystem::path WpTools::Utils::SystemCalls::GetExecutablePath()
+{
+#ifdef _WIN32
+	std::wstring buffer(MAX_PATH, L'\0');
+
+	while (true)
+	{
+		const DWORD length = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
+		if (length == 0)
+			return {};
+
+		// Truncated: the buffer was too small, grow it and retry
+		if (length >= buffer.size())
+		{
+			buffer.resize(buffer.size() * 2);
+			continue;
+		}
+
+		buffer.resize(length);
+		return std::filesystem::path(buffer);
+	}
+#elif defined(__linux__)
+	char buffer[PATH_MAX] = {};
+	const ssize_t length = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
+	if (length <= 0)
+		return {};
+
+	return std::filesystem::path(std::string(buffer, static_cast<size_t>(length)));
+#else
+	return {};
 #endif
 }
 
