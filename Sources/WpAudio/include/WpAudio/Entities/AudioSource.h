@@ -12,6 +12,7 @@
 #include <WpAudio/Data/SoundHandle.h>
 #include <WpAudio/Data/SoundInstance.h>
 #include <WpAudio/Resources/Sound.h>
+#include <WpAudio/Settings/EAttenuationModel.h>
 #include <WpMaths/FVector3.h>
 #include <WpMaths/FTransform.h>
 #include <WpTools/Eventing/Event.h>
@@ -110,6 +111,19 @@ namespace WpAudio::Entities
 		void SetAttenuationThreshold(float p_distance);
 
 		/**
+		* Defines the spatial attenuation model applied beyond the attenuation threshold
+		* @param p_model
+		* @param p_factor Model-specific factor (default 1.0)
+		*/
+		void SetAttenuationModel(Settings::EAttenuationModel p_model, float p_factor = 1.0f);
+
+		/**
+		* Defines the velocity of the source in world space, used for the Doppler effect
+		* @param p_velocity
+		*/
+		void SetVelocity(const WpMaths::FVector3& p_velocity);
+
+		/**
 		* Returns the audio source volume
 		*/
 		float GetVolume() const;
@@ -138,6 +152,21 @@ namespace WpAudio::Entities
 		* Returns the audio source attenuation threshold (Minimum distance before applying sound attenuation)
 		*/
 		float GetAttenuationThreshold() const;
+
+		/**
+		* Returns the spatial attenuation model applied beyond the attenuation threshold
+		*/
+		Settings::EAttenuationModel GetAttenuationModel() const;
+
+		/**
+		* Returns the factor of the spatial attenuation model
+		*/
+		float GetAttenuationFactor() const;
+
+		/**
+		* Returns the velocity of the source in world space (Doppler effect; zero by default)
+		*/
+		const WpMaths::FVector3& GetVelocity() const;
 
 		/**
 		* Play the given sound
@@ -181,5 +210,8 @@ namespace WpAudio::Entities
 		bool m_looped = false;
 		float m_pitch = 1.0f;
 		float m_attenuationThreshold = 1.0f;
+		Settings::EAttenuationModel m_attenuationModel = Settings::EAttenuationModel::EXPONENTIAL_DISTANCE;
+		float m_attenuationFactor = 1.0f;
+		WpMaths::FVector3 m_velocity = WpMaths::FVector3::Zero;
 	};
 }

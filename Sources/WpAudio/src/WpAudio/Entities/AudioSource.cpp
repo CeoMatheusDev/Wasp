@@ -39,6 +39,7 @@ void WpAudio::Entities::AudioSource::ApplySourceSettingsToTrackedSound()
 	m_instance->SetLooped(m_looped);
 	m_instance->SetPitch(m_pitch);
 	m_instance->SetAttenuationThreshold(m_attenuationThreshold);
+	m_instance->SetAttenuationModel(m_attenuationModel, m_attenuationFactor);
 }
 
 bool WpAudio::Entities::AudioSource::HasSound() const
@@ -65,6 +66,22 @@ void WpAudio::Entities::AudioSource::SetAttenuationThreshold(float p_distance)
 	{
 		m_instance->SetAttenuationThreshold(m_attenuationThreshold);
 	}
+}
+
+void WpAudio::Entities::AudioSource::SetAttenuationModel(Settings::EAttenuationModel p_model, float p_factor)
+{
+	m_attenuationModel = p_model;
+	m_attenuationFactor = p_factor;
+
+	if (HasSound())
+	{
+		m_instance->SetAttenuationModel(m_attenuationModel, m_attenuationFactor);
+	}
+}
+
+void WpAudio::Entities::AudioSource::SetVelocity(const WpMaths::FVector3& p_velocity)
+{
+	m_velocity = p_velocity;
 }
 
 void WpAudio::Entities::AudioSource::SetVolume(float p_volume)
@@ -128,6 +145,21 @@ float WpAudio::Entities::AudioSource::GetAttenuationThreshold() const
 	return m_attenuationThreshold;
 }
 
+WpAudio::Settings::EAttenuationModel WpAudio::Entities::AudioSource::GetAttenuationModel() const
+{
+	return m_attenuationModel;
+}
+
+float WpAudio::Entities::AudioSource::GetAttenuationFactor() const
+{
+	return m_attenuationFactor;
+}
+
+const WpMaths::FVector3& WpAudio::Entities::AudioSource::GetVelocity() const
+{
+	return m_velocity;
+}
+
 float WpAudio::Entities::AudioSource::GetVolume() const
 {
 	return m_volume;
@@ -157,7 +189,7 @@ void WpAudio::Entities::AudioSource::Play(const Resources::Sound& p_sound)
 		m_instance = m_engine.Play3D(
 			p_sound,
 			m_transform->GetWorldPosition(),
-			WpMaths::FVector3::Zero, // TODO: Add support for non-zero velocity
+			m_velocity,
 			m_volume,
 			true
 		);
@@ -165,9 +197,7 @@ void WpAudio::Entities::AudioSource::Play(const Resources::Sound& p_sound)
 		if (m_instance)
 		{
 			m_instance->SetAttenuationThreshold(m_attenuationThreshold);
-			m_instance->SetAttenuationModel(
-				Settings::EAttenuationModel::EXPONENTIAL_DISTANCE // TODO: Expose attenuation model
-			);
+			m_instance->SetAttenuationModel(m_attenuationModel, m_attenuationFactor);
 
 			// Potentially expensive? But necessary so that the settings set above are applied.
 			// Otherwise some spatialized sounds may play without attenuation until the next update.
@@ -218,7 +248,7 @@ void WpAudio::Entities::AudioSource::Update()
 	{
 		m_instance->SetSpatialParameters(
 			m_transform->GetWorldPosition(),
-			WpMaths::FVector3::Zero // TODO: Add support for non-zero velocity
+			m_velocity
 		);
 	}
 }

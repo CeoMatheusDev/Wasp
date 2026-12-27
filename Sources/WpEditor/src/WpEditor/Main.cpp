@@ -47,9 +47,12 @@ namespace
 #ifdef _WIN32
 		MessageBox(0, message.c_str(), "Wasp", MB_OK | MB_ICONSTOP);
 #else
-		// Use zenity for error message on Linux
-		const std::string command = "zenity --error --title=\"Wasp\" --text=\"" + message + "\" 2>/dev/null";
-		std::system(command.c_str());
+		// Use zenity for error message on Linux (argv vector, no shell)
+		WpTools::Utils::SystemCalls::RunAndWait("zenity", {
+			"--error",
+			"--title=Wasp",
+			"--text=" + message
+		});
 #endif
 	}
 
@@ -169,7 +172,7 @@ int main(int argc, char** argv)
 	WpRendering::Utils::ResourceTracking::TrackResources();
 
 #ifndef WIN32
-	if (std::system("command -v zenity >/dev/null 2>&1") != 0) {
+	if (!WpTools::Utils::SystemCalls::CommandExists("zenity")) {
 		WPLOG_ERROR("Zenity is required to run Wasp!");
 	}
 #endif

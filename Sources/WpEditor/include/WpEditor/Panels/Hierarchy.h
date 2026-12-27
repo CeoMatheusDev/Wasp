@@ -15,6 +15,8 @@
 #include <WpUI/Widgets/Layout/Group.h>
 #include <WpUI/Widgets/Layout/TreeNode.h>
 
+#include <WpTools/Eventing/Event.h>
+
 namespace WpEditor::Panels
 {
 	class Hierarchy : public WpUI::Panels::PanelWindow
@@ -32,6 +34,13 @@ namespace WpEditor::Panels
 			bool p_opened,
 			const WpUI::Settings::PanelWindowSettings& p_windowSettings
 		);
+
+		/**
+		* Destructor. Unregisters every listener this panel attached to the
+		* editor/actor events, so events fired after the panel is gone can
+		* never call into a destroyed Hierarchy.
+		*/
+		~Hierarchy();
 		
 		/**
 		* Clear hierarchy nodes
@@ -84,6 +93,16 @@ namespace WpEditor::Panels
 		WpTools::Eventing::Event<WpCore::ECS::Actor&> ActorUnselectedEvent;
 
 	private:
+		// Listener IDs returned when subscribing to the editor/actor events
+		// in the constructor; removed again in the destructor.
+		WpTools::Eventing::ListenerID m_unselectedListener = 0;
+		WpTools::Eventing::ListenerID m_selectedListener = 0;
+		WpTools::Eventing::ListenerID m_sceneUnloadListener = 0;
+		WpTools::Eventing::ListenerID m_createdListener = 0;
+		WpTools::Eventing::ListenerID m_destroyedListener = 0;
+		WpTools::Eventing::ListenerID m_attachedListener = 0;
+		WpTools::Eventing::ListenerID m_detachedListener = 0;
+
 		std::unordered_map<WpCore::ECS::Actor*, WpUI::Widgets::Layout::TreeNode*> m_widgetActorLink;
 		WpUI::Internal::WidgetContainer& m_actions;
 		WpUI::Internal::WidgetContainer& m_actors;

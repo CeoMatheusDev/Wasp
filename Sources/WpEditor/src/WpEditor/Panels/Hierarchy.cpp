@@ -402,14 +402,28 @@ WpEditor::Panels::Hierarchy::Hierarchy
 
 	AddPlugin<ActorContextualMenu>(nullptr, nullptr);
 
-	// TODO: This code is unsafe, if the hierarchy gets deleted before the last actor gets deleted, this might crash
-	EDITOR_EVENT(ActorUnselectedEvent) += std::bind(&Hierarchy::UnselectActorsWidgets, this);
-	EDITOR_CONTEXT(sceneManager).SceneUnloadEvent += std::bind(&Hierarchy::Clear, this);
-	WpCore::ECS::Actor::CreatedEvent += std::bind(&Hierarchy::AddActorByInstance, this, std::placeholders::_1);
-	WpCore::ECS::Actor::DestroyedEvent += std::bind(&Hierarchy::DeleteActorByInstance, this, std::placeholders::_1);
-	EDITOR_EVENT(ActorSelectedEvent) += std::bind(&Hierarchy::SelectActorByInstance, this, std::placeholders::_1);
-	WpCore::ECS::Actor::AttachEvent += std::bind(&Hierarchy::AttachActorToParent, this, std::placeholders::_1);
-	WpCore::ECS::Actor::DettachEvent += std::bind(&Hierarchy::DetachFromParent, this, std::placeholders::_1);
+	// Subscribe to the editor/actor events and keep the listener IDs, so
+	// the destructor can unregister them. Previously the IDs were discarded,
+	// which meant a Hierarchy deleted before its actors left dangling
+	// callbacks bound to `this` (use-after-free on the next event).
+	m_unselectedListener = EDITOR_EVENT(ActorUnselectedEvent).AddListener(std::bind(&Hierarchy::UnselectActorsWidgets, this));
+	m_sceneUnloadListener = EDITOR_CONTEXT(sceneManager).SceneUnloadEvent.AddListener(std::bind(&Hierarchy::Clear, this));
+	m_createdListener = WpCore::ECS::Actor::CreatedEvent.AddListener(std::bind(&Hierarchy::AddActorByInstance, this, std::placeholders::_1));
+	m_destroyedListener = WpCore::ECS::Actor::DestroyedEvent.AddListener(std::bind(&Hierarchy::DeleteActorByInstance, this, std::placeholders::_1));
+	m_selectedListener = EDITOR_EVENT(ActorSelectedEvent).AddListener(std::bind(&Hierarchy::SelectActorByInstance, this, std::placeholders::_1));
+	m_attachedListener = WpCore::ECS::Actor::AttachEvent.AddListener(std::bind(&Hierarchy::AttachActorToParent, this, std::placeholders::_1));
+	m_detachedListener = WpCore::ECS::Actor::DettachEvent.AddListener(std::bind(&Hierarchy::DetachFromParent, this, std::placeholders::_1));
+}
+
+WpEditor::Panels::Hierarchy::~Hierarchy()
+{
+	EDITOR_EVENT(ActorUnselectedEvent).RemoveListener(m_unselectedListener);
+	EDITOR_EVENT(ActorSelectedEvent).RemoveListener(m_selectedListener);
+	EDITOR_CONTEXT(sceneManager).SceneUnloadEvent.RemoveListener(m_sceneUnloadListener);
+	WpCore::ECS::Actor::CreatedEvent.RemoveListener(m_createdListener);
+	WpCore::ECS::Actor::DestroyedEvent.RemoveListener(m_destroyedListener);
+	WpCore::ECS::Actor::AttachEvent.RemoveListener(m_attachedListener);
+	WpCore::ECS::Actor::DettachEvent.RemoveListener(m_detachedListener);
 }
 
 void WpEditor::Panels::Hierarchy::Clear()
