@@ -9,6 +9,7 @@
 #include <cstring>
 #include <format>
 #include <set>
+#include <stdexcept>
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_vulkan.h>
@@ -23,6 +24,7 @@
 #include <WpRendering/Graphics/ShaderProgram.h>
 #include <WpRendering/Utils/Conversions.h>
 #include <WpRendering/Utils/Profiling.h>
+#include <WpRendering/Utils/VulkanResult.h>
 
 namespace
 {
@@ -66,17 +68,33 @@ WpRendering::Context::Driver::Driver(const WpRendering::Settings::DriverSettings
 	m_defaultPipelineState(p_driverSettings.defaultPipelineState.value_or(Data::PipelineState{})),
 	m_pipelineState(m_defaultPipelineState)
 {
-	WPASSERT(m_window != nullptr, "WpRendering::Context::Driver requires a window (DriverSettings::window)");
+	if (m_window == nullptr)
+		throw std::invalid_argument("WpRendering::Context::Driver requires a window (DriverSettings::window)");
 
 	s_instance = this;
 
-	CreateInstance(p_driverSettings);
-	PickPhysicalDevice();
-	CreateLogicalDevice();
-	CreateSwapchain();
-	CreateCommandRecorders();
-	CreateDescriptorPools();
-	CreateGlobalDescriptorSets();
+	/* Every step depends on the previous one: continuing after a failure
+	 * would leave the driver holding invalid handles, which used to surface
+	 * later as a crash (or, in Release, as silent misbehaviour). Each step
+	 * logs the failing Vulkan call; the exception reaches the application
+	 * entry point, which reports it to the user. */
+	const bool initialized =
+		CreateInstance(p_driverSettings) &&
+		PickPhysicalDevice() &&
+		CreateLogicalDevice() &&
+		CreateSwapchain() &&
+		CreateCommandRecorders() &&
+		CreateDescriptorPools() &&
+		CreateGlobalDescriptorSets();
+
+	if (!initialized)
+	{
+		/* The destructor is not called when the constructor throws: clear the
+		 * singleton so no dangling instance is reachable while the exception
+		 * unwinds (the partially created Vulkan objects die with the process). */
+		s_instance = nullptr;
+		throw std::runtime_error("Vulkan initialization failed (see the log for details)");
+	}
 
 	{
 		VkPhysicalDeviceProperties props{};
@@ -179,7 +197,7 @@ WpRendering::Context::Driver* WpRendering::Context::Driver::GetInstance()
 	return s_instance;
 }
 
-void WpRendering::Context::Driver::CreateInstance(const Settings::DriverSettings& p_settings)
+bool WpRendering::Context::Driver::CreateInstance(const Settings::DriverSettings& p_settings)
 {
 	VkApplicationInfo appInfo{};
 	appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
@@ -234,11 +252,15 @@ void WpRendering::Context::Driver::CreateInstance(const Settings::DriverSettings
 		createInfo.pNext = &debugInfo;
 
 	const VkResult result = vkCreateInstance(&createInfo, nullptr, &m_instance);
-	WPASSERT(result == VK_SUCCESS, std::format("Failed to create Vulkan instance ({})", static_cast<int>(result)));
+	if (!Utils::VulkanResult::Check(result, "vkCreateInstance"))
+		return false;
 
 	// Surface
 	if (!SDL_Vulkan_CreateSurface(m_window->GetSdlWindow(), m_instance, nullptr, &m_surface))
-		WPASSERT(false, "Failed to create Vulkan surface from SDL window");
+	{
+		WPLOG_ERROR("Failed to create the Vulkan surface from the SDL window.");
+		return false;
+	}
 
 	if (!layers.empty())
 	{
@@ -250,13 +272,19 @@ void WpRendering::Context::Driver::CreateInstance(const Settings::DriverSettings
 				WPLOG_WARNING("Failed to create Vulkan debug messenger");
 		}
 	}
+
+	return true;
 }
 
-void WpRendering::Context::Driver::PickPhysicalDevice()
+bool WpRendering::Context::Driver::PickPhysicalDevice()
 {
 	uint32_t deviceCount = 0;
 	vkEnumeratePhysicalDevices(m_instance, &deviceCount, nullptr);
-	WPASSERT(deviceCount > 0, "No Vulkan-capable physical device found");
+	if (deviceCount == 0)
+	{
+		WPLOG_ERROR("No Vulkan-capable physical device found.");
+		return false;
+	}
 
 	std::vector<VkPhysicalDevice> devices(deviceCount);
 	vkEnumeratePhysicalDevices(m_instance, &deviceCount, devices.data());
@@ -314,11 +342,17 @@ void WpRendering::Context::Driver::PickPhysicalDevice()
 		}
 	}
 
-	WPASSERT(best != VK_NULL_HANDLE, "No suitable Vulkan physical device (graphics + present + swapchain) found");
+	if (best == VK_NULL_HANDLE)
+	{
+		WPLOG_ERROR("No suitable Vulkan physical device (graphics + present + swapchain) found.");
+		return false;
+	}
+
 	m_physicalDevice = best;
+	return true;
 }
 
-void WpRendering::Context::Driver::CreateLogicalDevice()
+bool WpRendering::Context::Driver::CreateLogicalDevice()
 {
 	uint32_t queueCount = 0;
 	vkGetPhysicalDeviceQueueFamilyProperties(m_physicalDevice, &queueCount, nullptr);
@@ -338,7 +372,11 @@ void WpRendering::Context::Driver::CreateLogicalDevice()
 			break;
 		}
 	}
-	WPASSERT(chosenFamily != UINT32_MAX, "No graphics+present queue family found");
+	if (chosenFamily == UINT32_MAX)
+	{
+		WPLOG_ERROR("No Vulkan queue family supports both graphics and presentation.");
+		return false;
+	}
 	m_queueFamily = chosenFamily;
 
 	const float priority = 1.0f;
@@ -388,12 +426,14 @@ void WpRendering::Context::Driver::CreateLogicalDevice()
 	deviceInfo.pEnabledFeatures = &features;
 
 	const VkResult result = vkCreateDevice(m_physicalDevice, &deviceInfo, nullptr, &m_device);
-	WPASSERT(result == VK_SUCCESS, std::format("Failed to create Vulkan logical device ({})", static_cast<int>(result)));
+	if (!Utils::VulkanResult::Check(result, "vkCreateDevice"))
+		return false;
 
 	vkGetDeviceQueue(m_device, m_queueFamily, 0, &m_queue);
+	return true;
 }
 
-void WpRendering::Context::Driver::CreateSwapchain()
+bool WpRendering::Context::Driver::CreateSwapchain()
 {
 	VkSurfaceCapabilitiesKHR capabilities{};
 	vkGetPhysicalDeviceSurfaceCapabilitiesKHR(m_physicalDevice, m_surface, &capabilities);
@@ -470,12 +510,18 @@ void WpRendering::Context::Driver::CreateSwapchain()
 	swapInfo.oldSwapchain = VK_NULL_HANDLE;
 
 	const VkResult result = vkCreateSwapchainKHR(m_device, &swapInfo, nullptr, &m_swapchain);
-	WPASSERT(result == VK_SUCCESS, std::format("Failed to create Vulkan swapchain ({})", static_cast<int>(result)));
+	if (!Utils::VulkanResult::Check(result, "vkCreateSwapchainKHR"))
+		return false;
 
 	uint32_t actualCount = 0;
 	vkGetSwapchainImagesKHR(m_device, m_swapchain, &actualCount, nullptr);
 	m_swapchainImages.resize(actualCount);
-	vkGetSwapchainImagesKHR(m_device, m_swapchain, &actualCount, m_swapchainImages.data());
+	if (!Utils::VulkanResult::Check(
+		vkGetSwapchainImagesKHR(m_device, m_swapchain, &actualCount, m_swapchainImages.data()),
+		"vkGetSwapchainImagesKHR"))
+	{
+		return false;
+	}
 
 	m_swapchainImageViews.resize(actualCount);
 	for (uint32_t i = 0; i < actualCount; ++i)
@@ -490,8 +536,13 @@ void WpRendering::Context::Driver::CreateSwapchain()
 		viewInfo.subresourceRange.levelCount = 1;
 		viewInfo.subresourceRange.baseArrayLayer = 0;
 		viewInfo.subresourceRange.layerCount = 1;
-		const VkResult vr = vkCreateImageView(m_device, &viewInfo, nullptr, &m_swapchainImageViews[i]);
-		WPASSERT(vr == VK_SUCCESS, "Failed to create swapchain image view");
+		if (!Utils::VulkanResult::Check(
+			vkCreateImageView(m_device, &viewInfo, nullptr, &m_swapchainImageViews[i]),
+			"vkCreateImageView",
+			std::format("swapchain image {}", i)))
+		{
+			return false;
+		}
 	}
 
 	// Backbuffer render pass (color only)
@@ -538,8 +589,13 @@ void WpRendering::Context::Driver::CreateSwapchain()
 	rpInfo.dependencyCount = static_cast<uint32_t>(deps.size());
 	rpInfo.pDependencies = deps.data();
 
-	const VkResult rpr = vkCreateRenderPass(m_device, &rpInfo, nullptr, &m_backbufferRenderPass);
-	WPASSERT(rpr == VK_SUCCESS, "Failed to create backbuffer render pass");
+	if (!Utils::VulkanResult::Check(
+		vkCreateRenderPass(m_device, &rpInfo, nullptr, &m_backbufferRenderPass),
+		"vkCreateRenderPass",
+		"backbuffer"))
+	{
+		return false;
+	}
 
 	m_backbufferFramebuffers.clear();
 	m_backbufferFramebuffers.resize(m_swapchainImages.size(), VK_NULL_HANDLE);
@@ -553,11 +609,17 @@ void WpRendering::Context::Driver::CreateSwapchain()
 		fbInfo.width = extent.width;
 		fbInfo.height = extent.height;
 		fbInfo.layers = 1;
-		WPASSERT(vkCreateFramebuffer(m_device, &fbInfo, nullptr, &m_backbufferFramebuffers[i]) == VK_SUCCESS,
-			"Failed to create backbuffer framebuffer");
+		if (!Utils::VulkanResult::Check(
+			vkCreateFramebuffer(m_device, &fbInfo, nullptr, &m_backbufferFramebuffers[i]),
+			"vkCreateFramebuffer",
+			std::format("backbuffer {}", i)))
+		{
+			return false;
+		}
 	}
 
 	m_swapchainLayouts.assign(m_swapchainImages.size(), VK_IMAGE_LAYOUT_UNDEFINED);
+	return true;
 }
 
 void WpRendering::Context::Driver::DestroySwapchain()
@@ -598,20 +660,30 @@ void WpRendering::Context::Driver::DestroySwapchain()
 	}
 }
 
-void WpRendering::Context::Driver::CreateCommandRecorders()
+bool WpRendering::Context::Driver::CreateCommandRecorders()
 {
 	VkCommandPoolCreateInfo poolInfo{};
 	poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
 	poolInfo.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
 	poolInfo.queueFamilyIndex = m_queueFamily;
 
-	WPASSERT(vkCreateCommandPool(m_device, &poolInfo, nullptr, &m_commandPool) == VK_SUCCESS,
-		"Failed to create command pool");
+	if (!Utils::VulkanResult::Check(
+		vkCreateCommandPool(m_device, &poolInfo, nullptr, &m_commandPool),
+		"vkCreateCommandPool",
+		"frame command pool"))
+	{
+		return false;
+	}
 
 	VkCommandPoolCreateInfo oneTimeInfo = poolInfo;
 	oneTimeInfo.flags = VK_COMMAND_POOL_CREATE_TRANSIENT_BIT;
-	WPASSERT(vkCreateCommandPool(m_device, &oneTimeInfo, nullptr, &m_oneTimePool) == VK_SUCCESS,
-		"Failed to create one-time command pool");
+	if (!Utils::VulkanResult::Check(
+		vkCreateCommandPool(m_device, &oneTimeInfo, nullptr, &m_oneTimePool),
+		"vkCreateCommandPool",
+		"one-time command pool"))
+	{
+		return false;
+	}
 
 	VkCommandBufferAllocateInfo allocInfo{};
 	allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
@@ -629,18 +701,29 @@ void WpRendering::Context::Driver::CreateCommandRecorders()
 	for (uint32_t i = 0; i < kFramesInFlight; ++i)
 	{
 		auto& slot = m_frames[i];
-		WPASSERT(vkAllocateCommandBuffers(m_device, &allocInfo, &slot.commandBuffer) == VK_SUCCESS,
-			"Failed to allocate command buffer");
-		WPASSERT(vkCreateSemaphore(m_device, &semInfo, nullptr, &slot.imageAvailable) == VK_SUCCESS,
-			"Failed to create semaphore");
-		WPASSERT(vkCreateSemaphore(m_device, &semInfo, nullptr, &slot.renderFinished) == VK_SUCCESS,
-			"Failed to create semaphore");
-		WPASSERT(vkCreateFence(m_device, &fenceInfo, nullptr, &slot.fence) == VK_SUCCESS,
-			"Failed to create fence");
+		const std::string slotName = std::format("frame slot {}", i);
+
+		if (!Utils::VulkanResult::Check(
+			vkAllocateCommandBuffers(m_device, &allocInfo, &slot.commandBuffer),
+			"vkAllocateCommandBuffers", slotName) ||
+			!Utils::VulkanResult::Check(
+				vkCreateSemaphore(m_device, &semInfo, nullptr, &slot.imageAvailable),
+				"vkCreateSemaphore", slotName + " (image available)") ||
+			!Utils::VulkanResult::Check(
+				vkCreateSemaphore(m_device, &semInfo, nullptr, &slot.renderFinished),
+				"vkCreateSemaphore", slotName + " (render finished)") ||
+			!Utils::VulkanResult::Check(
+				vkCreateFence(m_device, &fenceInfo, nullptr, &slot.fence),
+				"vkCreateFence", slotName))
+		{
+			return false;
+		}
 	}
+
+	return true;
 }
 
-void WpRendering::Context::Driver::CreateDescriptorPools()
+bool WpRendering::Context::Driver::CreateDescriptorPools()
 {
 	std::array<VkDescriptorPoolSize, 6> sizes{};
 	sizes[0] = { VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 4096 };
@@ -657,11 +740,17 @@ void WpRendering::Context::Driver::CreateDescriptorPools()
 	poolInfo.poolSizeCount = static_cast<uint32_t>(sizes.size());
 	poolInfo.pPoolSizes = sizes.data();
 
-	WPASSERT(vkCreateDescriptorPool(m_device, &poolInfo, nullptr, &m_descriptorPool) == VK_SUCCESS,
-		"Failed to create descriptor pool");
+	if (!Utils::VulkanResult::Check(
+		vkCreateDescriptorPool(m_device, &poolInfo, nullptr, &m_descriptorPool),
+		"vkCreateDescriptorPool"))
+	{
+		return false;
+	}
+
+	return true;
 }
 
-void WpRendering::Context::Driver::CreateGlobalDescriptorSets()
+bool WpRendering::Context::Driver::CreateGlobalDescriptorSets()
 {
 	std::array<VkDescriptorSetLayoutBinding, 4> bindings{};
 	bindings[0] = { kGlobalBindingEngineUBO, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, 1, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, nullptr };
@@ -674,8 +763,13 @@ void WpRendering::Context::Driver::CreateGlobalDescriptorSets()
 	layoutInfo.bindingCount = static_cast<uint32_t>(bindings.size());
 	layoutInfo.pBindings = bindings.data();
 
-	WPASSERT(vkCreateDescriptorSetLayout(m_device, &layoutInfo, nullptr, &m_globalSetLayout) == VK_SUCCESS,
-		"Failed to create global descriptor set layout");
+	if (!Utils::VulkanResult::Check(
+		vkCreateDescriptorSetLayout(m_device, &layoutInfo, nullptr, &m_globalSetLayout),
+		"vkCreateDescriptorSetLayout",
+		"global set layout"))
+	{
+		return false;
+	}
 
 	VkDescriptorSetAllocateInfo allocInfo{};
 	allocInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO;
@@ -685,9 +779,16 @@ void WpRendering::Context::Driver::CreateGlobalDescriptorSets()
 
 	for (uint32_t i = 0; i < kFramesInFlight; ++i)
 	{
-		WPASSERT(vkAllocateDescriptorSets(m_device, &allocInfo, &m_globalDescriptorSets[i]) == VK_SUCCESS,
-			"Failed to allocate global descriptor set");
+		if (!Utils::VulkanResult::Check(
+			vkAllocateDescriptorSets(m_device, &allocInfo, &m_globalDescriptorSets[i]),
+			"vkAllocateDescriptorSets",
+			std::format("global set {}", i)))
+		{
+			return false;
+		}
 	}
+
+	return true;
 }
 
 void WpRendering::Context::Driver::DestroyPipelines()
@@ -742,7 +843,13 @@ void WpRendering::Context::Driver::RecreateSwapchainIfNeeded()
 
 	vkDeviceWaitIdle(m_device);
 	DestroySwapchain();
-	CreateSwapchain();
+	if (!CreateSwapchain())
+	{
+		/* Leave the driver in a clean state (the failure is already logged):
+		 * BeginFrameIfNeeded() retries the creation on the next tick instead
+		 * of recording into an incomplete swapchain. */
+		DestroySwapchain();
+	}
 }
 
 bool WpRendering::Context::Driver::BeginFrameIfNeeded()
@@ -750,8 +857,27 @@ bool WpRendering::Context::Driver::BeginFrameIfNeeded()
 	if (m_frameRecording)
 		return true;
 
-	if (m_device == VK_NULL_HANDLE || m_swapchain == VK_NULL_HANDLE)
+	if (m_gpuFailure)
 		return false;
+
+	if (m_device == VK_NULL_HANDLE)
+		return false;
+
+	/* (Re)build a missing swapchain (first frame, or a previous resize that
+	 * could not be applied): the attempt is retried on the next tick instead
+	 * of using an invalid swapchain. */
+	if (m_swapchain == VK_NULL_HANDLE)
+	{
+		const auto [width, height] = m_window ? m_window->GetFramebufferSize() : std::pair<uint16_t, uint16_t>{ 0, 0 };
+		if (width == 0 || height == 0)
+			return false; // Minimized: nothing to present into yet
+
+		if (!CreateSwapchain())
+		{
+			DestroySwapchain();
+			return false;
+		}
+	}
 
 	RecreateSwapchainIfNeeded();
 
@@ -833,14 +959,14 @@ VkCommandBuffer WpRendering::Context::Driver::GetCommandBuffer()
 	return m_frames[m_currentFrame].commandBuffer;
 }
 
-VkCommandBuffer WpRendering::Context::Driver::GetRecordCommandBuffer(bool& p_isFrameBuffer)
+VkCommandBuffer WpRendering::Context::Driver::GetRecordCommandBuffer(bool& p_isRecordingFrame)
 {
 	if (m_frameRecording)
 	{
-		p_isFrameBuffer = true;
+		p_isRecordingFrame = true;
 		return m_frames[m_currentFrame].commandBuffer;
 	}
-	p_isFrameBuffer = false;
+	p_isRecordingFrame = false;
 	return VK_NULL_HANDLE;
 }
 
@@ -898,7 +1024,8 @@ void WpRendering::Context::Driver::SubmitAndWait()
 	auto& slot = m_frames[m_currentFrame];
 	const VkCommandBuffer cmd = slot.commandBuffer;
 
-	WPASSERT(vkEndCommandBuffer(cmd) == VK_SUCCESS, "Failed to end command buffer (early submit)");
+	if (!Utils::VulkanResult::Check(vkEndCommandBuffer(cmd), "vkEndCommandBuffer", "early submit"))
+		return;
 
 	VkSubmitInfo submitInfo{};
 	submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
@@ -916,10 +1043,11 @@ void WpRendering::Context::Driver::SubmitAndWait()
 	VkFenceCreateInfo fenceInfo{};
 	fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
 	VkFence fence = VK_NULL_HANDLE;
-	vkCreateFence(m_device, &fenceInfo, nullptr, &fence);
+	if (!Utils::VulkanResult::Check(vkCreateFence(m_device, &fenceInfo, nullptr, &fence), "vkCreateFence", "early submit"))
+		return;
 
-	if (vkQueueSubmit(m_queue, 1, &submitInfo, fence) == VK_SUCCESS)
-		vkWaitForFences(m_device, 1, &fence, VK_TRUE, UINT64_MAX);
+	if (Utils::VulkanResult::Check(vkQueueSubmit(m_queue, 1, &submitInfo, fence), "vkQueueSubmit", "early submit"))
+		Utils::VulkanResult::Check(vkWaitForFences(m_device, 1, &fence, VK_TRUE, UINT64_MAX), "vkWaitForFences", "early submit");
 	vkDestroyFence(m_device, fence, nullptr);
 
 	m_frameSubmitted = true;
@@ -960,7 +1088,22 @@ void WpRendering::Context::Driver::OnFrameCompleted()
 		SetSwapchainTrackedLayout(VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
 	}
 
-	WPASSERT(vkEndCommandBuffer(cmd) == VK_SUCCESS, "Failed to end frame command buffer");
+	if (!Utils::VulkanResult::Check(vkEndCommandBuffer(cmd), "vkEndCommandBuffer", "frame"))
+	{
+		/* The frame cannot be submitted: drop it and let the next tick reset
+		 * the command buffer. The fence was not reset yet, so the next frame
+		 * can still wait on it safely. */
+		m_frameRecording = false;
+		m_frameSubmitted = false;
+		m_activeProgram = nullptr;
+		m_activeMaterialSet = VK_NULL_HANDLE;
+		m_renderTarget = nullptr;
+		m_currentRenderPass = VK_NULL_HANDLE;
+		m_boundPipeline = VK_NULL_HANDLE;
+		m_clearColor = m_clearDepth = m_clearStencil = false;
+		m_currentFrame = (m_currentFrame + 1) % kFramesInFlight;
+		return;
+	}
 
 	vkResetFences(m_device, 1, &slot.fence);
 
@@ -980,7 +1123,22 @@ void WpRendering::Context::Driver::OnFrameCompleted()
 	}
 
 	const VkResult submitResult = vkQueueSubmit(m_queue, 1, &submitInfo, slot.fence);
-	WPASSERT(submitResult == VK_SUCCESS, std::format("vkQueueSubmit failed ({})", static_cast<int>(submitResult)));
+	if (!Utils::VulkanResult::Check(submitResult, "vkQueueSubmit"))
+	{
+		/* Presenting would wait forever on a semaphore that was never
+		 * signalled, and the slot fence is now unsignalled: stop recording
+		 * frames instead of blocking or using invalid state. */
+		m_gpuFailure = true;
+		m_frameRecording = false;
+		m_frameSubmitted = false;
+		m_activeProgram = nullptr;
+		m_activeMaterialSet = VK_NULL_HANDLE;
+		m_renderTarget = nullptr;
+		m_currentRenderPass = VK_NULL_HANDLE;
+		m_boundPipeline = VK_NULL_HANDLE;
+		m_clearColor = m_clearDepth = m_clearStencil = false;
+		return;
+	}
 
 	VkPresentInfoKHR presentInfo{};
 	presentInfo.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
@@ -995,6 +1153,11 @@ void WpRendering::Context::Driver::OnFrameCompleted()
 	{
 		// Recreated lazily at the next BeginFrameIfNeeded()
 		m_swapchainExtent = { 0, 0 };
+	}
+	else if (presentResult != VK_SUCCESS)
+	{
+		WPLOG_ERROR(std::format("vkQueuePresentKHR failed ({}).",
+			Utils::VulkanResult::ToString(presentResult)));
 	}
 
 	m_frameRecording = false;
@@ -1454,8 +1617,15 @@ VkRenderPass WpRendering::Context::Driver::CreateFramebufferRenderPass(VkFormat 
 	rpInfo.pDependencies = deps.data();
 
 	VkRenderPass renderPass = VK_NULL_HANDLE;
-	WPASSERT(vkCreateRenderPass(m_device, &rpInfo, nullptr, &renderPass) == VK_SUCCESS,
-		"Failed to create framebuffer render pass");
+	if (!Utils::VulkanResult::Check(
+		vkCreateRenderPass(m_device, &rpInfo, nullptr, &renderPass),
+		"vkCreateRenderPass",
+		"framebuffer"))
+	{
+		/* Do not cache an invalid render pass: callers receive
+		 * VK_NULL_HANDLE and skip the dependent work. */
+		return VK_NULL_HANDLE;
+	}
 
 	m_framebufferRenderPasses.emplace(key, renderPass);
 	return renderPass;
@@ -1577,7 +1747,12 @@ uint32_t WpRendering::Context::Driver::FindMemoryType(uint32_t p_typeFilter, VkM
 			return i;
 	}
 
-	WPASSERT(false, "Failed to find suitable memory type");
+	WPLOG_ERROR(std::format("No Vulkan memory type matches the requested properties (filter 0x{:x}, properties {})",
+		p_typeFilter, static_cast<uint32_t>(p_properties)));
+
+	/* Nothing valid to return: 0 is reported instead of leaving the caller
+	 * with an uninitialised index, but the allocation using it will fail and
+	 * be logged by the caller. */
 	return 0;
 }
 
@@ -1595,8 +1770,17 @@ void WpRendering::Context::Driver::CreateHostVisibleBuffer(
 	bufferInfo.usage = p_usage;
 	bufferInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
 
-	WPASSERT(vkCreateBuffer(m_device, &bufferInfo, nullptr, &p_buffer) == VK_SUCCESS,
-		"Failed to create Vulkan buffer");
+	p_buffer = VK_NULL_HANDLE;
+	p_memory = VK_NULL_HANDLE;
+	p_mapped = nullptr;
+
+	if (!Utils::VulkanResult::Check(
+		vkCreateBuffer(m_device, &bufferInfo, nullptr, &p_buffer),
+		"vkCreateBuffer",
+		std::format("{} bytes", p_size)))
+	{
+		return;
+	}
 
 	VkMemoryRequirements memReq{};
 	vkGetBufferMemoryRequirements(m_device, p_buffer, &memReq);
@@ -1607,11 +1791,20 @@ void WpRendering::Context::Driver::CreateHostVisibleBuffer(
 	allocInfo.memoryTypeIndex = FindMemoryType(memReq.memoryTypeBits,
 		VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
 
-	WPASSERT(vkAllocateMemory(m_device, &allocInfo, nullptr, &p_memory) == VK_SUCCESS,
-		"Failed to allocate Vulkan buffer memory");
+	if (!Utils::VulkanResult::Check(
+		vkAllocateMemory(m_device, &allocInfo, nullptr, &p_memory),
+		"vkAllocateMemory",
+		std::format("{} bytes", memReq.size)))
+	{
+		vkDestroyBuffer(m_device, p_buffer, nullptr);
+		p_buffer = VK_NULL_HANDLE;
+		return;
+	}
 
-	vkBindBufferMemory(m_device, p_buffer, p_memory, 0);
-	vkMapMemory(m_device, p_memory, 0, p_size, 0, &p_mapped);
+	Utils::VulkanResult::Check(vkBindBufferMemory(m_device, p_buffer, p_memory, 0), "vkBindBufferMemory");
+
+	if (!Utils::VulkanResult::Check(vkMapMemory(m_device, p_memory, 0, p_size, 0, &p_mapped), "vkMapMemory"))
+		p_mapped = nullptr;
 }
 
 void WpRendering::Context::Driver::UploadGlobalBuffer(
@@ -1969,9 +2162,17 @@ VkPipeline WpRendering::Context::Driver::GetOrCreatePipeline(
 	pipelineInfo.subpass = 0;
 
 	VkPipeline pipeline = VK_NULL_HANDLE;
-	const VkResult result = vkCreateGraphicsPipelines(m_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline);
-	WPASSERT(result == VK_SUCCESS,
-		std::format("Failed to create Vulkan graphics pipeline ({})", static_cast<int>(result)));
+	if (!Utils::VulkanResult::Check(
+		vkCreateGraphicsPipelines(m_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline),
+		"vkCreateGraphicsPipelines",
+		"render pass " + std::to_string(reinterpret_cast<uintptr_t>(p_renderPass))))
+	{
+		/* Remember the failure for this key so the draw is skipped without
+		 * retrying (and logging) on every frame, and return VK_NULL_HANDLE so
+		 * the caller never binds an invalid pipeline. */
+		m_pipelines.emplace(std::move(key), VK_NULL_HANDLE);
+		return VK_NULL_HANDLE;
+	}
 
 	m_pipelines.emplace(std::move(key), pipeline);
 	return pipeline;
@@ -2008,6 +2209,9 @@ void WpRendering::Context::Driver::Draw(
 	}
 
 	VkPipeline pipeline = GetOrCreatePipeline(*m_activeProgram, p_pso, *vertexArray, p_primitiveMode, m_currentRenderPass);
+	if (pipeline == VK_NULL_HANDLE)
+		return; // Pipeline creation failed (already logged)
+
 	if (pipeline != m_boundPipeline)
 	{
 		vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);

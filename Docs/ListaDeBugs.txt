@@ -1,10 +1,12 @@
 WASPENGINE - LISTA DE BUGS, ERROS, LIMITACOES E PROBLEMAS
 Data: 2026-12-27
-Branch: main
+Branch: arena/47e34709-wasp
 
 ============================================================
-1. CORRIGIDOS NESTA SESSAO
+1. CORRIGIDOS
 ============================================================
+
+--- Sessao anterior ---------------------------------------------------------
 
 1.1. Tela preta no Project Hub / editor
 - Sintoma: a janela "Wasp - Project Hub" abria, o Vulkan inicializava,
@@ -30,94 +32,154 @@ Branch: main
   em Release para static_cast<void>(condition), mantendo a avaliacao da condicao.
 - Validado em Release: o editor abre, renderiza o Project Hub e permanece estavel.
 
+--- Esta sessao -------------------------------------------------------------
+
+1.3. Abort no fechamento do editor (Debug) [era 2.1]
+- Sintoma: ao encerrar o processo no build Debug aparecia a assertiva
+  "ImGui::Shutdown(): ... Backend or app forgot to call DestroyPlatformWindows()?"
+- Causa: ImGui_ImplSDL3_InitForVulkan preenche main_viewport->PlatformHandle,
+  mas ImGui_ImplSDL3_Shutdown nao limpa esse campo. ImGui::Shutdown() (chamado
+  por ImGui::DestroyContext) afirma que todas as viewports foram liberadas e,
+  nesta versao do ImGui, DestroyContext nao chama DestroyPlatformWindows().
+- Correcao: Sources/WpUI/src/WpUI/Core/UIManager.cpp chama
+  ImGui::DestroyPlatformWindows() antes de ImGui::DestroyContext() e zera
+  PlatformHandleRaw da viewport principal (campo que o backend SDL3 tambem
+  preenche e nao limpa).
+- Validacao: os backends vendorizados foram conferidos (ImGui 1.92.7:
+  imgui_impl_sdl3.cpp nao limpa PlatformHandle em Shutdown e DestroyContext
+  nao destroi as viewports) e UIManager.cpp compila sem erros. A verificacao em
+  execucao depende de GPU e esta listada em 2.1.
+
+1.4. Falhas Vulkan silenciosas no Release [era 2.2]
+- Sintoma: muitas operacoes Vulkan eram validadas apenas com WPASSERT. Em
+  Release o macro nao aborta nem registra erro, entao chamadas criticas podiam
+  falhar e o codigo continuava com handles invalidos (crash posterior ou
+  comportamento silenciosamente incorreto).
+- Correcao:
+  * Novo helper Sources/WpRendering/include/WpRendering/Utils/VulkanResult.h
+    (+ .cpp) com VulkanResult::Check(): registra a chamada que falhou, o nome do
+    VkResult e detalhes opcionais em Debug e Release, mantem o break de Debug e
+    retorna false para o chamador tratar.
+  * Driver: criacao de instancia, surface, dispositivo fisico, fila, dispositivo
+    logico, swapchain, framebuffers, command pools/buffers, semaforos, fences,
+    descriptor pool/layout/sets e pipelines agora falham de forma explicita.
+    Falhas fatais na construcao registram o erro e lancam excecao (o entry
+    point do editor mostra a mensagem em vez de sair em silencio).
+    * Falhas em tempo de execucao: a recriacao da swapchain e registrada e
+    repetida no frame seguinte (sem gravar em swapchain incompleta);
+    vkQueueSubmit com falha ativa o flag m_gpuFailure, que interrompe a
+    gravacao de frames em vez de esperar por uma fence que nunca sera
+    sinalizada; render pass e pipeline invalidos nao sao cacheados e o
+    draw/pass dependente e ignorado.
+  * Texture, Renderbuffer e ShaderProgram registram a falha, liberam o que foi
+    criado e permanecem invalidos (IsValid() == false), de modo que o bind/draw
+    e ignorado.
+  * WPASSERT ficou restrito a pre-condicoes de logica.
+- Documentado em Docs/Rendering.md ("Vulkan error handling").
+- Validacao: compilacao de sintaxe (g++-12 -fsyntax-only) dos arquivos alterados
+  com os headers vendorizados; sem GPU no ambiente desta sessao, a validacao em
+  execucao esta em 2.1.
+
+1.5. Executavel dependia do diretorio atual (CWD) [era 2.3]
+- Sintoma: UpdateWorkingDirectory(argv[0]) estava comentado. Se o executavel
+  fosse iniciado fora de Build/<config> (atalho, launcher, caminho absoluto a
+  partir da raiz do repositorio), Data/, Config/, Builder/ e Tools/ nao eram
+  encontrados e o Project Hub nao carregava a fonte.
+- Correcao:
+  * Novo WpTools::Utils::SystemCalls::GetExecutablePath() (/proc/self/exe no
+    Linux, GetModuleFileNameW no Windows), sem depender de argv[0].
+  * Sources/WpEditor/src/WpEditor/Main.cpp implementa UpdateWorkingDirectory(),
+    que procura a pasta de recursos ("Data") a partir do diretorio do
+    executavel (ate 2 niveis acima, cobrindo Build/<config>/Wasp e
+    Bin/<config>/<projeto>). Quando nada e encontrado, mantem o CWD atual (caso
+    de depuracao com diretorio de trabalho apontando para os recursos) e, se
+    nem isso existir, apenas registra um aviso.
+- Validacao: compilacao de sintaxe de Main.cpp e SystemCalls.cpp.
+
+1.6. Pre-requisitos de build Linux incompletos na documentacao [era 2.4]
+- Sintoma: o README nao listava os pacotes de desenvolvimento X11 exigidos pelo
+  SDL3, e o build falhava em SDL_x11dyn.h (X11/extensions/Xext.h ausente).
+- Correcao: README.md ganhou a secao "Linux system packages" com os comandos
+  completos para Fedora e Debian/Ubuntu (clang, make, Vulkan, zenity, python3 e
+  libXext/libXrandr/libXi/libXcursor/libXfixes/libXScrnSaver/libXtst).
+
+1.7. Shim de clang (Zig) no PATH quebrava o link [era 3.1]
+- Sintoma: um script "clang" que executa o Zig cc injetava instrumentacao UBSan
+  nos objetos C, e o link com /usr/bin/clang++ falhava com referencias
+  indefinidas a __ubsan_handle_*.
+- Correcao: README.md ganhou a secao "Compiler shims", que explica o sintoma e
+  documenta a solucao (CC=/usr/bin/clang CXX=/usr/bin/clang++).
+
+1.8. gen_proj.sh gmake sujava arquivos rastreados [era 3.2]
+- Sintoma: executar ./gen_proj.sh gmake modificava 22 Makefiles rastreados
+  apenas por mudanca de ordenacao gerada pelo Premake (os globs sao expandidos
+  na ordem do sistema de arquivos).
+- Correcao:
+  * Novo Scripts/Linux/NormalizeMakefiles.py ordena, de forma idempotente, as
+    listas GENERATED +=/OBJECTS += e as regras de compilacao por arquivo dos
+    Makefiles gerados pelo Premake.
+  * Scripts/Linux/GenerateProjects.sh executa o normalizador apos uma geracao
+    gmake bem-sucedida (avisa e continua se python3 nao estiver disponivel).
+  * Os 13 Makefiles rastreados que estavam fora de ordem foram normalizados.
+- Validacao: o normalizador e idempotente (segunda execucao relata 0 arquivos),
+  preserva o conteudo (mesma contagem de objetos/regras, diff so de ordenacao) e
+  a geracao futura passa a produzir a mesma saida em qualquer ordem de disco.
+
+1.9. Dependencia do binario externo do Premake [era 3.3]
+- Sintoma: o README dizia que o Premake nao era vendorizado, o script usava
+  Dependencies/premake5/bin/premake5 e caia para o PATH sem informar versao.
+- Correcao: a versao minima (>= 5.0.0-beta2, vendorizada 5.0.0-beta7) esta
+  documentada no README e em Dependencies/README.md; GenerateProjects.sh e
+  GenerateProjects.bat reportam a versao requerida, aceitam PREMAKE5_BIN e
+  falham com mensagem clara quando nenhum binario utilizavel e encontrado.
+
+1.10. Wayland nativo desabilitado [era 4.1]
+- O SDL3 vendorizado desativa Wayland, KMSDRM e HIDAPI de proposito; em sessao
+  Wayland o editor depende do XWayland.
+- Correcao: limitacao documentada no README ("Known limitations > Linux display
+  server"), junto com o layout de runtime esperado pelo editor.
+
+1.11. Bug menor de API na UI [era 4.3]
+- UIManager::GetEditorLayoutAutosaveFrequency(float) ignorava o parametro.
+- Correcao: assinatura virou GetEditorLayoutAutosaveFrequency() const, coerente
+  com SetEditorLayoutAutosaveFrequency(float). Nao havia chamadores.
+
+1.12. Nomenclatura confusa no Driver [era 4.4]
+- GetRecordCommandBuffer(bool&) retornava true para "existe frame command
+  buffer em gravacao", nao para framebuffer.
+- Correcao: o parametro virou p_isRecordingFrame (declaracao, definicao e
+  chamador em UIManager::Render) e o comentario da API descreve o valor
+  retornado.
+
 ============================================================
-2. BUGS / PROBLEMAS PRIORITARIOS AINDA PENDENTES
+2. PENDENTE / FORA DO ESCOPO DESTA SESSAO
 ============================================================
 
-2.1. Abort no fechamento do editor (Debug)
-- Sintoma: ao encerrar o processo no build Debug aparece a assertiva:
-  "ImGui::Shutdown(): Assertion '(viewport->RendererUserData == __null &&
-  viewport->PlatformUserData == __null && viewport->PlatformHandle == __null)'
-  failed. Backend or app forgot to call DestroyPlatformWindows()?"
-- Detalhe: ImGui_ImplSDL3_InitForVulkan preenche main_viewport->PlatformHandle,
-  mas ImGui_ImplSDL3_Shutdown nao limpa esse campo antes de ImGui::DestroyContext().
-- Sugestao: limpar PlatformHandle/PlatformUserData da viewport principal antes
-  de destruir o contexto ImGui, ou ajustar a ordem/patch do backend ImGui.
+2.1. Validacao em execucao dos fluxos do editor [era 4.2]
+- O ambiente desta sessao nao tem GPU com Vulkan, servidor grafico nem os
+  pacotes -devel X11, e o binario do Premake vendorizado nao inicia (exige
+  glibc 2.38). Portanto nao foi possivel executar o editor.
+- Toda a correcao acima foi validada apenas por compilacao de sintaxe
+  (g++-12 -fsyntax-only) dos arquivos alterados. Falta validar, em uma maquina
+  com GPU:
+  1. abrir/fechar o Project Hub em Debug e Release (inclui o abort de 1.3 no
+     fechamento);
+  2. criar/abrir projeto pela UI;
+  3. renderizacao das views do editor, redimensionar e minimizar;
+  4. execucao do WpGame;
+  5. caminho de erro de 1.4 (ex.: forcar falha de alocacao/limite de
+     descritores e confirmar o log + mensagem, sem crash).
+- Checklist sugerido para o teste manual: iniciar o editor por atalho/caminho
+  absoluto (1.5), redimensionar a janela varias vezes (recriacao de swapchain)
+  e conferir os logs.
 
-2.2. Falhas Vulkan silenciosas no Release
-- Muitas operacoes Vulkan sao validadas apenas com WPASSERT(condicao, mensagem).
-- Em Release o WPASSERT nao aborta nem registra erro; se uma chamada critica
-  falhar, o codigo tende a continuar com handles invalidos e pode crashar depois.
-- Sugestao: usar checagem explicita com log e retorno/fallback para operacoes
-  criticas, mantendo WPASSERT apenas como diagnostico de Debug.
-
-2.3. Executavel depende do diretorio atual (CWD)
-- UpdateWorkingDirectory(argv[0]) esta comentado em Sources/WpEditor/src/WpEditor/Main.cpp.
-- O Project Hub carrega a fonte em current_path() / "Data/Editor/Fonts/...".
-- Se o executavel for iniciado fora de Build/Release (atalho, launcher, caminho
-  absoluto a partir da raiz do repositorio), os recursos em Data/ podem nao ser
-  encontrados.
-- Sugestao: resolver caminhos a partir do diretorio do executavel (ou
-  implementar/reativar UpdateWorkingDirectory corretamente).
-
-2.4. Pre-requisitos de build Linux incompletos na documentacao
-- O README nao lista os pacotes de desenvolvimento X11 exigidos pelo SDL3.
-- O build falha em SDL_x11dyn.h por falta de X11/extensions/Xext.h.
-- No Fedora 45 foram necessarios:
-  libXext-devel, libXrandr-devel, libXi-devel, libXcursor-devel,
-  libXfixes-devel, libXScrnSaver-devel, libXtst-devel.
-- Sugestao: documentar os pacotes por distro (Fedora/Ubuntu) e validar em um
-  checkout limpo.
+2.2. Pacotes Linux por distro validados apenas na documentacao
+- Os comandos de 1.6 foram escritos a partir dos pacotes necessarios
+  observados no Fedora 45; a instalacao em um checkout limpo (Fedora e
+  Ubuntu/Debian) ainda precisa ser confirmada.
 
 ============================================================
-3. BUILD / AMBIENTE / MANUTENCAO
-============================================================
-
-3.1. Shim de clang (Zig) no PATH quebra o link
-- Neste ambiente /home/matheus/.local/bin/clang e um script que executa o Zig cc.
-- O Zig injetou instrumentacao UBSan nos objetos C, e o link com /usr/bin/clang++
-  falhou com referencias indefinidas a __ubsan_handle_*.
-- Solucao usada: CC=/usr/bin/clang CXX=/usr/bin/clang++.
-- Sugestao: documentar isso ou fazer o Premake/scripts detectarem/evitarem
-  compiladores shim.
-
-3.2. gen_proj.sh gmake suja arquivos rastreados
-- Executar ./gen_proj.sh gmake modifica 22 Makefiles rastreados apenas por
-  mudanca de ordenacao gerada pelo Premake.
-- Sugestao: remover os Makefiles gerados do versionamento, ignora-los no
-  .gitignore ou garantir geracao deterministica.
-
-3.3. Dependencia do binario externo do Premake
-- O README informa que o Premake nao e vendorizado; o script usa o binario em
-  Dependencies/premake5/bin/premake5 e cai para premake5 do PATH se falhar.
-- Sugestao: alinhar documentacao/scripts e definir versao minima suportada.
-
-============================================================
-4. LIMITACOES CONHECIDAS / VALIDACAO PENDENTE
-============================================================
-
-4.1. Wayland nativo desabilitado
-- A configuracao do SDL3 desativa Wayland, KMSDRM e HIDAPI de proposito; em
-  sessao Wayland o editor depende de XWayland.
-- Sugestao: documentar claramente ou planejar suporte Wayland nativo.
-
-4.2. Fluxos do editor ainda nao validados
-- Foi validada apenas a abertura/renderizacao do Project Hub.
-- Ainda nao foram validados: criar/abrir projeto, renderizacao das views do
-  editor, redimensionar/minimizar, fechamento normal pela UI e execucao do WpGame.
-
-4.3. Bug menor de API na UI
-- UIManager::GetEditorLayoutAutosaveFrequency(float p_frequeny) ignora o
-  parametro e apenas retorna ImGui::GetIO().IniSavingRate.
-- Sugestao: remover o parametro ou transformar em getter/setter coerente.
-
-4.4. Nomenclatura confusa no Driver
-- GetRecordCommandBuffer(bool& p_isFrameBuffer) retorna true quando existe um
-  frame command buffer em gravacao, nao um framebuffer.
-- Sugestao: renomear para algo como p_isRecordingFrame ou refatorar a API.
-
-============================================================
-5. COMANDOS DE BUILD USADOS NESTE AMBIENTE
+3. COMANDOS DE BUILD USADOS NESTE AMBIENTE
 ============================================================
 
 # Gerar projetos (se necessario)

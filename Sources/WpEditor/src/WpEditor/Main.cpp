@@ -4,7 +4,11 @@
 * @licence: MIT
 */
 
+#include <cstdlib>
 #include <filesystem>
+#include <memory>
+#include <optional>
+#include <string>
 
 #include <WpEditor/Core/Application.h>
 #include <WpEditor/Core/ProjectHub.h>
@@ -17,14 +21,15 @@
 
 #include <WpTools/Profiling/TracyAllocators.h>
 #include <WpTools/Utils/String.h>
+#include <WpTools/Utils/SystemCalls.h>
+
+#include <WpWindowing/Context/Device.h>
 
 #include <WpDebug/Logger.h>
 
 #ifdef _WIN32
 #undef APIENTRY
 #include "Windows.h"
-#else
-#include <cstdlib>
 #endif
 
 FORCE_DEDICATED_GPU
@@ -32,56 +37,133 @@ FORCE_DEDICATED_GPU
 namespace
 {
 	/**
-	* When Wasp is launched from a project file, we should consider the executable path as
-	* the current working directory
-	* @param p_executablePath
+	* Shows a blocking error dialog (MessageBox on Windows, Zenity on Linux)
+	* @param p_errorMessage
 	*/
-	void UpdateWorkingDirectory(const std::string& p_executablePath)
+	void ShowErrorDialog(const std::string& p_errorMessage)
 	{
+		const std::string message = "Wasp requires a Vulkan 1.2-capable GPU and driver.\r\n" + p_errorMessage;
+
 #ifdef _WIN32
-		if (!IsDebuggerPresent())
+		MessageBox(0, message.c_str(), "Wasp", MB_OK | MB_ICONSTOP);
+#else
+		// Use zenity for error message on Linux
+		const std::string command = "zenity --error --title=\"Wasp\" --text=\"" + message + "\" 2>/dev/null";
+		std::system(command.c_str());
 #endif
+	}
+
+	/**
+	* Returns the folder that contains the engine resources ("Data"), searched
+	* from the given folder upwards.
+	*
+	* The editor is deployed next to its resources (Build/<config>/Wasp with
+	* Build/<config>/Data), but the executable is also produced inside
+	* Bin/<config>/<project>, from where the resources live a few levels up.
+	*
+	* @param p_startFolder Folder to start the search from
+	* @param p_maxDepth Maximum number of parent folders to inspect
+	*/
+	std::filesystem::path FindResourceRoot(const std::filesystem::path& p_startFolder, int p_maxDepth)
+	{
+		std::error_code errorCode;
+		std::filesystem::path candidate = p_startFolder;
+
+		for (int depth = 0; depth <= p_maxDepth && !candidate.empty(); ++depth)
 		{
-			std::filesystem::current_path(WpTools::Utils::PathParser::GetContainingFolder(p_executablePath));
+			if (std::filesystem::is_directory(candidate / "Data", errorCode))
+				return candidate;
+
+			candidate = candidate.parent_path();
+		}
+
+		return {};
+	}
+
+	/**
+	* When Wasp is launched, the engine resources must be resolved from the
+	* executable path instead of relying on the current working directory:
+	* shortcuts, launchers and absolute paths started from the repository root
+	* would otherwise fail to find Data/.
+	*
+	* The current directory is left untouched when no resource folder can be
+	* found next to the executable (e.g. debugging from an IDE that points the
+	* working directory at the deployed resources).
+	*/
+	void UpdateWorkingDirectory()
+	{
+		const auto executablePath = WpTools::Utils::SystemCalls::GetExecutablePath();
+		if (executablePath.empty())
+		{
+			WPLOG_WARNING("Unable to resolve the executable path; keeping the current working directory.");
+			return;
+		}
+
+		const auto resourceRoot = FindResourceRoot(executablePath.parent_path(), 2);
+		if (resourceRoot.empty())
+		{
+			std::error_code errorCode;
+			if (std::filesystem::is_directory(std::filesystem::current_path(errorCode) / "Data", errorCode))
+				return;
+
+			WPLOG_WARNING("No \"Data\" folder found next to the executable or in the current working directory.");
+			return;
+		}
+
+		std::error_code errorCode;
+		std::filesystem::current_path(resourceRoot, errorCode);
+		if (errorCode)
+		{
+			WPLOG_WARNING("Failed to set the working directory to \"" + resourceRoot.string() + "\": " + errorCode.message());
 		}
 	}
 
 	bool TryRun(const std::filesystem::path& projectPath)
 	{
-		const auto errorEvent = [](WpWindowing::Context::EDeviceError, std::string errMsg) {
-			errMsg = "Wasp requires a Vulkan 1.2-capable GPU and driver.\r\n" + errMsg;
-#ifdef _WIN32
-			MessageBox(0, errMsg.c_str(), "Wasp", MB_OK | MB_ICONSTOP);
-#else
-			// Use zenity for error message on Linux
-			std::string command = "zenity --error --title=\"Wasp\" --text=\"" + errMsg + "\" 2>/dev/null";
-			std::system(command.c_str());
-#endif
-		};
+		/* Reported by the windowing device when the platform/GPU cannot be
+		 * used (see Device::ErrorEvent) */
+		const auto errorListenerId = WpWindowing::Context::Device::ErrorEvent +=
+			[](WpWindowing::Context::EDeviceError, std::string p_errorMessage)
+			{
+				ShowErrorDialog(p_errorMessage);
+			};
 
 		std::unique_ptr<WpEditor::Core::Application> app;
 
 		try
 		{
-			auto listenerId = WpWindowing::Context::Device::ErrorEvent += errorEvent;
 			app = std::make_unique<WpEditor::Core::Application>(projectPath);
-			WpWindowing::Context::Device::ErrorEvent -= listenerId;
 		}
-		catch (...) {}
-
-		if (app)
+		catch (const std::exception& p_exception)
 		{
-			app->Run();
-			return true;
+			WpWindowing::Context::Device::ErrorEvent -= errorListenerId;
+
+			/* Driver initialization failures are fatal and already logged with
+			 * the failing Vulkan call: report them instead of exiting silently. */
+			WPLOG_ERROR(std::string("Failed to initialize the editor: ") + p_exception.what());
+			ShowErrorDialog(p_exception.what());
+			return false;
+		}
+		catch (...)
+		{
+			WpWindowing::Context::Device::ErrorEvent -= errorListenerId;
+			WPLOG_ERROR("Failed to initialize the editor: unknown error.");
+			return false;
 		}
 
-		return false;
+		WpWindowing::Context::Device::ErrorEvent -= errorListenerId;
+
+		if (!app)
+			return false;
+
+		app->Run();
+		return true;
 	}
 }
 
 int main(int argc, char** argv)
 {
-	// UpdateWorkingDirectory(argv[0]);
+	UpdateWorkingDirectory();
 
 	WpEditor::Settings::EditorSettings::Load();
 	WpRendering::Utils::ResourceTracking::TrackResources();
@@ -97,11 +179,20 @@ int main(int argc, char** argv)
 	if (argc < 2)
 	{
 		// No project file given as argument ==> Open the ProjectHub
-		WpEditor::Core::ProjectHub hub;
-
-		if (auto result = hub.Run())
+		try
 		{
-			projectPath = result->projectPath;
+			WpEditor::Core::ProjectHub hub;
+
+			if (auto result = hub.Run())
+			{
+				projectPath = result->projectPath;
+			}
+		}
+		catch (const std::exception& p_exception)
+		{
+			WPLOG_ERROR(std::string("Failed to open the Project Hub: ") + p_exception.what());
+			ShowErrorDialog(p_exception.what());
+			return EXIT_FAILURE;
 		}
 	}
 	else

@@ -45,6 +45,12 @@ Follow the style of the surrounding code when no explicit rule exists. The exist
 
 These guidelines are not permission to perform unrelated large-scale refactors. Match the local module's established patterns and keep changes reviewable.
 
+## Build tooling
+
+- Regenerate build projects with `./gen_proj.sh gmake` (Linux) or `.\gen_proj.bat vs2022` (Windows). Both require Premake 5 (`>= 5.0.0-beta2`; the vendored binary is `5.0.0-beta7`) and honour the `PREMAKE5_BIN` environment variable.
+- Do not hand-edit the Premake-generated Makefiles. On Linux the generation script runs `Scripts/Linux/NormalizeMakefiles.py`, which sorts the generated file lists and per-file rules so regenerating does not produce ordering-only diffs. Run that script before committing if the Makefiles were generated on another machine.
+- Add new source files to the tree and regenerate the projects, so the generated object lists stay in sync.
+
 ## Dependencies
 
 Third-party updates must identify the upstream project, exact tag or commit, license, local patches, and compatibility impact. Update one dependency at a time where practical, and validate all affected targets. See [Dependencies/README.md](Dependencies/README.md).

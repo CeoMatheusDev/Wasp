@@ -75,6 +75,14 @@ namespace WpTools::Utils
 		static std::string GetPathToAppdata();
 
 		/**
+		* Return the full path of the running executable, so relative
+		* resources can be located without relying on the value of argv[0] or
+		* on the current working directory.
+		* @return Empty path when the executable path cannot be determined
+		*/
+		static std::filesystem::path GetExecutablePath();
+
+		/**
 		* Execute a custom command. Returns true if the command invocation succeeded
 		* @param p_command
 		*/

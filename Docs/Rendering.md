@@ -49,6 +49,25 @@ The built-in standard material path uses an ACES-fitted tone-mapping curve when 
 
 The post-processing stack also contains effects such as auto exposure, bloom, and FXAA. Availability and defaults should be checked in the current editor/runtime implementation.
 
+## Vulkan error handling
+
+Vulkan calls that create or invoke GPU objects must not rely on `WPASSERT` alone: the macro only breaks into the debugger (Debug) or evaluates the condition and continues (Release), so a Release build would keep running with handles that were never created.
+
+Critical operations therefore verify their `VkResult` through `WpRendering::Utils::VulkanResult::Check` (`Sources/WpRendering/include/WpRendering/Utils/VulkanResult.h`), which:
+
+- logs the failing call, the `VkResult` name, and optional details in every configuration;
+- still triggers the Debug assertion so failures are caught during development;
+- returns `false`, which callers must honour by skipping the dependent work and leaving the affected handle invalid (`VK_NULL_HANDLE`), or by aborting the operation.
+
+`Context::Driver` follows these rules:
+
+- Instance, physical device, logical device, swapchain, frame synchronization, and descriptor creation are fatal during construction: the driver logs the failing call and throws, and the application entry point reports the error to the user.
+- Recoverable failures at runtime (swapchain recreation, `vkQueueSubmit`) are logged; a missing swapchain is rebuilt on the next frame, while a failed submit latches the driver's internal failure flag and stops frame recording (the slot fence can no longer be waited on safely).
+- Pipeline and render-pass creation failures are logged and return `VK_NULL_HANDLE`, so the dependent draw/pass is skipped and the invalid object is not cached.
+- Resource-level creation failures (`Texture`, `Renderbuffer`, `ShaderProgram`) log the error and leave the resource invalid, so `IsValid()` reports the failure and binding is skipped.
+
+Keep `WPASSERT` for logic preconditions (drawing outside a frame, missing descriptor, and similar programming errors).
+
 ## Validation and profiling
 
 A shader change should be checked at several levels:

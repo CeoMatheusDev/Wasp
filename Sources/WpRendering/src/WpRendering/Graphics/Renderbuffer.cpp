@@ -4,11 +4,15 @@
 * @licence: MIT
 */
 
+#include <format>
+
 #include <WpDebug/Assertion.h>
+#include <WpDebug/Logger.h>
 
 #include <WpRendering/Context/Driver.h>
 #include <WpRendering/Graphics/Renderbuffer.h>
 #include <WpRendering/Utils/Conversions.h>
+#include <WpRendering/Utils/VulkanResult.h>
 
 namespace WpRendering::Graphics
 {
@@ -48,7 +52,11 @@ namespace WpRendering::Graphics
 		m_vkFormat = Utils::ToVkFormat(p_format);
 
 		auto* driver = Context::Driver::GetInstance();
-		WPASSERT(driver != nullptr, "Graphics::Renderbuffer used without a driver");
+		if (driver == nullptr)
+		{
+			WPLOG_ERROR("Graphics::Renderbuffer allocated without a driver.");
+			return;
+		}
 		const auto device = driver->GetVkDevice();
 
 		VkImageCreateInfo imageInfo{};
@@ -64,8 +72,14 @@ namespace WpRendering::Graphics
 		imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
 		imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
 
-		WPASSERT(vkCreateImage(device, &imageInfo, nullptr, &m_image) == VK_SUCCESS,
-			"Failed to create renderbuffer image");
+		if (!Utils::VulkanResult::Check(
+			vkCreateImage(device, &imageInfo, nullptr, &m_image),
+			"vkCreateImage",
+			std::format("renderbuffer ({}x{})", p_width, p_height)))
+		{
+			// m_allocated stays false so IsValid() reports the failure
+			return;
+		}
 
 		VkMemoryRequirements memReq{};
 		vkGetImageMemoryRequirements(device, m_image, &memReq);
@@ -75,9 +89,21 @@ namespace WpRendering::Graphics
 		allocInfo.allocationSize = memReq.size;
 		allocInfo.memoryTypeIndex = driver->FindMemoryType(memReq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
-		WPASSERT(vkAllocateMemory(device, &allocInfo, nullptr, &m_memory) == VK_SUCCESS,
-			"Failed to allocate renderbuffer memory");
-		vkBindImageMemory(device, m_image, m_memory, 0);
+		if (!Utils::VulkanResult::Check(
+			vkAllocateMemory(device, &allocInfo, nullptr, &m_memory),
+			"vkAllocateMemory",
+			std::format("renderbuffer ({} bytes)", memReq.size)))
+		{
+			vkDestroyImage(device, m_image, nullptr);
+			m_image = VK_NULL_HANDLE;
+			return;
+		}
+
+		if (!Utils::VulkanResult::Check(vkBindImageMemory(device, m_image, m_memory, 0), "vkBindImageMemory",
+			"renderbuffer"))
+		{
+			return;
+		}
 
 		VkImageViewCreateInfo viewInfo{};
 		viewInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
@@ -90,8 +116,14 @@ namespace WpRendering::Graphics
 		viewInfo.subresourceRange.baseArrayLayer = 0;
 		viewInfo.subresourceRange.layerCount = 1;
 
-		WPASSERT(vkCreateImageView(device, &viewInfo, nullptr, &m_imageView) == VK_SUCCESS,
-			"Failed to create renderbuffer image view");
+		if (!Utils::VulkanResult::Check(
+			vkCreateImageView(device, &viewInfo, nullptr, &m_imageView),
+			"vkCreateImageView",
+			"renderbuffer"))
+		{
+			m_imageView = VK_NULL_HANDLE;
+			return;
+		}
 
 		m_allocated = true;
 	}

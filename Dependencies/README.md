@@ -87,6 +87,10 @@ Upstream files such as `README.md`, `LICENSE*`, `CONTRIBUTING.md`, `CHANGELOG.md
 
 Premake project generation only creates build projects. It does not prove that separately built SDKs or runtime components are installed, linked, or deployable. Consult each dependency's integration notes before building or packaging Wasp.
 
+### Premake build tool
+
+Premake is a build tool, not a linked dependency, but the project files expect **Premake 5** (`>= 5.0.0-beta2`). The repository ships binaries under `premake5/bin` (`premake5` for Linux and `premake5.exe` for Windows), currently **5.0.0-beta7**; they are convenience copies and may not run on older glibc versions. Both generation scripts accept `PREMAKE5_BIN` to point at another executable and report the required version when no usable binary is found. `./gen_proj.sh gmake` additionally normalises the generated Makefiles (`Scripts/Linux/NormalizeMakefiles.py`) so regeneration does not produce ordering-only diffs.
+
 ## License policy
 
 Each dependency remains governed by its own license and third-party notices. Wasp's project license does not supersede the licenses of vendored components. Review the license files inside each dependency before redistributing source or binaries.

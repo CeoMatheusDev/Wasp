@@ -226,13 +226,16 @@ namespace WpRendering::Context
 		void ExecuteOneTimeCommands(const std::function<void(VkCommandBuffer)>& p_recorder);
 
 		/**
-		* Returns the command buffer to record into, whether a frame is in
-		* flight or a one-time submission should be used.
+		* Returns the command buffer to record into when a frame is being
+		* recorded.
+		* @param p_isRecordingFrame Set to true when the returned buffer belongs
+		* to the frame currently being recorded (false when no frame is in
+		* flight, in which case VK_NULL_HANDLE is returned)
 		* @note When a frame command buffer is returned, the caller must not
-		* submit it; when a one-time buffer is returned, ExecuteOneTimeCommands
-		* pattern should be preferred.
+		* submit it; when no frame is in flight, ExecuteOneTimeCommands should
+		* be used instead.
 		*/
-		VkCommandBuffer GetRecordCommandBuffer(bool& p_isFrameBuffer);
+		VkCommandBuffer GetRecordCommandBuffer(bool& p_isRecordingFrame);
 
 		/**
 		* Finds a memory type index matching the given type filter and properties
@@ -335,14 +338,17 @@ namespace WpRendering::Context
 		static VkPipelineStageFlags GetDstStage(VkImageLayout p_layout);
 
 	private:
-		void CreateInstance(const Settings::DriverSettings& p_settings);
-		void PickPhysicalDevice();
-		void CreateLogicalDevice();
-		void CreateSwapchain();
+		/* Creation steps return false when a Vulkan call fails. Failures are
+		 * always logged (Debug and Release); the driver never continues with
+		 * handles that were not created. */
+		bool CreateInstance(const Settings::DriverSettings& p_settings);
+		bool PickPhysicalDevice();
+		bool CreateLogicalDevice();
+		bool CreateSwapchain();
 		void DestroySwapchain();
-		void CreateCommandRecorders();
-		void CreateDescriptorPools();
-		void CreateGlobalDescriptorSets();
+		bool CreateCommandRecorders();
+		bool CreateDescriptorPools();
+		bool CreateGlobalDescriptorSets();
 		void DestroyPipelines();
 		bool BeginFrameIfNeeded();
 		void RecreateSwapchainIfNeeded();
@@ -421,6 +427,12 @@ namespace WpRendering::Context
 		uint32_t m_swapchainImageIndex = 0;
 		bool m_frameRecording = false;
 		bool m_frameSubmitted = false;
+		/* Set when the GPU can no longer be used safely at runtime (e.g. a
+		 * failed vkQueueSubmit left a frame fence unsignalled): no further
+		 * frames are recorded instead of blocking or reusing invalid state.
+		 * Recoverable failures (e.g. a swapchain recreation) are retried
+		 * instead of latching this flag. */
+		bool m_gpuFailure = false;
 
 		VkDescriptorPool m_descriptorPool = VK_NULL_HANDLE;
 		VkDescriptorSetLayout m_globalSetLayout = VK_NULL_HANDLE;
