@@ -4,7 +4,10 @@
 * @licence: MIT
 */
 
+#include <algorithm>
 #include <filesystem>
+#include <string>
+#include <vector>
 
 #include <WpEditor/Settings/EditorSettings.h>
 #include <WpTools/Filesystem/IniFile.h>
@@ -17,6 +20,124 @@ void LoadIniEntry(WpTools::Filesystem::IniFile& iniFile, const std::string& entr
 	{
 		out = iniFile.Get<T>(entry);
 	}
+}
+
+namespace
+{
+	constexpr char kPluginNameSeparator = ';';
+
+	/**
+	* Remove the spaces surrounding a string
+	* @param p_value
+	*/
+	std::string TrimPluginName(const std::string& p_value)
+	{
+		const auto first = p_value.find_first_not_of(" \t");
+
+		if (first == std::string::npos)
+		{
+			return {};
+		}
+
+		const auto last = p_value.find_last_not_of(" \t");
+
+		return p_value.substr(first, last - first + 1);
+	}
+
+	/**
+	* Split the "enabled plugins" setting into plugin names
+	* @param p_value
+	*/
+	std::vector<std::string> SplitPluginNames(const std::string& p_value)
+	{
+		std::vector<std::string> names;
+		std::string current;
+
+		for (const char character : p_value)
+		{
+			if (character == kPluginNameSeparator)
+			{
+				const std::string name = TrimPluginName(current);
+
+				if (!name.empty())
+				{
+					names.push_back(name);
+				}
+
+				current.clear();
+				continue;
+			}
+
+			current += character;
+		}
+
+		const std::string name = TrimPluginName(current);
+
+		if (!name.empty())
+		{
+			names.push_back(name);
+		}
+
+		return names;
+	}
+}
+
+std::vector<std::string> WpEditor::Settings::EditorSettings::GetEnabledPluginNames()
+{
+	return SplitPluginNames(EnabledPlugins.Get());
+}
+
+void WpEditor::Settings::EditorSettings::SetEnabledPluginNames(const std::vector<std::string>& p_names)
+{
+	std::string value;
+
+	for (const auto& name : p_names)
+	{
+		const std::string trimmedName = TrimPluginName(name);
+
+		if (trimmedName.empty())
+		{
+			continue;
+		}
+
+		if (!value.empty())
+		{
+			value += kPluginNameSeparator;
+		}
+
+		value += trimmedName;
+	}
+
+	EnabledPlugins = value;
+}
+
+bool WpEditor::Settings::EditorSettings::IsPluginEnabledOnStartup(const std::string& p_name)
+{
+	const auto names = GetEnabledPluginNames();
+
+	return std::find(names.begin(), names.end(), p_name) != names.end();
+}
+
+void WpEditor::Settings::EditorSettings::SetPluginEnabledOnStartup(const std::string& p_name, bool p_enabled)
+{
+	if (p_name.empty())
+	{
+		return;
+	}
+
+	auto names = GetEnabledPluginNames();
+	const auto found = std::find(names.begin(), names.end(), p_name);
+
+	if (p_enabled && found == names.end())
+	{
+		names.push_back(p_name);
+	}
+	else if (!p_enabled && found != names.end())
+	{
+		names.erase(found);
+	}
+
+	SetEnabledPluginNames(names);
 }
 
 WpTools::Filesystem::IniFile GetEditorIniFile()
@@ -49,6 +170,8 @@ void WpEditor::Settings::EditorSettings::Save()
 	iniFile.Add("console_max_logs", ConsoleMaxLogs.Get());
 	iniFile.Add("code_editor_command", CodeEditorCommand.Get());
 	iniFile.Add("always_regenerate_scripting_symbols", RegenerateScriptingProjectFilesOnStartup.Get());
+	iniFile.Add("plugins_enabled", PluginsEnabled.Get());
+	iniFile.Add("enabled_plugins", EnabledPlugins.Get());
 	iniFile.Rewrite();
 }
 
@@ -71,4 +194,6 @@ void WpEditor::Settings::EditorSettings::Load()
 	LoadIniEntry<int>(iniFile, "console_max_logs", ConsoleMaxLogs);
 	LoadIniEntry<std::string>(iniFile, "code_editor_command", CodeEditorCommand);
 	LoadIniEntry<bool>(iniFile, "always_regenerate_scripting_symbols", RegenerateScriptingProjectFilesOnStartup);
+	LoadIniEntry<bool>(iniFile, "plugins_enabled", PluginsEnabled);
+	LoadIniEntry<std::string>(iniFile, "enabled_plugins", EnabledPlugins);
 }

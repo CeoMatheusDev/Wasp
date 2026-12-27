@@ -1,6 +1,6 @@
 WASPENGINE - LISTA DE BUGS, ERROS, LIMITACOES E PROBLEMAS
 Data: 2026-12-27
-Branch: arena/47e34709-wasp
+Branch: arena/3e5dbb74-wasp (plugins)
 
 ============================================================
 1. CORRIGIDOS
@@ -177,6 +177,31 @@ Branch: arena/47e34709-wasp
 - Os comandos de 1.6 foram escritos a partir dos pacotes necessarios
   observados no Fedora 45; a instalacao em um checkout limpo (Fedora e
   Ubuntu/Debian) ainda precisa ser confirmada.
+
+2.3. Sistema de plugins validado apenas por harness
+- O sistema de plugins (WpCore/Plugins + painel Plugins no editor) foi validado
+  apenas de duas formas:
+  1. compilacao de sintaxe (g++-12 -fsyntax-only) de todos os arquivos novos e
+     alterados;
+  2. harness fora do repositorio (mesmo codigo de
+     Sources/WpCore/src/WpCore/Plugins/PluginManager.cpp e
+     Sources/WpTools/src/WpTools/Utils/DynamicLibrary.cpp) com tres bibliotecas
+     de teste: um plugin valido, um plugin com API incompativel e uma .so que nao
+     e plugin. O harness confirmou: descoberta (a .so sem entry point e ignorada),
+     rejeicao por versao de API, Load/OnLoad/OnUpdate/Unload/Reload/UnloadAll,
+     acesso a servico do ServiceLocator de dentro do plugin e resolucao de
+     simbolos do executavel pelo plugin (link com -rdynamic).
+- Falta validar, em uma maquina com GPU:
+  1. o menu "Plugins > Plugin Manager" abrir o painel e listar os plugins;
+  2. "Enable plugins" desligado nao carregar nada no proximo inicio;
+  3. "Load"/"Unload"/"Reload"/"Load on startup" pelo painel, com
+     Samples/HelloPlugin compilado para Build/<cfg>/Plugins;
+  4. persistencia das chaves plugins_enabled/enabled_plugins no editor.ini;
+  5. fechar o editor com plugins carregados (a ordem de descarregamento em
+     Editor::~Editor deve impedir uso de servico ja destruido).
+- Limitacao conhecida: no Windows o executavel nao exporta os simbolos do
+  engine, entao o carregamento de plugins esta documentado como suportado apenas
+  no Linux (ver Docs/Plugins.md, "Limitations").
 
 ============================================================
 3. COMANDOS DE BUILD USADOS NESTE AMBIENTE

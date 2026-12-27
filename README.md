@@ -41,6 +41,7 @@ See the [implementation roadmap](Docs/ImplementationRoadmap.md) for scope, seque
 - PhysX-based rigid-body physics and character controllers.
 - SoLoud-based audio.
 - Editor with asset browser, inspector, hierarchy, material tools, profiling panels, and build reporting.
+- Plugin system: runtime-loaded plugin libraries (core) with an in-editor plugin manager to load, unload, and enable them.
 - Project build pipeline for packaging a game runtime and its assets.
 
 ## Repository layout
@@ -57,6 +58,7 @@ See the [implementation roadmap](Docs/ImplementationRoadmap.md) for scope, seque
 | `Sources/WpDebug` | Logging and assertions |
 | `Sources/WpUI` | Widget-oriented UI built on Dear ImGui |
 | `Sources/WpEditor` | Wasp editor application |
+| `Samples` | Reference code, such as the sample plugin |
 | `Sources/WpGame` | Standalone game runtime |
 | `Resources` | Engine resources, shaders, and editor assets |
 | `Dependencies` | Vendored third-party source code |
@@ -172,6 +174,13 @@ Open the generated solution in Visual Studio 2022 and select `Debug`, `Release`,
 
 The SDL3 build used by the repository disables native Wayland, KMSDRM, and HIDAPI on purpose. On a Wayland session the editor therefore runs through XWayland; a native Wayland backend is not supported yet. If the editor cannot create a surface, start it from an X11 session or an XWayland-enabled terminal.
 
+### Plugins
+
+Plugin libraries are loaded into the host process and are only supported on Linux for now: the
+editor exports its own symbols (`-rdynamic`) so a plugin resolves the engine symbols when the
+library is loaded, which Windows would require an engine DLL (or exported symbols) for. See
+[Plugins](Docs/Plugins.md) for the ABI, the plugin folder, and the editor plugin manager.
+
 ### Editor runtime layout
 
 The editor resolves `Data/`, `Config/`, `Builder/`, and `Tools/` relative to the working directory, which `WpEditor` sets from the executable path at startup. Launch the binary that sits next to those folders (`Build/<config>/Wasp`), or run it from a directory that contains `Data/`, otherwise engine resources (fonts, shaders, layouts) will not be found.
@@ -180,6 +189,7 @@ The editor resolves `Data/`, `Config/`, `Builder/`, and `Tools/` relative to the
 
 - [Implementation roadmap](Docs/ImplementationRoadmap.md)
 - [Runtime and editor systems](Docs/RuntimeSystems.md)
+- [Plugins](Docs/Plugins.md)
 - [Rendering](Docs/Rendering.md)
 - [Third-party dependencies](Dependencies/README.md)
 - [Contribution guidelines](CONTRIBUTING.md)
