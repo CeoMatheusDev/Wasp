@@ -101,6 +101,8 @@ The project currently targets x86-64 desktop systems and uses these toolchain fa
 - Vulkan SDK/runtime and a Vulkan 1.2-capable graphics driver.
 - Git and the vendored dependencies.
 - Zenity on Linux for editor file dialogs.
+- Premake 5 (`>= 5.0.0-beta2`; the binary under `Dependencies/premake5/bin` is `5.0.0-beta7`) to regenerate the projects. Set `PREMAKE5_BIN` to use a different executable.
+- Python 3 on Linux (optional) to normalise the generated Makefiles; without it, `./gen_proj.sh gmake` still works but leaves reordering-only diffs behind.
 
 **Build integration status:** references to absent generated `premake/*Project` glue projects have been removed. Third-party source remains under `Dependencies/`, but SDL3, PhysX, Vulkan-Loader, and glslang still require their own build/install steps; removing generated Premake references does not produce their binaries. The Premake executable invoked by the generation scripts is also not vendored. See [Dependencies/README.md](Dependencies/README.md) for the current boundaries.
 
@@ -117,6 +119,38 @@ make config=debug_x64 -j"$(nproc)"
 
 The Linux Premake configuration selects Clang. Install Clang, GNU Make, Vulkan development files, and Zenity before building.
 
+#### Linux system packages
+
+SDL3 needs the X11 development headers at compile time, even when the editor ends up running through XWayland. Missing packages show up as `SDL_x11dyn.h: No such file or directory` or a missing `X11/extensions/Xext.h`:
+
+```bash
+# Fedora
+sudo dnf install clang make vulkan-loader-devel vulkan-tools zenity python3 \
+    libXext-devel libXrandr-devel libXi-devel libXcursor-devel \
+    libXfixes-devel libXScrnSaver-devel libXtst-devel
+
+# Debian / Ubuntu
+sudo apt install clang make libvulkan-dev vulkan-tools zenity python3 \
+    libxext-dev libxrandr-dev libxi-dev libxcursor-dev \
+    libxfixes-dev libxss-dev libxtst-dev
+```
+
+#### Compiler shims
+
+The Premake configuration requires a real Clang toolchain. Expect link failures when `CC`/`CXX` resolve to a wrapper that injects its own instrumentation (for example a `clang` shim that forwards to `zig cc`, which adds UBSan runtime references to C objects and then fails to link with `undefined reference to __ubsan_handle_*`). Point the build at the system compiler instead:
+
+```bash
+make config=debug_x64 -j"$(nproc)" CC=/usr/bin/clang CXX=/usr/bin/clang++
+```
+
+#### Generated Makefiles
+
+`./gen_proj.sh gmake` regenerates the tracked Makefiles and then runs `Scripts/Linux/NormalizeMakefiles.py`, which sorts the generated file lists and per-file rules so repeated generation produces no ordering-only diffs. Run the script on its own to fix a checkout whose Makefiles were regenerated with a different filesystem order:
+
+```bash
+python3 Scripts/Linux/NormalizeMakefiles.py
+```
+
 ### Windows
 
 The checked-in entry points are:
@@ -131,6 +165,16 @@ Open the generated solution in Visual Studio 2022 and select `Debug`, `Release`,
 
 > [!NOTE]
 > These commands document the existing entry points; they are not a claim that a fresh checkout currently builds.
+
+## Known limitations
+
+### Linux display server
+
+The SDL3 build used by the repository disables native Wayland, KMSDRM, and HIDAPI on purpose. On a Wayland session the editor therefore runs through XWayland; a native Wayland backend is not supported yet. If the editor cannot create a surface, start it from an X11 session or an XWayland-enabled terminal.
+
+### Editor runtime layout
+
+The editor resolves `Data/`, `Config/`, `Builder/`, and `Tools/` relative to the working directory, which `WpEditor` sets from the executable path at startup. Launch the binary that sits next to those folders (`Build/<config>/Wasp`), or run it from a directory that contains `Data/`, otherwise engine resources (fonts, shaders, layouts) will not be found.
 
 ## Documentation
 

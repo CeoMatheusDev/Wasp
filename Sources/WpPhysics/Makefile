@@ -170,10 +170,16 @@ endif
 # File Rules
 # #############################################
 
-$(OBJDIR)/PhysicsEngine.o: src/WpPhysics/Core/PhysicsEngine.cpp
+$(OBJDIR)/CharacterController.o: src/WpPhysics/Entities/CharacterController.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/CharacterController.o: src/WpPhysics/Entities/CharacterController.cpp
+$(OBJDIR)/CollisionMatrix.o: src/WpPhysics/Settings/CollisionMatrix.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Conversion.o: src/WpPhysics/Tools/Conversion.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Cooking.o: src/WpPhysics/Tools/Cooking.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Joint.o: src/WpPhysics/Entities/Joint.cpp
@@ -197,13 +203,7 @@ $(OBJDIR)/PhysicalObject.o: src/WpPhysics/Entities/PhysicalObject.cpp
 $(OBJDIR)/PhysicalSphere.o: src/WpPhysics/Entities/PhysicalSphere.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/CollisionMatrix.o: src/WpPhysics/Settings/CollisionMatrix.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/Conversion.o: src/WpPhysics/Tools/Conversion.cpp
-	@echo "$(notdir $<)"
-	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/Cooking.o: src/WpPhysics/Tools/Cooking.cpp
+$(OBJDIR)/PhysicsEngine.o: src/WpPhysics/Core/PhysicsEngine.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 

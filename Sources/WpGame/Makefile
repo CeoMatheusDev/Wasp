@@ -187,19 +187,19 @@ $(OBJDIR)/Application.o: src/WpGame/Core/Application.cpp
 $(OBJDIR)/Context.o: src/WpGame/Core/Context.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/Game.o: src/WpGame/Core/Game.cpp
+$(OBJDIR)/DriverInfo.o: src/WpGame/Debug/DriverInfo.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/DriverInfo.o: src/WpGame/Debug/DriverInfo.cpp
+$(OBJDIR)/FPSCounter.o: src/WpGame/Utils/FPSCounter.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/FrameInfo.o: src/WpGame/Debug/FrameInfo.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/Main.o: src/WpGame/Main.cpp
+$(OBJDIR)/Game.o: src/WpGame/Core/Game.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/FPSCounter.o: src/WpGame/Utils/FPSCounter.cpp
+$(OBJDIR)/Main.o: src/WpGame/Main.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 
