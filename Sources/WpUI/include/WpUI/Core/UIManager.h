@@ -107,7 +107,7 @@ namespace WpUI::Core
 		/**
 		* Returns the current frequency (in seconds) for the auto saving system of the editor layout
 		*/
-		float GetEditorLayoutAutosaveFrequency(float p_frequeny);
+		float GetEditorLayoutAutosaveFrequency() const;
 
 		/**
 		* Enable the docking system

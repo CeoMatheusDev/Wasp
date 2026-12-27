@@ -90,6 +90,20 @@ WpUI::Core::UIManager::~UIManager()
 
 	ImGui_ImplVulkan_Shutdown();
 	ImGui_ImplSDL3_Shutdown();
+
+	/* ImGui_ImplSDL3_InitForVulkan() fills the main viewport handles
+	 * (PlatformHandle/PlatformHandleRaw) when the backend is initialized, but
+	 * ImGui_ImplSDL3_Shutdown() does not clear them. ImGui::Shutdown(), called
+	 * by DestroyContext(), asserts that every viewport was released, so the
+	 * platform windows must be destroyed explicitly, as the ImGui
+	 * documentation requires. */
+	ImGui::DestroyPlatformWindows();
+
+	if (ImGuiViewport* mainViewport = ImGui::GetMainViewport())
+	{
+		mainViewport->PlatformHandleRaw = nullptr;
+	}
+
 	ImGui::DestroyContext();
 }
 
@@ -215,7 +229,7 @@ void WpUI::Core::UIManager::SetEditorLayoutAutosaveFrequency(float p_frequency)
 	ImGui::GetIO().IniSavingRate = p_frequency;
 }
 
-float WpUI::Core::UIManager::GetEditorLayoutAutosaveFrequency(float p_frequeny)
+float WpUI::Core::UIManager::GetEditorLayoutAutosaveFrequency() const
 {
 	return ImGui::GetIO().IniSavingRate;
 }
@@ -277,8 +291,8 @@ void WpUI::Core::UIManager::Render()
 			// renderer/view started one this tick (e.g. the Project Hub).
 			if (driver->GetCommandBuffer() != VK_NULL_HANDLE)
 			{
-				bool isFramebuffer = false;
-				if (auto commandBuffer = driver->GetRecordCommandBuffer(isFramebuffer))
+				bool isRecordingFrame = false;
+				if (auto commandBuffer = driver->GetRecordCommandBuffer(isRecordingFrame))
 				{
 					driver->EnsureRenderPassStarted();
 					ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), commandBuffer);
