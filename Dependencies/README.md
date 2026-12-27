@@ -7,13 +7,13 @@ This directory contains the SDKs and libraries vendored by Wasp. Each dependency
 | Dependency | Version | Responsibility | Wasp integration notes |
 | --- | ---: | --- | --- |
 | [Dear ImGui](ImGui-1.92.7/WASP.md) | 1.92.7 | Immediate-mode editor and tooling UI | Premake static library |
-| [NVIDIA PhysX](PhysX-5.9.1/WASP.md) | 5.9.1 | Physics simulation | Separately built SDK; linked by `WpPhysics` |
-| [SDL3](SDL3-3.2.30/WASP.md) | 3.2.30 | Windowing, input, audio devices, Vulkan surfaces | Platform foundation; build and link before Wasp targets |
+| [NVIDIA PhysX](PhysX-5.9.1/WASP.md) | 5.9.1 | Physics simulation | Premake static library (CPU only, `premake/PhysX`); linked by `WpPhysics` |
+| [SDL3](SDL3-3.2.30/WASP.md) | 3.2.30 | Windowing, input, audio devices, Vulkan surfaces | Premake static library (`premake/SDL3`) |
 | [Vulkan-Headers](Vulkan-Headers-1.4.372/WASP.md) | 1.4.372 | Vulkan API headers and registry | Header-only; required by the rendering backend |
-| [Vulkan-Loader](Vulkan-Loader-1.4.372/WASP.md) | 1.4.372 | Vulkan runtime dispatch | Required at runtime; separately built or system-provided |
+| [Vulkan-Loader](Vulkan-Loader-1.4.372/WASP.md) | 1.4.372 | Vulkan runtime dispatch | Premake shared library (`premake/VulkanLoader`); output copied next to the apps at build time |
 | [Assimp](assimp-6.0.4/WASP.md) | 6.0.4 | 3D asset import | Premake static library |
 | [FreeType](freetype-2.14.3/WASP.md) | 2.14.3 | Font loading and glyph rasterization | Premake static library |
-| [glslang](glslang-16.7.0/WASP.md) | 16.7.0 | GLSL/ESSL compilation and SPIR-V generation | Separately built component; Vulkan shader pipeline |
+| [glslang](glslang-16.7.0/WASP.md) | 16.7.0 | GLSL/ESSL compilation and SPIR-V generation | Premake static library (`premake/glslang`); Vulkan shader pipeline |
 | [Lua](lua-5.4.7/WASP.md) | 5.4.7 | Current embedded scripting runtime | Temporary current runtime; planned replacement after Vulkan/SDL3 |
 | [sol2](sol-3.5.0/WASP.md) | 3.5.0 | C++ bindings for Lua | Header-only; must match the selected Lua runtime ABI |
 | [SoLoud](soloud-2020.02/WASP.md) | 2020.02 | Audio playback and mixing | Premake static library |
@@ -85,7 +85,7 @@ Upstream files such as `README.md`, `LICENSE*`, `CONTRIBUTING.md`, `CHANGELOG.md
 - Preserve upstream licenses, copyright notices, and third-party attribution.
 - Follow the implementation priorities above; do not begin the LuaJIT migration ahead of the Vulkan/SDL3 foundation unless the project priorities are explicitly revised.
 
-Premake project generation only creates build projects. It does not prove that separately built SDKs or runtime components are installed, linked, or deployable. Consult each dependency's integration notes before building or packaging Wasp.
+SDL3, Vulkan-Loader, glslang, and PhysX are compiled from the vendored sources by Premake projects under `premake/` — building the workspace is the only build step they need (`Scripts/Linux/CheckPremakePaths.py` guards their Premake include/file paths against drift when a dependency is updated). Project generation alone still does not prove runtime deployment: a Vulkan ICD/driver on the target machine, and the system X11/XCB development headers on Linux build machines, remain external prerequisites. Consult each dependency's integration notes before building or packaging Wasp.
 
 ### Premake build tool
 

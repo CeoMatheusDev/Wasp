@@ -16,7 +16,7 @@ Runtime dispatch layer between Vulkan applications, installable client drivers (
 
 ## Integration with Wasp
 
-The loader source is vendored, but its binaries are not produced by the header-only Vulkan-Headers dependency. Build and link or install a compatible loader separately, according to the target platform.
+The loader source is vendored and built in-workspace as a shared library by `premake/VulkanLoader/premake5.lua` (prototypes enabled, as in the upstream CMake build), producing `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows. The editor/game project post-build steps copy it next to the executables, so engine and SDL resolve Vulkan entry points through the same loader instance. A system loader can still be used instead, but then the deployed copy must not shadow it unintentionally.
 
 ## Integration guidelines
 

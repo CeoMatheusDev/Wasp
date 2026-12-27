@@ -106,7 +106,7 @@ The project currently targets x86-64 desktop systems and uses these toolchain fa
 - Premake 5 (`>= 5.0.0-beta2`; the binary under `Dependencies/premake5/bin` is `5.0.0-beta7`) to regenerate the projects. Set `PREMAKE5_BIN` to use a different executable.
 - Python 3 on Linux (optional) to normalise the generated Makefiles; without it, `./gen_proj.sh gmake` still works but leaves reordering-only diffs behind.
 
-**Build integration status:** references to absent generated `premake/*Project` glue projects have been removed. Third-party source remains under `Dependencies/`, but SDL3, PhysX, Vulkan-Loader, and glslang still require their own build/install steps; removing generated Premake references does not produce their binaries. The Premake executable invoked by the generation scripts is also not vendored. See [Dependencies/README.md](Dependencies/README.md) for the current boundaries.
+**Build integration status:** SDL3, Vulkan-Loader, glslang, and PhysX are built as workspace projects by the Premake glue in `premake/SDL3`, `premake/VulkanLoader`, `premake/glslang`, and `premake/PhysX` (included from the root `premake5.lua`); no separate CMake or install step is required for them. The vendored Premake binary is `Dependencies/premake5/bin/premake5` (5.0.0-beta7; needs GLIBC 2.38 or newer on Linux — set `PREMAKE5_BIN` to use another executable). An ICD/driver for the target GPU is still a runtime prerequisite. See [Dependencies/README.md](Dependencies/README.md) for the current boundaries.
 
 ### Linux
 
@@ -123,18 +123,18 @@ The Linux Premake configuration selects Clang. Install Clang, GNU Make, Vulkan d
 
 #### Linux system packages
 
-SDL3 needs the X11 development headers at compile time, even when the editor ends up running through XWayland. Missing packages show up as `SDL_x11dyn.h: No such file or directory` or a missing `X11/extensions/Xext.h`:
+SDL3 and the Vulkan headers need the X11 (and XCB) development headers at compile time, even when the editor ends up running through XWayland: SDL's Vulkan surface code defines `VK_USE_PLATFORM_XCB_KHR` for its X11 driver, so `xcb/xcb.h` is required as well. Missing packages show up as `SDL_x11dyn.h: No such file or directory`, a missing `X11/extensions/Xext.h`, or `xcb/xcb.h: No such file or directory`:
 
 ```bash
 # Fedora
 sudo dnf install clang make vulkan-loader-devel vulkan-tools zenity python3 \
     libXext-devel libXrandr-devel libXi-devel libXcursor-devel \
-    libXfixes-devel libXScrnSaver-devel libXtst-devel
+    libXfixes-devel libXScrnSaver-devel libXtst-devel libxcb-devel
 
 # Debian / Ubuntu
 sudo apt install clang make libvulkan-dev vulkan-tools zenity python3 \
     libxext-dev libxrandr-dev libxi-dev libxcursor-dev \
-    libxfixes-dev libxss-dev libxtst-dev
+    libxfixes-dev libxss-dev libxtst-dev libxcb1-dev
 ```
 
 #### Compiler shims
@@ -151,6 +151,12 @@ make config=debug_x64 -j"$(nproc)" CC=/usr/bin/clang CXX=/usr/bin/clang++
 
 ```bash
 python3 Scripts/Linux/NormalizeMakefiles.py
+```
+
+After updating a vendored dependency, also check that every include path referenced by the Premake projects and generated Makefiles still exists (SDK directories move between releases):
+
+```bash
+python3 Scripts/Linux/CheckPremakePaths.py
 ```
 
 ### Windows

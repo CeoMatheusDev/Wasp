@@ -63,7 +63,6 @@ project "VulkanLoader"
 		dependdir .. "Vulkan-Headers-1.4.372/include",
 		dependdir .. "Vulkan-Loader-1.4.372/loader",
 		dependdir .. "Vulkan-Loader-1.4.372/loader/generated",
-		dependdir .. "Vulkan-Loader-1.4.372/include",
 	}
 
 	filter { "system:windows" }

@@ -16,12 +16,12 @@ Cross-platform platform layer for window creation, input, audio-device access, a
 
 ## Integration with Wasp
 
-SDL3 is vendored as source. The root dependency inventory classifies it as a separately built SDK rather than a generated Premake project.
+SDL3 is vendored as source and compiled in-workspace as a static library by `premake/SDL3/premake5.lua`, which compiles the C sources directly (upstream CMake is not used) against the generated build-configuration headers in `premake/SDL3/linux` / `premake/SDL3/windows`. The enabled drivers are X11 (dlopen) + dummy/offscreen video and dummy audio; Wayland, KMSDRM, and HIDAPI stay disabled to avoid extra development headers (see the root README's Linux package list, which also covers the XCB headers SDL's Vulkan surface code needs).
 
 ## Integration guidelines
 
-- Build SDL3 for the target platform and configuration before linking Wasp targets that consume it.
-- Keep SDL headers and the linked SDL binary from the same release.
+- SDL3 is built by the workspace Premake project for the same platform/configuration as Wasp; no separate SDL build or install step is required.
+- Keep SDL headers and the linked SDL binary from the same release (both come from this vendored tree), and keep the two generated-configuration copies (`SDL_build_config.h`, `SDL_revision.h`, bare and under `SDL3/`) in `premake/SDL3/<platform>` identical.
 - For Vulkan presentation, use SDL's Vulkan integration APIs and ensure the platform-specific Vulkan loader is available at runtime.
 - Use the upstream installation guide for supported CMake options and platform prerequisites.
 

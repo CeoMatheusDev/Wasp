@@ -26,7 +26,6 @@ project 'assimp'
 	includedirs {
 		'./',
 		'contrib/',
-		'contrib/irrXML/',
 		'contrib/unzip/',
 		'contrib/pugixml/src/',
 		'contrib/zlib/',

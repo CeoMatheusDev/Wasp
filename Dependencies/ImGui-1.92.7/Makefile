@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -I../freetype-2.14.3/include -I../SDL3-3.2.30/include -I../Vulkan-Headers-1.4.372/include -Iinclude -I../SDL3Project/linux
+INCLUDES += -I../freetype-2.14.3/include -I../SDL3-3.2.30/include -I../Vulkan-Headers-1.4.372/include -Iinclude -I../../premake/SDL3/linux
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
