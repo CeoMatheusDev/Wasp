@@ -7,7 +7,7 @@ local_size = (8, 8, 1)
 0:7      'vGroupId' ( in 2-component vector of uint)
 0:?     Sequence
 0:8      Sequence
-0:8        mwpe second child to first child ( temp 4-component vector of float)
+0:8        move second child to first child ( temp 4-component vector of float)
 0:8          'storeTemp' ( temp 4-component vector of float)
 0:8          Constant:
 0:8            1.000000
@@ -28,7 +28,7 @@ local_size = (8, 8, 1)
 0:7  Function Definition: main( ( temp void)
 0:7    Function Parameters: 
 0:?     Sequence
-0:7      mwpe second child to first child ( temp 2-component vector of uint)
+0:7      move second child to first child ( temp 2-component vector of uint)
 0:?         'vGroupId' ( temp 2-component vector of uint)
 0:?         Construct uvec2 ( temp 2-component vector of uint)
 0:?           'vGroupId' ( in 3-component vector of uint WorkGroupID)
@@ -50,7 +50,7 @@ local_size = (8, 8, 1)
 0:7      'vGroupId' ( in 2-component vector of uint)
 0:?     Sequence
 0:8      Sequence
-0:8        mwpe second child to first child ( temp 4-component vector of float)
+0:8        move second child to first child ( temp 4-component vector of float)
 0:8          'storeTemp' ( temp 4-component vector of float)
 0:8          Constant:
 0:8            1.000000
@@ -71,7 +71,7 @@ local_size = (8, 8, 1)
 0:7  Function Definition: main( ( temp void)
 0:7    Function Parameters: 
 0:?     Sequence
-0:7      mwpe second child to first child ( temp 2-component vector of uint)
+0:7      move second child to first child ( temp 2-component vector of uint)
 0:?         'vGroupId' ( temp 2-component vector of uint)
 0:?         Construct uvec2 ( temp 2-component vector of uint)
 0:?           'vGroupId' ( in 3-component vector of uint WorkGroupID)

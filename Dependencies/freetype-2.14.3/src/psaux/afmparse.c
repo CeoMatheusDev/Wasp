@@ -371,7 +371,7 @@
 
 
   /*
-   * `afm_parser_read_vals' and `afm_parser_next_key' prwpide
+   * `afm_parser_read_vals' and `afm_parser_next_key' provide
    * high-level operations to an AFM_Stream.  The rest of the
    * parser functions should use them without accessing the
    * AFM_Stream directly.

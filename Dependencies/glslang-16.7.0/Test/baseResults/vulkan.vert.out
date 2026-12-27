@@ -21,7 +21,7 @@ ERROR: 0:14: 'layout-id value' : cannot be negative
 ERROR: 0:15: 'constant_id' : can only be applied to a scalar 
 ERROR: 0:16: 'constant_id' : specialization-constant id already used 
 ERROR: 0:16: 'constant_id' : cannot declare a default, can only be used on a scalar 
-ERROR: 0:20: 'subpassLoad' : no matching wperloaded function found 
+ERROR: 0:20: 'subpassLoad' : no matching overloaded function found 
 ERROR: 0:20: 'assign' :  cannot convert from ' const float' to ' smooth out highp 4-component vector of float'
 ERROR: 0:23: 'atomic counter types' : not allowed when using GLSL for Vulkan 
 ERROR: 0:24: 'shared' : not allowed when generating SPIR-V 
@@ -33,7 +33,7 @@ ERROR: 0:39: 'set' : cannot be used with push_constant
 ERROR: 0:54: '[]' : only outermost dimension of an array of arrays can be a specialization constant 
 ERROR: 0:54: 'location' : SPIR-V requires location for user input/output 
 ERROR: 0:58: 'location' : SPIR-V requires location for user input/output 
-ERROR: 0:65: 'location' : wperlapping use of location 10
+ERROR: 0:65: 'location' : overlapping use of location 10
 ERROR: 0:68: 'location' : needs a literal integer 
 ERROR: 0:68: 'component' : needs a literal integer 
 ERROR: 0:69: 'binding' : needs a literal integer 

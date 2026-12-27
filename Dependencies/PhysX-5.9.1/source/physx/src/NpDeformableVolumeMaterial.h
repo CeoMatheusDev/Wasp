@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,30 +37,30 @@ public:
 	virtual								~NpDeformableVolumeMaterial();
 
 	// PxBase
-	virtual	void						release() PX_WPERRIDE;
+	virtual	void						release() PX_OVERRIDE;
 	//~PxBase
 
 	// PxRefCounted
-	virtual	void						acquireReference() PX_WPERRIDE;
-	virtual	PxU32						getReferenceCount() const PX_WPERRIDE;
-	virtual	void						onRefCountZero() PX_WPERRIDE;
+	virtual	void						acquireReference() PX_OVERRIDE;
+	virtual	PxU32						getReferenceCount() const PX_OVERRIDE;
+	virtual	void						onRefCountZero() PX_OVERRIDE;
 	//~PxRefCounted
 
 	// PxDeformableMaterial
-	virtual	void						setYoungsModulus(PxReal young)	PX_WPERRIDE;
-	virtual	PxReal						getYoungsModulus() const	PX_WPERRIDE;
-	virtual	void						setPoissons(PxReal poisson)	PX_WPERRIDE;
-	virtual	PxReal						getPoissons() const	PX_WPERRIDE;
-	virtual	void						setDynamicFriction(PxReal threshold)	PX_WPERRIDE;
-	virtual	PxReal						getDynamicFriction() const	PX_WPERRIDE;
+	virtual	void						setYoungsModulus(PxReal young)	PX_OVERRIDE;
+	virtual	PxReal						getYoungsModulus() const	PX_OVERRIDE;
+	virtual	void						setPoissons(PxReal poisson)	PX_OVERRIDE;
+	virtual	PxReal						getPoissons() const	PX_OVERRIDE;
+	virtual	void						setDynamicFriction(PxReal threshold)	PX_OVERRIDE;
+	virtual	PxReal						getDynamicFriction() const	PX_OVERRIDE;
 	//~PxDeformableMaterial
 
 	// PxDeformableVolumeMaterial
-	virtual	void						setElasticityDamping(PxReal damping)	PX_WPERRIDE;
-	virtual	PxReal						getElasticityDamping() const	PX_WPERRIDE;
-	virtual	void						setMaterialModel(PxDeformableVolumeMaterialModel::Enum model) PX_WPERRIDE;
+	virtual	void						setElasticityDamping(PxReal damping)	PX_OVERRIDE;
+	virtual	PxReal						getElasticityDamping() const	PX_OVERRIDE;
+	virtual	void						setMaterialModel(PxDeformableVolumeMaterialModel::Enum model) PX_OVERRIDE;
 	virtual	PxDeformableVolumeMaterialModel::Enum 
-										getMaterialModel() const PX_WPERRIDE;
+										getMaterialModel() const PX_OVERRIDE;
 	virtual	void						setDeformThreshold(PxReal threshold);
 	virtual	PxReal						getDeformThreshold() const;
 	virtual	void						setDeformLowLimitRatio(PxReal threshold);

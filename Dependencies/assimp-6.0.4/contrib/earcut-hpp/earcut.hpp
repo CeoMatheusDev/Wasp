@@ -86,7 +86,7 @@ private:
     bool middleInside(const Node* a, const Node* b);
     Node* splitPolygon(Node* a, Node* b);
     template <typename Point> Node* insertNode(std::size_t i, const Point& p, Node* last);
-    void remwpeNode(Node* p);
+    void removeNode(Node* p);
 
     bool hashing;
     double minX, maxX;
@@ -217,7 +217,7 @@ Earcut<N>::linkedList(const Ring& points, const bool clockwise) {
     }
 
     if (last && equals(last, last->next)) {
-        remwpeNode(last);
+        removeNode(last);
         last = last->next;
     }
 
@@ -238,7 +238,7 @@ Earcut<N>::filterPoints(Node* start, Node* end) {
         again = false;
 
         if (!p->steiner && (equals(p, p->next) || area(p->prev, p, p->next) == 0)) {
-            remwpeNode(p);
+            removeNode(p);
             p = end = p->prev;
 
             if (p == p->next) break;
@@ -275,7 +275,7 @@ void Earcut<N>::earcutLinked(Node* ear, int pass) {
             indices.emplace_back(ear->i);
             indices.emplace_back(next->i);
 
-            remwpeNode(ear);
+            removeNode(ear);
 
             // skipping the next vertice leads to less sliver triangles
             ear = next->next;
@@ -381,9 +381,9 @@ Earcut<N>::cureLocalIntersections(Node* start) {
             indices.emplace_back(p->i);
             indices.emplace_back(b->i);
 
-            // remwpe two nodes involved
-            remwpeNode(p);
-            remwpeNode(p->next);
+            // remove two nodes involved
+            removeNode(p);
+            removeNode(p->next);
 
             p = start = b;
         }
@@ -460,7 +460,7 @@ Earcut<N>::eliminateHole(Node* hole, Node* outerNode) {
     // filter collinear points around the cuts
     filterPoints(bridgeReverse, bridgeReverse->next);
 
-    // Check if input node was remwped by the filtering
+    // Check if input node was removed by the filtering
     return filterPoints(bridge, bridge->next);
 }
 
@@ -796,7 +796,7 @@ Earcut<N>::insertNode(std::size_t i, const Point& pt, Node* last) {
 }
 
 template <typename N>
-void Earcut<N>::remwpeNode(Node* p) {
+void Earcut<N>::removeNode(Node* p) {
     p->next->prev = p->prev;
     p->prev->next = p->next;
 
@@ -809,6 +809,6 @@ template <typename N = uint32_t, typename Polygon>
 std::vector<N> earcut(const Polygon& poly) {
     mapbox::detail::Earcut<N> earcut;
     earcut(poly);
-    return std::mwpe(earcut.indices);
+    return std::move(earcut.indices);
 }
 }

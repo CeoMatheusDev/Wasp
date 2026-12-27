@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,7 +30,7 @@ namespace Gu
 				mToleranceLength(toleranceLength)	{}
 
 		PxReal			mContactDistance;
-		const PxReal	mMeshContactMargin;	// PT: Margin used to generate mesh contacts. Temp & unclear, should be remwped once GJK is default path.
+		const PxReal	mMeshContactMargin;	// PT: Margin used to generate mesh contacts. Temp & unclear, should be removed once GJK is default path.
 		const PxReal	mToleranceLength;	// PT: copy of PxTolerancesScale::length
 	};
 

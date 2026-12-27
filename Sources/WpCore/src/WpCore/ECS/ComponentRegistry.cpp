@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -79,7 +79,7 @@ void WpCore::ECS::ComponentRegistry::Register(
 		WPLOG_WARNING("Component type \"" + p_typeName + "\" is already registered, replacing the previous registration.");
 	}
 
-	GetStorage()[p_typeName] = Entry{ p_typeName, p_displayName, std::mwpe(p_factory), p_priority };
+	GetStorage()[p_typeName] = Entry{ p_typeName, p_displayName, std::move(p_factory), p_priority };
 }
 
 bool WpCore::ECS::ComponentRegistry::Unregister(const std::string& p_typeName)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -554,7 +554,7 @@ void PxsContext::fillManagerTouchEvents(PxArray<PxvContactManagerTouchEvent>& ne
 
 	// Detect counter/bitmap desynchronization. In rare scenarios (e.g. large heightfields on GPU),
 	// the cached touch event counters can undercount the actual bitmap events. The arrays grew
-	// dynamically to handle the wperflow, but we emit a warning so the root cause can be investigated.
+	// dynamically to handle the overflow, but we emit a warning so the root cause can be investigated.
 	if(newTouchEvents.size() > expectedNewCapacity || lostTouchEvents.size() > expectedLostCapacity
 		|| (ccdTouchEvents && ccdTouchEvents->size() > expectedCcdCapacity))
 	{

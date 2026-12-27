@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -31,17 +31,17 @@ namespace WpEditor::Panels
 		/**
 		* Update the scene view
 		*/
-		virtual void Update(float p_deltaTime) wperride;
+		virtual void Update(float p_deltaTime) override;
 
 		/**
 		* Prepare the renderer for rendering
 		*/
-		virtual void InitFrame() wperride;
+		virtual void InitFrame() override;
 
 		/**
 		* Returns the scene used by this view
 		*/
-		virtual WpCore::SceneSystem::Scene* GetScene() wperride;
+		virtual WpCore::SceneSystem::Scene* GetScene() override;
 
 		/**
 		* Set the gizmo operation
@@ -55,10 +55,10 @@ namespace WpEditor::Panels
 		Core::EGizmoOperation GetGizmoOperation() const;
 
 	protected:
-		virtual WpCore::Rendering::SceneRenderer::SceneDescriptor CreateSceneDescriptor() wperride;
+		virtual WpCore::Rendering::SceneRenderer::SceneDescriptor CreateSceneDescriptor() override;
 
 	private:
-		virtual void DrawFrame() wperride;
+		virtual void DrawFrame() override;
 		void HandleActorPicking();
 		WpEditor::Rendering::PickingRenderPass::PickingResult GetPickingResult();
 		void OnSceneDropped(const std::string& p_path);

@@ -4,19 +4,19 @@ Shader version: 460
 0:32  Function Definition: main( ( global void)
 0:32    Function Parameters: 
 0:34    Sequence
-0:34      mwpe second child to first child ( temp 4-component vector of float)
+0:34      move second child to first child ( temp 4-component vector of float)
 0:34        'o1' ( smooth out 4-component vector of float)
 0:34        Constant:
 0:34          0.000000
 0:34          0.000000
 0:34          0.000000
 0:34          0.000000
-0:35      mwpe second child to first child ( temp 2-component vector of float)
+0:35      move second child to first child ( temp 2-component vector of float)
 0:35        'o2' ( smooth out 2-component vector of float)
 0:35        Constant:
 0:35          0.000000
 0:35          0.000000
-0:36      mwpe second child to first child ( temp 4-component vector of float)
+0:36      move second child to first child ( temp 4-component vector of float)
 0:36        o3: direct index for structure ( out 4-component vector of float)
 0:36          'anon@0' (layout( location=5) out block{ out 4-component vector of float o3})
 0:36          Constant:
@@ -59,7 +59,7 @@ Shader version: 460
 0:36    Function Parameters: 
 0:38    Sequence
 0:38      Sequence
-0:38        mwpe second child to first child ( temp 4-component vector of float)
+0:38        move second child to first child ( temp 4-component vector of float)
 0:38          'color' ( temp 4-component vector of float)
 0:38          component-wise multiply ( temp 4-component vector of float)
 0:38            component-wise multiply ( temp 4-component vector of float)
@@ -102,7 +102,7 @@ Shader version: 460
 0:38                  2 (const int)
 0:38                Constant:
 0:38                  3 (const int)
-0:39      mwpe second child to first child ( temp 4-component vector of float)
+0:39      move second child to first child ( temp 4-component vector of float)
 0:39        'outColor' ( out 4-component vector of float)
 0:39        'color' ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -142,19 +142,19 @@ Shader version: 460
 0:32  Function Definition: main( ( global void)
 0:32    Function Parameters: 
 0:34    Sequence
-0:34      mwpe second child to first child ( temp 4-component vector of float)
+0:34      move second child to first child ( temp 4-component vector of float)
 0:34        'o1' ( smooth out 4-component vector of float)
 0:34        Constant:
 0:34          0.000000
 0:34          0.000000
 0:34          0.000000
 0:34          0.000000
-0:35      mwpe second child to first child ( temp 2-component vector of float)
+0:35      move second child to first child ( temp 2-component vector of float)
 0:35        'o2' ( smooth out 2-component vector of float)
 0:35        Constant:
 0:35          0.000000
 0:35          0.000000
-0:36      mwpe second child to first child ( temp 4-component vector of float)
+0:36      move second child to first child ( temp 4-component vector of float)
 0:36        o3: direct index for structure ( out 4-component vector of float)
 0:36          'anon@0' (layout( location=5) out block{ out 4-component vector of float o3})
 0:36          Constant:
@@ -195,7 +195,7 @@ Shader version: 460
 0:36    Function Parameters: 
 0:38    Sequence
 0:38      Sequence
-0:38        mwpe second child to first child ( temp 4-component vector of float)
+0:38        move second child to first child ( temp 4-component vector of float)
 0:38          'color' ( temp 4-component vector of float)
 0:38          component-wise multiply ( temp 4-component vector of float)
 0:38            component-wise multiply ( temp 4-component vector of float)
@@ -238,7 +238,7 @@ Shader version: 460
 0:38                  2 (const int)
 0:38                Constant:
 0:38                  3 (const int)
-0:39      mwpe second child to first child ( temp 4-component vector of float)
+0:39      move second child to first child ( temp 4-component vector of float)
 0:39        'outColor' ( out 4-component vector of float)
 0:39        'color' ( temp 4-component vector of float)
 0:?   Linker Objects

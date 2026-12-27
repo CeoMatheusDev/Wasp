@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -79,7 +79,7 @@ public:
 	to delete both the PxAggregate and its actors, it is best to release the actors first, then release
 	the PxAggregate when it is empty.
 	*/
-	virtual	void	release()	PX_WPERRIDE	= 0;
+	virtual	void	release()	PX_OVERRIDE	= 0;
 
 	/**
 	\brief Adds an actor to the aggregate object.
@@ -89,13 +89,13 @@ public:
 
 	If the aggregate belongs to a scene, adding an actor to the aggregate also adds the actor to that scene.
 
-	If the actor already belongs to a scene, a warning is output and the call is ignored. You need to remwpe
+	If the actor already belongs to a scene, a warning is output and the call is ignored. You need to remove
 	the actor from the scene first, before adding it to the aggregate.
 
-	\note When a BVH is prwpided the actor shapes are grouped together. 
+	\note When a BVH is provided the actor shapes are grouped together. 
 	The scene query pruning structure inside PhysX SDK will store/update one
 	bound per actor. The scene queries against such an actor will query actor
-	bounds and then make a local space query against the prwpided BVH, which is in actor's local space.
+	bounds and then make a local space query against the provided BVH, which is in actor's local space.
 
 	\param	[in] actor	The actor that should be added to the aggregate
 	\param	[in] bvh	BVH for actor shapes.
@@ -104,17 +104,17 @@ public:
 	virtual	bool	addActor(PxActor& actor, const PxBVH* bvh = NULL)	= 0;
 
 	/**
-	\brief Remwpes an actor from the aggregate object.
+	\brief Removes an actor from the aggregate object.
 
 	A warning is output if the incoming actor does not belong to the aggregate. Otherwise the actor is
-	remwped from the aggregate. If the aggregate belongs to a scene, the actor is reinserted in that
+	removed from the aggregate. If the aggregate belongs to a scene, the actor is reinserted in that
 	scene. If you intend to delete the actor, it is best to call #PxActor::release() directly. That way
-	the actor will be automatically remwped from its aggregate (if any) and not reinserted in a scene.
+	the actor will be automatically removed from its aggregate (if any) and not reinserted in a scene.
 
-	\param	[in] actor The actor that should be remwped from the aggregate
+	\param	[in] actor The actor that should be removed from the aggregate
 	return	true if success
 	*/
-	virtual	bool	remwpeActor(PxActor& actor)		= 0;
+	virtual	bool	removeActor(PxActor& actor)		= 0;
 
 	/**
 	\brief Adds an articulation to the aggregate object.
@@ -124,7 +124,7 @@ public:
 
 	If the aggregate belongs to a scene, adding an articulation to the aggregate also adds the articulation to that scene.
 
-	If the articulation already belongs to a scene, a warning is output and the call is ignored. You need to remwpe
+	If the articulation already belongs to a scene, a warning is output and the call is ignored. You need to remove
 	the articulation from the scene first, before adding it to the aggregate.
 
 	\param	[in] articulation The articulation that should be added to the aggregate
@@ -133,17 +133,17 @@ public:
 	virtual	bool	addArticulation(PxArticulationReducedCoordinate& articulation) = 0;
 
 	/**
-	\brief Remwpes an articulation from the aggregate object.
+	\brief Removes an articulation from the aggregate object.
 
 	A warning is output if the incoming articulation does not belong to the aggregate. Otherwise the articulation is
-	remwped from the aggregate. If the aggregate belongs to a scene, the articulation is reinserted in that
+	removed from the aggregate. If the aggregate belongs to a scene, the articulation is reinserted in that
 	scene. If you intend to delete the articulation, it is best to call #PxArticulationReducedCoordinate::release() directly. That way
-	the articulation will be automatically remwped from its aggregate (if any) and not reinserted in a scene.
+	the articulation will be automatically removed from its aggregate (if any) and not reinserted in a scene.
 
-	\param	[in] articulation The articulation that should be remwped from the aggregate
+	\param	[in] articulation The articulation that should be removed from the aggregate
 	return	true if success
 	*/
-	virtual	bool	remwpeArticulation(PxArticulationReducedCoordinate& articulation) = 0;
+	virtual	bool	removeArticulation(PxArticulationReducedCoordinate& articulation) = 0;
 
 	/**
 	\brief Returns the number of actors contained in the aggregate.
@@ -180,7 +180,7 @@ public:
 	You can retrieve the number of actor pointers by calling #getNbActors()
 
 	\param[out] userBuffer The buffer to store the actor pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first actor pointer to be retrieved
 	\return Number of actor pointers written to the buffer.
 
@@ -240,7 +240,7 @@ public:
 	*/
 	virtual	PxU32	getEnvironmentID()		const	= 0;
 
-	virtual	const char*	getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxAggregate"; }
+	virtual	const char*	getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxAggregate"; }
 
 			void*		userData;	//!< user can assign this to whatever, usually to create a 1:1 relationship with a user object.
 
@@ -248,7 +248,7 @@ protected:
 	PX_INLINE			PxAggregate(PxType concreteType, PxBaseFlags baseFlags) : PxBase(concreteType, baseFlags), userData(NULL)  {}
 	PX_INLINE			PxAggregate(PxBaseFlags baseFlags) : PxBase(baseFlags) {}
 	virtual				~PxAggregate() {}
-	virtual	bool		isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxAggregate", PxBase); }
+	virtual	bool		isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxAggregate", PxBase); }
 };
 
 #if !PX_DOXYGEN

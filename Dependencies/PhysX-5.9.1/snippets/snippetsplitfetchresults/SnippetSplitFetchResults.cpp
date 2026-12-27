@@ -1,10 +1,10 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 // ****************************************************************************
-// This snippet illustrates the use of split fetchResults() calls to imprwpe
+// This snippet illustrates the use of split fetchResults() calls to improve
 // the performace contact report processing.
 //
 // It defines a filter shader function that requests touch reports for 
@@ -200,7 +200,7 @@ void stepPhysics(bool /*interactive*/)
 	//process the callbacks
 	gScene->processCallbacks(&callbackFinishTask);
 
-	callbackFinishTask.remwpeReference();
+	callbackFinishTask.removeReference();
 
 	callbackFinishTask.wait();
 	

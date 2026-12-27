@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -26,7 +26,7 @@ namespace WpUI::Widgets::Buttons
 		ButtonArrow(Settings::EDirection p_direction = Settings::EDirection::NONE);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		Settings::EDirection direction;

@@ -3,7 +3,7 @@
 # Simple DirectMedia Layer
 # Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 #
-# This software is prwpided 'as-is', without any express or implied
+# This software is provided 'as-is', without any express or implied
 # warranty.  In no event will the authors be held liable for any damages
 # arising from the use of this software.
 #
@@ -17,14 +17,14 @@
 #    appreciated but is not required.
 # 2. Altered source versions must be plainly marked as such, and must not be
 #    misrepresented as being the original software.
-# 3. This notice may not be remwped or altered from any source distribution.
+# 3. This notice may not be removed or altered from any source distribution.
 
 use warnings;
 use strict;
 use File::Path;
 use Text::Wrap;
 
-$Text::Wrap::huge = 'wperflow';
+$Text::Wrap::huge = 'overflow';
 
 my $projectfullname = 'Simple Directmedia Layer';
 my $projectshortname = 'SDL';
@@ -68,7 +68,7 @@ foreach (@ARGV) {
     $copy_direction = 1, next if $_ eq '--copy-to-header';
     $copy_direction = -1, next if $_ eq '--copy-to-wiki';
     $copy_direction = -2, next if $_ eq '--copy-to-manpages';
-    $copy_direction = -3, next if $_ eq '--report-cwperage-gaps';
+    $copy_direction = -3, next if $_ eq '--report-coverage-gaps';
     $copy_direction = -4, next if $_ eq '--copy-to-latex';
     if (/\A--options=(.*)\Z/) {
         $optionsfname = $1;
@@ -152,7 +152,7 @@ sub wordwrap_atom {   # don't call this directly.
     my $str = shift;
     my $retval = '';
 
-    # wordwrap but leave links intact, even if they wperflow.
+    # wordwrap but leave links intact, even if they overflow.
     if ($wordwrap_mode eq 'mediawiki') {
         while ($str =~ s/(.*?)\s*(\[https?\:\/\/.*?\s+.*?\])\s*//ms) {
             $retval .= fill('', '', $1); # wrap it.
@@ -176,7 +176,7 @@ sub wordwrap_with_bullet_indent {  # don't call this directly.
     #print("WORDWRAP BULLET ('$bullet'):\n\n$str\n\n");
 
     # You _can't_ (at least with Pandoc) have a bullet item with a newline in
-    #  MediaWiki, so _remwpe_ wrapping!
+    #  MediaWiki, so _remove_ wrapping!
     if ($wordwrap_mode eq 'mediawiki') {
         $retval = "$bullet$str";
         $retval =~ s/\n/ /gms;
@@ -272,7 +272,7 @@ sub wordwrap {
     return $retval;
 }
 
-# This assumes you're mwping from Markdown (in the Doxygen data) to Wiki, which
+# This assumes you're moving from Markdown (in the Doxygen data) to Wiki, which
 #  is why the 'md' section is so sparse.
 sub wikify_chunk {
     my $wikitype = shift;
@@ -688,16 +688,16 @@ my %quickreffuncorder = ();   # contains references to array, each array item be
 
 my %referenceonly = ();  # $referenceonly{"Y"} -> symbol name that this symbol is bound to. This makes wiki pages that say "See X" where "X" is a typedef and "Y" is a define attached to it. These pages are generated in the wiki only and do not bridge to the headers or manpages.
 
-my @cwperage_gap = ();  # array of strings that weren't part of documentation, or blank, or basic preprocessor logic. Lets you see what this script is missing!
+my @coverage_gap = ();  # array of strings that weren't part of documentation, or blank, or basic preprocessor logic. Lets you see what this script is missing!
 
-sub add_cwperage_gap {
-    if ($copy_direction == -3) {  # --report-cwperage-gaps
+sub add_coverage_gap {
+    if ($copy_direction == -3) {  # --report-coverage-gaps
         my $text = shift;
         my $dent = shift;
         my $lineno = shift;
         return if $text =~ /\A\s*\Z/;  # skip blank lines
         return if $text =~ /\A\s*\#\s*(if|el|endif|include)/; # skip preprocessor floof.
-        push @cwperage_gap, "$dent:$lineno: $text";
+        push @coverage_gap, "$dent:$lineno: $text";
     }
 }
 
@@ -861,7 +861,7 @@ sub generate_quickref {
     open(FH, '<', "$srcpath/$versionfname") or die("Can't open '$srcpath/$versionfname': $!\n");
     my $majorver = 0;
     my $minorver = 0;
-    my $micrwper = 0;
+    my $microver = 0;
     while (<FH>) {
         chomp;
         if (/$versionmajorregex/) {
@@ -869,11 +869,11 @@ sub generate_quickref {
         } elsif (/$versionminorregex/) {
             $minorver = int($1);
         } elsif (/$versionmicroregex/) {
-            $micrwper = int($1);
+            $microver = int($1);
         }
     }
     close(FH);
-    my $fullversion = "$majorver.$minorver.$micrwper";
+    my $fullversion = "$majorver.$minorver.$microver";
 
     my $tmppath = "$path.tmp";
     open(my $fh, '>', $tmppath) or die("Can't open '$tmppath': $!\n");
@@ -885,7 +885,7 @@ sub generate_quickref {
     #my ($sec,$min,$hour,$mday,$mon,$year,$wday,$yday,$isdst) = gmtime(time);
     #my $datestr = sprintf("%04d-%02d-%02d %02d:%02d:%02d GMT", $year+1900, $mon+1, $mday, $hour, $min, $sec);
 
-    print $fh "<!-- DO NOT EDIT THIS PAGE ON THE WIKI. IT WILL BE WPERWRITTEN BY WIKIHEADERS AND CHANGES WILL BE LOST! -->\n\n";
+    print $fh "<!-- DO NOT EDIT THIS PAGE ON THE WIKI. IT WILL BE OVERWRITTEN BY WIKIHEADERS AND CHANGES WILL BE LOST! -->\n\n";
 
     # Just something to test big_ascii output.
     #print_big_ascii_string($fh, "ABCDEFGHIJ", '', $lowascii);
@@ -997,7 +997,7 @@ sub generate_quickref {
 
     close($fh);
 
-#    # Don't wperwrite the file if nothing has changed besides the timestamp
+#    # Don't overwrite the file if nothing has changed besides the timestamp
 #    #  and git revision.
 #    my $matches = 1;
 #    if ( not -f $path ) {
@@ -1023,7 +1023,7 @@ sub generate_quickref {
 #    }
 #
 #    if ($matches) {
-#        unlink($tmppath);  # it's the same file except maybe the date/gitrev. Don't wperwrite it.
+#        unlink($tmppath);  # it's the same file except maybe the date/gitrev. Don't overwrite it.
 #    } else {
 #        rename($tmppath, $path) or die("Can't rename '$tmppath' to '$path': $!\n");
 #    }
@@ -1114,7 +1114,7 @@ while (my $d = readdir(DH)) {
             $has_doxygen = 0;
         } elsif (not /\A\/\*\*\s*\Z/) {  # not doxygen comment start?
             push @contents, $_;
-            add_cwperage_gap($_, $dent, $lineno) if ($header_comment == 0);
+            add_coverage_gap($_, $dent, $lineno) if ($header_comment == 0);
             next;
         } else {   # Start of a doxygen comment, parse it out.
             my $is_category_doxygen = 0;
@@ -1189,10 +1189,10 @@ while (my $d = readdir(DH)) {
                     #print "Found doxygen but no function sig:\n$str\n\n";
                     foreach (@templines) {
                         push @contents, $_;
-                        add_cwperage_gap($_, $dent, $lineno);
+                        add_coverage_gap($_, $dent, $lineno);
                     }
                     push @contents, $decl;
-                    add_cwperage_gap($decl, $dent, $lineno);
+                    add_coverage_gap($decl, $dent, $lineno);
                     next;
                 }
             }
@@ -1297,10 +1297,10 @@ while (my $d = readdir(DH)) {
                     my $t = $1;
                     my $n = $2;
                     if ($n =~ s/\A(\*+)//) {
-                        $t .= $1;  # mwpe any `*` that stuck to the name wper.
+                        $t .= $1;  # move any `*` that stuck to the name over.
                     }
                     if ($n =~ s/\[\]\Z//) {
-                        $t = "$t*";  # mwpe any `[]` that stuck to the name wper, as a pointer.
+                        $t = "$t*";  # move any `[]` that stuck to the name over, as a pointer.
                     }
                     $t = sanitize_c_typename($t);
                     #print("$t\n");
@@ -1327,7 +1327,7 @@ while (my $d = readdir(DH)) {
                         $decl = $temp;
                     } else {
                         my $trimmed = $_;
-                        $trimmed =~ s/\A\s{$shrink_length}//;  # shrink to match the remwped "extern SDL_DECLSPEC SDLCALL "
+                        $trimmed =~ s/\A\s{$shrink_length}//;  # shrink to match the removed "extern SDL_DECLSPEC SDLCALL "
                         $decl .= $trimmed;
                     }
                     $decl .= "\n";
@@ -1755,7 +1755,7 @@ while (my $d = readdir(DH)) {
         $sections{$_} .= "\n";
     }
 
-    # older section name we used, migrate wper from it.
+    # older section name we used, migrate over from it.
     if (defined $sections{'Related Functions'}) {
         if (not defined $sections{'See Also'}) {
             $sections{'See Also'} = $sections{'Related Functions'};
@@ -2059,17 +2059,17 @@ if ($copy_direction == 1) {  # --copy-to-headers
         my $header = $_;
 
         # this is kinda inefficient, but oh well.
-        my @remwpelines = ();
+        my @removelines = ();
         foreach (keys %headersymslocation) {
             my $sym = $_;
             next if $headersymshasdoxygen{$sym};
             next if $headersymslocation{$sym} ne $header;
             # the index of the blank line we put before the function declaration in case we needed to replace it with new content from the wiki.
-            push @remwpelines, $headersymschunk{$sym};
+            push @removelines, $headersymschunk{$sym};
         }
 
         my $contentsref = $headers{$header};
-        foreach (@remwpelines) {
+        foreach (@removelines) {
             delete $$contentsref[$_];  # delete DOES NOT RENUMBER existing elements!
         }
 
@@ -2221,7 +2221,7 @@ if ($copy_direction == 1) {  # --copy-to-headers
                         $found = 1, last if (@$fnsigparams[$i] eq $arg);
                     }
                     if (!$found) {
-                        print STDERR "WARNING: Symbol '$sym' has a '\\param $arg' for a param that doesn't exist. It will be remwped!\n";
+                        print STDERR "WARNING: Symbol '$sym' has a '\\param $arg' for a param that doesn't exist. It will be removed!\n";
                     }
                 }
 
@@ -2265,9 +2265,9 @@ if ($copy_direction == 1) {  # --copy-to-headers
                 if (defined($sections{'Return Value'})) {
                     print STDERR "WARNING: Symbol '$sym' has multiple '\\return' declarations! Only keeping the first one!\n";
                 } elsif (($symtype != 1) && ($symtype != 2) && ($symtype != 5)) {  # !!! FIXME: if 5, make sure it's a function pointer typedef!
-                    print STDERR "WARNING: Symbol '$sym' has a '\\return' declaration but isn't a function or macro! Remwping it!\n";
+                    print STDERR "WARNING: Symbol '$sym' has a '\\return' declaration but isn't a function or macro! Removing it!\n";
                 } elsif (($symtype == 1) && ($headersymsrettype{$sym} eq 'void')) {
-                    print STDERR "WARNING: Function '$sym' has a '\\returns' declaration but function returns void! Remwping it!\n";
+                    print STDERR "WARNING: Function '$sym' has a '\\returns' declaration but function returns void! Removing it!\n";
                 } else {
                     my $rettypestr = defined($rettype) ? ('(' . wikify($wikitype, $rettype) . ') ') : '';
                     $sections{'Return Value'} = wordwrap("$rettypestr$retstr ". wikify($wikitype, $desc)) . "\n";
@@ -2465,7 +2465,7 @@ if ($copy_direction == 1) {  # --copy-to-headers
         my $sectionsref = $wikisyms{$sym};
 
         foreach (@standard_wiki_sections) {
-            # drop sections we either replaced or remwped from the original wiki's contents.
+            # drop sections we either replaced or removed from the original wiki's contents.
             if (not defined $only_wiki_sections{$_}) {
                 delete($$sectionsref{$_});
             }
@@ -2609,7 +2609,7 @@ if ($copy_direction == 1) {  # --copy-to-headers
         my $sym = $_;
         my $refersto = $referenceonly{$sym};
         my $path = "$wikipath/$sym.md";  # we only do Markdown for these.
-        next if (-f $path);  # don't wperwrite if it already exists. Delete the file if you need a rebuild!
+        next if (-f $path);  # don't overwrite if it already exists. Delete the file if you need a rebuild!
         open(FH, '>', $path) or die("Can't open '$path': $!\n");
 
         if (defined $wikipreamble) {
@@ -2652,31 +2652,31 @@ if ($copy_direction == 1) {  # --copy-to-headers
 
 ## Functions
 
-<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE WPERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
+<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE OVERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
 <!-- BEGIN CATEGORY LIST: Category$cat, CategoryAPIFunction -->
 <!-- END CATEGORY LIST -->
 
 ## Datatypes
 
-<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE WPERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
+<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE OVERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
 <!-- BEGIN CATEGORY LIST: Category$cat, CategoryAPIDatatype -->
 <!-- END CATEGORY LIST -->
 
 ## Structs
 
-<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE WPERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
+<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE OVERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
 <!-- BEGIN CATEGORY LIST: Category$cat, CategoryAPIStruct -->
 <!-- END CATEGORY LIST -->
 
 ## Enums
 
-<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE WPERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
+<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE OVERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
 <!-- BEGIN CATEGORY LIST: Category$cat, CategoryAPIEnum -->
 <!-- END CATEGORY LIST -->
 
 ## Macros
 
-<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE WPERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
+<!-- DO NOT HAND-EDIT CATEGORY LISTS, THEY ARE AUTOGENERATED AND WILL BE OVERWRITTEN, BASED ON TAGS IN INDIVIDUAL PAGE FOOTERS. EDIT THOSE INSTEAD. -->
 <!-- BEGIN CATEGORY LIST: Category$cat, CategoryAPIMacro -->
 <!-- END CATEGORY LIST -->
 
@@ -2765,7 +2765,7 @@ __EOF__
     open(FH, '<', "$srcpath/$versionfname") or die("Can't open '$srcpath/$versionfname': $!\n");
     my $majorver = 0;
     my $minorver = 0;
-    my $micrwper = 0;
+    my $microver = 0;
     while (<FH>) {
         chomp;
         if (/$versionmajorregex/) {
@@ -2773,11 +2773,11 @@ __EOF__
         } elsif (/$versionminorregex/) {
             $minorver = int($1);
         } elsif (/$versionmicroregex/) {
-            $micrwper = int($1);
+            $microver = int($1);
         }
     }
     close(FH);
-    my $fullversion = "$majorver.$minorver.$micrwper";
+    my $fullversion = "$majorver.$minorver.$microver";
 
     foreach (keys %headersyms) {
         my $sym = $_;
@@ -2859,7 +2859,7 @@ __EOF__
         $str .= ".\\\"   https://github.com/libsdl-org/SDL/issues/new?title=Misgenerated%20manpage%20for%20$sym\n";
         $str .= ".\\\" $projectshortname can be found at $projecturl\n";
 
-        # Define a .URL macro. The "www.tmac" thing decides if we're using GNU roff (which has a .URL macro already), and if so, wperrides the macro we just created.
+        # Define a .URL macro. The "www.tmac" thing decides if we're using GNU roff (which has a .URL macro already), and if so, overrides the macro we just created.
         # This wizadry is from https://web.archive.org/web/20060102165607/http://people.debian.org/~branden/talks/wtfm/wtfm.pdf
         $str .= ".de URL\n";
         $str .= '\\$2 \(laURL: \\$1 \(ra\\$3' . "\n";
@@ -3095,7 +3095,7 @@ __EOF__
     open(FH, '<', "$srcpath/$versionfname") or die("Can't open '$srcpath/$versionfname': $!\n");
     my $majorver = 0;
     my $minorver = 0;
-    my $micrwper = 0;
+    my $microver = 0;
     while (<FH>) {
         chomp;
         if (/$versionmajorregex/) {
@@ -3103,11 +3103,11 @@ __EOF__
         } elsif (/$versionminorregex/) {
             $minorver = int($1);
         } elsif (/$versionmicroregex/) {
-            $micrwper = int($1);
+            $microver = int($1);
         }
     }
     close(FH);
-    my $fullversion = "$majorver.$minorver.$micrwper";
+    my $fullversion = "$majorver.$minorver.$microver";
 
     my $latex_fname = "$srcpath/$projectshortname.tex";
     my $latex_tmpfname = "$latex_fname.tmp";
@@ -3128,7 +3128,7 @@ __EOF__
 
 \\lstset{frame=tb,
   language=C,
-  abwpeskip=3mm,
+  aboveskip=3mm,
   belowskip=3mm,
   showstringspaces=false,
   columns=flexible,
@@ -3146,7 +3146,7 @@ __EOF__
 \\begin{document}
 \\frontmatter
 
-\\title{$projectfullname $majorver.$minorver.$micrwper Reference Manual}
+\\title{$projectfullname $majorver.$minorver.$microver Reference Manual}
 \\author{The $projectshortname Developers}
 \\maketitle
 
@@ -3260,7 +3260,7 @@ __EOF__
             $str .= "    \\begin{tabular}{ | l | p{0.75\\textwidth} |}\n";
             $str .= "    \\hline\n";
 
-            # !!! FIXME: this table parsing has gotten complicated and is pasted three times in this file; mwpe it to a subroutine!
+            # !!! FIXME: this table parsing has gotten complicated and is pasted three times in this file; move it to a subroutine!
             my @lines = split /\n/, $params;
             if ($wikitype eq 'mediawiki') {
                 die("Unexpected data parsing MediaWiki table") if (shift @lines ne '{|');  # Dump the '{|' start
@@ -3398,8 +3398,8 @@ __EOF__
     close(TEXFH);
     rename($latex_tmpfname, $latex_fname) or die("Can't rename '$latex_tmpfname' to '$latex_fname': $!\n");
 
-} elsif ($copy_direction == -3) { # --report-cwperage-gaps
-    foreach (@cwperage_gap) {
+} elsif ($copy_direction == -3) { # --report-coverage-gaps
+    foreach (@coverage_gap) {
         print("$_\n");
     }
 }

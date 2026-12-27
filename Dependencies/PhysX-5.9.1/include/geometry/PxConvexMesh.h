@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -101,7 +101,7 @@ public:
 	
 	\see PxPhysics.createConvexMesh() PxConvexMeshGeometry PxShape
 	*/
-	virtual	void	release()	PX_WPERRIDE	= 0;
+	virtual	void	release()	PX_OVERRIDE	= 0;
 
 	/**
 	\brief Returns the mass properties of the mesh assuming unit density.
@@ -135,7 +135,7 @@ public:
 	virtual const PxReal* getSDF() const = 0;
 
 
-	virtual	const char*	getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxConvexMesh"; }
+	virtual	const char*	getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxConvexMesh"; }
 
 	/**
 	\brief This method decides whether a convex mesh is gpu compatible. If the total number of vertices are more than 64 or any number of vertices in a polygon is more than 32, or
@@ -151,7 +151,7 @@ protected:
 	PX_INLINE			PxConvexMesh(PxType concreteType, PxBaseFlags baseFlags) : PxRefCounted(concreteType, baseFlags) {}
 	PX_INLINE			PxConvexMesh(PxBaseFlags baseFlags) : PxRefCounted(baseFlags) {}
 	virtual				~PxConvexMesh() {}
-	virtual	bool		isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxConvexMesh", PxRefCounted); }
+	virtual	bool		isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxConvexMesh", PxRefCounted); }
 };
 
 #if !PX_DOXYGEN

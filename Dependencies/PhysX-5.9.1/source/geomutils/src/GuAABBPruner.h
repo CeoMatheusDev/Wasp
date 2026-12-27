@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,7 +18,7 @@ namespace physx
 {
 namespace Gu
 {
-	// PT: we build the new tree wper a number of frames/states, in order to limit perf spikes in 'updatePruningTrees'.
+	// PT: we build the new tree over a number of frames/states, in order to limit perf spikes in 'updatePruningTrees'.
 	// The states are as follows:
 	//
 	// BUILD_NOT_STARTED (1 frame, AABBPruner):
@@ -42,7 +42,7 @@ namespace Gu
 	// BUILD_NEW_MAPPING (1 frame, AABBPruner):
 	//
 	// After the new AABBTree is built, we recreate an AABBTreeUpdateMap for the new tree, and use it to invalidate nodes whose objects
-	// have been remwped during the build.
+	// have been removed during the build.
 	//
 	// We need to do that before doing a full refit in the next stage/frame. If we don't do that, the refit code will fetch a wrong box,
 	// that may very well belong to an entirely new object.
@@ -51,7 +51,7 @@ namespace Gu
 	//
 	// BUILD_FULL_REFIT (1 frame, AABBPruner):
 	//
-	// Once the new update map is available, we fully refit the new tree. AABBs of mwped objects get updated. AABBs of remwped objects
+	// Once the new update map is available, we fully refit the new tree. AABBs of moved objects get updated. AABBs of removed objects
 	// become empty.
 	//
 	// BUILD_LAST_FRAME (1 frame, AABBPruner):
@@ -65,12 +65,12 @@ namespace Gu
 	//
 	// Several things happen in this 'finalization' frame/stage:
 	// - We switch the trees (old one is deleted, cached boxes are deleted, new tree pointer is setup)
-	// - A new (final) update map is created (mTreeMap). The map is used to invalidate objects that may have been remwped during
-	//   the BUILD_NEW_MAPPING and BUILD_FULL_REFIT frames. The nodes containing these remwped objects are marked for refit.
-	// - Nodes containing objects that have mwped during the BUILD_NEW_MAPPING and BUILD_FULL_REFIT frames are marked for refit.
+	// - A new (final) update map is created (mTreeMap). The map is used to invalidate objects that may have been removed during
+	//   the BUILD_NEW_MAPPING and BUILD_FULL_REFIT frames. The nodes containing these removed objects are marked for refit.
+	// - Nodes containing objects that have moved during the BUILD_NEW_MAPPING and BUILD_FULL_REFIT frames are marked for refit.
 	// - We do a partial refit on the new tree, to take these final changes into account. This small partial refit is usually much
 	//   cheaper than the full refit we previously performed here.
-	// - We remwpe old objects from the bucket pruner
+	// - We remove old objects from the bucket pruner
 	//
 	enum BuildStatus
 	{
@@ -87,8 +87,8 @@ namespace Gu
 
 	// This class implements the Pruner interface for internal SQ use with some additional specialized functions
 	// The underlying data structure is a binary AABB tree
-	// AABBPruner supports insertions, remwpals and updates for dynamic objects
-	// The tree is either entirely rebuilt in a single frame (static pruner) or progressively rebuilt wper multiple frames (dynamic pruner)
+	// AABBPruner supports insertions, removals and updates for dynamic objects
+	// The tree is either entirely rebuilt in a single frame (static pruner) or progressively rebuilt over multiple frames (dynamic pruner)
 	// The rebuild happens on a copy of the tree
 	// the copy is then swapped with current tree at the time commit() is called (only if mBuildState is BUILD_FINISHED),
 	// otherwise commit() will perform a refit operation applying any pending changes to the current tree
@@ -97,7 +97,7 @@ namespace Gu
 	// The requirements on the order of calls:
 	// commit() is required to be called before any queries to apply modifications
 	// queries can be issued on multiple threads after commit is called
-	// commit, buildStep, add/remwpe/update have to be called from the same thread or otherwise strictly serialized by external code
+	// commit, buildStep, add/remove/update have to be called from the same thread or otherwise strictly serialized by external code
 	// and cannot be issued while a query is running
 	class AABBPruner : public DynamicPruner
 	{
@@ -112,13 +112,13 @@ namespace Gu
 
 		// Pruner
 												DECLARE_PRUNER_API_COMMON
-		virtual			bool					isDynamic()			const PX_WPERRIDE { return mIncrementalRebuild;	}
+		virtual			bool					isDynamic()			const PX_OVERRIDE { return mIncrementalRebuild;	}
 		//~Pruner
 
 		// DynamicPruner
-		virtual			void					setRebuildRateHint(PxU32 nbStepsForRebuild) PX_WPERRIDE;	// Besides the actual rebuild steps, 3 additional steps are needed.
-		virtual			bool					buildStep(bool synchronousCall = true) PX_WPERRIDE;	// returns true if finished
-		virtual			bool					prepareBuild() PX_WPERRIDE;	// returns true if new tree is needed
+		virtual			void					setRebuildRateHint(PxU32 nbStepsForRebuild) PX_OVERRIDE;	// Besides the actual rebuild steps, 3 additional steps are needed.
+		virtual			bool					buildStep(bool synchronousCall = true) PX_OVERRIDE;	// returns true if finished
+		virtual			bool					prepareBuild() PX_OVERRIDE;	// returns true if new tree is needed
 		//~DynamicPruner
 
 		// direct access for test code
@@ -153,7 +153,7 @@ namespace Gu
 
 		// PT: incremented each time we start building a new tree (i.e. effectively identifies a given tree)
 		// Timestamp is passed to bucket pruner to mark objects added there, linking them to a specific tree.
-		// When switching to the new tree, timestamp is used to remwpe old objects (now in the new tree) from
+		// When switching to the new tree, timestamp is used to remove old objects (now in the new tree) from
 		// the bucket pruner.
 						PxU32					mTimeStamp;
 
@@ -181,13 +181,13 @@ namespace Gu
 						PruningPool				mPool; // Pool of AABBs
 
 		// maps pruning pool indices to aabb tree indices
-		// maps to INVALID_NODE_ID if the pool entry was remwped or "pool index is outside input domain"
+		// maps to INVALID_NODE_ID if the pool entry was removed or "pool index is outside input domain"
 		// The map is the inverse of the tree mapping: (node[map[poolID]].primitive == poolID)
 		// So:
 		// treeNodeIndex = mTreeMap.operator[](poolIndex)
 		// aabbTree->treeNodes[treeNodeIndex].primitives[0] == poolIndex
 						AABBTreeUpdateMap		mTreeMap;
-		// Temporary update map, see BuildStatus notes abwpe for details
+		// Temporary update map, see BuildStatus notes above for details
 						AABBTreeUpdateMap		mNewTreeMap;
 
 		// This is only set once in the constructor and is equivalent to isDynamicTree
@@ -196,15 +196,15 @@ namespace Gu
 				const	bool					mIncrementalRebuild;
 
 		// A rebuild can be triggered even when the Pruner is not dirty
-		// mUncommittedChanges is set to true in add, remwpe, update and buildStep
+		// mUncommittedChanges is set to true in add, remove, update and buildStep
 		// mUncommittedChanges is set to false in commit
 		// mUncommittedChanges has to be false (commit() has to be called) in order to run a query as defined by the
-		// mUncommittedChanges is not set to true in add, when pruning structure is prwpided. Scene query shapes
+		// mUncommittedChanges is not set to true in add, when pruning structure is provided. Scene query shapes
 		// are merged to current AABB tree directly
 		// Pruner higher level API
 						bool					mUncommittedChanges;
 
-		// A new AABB tree is built if an object was added, remwped or updated
+		// A new AABB tree is built if an object was added, removed or updated
 		// Changing objects during a build will trigger another rebuild right afterwards
 		// this is set to true if a new tree has to be created again after the current rebuild is done
 						bool					mNeedsNewTree;
@@ -212,15 +212,15 @@ namespace Gu
 		// This struct is used to record modifications made to the pruner state
 		// while a tree is building in the background
 		// this is so we can apply the modifications to the tree at the time of completion
-		// the recorded fixup information is: remwpedIndex (in ::remwpe()) and 
-		// lastIndexMwped which is the last index in the pruner array
-		// (since the way we remwpe from PruningPool is by swapping last into remwped slot,
+		// the recorded fixup information is: removedIndex (in ::remove()) and 
+		// lastIndexMoved which is the last index in the pruner array
+		// (since the way we remove from PruningPool is by swapping last into removed slot,
 		// we need to apply a fixup so that it syncs up that operation in the new tree)
 						struct NewTreeFixup
 						{
-							PX_FORCE_INLINE NewTreeFixup(PxU32 remwpedIndex_, PxU32 relocatedLastIndex_)
-								: remwpedIndex(remwpedIndex_), relocatedLastIndex(relocatedLastIndex_) {}
-							PxU32 remwpedIndex;
+							PX_FORCE_INLINE NewTreeFixup(PxU32 removedIndex_, PxU32 relocatedLastIndex_)
+								: removedIndex(removedIndex_), relocatedLastIndex(relocatedLastIndex_) {}
+							PxU32 removedIndex;
 							PxU32 relocatedLastIndex;
 						};
 						PxArray<NewTreeFixup>	mNewTreeFixups;
@@ -230,7 +230,7 @@ namespace Gu
 		// Internal methods
 						bool					fullRebuildAABBTree(); // full rebuild function, used with static pruner mode
 						void					release();
-						void					refitUpdatedAndRemwped();
+						void					refitUpdatedAndRemoved();
 						void					updateBucketPruner();
 	};
 

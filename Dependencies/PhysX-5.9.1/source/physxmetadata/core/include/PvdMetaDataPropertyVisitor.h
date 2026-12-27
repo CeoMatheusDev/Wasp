@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,20 +28,20 @@ private:
 public:
 
 	TOperatorType		mOperator;
-	PxU32*				mKeyWperride;
-	PxU32*				mOffsetWperride;
+	PxU32*				mKeyOverride;
+	PxU32*				mOffsetOverride;
 
 	PvdPropertyFilter( TOperatorType& inOperator )
 				: mOperator( inOperator )
-				, mKeyWperride( 0 )
-				, mOffsetWperride( 0 ) {}
+				, mKeyOverride( 0 )
+				, mOffsetOverride( 0 ) {}
 
-	PvdPropertyFilter( TOperatorType& inOperator, PxU32* inKeyWperride, PxU32* inOffsetWperride )
+	PvdPropertyFilter( TOperatorType& inOperator, PxU32* inKeyOverride, PxU32* inOffsetOverride )
 				: mOperator( inOperator )
-				, mKeyWperride( inKeyWperride )
-				, mOffsetWperride( inOffsetWperride ) {}
+				, mKeyOverride( inKeyOverride )
+				, mOffsetOverride( inOffsetOverride ) {}
 
-	PvdPropertyFilter( const PvdPropertyFilter& inOther ) : mOperator( inOther.mOperator ), mKeyWperride( inOther.mKeyWperride ), mOffsetWperride( inOther.mOffsetWperride ) {}
+	PvdPropertyFilter( const PvdPropertyFilter& inOther ) : mOperator( inOther.mOperator ), mKeyOverride( inOther.mKeyOverride ), mOffsetOverride( inOther.mOffsetOverride ) {}
 
 	template<PxU32 TKey, typename TAccessorType>
 	void dispatchAccessor( PxU32 inKey, const TAccessorType& inAccessor, bool, bool, bool)
@@ -65,17 +65,17 @@ public:
 	void dispatchAccessor(PxU32, const TAccessorType& inAccessor, bool, const TInfoType* inInfo, bool )
 	{
 		PxU32 rangeStart = TKey;
-		PxU32& propIdx = mKeyWperride == NULL ? rangeStart : *mKeyWperride;
+		PxU32& propIdx = mKeyOverride == NULL ? rangeStart : *mKeyOverride;
 		mOperator.complexProperty( &propIdx, inAccessor, *inInfo );
 	}
 
 	PxU32 getKeyValue( PxU32 inPropertyKey )
 	{
 		PxU32 retval = inPropertyKey;
-		if ( mKeyWperride )
+		if ( mKeyOverride )
 		{
-			retval = *mKeyWperride;
-			(*mKeyWperride)++;
+			retval = *mKeyOverride;
+			(*mKeyOverride)++;
 		}
 		return retval;
 	}
@@ -104,7 +104,7 @@ public:
 	template<PxU32 TKey, typename TAccessorType>
 	void handleAccessor( const TAccessorType& inAccessor )
 	{
-		setupValueStructOffset( inAccessor, PxPropertyToValueStructMemberMap<TKey>().Offset, mOffsetWperride );
+		setupValueStructOffset( inAccessor, PxPropertyToValueStructMemberMap<TKey>().Offset, mOffsetOverride );
 		handleAccessor<TKey>( getKeyValue( TKey ), inAccessor );
 	}
 
@@ -127,9 +127,9 @@ public:
 	{
 		mOperator.pushName( inProp.mName );
 		PxU32 rangeStart = TKey;
-		PxU32& propIdx = mKeyWperride == NULL ? rangeStart : *mKeyWperride;
+		PxU32& propIdx = mKeyOverride == NULL ? rangeStart : *mKeyOverride;
 		PxU32 theOffset = 0;
-		if ( mOffsetWperride ) theOffset = *mOffsetWperride;
+		if ( mOffsetOverride ) theOffset = *mOffsetOverride;
 
 		while( theConversions->mName != NULL )
 		{
@@ -152,7 +152,7 @@ public:
 		mOperator.pushName( inProp.mName );
 		PxU32 propIdx = TKey;
 		PxU32 theOffset = 0;
-		if ( mOffsetWperride ) theOffset = *mOffsetWperride;
+		if ( mOffsetOverride ) theOffset = *mOffsetOverride;
 
 		while( theConversions->mName != NULL )
 		{
@@ -255,9 +255,9 @@ public:
 	{
 		mOperator.pushName( inProp.mName );
 		PxU32 rangeStart = TKey;
-		PxU32& propIdx = mKeyWperride == NULL ? rangeStart : *mKeyWperride;
+		PxU32& propIdx = mKeyOverride == NULL ? rangeStart : *mKeyOverride;
 		PxU32 theOffset = 0;
-		if ( mOffsetWperride ) theOffset = *mOffsetWperride;
+		if ( mOffsetOverride ) theOffset = *mOffsetOverride;
 		while( c1->mName != NULL )
 		{
 			mOperator.pushBracketedName( c1->mName );
@@ -284,9 +284,9 @@ public:
 	{
 		mOperator.pushName( inProp.mName );
 		PxU32 rangeStart = TKey;
-		PxU32& propIdx = mKeyWperride == NULL ? rangeStart : *mKeyWperride;
+		PxU32& propIdx = mKeyOverride == NULL ? rangeStart : *mKeyOverride;
 		PxU32 theOffset = 0;
-		if ( mOffsetWperride ) theOffset = *mOffsetWperride;
+		if ( mOffsetOverride ) theOffset = *mOffsetOverride;
 		for(PxU32 i = 0; i < id0Count; ++i)
 		{
 			char buffer1[32] = { 0 };
@@ -329,9 +329,9 @@ public:
 	void operator()( const PxRangePropertyInfo<TKey, TObjType, TPropertyType>& inProperty, PxU32 /*idx*/)
 	{
 		PxU32 rangeStart = TKey;
-		PxU32& propIdx = mKeyWperride == NULL ? rangeStart : *mKeyWperride;
+		PxU32& propIdx = mKeyOverride == NULL ? rangeStart : *mKeyOverride;
 		PxU32 theOffset = 0;
-		if ( mOffsetWperride ) theOffset = *mOffsetWperride;
+		if ( mOffsetOverride ) theOffset = *mOffsetOverride;
 
 		mOperator.pushName( inProperty.mName );
 		mOperator.pushName( inProperty.mArg0Name );

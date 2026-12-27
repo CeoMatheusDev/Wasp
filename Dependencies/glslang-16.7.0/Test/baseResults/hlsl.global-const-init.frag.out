@@ -3,14 +3,14 @@ Shader version: 500
 gl_FragCoord origin is upper left
 0:? Sequence
 0:6  Sequence
-0:6    mwpe second child to first child ( temp 4-component vector of float)
+0:6    move second child to first child ( temp 4-component vector of float)
 0:6      'bar' ( global 4-component vector of float)
 0:6      foo: direct index for structure (layout( row_major std140) uniform 4-component vector of float)
 0:6        'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 4-component vector of float foo})
 0:6        Constant:
 0:6          0 (const uint)
 0:8  Sequence
-0:8    mwpe second child to first child ( temp 2-element array of 2-component vector of float)
+0:8    move second child to first child ( temp 2-element array of 2-component vector of float)
 0:8      'a1' ( global 2-element array of 2-component vector of float)
 0:8      Construct vec2 ( temp 2-element array of 2-component vector of float)
 0:8        Constant:
@@ -34,7 +34,7 @@ gl_FragCoord origin is upper left
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:12        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -56,14 +56,14 @@ Shader version: 500
 gl_FragCoord origin is upper left
 0:? Sequence
 0:6  Sequence
-0:6    mwpe second child to first child ( temp 4-component vector of float)
+0:6    move second child to first child ( temp 4-component vector of float)
 0:6      'bar' ( global 4-component vector of float)
 0:6      foo: direct index for structure (layout( row_major std140) uniform 4-component vector of float)
 0:6        'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 4-component vector of float foo})
 0:6        Constant:
 0:6          0 (const uint)
 0:8  Sequence
-0:8    mwpe second child to first child ( temp 2-element array of 2-component vector of float)
+0:8    move second child to first child ( temp 2-element array of 2-component vector of float)
 0:8      'a1' ( global 2-element array of 2-component vector of float)
 0:8      Construct vec2 ( temp 2-element array of 2-component vector of float)
 0:8        Constant:
@@ -87,7 +87,7 @@ gl_FragCoord origin is upper left
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:12        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

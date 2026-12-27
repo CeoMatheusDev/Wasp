@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -45,6 +45,6 @@ void WpCore::Rendering::SkinningUtils::ApplyToDrawable(
 	const WpRendering::Data::FeatureSet* p_baseFeatures
 )
 {
-	p_drawable.featureSetWperride = BuildFeatureSet(p_baseFeatures);
+	p_drawable.featureSetOverride = BuildFeatureSet(p_baseFeatures);
 	ApplyDescriptor(p_drawable, p_renderer);
 }

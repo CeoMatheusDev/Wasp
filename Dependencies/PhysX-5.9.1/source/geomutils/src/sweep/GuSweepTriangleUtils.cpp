@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -92,28 +92,28 @@ void Gu::computeBoxTriImpactData(PxVec3& hit, PxVec3& normal, const PxVec3& boxE
 	// The backup procedure makes sure we compute a proper answer even when the SAT and feature-based versions differ.
 	const PxBounds3 aabb(-boxExtents, boxExtents);
 
-	const PxVec3 oneWperDir(
+	const PxVec3 oneOverDir(
 		localDir.x!=0.0f ? 1.0f/localDir.x : 0.0f,
 		localDir.y!=0.0f ? 1.0f/localDir.y : 0.0f,
 		localDir.z!=0.0f ? 1.0f/localDir.z : 0.0f);
 
 	// PT: TODO: this is the only place left using sweepBoxTriangle()
-	// Backface culling could be remwped here since we know we want a hit no matter what. Plus, it's sometimes
+	// Backface culling could be removed here since we know we want a hit no matter what. Plus, it's sometimes
 	// incorrectly culled and we hit the backup procedure for no reason. On Win32Modern for unknown reasons
 	// returned normal is sometimes (0,0,0). In these cases we also switch to the backup procedure.
 	float t = PX_MAX_F32;	// PT: no need to initialize with best dist here since we want a hit no matter what
-	if(!sweepBoxTriangle(triInBoxSpace, aabb, localDir, oneWperDir, hit, normal, t) || normal.isZero())
+	if(!sweepBoxTriangle(triInBoxSpace, aabb, localDir, oneOverDir, hit, normal, t) || normal.isZero())
 	{
-		// PT: mwpe triangle close to box
+		// PT: move triangle close to box
 		const PxVec3 localMotion = localDir*impactDist;
 
 		const PxVec3 delta = localMotion - localDir*GU_SAFE_DISTANCE_FOR_NORMAL_COMPUTATION;
-		const PxTriangle mwpedTriangle(
+		const PxTriangle movedTriangle(
 			triInBoxSpace.verts[0] - delta,
 			triInBoxSpace.verts[1] - delta,
 			triInBoxSpace.verts[2] - delta);
 
-		if(!runBackupProcedure(hit, normal, localMotion, boxExtents, mwpedTriangle))
+		if(!runBackupProcedure(hit, normal, localMotion, boxExtents, movedTriangle))
 		{
 			// PT: if the backup procedure fails, we give up
 			hit = PxVec3(0.0f);
@@ -174,7 +174,7 @@ void Gu::computeEdgeEdgeNormal(PxVec3& normal, const PxVec3& p1, const PxVec3& p
 {
 	// PT: cross-product doesn't produce nice normals so we use an edge-edge distance function itself
 
-	// PT: mwpe the edges "0.1" units from each other before the computation. If the edges are too far
+	// PT: move the edges "0.1" units from each other before the computation. If the edges are too far
 	// away, computed normal tend to align itself with the swept direction. If the edges are too close,
 	// closest points x and y become identical and we can't compute a proper normal.
 	const PxVec3 p1s = p1 + dir*(d-GU_SAFE_DISTANCE_FOR_NORMAL_COMPUTATION);

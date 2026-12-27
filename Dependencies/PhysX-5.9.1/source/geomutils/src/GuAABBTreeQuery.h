@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,7 +34,7 @@ namespace physx
 		//////////////////////////////////////////////////////////////////////////
 
 		template<const bool tHasIndices, typename Test, typename Node, typename QueryCallback>
-		static PX_FORCE_INLINE bool doWperlapLeafTest(const Test& test, const Node* node, const PxBounds3* bounds, const PxU32* indices, QueryCallback& visitor)
+		static PX_FORCE_INLINE bool doOverlapLeafTest(const Test& test, const Node* node, const PxBounds3* bounds, const PxU32* indices, QueryCallback& visitor)
 		{
 			PxU32 nbPrims = node->getNbPrimitives();
 			const bool doBoxTest = nbPrims > 1;
@@ -64,7 +64,7 @@ namespace physx
 		}
 
 		template<const bool tHasIndices, typename Test, typename Tree, typename Node, typename QueryCallback>
-		class AABBTreeWperlap
+		class AABBTreeOverlap
 		{
 		public:
 			bool operator()(const AABBTreeBounds& treeBounds, const Tree& tree, const Test& test, QueryCallback& visitor)
@@ -86,7 +86,7 @@ namespace physx
 					{
 						if(node->isLeaf())
 						{
-							if(!doWperlapLeafTest<tHasIndices, Test, Node>(test, node, bounds, tree.getIndices(), visitor))
+							if(!doOverlapLeafTest<tHasIndices, Test, Node>(test, node, bounds, tree.getIndices(), visitor))
 								return false;
 							break;
 						}
@@ -136,7 +136,7 @@ namespace physx
 				//   the right thing. In particular if we'd pass 'maxDist' to invoke directly, and the called code would NOT
 				//   respect the passed max value, it could potentially return a hit further than the best 'maxDist'. At which
 				//   point the '(md < oldMaxDist)' test would fail but the damage would have already been done ('maxDist' would
-				//   have already been wperwritten with a larger value than before). Hence, we need 'md'.
+				//   have already been overwritten with a larger value than before). Hence, we need 'md'.
 				//
 				// - now 'oldMaxDist' however is more subtle. In theory we wouldn't need it and we could just use '(md < maxDist)'
 				//   in the test below. But that opens the door to subtle bugs: 'maxDist' is a reference to some value somewhere

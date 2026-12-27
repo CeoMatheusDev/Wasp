@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* Ported from original test/common.c file. */
@@ -54,7 +54,7 @@ static const char *video_usage[] = {
     "[--icon icon.bmp]",
     "[--input-focus]",
     "[--keyboard-grab]",
-    "[--logical-presentation disabled|match|stretch|letterbox|wperscan|integer_scale]",
+    "[--logical-presentation disabled|match|stretch|letterbox|overscan|integer_scale]",
     "[--logical WxH]",
     "[--max-geometry WxH]",
     "[--maximize]",
@@ -467,8 +467,8 @@ static int SDLCALL SDLTest_CommonStateParseVideoArguments(void *data, char **arg
             state->logical_presentation = SDL_LOGICAL_PRESENTATION_LETTERBOX;
             return 2;
         }
-        if (SDL_strcasecmp(argv[index], "wperscan") == 0) {
-            state->logical_presentation = SDL_LOGICAL_PRESENTATION_WPERSCAN;
+        if (SDL_strcasecmp(argv[index], "overscan") == 0) {
+            state->logical_presentation = SDL_LOGICAL_PRESENTATION_OVERSCAN;
             return 2;
         }
         if (SDL_strcasecmp(argv[index], "integer_scale") == 0) {
@@ -1069,8 +1069,8 @@ static void SDLTest_PrintLogicalPresentation(char *text, size_t maxlen, SDL_Rend
     case SDL_LOGICAL_PRESENTATION_LETTERBOX:
         SDL_snprintfcat(text, maxlen, "LETTERBOX");
         break;
-    case SDL_LOGICAL_PRESENTATION_WPERSCAN:
-        SDL_snprintfcat(text, maxlen, "WPERSCAN");
+    case SDL_LOGICAL_PRESENTATION_OVERSCAN:
+        SDL_snprintfcat(text, maxlen, "OVERSCAN");
         break;
     case SDL_LOGICAL_PRESENTATION_INTEGER_SCALE:
         SDL_snprintfcat(text, maxlen, "INTEGER_SCALE");
@@ -1634,7 +1634,7 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Display %" SDL_PRIu32 " current mode changed to %" SDL_PRIs32 "x%" SDL_PRIs32,
                 event->display.displayID, event->display.data1, event->display.data2);
         break;
-    case SDL_EVENT_DISPLAY_MWPED:
+    case SDL_EVENT_DISPLAY_MOVED:
         SDL_Log("SDL EVENT: Display %" SDL_PRIu32 " changed position",
                 event->display.displayID);
         break;
@@ -1642,8 +1642,8 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Display %" SDL_PRIu32 " changed orientation to %s",
                 event->display.displayID, DisplayOrientationName(event->display.data1));
         break;
-    case SDL_EVENT_DISPLAY_REMWPED:
-        SDL_Log("SDL EVENT: Display %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_DISPLAY_REMOVED:
+        SDL_Log("SDL EVENT: Display %" SDL_PRIu32 " removed",
                 event->display.displayID);
         break;
     case SDL_EVENT_WINDOW_SHOWN:
@@ -1655,8 +1655,8 @@ void SDLTest_PrintEvent(const SDL_Event *event)
     case SDL_EVENT_WINDOW_EXPOSED:
         SDL_Log("SDL EVENT: Window %" SDL_PRIu32 " exposed", event->window.windowID);
         break;
-    case SDL_EVENT_WINDOW_MWPED:
-        SDL_Log("SDL EVENT: Window %" SDL_PRIu32 " mwped to %" SDL_PRIs32 ",%" SDL_PRIs32,
+    case SDL_EVENT_WINDOW_MOVED:
+        SDL_Log("SDL EVENT: Window %" SDL_PRIu32 " moved to %" SDL_PRIs32 ",%" SDL_PRIs32,
                 event->window.windowID, event->window.data1, event->window.data2);
         break;
     case SDL_EVENT_WINDOW_RESIZED:
@@ -1736,8 +1736,8 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Keyboard %" SDL_PRIu32 " attached",
                 event->kdevice.which);
         break;
-    case SDL_EVENT_KEYBOARD_REMWPED:
-        SDL_Log("SDL EVENT: Keyboard %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_KEYBOARD_REMOVED:
+        SDL_Log("SDL EVENT: Keyboard %" SDL_PRIu32 " removed",
                 event->kdevice.which);
         break;
     case SDL_EVENT_KEY_DOWN:
@@ -1778,12 +1778,12 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Mouse %" SDL_PRIu32 " attached",
                 event->mdevice.which);
         break;
-    case SDL_EVENT_MOUSE_REMWPED:
-        SDL_Log("SDL EVENT: Mouse %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_MOUSE_REMOVED:
+        SDL_Log("SDL EVENT: Mouse %" SDL_PRIu32 " removed",
                 event->mdevice.which);
         break;
     case SDL_EVENT_MOUSE_MOTION:
-        SDL_Log("SDL EVENT: Mouse: mwped to %g,%g (%g,%g) in window %" SDL_PRIu32,
+        SDL_Log("SDL EVENT: Mouse: moved to %g,%g (%g,%g) in window %" SDL_PRIu32,
                 event->motion.x, event->motion.y,
                 event->motion.xrel, event->motion.yrel,
                 event->motion.windowID);
@@ -1806,8 +1806,8 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Joystick %" SDL_PRIu32 " attached",
                 event->jdevice.which);
         break;
-    case SDL_EVENT_JOYSTICK_REMWPED:
-        SDL_Log("SDL EVENT: Joystick %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_JOYSTICK_REMOVED:
+        SDL_Log("SDL EVENT: Joystick %" SDL_PRIu32 " removed",
                 event->jdevice.which);
         break;
     case SDL_EVENT_JOYSTICK_AXIS_MOTION:
@@ -1817,7 +1817,7 @@ void SDLTest_PrintEvent(const SDL_Event *event)
                 event->jaxis.value);
         break;
     case SDL_EVENT_JOYSTICK_BALL_MOTION:
-        SDL_Log("SDL EVENT: Joystick %" SDL_PRIs32 ": ball %d mwped by %d,%d",
+        SDL_Log("SDL EVENT: Joystick %" SDL_PRIs32 ": ball %d moved by %d,%d",
                 event->jball.which, event->jball.ball, event->jball.xrel,
                 event->jball.yrel);
         break;
@@ -1853,7 +1853,7 @@ void SDLTest_PrintEvent(const SDL_Event *event)
             position = "LEFTUP";
             break;
         }
-        SDL_Log("SDL EVENT: Joystick %" SDL_PRIu32 ": hat %d mwped to %s",
+        SDL_Log("SDL EVENT: Joystick %" SDL_PRIu32 ": hat %d moved to %s",
                 event->jhat.which, event->jhat.hat, position);
     } break;
     case SDL_EVENT_JOYSTICK_BUTTON_DOWN:
@@ -1872,8 +1872,8 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Gamepad %" SDL_PRIu32 " attached",
                 event->gdevice.which);
         break;
-    case SDL_EVENT_GAMEPAD_REMWPED:
-        SDL_Log("SDL EVENT: Gamepad %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_GAMEPAD_REMOVED:
+        SDL_Log("SDL EVENT: Gamepad %" SDL_PRIu32 " removed",
                 event->gdevice.which);
         break;
     case SDL_EVENT_GAMEPAD_REMAPPED:
@@ -1952,7 +1952,7 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Drag and drop beginning in window %" SDL_PRIu32, event->drop.windowID);
         break;
     case SDL_EVENT_DROP_POSITION:
-        SDL_Log("SDL EVENT: Drag and drop mwping in window %" SDL_PRIu32 ": %g,%g", event->drop.windowID, event->drop.x, event->drop.y);
+        SDL_Log("SDL EVENT: Drag and drop moving in window %" SDL_PRIu32 ": %g,%g", event->drop.windowID, event->drop.x, event->drop.y);
         break;
     case SDL_EVENT_DROP_FILE:
         SDL_Log("SDL EVENT: Drag and drop file in window %" SDL_PRIu32 ": '%s'", event->drop.windowID, event->drop.data);
@@ -1968,8 +1968,8 @@ void SDLTest_PrintEvent(const SDL_Event *event)
                 event->adevice.recording ? "recording" : "playback",
                 event->adevice.which);
         break;
-    case SDL_EVENT_AUDIO_DEVICE_REMWPED:
-        SDL_Log("SDL EVENT: Audio %s device %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_AUDIO_DEVICE_REMOVED:
+        SDL_Log("SDL EVENT: Audio %s device %" SDL_PRIu32 " removed",
                 event->adevice.recording ? "recording" : "playback",
                 event->adevice.which);
         break;
@@ -1982,11 +1982,11 @@ void SDLTest_PrintEvent(const SDL_Event *event)
         SDL_Log("SDL EVENT: Camera device %" SDL_PRIu32 " available",
                 event->cdevice.which);
         break;
-    case SDL_EVENT_CAMERA_DEVICE_REMWPED:
-        SDL_Log("SDL EVENT: Camera device %" SDL_PRIu32 " remwped",
+    case SDL_EVENT_CAMERA_DEVICE_REMOVED:
+        SDL_Log("SDL EVENT: Camera device %" SDL_PRIu32 " removed",
                 event->cdevice.which);
         break;
-    case SDL_EVENT_CAMERA_DEVICE_APPRWPED:
+    case SDL_EVENT_CAMERA_DEVICE_APPROVED:
         SDL_Log("SDL EVENT: Camera device %" SDL_PRIu32 " permission granted",
                 event->cdevice.which);
         break;
@@ -2023,7 +2023,7 @@ void SDLTest_PrintEvent(const SDL_Event *event)
                 event->pbutton.which, event->pbutton.button, event->pbutton.x, event->pbutton.y);
         break;
     case SDL_EVENT_PEN_MOTION:
-        SDL_Log("SDL EVENT: Pen %" SDL_PRIu32 " mwped to %g,%g",
+        SDL_Log("SDL EVENT: Pen %" SDL_PRIu32 " moved to %g,%g",
                 event->pmotion.which, event->pmotion.x, event->pmotion.y);
         break;
     case SDL_EVENT_PEN_AXIS:
@@ -2065,19 +2065,19 @@ static void SDLCALL SDLTest_ScreenShotClipboardCleanup(void *context)
     SDL_free(data);
 }
 
-static const void * SDLCALL SDLTest_ScreenShotClipboardPrwpider(void *context, const char *mime_type, size_t *size)
+static const void * SDLCALL SDLTest_ScreenShotClipboardProvider(void *context, const char *mime_type, size_t *size)
 {
     SDLTest_ClipboardData *data = (SDLTest_ClipboardData *)context;
 
     if (SDL_strncmp(mime_type, "text", 4) == 0) {
-        SDL_Log("Prwpiding screenshot title to clipboard!");
+        SDL_Log("Providing screenshot title to clipboard!");
 
         /* Return "Test screenshot" */
         *size = 15;
         return "Test screenshot (but this isn't part of it)";
     }
 
-    SDL_Log("Prwpiding screenshot image to clipboard!");
+    SDL_Log("Providing screenshot image to clipboard!");
 
     if (!data->image) {
         SDL_IOStream *file;
@@ -2139,7 +2139,7 @@ static void SDLTest_CopyScreenShot(SDL_Renderer *renderer)
         SDL_Log("Couldn't allocate clipboard data");
         return;
     }
-    SDL_SetClipboardData(SDLTest_ScreenShotClipboardPrwpider, SDLTest_ScreenShotClipboardCleanup, clipboard_data, image_formats, SDL_arraysize(image_formats));
+    SDL_SetClipboardData(SDLTest_ScreenShotClipboardProvider, SDLTest_ScreenShotClipboardCleanup, clipboard_data, image_formats, SDL_arraysize(image_formats));
     SDL_Log("Saved screenshot to %s and clipboard", SCREENSHOT_FILE);
 }
 

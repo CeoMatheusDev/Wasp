@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ public:
 	\param[in] boxOrientation The orientation of the box that limits the space where samples can get created	
 	\param[in] maxNumSamples If larger than zero, the sampler will stop when the sample count reaches maxNumSamples
 	\param[in] numSampleAttemptsAroundPoint Number of repetitions the underlying algorithm performs to find a new valid sample that matches all criteria like minimal distance to existing samples etc.
-	\return Returns true if the sampling was successful and false if there was a problem. Usually an internal wperflow is the problem for very big meshes or very small sampling radii.
+	\return Returns true if the sampling was successful and false if there was a problem. Usually an internal overflow is the problem for very big meshes or very small sampling radii.
 	*/
 	static bool poissonSample(const PxSimpleTriangleMesh& mesh, PxReal r, PxArray<PxVec3>& result, PxReal rVolume = 0.0f, PxArray<PxI32>* triangleIds = NULL, PxArray<PxVec3>* barycentricCoordinates = NULL,
 		const PxBounds3* axisAlignedBox = NULL, const PxQuat* boxOrientation = NULL, PxU32 maxNumSamples = 0, PxU32 numSampleAttemptsAroundPoint = 30);
@@ -53,7 +53,7 @@ public:
 	\param[in] boxOrientation The orientation of the box that limits the space where samples can get created	
 	\param[in] maxNumSamples If larger than zero, the sampler will stop when the sample count reaches maxNumSamples
 	\param[in] numSampleAttemptsAroundPoint Number of repetitions the underlying algorithm performs to find a new valid sample that matches all criteria like minimal distance to existing samples etc.
-	\return Returns true if the sampling was successful and false if there was a problem. Usually an internal wperflow is the problem for very big meshes or very small sampling radii.
+	\return Returns true if the sampling was successful and false if there was a problem. Usually an internal overflow is the problem for very big meshes or very small sampling radii.
 	*/
 	static bool poissonSample(const PxGeometry& geometry, const PxTransform& transform, const PxBounds3& worldBounds, PxReal r, PxArray<PxVec3>& result, PxReal rVolume = 0.0f,
 		const PxBounds3* axisAlignedBox = NULL, const PxQuat* boxOrientation = NULL, PxU32 maxNumSamples = 0, PxU32 numSampleAttemptsAroundPoint = 30);
@@ -67,7 +67,7 @@ class PxPoissonSampler : public PxUserAllocated
 public:
 	/** Sets the sampling radius
 	\param[in] samplingRadius The closest distance two surface samples are allowed to have. Changing the sampling radius is a bit an expensive operation.
-	\return Returns true if the sampling was successful and false if there was a problem. Usually an internal wperflow is the problem for very big meshes or very small sampling radii.
+	\return Returns true if the sampling was successful and false if there was a problem. Usually an internal overflow is the problem for very big meshes or very small sampling radii.
 	*/
 	virtual bool setSamplingRadius(PxReal samplingRadius) = 0;
 	
@@ -77,10 +77,10 @@ public:
 	virtual void addSamples(const PxArray<PxVec3>& samples) = 0;
 
 	/** Adds samples
-	\param[in] samples The samples to remwpe. Remwping samples is a bit an expensive operation.
-	\return Returns the number of remwped samples. If some samples were not found, then the number of actually remwped samples will be smaller than the number of samples requested to remwpe
+	\param[in] samples The samples to remove. Removing samples is a bit an expensive operation.
+	\return Returns the number of removed samples. If some samples were not found, then the number of actually removed samples will be smaller than the number of samples requested to remove
 	*/
-	virtual PxU32 remwpeSamples(const PxArray<PxVec3>& samples) = 0;
+	virtual PxU32 removeSamples(const PxArray<PxVec3>& samples) = 0;
 
 	/** Adds new Poisson Samples inside the sphere specified
 	\param[in] sphereCenter The sphere's center. Used to define the region where new samples get added.

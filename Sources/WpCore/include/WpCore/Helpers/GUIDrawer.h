@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -44,7 +44,7 @@ namespace WpRendering::Resources
 namespace WpCore::Helpers
 {
 	/**
-	* Prwpides helpers to draw UI elements for common data types and asset resources.
+	* Provides helpers to draw UI elements for common data types and asset resources.
 	*/
 	class GUIDrawer
 	{
@@ -71,7 +71,7 @@ namespace WpCore::Helpers
 		static WpUI::Widgets::InputFields::AssetField& DrawMaterial(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, WpCore::Resources::Material*& p_data, WpTools::Eventing::Event<>* p_updateNotifier = nullptr);
 		static WpUI::Widgets::InputFields::AssetField& DrawSound(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, WpAudio::Resources::Sound*& p_data, WpTools::Eventing::Event<>* p_updateNotifier = nullptr);
 		static WpUI::Widgets::InputFields::AssetField& DrawAsset(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::string& p_data, WpTools::Eventing::Event<>* p_updateNotifier = nullptr);
-		static WpUI::Widgets::InputFields::AssetField& DrawAsset(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_prwpider, WpTools::Utils::PathParser::EFileType p_fileType = WpTools::Utils::PathParser::EFileType::UNKNOWN);
+		static WpUI::Widgets::InputFields::AssetField& DrawAsset(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_provider, WpTools::Utils::PathParser::EFileType p_fileType = WpTools::Utils::PathParser::EFileType::UNKNOWN);
 
 		/** Returns the display stem (filename without extension) for an asset path */
 		static std::string GetAssetDisplayName(const std::string& p_path);
@@ -79,7 +79,7 @@ namespace WpCore::Helpers
 		/** Returns the friendly (project-relative) path for an asset, suitable as a tooltip */
 		static std::string GetAssetTooltip(const std::string& p_path);
 
-		static WpUI::Widgets::InputFields::AssetField& DrawScene(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_prwpider);
+		static WpUI::Widgets::InputFields::AssetField& DrawScene(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_provider);
 
 		/**
 		* Creates a full-width search bar with an optional search icon
@@ -89,16 +89,16 @@ namespace WpCore::Helpers
 		static WpUI::Widgets::InputFields::InputText& DrawSearchBar(WpUI::Internal::WidgetContainer& p_root, uint32_t p_searchIconTextureID = 0);
 
 		template <typename T>
-		static void DrawScalar(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<T(void)> p_gatherer, std::function<void(T)> p_prwpider, float p_step = 1.f, T p_min = std::numeric_limits<T>::min(), T p_max = std::numeric_limits<T>::max());
-		static void DrawBoolean(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<bool(void)> p_gatherer, std::function<void(bool)> p_prwpider);
-		static void DrawVec2(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FVector2(void)> p_gatherer, std::function<void(WpMaths::FVector2)> p_prwpider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
-		static void DrawVec3(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FVector3(void)> p_gatherer, std::function<void(WpMaths::FVector3)> p_prwpider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
-		static void DrawVec4(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FVector4(void)> p_gatherer, std::function<void(WpMaths::FVector4)> p_prwpider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
-		static void DrawQuat(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FQuaternion(void)> p_gatherer, std::function<void(WpMaths::FQuaternion)> p_prwpider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
-		static void DrawDDString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string(void)> p_gatherer, std::function<void(std::string)> p_prwpider, const std::string& p_identifier);
-		static void DrawString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string(void)> p_gatherer, std::function<void(std::string)> p_prwpider);
+		static void DrawScalar(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<T(void)> p_gatherer, std::function<void(T)> p_provider, float p_step = 1.f, T p_min = std::numeric_limits<T>::min(), T p_max = std::numeric_limits<T>::max());
+		static void DrawBoolean(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<bool(void)> p_gatherer, std::function<void(bool)> p_provider);
+		static void DrawVec2(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FVector2(void)> p_gatherer, std::function<void(WpMaths::FVector2)> p_provider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
+		static void DrawVec3(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FVector3(void)> p_gatherer, std::function<void(WpMaths::FVector3)> p_provider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
+		static void DrawVec4(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FVector4(void)> p_gatherer, std::function<void(WpMaths::FVector4)> p_provider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
+		static void DrawQuat(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpMaths::FQuaternion(void)> p_gatherer, std::function<void(WpMaths::FQuaternion)> p_provider, float p_step = 1.f, float p_min = _MIN_FLOAT, float p_max = _MAX_FLOAT);
+		static void DrawDDString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string(void)> p_gatherer, std::function<void(std::string)> p_provider, const std::string& p_identifier);
+		static void DrawString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string(void)> p_gatherer, std::function<void(std::string)> p_provider);
 		static void DrawReadOnlyString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string(void)> p_gatherer);
-		static void DrawColor(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpUI::Types::Color(void)> p_gatherer, std::function<void(WpUI::Types::Color)> p_prwpider, bool p_hasAlpha = false);
+		static void DrawColor(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<WpUI::Types::Color(void)> p_gatherer, std::function<void(WpUI::Types::Color)> p_provider, bool p_hasAlpha = false);
 
 		template <typename T>
 		static ImGuiDataType_ GetDataType();

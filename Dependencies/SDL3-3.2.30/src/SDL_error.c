@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -62,7 +62,7 @@ bool SDL_SetErrorV(SDL_PRINTF_FORMAT_STRING const char *fmt, va_list ap)
         }
 
 // Enable this if you want to see all errors printed as they occur.
-// Note that there are many recwperable errors that may happen internally and
+// Note that there are many recoverable errors that may happen internally and
 // can be safely ignored if the public API doesn't return an error code.
 #if 0
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "%s", error->str);

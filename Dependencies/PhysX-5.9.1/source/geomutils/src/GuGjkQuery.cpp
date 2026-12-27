@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -6,7 +6,7 @@
 #include "geometry/PxGjkQuery.h"
 
 #include "GuInternal.h"
-#include "GuWperlapTests.h"
+#include "GuOverlapTests.h"
 #include "GuSweepTests.h"
 #include "GuRaycastTests.h"
 #include "GuBoxConversion.h"
@@ -201,7 +201,7 @@ bool PxGjkQuery::raycast(const Support& shape, const PxTransform& pose, const Px
 	return false;
 }
 
-bool PxGjkQuery::wperlap(const Support& a, const Support& b, const PxTransform& poseA, const PxTransform& poseB)
+bool PxGjkQuery::overlap(const Support& a, const Support& b, const PxTransform& poseA, const PxTransform& poseB)
 {
 	const PxTransformV transf0 = loadTransformU(poseA);
 	const PxTransformV transf1 = loadTransformU(poseB);

@@ -7,7 +7,7 @@ ERROR: 0:7: 'attribute' : not supported in this stage: fragment
 ERROR: 0:7: 'float' : type requires declaration of default precision qualifier 
 ERROR: 0:9: '=' :  cannot convert from ' const int' to ' global mediump float'
 ERROR: 0:11: 'uniform block' : not supported for this version or the enabled extensions 
-ERROR: 0:19: 'foo' : no matching wperloaded function found 
+ERROR: 0:19: 'foo' : no matching overloaded function found 
 ERROR: 0:20: 'bit shift left' : not supported for this version or the enabled extensions 
 ERROR: 0:21: 'bit shift right' : not supported for this version or the enabled extensions 
 ERROR: 0:22: 'array comparison' : not supported for this version or the enabled extensions 
@@ -59,8 +59,8 @@ ERROR: 0:93: 'fwidth' : required extension not requested: GL_OES_standard_deriva
 ERROR: 0:103: 'gl_FragDepth' : undeclared identifier 
 ERROR: 0:104: 'gl_FragDepthEXT' : required extension not requested: GL_EXT_frag_depth
 ERROR: 0:111: 'gl_FragDepth' : undeclared identifier 
-ERROR: 0:134: 'texture3D' : no matching wperloaded function found 
-ERROR: 0:135: 'texture2DProjLod' : no matching wperloaded function found 
+ERROR: 0:134: 'texture3D' : no matching overloaded function found 
+ERROR: 0:135: 'texture2DProjLod' : no matching overloaded function found 
 ERROR: 0:137: 'bitwise not' : not supported for this version or the enabled extensions 
 ERROR: 0:138: 'bitwise inclusive or' : not supported for this version or the enabled extensions 
 ERROR: 0:139: 'bitwise and' : not supported for this version or the enabled extensions 
@@ -68,7 +68,7 @@ ERROR: 0:145: 'a' : redefinition
 ERROR: 0:147: 'texture2DProjGradEXT' : required extension not requested: GL_EXT_shader_texture_lod
 ERROR: 0:151: 'floating-point suffix' : not supported for this version or the enabled extensions 
 ERROR: 0:152: 'floating-point suffix' : not supported for this version or the enabled extensions 
-ERROR: 0:167: 'highp' : wperloaded functions must have the same parameter precision qualifiers for argument 2
+ERROR: 0:167: 'highp' : overloaded functions must have the same parameter precision qualifiers for argument 2
 ERROR: 0:170: 'multiple prototypes for same function' : not supported for this version or the enabled extensions 
 ERROR: 0:177: 'multiple prototypes for same function' : not supported for this version or the enabled extensions 
 ERROR: 0:179: 'fragment-shader struct input' : not supported for this version or the enabled extensions 
@@ -103,7 +103,7 @@ Requested GL_OES_standard_derivatives
 Requested GL_OES_texture_3D
 ERROR: node is still EOpNull!
 0:3  Sequence
-0:3    mwpe second child to first child ( temp 3-element array of mediump int)
+0:3    move second child to first child ( temp 3-element array of mediump int)
 0:3      'a' ( global 3-element array of mediump int)
 0:3      Constant:
 0:3        2 (const int)
@@ -115,11 +115,11 @@ ERROR: node is still EOpNull!
 0:19      Constant:
 0:19        0.000000
 0:20      Sequence
-0:20        mwpe second child to first child ( temp mediump int)
+0:20        move second child to first child ( temp mediump int)
 0:20          's' ( temp mediump int)
 0:20          Constant:
 0:20            16 (const int)
-0:21      mwpe second child to first child ( temp mediump int)
+0:21      move second child to first child ( temp mediump int)
 0:21        's' ( temp mediump int)
 0:21        Constant:
 0:21          4 (const int)
@@ -129,19 +129,19 @@ ERROR: node is still EOpNull!
 0:22          'a' ( global 3-element array of mediump int)
 0:22          'a' ( global 3-element array of mediump int)
 0:22        true case is null
-0:24      mwpe second child to first child ( temp mediump int)
+0:24      move second child to first child ( temp mediump int)
 0:24        'b' ( temp mediump int)
 0:24        bitwise and ( temp mediump int)
 0:24          'c' ( temp mediump int)
 0:24          Constant:
 0:24            4 (const int)
-0:25      mwpe second child to first child ( temp mediump int)
+0:25      move second child to first child ( temp mediump int)
 0:25        'b' ( temp mediump int)
 0:25        mod ( temp mediump int)
 0:25          'c' ( temp mediump int)
 0:25          Constant:
 0:25            4 (const int)
-0:26      mwpe second child to first child ( temp mediump int)
+0:26      move second child to first child ( temp mediump int)
 0:26        'b' ( temp mediump int)
 0:26        inclusive-or ( temp mediump int)
 0:26          'c' ( temp mediump int)
@@ -159,7 +159,7 @@ ERROR: node is still EOpNull!
 0:29        'b' ( temp mediump int)
 0:29        Constant:
 0:29          3 (const int)
-0:36      mwpe second child to first child ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
+0:36      move second child to first child ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
 0:36        's1' ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
 0:36        's2' ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
 0:37      Test condition and select ( temp void)
@@ -220,19 +220,19 @@ ERROR: node is still EOpNull!
 0:101        0.000000
 0:102      fwidth ( global mediump float)
 0:102        'f13' ( invariant global mediump float)
-0:103      mwpe second child to first child ( temp mediump float)
+0:103      move second child to first child ( temp mediump float)
 0:103        'gl_FragDepth' ( temp mediump float)
 0:103        'f13' ( invariant global mediump float)
-0:104      mwpe second child to first child ( temp highp float)
+0:104      move second child to first child ( temp highp float)
 0:104        'gl_FragDepthEXT' ( gl_FragDepth highp float FragDepth)
 0:104        'f13' ( invariant global mediump float)
 0:109  Function Definition: foo239( ( global void)
 0:109    Function Parameters: 
 0:111    Sequence
-0:111      mwpe second child to first child ( temp mediump float)
+0:111      move second child to first child ( temp mediump float)
 0:111        'gl_FragDepth' ( temp mediump float)
 0:111        'f13' ( invariant global mediump float)
-0:112      mwpe second child to first child ( temp highp float)
+0:112      move second child to first child ( temp highp float)
 0:112        'gl_FragDepthEXT' ( gl_FragDepth highp float FragDepth)
 0:112        'f13' ( invariant global mediump float)
 0:119  Function Definition: foo245( ( global void)
@@ -293,12 +293,12 @@ ERROR: node is still EOpNull!
 0:148      Branch: Return with expression
 0:148        'a' ( in mediump int)
 0:151  Sequence
-0:151    mwpe second child to first child ( temp mediump float)
+0:151    move second child to first child ( temp mediump float)
 0:151      'f123' ( global mediump float)
 0:151      Constant:
 0:151        4.000000
 0:152  Sequence
-0:152    mwpe second child to first child ( temp mediump float)
+0:152    move second child to first child ( temp mediump float)
 0:152      'f124' ( global mediump float)
 0:152      Constant:
 0:152        50000000000.000000
@@ -368,14 +368,14 @@ ERROR: node is still EOpNull!
 0:205  Function Definition: blendFuncFail( ( global void)
 0:205    Function Parameters: 
 0:207    Sequence
-0:207      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:207      move second child to first child ( temp mediump 4-component vector of float)
 0:207        'gl_SecondaryFragColorEXT' ( out mediump 4-component vector of float SecondaryFragColorEXT)
 0:207        Constant:
 0:207          1.000000
 0:207          1.000000
 0:207          1.000000
 0:207          1.000000
-0:208      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:208      move second child to first child ( temp mediump 4-component vector of float)
 0:208        direct index ( temp mediump 4-component vector of float SecondaryFragDataEXT)
 0:208          'gl_SecondaryFragDataEXT' ( out 1-element array of mediump 4-component vector of float SecondaryFragDataEXT)
 0:208          Constant:
@@ -388,14 +388,14 @@ ERROR: node is still EOpNull!
 0:211  Function Definition: blendFunc( ( global void)
 0:211    Function Parameters: 
 0:213    Sequence
-0:213      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:213      move second child to first child ( temp mediump 4-component vector of float)
 0:213        'gl_SecondaryFragColorEXT' ( out mediump 4-component vector of float SecondaryFragColorEXT)
 0:213        Constant:
 0:213          1.000000
 0:213          1.000000
 0:213          1.000000
 0:213          1.000000
-0:214      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:214      move second child to first child ( temp mediump 4-component vector of float)
 0:214        direct index ( temp mediump 4-component vector of float SecondaryFragDataEXT)
 0:214          'gl_SecondaryFragDataEXT' ( out 1-element array of mediump 4-component vector of float SecondaryFragDataEXT)
 0:214          Constant:
@@ -412,7 +412,7 @@ ERROR: node is still EOpNull!
 0:224        Constant:
 0:224          12.000000
 0:227  Sequence
-0:227    mwpe second child to first child ( temp mediump int)
+0:227    move second child to first child ( temp mediump int)
 0:227      'init1' ( global mediump int)
 0:227      Test condition and select ( temp mediump int)
 0:227        Condition
@@ -424,7 +424,7 @@ ERROR: node is still EOpNull!
 0:227        Constant:
 0:227          2 (const int)
 0:233  Sequence
-0:233    mwpe second child to first child ( temp mediump int)
+0:233    move second child to first child ( temp mediump int)
 0:233      'init2' ( global mediump int)
 0:233      Test condition and select ( temp mediump int)
 0:233        Condition
@@ -483,7 +483,7 @@ Requested GL_OES_standard_derivatives
 Requested GL_OES_texture_3D
 ERROR: node is still EOpNull!
 0:3  Sequence
-0:3    mwpe second child to first child ( temp 3-element array of mediump int)
+0:3    move second child to first child ( temp 3-element array of mediump int)
 0:3      'a' ( global 3-element array of mediump int)
 0:3      Constant:
 0:3        2 (const int)
@@ -495,11 +495,11 @@ ERROR: node is still EOpNull!
 0:19      Constant:
 0:19        0.000000
 0:20      Sequence
-0:20        mwpe second child to first child ( temp mediump int)
+0:20        move second child to first child ( temp mediump int)
 0:20          's' ( temp mediump int)
 0:20          Constant:
 0:20            16 (const int)
-0:21      mwpe second child to first child ( temp mediump int)
+0:21      move second child to first child ( temp mediump int)
 0:21        's' ( temp mediump int)
 0:21        Constant:
 0:21          4 (const int)
@@ -509,19 +509,19 @@ ERROR: node is still EOpNull!
 0:22          'a' ( global 3-element array of mediump int)
 0:22          'a' ( global 3-element array of mediump int)
 0:22        true case is null
-0:24      mwpe second child to first child ( temp mediump int)
+0:24      move second child to first child ( temp mediump int)
 0:24        'b' ( temp mediump int)
 0:24        bitwise and ( temp mediump int)
 0:24          'c' ( temp mediump int)
 0:24          Constant:
 0:24            4 (const int)
-0:25      mwpe second child to first child ( temp mediump int)
+0:25      move second child to first child ( temp mediump int)
 0:25        'b' ( temp mediump int)
 0:25        mod ( temp mediump int)
 0:25          'c' ( temp mediump int)
 0:25          Constant:
 0:25            4 (const int)
-0:26      mwpe second child to first child ( temp mediump int)
+0:26      move second child to first child ( temp mediump int)
 0:26        'b' ( temp mediump int)
 0:26        inclusive-or ( temp mediump int)
 0:26          'c' ( temp mediump int)
@@ -539,7 +539,7 @@ ERROR: node is still EOpNull!
 0:29        'b' ( temp mediump int)
 0:29        Constant:
 0:29          3 (const int)
-0:36      mwpe second child to first child ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
+0:36      move second child to first child ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
 0:36        's1' ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
 0:36        's2' ( temp structure{ temp mediump float f,  temp 10-element array of mediump float a})
 0:37      Test condition and select ( temp void)
@@ -556,17 +556,17 @@ ERROR: node is still EOpNull!
 0:38        true case is null
 0:40      'b' ( temp mediump int)
 0:151  Sequence
-0:151    mwpe second child to first child ( temp mediump float)
+0:151    move second child to first child ( temp mediump float)
 0:151      'f123' ( global mediump float)
 0:151      Constant:
 0:151        4.000000
 0:152  Sequence
-0:152    mwpe second child to first child ( temp mediump float)
+0:152    move second child to first child ( temp mediump float)
 0:152      'f124' ( global mediump float)
 0:152      Constant:
 0:152        50000000000.000000
 0:227  Sequence
-0:227    mwpe second child to first child ( temp mediump int)
+0:227    move second child to first child ( temp mediump int)
 0:227      'init1' ( global mediump int)
 0:227      Test condition and select ( temp mediump int)
 0:227        Condition
@@ -578,7 +578,7 @@ ERROR: node is still EOpNull!
 0:227        Constant:
 0:227          2 (const int)
 0:233  Sequence
-0:233    mwpe second child to first child ( temp mediump int)
+0:233    move second child to first child ( temp mediump int)
 0:233      'init2' ( global mediump int)
 0:233      Test condition and select ( temp mediump int)
 0:233        Condition

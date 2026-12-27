@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -11,9 +11,9 @@
 	PX_FORCE_INLINE PxIntBool BV4_ProcessNodeNoOrder(PxU32* PX_RESTRICT Stack, PxU32& Nb, const BVDataPacked* PX_RESTRICT node, ParamsT* PX_RESTRICT params)
 	{
 	#ifdef GU_BV4_QUANTIZED_TREE
-		if(BV4_SegmentAABBWperlap(node+i, params))
+		if(BV4_SegmentAABBOverlap(node+i, params))
 	#else
-		if(BV4_SegmentAABBWperlap(node[i].mAABB.mCenter, node[i].mAABB.mExtents, params))
+		if(BV4_SegmentAABBOverlap(node[i].mAABB.mCenter, node[i].mAABB.mExtents, params))
 	#endif
 		{
 			if(node[i].isLeaf())

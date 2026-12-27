@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -126,7 +126,7 @@ namespace physx
 	};
 
 	//////////////////////////////////////////////////////////////////////////|
-	// Crops the hull with a prwpided plane and with given epsilon
+	// Crops the hull with a provided plane and with given epsilon
 	// returns new hull if succeeded
 	ConvexHull* convexHullCrop(const ConvexHull& convex, const PxPlane& slice, float planetestepsilon);
 

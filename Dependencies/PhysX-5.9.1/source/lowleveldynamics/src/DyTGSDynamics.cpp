@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -372,15 +372,15 @@ public:
 
 	void setSecondContinuation(PxBaseTask* task) { task->addReference();  mSecondContinuation = task; }
 
-	virtual const char* getName() const PX_WPERRIDE { return "MergeTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "MergeTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 	}
 
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
-		mSecondContinuation->remwpeReference();
+		mSecondContinuation->removeReference();
 		Cm::Task::release();
 	}
 };
@@ -408,9 +408,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "KinematicCopyTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "KinematicCopyTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		for (PxU32 i = 0; i<mNbKinematics; i++)
 		{
@@ -441,13 +441,13 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "UpdateContinuationTask";}
+	virtual const char* getName() const PX_OVERRIDE { return "UpdateContinuationTask";}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.updatePostKinematic(mCont, mLostTouchTask, mMaxArticulationLinks);
 		//Allow lost touch task to run once all tasks have be scheduled
-		mLostTouchTask->remwpeReference();
+		mLostTouchTask->removeReference();
 	}
 };
 }
@@ -505,7 +505,7 @@ void DynamicsTGSContext::update(Cm::FlushPool& /*flushPool*/, PxBaseTask* contin
 			mSolverBodyRemapTable.resize(kinematicCount + bodyCount + 1);
 		}
 
-		// integrate and copy all the kinematics - wperkill, since not all kinematics
+		// integrate and copy all the kinematics - overkill, since not all kinematics
 		// need solver bodies
 
 		mSolverBodyVelPool[0] = mWorldSolverBodyVel;
@@ -526,7 +526,7 @@ void DynamicsTGSContext::update(Cm::FlushPool& /*flushPool*/, PxBaseTask* contin
 						&mSolverBodyTxInertiaPool[i + 1], &mSolverBodyDataPool2[i + 1], mContextID);
 
 				kinematicTask->setContinuation(task);
-				kinematicTask->remwpeReference();
+				kinematicTask->removeReference();
 			}
 		}
 	}
@@ -549,7 +549,7 @@ void DynamicsTGSContext::update(Cm::FlushPool& /*flushPool*/, PxBaseTask* contin
 		mTempSolverConstraintDescPool.forceSize_Unsafe(totalConstraintCount);
 	}
 
-	task->remwpeReference();
+	task->removeReference();
 }
 
 void DynamicsTGSContext::updatePostKinematic(PxBaseTask* continuation, PxBaseTask* lostTouchTask, PxU32 maxLinks)
@@ -637,7 +637,7 @@ void DynamicsTGSContext::updatePostKinematic(PxBaseTask* continuation, PxBaseTas
 		constraintIndex += constraintCount;
 	}
 
-	mergeTask->remwpeReference();
+	mergeTask->removeReference();
 }
 
 void DynamicsTGSContext::prepareBodiesAndConstraints(const SolverIslandObjectsStep& objects, IslandContextStep& islandContext)
@@ -1227,7 +1227,7 @@ void integrateCoreStep(PxTGSSolverBodyVel& vel, PxTGSSolverBodyTxInertia& txIner
 	solverBodyData.deltaAngDt = vel.deltaAngDt;*/
 }
 
-void DynamicsTGSContext::applySubstepGravity(PxsRigidBody** bodies, PxsExternalAccelerationPrwpider& externalAccelerations, 
+void DynamicsTGSContext::applySubstepGravity(PxsRigidBody** bodies, PxsExternalAccelerationProvider& externalAccelerations, 
 	PxU32 count, PxTGSSolverBodyVel* vels, PxReal dt, PxTGSSolverBodyTxInertia* PX_RESTRICT txInertias, PxU32* nodeIndexArray)
 {
 	const PxVec3 gravityTimesDt = dt * mGravity;
@@ -1393,9 +1393,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "ArticulationTask";  }
+	virtual const char* getName() const PX_OVERRIDE { return "ArticulationTask";  }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxU32 maxLinks = 0;
 		for (PxU32 i = 0; i < mNbDescs; i++)
@@ -1445,7 +1445,7 @@ void DynamicsTGSContext::setupArticulations(IslandContextStep& islandContext, co
 			endIdx - a, gravity, dt, getContextId(), mIsExternalForcesEveryTgsIterationEnabled);
 
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 	}
 
 	velIters = PxMax(maxVelIters, velIters);
@@ -1486,9 +1486,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SetupDescsTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SetupDescsTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.setupDescs(mIslandContext, mObjects, mBodyRemapTable, mSolverBodyOffset, mOutputs);
 		mIslandContext.mArticulationOffset = mIslandContext.mThreadContext->contactDescArraySize;
@@ -1524,9 +1524,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PreIntegrateParallelTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PreIntegrateParallelTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxU32 posIters = 0;
 		PxU32 velIters = 0;
@@ -1566,9 +1566,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PreIntegrateTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PreIntegrateTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const PxU32 BodiesPerTask = 512;
 
@@ -1591,7 +1591,7 @@ public:
 						nbToProcess, mGravity, mDt, mPosIters, mVelIters, mContext);
 
 				task->setContinuation(mCont);
-				task->remwpeReference();
+				task->removeReference();
 			}
 		}
 	}
@@ -1615,7 +1615,7 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SetStepperTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SetStepperTask"; }
 
 	void setAdditionalContinuation(PxBaseTask* cont)
 	{
@@ -1623,7 +1623,7 @@ public:
 		cont->addReference();
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxReal dt = mContext.getDt();
 
@@ -1632,10 +1632,10 @@ public:
 		mIslandContext.mBiasCoefficients.set(false, true, mIslandContext.mPosIters);
 	}
 
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		Cm::Task::release();
-		mAdditionalContinuation->remwpeReference();
+		mAdditionalContinuation->removeReference();
 	}
 };
 
@@ -1659,9 +1659,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SetupArticulationTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SetupArticulationTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxU32 posIters = 0, velIters = 0;
 		mContext.setupArticulations(mIslandContext, mGravity, mDt, posIters, velIters, mCont);
@@ -1688,9 +1688,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SetupArticulationInternalConstraintsTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SetupArticulationInternalConstraintsTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.setupArticulationInternalConstraints(mIslandContext, mDt, mIslandContext.mInvStepDt);
 	}
@@ -1726,9 +1726,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SetupSolverConstraintsSubTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SetupSolverConstraintsSubTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		ThreadContext* tempContext = mContext.getThreadContext();
 		tempContext->mConstraintBlockStream.reset();
@@ -1761,7 +1761,7 @@ public:
 		mIslandContext(islandContext)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const PxReal correlationDist = mDynamicsContext.getCorrelationDistance();
 		const PxReal bounceThreshold = mDynamicsContext.getBounceThreshold();
@@ -1772,7 +1772,7 @@ public:
 		const PxReal invDt = 1.0f / dt;
 
 		ThreadContext* threadContext = mDynamicsContext.getThreadContext();
-		threadContext->mConstraintBlockStream.reset(); //ensure there's no left-wper memory that belonged to another island
+		threadContext->mConstraintBlockStream.reset(); //ensure there's no left-over memory that belonged to another island
 
 		/*threadContext->mZVector.forceSize_Unsafe(0);
 		threadContext->mZVector.reserve(mThreadContext.mMaxArticulationLinks);
@@ -1788,7 +1788,7 @@ public:
 		mDynamicsContext.putThreadContext(threadContext);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.PxsCreateArticConstraintsSubTask";
 	}
@@ -1824,9 +1824,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SetupSolverConstraintsTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SetupSolverConstraintsTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		Dy::ThreadContext& threadContext = *mIslandContext.mThreadContext;
 		const PxU32 nbBatches = threadContext.numContactConstraintBatches;
@@ -1840,7 +1840,7 @@ public:
 					mIslandContext.mBiasCoefficients.rigidContact, mIslandContext.mBiasCoefficients.joint, threadContext, mContext);
 
 			task->setContinuation(mCont);
-			task->remwpeReference();
+			task->removeReference();
 		}
 
 		const PxU32 articCount = mIslandContext.mCounts.articulations;
@@ -1854,7 +1854,7 @@ public:
 					mIslandContext);
 
 			task->setContinuation(mCont);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 };
@@ -1877,9 +1877,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PartitionTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PartitionTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		Dy::ThreadContext& threadContext = *mIslandContext.mThreadContext;
 
@@ -1895,14 +1895,14 @@ public:
 		// PT: maxPartitions = PX_MAX_U32 in PGS. Was there a reason to limit it for TGS?
 		const ConstraintPartitionIn in(	reinterpret_cast<PxU8*>(mSolverBodyData), mIslandContext.mCounts.bodies, sizeof(PxTGSSolverBodyVel),
 										eaArticulations, numArticulations, mContactDescPtr, totalDescCount, 64, false);
-		//args.mBitField = &threadContext.mPartitionNormalizationBitmap;	// PT: remwped, unused
+		//args.mBitField = &threadContext.mPartitionNormalizationBitmap;	// PT: removed, unused
 
 		ConstraintPartitionOut out(mIslandContext.mObjects.orderedConstraintDescs, mIslandContext.mObjects.tempConstraintDescs, &threadContext.mConstraintsPerPartition);
 
 		threadContext.mMaxPartitions = partitionContactConstraints(out, in);
 		threadContext.mNumDifferentBodyConstraints = out.mNumDifferentBodyConstraints;
 		threadContext.mNumStaticConstraints = out.mNumStaticConstraints;
-		threadContext.mHasWperflowPartitions = out.mNumWperflowConstraints != 0;
+		threadContext.mHasOverflowPartitions = out.mNumOverflowConstraints != 0;
 
 		{
 			const PxU32 descCount = threadContext.mNumDifferentBodyConstraints;
@@ -1924,10 +1924,10 @@ public:
 
 			PxU32 headersPerPartition = 0;
 
-			//KS - if we have wperflowed the partition limit, wperflow constraints are pushed
+			//KS - if we have overflowed the partition limit, overflow constraints are pushed
 			//into 0th partition. If that's the case, we need to disallow batching of constraints
 			//in 0th partition.
-			PxU32 maxBatchSize = out.mNumWperflowConstraints == 0 ? maxBatchSize2 : 1;
+			PxU32 maxBatchSize = out.mNumOverflowConstraints == 0 ? maxBatchSize2 : 1;
 
 			for (PxU32 a = 0; a < descCount;)
 			{
@@ -1997,9 +1997,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "ParallelSolveTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "ParallelSolveTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.iterativeSolveIslandParallel(mObjects, mCounts, *mIslandContext.mThreadContext, mIslandContext.mStepDt, mTotalDt, mIslandContext.mPosIters, mIslandContext.mVelIters,
 			mIslandContext.mBiasCoefficients.articulation,
@@ -2027,9 +2027,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SolveIslandTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SolveIslandTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxU32 totalCount = 0;
 		PxU32 totalPartitions = 0;
@@ -2079,7 +2079,7 @@ public:
 					if(type == DY_SC_TYPE_STATIC_CONTACT)
 					{
 						//Check if any block of constraints is classified as type static (single) contact constraint.
-						//If they are, iterate wper all constraints grouped with it and switch to "dynamic" contact constraint
+						//If they are, iterate over all constraints grouped with it and switch to "dynamic" contact constraint
 						//type if there's a dynamic contact constraint in the group.
 						for(PxU32 c = 1; c < newStride; ++c)
 						{
@@ -2102,15 +2102,15 @@ public:
 			if (numBatchesInPartition)
 				totalPartitions++;
 			else if (a == 0)
-				threadContext.mHasWperflowPartitions = false; //If our first partition is now empty, we have no wperflows so clear the wperflow flag
+				threadContext.mHasOverflowPartitions = false; //If our first partition is now empty, we have no overflows so clear the overflow flag
 			totalCount += numBatchesInPartition;
 		}
 
 		currIndex = totalCount;
 
-		processWperflowConstraints(reinterpret_cast<PxU8*>(mContext.mSolverBodyVelPool.begin() + mObjects.solverBodyOffset+1), sizeof(PxTGSSolverBodyVel),
+		processOverflowConstraints(reinterpret_cast<PxU8*>(mContext.mSolverBodyVelPool.begin() + mObjects.solverBodyOffset+1), sizeof(PxTGSSolverBodyVel),
 			mCounts.bodies, threadContext.mArticulationArray, threadContext.mNbArticulations, contactDescBegin,
-			threadContext.mHasWperflowPartitions ? threadContext.mConstraintsPerPartition[0] : 0);
+			threadContext.mHasOverflowPartitions ? threadContext.mConstraintsPerPartition[0] : 0);
 
 		//Decision whether to spawn multi-threaded solver or single-threaded solver...
 
@@ -2138,15 +2138,15 @@ public:
 
 			PxU32 nbHeadersPerPartition;
 			
-			if (threadContext.mHasWperflowPartitions)
+			if (threadContext.mHasOverflowPartitions)
 			{
 				// jcarius: mitigating potential divide-by-zero problem. It's unclear whether size originally includes
-				// the wperflow partition or not.
+				// the overflow partition or not.
 				const PxU32 size = threadContext.mConstraintsPerPartition.size();
-				const PxU32 nbPartitionsMinusWperflow = (size > 1) ? (size - 1) : 1;
+				const PxU32 nbPartitionsMinusOverflow = (size > 1) ? (size - 1) : 1;
 
-				PxU32 nbConstraintsMinusWperflow = currIndex - threadContext.mConstraintsPerPartition[0];
-				nbHeadersPerPartition = ((nbConstraintsMinusWperflow + nbPartitionsMinusWperflow - 1) / nbPartitionsMinusWperflow);
+				PxU32 nbConstraintsMinusOverflow = currIndex - threadContext.mConstraintsPerPartition[0];
+				nbHeadersPerPartition = ((nbConstraintsMinusOverflow + nbPartitionsMinusOverflow - 1) / nbPartitionsMinusOverflow);
 			}
 			else
 				nbHeadersPerPartition = ((currIndex + threadContext.mConstraintsPerPartition.size() - 1) / threadContext.mConstraintsPerPartition.size());
@@ -2178,7 +2178,7 @@ public:
 				{
 					PX_PLACEMENT_NEW(&tasks[a], ParallelSolveTask)(mIslandContext, mObjects, mCounts, mTotalDt, mContext);
 					tasks[a].setContinuation(mCont);
-					tasks[a].remwpeReference();
+					tasks[a].removeReference();
 				}
 			}
 		}
@@ -2205,9 +2205,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "EndIslandTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "EndIslandTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.endIsland(mThreadContext);
 	}
@@ -2232,9 +2232,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "FinishSolveIslandTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "FinishSolveIslandTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.finishSolveIsland(mThreadContext, mObjects, mCounts, mIslandManager, mCont);
 	}
@@ -2523,7 +2523,7 @@ void DynamicsTGSContext::applyArticulationSubstepGravityParallel(
 }
 
 static void solveParallelPartition
-(const PxU32 b, const PxU32 solverUnrollSize, const PxReal elapsedTime, const bool wperflow, const PxU32 iterCount, const PxReal minPenetration,
+(const PxU32 b, const PxU32 solverUnrollSize, const PxReal elapsedTime, const bool overflow, const PxU32 iterCount, const PxReal minPenetration,
  const bool isLastPositionIteration,
  const PxU32* constraintsPerPartitions, 
  PxSolverConstraintDesc* contactDescs, PxConstraintBatchHeader* batchHeaders, PxTGSSolverBodyTxInertia* solverTxInertias,
@@ -2544,7 +2544,7 @@ static void solveParallelPartition
 
 		if(!isLastPositionIteration)
 		{
-			if (b == 0 && wperflow)
+			if (b == 0 && overflow)
 				parallelSolveConstraints<true>(contactDescs, batchHeaders + startIdx + offset, nbToSolve,
 					solverTxInertias, elapsedTime, minPenetration, cache, iterCount);
 			else
@@ -2553,7 +2553,7 @@ static void solveParallelPartition
 		}
 		else
 		{
-			if (b == 0 && wperflow)
+			if (b == 0 && overflow)
 				 solveConcludeConstraintsIteration<true>(contactDescs, batchHeaders + startIdx + offset, nbToSolve,
 						solverTxInertias, elapsedTime, cache, iterCount);
 			else
@@ -2584,7 +2584,7 @@ static void solveParallelPartition
 
 template<bool isLastPositionIteration>
 static void solveParallelPartitionsAndWaitForCompletion
-(const PxU32 nbPartitions, const PxU32 solverUnrollSize, const PxReal elapsedTime, const bool wperflow, const PxU32 iterCount, const PxReal minPenetration,
+(const PxU32 nbPartitions, const PxU32 solverUnrollSize, const PxReal elapsedTime, const bool overflow, const PxU32 iterCount, const PxReal minPenetration,
  const PxU32* constraintsPerPartitions, 
  PxSolverConstraintDesc* contactDescs, PxConstraintBatchHeader* batchHeaders, PxTGSSolverBodyTxInertia* solverTxInertias,
  SolverContext& cache,
@@ -2595,7 +2595,7 @@ static void solveParallelPartitionsAndWaitForCompletion
 	for (PxU32 b = 0; b < nbPartitions; ++b)
 	{
 		solveParallelPartition
-			(b, solverUnrollSize, elapsedTime, wperflow, iterCount, minPenetration, isLastPositionIteration,
+			(b, solverUnrollSize, elapsedTime, overflow, iterCount, minPenetration, isLastPositionIteration,
 			 constraintsPerPartitions, 
 			 contactDescs, batchHeaders, solverTxInertias,
 			 cache,
@@ -2708,7 +2708,7 @@ static void processSolverIterationParallel
  PxU32& startArticulationIdx, PxU32& targetArticulationProgressCount,
  PxI32* articulationProgressCount, PxI32* articulationIntegrationCounts,
  //rbody solve:
- const PxU32 nbPartitions, const PxU32 solverUnrollSize, const bool wperflow, const PxReal minPenetration,
+ const PxU32 nbPartitions, const PxU32 solverUnrollSize, const bool overflow, const PxReal minPenetration,
  const PxU32* constraintsPerPartitions, 
  PxSolverConstraintDesc* contactDescs, PxConstraintBatchHeader* batchHeaders, PxTGSSolverBodyTxInertia* solverTxInertias,
  PxU32& targetSolverProgressCount, PxU32& startSolveIdx, PxU32& nbSolveRemaining,
@@ -2735,7 +2735,7 @@ static void processSolverIterationParallel
 				articulationProgressCount, articulationIntegrationCounts);
 
 		solveParallelPartitionsAndWaitForCompletion<isLastPositionIteration>
-			(nbPartitions, solverUnrollSize, elapsedTime, wperflow, iterCount, minPenetration, 
+			(nbPartitions, solverUnrollSize, elapsedTime, overflow, iterCount, minPenetration, 
 				constraintsPerPartitions, 
 				contactDescs, batchHeaders, solverTxInertias,
 				cache,
@@ -2771,7 +2771,7 @@ static void processSolverIterationParallel
 		const ArticulationConstraintProcessingConfigCPU singlePassArticulationConstraintProcessingConfig = ArticulationConstraintProcessingConfigCPU::getSinglePassConfig(solveArticulationContactLast);
 
 		solveParallelPartitionsAndWaitForCompletion<isLastPositionIteration>
-			(nbPartitions, solverUnrollSize, elapsedTime, wperflow, iterCount, minPenetration,
+			(nbPartitions, solverUnrollSize, elapsedTime, overflow, iterCount, minPenetration,
 			 constraintsPerPartitions, 
 			 contactDescs, batchHeaders, solverTxInertias,
 			 cache,
@@ -2850,7 +2850,7 @@ void DynamicsTGSContext::iterativeSolveIslandParallel(const SolverIslandObjectsS
 
 	PxReal invStepDt = 1.0f/ stepDt;
 
-	const bool wperflow = threadContext.mHasWperflowPartitions;
+	const bool overflow = threadContext.mHasOverflowPartitions;
 
 	const SolverDt solverDt = {totalDt, mInvDt, stepDt, invStepDt};
 
@@ -2889,7 +2889,7 @@ void DynamicsTGSContext::iterativeSolveIslandParallel(const SolverIslandObjectsS
 			 startArticulationIdx, targetArticulationProgressCount,
 			 articulationProgressCount, articulationIntegrationCounts,
 			 //rbody solve:
-			 nbPartitions, solverUnrollSize, wperflow, -PX_MAX_F32, //minPen=-PX_MAX_F32
+			 nbPartitions, solverUnrollSize, overflow, -PX_MAX_F32, //minPen=-PX_MAX_F32
 			 constraintsPerPartitions, 
 			 contactDescs, batchHeaders, solverTxInertias,
 			 targetSolverProgressCount, startSolveIdx, nbSolveRemaining,
@@ -2934,7 +2934,7 @@ void DynamicsTGSContext::iterativeSolveIslandParallel(const SolverIslandObjectsS
 			 startArticulationIdx, targetArticulationProgressCount,
 			 articulationProgressCount, articulationIntegrationCounts,
 			 //rbody solve:
-			 nbPartitions, solverUnrollSize, wperflow, -PX_MAX_F32, //minPen=-PX_MAX_F32
+			 nbPartitions, solverUnrollSize, overflow, -PX_MAX_F32, //minPen=-PX_MAX_F32
 			 constraintsPerPartitions, 
 			 contactDescs, batchHeaders, solverTxInertias,
 			 targetSolverProgressCount, startSolveIdx, nbSolveRemaining,
@@ -2967,7 +2967,7 @@ void DynamicsTGSContext::iterativeSolveIslandParallel(const SolverIslandObjectsS
 			 startArticulationIdx, targetArticulationProgressCount,
 			 articulationProgressCount, articulationIntegrationCounts,
 			 //rbody solve:
-			 nbPartitions, solverUnrollSize, wperflow, 0.0f, //minPen=0
+			 nbPartitions, solverUnrollSize, overflow, 0.0f, //minPen=0
 			 constraintsPerPartitions, 
 			 contactDescs, batchHeaders, solverTxInertias,
 			 targetSolverProgressCount, startSolveIdx, nbSolveRemaining,
@@ -2992,7 +2992,7 @@ void DynamicsTGSContext::iterativeSolveIslandParallel(const SolverIslandObjectsS
 			 startArticulationIdx, targetArticulationProgressCount,
 			 articulationProgressCount, articulationIntegrationCounts,
 			 //rbody solve:
-			 nbPartitions, solverUnrollSize, wperflow, 0.0f, //minPen=0
+			 nbPartitions, solverUnrollSize, overflow, 0.0f, //minPen=0
 			 constraintsPerPartitions, 
 			 contactDescs, batchHeaders, solverTxInertias,
 			 targetSolverProgressCount, startSolveIdx, nbSolveRemaining,
@@ -3079,9 +3079,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "CopyBackTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "CopyBackTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.copyBackBodies(mObjects, mVels, mTxInertias, mSolverBodyDatas, mInvDt, mIslandSim, mStartIdx, mEndIdx);
 	}
@@ -3105,9 +3105,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "UpdateArticTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "UpdateArticTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.updateArticulations(mThreadContext, mStartIdx, mEndIdx, mDt);
 	}
@@ -3129,7 +3129,7 @@ void DynamicsTGSContext::finishSolveIsland(ThreadContext& threadContext, const S
 				mInvDt, islandManager.getAccurateIslandSim(), a, PxMin(a + NbBodiesPerTask, counts.bodies),*this);
 
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 	}
 
 	const PxU32 NbArticsPerTask = 64;
@@ -3140,7 +3140,7 @@ void DynamicsTGSContext::finishSolveIsland(ThreadContext& threadContext, const S
 			(threadContext, a, PxMin(counts.articulations, a+NbArticsPerTask), mDt, *this);
 
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 	}
 }
 
@@ -3215,16 +3215,16 @@ void DynamicsTGSContext::solveIsland(const SolverIslandObjectsStep& objects,
 	intTask->setContinuation(stepperTask);
 	descTask->setContinuation(stepperTask);
 
-	endTask->remwpeReference();
-	finishTask->remwpeReference();
-	solveTask->remwpeReference();
-	constraintTask->remwpeReference();
-	partitionTask->remwpeReference();
-	articConTask->remwpeReference();
-	stepperTask->remwpeReference();
-	articTask->remwpeReference();
-	intTask->remwpeReference();
-	descTask->remwpeReference();	
+	endTask->removeReference();
+	finishTask->removeReference();
+	solveTask->removeReference();
+	constraintTask->removeReference();
+	partitionTask->removeReference();
+	articConTask->removeReference();
+	stepperTask->removeReference();
+	articTask->removeReference();
+	intTask->removeReference();
+	descTask->removeReference();	
 }
 
 void DynamicsTGSContext::mergeResults()

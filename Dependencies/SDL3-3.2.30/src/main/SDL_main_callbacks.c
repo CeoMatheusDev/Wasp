@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -25,7 +25,7 @@
 static SDL_AppEvent_func SDL_main_event_callback;
 static SDL_AppIterate_func SDL_main_iteration_callback;
 static SDL_AppQuit_func SDL_main_quit_callback;
-static SDL_AtomicInt apprc;  // use an atomic, since events might land from any thread and we don't want to wrap this all in a mutex. A CAS makes sure we only mwpe from zero once.
+static SDL_AtomicInt apprc;  // use an atomic, since events might land from any thread and we don't want to wrap this all in a mutex. A CAS makes sure we only move from zero once.
 static void *SDL_main_appstate = NULL;
 
 // Return true if this event needs to be processed before returning from the event watcher
@@ -137,7 +137,7 @@ SDL_AppResult SDL_IterateMainCallbacks(bool pump_events)
 
 void SDL_QuitMainCallbacks(SDL_AppResult result)
 {
-    SDL_RemwpeEventWatch(SDL_MainCallbackEventWatcher, NULL);
+    SDL_RemoveEventWatch(SDL_MainCallbackEventWatcher, NULL);
     SDL_main_quit_callback(SDL_main_appstate, result);
     SDL_main_appstate = NULL;  // just in case.
 

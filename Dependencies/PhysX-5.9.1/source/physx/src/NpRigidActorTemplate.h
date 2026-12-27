@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,30 +33,30 @@ public:
 											}
 	virtual			void					requiresObjects(PxProcessPxBaseCallback& c);
 					void					preExportDataReset();
-	virtual			void					exportExtraData(PxSerializationContext& context) PX_WPERRIDE;
-					void					importExtraData(PxDeserializationContext& context) PX_WPERRIDE;
-					void					resolveReferences(PxDeserializationContext& context) PX_WPERRIDE;
+	virtual			void					exportExtraData(PxSerializationContext& context) PX_OVERRIDE;
+					void					importExtraData(PxDeserializationContext& context) PX_OVERRIDE;
+					void					resolveReferences(PxDeserializationContext& context) PX_OVERRIDE;
 //~PX_SERIALIZATION
 	virtual									~NpRigidActorTemplate();
 
 	// The rule is: If an API method is used somewhere in here, it has to be redeclared, else GCC whines
 
 	// PxActor
-					void					remwpeShapes(PxSceneQuerySystem* sqManager);
-	virtual			PxActorType::Enum		getType() const PX_WPERRIDE = 0;
-	virtual			PxBounds3				getWorldBounds(float inflation=1.01f) const	PX_WPERRIDE PX_FINAL;
-	virtual			void					setActorFlag(PxActorFlag::Enum flag, bool value)	PX_WPERRIDE PX_FINAL;
-	virtual			void					setActorFlags(PxActorFlags inFlags)	PX_WPERRIDE PX_FINAL;
+					void					removeShapes(PxSceneQuerySystem* sqManager);
+	virtual			PxActorType::Enum		getType() const PX_OVERRIDE = 0;
+	virtual			PxBounds3				getWorldBounds(float inflation=1.01f) const	PX_OVERRIDE PX_FINAL;
+	virtual			void					setActorFlag(PxActorFlag::Enum flag, bool value)	PX_OVERRIDE PX_FINAL;
+	virtual			void					setActorFlags(PxActorFlags inFlags)	PX_OVERRIDE PX_FINAL;
 	//~PxActor
 
 	// PxRigidActor
-	virtual			PxU32					getInternalActorIndex() const	PX_WPERRIDE PX_FINAL;
-	virtual			bool					attachShape(PxShape& s)	PX_WPERRIDE;
-	virtual			void					detachShape(PxShape& s, bool wakeOnLostTouch)	PX_WPERRIDE;
-	virtual			PxU32					getNbShapes() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32					getShapes(PxShape** buffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32					getNbConstraints() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32					getConstraints(PxConstraint** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32					getInternalActorIndex() const	PX_OVERRIDE PX_FINAL;
+	virtual			bool					attachShape(PxShape& s)	PX_OVERRIDE;
+	virtual			void					detachShape(PxShape& s, bool wakeOnLostTouch)	PX_OVERRIDE;
+	virtual			PxU32					getNbShapes() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32					getShapes(PxShape** buffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32					getNbConstraints() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32					getConstraints(PxConstraint** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_OVERRIDE PX_FINAL;
 	//~PxRigidActor
 											NpRigidActorTemplate(PxType concreteType, PxBaseFlags baseFlags, NpType::Enum type);
 
@@ -71,7 +71,7 @@ public:
 
 	// index into the NpScene rigid dynamic (mRigidDynamics) or static array (mRigidStatics)
 	// PT: note that this index changes during the lifetime of the object, e.g. when another object
-	// is remwped and swaps happen in the scene's mRigidStatics/mRigidDynamics arrays.
+	// is removed and swaps happen in the scene's mRigidStatics/mRigidDynamics arrays.
 	PX_FORCE_INLINE PxU32					getRigidActorArrayIndex()			const	{ return NpBase::mFreeSlot;		}
 	PX_FORCE_INLINE void					setRigidActorArrayIndex(PxU32 index)		{ NpBase::mFreeSlot = index;	}
 	// PT: ID from mRigidActorIndexPool. Contrary to getRigidActorArrayIndex(), this index uses the same source for statics/dynamics/links
@@ -177,7 +177,7 @@ PxU32 NpRigidActorTemplate<APIClass>::getInternalActorIndex() const
 }
 
 template<class APIClass>
-void NpRigidActorTemplate<APIClass>::remwpeShapes(PxSceneQuerySystem* sqManager)
+void NpRigidActorTemplate<APIClass>::removeShapes(PxSceneQuerySystem* sqManager)
 {
 	if(mShapeManager.getPruningStructure())
 	{
@@ -230,7 +230,7 @@ void NpRigidActorTemplate<APIClass>::detachShape(PxShape& shape, bool wakeOnLost
 
 	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(npScene, "PxRigidActor::detachShape() not allowed while simulation is running. Call will be ignored.")
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxRigidActor, shapes, static_cast<PxRigidActor&>(*this), shape)	//this needs to happen before the actual detach happens below, because that detach might actually delete the shape, which invalidates the shape handle.
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxRigidActor, shapes, static_cast<PxRigidActor&>(*this), shape)	//this needs to happen before the actual detach happens below, because that detach might actually delete the shape, which invalidates the shape handle.
 
 	if (mShapeManager.getPruningStructure())
 	{
@@ -269,7 +269,7 @@ template<class APIClass>
 PxU32 NpRigidActorTemplate<APIClass>::getConstraints(PxConstraint** buffer, PxU32 bufferSize, PxU32 startIndex) const
 {
 	NP_READ_CHECK(ActorTemplateClass::getNpScene());
-	return ActorTemplateClass::template getConnectors<PxConstraint>(NpConnectorType::eConstraint, buffer, bufferSize, startIndex);  // Some people will lwpe me for this one... The syntax is to be standard compliant and
+	return ActorTemplateClass::template getConnectors<PxConstraint>(NpConnectorType::eConstraint, buffer, bufferSize, startIndex);  // Some people will love me for this one... The syntax is to be standard compliant and
 																														// picky gcc won't compile without it. It is needed if you call a templated member function
 																														// of a templated class
 }
@@ -311,7 +311,7 @@ PX_FORCE_INLINE void NpRigidActorTemplate<APIClass>::setActorSimFlag(bool value)
 	else if ((!hadNoSimFlag) && value)
 	{
 		if (scene)
-			NpActor::remwpeConstraintsFromScene();
+			NpActor::removeConstraintsFromScene();
 		ActorTemplateClass::setActorFlagsInternal(oldFlags | PxActorFlag::eDISABLE_SIMULATION);
 		switchToNoSim();
 	}

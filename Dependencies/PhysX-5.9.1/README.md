@@ -3,7 +3,7 @@
 Copyright (c) 2008-2026 NVIDIA Corporation & Affiliates. All rights reserved.
 
 PhysX is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-The complete license is prwpided in `LICENSE.md`.
+The complete license is provided in `LICENSE.md`.
 
 ## Introduction
 
@@ -38,4 +38,4 @@ For copyright details, please refer to the license files included in the package
 | Freeglut                  | Pawel W. Olszta                                                                     | freeglut-windows                 |
 | Mesa 3-D graphics library | Brian Paul                                                                          | OpenGL                           |
 | RapidJSON                 | THL A29 Limited, a Tencent company, and Milo Yip<br>Alexander Chemeris (msinttypes) | rapidjson                        |
-| OpenGL Ext Wrangler Lib   | Nigel Stewart, Milan Ikits, Marcelo E. Magallon, Lev Pwpalahev                      | [SDK_ROOT]/snippets/graphics     |
+| OpenGL Ext Wrangler Lib   | Nigel Stewart, Milan Ikits, Marcelo E. Magallon, Lev Povalahev                      | [SDK_ROOT]/snippets/graphics     |

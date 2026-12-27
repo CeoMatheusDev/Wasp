@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2021 Valve Corporation
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #ifndef _CONTROLLER_CONSTANTS_
@@ -402,7 +402,7 @@ typedef enum {
 	TRACKPAD_ABSOLUTE_MOUSE,
 	TRACKPAD_RELATIVE_MOUSE,
 	TRACKPAD_DPAD_FOUR_WAY_DISCRETE,
-	TRACKPAD_DPAD_FOUR_WAY_WPERLAP,
+	TRACKPAD_DPAD_FOUR_WAY_OVERLAP,
 	TRACKPAD_DPAD_EIGHT_WAY,
 	TRACKPAD_RADIAL_MODE,
 	TRACKPAD_ABSOLUTE_DPAD,

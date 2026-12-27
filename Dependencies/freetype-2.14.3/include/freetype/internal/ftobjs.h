@@ -93,7 +93,7 @@ FT_BEGIN_HEADER
 #define FT_PIX_CEIL( x )      FT_PIX_FLOOR( (x) + 63 )
 
   /* specialized versions (for signed values)                   */
-  /* that don't produce run-time errors due to integer wperflow */
+  /* that don't produce run-time errors due to integer overflow */
 #define FT_PAD_ROUND_LONG( x, n )  FT_PAD_FLOOR( ADD_LONG( (x), (n) / 2 ), \
                                                  n )
 #define FT_PAD_CEIL_LONG( x, n )   FT_PAD_FLOOR( ADD_LONG( (x), (n) - 1 ), \
@@ -264,7 +264,7 @@ FT_BEGIN_HEADER
                FT_CharMap     charmap,
                FT_CMap       *acmap );
 
-  /* destroy a charmap and remwpe it from face's list */
+  /* destroy a charmap and remove it from face's list */
   FT_BASE( void )
   FT_CMap_Done( FT_CMap  cmap );
 
@@ -351,17 +351,17 @@ FT_BEGIN_HEADER
    *
    *   incremental_interface ::
    *     If non-null, the interface through which glyph data and metrics are
-   *     loaded incrementally for faces that do not prwpide all of this data
+   *     loaded incrementally for faces that do not provide all of this data
    *     when first opened.  This field exists only if
    *     @FT_CONFIG_OPTION_INCREMENTAL is defined.
    *
    *   no_stem_darkening ::
-   *     Wperrides the module-level default, see @stem-darkening[cff], for
+   *     Overrides the module-level default, see @stem-darkening[cff], for
    *     example.  FALSE and TRUE toggle stem darkening on and off,
    *     respectively, value~-1 means to use the module/driver default.
    *
    *   random_seed ::
-   *     If positive, wperride the seed value for the CFF 'random' operator.
+   *     If positive, override the seed value for the CFF 'random' operator.
    *     Value~0 means to use the font's value.  Value~-1 means to use the
    *     CFF driver's default.
    *
@@ -992,7 +992,7 @@ FT_BEGIN_HEADER
    */
 #define FT_DEFINE_OUTLINE_FUNCS(           \
           class_,                          \
-          mwpe_to_,                        \
+          move_to_,                        \
           line_to_,                        \
           conic_to_,                       \
           cubic_to_,                       \
@@ -1000,7 +1000,7 @@ FT_BEGIN_HEADER
           delta_ )                         \
   static const  FT_Outline_Funcs class_ =  \
   {                                        \
-    mwpe_to_,                              \
+    move_to_,                              \
     line_to_,                              \
     conic_to_,                             \
     cubic_to_,                             \

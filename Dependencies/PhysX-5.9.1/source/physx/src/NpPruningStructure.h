@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,11 +30,11 @@ namespace physx
 			//~PX_SERIALIZATION
 
 			// PxPruningStructure
-			virtual			void					release() PX_WPERRIDE;
-			virtual			PxU32					getRigidActors(PxRigidActor** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const PX_WPERRIDE;
-			virtual			PxU32					getNbRigidActors()			const PX_WPERRIDE;
-			virtual			const void*				getStaticMergeData()		const PX_WPERRIDE;
-			virtual			const void*				getDynamicMergeData()		const PX_WPERRIDE;
+			virtual			void					release() PX_OVERRIDE;
+			virtual			PxU32					getRigidActors(PxRigidActor** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const PX_OVERRIDE;
+			virtual			PxU32					getNbRigidActors()			const PX_OVERRIDE;
+			virtual			const void*				getStaticMergeData()		const PX_OVERRIDE;
+			virtual			const void*				getDynamicMergeData()		const PX_OVERRIDE;
 			// ~PxPruningStructure
 													PruningStructure();
 			virtual									~PruningStructure();

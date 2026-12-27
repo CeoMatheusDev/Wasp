@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -371,7 +371,7 @@ class PxHashBase : private PxAllocator
 			newEntriesByteOffset += (16 - (newEntriesByteOffset & 15)) & 15;
 			const uint64_t newBufferByteSize = newEntriesByteOffset + newEntriesCapacity * sizeof(Entry);
 
-			// PT: PxNextPowerOfTwo() can wperflow and return 0, in which case newBufferByteSize is 0.
+			// PT: PxNextPowerOfTwo() can overflow and return 0, in which case newBufferByteSize is 0.
 			// We catch this case explicitly here, as there is no guarantee that PxAllocator::allocate(0)
 			// returns a null pointer.
 			if(!newBufferByteSize)
@@ -389,7 +389,7 @@ class PxHashBase : private PxAllocator
 		// initialize new hash table
 		intrinsics::memSet(newHash, int32_t(EOL), newHashSize * sizeof(uint32_t));
 
-		// iterate wper old entries, re-hash and create new entries
+		// iterate over old entries, re-hash and create new entries
 		if(resizeCompact)
 		{
 			// check that old free list is empty - we don't need to copy the next entries
@@ -543,7 +543,7 @@ class PxHashBase : private PxAllocator
 	};
 
 	/*!
-	Iterate wper entries in a hash base and allow entry erase while iterating
+	Iterate over entries in a hash base and allow entry erase while iterating
 	*/
 	class PxEraseIterator
 	{

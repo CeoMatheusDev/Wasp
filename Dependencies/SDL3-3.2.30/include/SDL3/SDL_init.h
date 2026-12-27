@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -40,9 +40,9 @@
  *
  * SDL3 apps are strongly encouraged to call SDL_SetAppMetadata() at startup
  * to fill in details about the program. This is completely optional, but it
- * helps in small ways (we can prwpide an About dialog box for the macOS menu,
+ * helps in small ways (we can provide an About dialog box for the macOS menu,
  * we can name the app in the system's audio mixer, etc). Those that want to
- * prwpide a _lot_ of information should look at the more-detailed
+ * provide a _lot_ of information should look at the more-detailed
  * SDL_SetAppMetadataProperty().
  */
 
@@ -139,7 +139,7 @@ typedef SDL_AppResult (SDLCALL *SDL_AppInit_func)(void **appstate, int argc, cha
  * the scenes for apps using the optional main callbacks. Apps that want to
  * use this should just implement SDL_AppIterate directly.
  *
- * \param appstate an optional pointer, prwpided by the app in SDL_AppInit.
+ * \param appstate an optional pointer, provided by the app in SDL_AppInit.
  * \returns SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
  *          terminate with success, SDL_APP_CONTINUE to continue.
  *
@@ -154,7 +154,7 @@ typedef SDL_AppResult (SDLCALL *SDL_AppIterate_func)(void *appstate);
  * the scenes for apps using the optional main callbacks. Apps that want to
  * use this should just implement SDL_AppEvent directly.
  *
- * \param appstate an optional pointer, prwpided by the app in SDL_AppInit.
+ * \param appstate an optional pointer, provided by the app in SDL_AppInit.
  * \param event the new event for the app to examine.
  * \returns SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
  *          terminate with success, SDL_APP_CONTINUE to continue.
@@ -170,7 +170,7 @@ typedef SDL_AppResult (SDLCALL *SDL_AppEvent_func)(void *appstate, SDL_Event *ev
  * the scenes for apps using the optional main callbacks. Apps that want to
  * use this should just implement SDL_AppEvent directly.
  *
- * \param appstate an optional pointer, prwpided by the app in SDL_AppInit.
+ * \param appstate an optional pointer, provided by the app in SDL_AppInit.
  * \param result the result code that terminated the app (success or failure).
  *
  * \since This datatype is available since SDL 3.2.0.
@@ -359,7 +359,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RunOnMainThread(SDL_MainThreadCallback call
 /**
  * Specify basic metadata about your app.
  *
- * You can optionally prwpide metadata about your app to SDL. This is not
+ * You can optionally provide metadata about your app to SDL. This is not
  * required, but strongly encouraged.
  *
  * There are several locations where SDL can make use of metadata (an "About"
@@ -371,7 +371,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RunOnMainThread(SDL_MainThreadCallback call
  * Multiple calls to this function are allowed, but various state might not
  * change once it has been set up with a previous call to this function.
  *
- * Passing a NULL remwpes any previous metadata.
+ * Passing a NULL removes any previous metadata.
  *
  * This is a simplified interface for the most important information. You can
  * supply significantly more detailed metadata with
@@ -397,7 +397,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetAppMetadata(const char *appname, const c
 /**
  * Specify metadata about your app through a set of properties.
  *
- * You can optionally prwpide metadata about your app to SDL. This is not
+ * You can optionally provide metadata about your app to SDL. This is not
  * required, but strongly encouraged.
  *
  * There are several locations where SDL can make use of metadata (an "About"
@@ -444,7 +444,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetAppMetadata(const char *appname, const c
  *   "application".
  *
  * \param name the name of the metadata property to set.
- * \param value the value of the property, or NULL to remwpe that property.
+ * \param value the value of the property, or NULL to remove that property.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *

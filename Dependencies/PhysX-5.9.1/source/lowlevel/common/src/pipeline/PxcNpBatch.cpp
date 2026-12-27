@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -89,7 +89,7 @@ static bool copyBuffers(PxsContactManagerOutput& cmOutput, Gu::Cache& cache, Pxc
 
 		PxU8* PX_RESTRICT frictionPatches = NULL;
 
-		bool isWperflown = false;
+		bool isOverflown = false;
 
 		//ML: if we are using contactStreamPool, which means we are running the GPU codepath
 		if(context.mContactStreamPool)
@@ -99,19 +99,19 @@ static bool copyBuffers(PxsContactManagerOutput& cmOutput, Gu::Cache& cache, Pxc
 
 			PxU32 index = PxU32(PxAtomicAdd(&context.mContactStreamPool->mSharedDataIndex, PxI32(contactSize)));
 			
-			if(context.mContactStreamPool->isWperflown())
+			if(context.mContactStreamPool->isOverflown())
 			{
-				PX_WARN_ONCE("Contact buffer wperflow detected, please increase its size in the scene desc!\n");
-				isWperflown = true;
+				PX_WARN_ONCE("Contact buffer overflow detected, please increase its size in the scene desc!\n");
+				isOverflown = true;
 			}
 			contactPoints = context.mContactStreamPool->mDataStream + context.mContactStreamPool->mDataStreamSize - index;
 
 			const PxU32 patchIndex = PxU32(PxAtomicAdd(&context.mPatchStreamPool->mSharedDataIndex, PxI32(patchSize)));
 			
-			if(context.mPatchStreamPool->isWperflown())
+			if(context.mPatchStreamPool->isOverflown())
 			{
-				PX_WARN_ONCE("Patch buffer wperflow detected, please increase its size in the scene desc!\n");
-				isWperflown = true;
+				PX_WARN_ONCE("Patch buffer overflow detected, please increase its size in the scene desc!\n");
+				isOverflown = true;
 			}
 			contactPatches = context.mPatchStreamPool->mDataStream + context.mPatchStreamPool->mDataStreamSize - patchIndex;
 
@@ -119,10 +119,10 @@ static bool copyBuffers(PxsContactManagerOutput& cmOutput, Gu::Cache& cache, Pxc
 			{
 				index = PxU32(PxAtomicAdd(&context.mForceAndIndiceStreamPool->mSharedDataIndex, PxI32(forceSize)));
 			
-				if(context.mForceAndIndiceStreamPool->isWperflown())
+				if(context.mForceAndIndiceStreamPool->isOverflown())
 				{
-					PX_WARN_ONCE("Force buffer wperflow detected, please increase its size in the scene desc!\n");
-					isWperflown = true;
+					PX_WARN_ONCE("Force buffer overflow detected, please increase its size in the scene desc!\n");
+					isOverflown = true;
 				}
 				forceBuffer = reinterpret_cast<PxReal*>(context.mForceAndIndiceStreamPool->mDataStream + context.mForceAndIndiceStreamPool->mDataStreamSize - index);
 			}
@@ -131,15 +131,15 @@ static bool copyBuffers(PxsContactManagerOutput& cmOutput, Gu::Cache& cache, Pxc
 			{
 				const PxU32 frictionIndex = PxTo32(PxAtomicAdd(&context.mFrictionPatchStreamPool->mSharedDataIndex, PxI32(frictionSize)));
 
-				if (context.mFrictionPatchStreamPool->isWperflown())
+				if (context.mFrictionPatchStreamPool->isOverflown())
 				{
-					PX_WARN_ONCE("Friction patch buffer wperflow detected, please increase its size in the scene desc!\n");
-					isWperflown = true;
+					PX_WARN_ONCE("Friction patch buffer overflow detected, please increase its size in the scene desc!\n");
+					isOverflown = true;
 				}
 				frictionPatches = context.mFrictionPatchStreamPool->mDataStream + context.mFrictionPatchStreamPool->mDataStreamSize - frictionIndex;
 			}
 
-			if(isWperflown)
+			if(isOverflown)
 			{
 				contactPatches = NULL;
 				contactPoints = NULL;
@@ -275,7 +275,7 @@ static bool finishContacts(const PxcNpWorkUnit& input, PxsContactManagerOutput& 
 		false, pMaterials, npOutput.nbPatches, 0, NULL, NULL, threadContext.mCreateAveragePoint, threadContext.mContactStreamPool, 
 		threadContext.mPatchStreamPool, threadContext.mForceAndIndiceStreamPool, isMeshType) != 0;
 
-	//handle buffer wperflow
+	//handle buffer overflow
 	if(!npOutput.nbContacts)
 	{
 		PxU8 thisStatusFlags = PxU16(npOutput.statusFlag & (~PxsContactManagerStatusFlag::eTOUCH_KNOWN));

@@ -5,22 +5,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -78,7 +78,7 @@ public:
         const char* featureDesc);
     virtual void initializeExtensionBehavior();
     virtual void checkDeprecated(const TSourceLoc&, int queryProfiles, int depVersion, const char* featureDesc);
-    virtual void requireNotRemwped(const TSourceLoc&, int queryProfiles, int remwpedVersion, const char* featureDesc);
+    virtual void requireNotRemoved(const TSourceLoc&, int queryProfiles, int removedVersion, const char* featureDesc);
     virtual void requireExtensions(const TSourceLoc&, size_t numExtensions, const char* const extensions[],
         const char* featureDesc);
     virtual void ppRequireExtensions(const TSourceLoc&, size_t numExtensions, const char* const extensions[],
@@ -141,8 +141,8 @@ public:
     bool relaxSetBindingLimits() const { return (messages & EShMsgRelaxSetBindingLimits) != 0; }
     bool isForwardCompatible() const { return forwardCompatible; }
 
-    virtual void spvRemwped(const TSourceLoc&, const char* op);
-    virtual void vulkanRemwped(const TSourceLoc&, const char* op);
+    virtual void spvRemoved(const TSourceLoc&, const char* op);
+    virtual void vulkanRemoved(const TSourceLoc&, const char* op);
     virtual void requireVulkan(const TSourceLoc&, const char* op);
     virtual void requireSpv(const TSourceLoc&, const char* op);
     virtual void requireSpv(const TSourceLoc&, const char *op, unsigned int version);

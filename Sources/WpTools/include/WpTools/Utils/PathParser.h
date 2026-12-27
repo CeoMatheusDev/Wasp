@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -13,7 +13,7 @@
 namespace WpTools::Utils
 {
 	/**
-	* Prwpide some tools to get information about a given path
+	* Provide some tools to get information about a given path
 	*/
 	class PathParser
 	{

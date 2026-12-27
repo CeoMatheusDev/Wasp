@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -122,7 +122,7 @@ namespace Gu {
             virtual ~CallbackRaycast() {}
 		};
 
-		// callback will be issued as soon as the buffer wperflows maxResultsPerBlock-RTreePage:SIZE entries
+		// callback will be issued as soon as the buffer overflows maxResultsPerBlock-RTreePage:SIZE entries
 		// use maxResults = RTreePage:SIZE and return false from callback for "first hit" early out
 		void		traverseAABB(
 						const PxVec3& boxMin, const PxVec3& boxMax,
@@ -161,7 +161,7 @@ namespace Gu {
 
 		////////////////////////////////////////////////////////////////////////////
 		// DATA
-		// remember to update save() and load() when adding or remwping data
+		// remember to update save() and load() when adding or removing data
 		PxVec4			mBoundsMin, mBoundsMax, mInvDiagonal, mDiagonalScaler; // 16
 		PxU32			mPageSize;
 		PxU32			mNumRootPages;

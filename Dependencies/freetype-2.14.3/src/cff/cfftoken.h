@@ -53,7 +53,7 @@
   CFF_FIELD_DELTA   ( 0x117, base_font_blend, 16, "BaseFontBlend" )
 #endif
 
-  /* the next two operators were remwped from the Type2 specification */
+  /* the next two operators were removed from the Type2 specification */
   /* in version 16-March-2000                                         */
   CFF_FIELD_CALLBACK( 0x118, multiple_master,     "MultipleMaster" )
 #if 0

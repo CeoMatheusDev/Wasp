@@ -4,7 +4,7 @@ Shader version: 450
 0:16  Function Definition: main( ( global void)
 0:16    Function Parameters: 
 0:18    Sequence
-0:18      mwpe second child to first child ( temp highp 4-component vector of float)
+0:18      move second child to first child ( temp highp 4-component vector of float)
 0:18        'oColor' (layout( location=0) smooth out highp 4-component vector of float)
 0:18        component-wise multiply ( temp highp 4-component vector of float)
 0:18          color1: direct index for structure (layout( column_major std430 offset=128) uniform highp 4-component vector of float)
@@ -12,7 +12,7 @@ Shader version: 450
 0:18            Constant:
 0:18              2 (const int)
 0:18          Function Call: getColor2( ( global highp 4-component vector of float)
-0:20      mwpe second child to first child ( temp highp 4-component vector of float)
+0:20      move second child to first child ( temp highp 4-component vector of float)
 0:20        gl_Position: direct index for structure ( gl_Position highp 4-component vector of float Position)
 0:20          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance,  out unsized 1-element array of float CullDistance gl_CullDistance})
 0:20          Constant:
@@ -65,7 +65,7 @@ Shader version: 450
 0:16  Function Definition: main( ( global void)
 0:16    Function Parameters: 
 0:18    Sequence
-0:18      mwpe second child to first child ( temp highp 4-component vector of float)
+0:18      move second child to first child ( temp highp 4-component vector of float)
 0:18        'oColor' (layout( location=0) smooth out highp 4-component vector of float)
 0:18        component-wise multiply ( temp highp 4-component vector of float)
 0:18          color1: direct index for structure (layout( column_major std430 offset=128) uniform highp 4-component vector of float)
@@ -73,7 +73,7 @@ Shader version: 450
 0:18            Constant:
 0:18              2 (const int)
 0:18          Function Call: getColor2( ( global highp 4-component vector of float)
-0:20      mwpe second child to first child ( temp highp 4-component vector of float)
+0:20      move second child to first child ( temp highp 4-component vector of float)
 0:20        gl_Position: direct index for structure ( gl_Position highp 4-component vector of float Position)
 0:20          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance,  out 1-element array of float CullDistance gl_CullDistance})
 0:20          Constant:

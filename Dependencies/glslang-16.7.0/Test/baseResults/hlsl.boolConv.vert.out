@@ -2,7 +2,7 @@ hlsl.boolConv.vert
 Shader version: 500
 0:? Sequence
 0:1  Sequence
-0:1    mwpe second child to first child ( temp bool)
+0:1    move second child to first child ( temp bool)
 0:1      'b' ( global bool)
 0:1      Constant:
 0:1        true (const bool)
@@ -10,7 +10,7 @@ Shader version: 500
 0:3    Function Parameters: 
 0:?     Sequence
 0:4      Sequence
-0:4        mwpe second child to first child ( temp int)
+0:4        move second child to first child ( temp int)
 0:4          'r' ( temp int)
 0:4          Constant:
 0:4            0 (const int)
@@ -91,7 +91,7 @@ Shader version: 500
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:3        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -106,7 +106,7 @@ Linked vertex stage:
 Shader version: 500
 0:? Sequence
 0:1  Sequence
-0:1    mwpe second child to first child ( temp bool)
+0:1    move second child to first child ( temp bool)
 0:1      'b' ( global bool)
 0:1      Constant:
 0:1        true (const bool)
@@ -114,7 +114,7 @@ Shader version: 500
 0:3    Function Parameters: 
 0:?     Sequence
 0:4      Sequence
-0:4        mwpe second child to first child ( temp int)
+0:4        move second child to first child ( temp int)
 0:4          'r' ( temp int)
 0:4          Constant:
 0:4            0 (const int)
@@ -195,7 +195,7 @@ Shader version: 500
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:3        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

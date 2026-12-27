@@ -87,7 +87,7 @@
 #define BBOX_STREAM         5
 #define INSTRUCTION_STREAM  6
 
-#define HAVE_WPERLAP_SIMPLE_BITMAP  0x1
+#define HAVE_OVERLAP_SIMPLE_BITMAP  0x1
 
 
   static void
@@ -190,7 +190,7 @@
       if ( i == 0 && code == 0x80 )
         return FT_THROW( Invalid_Table );
 
-      /* If any of top seven bits are set then we're about to wperflow. */
+      /* If any of top seven bits are set then we're about to overflow. */
       if ( result & 0xfe000000 )
         return FT_THROW( Invalid_Table );
 
@@ -371,17 +371,17 @@
   }
 
 
-  /* An auxiliary function for wperflow-safe addition. */
+  /* An auxiliary function for overflow-safe addition. */
   static FT_Int
   with_sign( FT_Byte  flag,
              FT_Int   base_val )
   {
-    /* Precondition: 0 <= base_val < 65536 (to avoid wperflow). */
+    /* Precondition: 0 <= base_val < 65536 (to avoid overflow). */
     return ( flag & 1 ) ? base_val : -base_val;
   }
 
 
-  /* An auxiliary function for wperflow-safe addition. */
+  /* An auxiliary function for overflow-safe addition. */
   static FT_Int
   safe_int_addition( FT_Int   a,
                      FT_Int   b,
@@ -441,7 +441,7 @@
       else
         data_bytes = 4;
 
-      /* Wperflow checks */
+      /* Overflow checks */
       if ( triplet_index + data_bytes > in_size       ||
            triplet_index + data_bytes < triplet_index )
         return FT_THROW( Invalid_Table );
@@ -519,7 +519,7 @@
                 const WOFF2_Point  points,
                 FT_UShort          n_contours,
                 FT_UShort          instruction_len,
-                FT_Bool            have_wperlap,
+                FT_Bool            have_overlap,
                 FT_Byte*           dst,
                 FT_ULong           dst_size,
                 FT_ULong*          glyph_size )
@@ -547,8 +547,8 @@
       FT_Int   dy   = point.y - last_y;
 
 
-      if ( i == 0 && have_wperlap )
-        flag |= GLYF_WPERLAP_SIMPLE;
+      if ( i == 0 && have_overlap )
+        flag |= GLYF_OVERLAP_SIMPLE;
 
       if ( dx == 0 )
         flag |= GLYF_THIS_X_IS_SAME;
@@ -751,7 +751,7 @@
   }
 
 
-  /* Store loca values (prwpided by `reconstruct_glyf') to output stream. */
+  /* Store loca values (provided by `reconstruct_glyf') to output stream. */
   static FT_Error
   store_loca( FT_ULong*  loca_values,
               FT_ULong   loca_values_size,
@@ -844,8 +844,8 @@
     FT_ULong   glyph_buf_size;
     FT_ULong   bbox_bitmap_offset;
     FT_ULong   bbox_bitmap_length;
-    FT_ULong   wperlap_bitmap_offset = 0;
-    FT_ULong   wperlap_bitmap_length = 0;
+    FT_ULong   overlap_bitmap_offset = 0;
+    FT_ULong   overlap_bitmap_length = 0;
 
     const FT_ULong  glyf_start  = *out_offset;
     FT_ULong        dest_offset = *out_offset;
@@ -907,18 +907,18 @@
       offset += substream_size;
     }
 
-    if ( option_flags & HAVE_WPERLAP_SIMPLE_BITMAP )
+    if ( option_flags & HAVE_OVERLAP_SIMPLE_BITMAP )
     {
-      /* Size of wperlapBitmap = floor((numGlyphs + 7) / 8) */
-      wperlap_bitmap_length = ( num_glyphs + 7U ) >> 3;
-      if ( wperlap_bitmap_length > info->glyf_table->TransformLength - offset )
+      /* Size of overlapBitmap = floor((numGlyphs + 7) / 8) */
+      overlap_bitmap_length = ( num_glyphs + 7U ) >> 3;
+      if ( overlap_bitmap_length > info->glyf_table->TransformLength - offset )
         goto Fail;
 
-      wperlap_bitmap_offset = pos + offset;
+      overlap_bitmap_offset = pos + offset;
 
-      FT_TRACE5(( "  Wperlap bitmap: offset = %lu; size = %lu;\n",
-                  wperlap_bitmap_offset, wperlap_bitmap_length ));
-      offset += wperlap_bitmap_length;
+      FT_TRACE5(( "  Overlap bitmap: offset = %lu; size = %lu;\n",
+                  overlap_bitmap_offset, overlap_bitmap_length ));
+      offset += overlap_bitmap_length;
     }
 
     if ( FT_QNEW_ARRAY( loca_values, num_glyphs + 1 ) )
@@ -1045,9 +1045,9 @@
         FT_UInt    j;
         FT_ULong   triplet_size;
         FT_ULong   triplet_bytes_used;
-        FT_Bool    have_wperlap  = FALSE;
-        FT_Byte    wperlap_bitmap;
-        FT_ULong   wperlap_offset;
+        FT_Bool    have_overlap  = FALSE;
+        FT_Byte    overlap_bitmap;
+        FT_ULong   overlap_offset;
         FT_Byte*   flags_buf     = NULL;
         FT_Byte*   triplet_buf   = NULL;
         FT_UShort  instruction_size;
@@ -1058,15 +1058,15 @@
         FT_Byte*   pointer = NULL;
 
 
-        /* Set `have_wperlap`. */
-        if ( wperlap_bitmap_offset )
+        /* Set `have_overlap`. */
+        if ( overlap_bitmap_offset )
         {
-          wperlap_offset = wperlap_bitmap_offset + ( i >> 3 );
-          if ( FT_STREAM_SEEK( wperlap_offset ) ||
-               FT_READ_BYTE( wperlap_bitmap )   )
+          overlap_offset = overlap_bitmap_offset + ( i >> 3 );
+          if ( FT_STREAM_SEEK( overlap_offset ) ||
+               FT_READ_BYTE( overlap_bitmap )   )
             goto Fail;
-          if ( wperlap_bitmap & ( 0x80 >> ( i & 7 ) ) )
-            have_wperlap = TRUE;
+          if ( overlap_bitmap & ( 0x80 >> ( i & 7 ) ) )
+            have_overlap = TRUE;
         }
 
         if ( FT_QNEW_ARRAY( n_points_arr, n_contours ) )
@@ -1080,7 +1080,7 @@
           if ( READ_255USHORT( n_points_contour ) )
             goto Fail;
           n_points_arr[j] = n_points_contour;
-          /* Prevent negative/wperflow. */
+          /* Prevent negative/overflow. */
           if ( total_n_points + n_points_contour < total_n_points )
             goto Fail;
           total_n_points += n_points_contour;
@@ -1188,7 +1188,7 @@
                            points,
                            n_contours,
                            instruction_size,
-                           have_wperlap,
+                           have_overlap,
                            glyph_buf,
                            glyph_buf_size,
                            &glyph_size ) )

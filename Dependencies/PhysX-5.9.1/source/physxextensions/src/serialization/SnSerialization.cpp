@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -136,7 +136,7 @@ bool PxSerialization::isSerializable(PxCollection& collection, PxSerializationRe
 
 			if(subordinateCollection->contains(s0))
 			{
-				subordinateCollection->remwpe(s0);
+				subordinateCollection->remove(s0);
 				continue;
 			}
 
@@ -185,7 +185,7 @@ bool PxSerialization::isSerializable(PxCollection& collection, PxSerializationRe
 
 		PxGetFoundation().error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, 
 			"PxSerialization::isSerializable: An object of type %s is subordinate but not required "
-			"by other objects in the collection (orphan). Please remwpe the object from the collection or add its owner.", 
+			"by other objects in the collection (orphan). Please remove the object from the collection or add its owner.", 
 			subordinate.getConcreteTypeName());
 	}
 	

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 
 #include "GuBVConstants.h"
 
-#ifdef REMWPED
+#ifdef REMOVED
 	// Kajiya, no sort
 	template<int inflateT, class LeafTestT, class ParamsT>
 	static PxIntBool BV4_ProcessStreamKajiyaNoOrder(const BVDataPacked* PX_RESTRICT node, PxU32 initData, ParamsT* PX_RESTRICT params)
@@ -25,7 +25,7 @@
 		if(inflateT)
 		{
 			Vec4V fattenAABBs4 = V4LoadU_Safe(&params->mOriginalExtents_Padded.x);
-			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 			fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 			fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 			fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);
@@ -140,7 +140,7 @@
 		if(inflateT)
 		{
 			Vec4V fattenAABBs4 = V4LoadU_Safe(&params->mOriginalExtents_Padded.x);
-			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 			fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 			fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 			fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);
@@ -223,7 +223,7 @@
 		if(inflateT)
 		{
 			Vec4V fattenAABBs4 = V4LoadU_Safe(&params->mOriginalExtents_Padded.x);
-			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 			fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 			fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 			fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);

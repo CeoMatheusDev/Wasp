@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -361,8 +361,8 @@ static int GetFeatureReport(SDL_HIDAPI_Device *dev, unsigned char uBuffer[65])
         SteamControllerPacketAssembler assembler;
         InitializeSteamControllerPacketAssembler(&assembler, dev->is_bluetooth);
 
-        // On Windows and macOS, BLE devices get 2 copies of the feature report ID, one that is remwped by ReadFeatureReport,
-        // and one that's included in the buffer we receive. We pad the bytes to read and skip wper the report ID
+        // On Windows and macOS, BLE devices get 2 copies of the feature report ID, one that is removed by ReadFeatureReport,
+        // and one that's included in the buffer we receive. We pad the bytes to read and skip over the report ID
         // if necessary.
 #if defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_MACOS)
         ++ucBytesToRead;
@@ -624,7 +624,7 @@ static bool ResetSteamController(SDL_HIDAPI_Device *dev, bool bSuppressErrorSpew
 static int ReadSteamController(SDL_hid_device *dev, uint8_t *pData, int nDataSize)
 {
     SDL_memset(pData, 0, nDataSize);
-    pData[0] = BLE_REPORT_NUMBER; // hid_read will also wperwrite this with the same value, 0x03
+    pData[0] = BLE_REPORT_NUMBER; // hid_read will also overwrite this with the same value, 0x03
     return SDL_hid_read(dev, pData, nDataSize);
 }
 
@@ -847,7 +847,7 @@ static bool UpdateBLESteamControllerState(const uint8_t *pData, int nDataSize, S
         pData += 3;
     }
     if (ucOptionDataMask & k_EBLEButtonChunk2) {
-        // The middle 2 bytes of the button bits wper the wire are triggers when wper the wire and non-SC buttons in the internal controller state packet
+        // The middle 2 bytes of the button bits over the wire are triggers when over the wire and non-SC buttons in the internal controller state packet
         pState->sTriggerL = (unsigned short)RemapValClamped((float)((pData[0] << 7) | pData[0]), 0, STEAMCONTROLLER_TRIGGER_MAX_ANALOG, 0, SDL_MAX_SINT16);
         pState->sTriggerR = (unsigned short)RemapValClamped((float)((pData[1] << 7) | pData[1]), 0, STEAMCONTROLLER_TRIGGER_MAX_ANALOG, 0, SDL_MAX_SINT16);
         pData += 2;
@@ -1026,7 +1026,7 @@ static void HIDAPI_DriverSteam_RegisterHints(SDL_HintCallback callback, void *us
 
 static void HIDAPI_DriverSteam_UnregisterHints(SDL_HintCallback callback, void *userdata)
 {
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI_STEAM, callback, userdata);
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI_STEAM, callback, userdata);
 }
 
 static bool HIDAPI_DriverSteam_IsEnabled(void)
@@ -1496,7 +1496,7 @@ static void HIDAPI_DriverSteam_CloseJoystick(SDL_HIDAPI_Device *device, SDL_Joys
 {
     SDL_DriverSteam_Context *ctx = (SDL_DriverSteam_Context *)device->context;
 
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI_STEAM_HOME_LED,
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI_STEAM_HOME_LED,
                            SDL_HomeLEDHintChanged, ctx);
 
     CloseSteamController(device);
@@ -1507,7 +1507,7 @@ static void HIDAPI_DriverSteam_FreeDevice(SDL_HIDAPI_Device *device)
     SDL_DriverSteam_Context *ctx = (SDL_DriverSteam_Context *)device->context;
 
     if (IsDongle(device->product_id)) {
-        SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI_STEAM_PAIRING_ENABLED,
+        SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI_STEAM_PAIRING_ENABLED,
                                SDL_PairingEnabledHintChanged, ctx);
 
         HIDAPI_DriverSteam_SetPairingState(ctx, false);

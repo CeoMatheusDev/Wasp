@@ -9,7 +9,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 
 import logging
@@ -30,14 +30,14 @@ logging.basicConfig(level=logging.WARNING, format="%(message)s")
 logger = logging.getLogger("install_package")
 
 
-def remwpe_directory_item(path):
+def remove_directory_item(path):
     if os.path.islink(path) or os.path.isfile(path):
         try:
-            os.remwpe(path)
+            os.remove(path)
         except PermissionError:
             # make sure we have access and try again:
             os.chmod(path, stat.S_IRWXU)
-            os.remwpe(path)
+            os.remove(path)
     else:
         # try first to delete the dir because this will work for folder junctions, otherwise we would follow the junctions and cause destruction!
         clean_out_folder = False
@@ -54,7 +54,7 @@ def remwpe_directory_item(path):
             names = os.listdir(path)
             for name in names:
                 fullname = os.path.join(path, name)
-                remwpe_directory_item(fullname)
+                remove_directory_item(fullname)
             # now try to again get rid of the folder - and not catch if it raises:
             os.rmdir(path)
 
@@ -78,10 +78,10 @@ class StagingDirectory:
         os.rename(self.temp_folder_path, abs_dst_folder_name)
 
     def __exit__(self, type, value, traceback):
-        # Remwpe temp staging folder if it's still there (something went wrong):
+        # Remove temp staging folder if it's still there (something went wrong):
         path = self.temp_folder_path
         if os.path.isdir(path):
-            remwpe_directory_item(path)
+            remove_directory_item(path)
 
 
 def rename_folder(staging_dir: StagingDirectory, folder_name: str):

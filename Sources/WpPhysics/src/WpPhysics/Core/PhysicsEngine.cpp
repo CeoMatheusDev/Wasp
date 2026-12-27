@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -46,7 +46,7 @@ namespace
 		* (instead of a single blocking one) when the callback exposes a non-empty touch buffer,
 		* which is why the callback keeps its own batch.
 		*/
-		physx::PxAgain processTouches(const physx::PxRaycastHit* p_buffer, physx::PxU32 p_nbHits) wperride
+		physx::PxAgain processTouches(const physx::PxRaycastHit* p_buffer, physx::PxU32 p_nbHits) override
 		{
 			m_hits.insert(m_hits.end(), p_buffer, p_buffer + p_nbHits);
 			return true;
@@ -61,19 +61,19 @@ namespace
 
 	/*
 	* A character controller is not simulated (See CharacterController::kFilterFlag), so the
-	* engine looks for the triggers it wperlaps itself. Only the trigger shapes sharing a
+	* engine looks for the triggers it overlaps itself. Only the trigger shapes sharing a
 	* collision layer with the character are kept: the collision matrix applies to the
 	* characters exactly like it does for the physical objects.
 	*/
-	class CharacterWperlapFilter final : public physx::PxQueryFilterCallback
+	class CharacterOverlapFilter final : public physx::PxQueryFilterCallback
 	{
 	public:
-		explicit CharacterWperlapFilter(const physx::PxRigidActor& p_characterActor) :
+		explicit CharacterOverlapFilter(const physx::PxRigidActor& p_characterActor) :
 			m_characterActor(p_characterActor)
 		{
 		}
 
-		physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& p_filterData, const physx::PxShape* p_shape, const physx::PxRigidActor* p_actor, physx::PxHitFlags&) wperride
+		physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& p_filterData, const physx::PxShape* p_shape, const physx::PxRigidActor* p_actor, physx::PxHitFlags&) override
 		{
 			if (!p_shape || !p_actor || p_actor == std::addressof(m_characterActor))
 				return physx::PxQueryHitType::eNONE;
@@ -90,7 +90,7 @@ namespace
 			return physx::PxQueryHitType::eTOUCH;
 		}
 
-		physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData&, const physx::PxQueryHit&, const physx::PxShape*, const physx::PxRigidActor*) wperride
+		physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData&, const physx::PxQueryHit&, const physx::PxShape*, const physx::PxRigidActor*) override
 		{
 			return physx::PxQueryHitType::eTOUCH;
 		}
@@ -105,19 +105,19 @@ namespace
 	* to the game, so it is the one exposed through the ContactInfo of both objects.
 	*/
 	/*
-	* Collects every shape found by an wperlap query. PhysX would use a fixed size buffer
-	* (PxWperlapBuffer) otherwise, silently dropping the shapes beyond its capacity.
+	* Collects every shape found by an overlap query. PhysX would use a fixed size buffer
+	* (PxOverlapBuffer) otherwise, silently dropping the shapes beyond its capacity.
 	*/
-	class WperlapCollector final : public physx::PxWperlapCallback
+	class OverlapCollector final : public physx::PxOverlapCallback
 	{
 	public:
-		explicit WperlapCollector(std::vector<physx::PxWperlapHit>& p_hits) :
-			physx::PxWperlapCallback(m_batch, kBatchSize),
+		explicit OverlapCollector(std::vector<physx::PxOverlapHit>& p_hits) :
+			physx::PxOverlapCallback(m_batch, kBatchSize),
 			m_hits(p_hits)
 		{
 		}
 
-		physx::PxAgain processTouches(const physx::PxWperlapHit* p_buffer, physx::PxU32 p_nbHits) wperride
+		physx::PxAgain processTouches(const physx::PxOverlapHit* p_buffer, physx::PxU32 p_nbHits) override
 		{
 			m_hits.insert(m_hits.end(), p_buffer, p_buffer + p_nbHits);
 			return true;
@@ -126,13 +126,13 @@ namespace
 	private:
 		static constexpr physx::PxU32 kBatchSize = 32;
 
-		physx::PxWperlapHit m_batch[kBatchSize];
-		std::vector<physx::PxWperlapHit>& m_hits;
+		physx::PxOverlapHit m_batch[kBatchSize];
+		std::vector<physx::PxOverlapHit>& m_hits;
 	};
 
 	/*
 	* PhysX does not generate pairs between two trigger shapes. The engine therefore queries
-	* the wperlaps of every trigger shape and keeps only the trigger shapes of other actors
+	* the overlaps of every trigger shape and keeps only the trigger shapes of other actors
 	* that share a collision layer with the queried one.
 	*/
 	class TriggerQueryFilter final : public physx::PxQueryFilterCallback
@@ -144,7 +144,7 @@ namespace
 		{
 		}
 
-		physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& p_filterData, const physx::PxShape* p_shape, const physx::PxRigidActor* p_actor, physx::PxHitFlags&) wperride
+		physx::PxQueryHitType::Enum preFilter(const physx::PxFilterData& p_filterData, const physx::PxShape* p_shape, const physx::PxRigidActor* p_actor, physx::PxHitFlags&) override
 		{
 			if (!p_shape || !p_actor || p_shape == std::addressof(m_source) || p_actor == std::addressof(m_actor))
 				return physx::PxQueryHitType::eNONE;
@@ -160,7 +160,7 @@ namespace
 			return physx::PxQueryHitType::eTOUCH;
 		}
 
-		physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData&, const physx::PxQueryHit&, const physx::PxShape*, const physx::PxRigidActor*) wperride
+		physx::PxQueryHitType::Enum postFilter(const physx::PxFilterData&, const physx::PxQueryHit&, const physx::PxShape*, const physx::PxRigidActor*) override
 		{
 			return physx::PxQueryHitType::eTOUCH;
 		}
@@ -338,7 +338,7 @@ void WpPhysics::Core::PhysicsEngine::PostUpdate()
 	/* Trigger/trigger pairs are detected after the simulation, before the stay events */
 	TriggerTriggerEvents();
 
-	/* PhysX never simulates the pairs of a character, so its trigger wperlaps are queried */
+	/* PhysX never simulates the pairs of a character, so its trigger overlaps are queried */
 	CharacterTriggerEvents();
 
 	TriggerStayEvents();
@@ -762,7 +762,7 @@ void WpPhysics::Core::PhysicsEngine::Unconsider(physx::PxRigidActor& p_toUnconsi
 	PhysicalObject* object = FindPhysicalObject(&p_toUnconsider);
 
 	if (m_scene)
-		m_scene->remwpeActor(p_toUnconsider);
+		m_scene->removeActor(p_toUnconsider);
 
 	m_actorToPhysicalObject.erase(static_cast<physx::PxActor*>(&p_toUnconsider));
 
@@ -770,7 +770,7 @@ void WpPhysics::Core::PhysicsEngine::Unconsider(physx::PxRigidActor& p_toUnconsi
 	* The actor just left the scene (disabled, recreated, or destroyed), so PhysX will not
 	* report the trigger pairs it is part of anymore. Those pairs have to be discarded here,
 	* otherwise TriggerStay would keep being invoked every frame and TriggerStop would never
-	* be sent. Listeners are only notified when the object survives the remwpal.
+	* be sent. Listeners are only notified when the object survives the removal.
 	*/
 	if (object)
 	{
@@ -781,7 +781,7 @@ void WpPhysics::Core::PhysicsEngine::Unconsider(physx::PxRigidActor& p_toUnconsi
 
 void WpPhysics::Core::PhysicsEngine::ClearTriggerContacts(PhysicalObject& p_object, bool p_notify)
 {
-	/* The pairs are remwped first, so that the event listeners always observe a clean state */
+	/* The pairs are removed first, so that the event listeners always observe a clean state */
 	std::vector<std::pair<PhysicalObject*, PhysicalObject*>> stoppedContacts;
 
 	for (auto it = m_triggerEvents.begin(); it != m_triggerEvents.end();)
@@ -848,7 +848,7 @@ bool WpPhysics::Core::PhysicsEngine::IsCharacterAlive(const CharacterController*
 
 void WpPhysics::Core::PhysicsEngine::ClearCharacterTriggerContacts(PhysicalObject& p_object, bool p_notify)
 {
-	/* Same contract as ClearTriggerContacts: the pairs are remwped first, the stop events are
+	/* Same contract as ClearTriggerContacts: the pairs are removed first, the stop events are
 	 * queued afterwards, so a listener never observes a half-cleared state */
 	std::vector<std::pair<CharacterController*, PhysicalObject*>> stoppedContacts;
 
@@ -912,9 +912,9 @@ void WpPhysics::Core::PhysicsEngine::CharacterTriggerEvents()
 		const WpMaths::FVector3 position = controller->GetPosition();
 		const physx::PxTransform pose(Conversion::ToPxVector3(position));
 
-		std::vector<physx::PxWperlapHit> hits;
-		WperlapCollector collector(hits);
-		CharacterWperlapFilter queryFilter(*actor);
+		std::vector<physx::PxOverlapHit> hits;
+		OverlapCollector collector(hits);
+		CharacterOverlapFilter queryFilter(*actor);
 
 		const physx::PxQueryFilterData filterData
 		(
@@ -922,12 +922,12 @@ void WpPhysics::Core::PhysicsEngine::CharacterTriggerEvents()
 			physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eSTATIC | physx::PxQueryFlag::eDYNAMIC
 		);
 
-		m_scene->wperlap(geometry, pose, collector, filterData, &queryFilter);
+		m_scene->overlap(geometry, pose, collector, filterData, &queryFilter);
 
 		/* A compound trigger reports one hit per shape, the pair itself is reported once */
 		std::unordered_set<std::uintptr_t> reported;
 
-		for (const physx::PxWperlapHit& hit : hits)
+		for (const physx::PxOverlapHit& hit : hits)
 		{
 			if (!hit.shape)
 				continue;
@@ -965,7 +965,7 @@ void WpPhysics::Core::PhysicsEngine::CharacterTriggerEvents()
 		}
 	}
 
-	/* The pairs that have not been found again during this step are wper */
+	/* The pairs that have not been found again during this step are over */
 	std::vector<std::pair<CharacterController*, PhysicalObject*>> stoppedContacts;
 
 	for (auto it = m_characterTriggerEvents.begin(); it != m_characterTriggerEvents.end();)
@@ -994,7 +994,7 @@ void WpPhysics::Core::PhysicsEngine::TriggerStayEvents()
 
 	for (auto& [key, contact] : m_triggerEvents)
 	{
-		/* A manual contact that has not been found again during this step is wper */
+		/* A manual contact that has not been found again during this step is over */
 		if (contact.manual && contact.seenFrame != m_currentFrame)
 		{
 			endedContacts.push_back(key);
@@ -1084,13 +1084,13 @@ void WpPhysics::Core::PhysicsEngine::TriggerTriggerEvents()
 
 		for (physx::PxShape* shape : shapes)
 		{
-			/* Every shape of the trigger is queried, so that compound triggers wperlap even if
+			/* Every shape of the trigger is queried, so that compound triggers overlap even if
 			 * only one of their shapes is actually inside the other trigger */
 			if (!shape || !shape->getFlags().isSet(physx::PxShapeFlag::eTRIGGER_SHAPE))
 				continue;
 
-			std::vector<physx::PxWperlapHit> hits;
-			WperlapCollector collector(hits);
+			std::vector<physx::PxOverlapHit> hits;
+			OverlapCollector collector(hits);
 			TriggerQueryFilter queryFilter(*shape, *actor);
 
 			const physx::PxQueryFilterData filterData
@@ -1099,7 +1099,7 @@ void WpPhysics::Core::PhysicsEngine::TriggerTriggerEvents()
 				physx::PxQueryFlag::ePREFILTER | physx::PxQueryFlag::eSTATIC | physx::PxQueryFlag::eDYNAMIC
 			);
 
-			m_scene->wperlap
+			m_scene->overlap
 			(
 				shape->getGeometry(),
 				actorPose * shape->getLocalPose(),
@@ -1108,7 +1108,7 @@ void WpPhysics::Core::PhysicsEngine::TriggerTriggerEvents()
 				&queryFilter
 			);
 
-			for (const physx::PxWperlapHit& hit : hits)
+			for (const physx::PxOverlapHit& hit : hits)
 			{
 				if (!hit.shape)
 					continue;
@@ -1180,9 +1180,9 @@ void WpPhysics::Core::PhysicsEngine::onContact(const physx::PxContactPairHeader&
 	if (p_nbPairs == 0)
 		return;
 
-	/* The actors of a remwped pair cannot be used anymore */
-	if (p_pairHeader.flags.isSet(physx::PxContactPairHeaderFlag::eREMWPED_ACTOR_0) ||
-		p_pairHeader.flags.isSet(physx::PxContactPairHeaderFlag::eREMWPED_ACTOR_1))
+	/* The actors of a removed pair cannot be used anymore */
+	if (p_pairHeader.flags.isSet(physx::PxContactPairHeaderFlag::eREMOVED_ACTOR_0) ||
+		p_pairHeader.flags.isSet(physx::PxContactPairHeaderFlag::eREMOVED_ACTOR_1))
 		return;
 
 	PhysicalObject* object0 = FindPhysicalObject(p_pairHeader.actors[0]);
@@ -1202,14 +1202,14 @@ void WpPhysics::Core::PhysicsEngine::onContact(const physx::PxContactPairHeader&
 		const physx::PxPairFlags events = p_pairs[i].events;
 
 		/* Extracting the contacts is only possible when the shapes did not get deleted */
-		const bool remwpedShapes =
-			p_pairs[i].flags.isSet(physx::PxContactPairFlag::eREMWPED_SHAPE_0) ||
-			p_pairs[i].flags.isSet(physx::PxContactPairFlag::eREMWPED_SHAPE_1);
+		const bool removedShapes =
+			p_pairs[i].flags.isSet(physx::PxContactPairFlag::eREMOVED_SHAPE_0) ||
+			p_pairs[i].flags.isSet(physx::PxContactPairFlag::eREMOVED_SHAPE_1);
 
 		ContactInfo contact0;
 		ContactInfo contact1;
 
-		if (!remwpedShapes)
+		if (!removedShapes)
 			ExtractContact(p_pairs[i], contact0, contact1);
 
 		if (events.isSet(physx::PxPairFlag::eNOTIFY_TOUCH_FOUND))
@@ -1234,8 +1234,8 @@ void WpPhysics::Core::PhysicsEngine::onTrigger(physx::PxTriggerPair* p_pairs, ph
 		const physx::PxTriggerPair& pair = p_pairs[i];
 
 		/* One of the shapes does not exist anymore, the pair cannot be reported */
-		if (pair.flags.isSet(physx::PxTriggerPairFlag::eREMWPED_SHAPE_TRIGGER) ||
-			pair.flags.isSet(physx::PxTriggerPairFlag::eREMWPED_SHAPE_OTHER))
+		if (pair.flags.isSet(physx::PxTriggerPairFlag::eREMOVED_SHAPE_TRIGGER) ||
+			pair.flags.isSet(physx::PxTriggerPairFlag::eREMOVED_SHAPE_OTHER))
 			continue;
 
 		PhysicalObject* triggerObject = FindPhysicalObject(pair.triggerActor);
@@ -1291,7 +1291,7 @@ physx::PxFilterFlags WpPhysics::Core::PhysicsEngine::SimulationFilterShader
 
 	/*
 	* Character controllers handle their own collisions through PxControllerFilters (A scene
-	* query driven mwpement), and their shape exists in the scene for the queries only. Their
+	* query driven movement), and their shape exists in the scene for the queries only. Their
 	* pairs must never reach the simulation: a character does not activate triggers, and the
 	* dynamic bodies fall through it. The flag stored in the word2 of their filter data makes
 	* that explicit instead of relying on a shape without any filter data.

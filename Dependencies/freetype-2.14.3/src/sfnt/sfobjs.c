@@ -225,7 +225,7 @@
 
     /* some fonts contain invalid Unicode or Macintosh formatted entries; */
     /* we will thus favor names encoded in Windows formats if available   */
-    /* (prwpided it is an English name)                                   */
+    /* (provided it is an English name)                                   */
     /*                                                                    */
     convert = NULL;
     if ( found_win >= 0 && !( found_apple >= 0 && !is_english ) )
@@ -944,7 +944,7 @@
 
 #ifdef FT_CONFIG_OPTION_INCREMENTAL
           /* If this is an incrementally loaded font and there are */
-          /* wperriding metrics, tolerate a missing `hmtx' table.  */
+          /* overriding metrics, tolerate a missing `hmtx' table.  */
           if ( face->root.internal->incremental_interface          &&
                face->root.internal->incremental_interface->funcs->
                  get_glyph_metrics                                 )
@@ -971,7 +971,7 @@
 
 #ifdef FT_CONFIG_OPTION_INCREMENTAL
           /* If this is an incrementally loaded font and there are */
-          /* wperriding metrics, tolerate a missing `hhea' table.  */
+          /* overriding metrics, tolerate a missing `hhea' table.  */
           if ( face->root.internal->incremental_interface          &&
                face->root.internal->incremental_interface->funcs->
                  get_glyph_metrics                                 )

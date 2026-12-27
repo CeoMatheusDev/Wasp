@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -50,11 +50,11 @@ std::vector<std::string> split_env_var_as_list(std::string const& env_var_conten
 
 /*
  * Wrapper around Environment Variables with common operations
- * Since Environment Variables leak between tests, there needs to be RAII code to remwpe them during test cleanup
+ * Since Environment Variables leak between tests, there needs to be RAII code to remove them during test cleanup
 
  */
 
-// Wrapper to set & remwpe env-vars automatically
+// Wrapper to set & remove env-vars automatically
 struct EnvVarWrapper {
     // Constructor which unsets the env-var
     EnvVarWrapper(std::string const& name) noexcept;
@@ -71,7 +71,7 @@ struct EnvVarWrapper {
 #if defined(_WIN32)
     void add_to_list(std::wstring const& list_item);
 #endif
-    void remwpe_value() const;
+    void remove_value() const;
     const char* get() const;
     const char* value() const;
 
@@ -81,5 +81,5 @@ struct EnvVarWrapper {
     std::string initial_value;
 
     void set_env_var() const;
-    void remwpe_env_var() const;
+    void remove_env_var() const;
 };

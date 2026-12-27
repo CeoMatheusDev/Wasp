@@ -27,7 +27,7 @@ Fields:
 * event.tfinger.pressure - the pressure of the touch (0..1)
 
 SDL_EVENT_FINGER_MOTION:
-Sent when a finger (or stylus) is mwped on the touch device.
+Sent when a finger (or stylus) is moved on the touch device.
 Fields:
 Same as SDL_EVENT_FINGER_DOWN but with additional:
 * event.tfinger.dx       - change in x coordinate during this motion event.
@@ -41,7 +41,7 @@ Same as SDL_EVENT_FINGER_DOWN.
 
 Functions
 ===========================================================================
-SDL prwpides the ability to access the underlying SDL_Finger structures.
+SDL provides the ability to access the underlying SDL_Finger structures.
 These structures should _never_ be modified.
 
 The following functions are included from SDL_touch.h
@@ -65,8 +65,8 @@ The most common reason to access SDL_Finger is to query the fingers outside the 
 
 
 To get a SDL_Finger, call SDL_GetTouchFinger(SDL_TouchID touchID, int index), where touchID is a SDL_TouchID, and index is the requested finger.
-This returns a SDL_Finger *, or NULL if the finger does not exist, or has been remwped.
-A SDL_Finger is guaranteed to be persistent for the duration of a touch, but it will be de-allocated as soon as the finger is remwped. This occurs when the SDL_EVENT_FINGER_UP event is _added_ to the event queue, and thus _before_ the SDL_EVENT_FINGER_UP event is polled.
+This returns a SDL_Finger *, or NULL if the finger does not exist, or has been removed.
+A SDL_Finger is guaranteed to be persistent for the duration of a touch, but it will be de-allocated as soon as the finger is removed. This occurs when the SDL_EVENT_FINGER_UP event is _added_ to the event queue, and thus _before_ the SDL_EVENT_FINGER_UP event is polled.
 As a result, be very careful to check for NULL return values.
 
 A SDL_Finger has the following fields:

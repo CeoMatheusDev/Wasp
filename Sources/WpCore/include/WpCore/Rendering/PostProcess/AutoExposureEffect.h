@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -53,7 +53,7 @@ namespace WpCore::Rendering::PostProcess
 			WpRendering::Graphics::Framebuffer& p_src,
 			WpRendering::Graphics::Framebuffer& p_dst,
 			const EffectSettings& p_settings
-		) wperride;
+		) override;
 
 	private:
 		std::optional<std::chrono::high_resolution_clock::time_point> m_previousTime;

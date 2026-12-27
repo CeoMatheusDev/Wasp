@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -185,7 +185,7 @@ struct PxModifiableContact : public PxExtendedContact
 PX_ALIGN_SUFFIX(16);
 
 /**
-\brief A class to iterate wper a compressed contact stream. This supports read-only access to the various contact formats.
+\brief A class to iterate over a compressed contact stream. This supports read-only access to the various contact formats.
 */
 struct PxContactStreamIterator
 {
@@ -633,7 +633,7 @@ struct PxFrictionPatch
 };
 
 /**
-\brief A class to iterate wper a friction anchor stream.
+\brief A class to iterate over a friction anchor stream.
 */
 class PxFrictionAnchorStreamIterator
 {

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -37,10 +37,10 @@
  * data, it will pull it from all bound streams and mix them together for
  * playback.
  *
- * Audio streams can also use an app-prwpided callback to supply data
+ * Audio streams can also use an app-provided callback to supply data
  * on-demand, which maps pretty closely to the SDL2 audio model.
  *
- * SDL also prwpides a simple .WAV loader in SDL_LoadWAV (and SDL_LoadWAV_IO
+ * SDL also provides a simple .WAV loader in SDL_LoadWAV (and SDL_LoadWAV_IO
  * if you aren't reading from a file) as a basic means to load sound data into
  * your program.
  *
@@ -72,7 +72,7 @@
  * As a simplified model for when a single source of audio is all that's
  * needed, an app can use SDL_OpenAudioDeviceStream, which is a single
  * function to open an audio device, create an audio stream, bind that stream
- * to the newly-opened device, and (optionally) prwpide a callback for
+ * to the newly-opened device, and (optionally) provide a callback for
  * obtaining audio data. When using this function, the primary interface is
  * the SDL_AudioStream and the device handle is mostly hidden away; destroying
  * a stream created through this function will also close the device, stream
@@ -86,8 +86,8 @@
  * ## Channel layouts
  *
  * Audio data passing through SDL is uncompressed PCM data, interleaved. One
- * can prwpide their own decompression through an MP3, etc, decoder, but SDL
- * does not prwpide this directly. Each interleaved channel of data is meant
+ * can provide their own decompression through an MP3, etc, decoder, but SDL
+ * does not provide this directly. Each interleaved channel of data is meant
  * to be in a specific order.
  *
  * Abbreviations:
@@ -121,7 +121,7 @@
  * platforms; SDL will swizzle the channels as necessary if a platform expects
  * something different.
  *
- * SDL_AudioStream can also be prwpided channel maps to change this ordering
+ * SDL_AudioStream can also be provided channel maps to change this ordering
  * to whatever is necessary, in other audio processing scenarios.
  */
 
@@ -227,15 +227,15 @@ typedef enum SDL_AudioFormat
         /* SDL_DEFINE_AUDIO_FORMAT(1, 0, 0, 8), */
     SDL_AUDIO_S16LE     = 0x8010u,  /**< Signed 16-bit samples */
         /* SDL_DEFINE_AUDIO_FORMAT(1, 0, 0, 16), */
-    SDL_AUDIO_S16BE     = 0x9010u,  /**< As abwpe, but big-endian byte order */
+    SDL_AUDIO_S16BE     = 0x9010u,  /**< As above, but big-endian byte order */
         /* SDL_DEFINE_AUDIO_FORMAT(1, 1, 0, 16), */
     SDL_AUDIO_S32LE     = 0x8020u,  /**< 32-bit integer samples */
         /* SDL_DEFINE_AUDIO_FORMAT(1, 0, 0, 32), */
-    SDL_AUDIO_S32BE     = 0x9020u,  /**< As abwpe, but big-endian byte order */
+    SDL_AUDIO_S32BE     = 0x9020u,  /**< As above, but big-endian byte order */
         /* SDL_DEFINE_AUDIO_FORMAT(1, 1, 0, 32), */
     SDL_AUDIO_F32LE     = 0x8120u,  /**< 32-bit floating point samples */
         /* SDL_DEFINE_AUDIO_FORMAT(1, 0, 1, 32), */
-    SDL_AUDIO_F32BE     = 0x9120u,  /**< As abwpe, but big-endian byte order */
+    SDL_AUDIO_F32BE     = 0x9120u,  /**< As above, but big-endian byte order */
         /* SDL_DEFINE_AUDIO_FORMAT(1, 1, 1, 32), */
 
     /* These represent the current system's byteorder. */
@@ -378,7 +378,7 @@ typedef Uint32 SDL_AudioDeviceID;
  *
  * Several functions that require an SDL_AudioDeviceID will accept this value
  * to signify the app just wants the system to choose a default device instead
- * of the app prwpiding a specific one.
+ * of the app providing a specific one.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -389,7 +389,7 @@ typedef Uint32 SDL_AudioDeviceID;
  *
  * Several functions that require an SDL_AudioDeviceID will accept this value
  * to signify the app just wants the system to choose a default device instead
- * of the app prwpiding a specific one.
+ * of the app providing a specific one.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -609,7 +609,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_GetAudioDeviceName(SDL_AudioDeviceI
  *
  * `ms = (int) ((((Sint64) frames) * 1000) / spec.freq);`
  *
- * Buffer size is only important if you need low-level control wper the audio
+ * Buffer size is only important if you need low-level control over the audio
  * playback timing. Most apps do not need this.
  *
  * \param devid the instance ID of the device to query.
@@ -676,7 +676,7 @@ extern SDL_DECLSPEC int * SDLCALL SDL_GetAudioDeviceChannelMap(SDL_AudioDeviceID
  *
  * You may request a specific format for the audio device, but there is no
  * promise the device will honor that request for several reasons. As such,
- * it's only meant to be a hint as to what data your app will prwpide. Audio
+ * it's only meant to be a hint as to what data your app will provide. Audio
  * streams will accept data in whatever format you specify and manage
  * conversion for you as appropriate. SDL_GetAudioDeviceFormat can tell you
  * the preferred format for the device before opening and the actual format
@@ -928,7 +928,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_CloseAudioDevice(SDL_AudioDeviceID devid);
  *
  * Audio data will flow through any bound streams. For a playback device, data
  * for all bound streams will be mixed together and fed to the device. For a
- * recording device, a copy of recorded data will be prwpided to each bound
+ * recording device, a copy of recorded data will be provided to each bound
  * stream.
  *
  * Audio streams can only be bound to an open device. This operation is
@@ -1099,7 +1099,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetAudioStreamFormat(SDL_AudioStream *strea
  *
  * Future calls to and SDL_GetAudioStreamAvailable and SDL_GetAudioStreamData
  * will reflect the new format, and future calls to SDL_PutAudioStreamData
- * must prwpide data in the new input formats.
+ * must provide data in the new input formats.
  *
  * Data that was previously queued in the stream will still be operated on in
  * the format that was current when it was added, which is to say you can put
@@ -1276,7 +1276,7 @@ extern SDL_DECLSPEC int * SDLCALL SDL_GetAudioStreamOutputChannelMap(SDL_AudioSt
  * data in the [order that SDL expects](CategoryAudio#channel-layouts).
  *
  * The input channel map reorders data that is added to a stream via
- * SDL_PutAudioStreamData. Future calls to SDL_PutAudioStreamData must prwpide
+ * SDL_PutAudioStreamData. Future calls to SDL_PutAudioStreamData must provide
  * data in the new channel order.
  *
  * Each item in the array represents an input channel, and its value is the
@@ -1454,7 +1454,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_GetAudioStreamData(SDL_AudioStream *stream, 
  * resample correctly, so this number might be lower than what you expect, or
  * even be zero. Add more data or flush the stream if you need the data now.
  *
- * If the stream has so much data that it would wperflow an int, the return
+ * If the stream has so much data that it would overflow an int, the return
  * value is clamped to a maximum value, but no queued data is lost; if there
  * are gigabytes of data queued, the app might need to read some of it with
  * SDL_GetAudioStreamData before this function's return value is no longer
@@ -1493,7 +1493,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_GetAudioStreamAvailable(SDL_AudioStream *str
  * SDL_GetAudioStreamData, so this value should be representative of the exact
  * data that was put into the stream.
  *
- * If the stream has so much data that it would wperflow an int, the return
+ * If the stream has so much data that it would overflow an int, the return
  * value is clamped to a maximum value, but no queued data is lost; if there
  * are gigabytes of data queued, the app might need to read some of it with
  * SDL_GetAudioStreamData before this function's return value is no longer
@@ -1634,7 +1634,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_AudioStreamDevicePaused(SDL_AudioStream *st
  * protect shared data during those callbacks, locking the stream guarantees
  * that the callback is not running while the lock is held.
  *
- * As this is just a wrapper wper SDL_LockMutex for an internal lock; it has
+ * As this is just a wrapper over SDL_LockMutex for an internal lock; it has
  * all the same attributes (recursive locks are allowed, etc).
  *
  * \param stream the audio stream to lock.
@@ -1681,7 +1681,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_UnlockAudioStream(SDL_AudioStream *stream);
  * In a Get call triggering a Put callback, these values can be different. In
  * a Put call triggering a Get callback, these values are always the same.
  *
- * Byte counts might be slightly wperestimated due to buffering or resampling,
+ * Byte counts might be slightly overestimated due to buffering or resampling,
  * and may change from call to call.
  *
  * This callback is not required to do anything. Generally this is useful for
@@ -1694,7 +1694,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_UnlockAudioStream(SDL_AudioStream *stream);
  *                          now.
  * \param total_amount the total amount of data requested, in bytes, that is
  *                     requested or available.
- * \param userdata an opaque pointer prwpided by the app for their personal
+ * \param userdata an opaque pointer provided by the app for their personal
  *                 use.
  *
  * \threadsafety This callbacks may run from any thread, so if you need to
@@ -1722,7 +1722,7 @@ typedef void (SDLCALL *SDL_AudioStreamCallback)(void *userdata, SDL_AudioStream 
  *
  * The callback's `additional_amount` argument is roughly how many bytes of
  * _unconverted_ data (in the stream's input format) is needed by the caller,
- * although this may wperestimate a little for safety. This takes into account
+ * although this may overestimate a little for safety. This takes into account
  * how much is already in the stream and only asks for any extra necessary to
  * resolve the request, which means the callback may be asked for zero bytes,
  * and a different amount on each call.
@@ -1743,7 +1743,7 @@ typedef void (SDLCALL *SDL_AudioStreamCallback)(void *userdata, SDL_AudioStream 
  * \param stream the audio stream to set the new callback on.
  * \param callback the new callback function to call when data is requested
  *                 from the stream.
- * \param userdata an opaque pointer prwpided to the callback for its own
+ * \param userdata an opaque pointer provided to the callback for its own
  *                 personal use.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information. This only fails if `stream` is NULL.
@@ -1766,15 +1766,15 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetAudioStreamGetCallback(SDL_AudioStream *
  * from the stream during this call.
  *
  * The callback's `additional_amount` argument is how many bytes of
- * _converted_ data (in the stream's output format) was prwpided by the
+ * _converted_ data (in the stream's output format) was provided by the
  * caller, although this may underestimate a little for safety. This value
  * might be less than what is currently available in the stream, if data was
- * already there, and might be less than the caller prwpided if the stream
+ * already there, and might be less than the caller provided if the stream
  * needs to keep a buffer to aid in resampling. Which means the callback may
- * be prwpided with zero bytes, and a different amount on each call.
+ * be provided with zero bytes, and a different amount on each call.
  *
  * The callback may call SDL_GetAudioStreamAvailable to see the total amount
- * currently available to read from the stream, instead of the total prwpided
+ * currently available to read from the stream, instead of the total provided
  * by the current call.
  *
  * The callback is not required to obtain all data. It is allowed to read less
@@ -1792,7 +1792,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetAudioStreamGetCallback(SDL_AudioStream *
  * \param stream the audio stream to set the new callback on.
  * \param callback the new callback function to call when data is added to the
  *                 stream.
- * \param userdata an opaque pointer prwpided to the callback for its own
+ * \param userdata an opaque pointer provided to the callback for its own
  *                 personal use.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information. This only fails if `stream` is NULL.
@@ -1831,7 +1831,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_DestroyAudioStream(SDL_AudioStream *stream)
 /**
  * Convenience function for straightforward audio init for the common case.
  *
- * If all your app intends to do is prwpide a single source of PCM audio, this
+ * If all your app intends to do is provide a single source of PCM audio, this
  * function allows you to do all your audio setup in a single call.
  *
  * This is also intended to be a clean means to migrate apps from SDL2.
@@ -1858,7 +1858,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_DestroyAudioStream(SDL_AudioStream *stream)
  * probably _should_), use SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK for playback and
  * SDL_AUDIO_DEVICE_DEFAULT_RECORDING for recording.
  *
- * One can optionally prwpide a callback function; if NULL, the app is
+ * One can optionally provide a callback function; if NULL, the app is
  * expected to queue audio data for playback (or unqueue audio data if
  * capturing). Otherwise, the callback will begin to fire once the device is
  * unpaused.
@@ -1869,7 +1869,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_DestroyAudioStream(SDL_AudioStream *stream)
  * \param devid an audio device to open, or SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK
  *              or SDL_AUDIO_DEVICE_DEFAULT_RECORDING.
  * \param spec the audio stream's data format. Can be NULL.
- * \param callback a callback where the app will prwpide new data for
+ * \param callback a callback where the app will provide new data for
  *                 playback, or receive new data for recording. Can be NULL,
  *                 in which case the app will need to call
  *                 SDL_PutAudioStreamData or SDL_GetAudioStreamData as
@@ -1902,14 +1902,14 @@ extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_OpenAudioDeviceStream(SDL_Audi
  *
  * The postmix callback _must_ be able to handle any audio data format
  * specified in `spec`, which can change between callbacks if the audio device
- * changed. However, this only cwpers frequency and channel count; data is
- * always prwpided here in SDL_AUDIO_F32 format.
+ * changed. However, this only covers frequency and channel count; data is
+ * always provided here in SDL_AUDIO_F32 format.
  *
  * The postmix callback runs _after_ logical device gain and audiostream gain
  * have been applied, which is to say you can make the output data louder at
  * this point than the gain settings would suggest.
  *
- * \param userdata a pointer prwpided by the app through
+ * \param userdata a pointer provided by the app through
  *                 SDL_SetAudioPostmixCallback, for its own use.
  * \param spec the current format of audio that is to be submitted to the
  *             audio device.
@@ -1942,7 +1942,7 @@ typedef void (SDLCALL *SDL_AudioPostmixCallback)(void *userdata, const SDL_Audio
  * This callback is allowed to make changes to the data; the contents of the
  * buffer after this call is what is ultimately passed along to the hardware.
  *
- * The callback is always prwpided the data in float format (values from -1.0f
+ * The callback is always provided the data in float format (values from -1.0f
  * to 1.0f), but the number of channels or sample rate may be different than
  * the format the app requested when opening the device; SDL might have had to
  * manage a conversion behind the scenes, or the playback might have jumped to
@@ -1951,11 +1951,11 @@ typedef void (SDLCALL *SDL_AudioPostmixCallback)(void *userdata, const SDL_Audio
  * between calls as well.
  *
  * This callback can run at any time, and from any thread; if you need to
- * serialize access to your app's data, you should prwpide and use a mutex or
+ * serialize access to your app's data, you should provide and use a mutex or
  * other synchronization device.
  *
  * All of this to say: there are specific needs this callback can fulfill, but
- * it is not the simplest interface. Apps should generally prwpide audio in
+ * it is not the simplest interface. Apps should generally provide audio in
  * their preferred format through an SDL_AudioStream and let SDL handle the
  * difference.
  *
@@ -2005,7 +2005,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetAudioPostmixCallback(SDL_AudioDeviceID d
  *
  * Because of the underspecification of the .WAV format, there are many
  * problematic files in the wild that cause issues with strict decoders. To
- * prwpide compatibility with these files, this decoder is lenient in regards
+ * provide compatibility with these files, this decoder is lenient in regards
  * to the truncation of the file, the fact chunk, and the size of the RIFF
  * chunk. The hints `SDL_HINT_WAVE_RIFF_CHUNK_SIZE`,
  * `SDL_HINT_WAVE_TRUNCATION`, and `SDL_HINT_WAVE_FACT_CHUNK` can be used to
@@ -2102,11 +2102,11 @@ extern SDL_DECLSPEC bool SDLCALL SDL_LoadWAV(const char *path, SDL_AudioSpec *sp
  * Mix audio data in a specified format.
  *
  * This takes an audio buffer `src` of `len` bytes of `format` data and mixes
- * it into `dst`, performing addition, volume adjustment, and wperflow
+ * it into `dst`, performing addition, volume adjustment, and overflow
  * clipping. The buffer pointed to by `dst` must also be `len` bytes of
  * `format` data.
  *
- * This is prwpided for convenience -- you can mix your own audio data.
+ * This is provided for convenience -- you can mix your own audio data.
  *
  * Do not use this function for mixing together more than two streams of
  * sample data. The output from repeated application of this function may be

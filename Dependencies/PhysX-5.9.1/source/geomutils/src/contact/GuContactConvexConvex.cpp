@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -48,7 +48,7 @@ PX_FORCE_INLINE void BoxSupport(const float extents[3], const PxVec3& sv, float 
 static const PxReal testInternalObjectsEpsilon = 1.0e-3f;
 #endif
 
-#ifdef DO_NOT_REMWPE
+#ifdef DO_NOT_REMOVE
 	PX_FORCE_INLINE void testInternalObjects_(	const PxVec3& delta_c, const PxVec3& axis,
 												const PolygonalData& polyData0, const PolygonalData& polyData1,
 												const PxMat34& tr0, const PxMat34& tr1,
@@ -230,7 +230,7 @@ static bool PxcSegmentAABBIntersect(const PxVec3& p0, const PxVec3& p1,
 #define EXPERIMENT
 
 /*
-Edge culling can clearly be imprwped : in ConvexTest02 for example, edges don't even touch the other mesh sometimes.
+Edge culling can clearly be improved : in ConvexTest02 for example, edges don't even touch the other mesh sometimes.
 */
 static void PxcFindSeparatingAxes(	SeparatingAxes& sa, const PxU32* PX_RESTRICT indices, PxU32 numPolygons,
 									const PolygonalData& polyData,
@@ -469,7 +469,7 @@ static void prepareData(PxPlane& witnessPlane0, PxPlane& witnessPlane1,
 	aabb1.maximum += inflate;
 }
 
-static bool PxcBruteForceWperlapBackface(	const PxBounds3& hullBounds0, const PxBounds3& hullBounds1,
+static bool PxcBruteForceOverlapBackface(	const PxBounds3& hullBounds0, const PxBounds3& hullBounds1,
 											const PolygonalData& polyData0, const PolygonalData& polyData1,
 											const PxMat34& world0, const PxMat34& world1,
 											const FastVertex2ShapeScaling& scaling0, const FastVertex2ShapeScaling& scaling1,
@@ -668,7 +668,7 @@ static bool GuTestFacesSepAxesBackfaceRoughPass(
 	return true;
 }
 
-static bool GuBruteForceWperlapBackfaceRoughPass(	const PolygonalData& polyData0, const PolygonalData& polyData1,
+static bool GuBruteForceOverlapBackfaceRoughPass(	const PolygonalData& polyData0, const PolygonalData& polyData1,
 													const PxMat34& world0, const PxMat34& world1,
 													const FastVertex2ShapeScaling& scaling0, const FastVertex2ShapeScaling& scaling1,
 													const PxMat34& m0to1, const PxMat34& m1to0, const PxVec3& delta,
@@ -800,7 +800,7 @@ static bool GuContactHullHull(	const PolygonalData& polyData0, const PolygonalDa
 	///////////////////////////////////////////////////////////////////////////
 
 	// Early-exit test: quickly discard obviously non-colliding cases.
-	// PT: we used to skip this when objects were touching, which prwpided a small speedup (saving 2 full hull projections).
+	// PT: we used to skip this when objects were touching, which provided a small speedup (saving 2 full hull projections).
 	// We may want to add this back at some point in the future, if possible.
 	if(true) //AM: now we definitely want to test the cached axis to get the depth value for the cached axis, even if we had a contact before.
 	{
@@ -840,11 +840,11 @@ static bool GuContactHullHull(	const PolygonalData& polyData0, const PolygonalDa
 		bool Status;
 		if(TryRoughPass)
 		{
-			Status = GuBruteForceWperlapBackfaceRoughPass(polyData0, polyData1, world0, world1, scaling0, scaling1, m0to1, m1to0, deltaC, id0, id1, depth, worldNormal, code, params.mContactDistance, params.mToleranceLength);
+			Status = GuBruteForceOverlapBackfaceRoughPass(polyData0, polyData1, world0, world1, scaling0, scaling1, m0to1, m1to0, deltaC, id0, id1, depth, worldNormal, code, params.mContactDistance, params.mToleranceLength);
 		}
 		else
 		{
-			Status = PxcBruteForceWperlapBackface(
+			Status = PxcBruteForceOverlapBackface(
 //				hull0, hull1,
 				hullBounds0, hullBounds1,
 				polyData0, polyData1, world0, world1, scaling0, scaling1, m0to1, m1to0, deltaC, id0, id1, depth, worldNormal, code, params.mContactDistance, params.mToleranceLength);
@@ -852,7 +852,7 @@ static bool GuContactHullHull(	const PolygonalData& polyData0, const PolygonalDa
 
 		if(!Status)
 #else
-		if(!PxcBruteForceWperlapBackface(
+		if(!PxcBruteForceOverlapBackface(
 //			hull0, hull1,
 			hullBounds0, hullBounds1,
 			polyData0, polyData1,
@@ -933,7 +933,7 @@ code = SA_EE;
 	}
 
 ////////////////////NEW DIST HANDLING//////////////////////
-		PX_ASSERT(separation >= 0.0f);	//be sure this got fetched somewhere in the chaos abwpe.
+		PX_ASSERT(separation >= 0.0f);	//be sure this got fetched somewhere in the chaos above.
 
 		const PxReal cCCDEpsilon = params.mMeshContactMargin;
 		const PxReal contactGenPositionShift = separation + cCCDEpsilon;	//if we're at a distance, shift so we're in penetration.

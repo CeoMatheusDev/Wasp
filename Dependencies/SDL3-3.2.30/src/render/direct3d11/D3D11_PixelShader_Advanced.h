@@ -64,7 +64,7 @@ dcl_output o0.xyzw
 dcl_temps 7
 eq r0.xyzw, cb0[0].yzzz, l(0.000000, 3.000000, 2.000000, 1.000000)
 if_nz r0.x
-  mwp r1.xyzw, l(1.000000,1.000000,1.000000,1.000000)
+  mov r1.xyzw, l(1.000000,1.000000,1.000000,1.000000)
 else 
   eq r0.x, cb0[0].y, l(1.000000)
   if_nz r0.x
@@ -98,11 +98,11 @@ else
           dp3 r1.y, r2.xyzx, cb0[4].xyzx
           dp3 r1.z, r2.xyzx, cb0[5].xyzx
         else 
-          mwp r1.xyz, l(1.000000,0,0,0)
+          mov r1.xyz, l(1.000000,0,0,0)
         endif 
       endif 
     endif 
-    mwp r1.w, l(1.000000)
+    mov r1.w, l(1.000000)
   endif 
 endif 
 log r2.xyz, |r1.xyzx|
@@ -117,28 +117,28 @@ mul r2.xyz, r2.xyzx, l(6.277395, 6.277395, 6.277395, 0.000000)
 exp r2.xyz, r2.xyzx
 mul r2.xyz, r2.xyzx, l(10000.000000, 10000.000000, 10000.000000, 0.000000)
 div r2.xyz, r2.xyzx, cb0[1].wwww
-mwpc r2.xyz, r0.yyyy, r2.xyzx, r1.xyzx
+movc r2.xyz, r0.yyyy, r2.xyzx, r1.xyzx
 ne r0.x, cb0[1].x, l(0.000000)
 mul r3.xyz, r2.xyzx, cb0[1].yyyy
 eq r4.xy, cb0[1].xxxx, l(1.000000, 2.000000, 0.000000, 0.000000)
 dp3 r5.x, l(0.627404, 0.329283, 0.043313, 0.000000), r2.xyzx
 dp3 r5.y, l(0.069097, 0.919541, 0.011362, 0.000000), r2.xyzx
 dp3 r5.z, l(0.016391, 0.088013, 0.895595, 0.000000), r2.xyzx
-mwpc r5.xyz, r0.zzzz, r5.xyzx, r2.xyzx
+movc r5.xyz, r0.zzzz, r5.xyzx, r2.xyzx
 max r2.w, r5.z, r5.y
 max r2.w, r2.w, r5.x
 lt r3.w, l(0.000000), r2.w
 mad r4.zw, cb0[1].yyyz, r2.wwww, l(0.000000, 0.000000, 1.000000, 1.000000)
 div r2.w, r4.z, r4.w
 mul r6.xyz, r2.wwww, r5.xyzx
-mwpc r5.xyz, r3.wwww, r6.xyzx, r5.xyzx
+movc r5.xyz, r3.wwww, r6.xyzx, r5.xyzx
 dp3 r6.x, l(1.660496, -0.587656, -0.072840, 0.000000), r5.xyzx
 dp3 r6.y, l(-0.124547, 1.132895, -0.008348, 0.000000), r5.xyzx
 dp3 r6.z, l(-0.018154, -0.100597, 1.118751, 0.000000), r5.xyzx
-mwpc r5.xyz, r0.zzzz, r6.xyzx, r5.xyzx
-mwpc r4.yzw, r4.yyyy, r5.xxyz, r2.xxyz
-mwpc r3.xyz, r4.xxxx, r3.xyzx, r4.yzwy
-mwpc r2.xyz, r0.xxxx, r3.xyzx, r2.xyzx
+movc r5.xyz, r0.zzzz, r6.xyzx, r5.xyzx
+movc r4.yzw, r4.yyyy, r5.xxyz, r2.xxyz
+movc r3.xyz, r4.xxxx, r3.xyzx, r4.yzwy
+movc r2.xyz, r0.xxxx, r3.xyzx, r2.xyzx
 if_nz r0.w
   ne r0.x, l(0.000000, 0.000000, 0.000000, 0.000000), cb0[0].x
   if_nz r0.x
@@ -149,7 +149,7 @@ if_nz r0.w
     log r5.xyz, r5.xyzx
     mul r5.xyz, r5.xyzx, l(2.400000, 2.400000, 2.400000, 0.000000)
     exp r5.xyz, r5.xyzx
-    mwpc r2.xyz, r3.xyzx, r4.xyzx, r5.xyzx
+    movc r2.xyz, r3.xyzx, r4.xyzx, r5.xyzx
   endif 
   mul r1.xyz, r2.xyzx, cb0[0].wwww
 else 
@@ -163,7 +163,7 @@ else
       mul r4.xyz, r4.xyzx, l(0.416667, 0.416667, 0.416667, 0.000000)
       exp r4.xyz, r4.xyzx
       mad r4.xyz, r4.xyzx, l(1.055000, 1.055000, 1.055000, 0.000000), l(-0.055000, -0.055000, -0.055000, 0.000000)
-      mwpc_sat r1.xyz, r0.xzwx, r3.xyzx, r4.xyzx
+      movc_sat r1.xyz, r0.xzwx, r3.xyzx, r4.xyzx
     endif 
   else 
     if_nz r0.y
@@ -179,7 +179,7 @@ else
         mul r4.xyz, r4.xyzx, l(0.416667, 0.416667, 0.416667, 0.000000)
         exp r4.xyz, r4.xyzx
         mad r4.xyz, r4.xyzx, l(1.055000, 1.055000, 1.055000, 0.000000), l(-0.055000, -0.055000, -0.055000, 0.000000)
-        mwpc_sat r1.xyz, r0.xyzx, r3.xyzx, r4.xyzx
+        movc_sat r1.xyz, r0.xyzx, r3.xyzx, r4.xyzx
       endif 
     else 
       mul r1.xyz, r2.xyzx, cb0[0].wwww

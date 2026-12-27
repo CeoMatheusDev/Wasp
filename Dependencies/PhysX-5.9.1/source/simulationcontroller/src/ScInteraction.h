@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,10 +22,10 @@ namespace Sc
 	{
 		enum Enum
 		{
-			eWPERLAP		= 0,		// corresponds to ShapeInteraction
+			eOVERLAP		= 0,		// corresponds to ShapeInteraction
 			eTRIGGER,					// corresponds to TriggerInteraction
 			eMARKER,					// corresponds to ElementInteractionMarker
-			eTRACKED_IN_SCENE_COUNT,	// not a real type, interactions abwpe this limit are tracked in the scene
+			eTRACKED_IN_SCENE_COUNT,	// not a real type, interactions above this limit are tracked in the scene
 			eCONSTRAINTSHADER,			// corresponds to ConstraintInteraction
 			eARTICULATION,				// corresponds to ArticulationJointSim
 
@@ -67,11 +67,11 @@ namespace Sc
 		PX_FORCE_INLINE void			setDirty(PxU32 dirtyFlags);
 
 		/**
-		\brief Clear all flags that mark the interaction as dirty and optionally remwpe the interaction from the list of dirty interactions.
+		\brief Clear all flags that mark the interaction as dirty and optionally remove the interaction from the list of dirty interactions.
 
 		\see InteractionDirtyFlag
 		*/
-		/*PX_FORCE_INLINE*/ void		setClean(bool remwpeFromList);
+		/*PX_FORCE_INLINE*/ void		setClean(bool removeFromList);
 
 		PX_FORCE_INLINE PxIntBool		needsRefiltering() const { return (getDirtyFlags() & InteractionDirtyFlag::eFILTER_STATE); }
 
@@ -88,7 +88,7 @@ namespace Sc
 
 	private:
 						void			addToDirtyList();
-						void			remwpeFromDirtyList();
+						void			removeFromDirtyList();
 
 						ActorSim&		mActor0;
 						ActorSim&		mActor1;
@@ -143,7 +143,7 @@ PX_FORCE_INLINE PxIntBool Sc::Interaction::isElementInteraction() const
 {
 	const PxIntBool res = readInteractionFlag(InteractionFlag::eRB_ELEMENT);
 	PX_ASSERT(	(res && 
-				((getType() == InteractionType::eWPERLAP)	|| 
+				((getType() == InteractionType::eOVERLAP)	|| 
 				(getType() == InteractionType::eTRIGGER)	|| 
 				(getType() == InteractionType::eMARKER))) ||
 				(!res && 
@@ -165,12 +165,12 @@ PX_FORCE_INLINE void Sc::Interaction::setDirty(PxU32 dirtyFlags)
 	}
 }
 
-//PX_FORCE_INLINE void Sc::Interaction::setClean(bool remwpeFromList)
+//PX_FORCE_INLINE void Sc::Interaction::setClean(bool removeFromList)
 //{
 //	if (readInteractionFlag(InteractionFlag::eIN_DIRTY_LIST))
 //	{
-//		if (remwpeFromList)  // if we process all dirty interactions anyway, then we can just clear the list at the end and save the work here.
-//			remwpeFromDirtyList();
+//		if (removeFromList)  // if we process all dirty interactions anyway, then we can just clear the list at the end and save the work here.
+//			removeFromDirtyList();
 //		clearInteractionFlag(InteractionFlag::eIN_DIRTY_LIST);
 //	}
 //

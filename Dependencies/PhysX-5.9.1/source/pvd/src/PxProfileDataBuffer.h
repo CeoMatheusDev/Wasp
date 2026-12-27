@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -58,7 +58,7 @@ namespace physx { namespace profile {
 		{
 			while(mBufferClients.size() )
 			{
-				remwpeClient( *mBufferClients[0] );
+				removeClient( *mBufferClients[0] );
 			}
 		}
 
@@ -73,14 +73,14 @@ namespace physx { namespace profile {
 			mHasClients = true;
 		}
 
-		void remwpeClient( PxProfileEventBufferClient& inClient ) 
+		void removeClient( PxProfileEventBufferClient& inClient ) 
 		{
 			TScopedLockType lock( mBufferMutex );
 			for ( uint32_t idx =0; idx < mBufferClients.size(); ++idx )
 			{
 				if (mBufferClients[idx] == &inClient )
 				{
-					inClient.handleClientRemwped();
+					inClient.handleClientRemoved();
 					mBufferClients.replaceWithLast( idx );
 					break;
 				}

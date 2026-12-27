@@ -11,7 +11,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 SAVED_SETTINGS=`echo $-`
 # Fail on undefined variables
@@ -31,7 +31,7 @@ export PM_PACKMAN_VERSION=8.2.1
 
 
 cleanup() {
-    # Remwpe temporary variable file if it exists
+    # Remove temporary variable file if it exists
     if [[ -n "${PM_VAR_PATH:-}" && -f "$PM_VAR_PATH" ]]; then
         rm -f "$PM_VAR_PATH"
     fi
@@ -45,7 +45,7 @@ cleanup() {
         set +x
     fi
 
-    # the e setting is always set in source mode so we remwpe it here so it
+    # the e setting is always set in source mode so we remove it here so it
     # doesn't leak (in regular ./ execution doesn't matter)
     set +u
 }
@@ -192,7 +192,7 @@ main() {
 
     # Ensure the packman package exists:
     if [ ! -f "$PM_MODULE" ]; then
-        # Remwpe a previously corrupt packman-common if it's there
+        # Remove a previously corrupt packman-common if it's there
         if [ -d "$PM_MODULE_DIR" ]; then
             rm -rf "$PM_MODULE_DIR" || return 1
         fi

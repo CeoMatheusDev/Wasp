@@ -121,7 +121,7 @@
 
 
     /* Note that we now accept `item_size == 0' as a valid parameter, in
-     * order to cwper very weird cases where an ALLOC_MULT macro would be
+     * order to cover very weird cases where an ALLOC_MULT macro would be
      * called.
      */
     if ( cur_count < 0 || new_count < 0 || item_size < 0 )
@@ -317,7 +317,7 @@
   /* documentation is in ftlist.h */
 
   FT_EXPORT_DEF( void )
-  FT_List_Remwpe( FT_List      list,
+  FT_List_Remove( FT_List      list,
                   FT_ListNode  node )
   {
     FT_ListNode  before, after;

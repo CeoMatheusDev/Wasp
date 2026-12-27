@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -42,62 +42,62 @@ namespace physx
 
 		virtual ~PxgAnisotropyGenerator() { }
 
-		virtual void setAnisotropyMax(float maxAnisotropy) PX_WPERRIDE
+		virtual void setAnisotropyMax(float maxAnisotropy) PX_OVERRIDE
 		{
 			mAnisotropyDataHost.mAnisotropyMax = maxAnisotropy;
 			mDirty = true;
 		}
 
-		virtual void setAnisotropyMin(float minAnisotropy) PX_WPERRIDE
+		virtual void setAnisotropyMin(float minAnisotropy) PX_OVERRIDE
 		{
 			mAnisotropyDataHost.mAnisotropyMin = minAnisotropy;
 			mDirty = true;
 		}
 
-		virtual void setAnisotropyScale(float anisotropyScale) PX_WPERRIDE
+		virtual void setAnisotropyScale(float anisotropyScale) PX_OVERRIDE
 		{
 			mAnisotropyDataHost.mAnisotropy = anisotropyScale;
 			mDirty = true;
 		}
 
-		virtual void release() PX_WPERRIDE;
+		virtual void release() PX_OVERRIDE;
 
-		virtual void setResultBufferHost(PxVec4* anisotropy1, PxVec4* anisotropy2, PxVec4* anisotropy3) PX_WPERRIDE;
+		virtual void setResultBufferHost(PxVec4* anisotropy1, PxVec4* anisotropy2, PxVec4* anisotropy3) PX_OVERRIDE;
 
-		virtual void setResultBufferDevice(PxVec4* anisotropy1, PxVec4* anisotropy2, PxVec4* anisotropy3) PX_WPERRIDE;
+		virtual void setResultBufferDevice(PxVec4* anisotropy1, PxVec4* anisotropy2, PxVec4* anisotropy3) PX_OVERRIDE;
 
-		virtual void generateAnisotropy(PxGpuParticleSystem* gpuParticleSystem, PxU32 numParticles, CUstream stream) PX_WPERRIDE;
+		virtual void generateAnisotropy(PxGpuParticleSystem* gpuParticleSystem, PxU32 numParticles, CUstream stream) PX_OVERRIDE;
 
-		virtual void generateAnisotropy(PxVec4* particlePositionsGpu, PxParticleNeighborhoodPrwpider& neighborhoodPrwpider, PxU32 numParticles, PxReal particleContactOffset, CUstream stream) PX_WPERRIDE;
+		virtual void generateAnisotropy(PxVec4* particlePositionsGpu, PxParticleNeighborhoodProvider& neighborhoodProvider, PxU32 numParticles, PxReal particleContactOffset, CUstream stream) PX_OVERRIDE;
 
-		virtual PxU32 getMaxParticles() const PX_WPERRIDE
+		virtual PxU32 getMaxParticles() const PX_OVERRIDE
 		{
 			return mNumParticles;
 		}
 
-		virtual void setMaxParticles(PxU32 maxParticles) PX_WPERRIDE;
+		virtual void setMaxParticles(PxU32 maxParticles) PX_OVERRIDE;
 
-		virtual PxVec4* getAnisotropy1DevicePointer() const PX_WPERRIDE
+		virtual PxVec4* getAnisotropy1DevicePointer() const PX_OVERRIDE
 		{
 			return mAnisotropyDataHost.mAnisotropy_q1;
 		}
 
-		virtual PxVec4* getAnisotropy2DevicePointer() const PX_WPERRIDE
+		virtual PxVec4* getAnisotropy2DevicePointer() const PX_OVERRIDE
 		{
 			return mAnisotropyDataHost.mAnisotropy_q2;
 		}
 
-		virtual PxVec4* getAnisotropy3DevicePointer() const PX_WPERRIDE
+		virtual PxVec4* getAnisotropy3DevicePointer() const PX_OVERRIDE
 		{
 			return mAnisotropyDataHost.mAnisotropy_q3;
 		}
 
-		virtual void setEnabled(bool enabled) PX_WPERRIDE
+		virtual void setEnabled(bool enabled) PX_OVERRIDE
 		{
 			mEnabled = enabled;
 		}
 
-		virtual bool isEnabled() const PX_WPERRIDE
+		virtual bool isEnabled() const PX_OVERRIDE
 		{
 			return mEnabled;
 		}

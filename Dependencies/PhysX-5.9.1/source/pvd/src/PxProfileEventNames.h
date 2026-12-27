@@ -31,7 +31,7 @@ namespace physx { namespace profile {
 	{
 		/**
 		\brief Default constructor that doesn't point to any names.
-		\param inEventCount Number of prwpided events.
+		\param inEventCount Number of provided events.
 		\param inSubsystems Event names array.
 		*/
 		PxProfileNames( uint32_t inEventCount = 0, const PxProfileEventName* inSubsystems = NULL )
@@ -45,9 +45,9 @@ namespace physx { namespace profile {
 	};
 
 	/**
-	\brief Prwpides a mapping from event ID -> name.
+	\brief Provides a mapping from event ID -> name.
 	*/
-	class PxProfileNamePrwpider
+	class PxProfileNameProvider
 	{
 	public:
 		/**
@@ -57,8 +57,8 @@ namespace physx { namespace profile {
 		virtual PxProfileNames getProfileNames() const = 0;
 
 	protected:
-		virtual ~PxProfileNamePrwpider(){}
-		PxProfileNamePrwpider& operator=(const PxProfileNamePrwpider&) { return *this; }
+		virtual ~PxProfileNameProvider(){}
+		PxProfileNameProvider& operator=(const PxProfileNameProvider&) { return *this; }
 	};
 } }
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -21,7 +21,7 @@ void WpUI::Widgets::Layout::GroupCollapsable::_Draw_Impl()
 
 	bool isOpen = ImGui::CollapsingHeader(name.c_str(), closable ? &opened : nullptr, ImGuiTreeNodeFlags_DefaultOpen);
 
-	EndDisableWperride(); // Early end disable wperride group so that children are not affected
+	EndDisableOverride(); // Early end disable override group so that children are not affected
 
 	if (reorderable || !actions.empty())
 	{
@@ -35,22 +35,22 @@ void WpUI::Widgets::Layout::GroupCollapsable::_Draw_Impl()
 		const float padY = ImGui::GetStyle().FramePadding.y;
 		ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2{padY, padY});
 		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4{0, 0, 0, 0});
-		ImGui::PushStyleColor(ImGuiCol_ButtonHwpered, ImGui::GetStyleColorVec4(ImGuiCol_HeaderHwpered));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImGui::GetStyleColorVec4(ImGuiCol_HeaderHovered));
 		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImGui::GetStyleColorVec4(ImGuiCol_HeaderActive));
 
 		if (reorderable)
 		{
 			ImGui::SetCursorScreenPos({rightEdge - bSize * 2.0f, headerMin.y});
-			if (!canMwpeUp) ImGui::BeginDisabled();
+			if (!canMoveUp) ImGui::BeginDisabled();
 			if (ImGui::ArrowButton(("##mu" + m_widgetID).c_str(), ImGuiDir_Up))
-				MwpeUpEvent.Invoke();
-			if (!canMwpeUp) ImGui::EndDisabled();
+				MoveUpEvent.Invoke();
+			if (!canMoveUp) ImGui::EndDisabled();
 
 			ImGui::SetCursorScreenPos({rightEdge - bSize, headerMin.y});
-			if (!canMwpeDown) ImGui::BeginDisabled();
+			if (!canMoveDown) ImGui::BeginDisabled();
 			if (ImGui::ArrowButton(("##md" + m_widgetID).c_str(), ImGuiDir_Down))
-				MwpeDownEvent.Invoke();
-			if (!canMwpeDown) ImGui::EndDisabled();
+				MoveDownEvent.Invoke();
+			if (!canMoveDown) ImGui::EndDisabled();
 		}
 
 		const float actionsRight = rightEdge - (reorderable ? 2.0f * bSize : 0.0f);

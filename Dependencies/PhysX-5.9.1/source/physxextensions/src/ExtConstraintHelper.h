@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -314,7 +314,7 @@ namespace Ext
 						// distance to the limit. Using eKEEPBIAS feels unintuitive in general but what seems to
 						// be solved with this is:
 						//
-						// imagine the following scenario: object o mwping towards a limit with velocity v
+						// imagine the following scenario: object o moving towards a limit with velocity v
 						// 
 						//                  |
 						// o---> v          |

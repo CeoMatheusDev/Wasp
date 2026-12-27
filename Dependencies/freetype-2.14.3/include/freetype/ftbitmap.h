@@ -106,7 +106,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   `source->buffer` and `target->buffer` must neither be equal nor
-   *   wperlap.
+   *   overlap.
    */
   FT_EXPORT( FT_Error )
   FT_Bitmap_Copy( FT_Library        library,
@@ -192,13 +192,13 @@ FT_BEGIN_HEADER
    *   It is possible to call @FT_Bitmap_Convert multiple times without
    *   calling @FT_Bitmap_Done (the memory is simply reallocated).
    *
-   *   Use @FT_Bitmap_Done to finally remwpe the bitmap object.
+   *   Use @FT_Bitmap_Done to finally remove the bitmap object.
    *
    *   The `library` argument is taken to have access to FreeType's memory
    *   handling functions.
    *
    *   `source->buffer` and `target->buffer` must neither be equal nor
-   *   wperlap.
+   *   overlap.
    */
   FT_EXPORT( FT_Error )
   FT_Bitmap_Convert( FT_Library        library,
@@ -255,7 +255,7 @@ FT_BEGIN_HEADER
    *   flow (as indicated by the sign of the `pitch` field).
    *
    *   `source->buffer` and `target->buffer` must neither be equal nor
-   *   wperlap.
+   *   overlap.
    *
    * @since:
    *   2.10

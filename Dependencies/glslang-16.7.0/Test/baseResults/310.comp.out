@@ -24,7 +24,7 @@ ERROR: 0:88: 'imageAtomicAdd' : required extension not requested: GL_OES_shader_
 ERROR: 0:89: 'imageAtomicMin' : required extension not requested: GL_OES_shader_image_atomic
 ERROR: 0:89: 'readonly' : argument cannot drop memory qualifier when passed to formal parameter 
 ERROR: 0:89: 'imageAtomicMin' : only supported on image with format r32i or r32ui 
-ERROR: 0:90: 'imageAtomicMax' : no matching wperloaded function found 
+ERROR: 0:90: 'imageAtomicMax' : no matching overloaded function found 
 ERROR: 0:94: 'writeonly' : argument cannot drop memory qualifier when passed to formal parameter 
 ERROR: 0:97: '' : memory qualifiers cannot be used on this type 
 ERROR: 0:98: '' : memory qualifiers cannot be used on this type 
@@ -103,7 +103,7 @@ ERROR: node is still EOpNull!
 0:33      MemoryBarrierShared ( global void)
 0:34      MemoryBarrierImage ( global void)
 0:35      GroupMemoryBarrier ( global void)
-0:36      mwpe second child to first child ( temp highp int)
+0:36      move second child to first child ( temp highp int)
 0:36        value: direct index for structure (layout( column_major shared) buffer highp int)
 0:36          'anon@0' (layout( column_major shared) buffer block{layout( column_major shared) buffer highp int value, layout( column_major shared) buffer runtime-sized array of highp float values})
 0:36          Constant:
@@ -116,14 +116,14 @@ ERROR: node is still EOpNull!
 0:36                1 (const uint)
 0:36            'gl_LocalInvocationIndex' ( in highp uint LocalInvocationIndex)
 0:45  Sequence
-0:45    mwpe second child to first child ( temp highp float)
+0:45    move second child to first child ( temp highp float)
 0:45      'fs' ( shared highp float)
 0:45      Constant:
 0:45        4.200000
 0:59  Function Definition: foo( ( global void)
 0:59    Function Parameters: 
 0:61    Sequence
-0:61      mwpe second child to first child ( temp highp float)
+0:61      move second child to first child ( temp highp float)
 0:61        direct index (layout( column_major shared) readonly temp highp float)
 0:61          values: direct index for structure (layout( column_major shared) readonly buffer unsized 3-element array of highp float)
 0:61            'ro' (layout( column_major shared) readonly buffer block{layout( column_major shared) readonly buffer highp int value, layout( column_major shared) readonly buffer unsized 3-element array of highp float values})
@@ -144,7 +144,7 @@ ERROR: node is still EOpNull!
 0:84    Function Parameters: 
 0:86    Sequence
 0:86      Sequence
-0:86        mwpe second child to first child ( temp highp int)
+0:86        move second child to first child ( temp highp int)
 0:86          'i' ( temp highp int)
 0:86          Constant:
 0:86            4 (const int)
@@ -171,7 +171,7 @@ ERROR: node is still EOpNull!
 0:90      Constant:
 0:90        0.000000
 0:91      Sequence
-0:91        mwpe second child to first child ( temp highp 4-component vector of int)
+0:91        move second child to first child ( temp highp 4-component vector of int)
 0:91          'pos' ( temp highp 4-component vector of int)
 0:91          imageLoad ( global highp 4-component vector of int)
 0:91            'iimg2D' (layout( r32i) uniform highp iimage2D)
@@ -232,7 +232,7 @@ ERROR: node is still EOpNull!
 0:134    Function Parameters: 
 0:?     Sequence
 0:137      Sequence
-0:137        mwpe second child to first child ( temp highp uint)
+0:137        move second child to first child ( temp highp uint)
 0:137          'val' ( temp highp uint)
 0:137          AtomicCounter ( global highp uint)
 0:137            'counter' (layout( binding=0 offset=0) uniform highp atomic_uint)
@@ -255,26 +255,26 @@ ERROR: node is still EOpNull!
 0:157    Function Parameters: 
 0:159    Sequence
 0:159      Sequence
-0:159        mwpe second child to first child ( temp highp int)
+0:159        move second child to first child ( temp highp int)
 0:159          'origi' ( temp highp int)
 0:159          AtomicAdd ( global highp int)
 0:159            'atomi' ( shared highp int)
 0:159            Constant:
 0:159              3 (const int)
 0:160      Sequence
-0:160        mwpe second child to first child ( temp highp uint)
+0:160        move second child to first child ( temp highp uint)
 0:160          'origu' ( temp highp uint)
 0:160          AtomicAnd ( global highp uint)
 0:160            'atomu' ( shared highp uint)
 0:160            Constant:
 0:160              7 (const uint)
-0:161      mwpe second child to first child ( temp highp int)
+0:161      move second child to first child ( temp highp int)
 0:161        'origi' ( temp highp int)
 0:161        AtomicExchange ( global highp int)
 0:161          'atomi' ( shared highp int)
 0:161          Constant:
 0:161            4 (const int)
-0:162      mwpe second child to first child ( temp highp uint)
+0:162      move second child to first child ( temp highp uint)
 0:162        'origu' ( temp highp uint)
 0:162        AtomicCompSwap ( global highp uint)
 0:162          'atomu' ( shared highp uint)
@@ -285,7 +285,7 @@ ERROR: node is still EOpNull!
 0:191  Function Definition: foowo( ( global void)
 0:191    Function Parameters: 
 0:?     Sequence
-0:194      mwpe second child to first child ( temp highp float)
+0:194      move second child to first child ( temp highp float)
 0:194        'g' ( temp highp float)
 0:194        direct index (layout( column_major shared) writeonly temp highp float)
 0:194          values: direct index for structure (layout( column_major shared) writeonly buffer unsized 3-element array of highp float)
@@ -295,7 +295,7 @@ ERROR: node is still EOpNull!
 0:194          Constant:
 0:194            2 (const int)
 0:195      Sequence
-0:195        mwpe second child to first child ( temp highp float)
+0:195        move second child to first child ( temp highp float)
 0:195          'f' ( temp highp float)
 0:195          direct index (layout( column_major shared) writeonly temp highp float)
 0:195            values: direct index for structure (layout( column_major shared) writeonly buffer unsized 3-element array of highp float)
@@ -392,7 +392,7 @@ ERROR: node is still EOpNull!
 0:205        true case
 0:206        Pre-Increment ( temp highp float)
 0:206          'f' ( temp highp float)
-0:207      mwpe second child to first child ( temp highp float)
+0:207      move second child to first child ( temp highp float)
 0:207        'f' ( temp highp float)
 0:207        direct index ( temp highp float)
 0:207          Construct vec3 ( temp highp 3-component vector of float)
@@ -410,7 +410,7 @@ ERROR: node is still EOpNull!
 0:208          'wo' (layout( column_major shared) writeonly buffer block{layout( column_major shared) writeonly buffer highp int value, layout( column_major shared) writeonly buffer unsized 3-element array of highp float values})
 0:208          Constant:
 0:208            0 (const int)
-0:209      mwpe second child to first child ( temp highp float)
+0:209      move second child to first child ( temp highp float)
 0:209        direct index (layout( column_major shared) writeonly temp highp float)
 0:209          values: direct index for structure (layout( column_major shared) writeonly buffer unsized 3-element array of highp float)
 0:209            'wo' (layout( column_major shared) writeonly buffer block{layout( column_major shared) writeonly buffer highp int value, layout( column_major shared) writeonly buffer unsized 3-element array of highp float values})
@@ -423,7 +423,7 @@ ERROR: node is still EOpNull!
 0:218  Function Definition: foomultio( ( global void)
 0:218    Function Parameters: 
 0:?     Sequence
-0:221      mwpe second child to first child ( temp highp float)
+0:221      move second child to first child ( temp highp float)
 0:221        'g' ( temp highp float)
 0:221        direct index (layout( column_major shared) writeonly temp highp float)
 0:221          values: direct index for structure (layout( column_major shared) writeonly buffer unsized 3-element array of highp float)
@@ -437,7 +437,7 @@ ERROR: node is still EOpNull!
 0:222          'wo' (layout( column_major shared) writeonly buffer block{layout( column_major shared) writeonly buffer highp int value, layout( column_major shared) writeonly buffer unsized 3-element array of highp float values})
 0:222          Constant:
 0:222            0 (const int)
-0:223      mwpe second child to first child ( temp highp float)
+0:223      move second child to first child ( temp highp float)
 0:223        direct index (layout( column_major shared) writeonly temp highp float)
 0:223          values: direct index for structure (layout( column_major shared) writeonly buffer unsized 3-element array of highp float)
 0:223            'wo' (layout( column_major shared) writeonly buffer block{layout( column_major shared) writeonly buffer highp int value, layout( column_major shared) writeonly buffer unsized 3-element array of highp float values})
@@ -447,7 +447,7 @@ ERROR: node is still EOpNull!
 0:223            2 (const int)
 0:223        Constant:
 0:223          3.400000
-0:224      mwpe second child to first child ( temp highp int)
+0:224      move second child to first child ( temp highp int)
 0:224        value: direct index for structure (layout( column_major shared) writeonly buffer highp int)
 0:224          'wo' (layout( column_major shared) writeonly buffer block{layout( column_major shared) writeonly buffer highp int value, layout( column_major shared) writeonly buffer unsized 3-element array of highp float values})
 0:224          Constant:
@@ -546,7 +546,7 @@ ERROR: node is still EOpNull!
 0:33      MemoryBarrierShared ( global void)
 0:34      MemoryBarrierImage ( global void)
 0:35      GroupMemoryBarrier ( global void)
-0:36      mwpe second child to first child ( temp highp int)
+0:36      move second child to first child ( temp highp int)
 0:36        value: direct index for structure (layout( column_major shared) buffer highp int)
 0:36          'anon@0' (layout( column_major shared) buffer block{layout( column_major shared) buffer highp int value, layout( column_major shared) buffer runtime-sized array of highp float values})
 0:36          Constant:
@@ -559,7 +559,7 @@ ERROR: node is still EOpNull!
 0:36                1 (const uint)
 0:36            'gl_LocalInvocationIndex' ( in highp uint LocalInvocationIndex)
 0:45  Sequence
-0:45    mwpe second child to first child ( temp highp float)
+0:45    move second child to first child ( temp highp float)
 0:45      'fs' ( shared highp float)
 0:45      Constant:
 0:45        4.200000

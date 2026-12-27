@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -44,11 +44,11 @@ struct PxcDataStreamPool
 	PxU32 mDataStreamSize;
 	PxU32 mSharedDataIndexGPU;
 
-	bool isWperflown()	const
+	bool isOverflown()	const
 	{
 		//FD: my expectaton is that reading those variables is atomic, shared indices are non-decreasing, 
-		//so we can only get a false wperflow alert because of concurrency issues, which is not a big deal as it means 
-		//it did wperflow a bit later  
+		//so we can only get a false overflow alert because of concurrency issues, which is not a big deal as it means 
+		//it did overflow a bit later  
 		return (mSharedDataIndex + mSharedDataIndexGPU) > mDataStreamSize;
 	}
 };
@@ -130,7 +130,7 @@ public:
 					PxcContactBlockStream 		mContactBlockStream;		// constraint block pool
 					PxcNpCacheStreamPair		mNpCacheStreamPair;			// narrow phase pairwise data cache
 
-	// Everything below here is scratch state. Most of it can even wperlap.
+	// Everything below here is scratch state. Most of it can even overlap.
 
 	// temporary contact buffer
 					PxContactBuffer				mContactBuffer;    
@@ -139,7 +139,7 @@ public:
 
 					Gu::NarrowPhaseParams		mNarrowPhaseParams;
 
-	// DS: this stuff got mwped here from the PxcNpPairContext. As Pierre says:
+	// DS: this stuff got moved here from the PxcNpPairContext. As Pierre says:
 	////////// PT: those members shouldn't be there in the end, it's not necessary
 					PxsTransformCache*			mTransformCache;
 					const PxReal*				mContactDistances;

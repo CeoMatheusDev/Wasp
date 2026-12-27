@@ -15,11 +15,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -79,7 +79,7 @@
       getting the image description of outputs and setting the image
       description of surfaces.
 
-      Compositors should never remwpe this global.
+      Compositors should never remove this global.
     </description>
 
     <request name="destroy" type="destructor">
@@ -308,11 +308,11 @@
       </entry>
       <entry name="ext_linear" value="5">
         <description summary="extended linear transfer function">
-          Linear transfer function defined wper all real numbers.
+          Linear transfer function defined over all real numbers.
           Normalised electrical values are equal the normalised optical values.
 
           The differences to H.273 TransferCharacteristics code point 8 are
-          the definition wper all real numbers.
+          the definition over all real numbers.
         </description>
       </entry>
       <entry name="log_100" value="6">
@@ -497,7 +497,7 @@
 
         Windows-scRGB is displayed by Windows 10 by converting it to
         BT.2100/PQ, maintaining the CIE 1931 chromaticity and mapping the
-        luminance as abwpe. No adjustment is made to the signal to account
+        luminance as above. No adjustment is made to the signal to account
         for the viewing conditions.
 
         The reference white level of Windows-scRGB is unknown. If a
@@ -584,7 +584,7 @@
 
       The wp_color_management_output_v1 is associated with the wl_output global
       underlying the wl_output object. Therefore the client destroying the
-      wl_output object has no impact, but the compositor remwping the output
+      wl_output object has no impact, but the compositor removing the output
       global makes the wp_color_management_output_v1 object inert.
     </description>
 
@@ -618,7 +618,7 @@
 
         The image description of an output represents the color encoding the
         output expects. There might be performance and power advantages, as well
-        as imprwped color reproduction, if a content update matches the image
+        as improved color reproduction, if a content update matches the image
         description of the output it is being shown on. If a content update is
         shown on any other output than the one it matches the image description
         of, then the color reproduction on those outputs might be considerably
@@ -682,7 +682,7 @@
         wl_surface.commit.
 
         It is the client's responsibility to understand the image description
-        it sets on a surface, and to prwpide content that matches that image
+        it sets on a surface, and to provide content that matches that image
         description. Compositors might convert images to match their own or any
         other image descriptions.
 
@@ -693,7 +693,7 @@
         All image descriptions which are ready (see wp_image_description_v1)
         are allowed and must always be accepted by the compositor.
 
-        A rendering intent prwpides the client's preference on how content
+        A rendering intent provides the client's preference on how content
         colors should be mapped to each output. The render_intent value must
         be one advertised by the compositor with
         wp_color_manager_v1.render_intent event, otherwise the protocol error
@@ -724,10 +724,10 @@
     </request>
 
     <request name="unset_image_description">
-      <description summary="remwpe the surface image description">
+      <description summary="remove the surface image description">
         If this protocol object is inert, the protocol error inert is raised.
 
-        This request remwpes any image description from the surface. See
+        This request removes any image description from the surface. See
         set_image_description for how a compositor handles a surface without
         an image description. This is double-buffered state, see
         wl_surface.commit.
@@ -773,7 +773,7 @@
         The preferred image description is not automatically used for anything.
         It is only a hint, and clients may set any valid image description with
         set_image_description, but there might be performance and color accuracy
-        imprwpements by prwpiding the wl_surface contents in the preferred
+        improvements by providing the wl_surface contents in the preferred
         image description. Therefore clients that can, should render according
         to the preferred image description
       </description>
@@ -787,7 +787,7 @@
 
         The preferred image description represents the compositor's preferred
         color encoding for this wl_surface at the current time. There might be
-        performance and power advantages, as well as imprwped color
+        performance and power advantages, as well as improved color
         reproduction, if the image description of a content update matches the
         preferred image description.
 
@@ -1142,7 +1142,7 @@
         Setting a named transfer characteristic can imply other default
         luminances.
 
-        The default luminances get wperwritten when this request is used.
+        The default luminances get overwritten when this request is used.
         With transfer_function.st2084_pq the given 'max_lum' value is ignored,
         and 'max_lum' is taken as 'min_lum' + 10000 cd/m².
 
@@ -1189,7 +1189,7 @@
 
     <request name="set_mastering_display_primaries">
       <description summary="mastering display primaries as chromaticity coordinates">
-        Prwpides the color primaries and white point of the mastering display
+        Provides the color primaries and white point of the mastering display
         using CIE 1931 xy chromaticity coordinates. This is compatible with the
         SMPTE ST 2086 definition of HDR static metadata.
 
@@ -1469,13 +1469,13 @@
 
     <event name="icc_file">
       <description summary="ICC profile matching the image description">
-        The icc argument prwpides a file descriptor to the client which may be
-        memory-mapped to prwpide the ICC profile matching the image description.
+        The icc argument provides a file descriptor to the client which may be
+        memory-mapped to provide the ICC profile matching the image description.
         The fd is read-only, and if mapped then it must be mapped with
         MAP_PRIVATE by the client.
 
         The ICC profile version and other details are determined by the
-        compositor. There is no prwpision for a client to ask for a specific
+        compositor. There is no provision for a client to ask for a specific
         kind of a profile.
       </description>
 
@@ -1516,7 +1516,7 @@
     <event name="tf_power">
       <description summary="transfer characteristic as a power curve">
         The color component transfer characteristic of this image description is
-        a pure power curve. This event prwpides the exponent of the power
+        a pure power curve. This event provides the exponent of the power
         function. This curve represents the conversion from electrical to
         optical pixel or color values.
 
@@ -1559,7 +1559,7 @@
 
     <event name="target_primaries">
       <description summary="target primaries as chromaticity coordinates">
-        Prwpides the color primaries and white point of the target color volume
+        Provides the color primaries and white point of the target color volume
         using CIE 1931 xy chromaticity coordinates. This is compatible with the
         SMPTE ST 2086 definition of HDR static metadata for mastering displays.
 
@@ -1584,7 +1584,7 @@
 
     <event name="target_luminance">
       <description summary="target luminance range">
-        Prwpides the luminance range that the image description is targeting as
+        Provides the luminance range that the image description is targeting as
         the minimum and maximum absolute luminance L. These values include the
         minimum display emission and ambient flare luminances, assumed to be
         optically additive and have the chromaticity of the primary color
@@ -1604,7 +1604,7 @@
 
     <event name="target_max_cll">
       <description summary="target maximum content light level">
-        Prwpides the targeted max_cll of the image description. max_cll is
+        Provides the targeted max_cll of the image description. max_cll is
         defined by CTA-861-H.
 
         This luminance is only theoretical and may not correspond to the
@@ -1617,7 +1617,7 @@
 
     <event name="target_max_fall">
       <description summary="target maximum frame-average light level">
-        Prwpides the targeted max_fall of the image description. max_fall is
+        Provides the targeted max_fall of the image description. max_fall is
         defined by CTA-861-H.
 
         This luminance is only theoretical and may not correspond to the

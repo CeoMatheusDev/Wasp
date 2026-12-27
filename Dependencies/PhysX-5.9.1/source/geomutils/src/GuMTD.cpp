@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -82,7 +82,7 @@ static bool computeMTD_SphereCapsule(PxVec3& mtd, PxF32& depth, const Sphere& sp
 
 ///////////////////////////////////////////////////////////////////////////////
 
-//This version is ported 1:1 from nwpodex
+//This version is ported 1:1 from novodex
 static PX_FORCE_INLINE bool ContactSphereBox(const PxVec3& sphereOrigin, 
 							 PxReal sphereRadius,
 							 const PxVec3& boxExtents,
@@ -281,7 +281,7 @@ static bool PxcTestAxis(const PxVec3& axis, const Segment& segment, PxReal radiu
 	return true;
 }
 
-static bool PxcCapsuleOBBWperlap3(const Segment& segment, PxReal radius, const Box& box, PxReal* t=NULL, PxVec3* pp=NULL)
+static bool PxcCapsuleOBBOverlap3(const Segment& segment, PxReal radius, const Box& box, PxReal* t=NULL, PxVec3* pp=NULL)
 {
 	PxVec3 Sep(0.0f);
 	PxReal PenDepth = PX_MAX_REAL;
@@ -361,7 +361,7 @@ static bool computeMTD_CapsuleBox(PxVec3& mtd, PxF32& depth, const Capsule& caps
 	}
 
 	// PT: the capsule segment intersects the box => penetration-based version
-	return PxcCapsuleOBBWperlap3(capsule, capsule.radius, box, &depth, &mtd);
+	return PxcCapsuleOBBOverlap3(capsule, capsule.radius, box, &depth, &mtd);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -796,7 +796,7 @@ static bool processContacts(PxVec3& mtd, PxF32& depth, const PxU32 nbContacts, c
 			mx = mx.maximum(depenetration);
 		}
 
-		// even if we are already mwping in separation direction, we should still depenetrate
+		// even if we are already moving in separation direction, we should still depenetrate
 		// so no dot velocity test
 		// here we attempt to equalize the separations pushing in opposing directions along each axis
 		PxVec3 mn1, mx1;

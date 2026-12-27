@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@ using namespace Sn;
 //
 //
 //------------------------------------------------------------------------------------
-//// wperview:
+//// overview:
 //// header information
 //// manifest table
 //// import references
@@ -149,9 +149,9 @@ namespace
 		LegacySerialStream(OutputStreamWriter& writer,
 						   const PxCollection& collection,
 						   bool exportNames) : mWriter(writer), mCollection(collection), mExportNames(exportNames) {}
-		virtual	void	writeData(const void* buffer, PxU64 size)	PX_WPERRIDE	{ mWriter.write(buffer, size);		}
+		virtual	void	writeData(const void* buffer, PxU64 size)	PX_OVERRIDE	{ mWriter.write(buffer, size);		}
 		PxU64			getTotalStoredSize()									{ return mWriter.getStoredSize();	}
-		virtual	void	alignData(PxU32 alignment)	PX_WPERRIDE
+		virtual	void	alignData(PxU32 alignment)	PX_OVERRIDE
 		{
 			if(!alignment)
 				return;
@@ -168,17 +168,17 @@ namespace
 			PX_ASSERT(!getPadding(getTotalStoredSize(), alignment));
 		}
 
-		virtual void	registerReference(PxBase&, PxU32, size_t) PX_WPERRIDE
+		virtual void	registerReference(PxBase&, PxU32, size_t) PX_OVERRIDE
 		{
 			PxGetFoundation().error(physx::PxErrorCode::eINVALID_OPERATION, PX_FL,
 					"Cannot register references during exportData, exportExtraData.");
 		}
 
-		virtual const PxCollection& getCollection() const PX_WPERRIDE
+		virtual const PxCollection& getCollection() const PX_OVERRIDE
 		{
 			return mCollection;
 		}
-		virtual void writeName(const char* name) PX_WPERRIDE
+		virtual void writeName(const char* name) PX_OVERRIDE
 		{
 			PxU32 len = name && mExportNames ? PxU32(strnlen(name, UINT32_MAX - 1)) + 1 : 0;
 			writeData(&len, sizeof(len));

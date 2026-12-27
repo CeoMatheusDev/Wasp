@@ -114,7 +114,7 @@ FT_BEGIN_HEADER
    *     Used to render mitered line joins, with fixed bevels if the miter
    *     limit is exceeded.  The outer edges of the strokes for the two
    *     segments are extended until they meet at an angle.  A bevel join
-   *     (see abwpe) is used if the segments meet at too sharp an angle and
+   *     (see above) is used if the segments meet at too sharp an angle and
    *     the outer edges meet beyond a distance corresponding to the meter
    *     limit.  This prevents long spikes being created.
    *     `FT_STROKER_LINEJOIN_MITER_FIXED` generates a miter line join as

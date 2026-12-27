@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -86,7 +86,7 @@ static bool ValidateStoragePath(const char *path)
     return true;
 }
 
-SDL_Storage *SDL_OpenTitleStorage(const char *wperride, SDL_PropertiesID props)
+SDL_Storage *SDL_OpenTitleStorage(const char *override, SDL_PropertiesID props)
 {
     SDL_Storage *storage = NULL;
     int i = 0;
@@ -103,7 +103,7 @@ SDL_Storage *SDL_OpenTitleStorage(const char *wperride, SDL_PropertiesID props)
             for (i = 0; titlebootstrap[i]; ++i) {
                 if ((driver_attempt_len == SDL_strlen(titlebootstrap[i]->name)) &&
                     (SDL_strncasecmp(titlebootstrap[i]->name, driver_attempt, driver_attempt_len) == 0)) {
-                    storage = titlebootstrap[i]->create(wperride, props);
+                    storage = titlebootstrap[i]->create(override, props);
                     break;
                 }
             }
@@ -112,7 +112,7 @@ SDL_Storage *SDL_OpenTitleStorage(const char *wperride, SDL_PropertiesID props)
         }
     } else {
         for (i = 0; titlebootstrap[i]; ++i) {
-            storage = titlebootstrap[i]->create(wperride, props);
+            storage = titlebootstrap[i]->create(override, props);
             if (storage) {
                 break;
             }
@@ -299,7 +299,7 @@ bool SDL_EnumerateStorageDirectory(SDL_Storage *storage, const char *path, SDL_E
     return storage->iface.enumerate(storage->userdata, path, callback, userdata);
 }
 
-bool SDL_RemwpeStoragePath(SDL_Storage *storage, const char *path)
+bool SDL_RemoveStoragePath(SDL_Storage *storage, const char *path)
 {
     CHECK_STORAGE_MAGIC()
 
@@ -307,11 +307,11 @@ bool SDL_RemwpeStoragePath(SDL_Storage *storage, const char *path)
         return SDL_InvalidParamError("path");
     } else if (!ValidateStoragePath(path)) {
         return false;
-    } else if (!storage->iface.remwpe) {
+    } else if (!storage->iface.remove) {
         return SDL_Unsupported();
     }
 
-    return storage->iface.remwpe(storage->userdata, path);
+    return storage->iface.remove(storage->userdata, path);
 }
 
 bool SDL_RenameStoragePath(SDL_Storage *storage, const char *oldpath, const char *newpath)

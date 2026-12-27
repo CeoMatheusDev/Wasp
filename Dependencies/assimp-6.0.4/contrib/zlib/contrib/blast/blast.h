@@ -2,7 +2,7 @@
   Copyright (C) 2003, 2012, 2013 Mark Adler
   version 1.3, 24 Aug 2013
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the author be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 
   Mark Adler    madler@alumni.caltech.edu
  */
@@ -24,8 +24,8 @@
 
 /*
  * blast() decompresses the PKWare Data Compression Library (DCL) compressed
- * format.  It prwpides the same functionality as the explode() function in
- * that library.  (Note: PKWare wperused the "implode" verb, and the format
+ * format.  It provides the same functionality as the explode() function in
+ * that library.  (Note: PKWare overused the "implode" verb, and the format
  * used by their library implode() function is completely different and
  * incompatible with the implode compression method supported by PKZIP.)
  *
@@ -38,13 +38,13 @@
 typedef unsigned (*blast_in)(void *how, unsigned char **buf);
 typedef int (*blast_out)(void *how, unsigned char *buf, unsigned len);
 /* Definitions for input/output functions passed to blast().  See below for
- * what the prwpided functions need to do.
+ * what the provided functions need to do.
  */
 
 
 int blast(blast_in infun, void *inhow, blast_out outfun, void *outhow,
           unsigned *left, unsigned char **in);
-/* Decompress input to output using the prwpided infun() and outfun() calls.
+/* Decompress input to output using the provided infun() and outfun() calls.
  * On success, the return value of blast() is zero.  If there is an error in
  * the source data, i.e. it is not in the proper format, then a negative value
  * is returned.  If there is not enough input available or there is not enough

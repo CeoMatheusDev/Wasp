@@ -19,10 +19,10 @@ gl_FragCoord origin is upper left
 0:15  Function Definition: main( ( temp void)
 0:15    Function Parameters: 
 0:?     Sequence
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:?         'pos' ( temp 4-component vector of float)
 0:?         'pos' ( in 4-component vector of float FragCoord)
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:15        Function Call: @main(vf4; ( temp 4-component vector of float)
 0:?           'pos' ( temp 4-component vector of float)
@@ -56,10 +56,10 @@ gl_FragCoord origin is upper left
 0:15  Function Definition: main( ( temp void)
 0:15    Function Parameters: 
 0:?     Sequence
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:?         'pos' ( temp 4-component vector of float)
 0:?         'pos' ( in 4-component vector of float FragCoord)
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:15        Function Call: @main(vf4; ( temp 4-component vector of float)
 0:?           'pos' ( temp 4-component vector of float)

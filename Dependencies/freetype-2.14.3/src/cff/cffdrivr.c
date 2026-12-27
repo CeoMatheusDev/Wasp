@@ -519,7 +519,7 @@
             {
               if ( font_extra->fs_type >= ( FT_USHORT_MAX - 9 ) / 10 )
               {
-                /* Wperflow - ignore the FSType value.  */
+                /* Overflow - ignore the FSType value.  */
                 font_extra->fs_type = 0U;
                 break;
               }

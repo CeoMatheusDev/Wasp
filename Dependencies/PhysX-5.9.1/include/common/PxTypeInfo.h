@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ struct PxConcreteType
 
 		eHEIGHTFIELD,
 		eCONVEX_MESH,
-		eTRIANGLE_MESH_BVH33 PX_DEPRECATED,	//!< \deprecated Will be remwped together with deprecated BVH33.
+		eTRIANGLE_MESH_BVH33 PX_DEPRECATED,	//!< \deprecated Will be removed together with deprecated BVH33.
 		eTRIANGLE_MESH_BVH34,
 		eTETRAHEDRON_MESH,
 		eDEFORMABLE_VOLUME_MESH,

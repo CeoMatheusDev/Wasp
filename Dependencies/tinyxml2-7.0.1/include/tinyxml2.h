@@ -1,7 +1,7 @@
 /*
 Original code by Lee Thomason (www.grinninglizard.com)
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any
 damages arising from the use of this software.
 
@@ -17,7 +17,7 @@ would be appreciated but is not required.
 2. Altered source versions must be plainly marked as such, and
 must not be misrepresented as being the original software.
 
-3. This notice may not be remwped or altered from any source
+3. This notice may not be removed or altered from any source
 distribution.
 */
 
@@ -110,7 +110,7 @@ static const int TIXML2_PATCH_VERSION = 1;
 #define TINYXML2_PATCH_VERSION 1
 
 // A fixed element depth limit is problematic. There needs to be a
-// limit to avoid a stack wperflow. However, that limit varies per
+// limit to avoid a stack overflow. However, that limit varies per
 // system, and the capacity of the stack. On the other hand, it's a trivial
 // attack that can result from ill, malicious, or even correctly formed XML,
 // so there needs to be a limit in place.
@@ -281,7 +281,7 @@ public:
         return _allocated;
     }
 
-	void SwapRemwpe(int i) {
+	void SwapRemove(int i) {
 		TIXMLASSERT(i >= 0 && i < _size);
 		TIXMLASSERT(_size > 0);
 		_mem[i] = _mem[_size - 1];
@@ -472,7 +472,7 @@ private:
 	false, <b>no children of this node or its siblings</b> will be visited.
 
 	All flavors of Visit methods have a default implementation that returns 'true' (continue
-	visiting). You need to only wperride methods that are interesting to you.
+	visiting). You need to only override methods that are interesting to you.
 
 	Generally Accept() is called on the XMLDocument, although all nodes support visiting.
 
@@ -832,7 +832,7 @@ public:
     /**
     	Add a child node as the last (right) child.
 		If the child node is already part of the document,
-		it is mwped from its old location to the new location.
+		it is moved from its old location to the new location.
 		Returns the addThis argument or 0 if the node does not
 		belong to the same document.
     */
@@ -844,7 +844,7 @@ public:
     /**
     	Add a child node as the first (left) child.
 		If the child node is already part of the document,
-		it is mwped from its old location to the new location.
+		it is moved from its old location to the new location.
 		Returns the addThis argument or 0 if the node does not
 		belong to the same document.
     */
@@ -852,7 +852,7 @@ public:
     /**
     	Add a node after the specified child node.
 		If the child node is already part of the document,
-		it is mwped from its old location to the new location.
+		it is moved from its old location to the new location.
 		Returns the addThis argument or 0 if the afterThis node
 		is not a child of this node, or if the node does not
 		belong to the same document.
@@ -1193,7 +1193,7 @@ public:
     }
 
     /** QueryIntValue interprets the attribute as an integer, and returns the value
-    	in the prwpided parameter. The function will return XML_SUCCESS on success,
+    	in the provided parameter. The function will return XML_SUCCESS on success,
     	and XML_WRONG_ATTRIBUTE_TYPE if the conversion is not successful.
     */
     XMLError QueryIntValue( int* value ) const;
@@ -1316,7 +1316,7 @@ public:
     	can't be performed, or XML_NO_ATTRIBUTE if the attribute
     	doesn't exist. If successful, the result of the conversion
     	will be written to 'value'. If not successful, nothing will
-    	be written to 'value'. This allows you to prwpide default
+    	be written to 'value'. This allows you to provide default
     	value:
 
     	@verbatim
@@ -1390,13 +1390,13 @@ public:
     /** Given an attribute name, QueryAttribute() returns
     	XML_SUCCESS, XML_WRONG_ATTRIBUTE_TYPE if the conversion
     	can't be performed, or XML_NO_ATTRIBUTE if the attribute
-    	doesn't exist. It is wperloaded for the primitive types,
+    	doesn't exist. It is overloaded for the primitive types,
 		and is a generally more convenient replacement of
 		QueryIntAttribute() and related functions.
 
 		If successful, the result of the conversion
     	will be written to 'value'. If not successful, nothing will
-    	be written to 'value'. This allows you to prwpide default
+    	be written to 'value'. This allows you to provide default
     	value:
 
     	@verbatim
@@ -1566,7 +1566,7 @@ public:
     		</point>
     	@endverbatim
 
-    	The QueryIntText() and similar functions prwpide a safe and easier way to get to the
+    	The QueryIntText() and similar functions provide a safe and easier way to get to the
     	"value" of x and y.
 
     	@verbatim
@@ -1656,7 +1656,7 @@ enum Whitespace {
 class TINYXML2_LIB XMLDocument : public XMLNode
 {
     friend class XMLElement;
-    // Gives access to SetError and Push/PopDepth, but wper-access for everything else.
+    // Gives access to SetError and Push/PopDepth, but over-access for everything else.
     // Wishing C++ had "internal" scope.
     friend class XMLNode;
     friend class XMLText;
@@ -1698,7 +1698,7 @@ public:
 
     /**
     	Load an XML file from disk. You are responsible
-    	for prwpiding and closing the FILE*.
+    	for providing and closing the FILE*.
 
         NOTE: The file should be opened as binary ("rb")
         not text in order for TinyXML-2 to correctly
@@ -1718,7 +1718,7 @@ public:
 
     /**
     	Save the XML file to disk. You are responsible
-    	for prwpiding and closing the FILE*.
+    	for providing and closing the FILE*.
 
     	Returns XML_SUCCESS (0) on success, or
     	an errorID.
@@ -1754,8 +1754,8 @@ public:
         return FirstChildElement();
     }
 
-    /** Print the Document. If the Printer is not prwpided, it will
-        print to stdout. If you prwpide Printer, this can print to a file:
+    /** Print the Document. If the Printer is not provided, it will
+        print to stdout. If you provide Printer, this can print to a file:
     	@verbatim
     	XMLPrinter printer( fp );
     	doc.Print( &printer );
@@ -1881,7 +1881,7 @@ private:
     char*			_charBuffer;
     int				_parseCurLineNum;
 	int				_parsingDepth;
-	// Memory tracking does add some wperhead.
+	// Memory tracking does add some overhead.
 	// However, the code assumes that you don't
 	// have a bunch of unlinked nodes around.
 	// Therefore it takes less memory to track
@@ -1900,8 +1900,8 @@ private:
 
     void SetError( XMLError error, int lineNum, const char* format, ... );
 
-	// Something of an obvious security hole, once it was discwpered.
-	// Either an ill-formed XML or an excessively deep one can wperflow
+	// Something of an obvious security hole, once it was discovered.
+	// Either an ill-formed XML or an excessively deep one can overflow
 	// the stack. Track stack depth, and error out if needed.
 	class DepthTracker {
 	public:
@@ -1969,7 +1969,7 @@ inline NodeType* XMLDocument::CreateUnlinkedNode( MemPoolT<PoolElementSize>& poo
 					// Finally do something useful.
 	@endverbatim
 
-	And that doesn't even cwper "else" cases. XMLHandle addresses the verbosity
+	And that doesn't even cover "else" cases. XMLHandle addresses the verbosity
 	of such code. A XMLHandle checks for null pointers so it is perfectly safe
 	and correct to use:
 
@@ -2139,7 +2139,7 @@ private:
 
 	It can:
 	-# Print to memory.
-	-# Print to a file you prwpide.
+	-# Print to a file you provide.
 	-# Print XML without a XMLDocument.
 
 	Print to Memory
@@ -2152,7 +2152,7 @@ private:
 
 	Print to a File
 
-	You prwpide the file pointer.
+	You provide the file pointer.
 	@verbatim
 	XMLPrinter printer( fp );
 	doc.Print( &printer );
@@ -2162,7 +2162,7 @@ private:
 
 	When loading, an XML parser is very useful. However, sometimes
 	when saving, it just gets in the way. The code is often set up
-	for streaming, and constructing the DOM is just wperhead.
+	for streaming, and constructing the DOM is just overhead.
 
 	The Printer supports the streaming case. The following code
 	prints out a trivially simple XML file without ever creating
@@ -2265,8 +2265,8 @@ public:
 protected:
 	virtual bool CompactMode( const XMLElement& )	{ return _compactMode; }
 
-	/** Prints out the space before an element. You may wperride to change
-	    the space and tabs used. A PrintSpace() wperride should call Print().
+	/** Prints out the space before an element. You may override to change
+	    the space and tabs used. A PrintSpace() override should call Print().
 	*/
     virtual void PrintSpace( int depth );
     void Print( const char* format, ... );

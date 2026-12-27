@@ -12,11 +12,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -46,7 +46,7 @@
     incompatible changes are done by bumping the version number in the protocol
     and interface names and resetting the interface version. Once the protocol
     is to be declared stable, the 'z' prefix and the version number in the
-    protocol and interface names are remwped and the interface version number is
+    protocol and interface names are removed and the interface version number is
     reset.
   </description>
 
@@ -92,7 +92,7 @@
 
 	A relative motion is in the same dimension as regular wl_pointer motion
 	events, except they do not represent an absolute position. For example,
-	mwping a pointer from (x, y) to (x', y') would have the equivalent
+	moving a pointer from (x, y) to (x', y') would have the equivalent
 	relative motion (x' - x, y' - y). If a pointer motion caused the
 	absolute pointer position to be clipped by for example the edge of the
 	monitor, the relative motion is unaffected by the clipping and will

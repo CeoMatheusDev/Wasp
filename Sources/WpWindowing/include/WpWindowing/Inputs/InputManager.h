@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -29,7 +29,7 @@ namespace WpWindowing::Inputs
 		InputManager(Window& p_window);
 
 		/**
-		* Destroy the input manager by remwping listeners on the window
+		* Destroy the input manager by removing listeners on the window
 		*/
 		~InputManager();
 

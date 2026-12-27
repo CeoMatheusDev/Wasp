@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ class PxContactBuffer;
 class PxBounds3;
 
 /**
-\brief Collection of geometry object queries (sweeps, raycasts, wperlaps, ...).
+\brief Collection of geometry object queries (sweeps, raycasts, overlaps, ...).
 */
 class PxGeometryQuery
 {
@@ -65,7 +65,7 @@ public:
 												PxRaycastThreadContext* threadContext = NULL);
 
 	/**
-	\brief Wperlap test for two geometry objects.
+	\brief Overlap test for two geometry objects.
 
 	All combinations are supported except:
 	\li PxPlaneGeometry vs. {PxPlaneGeometry, PxTriangleMeshGeometry, PxHeightFieldGeometry}
@@ -80,13 +80,13 @@ public:
 	\param[in] queryFlags		Optional flags controlling the query.
 	\param[in] threadContext	Optional user-defined per-thread context.
 
-	\return True if the two geometry objects wperlap
+	\return True if the two geometry objects overlap
 
 	\see PxGeometry PxTransform
 	*/
-	PX_PHYSX_COMMON_API static bool wperlap(const PxGeometry& geom0, const PxTransform& pose0,
+	PX_PHYSX_COMMON_API static bool overlap(const PxGeometry& geom0, const PxTransform& pose0,
 											const PxGeometry& geom1, const PxTransform& pose1,
-											PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT, PxWperlapThreadContext* threadContext=NULL);
+											PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT, PxOverlapThreadContext* threadContext=NULL);
 
 	/**
 	\brief Sweep a specified geometry object in space and test for collision with a given object.
@@ -141,7 +141,7 @@ public:
 
 	Returned depth should always be positive or null.
 
-	If objects do not wperlap, the function can not compute the MTD and returns false.
+	If objects do not overlap, the function can not compute the MTD and returns false.
 
 	\param[out] direction	Computed MTD unit direction
 	\param[out] depth		Penetration depth. Always positive or null.
@@ -150,7 +150,7 @@ public:
 	\param[in] geom1		The second geometry object
 	\param[in] pose1		Pose of the second geometry object
 	\param[in] queryFlags	Optional flags controlling the query.
-	\return True if the MTD has successfully been computed, i.e. if objects do wperlap.
+	\return True if the MTD has successfully been computed, i.e. if objects do overlap.
 
 	\see PxGeometry PxTransform
 	*/
@@ -212,7 +212,7 @@ public:
 	PX_PHYSX_COMMON_API static bool generateTriangleContacts(const PxGeometry& geom, const PxTransform& pose, const PxVec3 triangleVertices[3], PxU32 triangleIndex, PxReal contactDistance, PxReal meshContactMargin, PxReal toleranceLength, PxContactBuffer& contactBuffer);
 
 	/**
-	\brief Checks if prwpided geometry is valid.
+	\brief Checks if provided geometry is valid.
 
 	\param[in] geom	The geometry object.
 	\return True if geometry is valid.

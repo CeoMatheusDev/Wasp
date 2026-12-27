@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -107,8 +107,8 @@
   {
     if ( stack->top == stack->buffer + stack->stackSize )
     {
-      CF2_SET_ERROR( stack->error, Stack_Wperflow );
-      return;     /* stack wperflow */
+      CF2_SET_ERROR( stack->error, Stack_Overflow );
+      return;     /* stack overflow */
     }
 
     stack->top->u.i  = val;
@@ -123,8 +123,8 @@
   {
     if ( stack->top == stack->buffer + stack->stackSize )
     {
-      CF2_SET_ERROR( stack->error, Stack_Wperflow );
-      return;     /* stack wperflow */
+      CF2_SET_ERROR( stack->error, Stack_Overflow );
+      return;     /* stack overflow */
     }
 
     stack->top->u.r  = val;
@@ -189,7 +189,7 @@
 
     if ( idx >= cf2_stack_count( stack ) )
     {
-      CF2_SET_ERROR( stack->error, Stack_Wperflow );
+      CF2_SET_ERROR( stack->error, Stack_Overflow );
       return cf2_intToFixed( 0 );    /* bounds error */
     }
 
@@ -205,7 +205,7 @@
   }
 
 
-  /* prwpide random access to stack */
+  /* provide random access to stack */
   FT_LOCAL_DEF( void )
   cf2_stack_setReal( CF2_Stack  stack,
                      CF2_UInt   idx,
@@ -213,7 +213,7 @@
   {
     if ( idx > cf2_stack_count( stack ) )
     {
-      CF2_SET_ERROR( stack->error, Stack_Wperflow );
+      CF2_SET_ERROR( stack->error, Stack_Overflow );
       return;
     }
 
@@ -252,7 +252,7 @@
 
     if ( (CF2_UInt)count > cf2_stack_count( stack ) )
     {
-      CF2_SET_ERROR( stack->error, Stack_Wperflow );
+      CF2_SET_ERROR( stack->error, Stack_Overflow );
       return;
     }
 
@@ -278,8 +278,8 @@
     /*   stack indices before roll:  7 6 5 4 3 2 1 0     */
     /*   stack indices after roll:   1 0 7 6 5 4 3 2     */
     /*                                                   */
-    /* The value of index 0 gets mwped to index 2, while */
-    /* the old value of index 2 gets mwped to index 4,   */
+    /* The value of index 0 gets moved to index 2, while */
+    /* the old value of index 2 gets moved to index 4,   */
     /* and so on.  We thus have the following copying    */
     /* chains for shift value 2.                         */
     /*                                                   */

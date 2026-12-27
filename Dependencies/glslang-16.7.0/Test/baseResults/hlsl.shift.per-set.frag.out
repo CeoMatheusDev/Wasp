@@ -72,7 +72,7 @@ gl_FragCoord origin is upper left
 0:34  Function Definition: main( ( temp void)
 0:34    Function Parameters: 
 0:?     Sequence
-0:34      mwpe second child to first child ( temp 4-component vector of float)
+0:34      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:34        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -174,7 +174,7 @@ gl_FragCoord origin is upper left
 0:34  Function Definition: main( ( temp void)
 0:34    Function Parameters: 
 0:?     Sequence
-0:34      mwpe second child to first child ( temp 4-component vector of float)
+0:34      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:34        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

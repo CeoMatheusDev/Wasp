@@ -271,7 +271,7 @@ class COutputGenerator(OutputGenerator):
 
                     # If type declarations are needed by other features based on
                     # this one, it may be necessary to suppress the ExtraProtect,
-                    # or mwpe it below the 'for section...' loop.
+                    # or move it below the 'for section...' loop.
                     if self.featureExtraProtect is not None:
                         write(f'#ifdef {self.featureExtraProtect}', file=self.outFile)
                     self.newline()

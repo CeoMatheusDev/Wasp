@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -137,8 +137,8 @@ int main(int argc, char **argv)
                 SDL_Log("button up!");
                 break;
 
-            case SDL_EVENT_WINDOW_MWPED:
-                SDL_Log("Window event mwped to (%d, %d)!", (int)e.window.data1, (int)e.window.data2);
+            case SDL_EVENT_WINDOW_MOVED:
+                SDL_Log("Window event moved to (%d, %d)!", (int)e.window.data1, (int)e.window.data2);
                 break;
 
             case SDL_EVENT_KEY_DOWN:

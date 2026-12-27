@@ -1,7 +1,7 @@
 ----------------------------------------------------------------
 --  ZLib for Ada thick binding.                               --
 --                                                            --
---  Copyright (C) 2002-2003 Dmitriy Anisimkwp                 --
+--  Copyright (C) 2002-2003 Dmitriy Anisimkov                 --
 --                                                            --
 --  Open source license information is in the zlib.ads file.  --
 ----------------------------------------------------------------
@@ -54,7 +54,7 @@ private package ZLib.Thin is
    Z_NO_FLUSH : constant := 8#0000#;   --  zlib.h:125
                                        --  zlib.h:125
    Z_PARTIAL_FLUSH : constant := 1;       --  zlib.h:126
-                                          --  will be remwped, use
+                                          --  will be removed, use
                                           --  Z_SYNC_FLUSH instead
                                           --  zlib.h:126
    Z_SYNC_FLUSH : constant := 2;       --  zlib.h:127

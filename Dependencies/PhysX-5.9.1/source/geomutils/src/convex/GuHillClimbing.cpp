@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ namespace physx
 void localSearch(PxU32& id, const PxVec3& dir, const PxVec3* verts, const Gu::BigConvexRawData* val)
 {
 	// WARNING: there is a problem on x86 with a naive version of this code, where truncation
-	// of values from 80 bits to 32 bits as they're stored in memory means that iteratively mwping to 
+	// of values from 80 bits to 32 bits as they're stored in memory means that iteratively moving to 
 	// an adjacent vertex of greater support can go into an infinite loop. So we use a version which 
 	// never visits a vertex twice. Note - this might not be enough for GJK, since local
 	// termination of the support function might not be enough to ensure convergence of GJK itself.

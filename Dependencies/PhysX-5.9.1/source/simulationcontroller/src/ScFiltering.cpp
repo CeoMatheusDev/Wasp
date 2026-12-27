@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -179,8 +179,8 @@ static void filterRbCollisionPairSecondStage(FilterInfo& filterInfo, const Filte
 			}
 			else
 			{
-				// If a FilterPair is prwpided, then we use it, else we create a new one
-				// (A FilterPair is prwpided in the case for a pairLost()-pairFound() sequence after refiltering)
+				// If a FilterPair is provided, then we use it, else we create a new one
+				// (A FilterPair is provided in the case for a pairLost()-pairFound() sequence after refiltering)
 
 				struct Local
 				{
@@ -235,7 +235,7 @@ static void filterRbCollisionPairSecondStage(FilterInfo& filterInfo, const Filte
 			if(!hasNotify)
 			{
 				// No notification, hence we don't need to treat it as a filter callback pair anymore.
-				// Make sure that eCALLBACK gets remwped as well
+				// Make sure that eCALLBACK gets removed as well
 				filterInfo.clearFilterFlags(PxFilterFlag::eNOTIFY);
 			}
 
@@ -500,10 +500,10 @@ static PX_FORCE_INLINE bool testElementSimPointers(const ElementSim* e0, const E
 
 	// PT: a bit of defensive coding added for OM-74224 / PX-3571. In theory this should not be needed, as the broadphase is not
 	// supposed to return null pointers here. But there seems to be an issue somewhere, most probably in the GPU BP kernels,
-	// and this is an attempt at preventing a crash. We could/should remwpe this eventually.
+	// and this is an attempt at preventing a crash. We could/should remove this eventually.
 	// ### DEFENSIVE
 	if(!e0 || !e1)
-		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "NPhaseCore::runWperlapFilters: found null elements!");
+		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "NPhaseCore::runOverlapFilters: found null elements!");
 	return true;
 }
 
@@ -522,12 +522,12 @@ static PX_FORCE_INLINE bool testShapeSimCorePointers(const ShapeSimBase* s0, con
 	//
 	// ### DEFENSIVE
 	if(!isValid0 || !isValid1)
-		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "NPhaseCore::runWperlapFilters: found null PxsShapeCore pointers!");
+		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "NPhaseCore::runOverlapFilters: found null PxsShapeCore pointers!");
 	return true;
 }
 
-// PT: called from WperlapFilterTask. This revisited implementation does not use a bitmap anymore.
-void NPhaseCore::runWperlapFilters(	PxU32 nbToProcess, Bp::AABBWperlap* PX_RESTRICT pairs, FilterInfo* PX_RESTRICT filterInfo,
+// PT: called from OverlapFilterTask. This revisited implementation does not use a bitmap anymore.
+void NPhaseCore::runOverlapFilters(	PxU32 nbToProcess, Bp::AABBOverlap* PX_RESTRICT pairs, FilterInfo* PX_RESTRICT filterInfo,
 									PxU32& nbToKeep_, PxU32& nbToSuppress_) const
 {
 	PxU32 nbToKeep = 0;
@@ -543,7 +543,7 @@ void NPhaseCore::runWperlapFilters(	PxU32 nbToProcess, Bp::AABBWperlap* PX_RESTR
 
 	for(PxU32 i=0; i<nbToProcess; i++)
 	{
-		const Bp::AABBWperlap& pair = pairs[i];
+		const Bp::AABBOverlap& pair = pairs[i];
 
 		const ElementSim* e0 = reinterpret_cast<const ElementSim*>(pair.mUserData0);
 		const ElementSim* e1 = reinterpret_cast<const ElementSim*>(pair.mUserData1);
@@ -604,7 +604,7 @@ ElementSimInteraction* NPhaseCore::createTriggerElementInteraction(ShapeSimBase&
 	return createRbElementInteraction(filterInfo, s0, s1, NULL, NULL, NULL, isTriggerPair);
 }
 
-void NPhaseCore::onTriggerWperlapCreated(const Bp::AABBWperlap* PX_RESTRICT pairs, PxU32 pairCount)
+void NPhaseCore::onTriggerOverlapCreated(const Bp::AABBOverlap* PX_RESTRICT pairs, PxU32 pairCount)
 {
 	for(PxU32 i=0; i<pairCount; i++)
 	{
@@ -629,7 +629,7 @@ void NPhaseCore::onTriggerWperlapCreated(const Bp::AABBWperlap* PX_RESTRICT pair
 	}
 }
 
-void NPhaseCore::callPairLost(const ShapeSimBase& s0, const ShapeSimBase& s1, bool objVolumeRemwped)
+void NPhaseCore::callPairLost(const ShapeSimBase& s0, const ShapeSimBase& s1, bool objVolumeRemoved)
 {
 	const PxFilterObjectAttributes fa0 = getFilterObjectAttributes<true>(s0);
 	const PxFilterObjectAttributes fa1 = getFilterObjectAttributes<true>(s1);
@@ -640,11 +640,11 @@ void NPhaseCore::callPairLost(const ShapeSimBase& s0, const ShapeSimBase& s1, bo
 	{
 		// PT: TODO: should be called "onPairLost"
 		PX_PROFILE_ZONE("USERCODE - PxSimulationFilterCallback::pairLost", mOwnerScene.getContextId());
-		mOwnerScene.getFilterCallbackFast()->pairLost(getPairID(s0, s1), fa0, fd0, fa1, fd1, objVolumeRemwped);
+		mOwnerScene.getFilterCallbackFast()->pairLost(getPairID(s0, s1), fa0, fd0, fa1, fd1, objVolumeRemoved);
 	}
 }
 
-ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pair, const FilterInfo* filterInfo, bool remwpeFromDirtyList, PxsContactManagerOutputIterator& outputs)
+ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pair, const FilterInfo* filterInfo, bool removeFromDirtyList, PxsContactManagerOutputIterator& outputs)
 {
 	const InteractionType::Enum oldType = pair->getType();
 
@@ -652,7 +652,7 @@ ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pa
 	{
 		case InteractionType::eTRIGGER:
 		case InteractionType::eMARKER:
-		case InteractionType::eWPERLAP:
+		case InteractionType::eOVERLAP:
 			{
 				ShapeSimBase& s0 = static_cast<ShapeSimBase&>(pair->getElement0());
 				ShapeSimBase& s1 = static_cast<ShapeSimBase&>(pair->getElement1());
@@ -660,7 +660,7 @@ ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pa
 				FilterInfo finfo;
 				if(filterInfo)
 				{
-					// The filter changes are prwpided by an outside source (the user filter callback)
+					// The filter changes are provided by an outside source (the user filter callback)
 
 					finfo = *filterInfo;
 					PX_ASSERT(finfo.mHasPairID);
@@ -716,19 +716,19 @@ ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pa
 						PX_ASSERT(	(primitive0->getGeometryType() != PxGeometryType::eTRIANGLEMESH) ||
 									(primitive1->getGeometryType() != PxGeometryType::eTRIANGLEMESH));
 
-						return InteractionType::eWPERLAP;
+						return InteractionType::eOVERLAP;
 					}
 				};
 
 				const InteractionType::Enum newType = Local::getRbElementInteractionType(&s0, &s1, finfo.getFilterFlags());
 				if(pair->getType() != newType)  //Only convert interaction type if the type has changed
 				{
-					return convert(pair, newType, finfo, remwpeFromDirtyList, outputs);
+					return convert(pair, newType, finfo, removeFromDirtyList, outputs);
 				}
 				else
 				{
 					//The pair flags might have changed, we need to forward the new ones
-					if(oldType == InteractionType::eWPERLAP)
+					if(oldType == InteractionType::eOVERLAP)
 					{
 						ShapeInteraction* si = static_cast<ShapeInteraction*>(pair);
 
@@ -753,10 +753,10 @@ ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pa
 
 							if(si->readFlag(ShapeInteraction::IN_PERSISTENT_EVENT_LIST) && (!(newPairFlags & PxPairFlag::eNOTIFY_TOUCH_PERSISTS)))
 							{
-								// the new report pair flags don't require persistent checks anymore -> remwpe from persistent list
+								// the new report pair flags don't require persistent checks anymore -> remove from persistent list
 								// Note: The pair might get added to the force threshold list later
 								if(si->readFlag(ShapeInteraction::IS_IN_PERSISTENT_EVENT_LIST))
-									remwpeFromPersistentContactEventPairs(si);
+									removeFromPersistentContactEventPairs(si);
 								else
 									si->clearFlag(ShapeInteraction::WAS_IN_PERSISTENT_EVENT_LIST);
 							}
@@ -779,7 +779,7 @@ ElementSimInteraction* NPhaseCore::refilterInteraction(ElementSimInteraction* pa
 								si->clearFlag(ShapeInteraction::FORCE_THRESHOLD_EXCEEDED_FLAGS);
 
 								if(si->readFlag(ShapeInteraction::IS_IN_FORCE_THRESHOLD_EVENT_LIST))
-									remwpeFromForceThresholdContactEventPairs(si);
+									removeFromForceThresholdContactEventPairs(si);
 							}
 						}
 						si->setPairFlags(finfo.mPairFlags);
@@ -845,7 +845,7 @@ void NPhaseCore::fireCustomFilteringCallbacks(PxsContactManagerOutputIterator& o
 			PX_ASSERT(!refInt->readInteractionFlag(InteractionFlag::eIN_DIRTY_LIST));
 			PX_ASSERT(!refInt->getDirtyFlags());
 
-			if((refInt == ei) && (refInt->getType() == InteractionType::eWPERLAP))  // No interaction conversion happened, the pairFlags were just updated
+			if((refInt == ei) && (refInt->getType() == InteractionType::eOVERLAP))  // No interaction conversion happened, the pairFlags were just updated
 				static_cast<ShapeInteraction*>(refInt)->updateState(InteractionDirtyFlag::eFILTER_STATE);
 		}
 	}

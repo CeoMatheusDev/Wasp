@@ -15,7 +15,7 @@ gl_FragCoord origin is upper left
 0:18    Function Parameters: 
 0:?     Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp float)
+0:20        move second child to first child ( temp float)
 0:20          'r00' ( temp float)
 0:20          dot-product ( temp float)
 0:20            v2: direct index for structure (layout( row_major std140) uniform 2-component vector of float)
@@ -28,7 +28,7 @@ gl_FragCoord origin is upper left
 0:20                Constant:
 0:20                  7 (const uint)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp float)
+0:21        move second child to first child ( temp float)
 0:21          'r01' ( temp float)
 0:21          dot-product ( temp float)
 0:21            Construct vec2 ( in 2-component vector of float)
@@ -41,7 +41,7 @@ gl_FragCoord origin is upper left
 0:21              Constant:
 0:21                8 (const uint)
 0:24      Sequence
-0:24        mwpe second child to first child ( temp 4-component vector of float)
+0:24        move second child to first child ( temp 4-component vector of float)
 0:24          'r10' ( temp 4-component vector of float)
 0:24          matrix-times-vector ( temp 4-component vector of float)
 0:24            Construct mat3x4 ( uniform 3X4 matrix of float)
@@ -54,7 +54,7 @@ gl_FragCoord origin is upper left
 0:24              Constant:
 0:24                7 (const uint)
 0:25      Sequence
-0:25        mwpe second child to first child ( temp 4-component vector of float)
+0:25        move second child to first child ( temp 4-component vector of float)
 0:25          'r11' ( temp 4-component vector of float)
 0:25          matrix-times-vector ( temp 4-component vector of float)
 0:25            m34: direct index for structure (layout( row_major std140) uniform 3X4 matrix of float)
@@ -67,7 +67,7 @@ gl_FragCoord origin is upper left
 0:25                Constant:
 0:25                  6 (const uint)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of float)
+0:28        move second child to first child ( temp 4-component vector of float)
 0:28          'r20' ( temp 4-component vector of float)
 0:28          vector-times-matrix ( temp 4-component vector of float)
 0:28            v3: direct index for structure (layout( row_major std140) uniform 3-component vector of float)
@@ -80,7 +80,7 @@ gl_FragCoord origin is upper left
 0:28                Constant:
 0:28                  0 (const uint)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp 4-component vector of float)
+0:29        move second child to first child ( temp 4-component vector of float)
 0:29          'r21' ( temp 4-component vector of float)
 0:29          vector-times-matrix ( temp 4-component vector of float)
 0:29            Construct vec3 ( uniform 3-component vector of float)
@@ -93,7 +93,7 @@ gl_FragCoord origin is upper left
 0:29              Constant:
 0:29                1 (const uint)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp 2X3 matrix of float)
+0:32        move second child to first child ( temp 2X3 matrix of float)
 0:32          'r30' ( temp 2X3 matrix of float)
 0:32          matrix-multiply ( temp 2X3 matrix of float)
 0:32            m33: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
@@ -106,7 +106,7 @@ gl_FragCoord origin is upper left
 0:32                Constant:
 0:32                  4 (const uint)
 0:33      Sequence
-0:33        mwpe second child to first child ( temp 3X4 matrix of float)
+0:33        move second child to first child ( temp 3X4 matrix of float)
 0:33          'r31' ( temp 3X4 matrix of float)
 0:33          matrix-multiply ( temp 3X4 matrix of float)
 0:33            m24: direct index for structure (layout( row_major std140) uniform 2X4 matrix of float)
@@ -119,7 +119,7 @@ gl_FragCoord origin is upper left
 0:33                Constant:
 0:33                  3 (const uint)
 0:34      Sequence
-0:34        mwpe second child to first child ( temp 3X2 matrix of float)
+0:34        move second child to first child ( temp 3X2 matrix of float)
 0:34          'r32' ( temp 3X2 matrix of float)
 0:34          matrix-multiply ( temp 3X2 matrix of float)
 0:34            Construct mat3x2 ( uniform 3X2 matrix of float)
@@ -132,7 +132,7 @@ gl_FragCoord origin is upper left
 0:34              Constant:
 0:34                3 (const uint)
 0:35      Sequence
-0:35        mwpe second child to first child ( temp 4X3 matrix of float)
+0:35        move second child to first child ( temp 4X3 matrix of float)
 0:35          'r33' ( temp 4X3 matrix of float)
 0:35          matrix-multiply ( temp 4X3 matrix of float)
 0:35            Construct mat2x3 ( uniform 2X3 matrix of float)
@@ -186,7 +186,7 @@ gl_FragCoord origin is upper left
 0:18  Function Definition: main( ( temp void)
 0:18    Function Parameters: 
 0:?     Sequence
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:18        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -204,7 +204,7 @@ gl_FragCoord origin is upper left
 0:18    Function Parameters: 
 0:?     Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp float)
+0:20        move second child to first child ( temp float)
 0:20          'r00' ( temp float)
 0:20          dot-product ( temp float)
 0:20            v2: direct index for structure (layout( row_major std140) uniform 2-component vector of float)
@@ -217,7 +217,7 @@ gl_FragCoord origin is upper left
 0:20                Constant:
 0:20                  7 (const uint)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp float)
+0:21        move second child to first child ( temp float)
 0:21          'r01' ( temp float)
 0:21          dot-product ( temp float)
 0:21            Construct vec2 ( in 2-component vector of float)
@@ -230,7 +230,7 @@ gl_FragCoord origin is upper left
 0:21              Constant:
 0:21                8 (const uint)
 0:24      Sequence
-0:24        mwpe second child to first child ( temp 4-component vector of float)
+0:24        move second child to first child ( temp 4-component vector of float)
 0:24          'r10' ( temp 4-component vector of float)
 0:24          matrix-times-vector ( temp 4-component vector of float)
 0:24            Construct mat3x4 ( uniform 3X4 matrix of float)
@@ -243,7 +243,7 @@ gl_FragCoord origin is upper left
 0:24              Constant:
 0:24                7 (const uint)
 0:25      Sequence
-0:25        mwpe second child to first child ( temp 4-component vector of float)
+0:25        move second child to first child ( temp 4-component vector of float)
 0:25          'r11' ( temp 4-component vector of float)
 0:25          matrix-times-vector ( temp 4-component vector of float)
 0:25            m34: direct index for structure (layout( row_major std140) uniform 3X4 matrix of float)
@@ -256,7 +256,7 @@ gl_FragCoord origin is upper left
 0:25                Constant:
 0:25                  6 (const uint)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of float)
+0:28        move second child to first child ( temp 4-component vector of float)
 0:28          'r20' ( temp 4-component vector of float)
 0:28          vector-times-matrix ( temp 4-component vector of float)
 0:28            v3: direct index for structure (layout( row_major std140) uniform 3-component vector of float)
@@ -269,7 +269,7 @@ gl_FragCoord origin is upper left
 0:28                Constant:
 0:28                  0 (const uint)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp 4-component vector of float)
+0:29        move second child to first child ( temp 4-component vector of float)
 0:29          'r21' ( temp 4-component vector of float)
 0:29          vector-times-matrix ( temp 4-component vector of float)
 0:29            Construct vec3 ( uniform 3-component vector of float)
@@ -282,7 +282,7 @@ gl_FragCoord origin is upper left
 0:29              Constant:
 0:29                1 (const uint)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp 2X3 matrix of float)
+0:32        move second child to first child ( temp 2X3 matrix of float)
 0:32          'r30' ( temp 2X3 matrix of float)
 0:32          matrix-multiply ( temp 2X3 matrix of float)
 0:32            m33: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
@@ -295,7 +295,7 @@ gl_FragCoord origin is upper left
 0:32                Constant:
 0:32                  4 (const uint)
 0:33      Sequence
-0:33        mwpe second child to first child ( temp 3X4 matrix of float)
+0:33        move second child to first child ( temp 3X4 matrix of float)
 0:33          'r31' ( temp 3X4 matrix of float)
 0:33          matrix-multiply ( temp 3X4 matrix of float)
 0:33            m24: direct index for structure (layout( row_major std140) uniform 2X4 matrix of float)
@@ -308,7 +308,7 @@ gl_FragCoord origin is upper left
 0:33                Constant:
 0:33                  3 (const uint)
 0:34      Sequence
-0:34        mwpe second child to first child ( temp 3X2 matrix of float)
+0:34        move second child to first child ( temp 3X2 matrix of float)
 0:34          'r32' ( temp 3X2 matrix of float)
 0:34          matrix-multiply ( temp 3X2 matrix of float)
 0:34            Construct mat3x2 ( uniform 3X2 matrix of float)
@@ -321,7 +321,7 @@ gl_FragCoord origin is upper left
 0:34              Constant:
 0:34                3 (const uint)
 0:35      Sequence
-0:35        mwpe second child to first child ( temp 4X3 matrix of float)
+0:35        move second child to first child ( temp 4X3 matrix of float)
 0:35          'r33' ( temp 4X3 matrix of float)
 0:35          matrix-multiply ( temp 4X3 matrix of float)
 0:35            Construct mat2x3 ( uniform 2X3 matrix of float)
@@ -375,7 +375,7 @@ gl_FragCoord origin is upper left
 0:18  Function Definition: main( ( temp void)
 0:18    Function Parameters: 
 0:?     Sequence
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:18        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

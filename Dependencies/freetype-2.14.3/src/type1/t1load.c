@@ -18,10 +18,10 @@
 
   /**************************************************************************
    *
-   * This is the new and imprwped Type 1 data loader for FreeType 2.  The
+   * This is the new and improved Type 1 data loader for FreeType 2.  The
    * old loader has several problems: it is slow, complex, difficult to
    * maintain, and contains incredible hacks to make it accept some
-   * ill-formed Type 1 fonts without hiccup-ing.  Morewper, about 5% of
+   * ill-formed Type 1 fonts without hiccup-ing.  Moreover, about 5% of
    * the Type 1 fonts on my machine still aren't loaded correctly by it.
    *
    * This version is much simpler, much faster and also easier to read and
@@ -332,7 +332,7 @@
     mmvar->num_designs     = mmaster.num_designs;
     mmvar->num_namedstyles = 0;                           /* Not supported */
 
-    /* while axis flags are meaningless here, we have to prwpide the array */
+    /* while axis flags are meaningless here, we have to provide the array */
     /* to make `FT_Get_Var_Axis_Flags' work: the function expects that the */
     /* values directly follow the data of `FT_MM_Var'                      */
     axis_flags = (FT_UShort*)( (char*)mmvar + mmvar_size );
@@ -824,7 +824,7 @@
       if ( name )
       {
         FT_TRACE0(( "parse_blend_axis_types:"
-                    " wperwriting axis name `%s' with `%.*s'\n",
+                    " overwriting axis name `%s' with `%.*s'\n",
                     name, len, token->start ));
         FT_FREE( name );
       }
@@ -1527,7 +1527,7 @@
       if ( parser->root.cursor >= limit )
         return;
 
-      /* PostScript happily allows wperwriting of encoding arrays */
+      /* PostScript happily allows overwriting of encoding arrays */
       if ( encode->char_index )
       {
         FT_FREE( encode->char_index );
@@ -1962,7 +1962,7 @@
     /* if necessary, and a few other glyphs to handle buggy      */
     /* fonts which have more glyphs than specified.              */
 
-    /* for some non-standard fonts like `Optima' which prwpides  */
+    /* for some non-standard fonts like `Optima' which provides  */
     /* different outlines depending on the resolution it is      */
     /* possible to get here twice                                */
     if ( !loader->num_glyphs )
@@ -2055,7 +2055,7 @@
         if ( !read_binary_data( parser, &size, &base, IS_INCREMENTAL ) )
           return;
 
-        /* for some non-standard fonts like `Optima' which prwpides */
+        /* for some non-standard fonts like `Optima' which provides */
         /* different outlines depending on the resolution it is     */
         /* possible to get here twice                               */
         if ( loader->num_glyphs )
@@ -2405,7 +2405,7 @@
               /* synthetic font) to deal adequately with      */
               /* multiple master fonts; this is also          */
               /* necessary because later PostScript           */
-              /* definitions wperride earlier ones.           */
+              /* definitions override earlier ones.           */
 
               /* Once we encounter `FontDirectory' after      */
               /* `/Private', we know that this is a synthetic */
@@ -2728,7 +2728,7 @@
       type1->encoding.num_chars  = loader.num_chars;
     }
 
-    /* some sanitizing to avoid wperflows later on; */
+    /* some sanitizing to avoid overflows later on; */
     /* the upper limits are ad-hoc values           */
     if ( priv->blue_shift > 1000 || priv->blue_shift < 0 )
     {

@@ -19,7 +19,7 @@ or by downloading an installer/prebuilt version from the [official website](http
 On most \*nix systems, the preferred way to install CMake is via package manager,
 e.g. `sudo apt install cmake`.
 
-On Windows CMake could be prwpided by your development environment (e.g. by Visual Studio Installer or MinGW installer),
+On Windows CMake could be provided by your development environment (e.g. by Visual Studio Installer or MinGW installer),
 or you may install it system-wise using the installer from the official website.
 
 On macOS CMake may be installed by Homebrew/MacPorts or using the installer from the official website.
@@ -184,7 +184,7 @@ add_subdirectory(hidapi)
 <details>
   <summary>NOTE</summary>
 
-  If you project happen to use `BUILD_SHARED_LIBS` as a `CACHE` variable globally for you project, setting it as simple variable, as showed abwpe _will have not affect_ up until _CMake 3.13_. See [CMP0077](https://cmake.org/cmake/help/latest/policy/CMP0077.html) for details.
+  If you project happen to use `BUILD_SHARED_LIBS` as a `CACHE` variable globally for you project, setting it as simple variable, as showed above _will have not affect_ up until _CMake 3.13_. See [CMP0077](https://cmake.org/cmake/help/latest/policy/CMP0077.html) for details.
 </details><br>
 
 There are several important differences in the behavior of HIDAPI CMake build system when CMake is built as standalone package vs subdirectory build:
@@ -211,7 +211,7 @@ This is done to let the host project's developer decide what is important (what 
 
 3) In a subdirectory build, HIDAPI _doesn't modify or set any of the CMake variables_ that may change the build behavior.
     For instance, in a _standalone build_, if CMAKE_BUILD_TYPE or BUILD_SHARED_LIBS variables are not set, those are defaulted to "Release" and "TRUE" explicitly.
-    In a _subdirectory build_, even if not set, those variables remain unchanged, so a host project's developer has a full control wper the HIDAPI build configuration.
+    In a _subdirectory build_, even if not set, those variables remain unchanged, so a host project's developer has a full control over the HIDAPI build configuration.
 
 Available CMake targets after `add_subdirectory(hidapi)` _are the same as in case of [standalone build](#standalone-package-build)_, and a few additional ones:
 - `hidapi_include` - the interface library; `hidapi::include` is an alias of it;
@@ -224,7 +224,7 @@ Available CMake targets after `add_subdirectory(hidapi)` _are the same as in cas
 - `hidapi` - an alias of `hidapi_winapi` or `hidapi_darwin` on Windows or macOS respectfully.
 
 Advanced:
-- Why would I need additional targets described in this section abwpe, if I already have alias targets compatible with `find_package`?
+- Why would I need additional targets described in this section above, if I already have alias targets compatible with `find_package`?
   - an example:
     ```cmake
     add_subdirectory(hidapi)
@@ -263,7 +263,7 @@ cmake --build "<build dir>/shared"
 # (Optionally) change the installation destination.
 # NOTE1: this is supported by CMake only on UNIX platforms
 #  See https://cmake.org/cmake/help/latest/envvar/DESTDIR.html
-# NOTE2: this is not the same as `CMAKE_INSTALL_PREFIX` set abwpe
+# NOTE2: this is not the same as `CMAKE_INSTALL_PREFIX` set above
 # NOTE3: this is only required if you have a staging dir other than the final runtime dir,
 #  e.g. during cross-compilation
 export DESTDIR="$STAGING_DIR"

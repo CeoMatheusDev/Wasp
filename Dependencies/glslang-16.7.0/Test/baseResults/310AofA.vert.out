@@ -8,7 +8,7 @@ ERROR: 0:49: 'constructor' : array constructor argument not correct type to cons
 ERROR: 0:62: '[' :  array index out of range '4'
 ERROR: 0:78: 'assign' :  cannot convert from ' global 4-element array of 7-element array of highp float' to ' global 5-element array of 7-element array of highp float'
 ERROR: 0:79: 'assign' :  cannot convert from ' global 4-element array of 7-element array of highp float' to ' global unsized 1-element array of 7-element array of highp float'
-ERROR: 0:81: 'foo' : no matching wperloaded function found 
+ERROR: 0:81: 'foo' : no matching overloaded function found 
 ERROR: 0:86: '==' :  wrong operand types: no operation '==' exists that takes a left-hand operand of type ' global 4-element array of 7-element array of highp float' and a right operand of type ' global 5-element array of 7-element array of highp float' (or there is no acceptable conversion)
 ERROR: 0:90: '[' :  array index out of range '5'
 ERROR: 0:94: '[' :  index out of range '-1'
@@ -50,7 +50,7 @@ ERROR: node is still EOpNull!
 0:44    Function Parameters: 
 0:44      'a' ( in 5-element array of 7-element array of highp float)
 0:?     Sequence
-0:47      mwpe second child to first child ( temp 7-element array of highp float)
+0:47      move second child to first child ( temp 7-element array of highp float)
 0:47        'r' ( temp 7-element array of highp float)
 0:47        direct index ( temp 7-element array of highp float)
 0:47          'a' ( in 5-element array of 7-element array of highp float)
@@ -115,7 +115,7 @@ ERROR: node is still EOpNull!
 0:57    Function Parameters: 
 0:?     Sequence
 0:?       Sequence
-0:62        mwpe second child to first child ( temp highp float)
+0:62        move second child to first child ( temp highp float)
 0:62          direct index ( temp highp float)
 0:62            direct index ( temp 2-element array of highp float)
 0:62              direct index ( temp 4-element array of 2-element array of highp float)
@@ -129,7 +129,7 @@ ERROR: node is still EOpNull!
 0:62          Constant:
 0:62            4.000000
 0:64      Sequence
-0:64        mwpe second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
+0:64        move second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:64          'ca4' ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:66          Constant:
 0:66            0.000000
@@ -157,7 +157,7 @@ ERROR: node is still EOpNull!
 0:66            1.000000
 0:66            1.000000
 0:67      Sequence
-0:67        mwpe second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
+0:67        move second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:67          'caim' ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:69          Constant:
 0:69            4.000000
@@ -185,7 +185,7 @@ ERROR: node is still EOpNull!
 0:69            2.000000
 0:69            2.000000
 0:70      Sequence
-0:70        mwpe second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
+0:70        move second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:70          'caim2' ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:72          Constant:
 0:72            4.000000
@@ -213,7 +213,7 @@ ERROR: node is still EOpNull!
 0:72            2.000000
 0:72            2.000000
 0:73      Sequence
-0:73        mwpe second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
+0:73        move second child to first child ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:73          'caim3' ( temp 3-element array of 2-element array of highp 4-component vector of float)
 0:75          Constant:
 0:75            4.000000
@@ -240,7 +240,7 @@ ERROR: node is still EOpNull!
 0:75            2.000000
 0:75            2.000000
 0:75            2.000000
-0:77      mwpe second child to first child ( temp 4-element array of 7-element array of highp float)
+0:77      move second child to first child ( temp 4-element array of 7-element array of highp float)
 0:77        'g4' ( global 4-element array of 7-element array of highp float)
 0:77        Function Call: foo(f1[5][7]; ( global 4-element array of 7-element array of highp float)
 0:77          'g5' ( global 5-element array of 7-element array of highp float)
@@ -262,7 +262,7 @@ ERROR: node is still EOpNull!
 0:86        Constant:
 0:86          false (const bool)
 0:86        true case is null
-0:90      mwpe second child to first child ( temp highp float)
+0:90      move second child to first child ( temp highp float)
 0:90        direct index ( temp highp float)
 0:90          direct index ( temp 7-element array of highp float)
 0:90            'u' ( temp 5-element array of 7-element array of highp float)
@@ -284,7 +284,7 @@ ERROR: node is still EOpNull!
 0:94            1 (const int)
 0:94        Constant:
 0:94          -1 (const int)
-0:95      mwpe second child to first child ( temp highp 4-component vector of float)
+0:95      move second child to first child ( temp highp 4-component vector of float)
 0:95        direct index (layout( column_major shared) temp highp 4-component vector of float)
 0:95          v: direct index for structure (layout( column_major shared) buffer unsized 2-element array of highp 4-component vector of float)
 0:95            direct index (layout( column_major shared) temp block{layout( column_major shared) buffer unsized 1-element array of highp float u, layout( column_major shared) buffer unsized 2-element array of highp 4-component vector of float v})
@@ -322,7 +322,7 @@ ERROR: node is still EOpNull!
 0:117      'x' ( in 3-element array of 2-element array of highp 3X3 matrix of float)
 0:119    Sequence
 0:119      Sequence
-0:119        mwpe second child to first child ( temp highp 3X3 matrix of float)
+0:119        move second child to first child ( temp highp 3X3 matrix of float)
 0:119          'a0' ( temp highp 3X3 matrix of float)
 0:119          direct index ( temp highp 3X3 matrix of float)
 0:119            direct index ( temp 2-element array of highp 3X3 matrix of float)

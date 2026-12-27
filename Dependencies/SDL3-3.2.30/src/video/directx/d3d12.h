@@ -318,46 +318,46 @@ typedef interface ID3D12Device5 ID3D12Device5;
 #endif 	/* __ID3D12Device5_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedDataSettings_FWD_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedDataSettings_FWD_DEFINED__
-typedef interface ID3D12DeviceRemwpedExtendedDataSettings ID3D12DeviceRemwpedExtendedDataSettings;
+#ifndef __ID3D12DeviceRemovedExtendedDataSettings_FWD_DEFINED__
+#define __ID3D12DeviceRemovedExtendedDataSettings_FWD_DEFINED__
+typedef interface ID3D12DeviceRemovedExtendedDataSettings ID3D12DeviceRemovedExtendedDataSettings;
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedDataSettings_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12DeviceRemwpedExtendedDataSettings1_FWD_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedDataSettings1_FWD_DEFINED__
-typedef interface ID3D12DeviceRemwpedExtendedDataSettings1 ID3D12DeviceRemwpedExtendedDataSettings1;
-
-#endif 	/* __ID3D12DeviceRemwpedExtendedDataSettings1_FWD_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedDataSettings_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedDataSettings2_FWD_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedDataSettings2_FWD_DEFINED__
-typedef interface ID3D12DeviceRemwpedExtendedDataSettings2 ID3D12DeviceRemwpedExtendedDataSettings2;
+#ifndef __ID3D12DeviceRemovedExtendedDataSettings1_FWD_DEFINED__
+#define __ID3D12DeviceRemovedExtendedDataSettings1_FWD_DEFINED__
+typedef interface ID3D12DeviceRemovedExtendedDataSettings1 ID3D12DeviceRemovedExtendedDataSettings1;
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedDataSettings2_FWD_DEFINED__ */
-
-
-#ifndef __ID3D12DeviceRemwpedExtendedData_FWD_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedData_FWD_DEFINED__
-typedef interface ID3D12DeviceRemwpedExtendedData ID3D12DeviceRemwpedExtendedData;
-
-#endif 	/* __ID3D12DeviceRemwpedExtendedData_FWD_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedDataSettings1_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedData1_FWD_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedData1_FWD_DEFINED__
-typedef interface ID3D12DeviceRemwpedExtendedData1 ID3D12DeviceRemwpedExtendedData1;
+#ifndef __ID3D12DeviceRemovedExtendedDataSettings2_FWD_DEFINED__
+#define __ID3D12DeviceRemovedExtendedDataSettings2_FWD_DEFINED__
+typedef interface ID3D12DeviceRemovedExtendedDataSettings2 ID3D12DeviceRemovedExtendedDataSettings2;
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedData1_FWD_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedDataSettings2_FWD_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedData2_FWD_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedData2_FWD_DEFINED__
-typedef interface ID3D12DeviceRemwpedExtendedData2 ID3D12DeviceRemwpedExtendedData2;
+#ifndef __ID3D12DeviceRemovedExtendedData_FWD_DEFINED__
+#define __ID3D12DeviceRemovedExtendedData_FWD_DEFINED__
+typedef interface ID3D12DeviceRemovedExtendedData ID3D12DeviceRemovedExtendedData;
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedData2_FWD_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedData_FWD_DEFINED__ */
+
+
+#ifndef __ID3D12DeviceRemovedExtendedData1_FWD_DEFINED__
+#define __ID3D12DeviceRemovedExtendedData1_FWD_DEFINED__
+typedef interface ID3D12DeviceRemovedExtendedData1 ID3D12DeviceRemovedExtendedData1;
+
+#endif 	/* __ID3D12DeviceRemovedExtendedData1_FWD_DEFINED__ */
+
+
+#ifndef __ID3D12DeviceRemovedExtendedData2_FWD_DEFINED__
+#define __ID3D12DeviceRemovedExtendedData2_FWD_DEFINED__
+typedef interface ID3D12DeviceRemovedExtendedData2 ID3D12DeviceRemovedExtendedData2;
+
+#endif 	/* __ID3D12DeviceRemovedExtendedData2_FWD_DEFINED__ */
 
 
 #ifndef __ID3D12Device6_FWD_DEFINED__
@@ -1699,12 +1699,12 @@ typedef struct D3D12_RENDER_TARGET_BLEND_DESC
 
 typedef struct D3D12_BLEND_DESC
     {
-    BOOL AlphaToCwperageEnable;
+    BOOL AlphaToCoverageEnable;
     BOOL IndependentBlendEnable;
     D3D12_RENDER_TARGET_BLEND_DESC RenderTarget[ 8 ];
     } 	D3D12_BLEND_DESC;
 
-/* Note, the array size for RenderTarget[] abwpe is D3D12_SIMULTANEOUS_RENDERTARGET_COUNT. 
+/* Note, the array size for RenderTarget[] above is D3D12_SIMULTANEOUS_RENDERTARGET_COUNT. 
    IDL processing/generation of this header replaces the define; this comment is merely explaining what happened. */
 typedef 
 enum D3D12_CONSERVATIVE_RASTERIZATION_MODE
@@ -2409,7 +2409,7 @@ enum D3D12_FORMAT_SUPPORT2
         D3D12_FORMAT_SUPPORT2_UAV_TYPED_STORE	= 0x80,
         D3D12_FORMAT_SUPPORT2_OUTPUT_MERGER_LOGIC_OP	= 0x100,
         D3D12_FORMAT_SUPPORT2_TILED	= 0x200,
-        D3D12_FORMAT_SUPPORT2_MULTIPLANE_WPERLAY	= 0x4000,
+        D3D12_FORMAT_SUPPORT2_MULTIPLANE_OVERLAY	= 0x4000,
         D3D12_FORMAT_SUPPORT2_SAMPLER_FEEDBACK	= 0x8000
     } 	D3D12_FORMAT_SUPPORT2;
 
@@ -2472,7 +2472,7 @@ typedef struct D3D12_FEATURE_DATA_D3D12_OPTIONS
     _Out_  D3D12_RESOURCE_BINDING_TIER ResourceBindingTier;
     _Out_  BOOL PSSpecifiedStencilRefSupported;
     _Out_  BOOL TypedUAVLoadAdditionalFormats;
-    _Out_  BOOL RWPsSupported;
+    _Out_  BOOL ROVsSupported;
     _Out_  D3D12_CONSERVATIVE_RASTERIZATION_TIER ConservativeRasterizationTier;
     _Out_  UINT MaxGPUVirtualAddressBitsPerResource;
     _Out_  BOOL StandardSwizzle64KBSupported;
@@ -3122,7 +3122,7 @@ typedef struct D3D12_SUBRESOURCE_TILING
     UINT WidthInTiles;
     UINT16 HeightInTiles;
     UINT16 DepthInTiles;
-    UINT StartTileIndexInWperallResource;
+    UINT StartTileIndexInOverallResource;
     } 	D3D12_SUBRESOURCE_TILING;
 
 typedef struct D3D12_TILE_SHAPE
@@ -3137,7 +3137,7 @@ typedef struct D3D12_PACKED_MIP_INFO
     UINT8 NumStandardMips;
     UINT8 NumPackedMips;
     UINT NumTilesForPackedMips;
-    UINT StartTileIndexInWperallResource;
+    UINT StartTileIndexInOverallResource;
     } 	D3D12_PACKED_MIP_INFO;
 
 typedef 
@@ -9123,7 +9123,7 @@ EXTERN_C const IID IID_ID3D12Device;
             REFIID riid,
             _COM_Outptr_  void **ppFence) = 0;
         
-        virtual HRESULT STDMETHODCALLTYPE GetDeviceRemwpedReason( void) = 0;
+        virtual HRESULT STDMETHODCALLTYPE GetDeviceRemovedReason( void) = 0;
         
         virtual void STDMETHODCALLTYPE GetCopyableFootprints( 
             _In_  const D3D12_RESOURCE_DESC *pResourceDesc,
@@ -9459,8 +9459,8 @@ EXTERN_C const IID IID_ID3D12Device;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -9654,8 +9654,8 @@ EXTERN_C const IID IID_ID3D12Device;
 #define ID3D12Device_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -10419,8 +10419,8 @@ EXTERN_C const IID IID_ID3D12Device1;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -10638,8 +10638,8 @@ EXTERN_C const IID IID_ID3D12Device1;
 #define ID3D12Device1_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device1_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device1_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device1_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -10999,8 +10999,8 @@ EXTERN_C const IID IID_ID3D12Device2;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device2 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -11225,8 +11225,8 @@ EXTERN_C const IID IID_ID3D12Device2;
 #define ID3D12Device2_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device2_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device2_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device2_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -11283,7 +11283,7 @@ typedef
 enum D3D12_RESIDENCY_FLAGS
     {
         D3D12_RESIDENCY_FLAG_NONE	= 0,
-        D3D12_RESIDENCY_FLAG_DENY_WPERBUDGET	= 0x1
+        D3D12_RESIDENCY_FLAG_DENY_OVERBUDGET	= 0x1
     } 	D3D12_RESIDENCY_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS( D3D12_RESIDENCY_FLAGS )
@@ -11618,8 +11618,8 @@ EXTERN_C const IID IID_ID3D12Device3;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device3 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -11867,8 +11867,8 @@ EXTERN_C const IID IID_ID3D12Device3;
 #define ID3D12Device3_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device3_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device3_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device3_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -12665,8 +12665,8 @@ EXTERN_C const IID IID_ID3D12Device4;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device4 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -12980,8 +12980,8 @@ EXTERN_C const IID IID_ID3D12Device4;
 #define ID3D12Device4_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device4_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device4_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device4_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -14363,16 +14363,16 @@ typedef struct D3D12_RAYTRACING_PIPELINE_CONFIG1
     D3D12_RAYTRACING_PIPELINE_FLAGS Flags;
     } 	D3D12_RAYTRACING_PIPELINE_CONFIG1;
 
-typedef struct D3D12_NODE_OUTPUT_WPERRIDES
+typedef struct D3D12_NODE_OUTPUT_OVERRIDES
     {
     UINT OutputIndex;
     _In_opt_  const D3D12_NODE_ID *pNewName;
     _In_opt_  const BOOL *pAllowSparseNodes;
     _In_opt_  const UINT *pMaxRecords;
     _In_opt_  const UINT *pMaxRecordsSharedWithOutputIndex;
-    } 	D3D12_NODE_OUTPUT_WPERRIDES;
+    } 	D3D12_NODE_OUTPUT_OVERRIDES;
 
-typedef struct D3D12_BROADCASTING_LAUNCH_WPERRIDES
+typedef struct D3D12_BROADCASTING_LAUNCH_OVERRIDES
     {
     _In_opt_  const UINT *pLocalRootArgumentsTableIndex;
     _In_opt_  const BOOL *pProgramEntry;
@@ -14380,60 +14380,60 @@ typedef struct D3D12_BROADCASTING_LAUNCH_WPERRIDES
     _In_opt_   const D3D12_NODE_ID *pShareInputOf;
     _In_reads_opt_(3)  const UINT *pDispatchGrid;
     _In_reads_opt_(3)  const UINT *pMaxDispatchGrid;
-    UINT NumOutputWperrides;
-    _In_reads_opt_(NumOutputWperrides)  const D3D12_NODE_OUTPUT_WPERRIDES *pOutputWperrides;
-    } 	D3D12_BROADCASTING_LAUNCH_WPERRIDES;
+    UINT NumOutputOverrides;
+    _In_reads_opt_(NumOutputOverrides)  const D3D12_NODE_OUTPUT_OVERRIDES *pOutputOverrides;
+    } 	D3D12_BROADCASTING_LAUNCH_OVERRIDES;
 
-typedef struct D3D12_COALESCING_LAUNCH_WPERRIDES
+typedef struct D3D12_COALESCING_LAUNCH_OVERRIDES
     {
     _In_opt_  const UINT *pLocalRootArgumentsTableIndex;
     _In_opt_  const BOOL *pProgramEntry;
     _In_opt_  const D3D12_NODE_ID *pNewName;
     _In_opt_  const D3D12_NODE_ID *pShareInputOf;
-    UINT NumOutputWperrides;
-    _In_reads_opt_(NumOutputWperrides)  const D3D12_NODE_OUTPUT_WPERRIDES *pOutputWperrides;
-    } 	D3D12_COALESCING_LAUNCH_WPERRIDES;
+    UINT NumOutputOverrides;
+    _In_reads_opt_(NumOutputOverrides)  const D3D12_NODE_OUTPUT_OVERRIDES *pOutputOverrides;
+    } 	D3D12_COALESCING_LAUNCH_OVERRIDES;
 
-typedef struct D3D12_THREAD_LAUNCH_WPERRIDES
+typedef struct D3D12_THREAD_LAUNCH_OVERRIDES
     {
     _In_opt_  const UINT *pLocalRootArgumentsTableIndex;
     _In_opt_  const BOOL *pProgramEntry;
     _In_opt_  const D3D12_NODE_ID *pNewName;
     _In_opt_  const D3D12_NODE_ID *pShareInputOf;
-    UINT NumOutputWperrides;
-    _In_reads_opt_(NumOutputWperrides)  const D3D12_NODE_OUTPUT_WPERRIDES *pOutputWperrides;
-    } 	D3D12_THREAD_LAUNCH_WPERRIDES;
+    UINT NumOutputOverrides;
+    _In_reads_opt_(NumOutputOverrides)  const D3D12_NODE_OUTPUT_OVERRIDES *pOutputOverrides;
+    } 	D3D12_THREAD_LAUNCH_OVERRIDES;
 
-typedef struct D3D12_COMMON_COMPUTE_NODE_WPERRIDES
+typedef struct D3D12_COMMON_COMPUTE_NODE_OVERRIDES
     {
     _In_opt_  const UINT *pLocalRootArgumentsTableIndex;
     _In_opt_  const BOOL *pProgramEntry;
     _In_opt_  const D3D12_NODE_ID *pNewName;
     _In_opt_  const D3D12_NODE_ID *pShareInputOf;
-    UINT NumOutputWperrides;
-    _In_reads_opt_(NumOutputWperrides)  const D3D12_NODE_OUTPUT_WPERRIDES *pOutputWperrides;
-    } 	D3D12_COMMON_COMPUTE_NODE_WPERRIDES;
+    UINT NumOutputOverrides;
+    _In_reads_opt_(NumOutputOverrides)  const D3D12_NODE_OUTPUT_OVERRIDES *pOutputOverrides;
+    } 	D3D12_COMMON_COMPUTE_NODE_OVERRIDES;
 
 typedef 
-enum D3D12_NODE_WPERRIDES_TYPE
+enum D3D12_NODE_OVERRIDES_TYPE
     {
-        D3D12_NODE_WPERRIDES_TYPE_NONE	= 0,
-        D3D12_NODE_WPERRIDES_TYPE_BROADCASTING_LAUNCH	= 1,
-        D3D12_NODE_WPERRIDES_TYPE_COALESCING_LAUNCH	= 2,
-        D3D12_NODE_WPERRIDES_TYPE_THREAD_LAUNCH	= 3,
-        D3D12_NODE_WPERRIDES_TYPE_COMMON_COMPUTE	= 4
-    } 	D3D12_NODE_WPERRIDES_TYPE;
+        D3D12_NODE_OVERRIDES_TYPE_NONE	= 0,
+        D3D12_NODE_OVERRIDES_TYPE_BROADCASTING_LAUNCH	= 1,
+        D3D12_NODE_OVERRIDES_TYPE_COALESCING_LAUNCH	= 2,
+        D3D12_NODE_OVERRIDES_TYPE_THREAD_LAUNCH	= 3,
+        D3D12_NODE_OVERRIDES_TYPE_COMMON_COMPUTE	= 4
+    } 	D3D12_NODE_OVERRIDES_TYPE;
 
 typedef struct D3D12_SHADER_NODE
     {
     LPCWSTR Shader;
-    D3D12_NODE_WPERRIDES_TYPE WperridesType;
+    D3D12_NODE_OVERRIDES_TYPE OverridesType;
     union 
         {
-        const D3D12_BROADCASTING_LAUNCH_WPERRIDES *pBroadcastingLaunchWperrides;
-        const D3D12_COALESCING_LAUNCH_WPERRIDES *pCoalescingLaunchWperrides;
-        const D3D12_THREAD_LAUNCH_WPERRIDES *pThreadLaunchWperrides;
-        const D3D12_COMMON_COMPUTE_NODE_WPERRIDES *pCommonComputeNodeWperrides;
+        const D3D12_BROADCASTING_LAUNCH_OVERRIDES *pBroadcastingLaunchOverrides;
+        const D3D12_COALESCING_LAUNCH_OVERRIDES *pCoalescingLaunchOverrides;
+        const D3D12_THREAD_LAUNCH_OVERRIDES *pThreadLaunchOverrides;
+        const D3D12_COMMON_COMPUTE_NODE_OVERRIDES *pCommonComputeNodeOverrides;
         } 	;
     } 	D3D12_SHADER_NODE;
 
@@ -14635,8 +14635,8 @@ typedef struct D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION
     UINT NumDescs;
     } 	D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION_HEADER;
 
-// Regarding D3D12_BUILD_RAY_TRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION_HEADER abwpe,
-// depending on Type field, NumDescs abwpe is followed by either:
+// Regarding D3D12_BUILD_RAY_TRACING_ACCELERATION_STRUCTURE_TOOLS_VISUALIZATION_HEADER above,
+// depending on Type field, NumDescs above is followed by either:
 //       D3D12_RAY_TRACING_INSTANCE_DESC InstanceDescs[NumDescs]
 //    or D3D12_RAY_TRACING_GEOMETRY_DESC GeometryDescs[NumDescs].
 // There is 4 bytes of padding between GeometryDesc structs in the array so alignment is natural when viewed by CPU.
@@ -14781,7 +14781,7 @@ EXTERN_C const IID IID_ID3D12Device5;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker) = 0;
         
-        virtual void STDMETHODCALLTYPE RemwpeDevice( void) = 0;
+        virtual void STDMETHODCALLTYPE RemoveDevice( void) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnumerateMetaCommands( 
             _Inout_  UINT *pNumMetaCommands,
@@ -15109,8 +15109,8 @@ EXTERN_C const IID IID_ID3D12Device5;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device5 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -15295,8 +15295,8 @@ EXTERN_C const IID IID_ID3D12Device5;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device5 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -15479,8 +15479,8 @@ EXTERN_C const IID IID_ID3D12Device5;
 #define ID3D12Device5_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device5_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device5_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device5_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -15557,8 +15557,8 @@ EXTERN_C const IID IID_ID3D12Device5;
 #define ID3D12Device5_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device5_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device5_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device5_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -15708,11 +15708,11 @@ enum D3D12_DRED_ENABLEMENT
         D3D12_DRED_ENABLEMENT_FORCED_ON	= 2
     } 	D3D12_DRED_ENABLEMENT;
 
-typedef struct D3D12_DEVICE_REMWPED_EXTENDED_DATA
+typedef struct D3D12_DEVICE_REMOVED_EXTENDED_DATA
     {
     _In_  D3D12_DRED_FLAGS Flags;
     _Out_  D3D12_AUTO_BREADCRUMB_NODE *pHeadAutoBreadcrumbNode;
-    } 	D3D12_DEVICE_REMWPED_EXTENDED_DATA;
+    } 	D3D12_DEVICE_REMOVED_EXTENDED_DATA;
 
 typedef 
 enum D3D12_DRED_ALLOCATION_TYPE
@@ -15813,58 +15813,58 @@ typedef struct D3D12_DRED_PAGE_FAULT_OUTPUT2
     D3D12_DRED_PAGE_FAULT_FLAGS PageFaultFlags;
     } 	D3D12_DRED_PAGE_FAULT_OUTPUT2;
 
-typedef struct D3D12_DEVICE_REMWPED_EXTENDED_DATA1
+typedef struct D3D12_DEVICE_REMOVED_EXTENDED_DATA1
     {
-    HRESULT DeviceRemwpedReason;
+    HRESULT DeviceRemovedReason;
     D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT AutoBreadcrumbsOutput;
     D3D12_DRED_PAGE_FAULT_OUTPUT PageFaultOutput;
-    } 	D3D12_DEVICE_REMWPED_EXTENDED_DATA1;
+    } 	D3D12_DEVICE_REMOVED_EXTENDED_DATA1;
 
-typedef struct D3D12_DEVICE_REMWPED_EXTENDED_DATA2
+typedef struct D3D12_DEVICE_REMOVED_EXTENDED_DATA2
     {
-    HRESULT DeviceRemwpedReason;
+    HRESULT DeviceRemovedReason;
     D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT1 AutoBreadcrumbsOutput;
     D3D12_DRED_PAGE_FAULT_OUTPUT1 PageFaultOutput;
-    } 	D3D12_DEVICE_REMWPED_EXTENDED_DATA2;
+    } 	D3D12_DEVICE_REMOVED_EXTENDED_DATA2;
 
-typedef struct D3D12_DEVICE_REMWPED_EXTENDED_DATA3
+typedef struct D3D12_DEVICE_REMOVED_EXTENDED_DATA3
     {
-    HRESULT DeviceRemwpedReason;
+    HRESULT DeviceRemovedReason;
     D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT1 AutoBreadcrumbsOutput;
     D3D12_DRED_PAGE_FAULT_OUTPUT2 PageFaultOutput;
     D3D12_DRED_DEVICE_STATE DeviceState;
-    } 	D3D12_DEVICE_REMWPED_EXTENDED_DATA3;
+    } 	D3D12_DEVICE_REMOVED_EXTENDED_DATA3;
 
-typedef struct D3D12_VERSIONED_DEVICE_REMWPED_EXTENDED_DATA
+typedef struct D3D12_VERSIONED_DEVICE_REMOVED_EXTENDED_DATA
     {
     D3D12_DRED_VERSION Version;
     union 
         {
-        D3D12_DEVICE_REMWPED_EXTENDED_DATA Dred_1_0;
-        D3D12_DEVICE_REMWPED_EXTENDED_DATA1 Dred_1_1;
-        D3D12_DEVICE_REMWPED_EXTENDED_DATA2 Dred_1_2;
-        D3D12_DEVICE_REMWPED_EXTENDED_DATA3 Dred_1_3;
+        D3D12_DEVICE_REMOVED_EXTENDED_DATA Dred_1_0;
+        D3D12_DEVICE_REMOVED_EXTENDED_DATA1 Dred_1_1;
+        D3D12_DEVICE_REMOVED_EXTENDED_DATA2 Dred_1_2;
+        D3D12_DEVICE_REMOVED_EXTENDED_DATA3 Dred_1_3;
         } 	;
-    } 	D3D12_VERSIONED_DEVICE_REMWPED_EXTENDED_DATA;
+    } 	D3D12_VERSIONED_DEVICE_REMOVED_EXTENDED_DATA;
 
 
 
 extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0037_v0_0_c_ifspec;
 extern RPC_IF_HANDLE __MIDL_itf_d3d12_0000_0037_v0_0_s_ifspec;
 
-#ifndef __ID3D12DeviceRemwpedExtendedDataSettings_INTERFACE_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedDataSettings_INTERFACE_DEFINED__
+#ifndef __ID3D12DeviceRemovedExtendedDataSettings_INTERFACE_DEFINED__
+#define __ID3D12DeviceRemovedExtendedDataSettings_INTERFACE_DEFINED__
 
-/* interface ID3D12DeviceRemwpedExtendedDataSettings */
+/* interface ID3D12DeviceRemovedExtendedDataSettings */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings;
+EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedDataSettings;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("82BC481C-6B9B-4030-AEDB-7EE3D1DF1E63")
-    ID3D12DeviceRemwpedExtendedDataSettings : public IUnknown
+    ID3D12DeviceRemovedExtendedDataSettings : public IUnknown
     {
     public:
         virtual void STDMETHODCALLTYPE SetAutoBreadcrumbsEnablement( 
@@ -15881,45 +15881,45 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12DeviceRemwpedExtendedDataSettingsVtbl
+    typedef struct ID3D12DeviceRemovedExtendedDataSettingsVtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRemwpedExtendedDataSettings * This,
+            ID3D12DeviceRemovedExtendedDataSettings * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRemwpedExtendedDataSettings * This);
+            ID3D12DeviceRemovedExtendedDataSettings * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRemwpedExtendedDataSettings * This);
+            ID3D12DeviceRemovedExtendedDataSettings * This);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetAutoBreadcrumbsEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetAutoBreadcrumbsEnablement)
         void ( STDMETHODCALLTYPE *SetAutoBreadcrumbsEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings * This,
+            ID3D12DeviceRemovedExtendedDataSettings * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetPageFaultEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetPageFaultEnablement)
         void ( STDMETHODCALLTYPE *SetPageFaultEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings * This,
+            ID3D12DeviceRemovedExtendedDataSettings * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetWatsonDumpEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetWatsonDumpEnablement)
         void ( STDMETHODCALLTYPE *SetWatsonDumpEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings * This,
+            ID3D12DeviceRemovedExtendedDataSettings * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
         END_INTERFACE
-    } ID3D12DeviceRemwpedExtendedDataSettingsVtbl;
+    } ID3D12DeviceRemovedExtendedDataSettingsVtbl;
 
-    interface ID3D12DeviceRemwpedExtendedDataSettings
+    interface ID3D12DeviceRemovedExtendedDataSettings
     {
-        CONST_VTBL struct ID3D12DeviceRemwpedExtendedDataSettingsVtbl *lpVtbl;
+        CONST_VTBL struct ID3D12DeviceRemovedExtendedDataSettingsVtbl *lpVtbl;
     };
 
     
@@ -15927,23 +15927,23 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings;
 #ifdef COBJMACROS
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings_Release(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings_SetAutoBreadcrumbsEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_SetAutoBreadcrumbsEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetAutoBreadcrumbsEnablement(This,Enablement) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings_SetPageFaultEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_SetPageFaultEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetPageFaultEnablement(This,Enablement) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings_SetWatsonDumpEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_SetWatsonDumpEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetWatsonDumpEnablement(This,Enablement) ) 
 
 #endif /* COBJMACROS */
@@ -15954,22 +15954,22 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings;
 
 
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedDataSettings_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedDataSettings_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedDataSettings1_INTERFACE_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedDataSettings1_INTERFACE_DEFINED__
+#ifndef __ID3D12DeviceRemovedExtendedDataSettings1_INTERFACE_DEFINED__
+#define __ID3D12DeviceRemovedExtendedDataSettings1_INTERFACE_DEFINED__
 
-/* interface ID3D12DeviceRemwpedExtendedDataSettings1 */
+/* interface ID3D12DeviceRemovedExtendedDataSettings1 */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings1;
+EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedDataSettings1;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("DBD5AE51-3317-4F0A-ADF9-1D7CEDCAAE0B")
-    ID3D12DeviceRemwpedExtendedDataSettings1 : public ID3D12DeviceRemwpedExtendedDataSettings
+    ID3D12DeviceRemovedExtendedDataSettings1 : public ID3D12DeviceRemovedExtendedDataSettings
     {
     public:
         virtual void STDMETHODCALLTYPE SetBreadcrumbContextEnablement( 
@@ -15980,50 +15980,50 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings1;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12DeviceRemwpedExtendedDataSettings1Vtbl
+    typedef struct ID3D12DeviceRemovedExtendedDataSettings1Vtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This,
+            ID3D12DeviceRemovedExtendedDataSettings1 * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This);
+            ID3D12DeviceRemovedExtendedDataSettings1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This);
+            ID3D12DeviceRemovedExtendedDataSettings1 * This);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetAutoBreadcrumbsEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetAutoBreadcrumbsEnablement)
         void ( STDMETHODCALLTYPE *SetAutoBreadcrumbsEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This,
+            ID3D12DeviceRemovedExtendedDataSettings1 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetPageFaultEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetPageFaultEnablement)
         void ( STDMETHODCALLTYPE *SetPageFaultEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This,
+            ID3D12DeviceRemovedExtendedDataSettings1 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetWatsonDumpEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetWatsonDumpEnablement)
         void ( STDMETHODCALLTYPE *SetWatsonDumpEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This,
+            ID3D12DeviceRemovedExtendedDataSettings1 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings1, SetBreadcrumbContextEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings1, SetBreadcrumbContextEnablement)
         void ( STDMETHODCALLTYPE *SetBreadcrumbContextEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings1 * This,
+            ID3D12DeviceRemovedExtendedDataSettings1 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
         END_INTERFACE
-    } ID3D12DeviceRemwpedExtendedDataSettings1Vtbl;
+    } ID3D12DeviceRemovedExtendedDataSettings1Vtbl;
 
-    interface ID3D12DeviceRemwpedExtendedDataSettings1
+    interface ID3D12DeviceRemovedExtendedDataSettings1
     {
-        CONST_VTBL struct ID3D12DeviceRemwpedExtendedDataSettings1Vtbl *lpVtbl;
+        CONST_VTBL struct ID3D12DeviceRemovedExtendedDataSettings1Vtbl *lpVtbl;
     };
 
     
@@ -16031,27 +16031,27 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings1;
 #ifdef COBJMACROS
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_Release(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetAutoBreadcrumbsEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetAutoBreadcrumbsEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetAutoBreadcrumbsEnablement(This,Enablement) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetPageFaultEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetPageFaultEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetPageFaultEnablement(This,Enablement) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetWatsonDumpEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetWatsonDumpEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetWatsonDumpEnablement(This,Enablement) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetBreadcrumbContextEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetBreadcrumbContextEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetBreadcrumbContextEnablement(This,Enablement) ) 
 
 #endif /* COBJMACROS */
@@ -16062,22 +16062,22 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings1;
 
 
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedDataSettings1_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedDataSettings1_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedDataSettings2_INTERFACE_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedDataSettings2_INTERFACE_DEFINED__
+#ifndef __ID3D12DeviceRemovedExtendedDataSettings2_INTERFACE_DEFINED__
+#define __ID3D12DeviceRemovedExtendedDataSettings2_INTERFACE_DEFINED__
 
-/* interface ID3D12DeviceRemwpedExtendedDataSettings2 */
+/* interface ID3D12DeviceRemovedExtendedDataSettings2 */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings2;
+EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedDataSettings2;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("61552388-01ab-4008-a436-83db189566ea")
-    ID3D12DeviceRemwpedExtendedDataSettings2 : public ID3D12DeviceRemwpedExtendedDataSettings1
+    ID3D12DeviceRemovedExtendedDataSettings2 : public ID3D12DeviceRemovedExtendedDataSettings1
     {
     public:
         virtual void STDMETHODCALLTYPE UseMarkersOnlyAutoBreadcrumbs( 
@@ -16088,55 +16088,55 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings2;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12DeviceRemwpedExtendedDataSettings2Vtbl
+    typedef struct ID3D12DeviceRemovedExtendedDataSettings2Vtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This,
+            ID3D12DeviceRemovedExtendedDataSettings2 * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This);
+            ID3D12DeviceRemovedExtendedDataSettings2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This);
+            ID3D12DeviceRemovedExtendedDataSettings2 * This);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetAutoBreadcrumbsEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetAutoBreadcrumbsEnablement)
         void ( STDMETHODCALLTYPE *SetAutoBreadcrumbsEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This,
+            ID3D12DeviceRemovedExtendedDataSettings2 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetPageFaultEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetPageFaultEnablement)
         void ( STDMETHODCALLTYPE *SetPageFaultEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This,
+            ID3D12DeviceRemovedExtendedDataSettings2 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings, SetWatsonDumpEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings, SetWatsonDumpEnablement)
         void ( STDMETHODCALLTYPE *SetWatsonDumpEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This,
+            ID3D12DeviceRemovedExtendedDataSettings2 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings1, SetBreadcrumbContextEnablement)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings1, SetBreadcrumbContextEnablement)
         void ( STDMETHODCALLTYPE *SetBreadcrumbContextEnablement )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This,
+            ID3D12DeviceRemovedExtendedDataSettings2 * This,
             D3D12_DRED_ENABLEMENT Enablement);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedDataSettings2, UseMarkersOnlyAutoBreadcrumbs)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedDataSettings2, UseMarkersOnlyAutoBreadcrumbs)
         void ( STDMETHODCALLTYPE *UseMarkersOnlyAutoBreadcrumbs )( 
-            ID3D12DeviceRemwpedExtendedDataSettings2 * This,
+            ID3D12DeviceRemovedExtendedDataSettings2 * This,
             BOOL MarkersOnly);
         
         END_INTERFACE
-    } ID3D12DeviceRemwpedExtendedDataSettings2Vtbl;
+    } ID3D12DeviceRemovedExtendedDataSettings2Vtbl;
 
-    interface ID3D12DeviceRemwpedExtendedDataSettings2
+    interface ID3D12DeviceRemovedExtendedDataSettings2
     {
-        CONST_VTBL struct ID3D12DeviceRemwpedExtendedDataSettings2Vtbl *lpVtbl;
+        CONST_VTBL struct ID3D12DeviceRemovedExtendedDataSettings2Vtbl *lpVtbl;
     };
 
     
@@ -16144,31 +16144,31 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings2;
 #ifdef COBJMACROS
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_Release(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetAutoBreadcrumbsEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetAutoBreadcrumbsEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetAutoBreadcrumbsEnablement(This,Enablement) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetPageFaultEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetPageFaultEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetPageFaultEnablement(This,Enablement) ) 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetWatsonDumpEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetWatsonDumpEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetWatsonDumpEnablement(This,Enablement) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetBreadcrumbContextEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetBreadcrumbContextEnablement(This,Enablement)	\
     ( (This)->lpVtbl -> SetBreadcrumbContextEnablement(This,Enablement) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_UseMarkersOnlyAutoBreadcrumbs(This,MarkersOnly)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_UseMarkersOnlyAutoBreadcrumbs(This,MarkersOnly)	\
     ( (This)->lpVtbl -> UseMarkersOnlyAutoBreadcrumbs(This,MarkersOnly) ) 
 
 #endif /* COBJMACROS */
@@ -16179,22 +16179,22 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedDataSettings2;
 
 
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedDataSettings2_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedDataSettings2_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedData_INTERFACE_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedData_INTERFACE_DEFINED__
+#ifndef __ID3D12DeviceRemovedExtendedData_INTERFACE_DEFINED__
+#define __ID3D12DeviceRemovedExtendedData_INTERFACE_DEFINED__
 
-/* interface ID3D12DeviceRemwpedExtendedData */
+/* interface ID3D12DeviceRemovedExtendedData */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData;
+EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedData;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("98931D33-5AE8-4791-AA3C-1A73A2934E71")
-    ID3D12DeviceRemwpedExtendedData : public IUnknown
+    ID3D12DeviceRemovedExtendedData : public IUnknown
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetAutoBreadcrumbsOutput( 
@@ -16208,40 +16208,40 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12DeviceRemwpedExtendedDataVtbl
+    typedef struct ID3D12DeviceRemovedExtendedDataVtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRemwpedExtendedData * This,
+            ID3D12DeviceRemovedExtendedData * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRemwpedExtendedData * This);
+            ID3D12DeviceRemovedExtendedData * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRemwpedExtendedData * This);
+            ID3D12DeviceRemovedExtendedData * This);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData, GetAutoBreadcrumbsOutput)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData, GetAutoBreadcrumbsOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAutoBreadcrumbsOutput )( 
-            ID3D12DeviceRemwpedExtendedData * This,
+            ID3D12DeviceRemovedExtendedData * This,
             _Out_  D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData, GetPageFaultAllocationOutput)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData, GetPageFaultAllocationOutput)
         HRESULT ( STDMETHODCALLTYPE *GetPageFaultAllocationOutput )( 
-            ID3D12DeviceRemwpedExtendedData * This,
+            ID3D12DeviceRemovedExtendedData * This,
             _Out_  D3D12_DRED_PAGE_FAULT_OUTPUT *pOutput);
         
         END_INTERFACE
-    } ID3D12DeviceRemwpedExtendedDataVtbl;
+    } ID3D12DeviceRemovedExtendedDataVtbl;
 
-    interface ID3D12DeviceRemwpedExtendedData
+    interface ID3D12DeviceRemovedExtendedData
     {
-        CONST_VTBL struct ID3D12DeviceRemwpedExtendedDataVtbl *lpVtbl;
+        CONST_VTBL struct ID3D12DeviceRemovedExtendedDataVtbl *lpVtbl;
     };
 
     
@@ -16249,20 +16249,20 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData;
 #ifdef COBJMACROS
 
 
-#define ID3D12DeviceRemwpedExtendedData_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedData_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12DeviceRemwpedExtendedData_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedData_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12DeviceRemwpedExtendedData_Release(This)	\
+#define ID3D12DeviceRemovedExtendedData_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedData_GetAutoBreadcrumbsOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData_GetAutoBreadcrumbsOutput(This,pOutput)	\
     ( (This)->lpVtbl -> GetAutoBreadcrumbsOutput(This,pOutput) ) 
 
-#define ID3D12DeviceRemwpedExtendedData_GetPageFaultAllocationOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData_GetPageFaultAllocationOutput(This,pOutput)	\
     ( (This)->lpVtbl -> GetPageFaultAllocationOutput(This,pOutput) ) 
 
 #endif /* COBJMACROS */
@@ -16273,22 +16273,22 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData;
 
 
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedData_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedData_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedData1_INTERFACE_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedData1_INTERFACE_DEFINED__
+#ifndef __ID3D12DeviceRemovedExtendedData1_INTERFACE_DEFINED__
+#define __ID3D12DeviceRemovedExtendedData1_INTERFACE_DEFINED__
 
-/* interface ID3D12DeviceRemwpedExtendedData1 */
+/* interface ID3D12DeviceRemovedExtendedData1 */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData1;
+EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedData1;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("9727A022-CF1D-4DDA-9EBA-EFFA653FC506")
-    ID3D12DeviceRemwpedExtendedData1 : public ID3D12DeviceRemwpedExtendedData
+    ID3D12DeviceRemovedExtendedData1 : public ID3D12DeviceRemovedExtendedData
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetAutoBreadcrumbsOutput1( 
@@ -16302,50 +16302,50 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData1;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12DeviceRemwpedExtendedData1Vtbl
+    typedef struct ID3D12DeviceRemovedExtendedData1Vtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRemwpedExtendedData1 * This,
+            ID3D12DeviceRemovedExtendedData1 * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRemwpedExtendedData1 * This);
+            ID3D12DeviceRemovedExtendedData1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRemwpedExtendedData1 * This);
+            ID3D12DeviceRemovedExtendedData1 * This);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData, GetAutoBreadcrumbsOutput)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData, GetAutoBreadcrumbsOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAutoBreadcrumbsOutput )( 
-            ID3D12DeviceRemwpedExtendedData1 * This,
+            ID3D12DeviceRemovedExtendedData1 * This,
             _Out_  D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData, GetPageFaultAllocationOutput)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData, GetPageFaultAllocationOutput)
         HRESULT ( STDMETHODCALLTYPE *GetPageFaultAllocationOutput )( 
-            ID3D12DeviceRemwpedExtendedData1 * This,
+            ID3D12DeviceRemovedExtendedData1 * This,
             _Out_  D3D12_DRED_PAGE_FAULT_OUTPUT *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData1, GetAutoBreadcrumbsOutput1)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData1, GetAutoBreadcrumbsOutput1)
         HRESULT ( STDMETHODCALLTYPE *GetAutoBreadcrumbsOutput1 )( 
-            ID3D12DeviceRemwpedExtendedData1 * This,
+            ID3D12DeviceRemovedExtendedData1 * This,
             _Out_  D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT1 *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData1, GetPageFaultAllocationOutput1)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData1, GetPageFaultAllocationOutput1)
         HRESULT ( STDMETHODCALLTYPE *GetPageFaultAllocationOutput1 )( 
-            ID3D12DeviceRemwpedExtendedData1 * This,
+            ID3D12DeviceRemovedExtendedData1 * This,
             _Out_  D3D12_DRED_PAGE_FAULT_OUTPUT1 *pOutput);
         
         END_INTERFACE
-    } ID3D12DeviceRemwpedExtendedData1Vtbl;
+    } ID3D12DeviceRemovedExtendedData1Vtbl;
 
-    interface ID3D12DeviceRemwpedExtendedData1
+    interface ID3D12DeviceRemovedExtendedData1
     {
-        CONST_VTBL struct ID3D12DeviceRemwpedExtendedData1Vtbl *lpVtbl;
+        CONST_VTBL struct ID3D12DeviceRemovedExtendedData1Vtbl *lpVtbl;
     };
 
     
@@ -16353,27 +16353,27 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData1;
 #ifdef COBJMACROS
 
 
-#define ID3D12DeviceRemwpedExtendedData1_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedData1_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12DeviceRemwpedExtendedData1_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedData1_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12DeviceRemwpedExtendedData1_Release(This)	\
+#define ID3D12DeviceRemovedExtendedData1_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedData1_GetAutoBreadcrumbsOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetAutoBreadcrumbsOutput(This,pOutput)	\
     ( (This)->lpVtbl -> GetAutoBreadcrumbsOutput(This,pOutput) ) 
 
-#define ID3D12DeviceRemwpedExtendedData1_GetPageFaultAllocationOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetPageFaultAllocationOutput(This,pOutput)	\
     ( (This)->lpVtbl -> GetPageFaultAllocationOutput(This,pOutput) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedData1_GetAutoBreadcrumbsOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetAutoBreadcrumbsOutput1(This,pOutput)	\
     ( (This)->lpVtbl -> GetAutoBreadcrumbsOutput1(This,pOutput) ) 
 
-#define ID3D12DeviceRemwpedExtendedData1_GetPageFaultAllocationOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetPageFaultAllocationOutput1(This,pOutput)	\
     ( (This)->lpVtbl -> GetPageFaultAllocationOutput1(This,pOutput) ) 
 
 #endif /* COBJMACROS */
@@ -16384,22 +16384,22 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData1;
 
 
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedData1_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedData1_INTERFACE_DEFINED__ */
 
 
-#ifndef __ID3D12DeviceRemwpedExtendedData2_INTERFACE_DEFINED__
-#define __ID3D12DeviceRemwpedExtendedData2_INTERFACE_DEFINED__
+#ifndef __ID3D12DeviceRemovedExtendedData2_INTERFACE_DEFINED__
+#define __ID3D12DeviceRemovedExtendedData2_INTERFACE_DEFINED__
 
-/* interface ID3D12DeviceRemwpedExtendedData2 */
+/* interface ID3D12DeviceRemovedExtendedData2 */
 /* [unique][local][object][uuid] */ 
 
 
-EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData2;
+EXTERN_C const IID IID_ID3D12DeviceRemovedExtendedData2;
 
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("67FC5816-E4CA-4915-BF18-42541272DA54")
-    ID3D12DeviceRemwpedExtendedData2 : public ID3D12DeviceRemwpedExtendedData1
+    ID3D12DeviceRemovedExtendedData2 : public ID3D12DeviceRemovedExtendedData1
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPageFaultAllocationOutput2( 
@@ -16412,59 +16412,59 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData2;
     
 #else 	/* C style interface */
 
-    typedef struct ID3D12DeviceRemwpedExtendedData2Vtbl
+    typedef struct ID3D12DeviceRemovedExtendedData2Vtbl
     {
         BEGIN_INTERFACE
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D12DeviceRemwpedExtendedData2 * This,
+            ID3D12DeviceRemovedExtendedData2 * This,
             REFIID riid,
             _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D12DeviceRemwpedExtendedData2 * This);
+            ID3D12DeviceRemovedExtendedData2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D12DeviceRemwpedExtendedData2 * This);
+            ID3D12DeviceRemovedExtendedData2 * This);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData, GetAutoBreadcrumbsOutput)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData, GetAutoBreadcrumbsOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAutoBreadcrumbsOutput )( 
-            ID3D12DeviceRemwpedExtendedData2 * This,
+            ID3D12DeviceRemovedExtendedData2 * This,
             _Out_  D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData, GetPageFaultAllocationOutput)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData, GetPageFaultAllocationOutput)
         HRESULT ( STDMETHODCALLTYPE *GetPageFaultAllocationOutput )( 
-            ID3D12DeviceRemwpedExtendedData2 * This,
+            ID3D12DeviceRemovedExtendedData2 * This,
             _Out_  D3D12_DRED_PAGE_FAULT_OUTPUT *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData1, GetAutoBreadcrumbsOutput1)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData1, GetAutoBreadcrumbsOutput1)
         HRESULT ( STDMETHODCALLTYPE *GetAutoBreadcrumbsOutput1 )( 
-            ID3D12DeviceRemwpedExtendedData2 * This,
+            ID3D12DeviceRemovedExtendedData2 * This,
             _Out_  D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT1 *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData1, GetPageFaultAllocationOutput1)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData1, GetPageFaultAllocationOutput1)
         HRESULT ( STDMETHODCALLTYPE *GetPageFaultAllocationOutput1 )( 
-            ID3D12DeviceRemwpedExtendedData2 * This,
+            ID3D12DeviceRemovedExtendedData2 * This,
             _Out_  D3D12_DRED_PAGE_FAULT_OUTPUT1 *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData2, GetPageFaultAllocationOutput2)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData2, GetPageFaultAllocationOutput2)
         HRESULT ( STDMETHODCALLTYPE *GetPageFaultAllocationOutput2 )( 
-            ID3D12DeviceRemwpedExtendedData2 * This,
+            ID3D12DeviceRemovedExtendedData2 * This,
             _Out_  D3D12_DRED_PAGE_FAULT_OUTPUT2 *pOutput);
         
-        DECLSPEC_XFGVIRT(ID3D12DeviceRemwpedExtendedData2, GetDeviceState)
+        DECLSPEC_XFGVIRT(ID3D12DeviceRemovedExtendedData2, GetDeviceState)
         D3D12_DRED_DEVICE_STATE ( STDMETHODCALLTYPE *GetDeviceState )( 
-            ID3D12DeviceRemwpedExtendedData2 * This);
+            ID3D12DeviceRemovedExtendedData2 * This);
         
         END_INTERFACE
-    } ID3D12DeviceRemwpedExtendedData2Vtbl;
+    } ID3D12DeviceRemovedExtendedData2Vtbl;
 
-    interface ID3D12DeviceRemwpedExtendedData2
+    interface ID3D12DeviceRemovedExtendedData2
     {
-        CONST_VTBL struct ID3D12DeviceRemwpedExtendedData2Vtbl *lpVtbl;
+        CONST_VTBL struct ID3D12DeviceRemovedExtendedData2Vtbl *lpVtbl;
     };
 
     
@@ -16472,34 +16472,34 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData2;
 #ifdef COBJMACROS
 
 
-#define ID3D12DeviceRemwpedExtendedData2_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedData2_QueryInterface(This,riid,ppvObject)	\
     ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
 
-#define ID3D12DeviceRemwpedExtendedData2_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedData2_AddRef(This)	\
     ( (This)->lpVtbl -> AddRef(This) ) 
 
-#define ID3D12DeviceRemwpedExtendedData2_Release(This)	\
+#define ID3D12DeviceRemovedExtendedData2_Release(This)	\
     ( (This)->lpVtbl -> Release(This) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedData2_GetAutoBreadcrumbsOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetAutoBreadcrumbsOutput(This,pOutput)	\
     ( (This)->lpVtbl -> GetAutoBreadcrumbsOutput(This,pOutput) ) 
 
-#define ID3D12DeviceRemwpedExtendedData2_GetPageFaultAllocationOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetPageFaultAllocationOutput(This,pOutput)	\
     ( (This)->lpVtbl -> GetPageFaultAllocationOutput(This,pOutput) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedData2_GetAutoBreadcrumbsOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetAutoBreadcrumbsOutput1(This,pOutput)	\
     ( (This)->lpVtbl -> GetAutoBreadcrumbsOutput1(This,pOutput) ) 
 
-#define ID3D12DeviceRemwpedExtendedData2_GetPageFaultAllocationOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetPageFaultAllocationOutput1(This,pOutput)	\
     ( (This)->lpVtbl -> GetPageFaultAllocationOutput1(This,pOutput) ) 
 
 
-#define ID3D12DeviceRemwpedExtendedData2_GetPageFaultAllocationOutput2(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetPageFaultAllocationOutput2(This,pOutput)	\
     ( (This)->lpVtbl -> GetPageFaultAllocationOutput2(This,pOutput) ) 
 
-#define ID3D12DeviceRemwpedExtendedData2_GetDeviceState(This)	\
+#define ID3D12DeviceRemovedExtendedData2_GetDeviceState(This)	\
     ( (This)->lpVtbl -> GetDeviceState(This) ) 
 
 #endif /* COBJMACROS */
@@ -16510,7 +16510,7 @@ EXTERN_C const IID IID_ID3D12DeviceRemwpedExtendedData2;
 
 
 
-#endif 	/* __ID3D12DeviceRemwpedExtendedData2_INTERFACE_DEFINED__ */
+#endif 	/* __ID3D12DeviceRemovedExtendedData2_INTERFACE_DEFINED__ */
 
 
 /* interface __MIDL_itf_d3d12_0000_0043 */
@@ -16854,8 +16854,8 @@ EXTERN_C const IID IID_ID3D12Device6;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device6 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -17040,8 +17040,8 @@ EXTERN_C const IID IID_ID3D12Device6;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device6 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -17232,8 +17232,8 @@ EXTERN_C const IID IID_ID3D12Device6;
 #define ID3D12Device6_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device6_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device6_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device6_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -17310,8 +17310,8 @@ EXTERN_C const IID IID_ID3D12Device6;
 #define ID3D12Device6_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device6_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device6_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device6_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -17880,8 +17880,8 @@ EXTERN_C const IID IID_ID3D12Device7;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device7 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -18066,8 +18066,8 @@ EXTERN_C const IID IID_ID3D12Device7;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device7 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -18273,8 +18273,8 @@ EXTERN_C const IID IID_ID3D12Device7;
 #define ID3D12Device7_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device7_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device7_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device7_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -18351,8 +18351,8 @@ EXTERN_C const IID IID_ID3D12Device7;
 #define ID3D12Device7_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device7_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device7_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device7_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -18752,8 +18752,8 @@ EXTERN_C const IID IID_ID3D12Device8;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device8 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -18938,8 +18938,8 @@ EXTERN_C const IID IID_ID3D12Device8;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device8 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -19207,8 +19207,8 @@ EXTERN_C const IID IID_ID3D12Device8;
 #define ID3D12Device8_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device8_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device8_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device8_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -19285,8 +19285,8 @@ EXTERN_C const IID IID_ID3D12Device8;
 #define ID3D12Device8_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device8_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device8_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device8_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -22647,8 +22647,8 @@ EXTERN_C const IID IID_ID3D12Device9;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device9 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -22833,8 +22833,8 @@ EXTERN_C const IID IID_ID3D12Device9;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device9 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -23123,8 +23123,8 @@ EXTERN_C const IID IID_ID3D12Device9;
 #define ID3D12Device9_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device9_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device9_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device9_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -23201,8 +23201,8 @@ EXTERN_C const IID IID_ID3D12Device9;
 #define ID3D12Device9_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device9_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device9_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device9_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -23617,8 +23617,8 @@ EXTERN_C const IID IID_ID3D12Device10;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device10 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -23803,8 +23803,8 @@ EXTERN_C const IID IID_ID3D12Device10;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device10 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -24132,8 +24132,8 @@ EXTERN_C const IID IID_ID3D12Device10;
 #define ID3D12Device10_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device10_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device10_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device10_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -24210,8 +24210,8 @@ EXTERN_C const IID IID_ID3D12Device10;
 #define ID3D12Device10_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device10_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device10_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device10_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -24607,8 +24607,8 @@ EXTERN_C const IID IID_ID3D12Device11;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device11 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -24793,8 +24793,8 @@ EXTERN_C const IID IID_ID3D12Device11;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device11 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -25128,8 +25128,8 @@ EXTERN_C const IID IID_ID3D12Device11;
 #define ID3D12Device11_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device11_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device11_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device11_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -25206,8 +25206,8 @@ EXTERN_C const IID IID_ID3D12Device11;
 #define ID3D12Device11_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device11_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device11_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device11_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -25622,8 +25622,8 @@ EXTERN_C const IID IID_ID3D12Device12;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device12 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -25808,8 +25808,8 @@ EXTERN_C const IID IID_ID3D12Device12;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device12 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -26167,8 +26167,8 @@ EXTERN_C const IID IID_ID3D12Device12;
 #define ID3D12Device12_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device12_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device12_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device12_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -26245,8 +26245,8 @@ EXTERN_C const IID IID_ID3D12Device12;
 #define ID3D12Device12_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device12_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device12_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device12_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -26657,8 +26657,8 @@ EXTERN_C const IID IID_ID3D12Device13;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -26843,8 +26843,8 @@ EXTERN_C const IID IID_ID3D12Device13;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device13 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -27210,8 +27210,8 @@ EXTERN_C const IID IID_ID3D12Device13;
 #define ID3D12Device13_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device13_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device13_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device13_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -27288,8 +27288,8 @@ EXTERN_C const IID IID_ID3D12Device13;
 #define ID3D12Device13_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device13_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device13_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device13_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -27706,8 +27706,8 @@ EXTERN_C const IID IID_ID3D12Device14;
             REFIID riid,
             _COM_Outptr_  void **ppFence);
         
-        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemwpedReason)
-        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemwpedReason )( 
+        DECLSPEC_XFGVIRT(ID3D12Device, GetDeviceRemovedReason)
+        HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
             ID3D12Device14 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device, GetCopyableFootprints)
@@ -27892,8 +27892,8 @@ EXTERN_C const IID IID_ID3D12Device14;
             REFIID riid,
             _COM_Outptr_  void **ppvTracker);
         
-        DECLSPEC_XFGVIRT(ID3D12Device5, RemwpeDevice)
-        void ( STDMETHODCALLTYPE *RemwpeDevice )( 
+        DECLSPEC_XFGVIRT(ID3D12Device5, RemoveDevice)
+        void ( STDMETHODCALLTYPE *RemoveDevice )( 
             ID3D12Device14 * This);
         
         DECLSPEC_XFGVIRT(ID3D12Device5, EnumerateMetaCommands)
@@ -28269,8 +28269,8 @@ EXTERN_C const IID IID_ID3D12Device14;
 #define ID3D12Device14_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->lpVtbl -> CreateFence(This,InitialValue,Flags,riid,ppFence) ) 
 
-#define ID3D12Device14_GetDeviceRemwpedReason(This)	\
-    ( (This)->lpVtbl -> GetDeviceRemwpedReason(This) ) 
+#define ID3D12Device14_GetDeviceRemovedReason(This)	\
+    ( (This)->lpVtbl -> GetDeviceRemovedReason(This) ) 
 
 #define ID3D12Device14_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->lpVtbl -> GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
@@ -28347,8 +28347,8 @@ EXTERN_C const IID IID_ID3D12Device14;
 #define ID3D12Device14_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->lpVtbl -> CreateLifetimeTracker(This,pOwner,riid,ppvTracker) ) 
 
-#define ID3D12Device14_RemwpeDevice(This)	\
-    ( (This)->lpVtbl -> RemwpeDevice(This) ) 
+#define ID3D12Device14_RemoveDevice(This)	\
+    ( (This)->lpVtbl -> RemoveDevice(This) ) 
 
 #define ID3D12Device14_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->lpVtbl -> EnumerateMetaCommands(This,pNumMetaCommands,pDescs) ) 
@@ -28671,7 +28671,7 @@ typedef struct D3D12_MEMCPY_DEST
 //
 // pAdapter
 //      If NULL, D3D12CreateDevice will choose the primary adapter.
-//      If non-NULL, D3D12CreateDevice will use the prwpided adapter.
+//      If non-NULL, D3D12CreateDevice will use the provided adapter.
 // MinimumFeatureLevel
 //      The minimum feature level required for successful device creation.
 // riid
@@ -28712,11 +28712,11 @@ HRESULT WINAPI D3D12GetDebugInterface( _In_ REFIID riid, _COM_Outptr_opt_ void**
 // Some features might use an interface IID as the GUID.  For these, once the feature is enabled via
 // D3D12EnableExperimentalFeatures, D3D12GetDebugInterface can then be called with the IID to retrieve the interface
 // for manipulating the feature.  This allows for control that might not cleanly be expressed by just 
-// the configuration struct that D3D12EnableExperimentalFeatures prwpides.
+// the configuration struct that D3D12EnableExperimentalFeatures provides.
 //
 // If this method is called and a change to existing feature enablement is made, 
-// all current D3D12 devices are set to DEVICE_REMWPED state, since under the cwpers there is really only one
-// singleton device for a process.  Remwping the devices when configuration changes prevents
+// all current D3D12 devices are set to DEVICE_REMOVED state, since under the covers there is really only one
+// singleton device for a process.  Removing the devices when configuration changes prevents
 // mismatched expectations of how a device is supposed to work after it has been created from the app's point of view.
 //
 // The call returns E_NOINTERFACE if an unrecognized feature is passed in or Windows Developer mode is not on.
@@ -28769,7 +28769,7 @@ static const UUID D3D12TiledResourceTier4 = { /* c9c4725f-a81a-4f56-8c5b-c51039d
 
 DEFINE_GUID(CLSID_D3D12Debug,                        0xf2352aeb, 0xdd84, 0x49fe, 0xb9, 0x7b, 0xa9, 0xdc, 0xfd, 0xcc, 0x1b, 0x4f);
 DEFINE_GUID(CLSID_D3D12Tools,                        0xe38216b1, 0x3c8c, 0x4833, 0xaa, 0x09, 0x0a, 0x06, 0xb6, 0x5d, 0x96, 0xc8);
-DEFINE_GUID(CLSID_D3D12DeviceRemwpedExtendedData,    0x4a75bbc4, 0x9ff4, 0x4ad8, 0x9f, 0x18, 0xab, 0xae, 0x84, 0xdc, 0x5f, 0xf2);
+DEFINE_GUID(CLSID_D3D12DeviceRemovedExtendedData,    0x4a75bbc4, 0x9ff4, 0x4ad8, 0x9f, 0x18, 0xab, 0xae, 0x84, 0xdc, 0x5f, 0xf2);
 DEFINE_GUID(CLSID_D3D12SDKConfiguration,             0x7cda6aca, 0xa03e, 0x49c8, 0x94, 0x58, 0x03, 0x34, 0xd2, 0x0e, 0x07, 0xce);
 DEFINE_GUID(CLSID_D3D12DeviceFactory,                0x114863bf, 0xc386, 0x4aee, 0xb3, 0x9d, 0x8f, 0x0b, 0xbb, 0x06, 0x29, 0x55);
 
@@ -29504,7 +29504,7 @@ typedef
 enum D3D12_SHADING_RATE_COMBINER
     {
         D3D12_SHADING_RATE_COMBINER_PASSTHROUGH	= 0,
-        D3D12_SHADING_RATE_COMBINER_WPERRIDE	= 1,
+        D3D12_SHADING_RATE_COMBINER_OVERRIDE	= 1,
         D3D12_SHADING_RATE_COMBINER_MIN	= 2,
         D3D12_SHADING_RATE_COMBINER_MAX	= 3,
         D3D12_SHADING_RATE_COMBINER_SUM	= 4
@@ -34894,12 +34894,12 @@ DEFINE_GUID(IID_ID3D12StateObjectProperties,0xde5fa827,0x9bf9,0x4f26,0x89,0xff,0
 DEFINE_GUID(IID_ID3D12StateObjectProperties1,0x460caac7,0x1d24,0x446a,0xa1,0x84,0xca,0x67,0xdb,0x49,0x41,0x38);
 DEFINE_GUID(IID_ID3D12WorkGraphProperties,0x065acf71,0xf863,0x4b89,0x82,0xf4,0x02,0xe4,0xd5,0x88,0x67,0x57);
 DEFINE_GUID(IID_ID3D12Device5,0x8b4f173b,0x2fea,0x4b80,0x8f,0x58,0x43,0x07,0x19,0x1a,0xb9,0x5d);
-DEFINE_GUID(IID_ID3D12DeviceRemwpedExtendedDataSettings,0x82BC481C,0x6B9B,0x4030,0xAE,0xDB,0x7E,0xE3,0xD1,0xDF,0x1E,0x63);
-DEFINE_GUID(IID_ID3D12DeviceRemwpedExtendedDataSettings1,0xDBD5AE51,0x3317,0x4F0A,0xAD,0xF9,0x1D,0x7C,0xED,0xCA,0xAE,0x0B);
-DEFINE_GUID(IID_ID3D12DeviceRemwpedExtendedDataSettings2,0x61552388,0x01ab,0x4008,0xa4,0x36,0x83,0xdb,0x18,0x95,0x66,0xea);
-DEFINE_GUID(IID_ID3D12DeviceRemwpedExtendedData,0x98931D33,0x5AE8,0x4791,0xAA,0x3C,0x1A,0x73,0xA2,0x93,0x4E,0x71);
-DEFINE_GUID(IID_ID3D12DeviceRemwpedExtendedData1,0x9727A022,0xCF1D,0x4DDA,0x9E,0xBA,0xEF,0xFA,0x65,0x3F,0xC5,0x06);
-DEFINE_GUID(IID_ID3D12DeviceRemwpedExtendedData2,0x67FC5816,0xE4CA,0x4915,0xBF,0x18,0x42,0x54,0x12,0x72,0xDA,0x54);
+DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedDataSettings,0x82BC481C,0x6B9B,0x4030,0xAE,0xDB,0x7E,0xE3,0xD1,0xDF,0x1E,0x63);
+DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedDataSettings1,0xDBD5AE51,0x3317,0x4F0A,0xAD,0xF9,0x1D,0x7C,0xED,0xCA,0xAE,0x0B);
+DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedDataSettings2,0x61552388,0x01ab,0x4008,0xa4,0x36,0x83,0xdb,0x18,0x95,0x66,0xea);
+DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedData,0x98931D33,0x5AE8,0x4791,0xAA,0x3C,0x1A,0x73,0xA2,0x93,0x4E,0x71);
+DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedData1,0x9727A022,0xCF1D,0x4DDA,0x9E,0xBA,0xEF,0xFA,0x65,0x3F,0xC5,0x06);
+DEFINE_GUID(IID_ID3D12DeviceRemovedExtendedData2,0x67FC5816,0xE4CA,0x4915,0xBF,0x18,0x42,0x54,0x12,0x72,0xDA,0x54);
 DEFINE_GUID(IID_ID3D12Device6,0xc70b221b,0x40e4,0x4a17,0x89,0xaf,0x02,0x5a,0x07,0x27,0xa6,0xdc);
 DEFINE_GUID(IID_ID3D12ProtectedResourceSession1,0xD6F12DD6,0x76FB,0x406E,0x89,0x61,0x42,0x96,0xEE,0xFC,0x04,0x09);
 DEFINE_GUID(IID_ID3D12Device7,0x5c014b53,0x68a1,0x4b9b,0x8b,0xd1,0xdd,0x60,0x46,0xb9,0x35,0x8b);

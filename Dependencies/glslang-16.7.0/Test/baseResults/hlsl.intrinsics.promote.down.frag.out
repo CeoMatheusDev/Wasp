@@ -6,7 +6,7 @@ gl_FragCoord origin is upper left
 0:15    Function Parameters: 
 0:?     Sequence
 0:16      Sequence
-0:16        mwpe second child to first child ( temp uint)
+0:16        move second child to first child ( temp uint)
 0:16          'r00' ( temp uint)
 0:16          bitCount ( temp uint)
 0:16            Convert float to uint ( temp uint)
@@ -15,7 +15,7 @@ gl_FragCoord origin is upper left
 0:16                Constant:
 0:16                  2 (const uint)
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 2-component vector of uint)
+0:17        move second child to first child ( temp 2-component vector of uint)
 0:17          'r01' ( temp 2-component vector of uint)
 0:17          bitFieldReverse ( temp 2-component vector of uint)
 0:17            Convert float to uint ( temp 2-component vector of uint)
@@ -23,7 +23,7 @@ gl_FragCoord origin is upper left
 0:17                'anon@0' (layout( row_major std140) uniform block{ uniform int i,  uniform uint u,  uniform float f,  uniform bool b,  uniform 2-component vector of int i2,  uniform 2-component vector of uint u2,  uniform 2-component vector of float f2,  uniform 2-component vector of bool b2})
 0:17                Constant:
 0:17                  6 (const uint)
-0:20      mwpe second child to first child ( temp 4-component vector of float)
+0:20      move second child to first child ( temp 4-component vector of float)
 0:20        color: direct index for structure ( temp 4-component vector of float)
 0:20          'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:20          Constant:
@@ -39,7 +39,7 @@ gl_FragCoord origin is upper left
 0:15    Function Parameters: 
 0:?     Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp 4-component vector of float)
+0:15        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.color' (layout( location=0) out 4-component vector of float)
 0:15          color: direct index for structure ( temp 4-component vector of float)
 0:15            Function Call: @main( ( temp structure{ temp 4-component vector of float color})
@@ -60,7 +60,7 @@ gl_FragCoord origin is upper left
 0:15    Function Parameters: 
 0:?     Sequence
 0:16      Sequence
-0:16        mwpe second child to first child ( temp uint)
+0:16        move second child to first child ( temp uint)
 0:16          'r00' ( temp uint)
 0:16          bitCount ( temp uint)
 0:16            Convert float to uint ( temp uint)
@@ -69,7 +69,7 @@ gl_FragCoord origin is upper left
 0:16                Constant:
 0:16                  2 (const uint)
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 2-component vector of uint)
+0:17        move second child to first child ( temp 2-component vector of uint)
 0:17          'r01' ( temp 2-component vector of uint)
 0:17          bitFieldReverse ( temp 2-component vector of uint)
 0:17            Convert float to uint ( temp 2-component vector of uint)
@@ -77,7 +77,7 @@ gl_FragCoord origin is upper left
 0:17                'anon@0' (layout( row_major std140) uniform block{ uniform int i,  uniform uint u,  uniform float f,  uniform bool b,  uniform 2-component vector of int i2,  uniform 2-component vector of uint u2,  uniform 2-component vector of float f2,  uniform 2-component vector of bool b2})
 0:17                Constant:
 0:17                  6 (const uint)
-0:20      mwpe second child to first child ( temp 4-component vector of float)
+0:20      move second child to first child ( temp 4-component vector of float)
 0:20        color: direct index for structure ( temp 4-component vector of float)
 0:20          'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:20          Constant:
@@ -93,7 +93,7 @@ gl_FragCoord origin is upper left
 0:15    Function Parameters: 
 0:?     Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp 4-component vector of float)
+0:15        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.color' (layout( location=0) out 4-component vector of float)
 0:15          color: direct index for structure ( temp 4-component vector of float)
 0:15            Function Call: @main( ( temp structure{ temp 4-component vector of float color})

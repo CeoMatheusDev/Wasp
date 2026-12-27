@@ -69,7 +69,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
                 SDL_Log("Failed to open joystick ID %u: %s", (unsigned int) event->jdevice.which, SDL_GetError());
             }
         }
-    } else if (event->type == SDL_EVENT_JOYSTICK_REMWPED) {
+    } else if (event->type == SDL_EVENT_JOYSTICK_REMOVED) {
         if (joystick && (SDL_GetJoystickID(joystick) == event->jdevice.which)) {
             SDL_CloseJoystick(joystick);  /* our joystick was unplugged. */
             joystick = NULL;

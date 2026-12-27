@@ -10,14 +10,14 @@ Shader version: 460
 0:67          false (const bool)
 0:67        true case
 0:68        Sequence
-0:68          mwpe second child to first child ( temp highp 4-component vector of float)
+0:68          move second child to first child ( temp highp 4-component vector of float)
 0:68            'a0' (layout( location=40) smooth out highp 4-component vector of float)
 0:68            Constant:
 0:68              1.000000
 0:68              1.000000
 0:68              1.000000
 0:68              1.000000
-0:70      mwpe second child to first child ( temp highp 4-component vector of float)
+0:70      move second child to first child ( temp highp 4-component vector of float)
 0:70        a1: direct index for structure ( out highp 4-component vector of float)
 0:70          'anon@0' (layout( location=1) out block{ out highp 4-component vector of float a1})
 0:70          Constant:
@@ -27,7 +27,7 @@ Shader version: 460
 0:70          0.000000
 0:70          0.000000
 0:70          0.000000
-0:71      mwpe second child to first child ( temp highp 4-component vector of float)
+0:71      move second child to first child ( temp highp 4-component vector of float)
 0:71        a2: direct index for structure (layout( location=3) out highp 4-component vector of float)
 0:71          'anon@1' ( out block{layout( location=3) out highp 4-component vector of float a2, layout( location=2) out highp 4-component vector of float a3})
 0:71          Constant:
@@ -37,7 +37,7 @@ Shader version: 460
 0:71          0.000000
 0:71          0.000000
 0:71          0.000000
-0:72      mwpe second child to first child ( temp highp 4-component vector of float)
+0:72      move second child to first child ( temp highp 4-component vector of float)
 0:72        a3: direct index for structure (layout( location=2) out highp 4-component vector of float)
 0:72          'anon@1' ( out block{layout( location=3) out highp 4-component vector of float a2, layout( location=2) out highp 4-component vector of float a3})
 0:72          Constant:
@@ -47,7 +47,7 @@ Shader version: 460
 0:72          0.000000
 0:72          0.000000
 0:72          0.000000
-0:73      mwpe second child to first child ( temp highp 4-component vector of float)
+0:73      move second child to first child ( temp highp 4-component vector of float)
 0:73        direct index (layout( location=5) smooth temp highp 4-component vector of float)
 0:73          'a4' (layout( location=5) smooth out 3-element array of highp 4-component vector of float)
 0:73          Constant:
@@ -57,7 +57,7 @@ Shader version: 460
 0:73          0.000000
 0:73          0.000000
 0:73          0.000000
-0:74      mwpe second child to first child ( temp highp 4-component vector of float)
+0:74      move second child to first child ( temp highp 4-component vector of float)
 0:74        direct index (layout( location=5) smooth temp highp 4-component vector of float)
 0:74          'a4' (layout( location=5) smooth out 3-element array of highp 4-component vector of float)
 0:74          Constant:
@@ -67,7 +67,7 @@ Shader version: 460
 0:74          0.000000
 0:74          0.000000
 0:74          0.000000
-0:75      mwpe second child to first child ( temp highp 4-component vector of float)
+0:75      move second child to first child ( temp highp 4-component vector of float)
 0:75        direct index (layout( location=5) smooth temp highp 4-component vector of float)
 0:75          'a4' (layout( location=5) smooth out 3-element array of highp 4-component vector of float)
 0:75          Constant:
@@ -77,7 +77,7 @@ Shader version: 460
 0:75          0.000000
 0:75          0.000000
 0:75          0.000000
-0:76      mwpe second child to first child ( temp highp 4-component vector of float)
+0:76      move second child to first child ( temp highp 4-component vector of float)
 0:76        a5: direct index for structure (layout( location=4) out highp 4-component vector of float)
 0:76          'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
 0:76          Constant:
@@ -87,7 +87,7 @@ Shader version: 460
 0:76          0.000000
 0:76          0.000000
 0:76          0.000000
-0:77      mwpe second child to first child ( temp highp 4-component vector of float)
+0:77      move second child to first child ( temp highp 4-component vector of float)
 0:77        direct index (layout( location=8) temp highp 4-component vector of float)
 0:77          a6: direct index for structure (layout( location=8) out 2-element array of highp 4-component vector of float)
 0:77            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -100,7 +100,7 @@ Shader version: 460
 0:77          0.000000
 0:77          0.000000
 0:77          0.000000
-0:78      mwpe second child to first child ( temp highp 4-component vector of float)
+0:78      move second child to first child ( temp highp 4-component vector of float)
 0:78        direct index (layout( location=8) temp highp 4-component vector of float)
 0:78          a6: direct index for structure (layout( location=8) out 2-element array of highp 4-component vector of float)
 0:78            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -113,7 +113,7 @@ Shader version: 460
 0:78          0.000000
 0:78          0.000000
 0:78          0.000000
-0:79      mwpe second child to first child ( temp highp 4-component vector of float)
+0:79      move second child to first child ( temp highp 4-component vector of float)
 0:79        direct index (layout( location=10) temp highp 4-component vector of float)
 0:79          a7: direct index for structure (layout( location=10) out 2-element array of highp 4-component vector of float)
 0:79            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -126,7 +126,7 @@ Shader version: 460
 0:79          0.000000
 0:79          0.000000
 0:79          0.000000
-0:80      mwpe second child to first child ( temp highp 4-component vector of float)
+0:80      move second child to first child ( temp highp 4-component vector of float)
 0:80        direct index (layout( location=10) temp highp 4-component vector of float)
 0:80          a7: direct index for structure (layout( location=10) out 2-element array of highp 4-component vector of float)
 0:80            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -139,14 +139,14 @@ Shader version: 460
 0:80          0.000000
 0:80          0.000000
 0:80          0.000000
-0:81      mwpe second child to first child ( temp highp float)
+0:81      move second child to first child ( temp highp float)
 0:81        a8: direct index for structure (layout( location=12) out highp float)
 0:81          'anon@3' ( out block{layout( location=12) out highp float a8, layout( location=15) out 2-element array of highp 2-component vector of float a9, layout( location=17) out 2-element array of highp 4-component vector of float a10, layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b} a11})
 0:81          Constant:
 0:81            0 (const uint)
 0:81        Constant:
 0:81          0.000000
-0:82      mwpe second child to first child ( temp highp float)
+0:82      move second child to first child ( temp highp float)
 0:82        direct index ( temp highp float)
 0:82          direct index (layout( location=15) temp highp 2-component vector of float)
 0:82            a9: direct index for structure (layout( location=15) out 2-element array of highp 2-component vector of float)
@@ -159,7 +159,7 @@ Shader version: 460
 0:82            0 (const int)
 0:82        Constant:
 0:82          0.000000
-0:83      mwpe second child to first child ( temp highp float)
+0:83      move second child to first child ( temp highp float)
 0:83        direct index ( temp highp float)
 0:83          direct index (layout( location=15) temp highp 2-component vector of float)
 0:83            a9: direct index for structure (layout( location=15) out 2-element array of highp 2-component vector of float)
@@ -172,7 +172,7 @@ Shader version: 460
 0:83            1 (const int)
 0:83        Constant:
 0:83          0.000000
-0:84      mwpe second child to first child ( temp highp 4-component vector of float)
+0:84      move second child to first child ( temp highp 4-component vector of float)
 0:84        direct index (layout( location=17) temp highp 4-component vector of float)
 0:84          a10: direct index for structure (layout( location=17) out 2-element array of highp 4-component vector of float)
 0:84            'anon@3' ( out block{layout( location=12) out highp float a8, layout( location=15) out 2-element array of highp 2-component vector of float a9, layout( location=17) out 2-element array of highp 4-component vector of float a10, layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b} a11})
@@ -185,7 +185,7 @@ Shader version: 460
 0:84          0.000000
 0:84          0.000000
 0:84          0.000000
-0:85      mwpe second child to first child ( temp highp 4-component vector of float)
+0:85      move second child to first child ( temp highp 4-component vector of float)
 0:85        direct index (layout( location=17) temp highp 4-component vector of float)
 0:85          a10: direct index for structure (layout( location=17) out 2-element array of highp 4-component vector of float)
 0:85            'anon@3' ( out block{layout( location=12) out highp float a8, layout( location=15) out 2-element array of highp 2-component vector of float a9, layout( location=17) out 2-element array of highp 4-component vector of float a10, layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b} a11})
@@ -198,7 +198,7 @@ Shader version: 460
 0:85          0.000000
 0:85          0.000000
 0:85          0.000000
-0:86      mwpe second child to first child ( temp highp float)
+0:86      move second child to first child ( temp highp float)
 0:86        direct index ( temp highp float)
 0:86          a: direct index for structure ( global 3-element array of highp float)
 0:86            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -214,7 +214,7 @@ Shader version: 460
 0:86            0 (const int)
 0:86        Constant:
 0:86          0.000000
-0:87      mwpe second child to first child ( temp highp float)
+0:87      move second child to first child ( temp highp float)
 0:87        direct index ( temp highp float)
 0:87          a: direct index for structure ( global 3-element array of highp float)
 0:87            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -230,7 +230,7 @@ Shader version: 460
 0:87            1 (const int)
 0:87        Constant:
 0:87          0.000000
-0:88      mwpe second child to first child ( temp highp float)
+0:88      move second child to first child ( temp highp float)
 0:88        direct index ( temp highp float)
 0:88          a: direct index for structure ( global 3-element array of highp float)
 0:88            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -246,7 +246,7 @@ Shader version: 460
 0:88            2 (const int)
 0:88        Constant:
 0:88          0.000000
-0:89      mwpe second child to first child ( temp highp float)
+0:89      move second child to first child ( temp highp float)
 0:89        b: direct index for structure ( global highp float)
 0:89          direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
 0:89            a11: direct index for structure (layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b})
@@ -259,7 +259,7 @@ Shader version: 460
 0:89            1 (const int)
 0:89        Constant:
 0:89          0.000000
-0:90      mwpe second child to first child ( temp highp float)
+0:90      move second child to first child ( temp highp float)
 0:90        direct index ( temp highp float)
 0:90          a: direct index for structure ( global 3-element array of highp float)
 0:90            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -275,7 +275,7 @@ Shader version: 460
 0:90            0 (const int)
 0:90        Constant:
 0:90          0.000000
-0:91      mwpe second child to first child ( temp highp float)
+0:91      move second child to first child ( temp highp float)
 0:91        direct index ( temp highp float)
 0:91          a: direct index for structure ( global 3-element array of highp float)
 0:91            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -291,7 +291,7 @@ Shader version: 460
 0:91            1 (const int)
 0:91        Constant:
 0:91          0.000000
-0:92      mwpe second child to first child ( temp highp float)
+0:92      move second child to first child ( temp highp float)
 0:92        direct index ( temp highp float)
 0:92          a: direct index for structure ( global 3-element array of highp float)
 0:92            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -307,7 +307,7 @@ Shader version: 460
 0:92            2 (const int)
 0:92        Constant:
 0:92          0.000000
-0:93      mwpe second child to first child ( temp highp float)
+0:93      move second child to first child ( temp highp float)
 0:93        b: direct index for structure ( global highp float)
 0:93          direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
 0:93            a11: direct index for structure (layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b})
@@ -320,28 +320,28 @@ Shader version: 460
 0:93            1 (const int)
 0:93        Constant:
 0:93          0.000000
-0:94      mwpe second child to first child ( temp highp float)
+0:94      move second child to first child ( temp highp float)
 0:94        direct index (layout( location=27) smooth temp highp float)
 0:94          'a12' (layout( location=27) smooth out 3-element array of highp float)
 0:94          Constant:
 0:94            0 (const int)
 0:94        Constant:
 0:94          0.000000
-0:95      mwpe second child to first child ( temp highp float)
+0:95      move second child to first child ( temp highp float)
 0:95        direct index (layout( location=27) smooth temp highp float)
 0:95          'a12' (layout( location=27) smooth out 3-element array of highp float)
 0:95          Constant:
 0:95            1 (const int)
 0:95        Constant:
 0:95          0.000000
-0:96      mwpe second child to first child ( temp highp float)
+0:96      move second child to first child ( temp highp float)
 0:96        direct index (layout( location=27) smooth temp highp float)
 0:96          'a12' (layout( location=27) smooth out 3-element array of highp float)
 0:96          Constant:
 0:96            2 (const int)
 0:96        Constant:
 0:96          0.000000
-0:97      mwpe second child to first child ( temp highp float)
+0:97      move second child to first child ( temp highp float)
 0:97        direct index ( temp highp float)
 0:97          a13: direct index for structure ( global highp 2-component vector of float)
 0:97            's0' (layout( location=30) smooth out structure{ global highp 2-component vector of float a13,  global structure{ global 3-element array of highp float a,  global highp float b} a14,  global highp 4X4 matrix of float a15})
@@ -351,7 +351,7 @@ Shader version: 460
 0:97            1 (const int)
 0:97        Constant:
 0:97          0.000000
-0:98      mwpe second child to first child ( temp highp float)
+0:98      move second child to first child ( temp highp float)
 0:98        direct index ( temp highp float)
 0:98          a: direct index for structure ( global 3-element array of highp float)
 0:98            a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
@@ -364,7 +364,7 @@ Shader version: 460
 0:98            0 (const int)
 0:98        Constant:
 0:98          0.000000
-0:99      mwpe second child to first child ( temp highp float)
+0:99      move second child to first child ( temp highp float)
 0:99        direct index ( temp highp float)
 0:99          a: direct index for structure ( global 3-element array of highp float)
 0:99            a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
@@ -377,7 +377,7 @@ Shader version: 460
 0:99            1 (const int)
 0:99        Constant:
 0:99          0.000000
-0:100      mwpe second child to first child ( temp highp float)
+0:100      move second child to first child ( temp highp float)
 0:100        direct index ( temp highp float)
 0:100          a: direct index for structure ( global 3-element array of highp float)
 0:100            a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
@@ -390,7 +390,7 @@ Shader version: 460
 0:100            2 (const int)
 0:100        Constant:
 0:100          0.000000
-0:101      mwpe second child to first child ( temp highp float)
+0:101      move second child to first child ( temp highp float)
 0:101        b: direct index for structure ( global highp float)
 0:101          a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
 0:101            's0' (layout( location=30) smooth out structure{ global highp 2-component vector of float a13,  global structure{ global 3-element array of highp float a,  global highp float b} a14,  global highp 4X4 matrix of float a15})
@@ -400,7 +400,7 @@ Shader version: 460
 0:101            1 (const int)
 0:101        Constant:
 0:101          0.000000
-0:102      mwpe second child to first child ( temp highp 4X4 matrix of float)
+0:102      move second child to first child ( temp highp 4X4 matrix of float)
 0:102        a15: direct index for structure ( global highp 4X4 matrix of float)
 0:102          's0' (layout( location=30) smooth out structure{ global highp 2-component vector of float a13,  global structure{ global 3-element array of highp float a,  global highp float b} a14,  global highp 4X4 matrix of float a15})
 0:102          Constant:
@@ -422,7 +422,7 @@ Shader version: 460
 0:102          0.000000
 0:102          0.000000
 0:102          1.000000
-0:104      mwpe second child to first child ( temp highp 4-component vector of float)
+0:104      move second child to first child ( temp highp 4-component vector of float)
 0:104        indirect index (layout( location=46) smooth temp highp 4-component vector of float)
 0:104          'a17' (layout( location=46) smooth out 4-element array of highp 4-component vector of float)
 0:104          i: direct index for structure (layout( column_major std140) uniform highp int)
@@ -434,7 +434,7 @@ Shader version: 460
 0:104          1.000000
 0:104          1.000000
 0:104          1.000000
-0:105      mwpe second child to first child ( temp highp 4-component vector of float)
+0:105      move second child to first child ( temp highp 4-component vector of float)
 0:105        direct index ( temp highp 4-component vector of float)
 0:105          a18: direct index for structure ( out 10-element array of highp 4-component vector of float)
 0:105            'anon@4' (layout( location=50) out block{ out 10-element array of highp 4-component vector of float a18})
@@ -447,7 +447,7 @@ Shader version: 460
 0:105          1.000000
 0:105          1.000000
 0:105          1.000000
-0:106      mwpe second child to first child ( temp highp 2-component vector of float)
+0:106      move second child to first child ( temp highp 2-component vector of float)
 0:106        a19: direct index for structure (layout( location=60) out highp 2-component vector of float)
 0:106          'anon@5' ( out block{layout( location=60) out highp 2-component vector of float a19})
 0:106          Constant:
@@ -455,7 +455,7 @@ Shader version: 460
 0:106        Constant:
 0:106          0.000000
 0:106          0.000000
-0:107      mwpe second child to first child ( temp highp 4-component vector of float)
+0:107      move second child to first child ( temp highp 4-component vector of float)
 0:107        a20: direct index for structure ( out highp 4-component vector of float)
 0:107          'anon@6' ( out block{ out highp 4-component vector of float a20})
 0:107          Constant:
@@ -465,7 +465,7 @@ Shader version: 460
 0:107          1.000000
 0:107          1.000000
 0:107          1.000000
-0:108      mwpe second child to first child ( temp highp 2-component vector of float)
+0:108      move second child to first child ( temp highp 2-component vector of float)
 0:108        direct index ( smooth temp highp 2-component vector of float)
 0:108          'a21' ( smooth out 2-element array of highp 2-component vector of float)
 0:108          Constant:
@@ -473,7 +473,7 @@ Shader version: 460
 0:108        Constant:
 0:108          0.000000
 0:108          0.000000
-0:109      mwpe second child to first child ( temp highp 2-component vector of float)
+0:109      move second child to first child ( temp highp 2-component vector of float)
 0:109        direct index ( smooth temp highp 2-component vector of float)
 0:109          'a21' ( smooth out 2-element array of highp 2-component vector of float)
 0:109          Constant:
@@ -510,7 +510,7 @@ output primitive = triangle_strip
 0:29    Sequence
 0:29      Sequence
 0:29        Sequence
-0:29          mwpe second child to first child ( temp highp int)
+0:29          move second child to first child ( temp highp int)
 0:29            'i' ( temp highp int)
 0:29            Constant:
 0:29              0 (const int)
@@ -522,7 +522,7 @@ output primitive = triangle_strip
 0:29              32 (const int)
 0:29          Loop Body
 0:30          Sequence
-0:30            mwpe second child to first child ( temp highp 4-component vector of float)
+0:30            move second child to first child ( temp highp 4-component vector of float)
 0:30              indirect index (layout( location=0 stream=0) temp highp 4-component vector of float)
 0:30                'o0' (layout( location=0 stream=0) out 64-element array of highp 4-component vector of float)
 0:30                'i' ( temp highp int)
@@ -538,7 +538,7 @@ output primitive = triangle_strip
 0:29          Loop Terminal Expression
 0:29          Pre-Increment ( temp highp int)
 0:29            'i' ( temp highp int)
-0:33      mwpe second child to first child ( temp highp 4-component vector of float)
+0:33      move second child to first child ( temp highp 4-component vector of float)
 0:33        a20: direct index for structure (layout( stream=0) out highp 4-component vector of float)
 0:33          'gs_out0' (layout( stream=0) out block{layout( stream=0) out highp 4-component vector of float a20})
 0:33          Constant:
@@ -550,7 +550,7 @@ output primitive = triangle_strip
 0:33              0 (const int)
 0:33          Constant:
 0:33            0 (const int)
-0:34      mwpe second child to first child ( temp highp 2-component vector of float)
+0:34      move second child to first child ( temp highp 2-component vector of float)
 0:34        direct index (layout( stream=0) temp highp 2-component vector of float)
 0:34          'g_a21' (layout( stream=0) out 2-element array of highp 2-component vector of float)
 0:34          Constant:
@@ -562,7 +562,7 @@ output primitive = triangle_strip
 0:34              0 (const int)
 0:34          Constant:
 0:34            0 (const int)
-0:35      mwpe second child to first child ( temp highp 2-component vector of float)
+0:35      move second child to first child ( temp highp 2-component vector of float)
 0:35        direct index (layout( stream=0) temp highp 2-component vector of float)
 0:35          'g_a21' (layout( stream=0) out 2-element array of highp 2-component vector of float)
 0:35          Constant:
@@ -574,7 +574,7 @@ output primitive = triangle_strip
 0:35              0 (const int)
 0:35          Constant:
 0:35            1 (const int)
-0:37      mwpe second child to first child ( temp 4-component vector of float)
+0:37      move second child to first child ( temp 4-component vector of float)
 0:37        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:37          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance, layout( stream=0) out unsized 1-element array of float CullDistance gl_CullDistance})
 0:37          Constant:
@@ -608,7 +608,7 @@ gl_FragCoord origin is upper left
 0:75  Function Definition: main( ( global void)
 0:75    Function Parameters: 
 0:76    Sequence
-0:76      mwpe second child to first child ( temp highp 4-component vector of float)
+0:76      move second child to first child ( temp highp 4-component vector of float)
 0:76        'o' ( out highp 4-component vector of float)
 0:76        b1: direct index for structure ( in highp 4-component vector of float)
 0:76          'anon@0' (layout( location=0) in block{ in highp 4-component vector of float b0,  in highp 4-component vector of float b1,  in highp 4-component vector of float b2,  in highp 4-component vector of float b3})
@@ -967,14 +967,14 @@ Shader version: 460
 0:67          false (const bool)
 0:67        true case
 0:68        Sequence
-0:68          mwpe second child to first child ( temp highp 4-component vector of float)
+0:68          move second child to first child ( temp highp 4-component vector of float)
 0:68            'a0' (layout( location=40) smooth out highp 4-component vector of float)
 0:68            Constant:
 0:68              1.000000
 0:68              1.000000
 0:68              1.000000
 0:68              1.000000
-0:70      mwpe second child to first child ( temp highp 4-component vector of float)
+0:70      move second child to first child ( temp highp 4-component vector of float)
 0:70        a1: direct index for structure ( out highp 4-component vector of float)
 0:70          'anon@0' (layout( location=1) out block{ out highp 4-component vector of float a1})
 0:70          Constant:
@@ -984,7 +984,7 @@ Shader version: 460
 0:70          0.000000
 0:70          0.000000
 0:70          0.000000
-0:71      mwpe second child to first child ( temp highp 4-component vector of float)
+0:71      move second child to first child ( temp highp 4-component vector of float)
 0:71        a2: direct index for structure (layout( location=3) out highp 4-component vector of float)
 0:71          'anon@1' ( out block{layout( location=3) out highp 4-component vector of float a2, layout( location=2) out highp 4-component vector of float a3})
 0:71          Constant:
@@ -994,7 +994,7 @@ Shader version: 460
 0:71          0.000000
 0:71          0.000000
 0:71          0.000000
-0:72      mwpe second child to first child ( temp highp 4-component vector of float)
+0:72      move second child to first child ( temp highp 4-component vector of float)
 0:72        a3: direct index for structure (layout( location=2) out highp 4-component vector of float)
 0:72          'anon@1' ( out block{layout( location=3) out highp 4-component vector of float a2, layout( location=2) out highp 4-component vector of float a3})
 0:72          Constant:
@@ -1004,7 +1004,7 @@ Shader version: 460
 0:72          0.000000
 0:72          0.000000
 0:72          0.000000
-0:73      mwpe second child to first child ( temp highp 4-component vector of float)
+0:73      move second child to first child ( temp highp 4-component vector of float)
 0:73        direct index (layout( location=5) smooth temp highp 4-component vector of float)
 0:73          'a4' (layout( location=5) smooth out 3-element array of highp 4-component vector of float)
 0:73          Constant:
@@ -1014,7 +1014,7 @@ Shader version: 460
 0:73          0.000000
 0:73          0.000000
 0:73          0.000000
-0:74      mwpe second child to first child ( temp highp 4-component vector of float)
+0:74      move second child to first child ( temp highp 4-component vector of float)
 0:74        direct index (layout( location=5) smooth temp highp 4-component vector of float)
 0:74          'a4' (layout( location=5) smooth out 3-element array of highp 4-component vector of float)
 0:74          Constant:
@@ -1024,7 +1024,7 @@ Shader version: 460
 0:74          0.000000
 0:74          0.000000
 0:74          0.000000
-0:75      mwpe second child to first child ( temp highp 4-component vector of float)
+0:75      move second child to first child ( temp highp 4-component vector of float)
 0:75        direct index (layout( location=5) smooth temp highp 4-component vector of float)
 0:75          'a4' (layout( location=5) smooth out 3-element array of highp 4-component vector of float)
 0:75          Constant:
@@ -1034,7 +1034,7 @@ Shader version: 460
 0:75          0.000000
 0:75          0.000000
 0:75          0.000000
-0:76      mwpe second child to first child ( temp highp 4-component vector of float)
+0:76      move second child to first child ( temp highp 4-component vector of float)
 0:76        a5: direct index for structure (layout( location=4) out highp 4-component vector of float)
 0:76          'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
 0:76          Constant:
@@ -1044,7 +1044,7 @@ Shader version: 460
 0:76          0.000000
 0:76          0.000000
 0:76          0.000000
-0:77      mwpe second child to first child ( temp highp 4-component vector of float)
+0:77      move second child to first child ( temp highp 4-component vector of float)
 0:77        direct index (layout( location=8) temp highp 4-component vector of float)
 0:77          a6: direct index for structure (layout( location=8) out 2-element array of highp 4-component vector of float)
 0:77            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -1057,7 +1057,7 @@ Shader version: 460
 0:77          0.000000
 0:77          0.000000
 0:77          0.000000
-0:78      mwpe second child to first child ( temp highp 4-component vector of float)
+0:78      move second child to first child ( temp highp 4-component vector of float)
 0:78        direct index (layout( location=8) temp highp 4-component vector of float)
 0:78          a6: direct index for structure (layout( location=8) out 2-element array of highp 4-component vector of float)
 0:78            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -1070,7 +1070,7 @@ Shader version: 460
 0:78          0.000000
 0:78          0.000000
 0:78          0.000000
-0:79      mwpe second child to first child ( temp highp 4-component vector of float)
+0:79      move second child to first child ( temp highp 4-component vector of float)
 0:79        direct index (layout( location=10) temp highp 4-component vector of float)
 0:79          a7: direct index for structure (layout( location=10) out 2-element array of highp 4-component vector of float)
 0:79            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -1083,7 +1083,7 @@ Shader version: 460
 0:79          0.000000
 0:79          0.000000
 0:79          0.000000
-0:80      mwpe second child to first child ( temp highp 4-component vector of float)
+0:80      move second child to first child ( temp highp 4-component vector of float)
 0:80        direct index (layout( location=10) temp highp 4-component vector of float)
 0:80          a7: direct index for structure (layout( location=10) out 2-element array of highp 4-component vector of float)
 0:80            'anon@2' ( out block{layout( location=4) out highp 4-component vector of float a5, layout( location=8) out 2-element array of highp 4-component vector of float a6, layout( location=10) out 2-element array of highp 4-component vector of float a7})
@@ -1096,14 +1096,14 @@ Shader version: 460
 0:80          0.000000
 0:80          0.000000
 0:80          0.000000
-0:81      mwpe second child to first child ( temp highp float)
+0:81      move second child to first child ( temp highp float)
 0:81        a8: direct index for structure (layout( location=12) out highp float)
 0:81          'anon@3' ( out block{layout( location=12) out highp float a8, layout( location=15) out 2-element array of highp 2-component vector of float a9, layout( location=17) out 2-element array of highp 4-component vector of float a10, layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b} a11})
 0:81          Constant:
 0:81            0 (const uint)
 0:81        Constant:
 0:81          0.000000
-0:82      mwpe second child to first child ( temp highp float)
+0:82      move second child to first child ( temp highp float)
 0:82        direct index ( temp highp float)
 0:82          direct index (layout( location=15) temp highp 2-component vector of float)
 0:82            a9: direct index for structure (layout( location=15) out 2-element array of highp 2-component vector of float)
@@ -1116,7 +1116,7 @@ Shader version: 460
 0:82            0 (const int)
 0:82        Constant:
 0:82          0.000000
-0:83      mwpe second child to first child ( temp highp float)
+0:83      move second child to first child ( temp highp float)
 0:83        direct index ( temp highp float)
 0:83          direct index (layout( location=15) temp highp 2-component vector of float)
 0:83            a9: direct index for structure (layout( location=15) out 2-element array of highp 2-component vector of float)
@@ -1129,7 +1129,7 @@ Shader version: 460
 0:83            1 (const int)
 0:83        Constant:
 0:83          0.000000
-0:84      mwpe second child to first child ( temp highp 4-component vector of float)
+0:84      move second child to first child ( temp highp 4-component vector of float)
 0:84        direct index (layout( location=17) temp highp 4-component vector of float)
 0:84          a10: direct index for structure (layout( location=17) out 2-element array of highp 4-component vector of float)
 0:84            'anon@3' ( out block{layout( location=12) out highp float a8, layout( location=15) out 2-element array of highp 2-component vector of float a9, layout( location=17) out 2-element array of highp 4-component vector of float a10, layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b} a11})
@@ -1142,7 +1142,7 @@ Shader version: 460
 0:84          0.000000
 0:84          0.000000
 0:84          0.000000
-0:85      mwpe second child to first child ( temp highp 4-component vector of float)
+0:85      move second child to first child ( temp highp 4-component vector of float)
 0:85        direct index (layout( location=17) temp highp 4-component vector of float)
 0:85          a10: direct index for structure (layout( location=17) out 2-element array of highp 4-component vector of float)
 0:85            'anon@3' ( out block{layout( location=12) out highp float a8, layout( location=15) out 2-element array of highp 2-component vector of float a9, layout( location=17) out 2-element array of highp 4-component vector of float a10, layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b} a11})
@@ -1155,7 +1155,7 @@ Shader version: 460
 0:85          0.000000
 0:85          0.000000
 0:85          0.000000
-0:86      mwpe second child to first child ( temp highp float)
+0:86      move second child to first child ( temp highp float)
 0:86        direct index ( temp highp float)
 0:86          a: direct index for structure ( global 3-element array of highp float)
 0:86            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -1171,7 +1171,7 @@ Shader version: 460
 0:86            0 (const int)
 0:86        Constant:
 0:86          0.000000
-0:87      mwpe second child to first child ( temp highp float)
+0:87      move second child to first child ( temp highp float)
 0:87        direct index ( temp highp float)
 0:87          a: direct index for structure ( global 3-element array of highp float)
 0:87            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -1187,7 +1187,7 @@ Shader version: 460
 0:87            1 (const int)
 0:87        Constant:
 0:87          0.000000
-0:88      mwpe second child to first child ( temp highp float)
+0:88      move second child to first child ( temp highp float)
 0:88        direct index ( temp highp float)
 0:88          a: direct index for structure ( global 3-element array of highp float)
 0:88            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -1203,7 +1203,7 @@ Shader version: 460
 0:88            2 (const int)
 0:88        Constant:
 0:88          0.000000
-0:89      mwpe second child to first child ( temp highp float)
+0:89      move second child to first child ( temp highp float)
 0:89        b: direct index for structure ( global highp float)
 0:89          direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
 0:89            a11: direct index for structure (layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b})
@@ -1216,7 +1216,7 @@ Shader version: 460
 0:89            1 (const int)
 0:89        Constant:
 0:89          0.000000
-0:90      mwpe second child to first child ( temp highp float)
+0:90      move second child to first child ( temp highp float)
 0:90        direct index ( temp highp float)
 0:90          a: direct index for structure ( global 3-element array of highp float)
 0:90            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -1232,7 +1232,7 @@ Shader version: 460
 0:90            0 (const int)
 0:90        Constant:
 0:90          0.000000
-0:91      mwpe second child to first child ( temp highp float)
+0:91      move second child to first child ( temp highp float)
 0:91        direct index ( temp highp float)
 0:91          a: direct index for structure ( global 3-element array of highp float)
 0:91            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -1248,7 +1248,7 @@ Shader version: 460
 0:91            1 (const int)
 0:91        Constant:
 0:91          0.000000
-0:92      mwpe second child to first child ( temp highp float)
+0:92      move second child to first child ( temp highp float)
 0:92        direct index ( temp highp float)
 0:92          a: direct index for structure ( global 3-element array of highp float)
 0:92            direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
@@ -1264,7 +1264,7 @@ Shader version: 460
 0:92            2 (const int)
 0:92        Constant:
 0:92          0.000000
-0:93      mwpe second child to first child ( temp highp float)
+0:93      move second child to first child ( temp highp float)
 0:93        b: direct index for structure ( global highp float)
 0:93          direct index (layout( location=19) temp structure{ global 3-element array of highp float a,  global highp float b})
 0:93            a11: direct index for structure (layout( location=19) out 2-element array of structure{ global 3-element array of highp float a,  global highp float b})
@@ -1277,28 +1277,28 @@ Shader version: 460
 0:93            1 (const int)
 0:93        Constant:
 0:93          0.000000
-0:94      mwpe second child to first child ( temp highp float)
+0:94      move second child to first child ( temp highp float)
 0:94        direct index (layout( location=27) smooth temp highp float)
 0:94          'a12' (layout( location=27) smooth out 3-element array of highp float)
 0:94          Constant:
 0:94            0 (const int)
 0:94        Constant:
 0:94          0.000000
-0:95      mwpe second child to first child ( temp highp float)
+0:95      move second child to first child ( temp highp float)
 0:95        direct index (layout( location=27) smooth temp highp float)
 0:95          'a12' (layout( location=27) smooth out 3-element array of highp float)
 0:95          Constant:
 0:95            1 (const int)
 0:95        Constant:
 0:95          0.000000
-0:96      mwpe second child to first child ( temp highp float)
+0:96      move second child to first child ( temp highp float)
 0:96        direct index (layout( location=27) smooth temp highp float)
 0:96          'a12' (layout( location=27) smooth out 3-element array of highp float)
 0:96          Constant:
 0:96            2 (const int)
 0:96        Constant:
 0:96          0.000000
-0:97      mwpe second child to first child ( temp highp float)
+0:97      move second child to first child ( temp highp float)
 0:97        direct index ( temp highp float)
 0:97          a13: direct index for structure ( global highp 2-component vector of float)
 0:97            's0' (layout( location=30) smooth out structure{ global highp 2-component vector of float a13,  global structure{ global 3-element array of highp float a,  global highp float b} a14,  global highp 4X4 matrix of float a15})
@@ -1308,7 +1308,7 @@ Shader version: 460
 0:97            1 (const int)
 0:97        Constant:
 0:97          0.000000
-0:98      mwpe second child to first child ( temp highp float)
+0:98      move second child to first child ( temp highp float)
 0:98        direct index ( temp highp float)
 0:98          a: direct index for structure ( global 3-element array of highp float)
 0:98            a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
@@ -1321,7 +1321,7 @@ Shader version: 460
 0:98            0 (const int)
 0:98        Constant:
 0:98          0.000000
-0:99      mwpe second child to first child ( temp highp float)
+0:99      move second child to first child ( temp highp float)
 0:99        direct index ( temp highp float)
 0:99          a: direct index for structure ( global 3-element array of highp float)
 0:99            a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
@@ -1334,7 +1334,7 @@ Shader version: 460
 0:99            1 (const int)
 0:99        Constant:
 0:99          0.000000
-0:100      mwpe second child to first child ( temp highp float)
+0:100      move second child to first child ( temp highp float)
 0:100        direct index ( temp highp float)
 0:100          a: direct index for structure ( global 3-element array of highp float)
 0:100            a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
@@ -1347,7 +1347,7 @@ Shader version: 460
 0:100            2 (const int)
 0:100        Constant:
 0:100          0.000000
-0:101      mwpe second child to first child ( temp highp float)
+0:101      move second child to first child ( temp highp float)
 0:101        b: direct index for structure ( global highp float)
 0:101          a14: direct index for structure ( global structure{ global 3-element array of highp float a,  global highp float b})
 0:101            's0' (layout( location=30) smooth out structure{ global highp 2-component vector of float a13,  global structure{ global 3-element array of highp float a,  global highp float b} a14,  global highp 4X4 matrix of float a15})
@@ -1357,7 +1357,7 @@ Shader version: 460
 0:101            1 (const int)
 0:101        Constant:
 0:101          0.000000
-0:102      mwpe second child to first child ( temp highp 4X4 matrix of float)
+0:102      move second child to first child ( temp highp 4X4 matrix of float)
 0:102        a15: direct index for structure ( global highp 4X4 matrix of float)
 0:102          's0' (layout( location=30) smooth out structure{ global highp 2-component vector of float a13,  global structure{ global 3-element array of highp float a,  global highp float b} a14,  global highp 4X4 matrix of float a15})
 0:102          Constant:
@@ -1379,7 +1379,7 @@ Shader version: 460
 0:102          0.000000
 0:102          0.000000
 0:102          1.000000
-0:104      mwpe second child to first child ( temp highp 4-component vector of float)
+0:104      move second child to first child ( temp highp 4-component vector of float)
 0:104        indirect index (layout( location=46) smooth temp highp 4-component vector of float)
 0:104          'a17' (layout( location=46) smooth out 4-element array of highp 4-component vector of float)
 0:104          i: direct index for structure (layout( column_major std140) uniform highp int)
@@ -1391,7 +1391,7 @@ Shader version: 460
 0:104          1.000000
 0:104          1.000000
 0:104          1.000000
-0:105      mwpe second child to first child ( temp highp 4-component vector of float)
+0:105      move second child to first child ( temp highp 4-component vector of float)
 0:105        direct index ( temp highp 4-component vector of float)
 0:105          a18: direct index for structure ( out 10-element array of highp 4-component vector of float)
 0:105            'anon@4' (layout( location=50) out block{ out 10-element array of highp 4-component vector of float a18})
@@ -1404,7 +1404,7 @@ Shader version: 460
 0:105          1.000000
 0:105          1.000000
 0:105          1.000000
-0:106      mwpe second child to first child ( temp highp 2-component vector of float)
+0:106      move second child to first child ( temp highp 2-component vector of float)
 0:106        a19: direct index for structure (layout( location=60) out highp 2-component vector of float)
 0:106          'anon@5' ( out block{layout( location=60) out highp 2-component vector of float a19})
 0:106          Constant:
@@ -1412,7 +1412,7 @@ Shader version: 460
 0:106        Constant:
 0:106          0.000000
 0:106          0.000000
-0:107      mwpe second child to first child ( temp highp 4-component vector of float)
+0:107      move second child to first child ( temp highp 4-component vector of float)
 0:107        a20: direct index for structure ( out highp 4-component vector of float)
 0:107          'anon@6' ( out block{ out highp 4-component vector of float a20})
 0:107          Constant:
@@ -1422,7 +1422,7 @@ Shader version: 460
 0:107          1.000000
 0:107          1.000000
 0:107          1.000000
-0:108      mwpe second child to first child ( temp highp 2-component vector of float)
+0:108      move second child to first child ( temp highp 2-component vector of float)
 0:108        direct index ( smooth temp highp 2-component vector of float)
 0:108          'a21' ( smooth out 2-element array of highp 2-component vector of float)
 0:108          Constant:
@@ -1430,7 +1430,7 @@ Shader version: 460
 0:108        Constant:
 0:108          0.000000
 0:108          0.000000
-0:109      mwpe second child to first child ( temp highp 2-component vector of float)
+0:109      move second child to first child ( temp highp 2-component vector of float)
 0:109        direct index ( smooth temp highp 2-component vector of float)
 0:109          'a21' ( smooth out 2-element array of highp 2-component vector of float)
 0:109          Constant:
@@ -1465,7 +1465,7 @@ output primitive = triangle_strip
 0:29    Sequence
 0:29      Sequence
 0:29        Sequence
-0:29          mwpe second child to first child ( temp highp int)
+0:29          move second child to first child ( temp highp int)
 0:29            'i' ( temp highp int)
 0:29            Constant:
 0:29              0 (const int)
@@ -1477,7 +1477,7 @@ output primitive = triangle_strip
 0:29              32 (const int)
 0:29          Loop Body
 0:30          Sequence
-0:30            mwpe second child to first child ( temp highp 4-component vector of float)
+0:30            move second child to first child ( temp highp 4-component vector of float)
 0:30              indirect index (layout( location=0 stream=0) temp highp 4-component vector of float)
 0:30                'o0' (layout( location=0 stream=0) out 64-element array of highp 4-component vector of float)
 0:30                'i' ( temp highp int)
@@ -1493,7 +1493,7 @@ output primitive = triangle_strip
 0:29          Loop Terminal Expression
 0:29          Pre-Increment ( temp highp int)
 0:29            'i' ( temp highp int)
-0:33      mwpe second child to first child ( temp highp 4-component vector of float)
+0:33      move second child to first child ( temp highp 4-component vector of float)
 0:33        a20: direct index for structure (layout( stream=0) out highp 4-component vector of float)
 0:33          'gs_out0' (layout( stream=0) out block{layout( stream=0) out highp 4-component vector of float a20})
 0:33          Constant:
@@ -1505,7 +1505,7 @@ output primitive = triangle_strip
 0:33              0 (const int)
 0:33          Constant:
 0:33            0 (const int)
-0:34      mwpe second child to first child ( temp highp 2-component vector of float)
+0:34      move second child to first child ( temp highp 2-component vector of float)
 0:34        direct index (layout( stream=0) temp highp 2-component vector of float)
 0:34          'g_a21' (layout( stream=0) out 2-element array of highp 2-component vector of float)
 0:34          Constant:
@@ -1517,7 +1517,7 @@ output primitive = triangle_strip
 0:34              0 (const int)
 0:34          Constant:
 0:34            0 (const int)
-0:35      mwpe second child to first child ( temp highp 2-component vector of float)
+0:35      move second child to first child ( temp highp 2-component vector of float)
 0:35        direct index (layout( stream=0) temp highp 2-component vector of float)
 0:35          'g_a21' (layout( stream=0) out 2-element array of highp 2-component vector of float)
 0:35          Constant:
@@ -1529,7 +1529,7 @@ output primitive = triangle_strip
 0:35              0 (const int)
 0:35          Constant:
 0:35            1 (const int)
-0:37      mwpe second child to first child ( temp 4-component vector of float)
+0:37      move second child to first child ( temp 4-component vector of float)
 0:37        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:37          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance, layout( stream=0) out 1-element array of float CullDistance gl_CullDistance})
 0:37          Constant:
@@ -1556,7 +1556,7 @@ gl_FragCoord origin is upper left
 0:75  Function Definition: main( ( global void)
 0:75    Function Parameters: 
 0:76    Sequence
-0:76      mwpe second child to first child ( temp highp 4-component vector of float)
+0:76      move second child to first child ( temp highp 4-component vector of float)
 0:76        'o' ( out highp 4-component vector of float)
 0:76        b1: direct index for structure ( in highp 4-component vector of float)
 0:76          'anon@0' (layout( location=0) in block{ in highp 4-component vector of float b0,  in highp 4-component vector of float b1,  in highp 4-component vector of float b2,  in highp 4-component vector of float b3})

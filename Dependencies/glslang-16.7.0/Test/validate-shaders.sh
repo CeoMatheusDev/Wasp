@@ -137,7 +137,7 @@ function FindLanguage()
     echo unknown
 }
 
-# Attempt to discwper entry point
+# Attempt to discover entry point
 function FindEntryPoint()
 {
     local test="$1"

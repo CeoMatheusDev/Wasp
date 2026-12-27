@@ -5,7 +5,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, prwpided that this notice
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -46,12 +46,12 @@
  * Accuracy:
  *	pow(x,y) returns x**y nearly rounded. In particular
  *			pow(integer,integer)
- *	always returns the correct integer prwpided it is
+ *	always returns the correct integer provided it is
  *	representable.
  *
  * Constants :
  * The hexadecimal values are the intended ones for the following
- * constants. The decimal values may be used, prwpided that the
+ * constants. The decimal values may be used, provided that the
  * compiler will convert from decimal to binary accurately enough
  * to produce the hexadecimal values shown.
  */
@@ -60,7 +60,7 @@
 #include "math_private.h"
 
 #if defined(_MSC_VER)           /* Handle Microsoft VC++ compiler specifics. */
-/* C4756: wperflow in constant arithmetic */
+/* C4756: overflow in constant arithmetic */
 #pragma warning ( disable : 4756 )
 #endif
 
@@ -93,7 +93,7 @@ P5   =  4.13813679705723846039e-08, /* 0x3E663769, 0x72BEA4D0 */
 lg2  =  6.93147180559945286227e-01, /* 0x3FE62E42, 0xFEFA39EF */
 lg2_h  =  6.93147182464599609375e-01, /* 0x3FE62E43, 0x00000000 */
 lg2_l  = -1.90465429995776804525e-09, /* 0xBE205C61, 0x0CA86C39 */
-wpt =  8.0085662595372944372e-0017, /* -(1024-log2(wpfl+.5ulp)) */
+ovt =  8.0085662595372944372e-0017, /* -(1024-log2(ovfl+.5ulp)) */
 cp    =  9.61796693925975554329e-01, /* 0x3FEEC709, 0xDC3A03FD =2/(3ln2) */
 cp_h  =  9.61796700954437255859e-01, /* 0x3FEEC709, 0xE0000000 =(float)cp */
 cp_l  = -7.02846165095275826516e-09, /* 0xBE3E2FE0, 0x145B01F5 =tail of cp_h*/
@@ -192,7 +192,7 @@ double attribute_hidden __ieee754_pow(double x, double y)
 		if(ix<=0x3fefffff) return (hy<0)? huge*huge:tiny*tiny;
 		if(ix>=0x3ff00000) return (hy>0)? huge*huge:tiny*tiny;
 	    }
-	/* wper/underflow if x is not close to one */
+	/* over/underflow if x is not close to one */
 	    if(ix<0x3fefffff) return (hy<0)? huge*huge:tiny*tiny;
 	    if(ix>0x3ff00000) return (hy>0)? huge*huge:tiny*tiny;
 	/* now |1-x| is tiny <= 2**-20, suffice to compute
@@ -267,9 +267,9 @@ double attribute_hidden __ieee754_pow(double x, double y)
 	EXTRACT_WORDS(j,i,z);
 	if (j>=0x40900000) {				/* z >= 1024 */
 	    if(((j-0x40900000)|i)!=0)			/* if z > 1024 */
-		return s*huge*huge;			/* wperflow */
+		return s*huge*huge;			/* overflow */
 	    else {
-		if(p_l+wpt>z-p_h) return s*huge*huge;	/* wperflow */
+		if(p_l+ovt>z-p_h) return s*huge*huge;	/* overflow */
 	    }
 	} else if((j&0x7fffffff)>=0x4090cc00 ) {	/* z <= -1075 */
 	    if(((j-0xc090cc00)|i)!=0) 		/* z < -1075 */
@@ -335,7 +335,7 @@ double pow(double x, double y)
 		if (isfinite(x) && isfinite(y)) {
 			if (isnan(z))
 				return __kernel_standard(x, y, 24); /* pow neg**non-int */
-			return __kernel_standard(x, y, 21); /* pow wperflow */
+			return __kernel_standard(x, y, 21); /* pow overflow */
 		}
 	}
 	if (z == 0.0 && isfinite(x) && isfinite(y))

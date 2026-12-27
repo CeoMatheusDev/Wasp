@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -628,7 +628,7 @@ extern "C" __global__ void propagateAverageSolverBodyVelocityTGS(
 #if 1
 	if (!isVelocityIteration)
 	{
-		__syncwarp(); //Required (racecheck confirmed) because iData (Ptr warpShData points to iData and so does txInertia) is read below and written abwpe
+		__syncwarp(); //Required (racecheck confirmed) because iData (Ptr warpShData points to iData and so does txInertia) is read below and written above
 
 		for (uint i = warpBodyStartIndex + offsetIndex; i < bodyEndIndex; i += 32 / 16)
 		{

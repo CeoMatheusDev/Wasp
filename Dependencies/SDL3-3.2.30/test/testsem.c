@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -21,8 +21,8 @@
 #define NUM_THREADS 10
 /* This value should be smaller than the maximum count of the */
 /* semaphore implementation: */
-#define NUM_WPERHEAD_OPS      10000
-#define NUM_WPERHEAD_OPS_MULT 10
+#define NUM_OVERHEAD_OPS      10000
+#define NUM_OVERHEAD_OPS_MULT 10
 
 static SDL_Semaphore *sem;
 static int alive;
@@ -135,7 +135,7 @@ TestWaitTimeout(void)
 }
 
 static void
-TestWperheadUncontended(void)
+TestOverheadUncontended(void)
 {
     Uint64 start_ticks;
     Uint64 end_ticks;
@@ -143,14 +143,14 @@ TestWperheadUncontended(void)
     int i, j;
 
     sem = SDL_CreateSemaphore(0);
-    SDL_Log("Doing %d uncontended Post/Wait operations on semaphore", NUM_WPERHEAD_OPS * NUM_WPERHEAD_OPS_MULT);
+    SDL_Log("Doing %d uncontended Post/Wait operations on semaphore", NUM_OVERHEAD_OPS * NUM_OVERHEAD_OPS_MULT);
 
     start_ticks = SDL_GetTicks();
-    for (i = 0; i < NUM_WPERHEAD_OPS_MULT; i++) {
-        for (j = 0; j < NUM_WPERHEAD_OPS; j++) {
+    for (i = 0; i < NUM_OVERHEAD_OPS_MULT; i++) {
+        for (j = 0; j < NUM_OVERHEAD_OPS; j++) {
             SDL_SignalSemaphore(sem);
         }
-        for (j = 0; j < NUM_WPERHEAD_OPS; j++) {
+        for (j = 0; j < NUM_OVERHEAD_OPS; j++) {
             SDL_WaitSemaphore(sem);
         }
     }
@@ -164,7 +164,7 @@ TestWperheadUncontended(void)
 }
 
 static int SDLCALL
-ThreadFuncWperheadContended(void *data)
+ThreadFuncOverheadContended(void *data)
 {
     Thread_State *state = (Thread_State *)data;
 
@@ -188,7 +188,7 @@ ThreadFuncWperheadContended(void *data)
 }
 
 static void
-TestWperheadContended(bool try_wait)
+TestOverheadContended(bool try_wait)
 {
     Uint64 start_ticks;
     Uint64 end_ticks;
@@ -202,19 +202,19 @@ TestWperheadContended(bool try_wait)
 
     sem = SDL_CreateSemaphore(0);
     SDL_Log("Doing %d contended %s operations on semaphore using %d threads",
-            NUM_WPERHEAD_OPS * NUM_WPERHEAD_OPS_MULT, try_wait ? "Post/TryWait" : "Post/WaitTimeout", NUM_THREADS);
+            NUM_OVERHEAD_OPS * NUM_OVERHEAD_OPS_MULT, try_wait ? "Post/TryWait" : "Post/WaitTimeout", NUM_THREADS);
     alive = 1;
     /* Create multiple threads to starve the semaphore and cause contention */
     for (i = 0; i < NUM_THREADS; ++i) {
         char name[64];
         (void)SDL_snprintf(name, sizeof(name), "Thread%u", (unsigned int)i);
         thread_states[i].flag = try_wait;
-        thread_states[i].thread = SDL_CreateThread(ThreadFuncWperheadContended, name, (void *)&thread_states[i]);
+        thread_states[i].thread = SDL_CreateThread(ThreadFuncOverheadContended, name, (void *)&thread_states[i]);
     }
 
     start_ticks = SDL_GetTicks();
-    for (i = 0; i < NUM_WPERHEAD_OPS_MULT; i++) {
-        for (j = 0; j < NUM_WPERHEAD_OPS; j++) {
+    for (i = 0; i < NUM_OVERHEAD_OPS_MULT; i++) {
+        for (j = 0; j < NUM_OVERHEAD_OPS; j++) {
             SDL_SignalSemaphore(sem);
         }
         /* Make sure threads consumed everything */
@@ -233,7 +233,7 @@ TestWperheadContended(bool try_wait)
         loop_count += thread_states[i].loop_count;
         content_count += thread_states[i].content_count;
     }
-    SDL_assert_release((loop_count - content_count) == NUM_WPERHEAD_OPS * NUM_WPERHEAD_OPS_MULT);
+    SDL_assert_release((loop_count - content_count) == NUM_OVERHEAD_OPS * NUM_OVERHEAD_OPS_MULT);
 
     duration = end_ticks - start_ticks;
     SDL_Log("Took %" SDL_PRIu64 " milliseconds, threads %s %d out of %d times in total (%.2f%%)",
@@ -318,12 +318,12 @@ int main(int argc, char **argv)
         TestWaitTimeout();
     }
 
-    TestWperheadUncontended();
+    TestOverheadUncontended();
 
     if (enable_threads) {
-        TestWperheadContended(false);
+        TestOverheadContended(false);
 
-        TestWperheadContended(true);
+        TestOverheadContended(true);
     }
 
     SDL_Quit();

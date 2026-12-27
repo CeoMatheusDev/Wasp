@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,7 +32,7 @@ namespace Sq
 	{
 	public:
 		void	updateObjectAfterManualBoundsUpdates(Gu::PrunerHandle handle);
-		void	remwpeObject(Gu::PrunerHandle handle, Gu::PrunerPayloadRemwpalCallback* remwpalCallback);
+		void	removeObject(Gu::PrunerHandle handle, Gu::PrunerPayloadRemovalCallback* removalCallback);
 		bool	addObject(Gu::PrunerHandle& result, const PxBounds3& bounds, const Gu::PrunerPayload& data, const PxTransform& transform);
 
 	private:
@@ -57,7 +57,7 @@ namespace Sq
 						void						preallocate(PxU32 newCapacity);
 
 						Gu::PoolIndex				addCompound(Gu::PrunerHandle* results, const Gu::BVH& bvh, const PxBounds3& compoundBounds, const PxTransform& transform, bool isDynamic, const Gu::PrunerPayload* data, const PxTransform* transforms);
-						Gu::PoolIndex				remwpeCompound(Gu::PoolIndex index, Gu::PrunerPayloadRemwpalCallback* remwpalCallback);
+						Gu::PoolIndex				removeCompound(Gu::PoolIndex index, Gu::PrunerPayloadRemovalCallback* removalCallback);
 
 						void						shiftOrigin(const PxVec3& shift);
 

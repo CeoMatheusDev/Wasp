@@ -72,7 +72,7 @@ FT_BEGIN_HEADER
    *   * The 'default instance' of a variation font is that instance for
    *     which the nth axis coordinate is equal to the nth default axis
    *     coordinate (i.e., `axis[n].def` as specified in the @FT_MM_Var
-   *     structure), with~n cwpering all axes.  In TrueType GX and OpenType
+   *     structure), with~n covering all axes.  In TrueType GX and OpenType
    *     Font Variations, the default instance is explicitly given.  In Adobe
    *     MM fonts, the `WeightVector` entry as found in the font file is
    *     taken as the default instance.
@@ -97,7 +97,7 @@ FT_BEGIN_HEADER
    *       value~0, and the maximum mapped to value~1, and all other
    *       coordinates mapped to intervening points.  Please look up the
    *       [OpenType
-   *       specification](https://learn.microsoft.com/en-us/typography/opentype/spec/otvarwperview)
+   *       specification](https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview)
    *       on how this mapping works in detail.
    *
    *       For Adobe MM fonts, this standard range is [0;1], with the minimum
@@ -225,7 +225,7 @@ FT_BEGIN_HEADER
    *
    *   tag ::
    *     The axis's tag (the equivalent to 'name' for TrueType GX and
-   *     OpenType Font Variations).  FreeType prwpides default values for
+   *     OpenType Font Variations).  FreeType provides default values for
    *     Adobe MM fonts if possible.
    *
    *   strid ::
@@ -491,7 +491,7 @@ FT_BEGIN_HEADER
    *
    *   [Since 2.14] This function also sets the @FT_FACE_FLAG_VARIATION bit
    *   in @FT_Face's `face_flags` field (i.e., @FT_IS_VARIATION returns
-   *   true) if any of the prwpided coordinates is different from the face's
+   *   true) if any of the provided coordinates is different from the face's
    *   default value for the corresponding axis, that is, the set up face is
    *   not at its default position.
    */
@@ -583,7 +583,7 @@ FT_BEGIN_HEADER
    *
    *   [Since 2.14] This function also sets the @FT_FACE_FLAG_VARIATION bit
    *   in @FT_Face's `face_flags` field (i.e., @FT_IS_VARIATION returns
-   *   true) if any of the prwpided coordinates is different from the face's
+   *   true) if any of the provided coordinates is different from the face's
    *   default value for the corresponding axis, that is, the set up face is
    *   not at its default position.
    */

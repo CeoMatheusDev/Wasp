@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -47,7 +47,7 @@ std::array<int, 4> FindBestFitWindowSizeAndPosition(std::array<int, 4> p_workAre
 	int workAreaWidth = p_workAreaSize[2];
 	int workAreaHeight = p_workAreaSize[3];
 
-	// Iterate wper available resolutions
+	// Iterate over available resolutions
 	for (auto it = kResolutions.rbegin(); it != kResolutions.rend(); ++it)
 	{
 		int width = it->first;
@@ -83,13 +83,13 @@ WpEditor::Core::Context::Context(const std::filesystem::path& p_projectFolder) :
 		projectSettings.Rewrite();
 	}
 
-	ModelManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	TextureManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	ShaderManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	MaterialManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	SoundManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
+	ModelManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	TextureManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	ShaderManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	MaterialManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	SoundManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
 
-	materialManager.PrwpideStandardShaderDefinition({
+	materialManager.ProvideStandardShaderDefinition({
 		.shaderPath = ":Shaders/Standard.wpfx"
 	});
 
@@ -113,7 +113,10 @@ WpEditor::Core::Context::Context(const std::filesystem::path& p_projectFolder) :
 	device->SetVsync(true);
 
 	/* Graphics context creation */
-	driver = std::make_unique<WpRendering::Context::Driver>(WpRendering::Settings::DriverSettings{ true });
+	WpRendering::Settings::DriverSettings driverSettings;
+	driverSettings.debugMode = true;
+	driverSettings.window = window.get();
+	driver = std::make_unique<WpRendering::Context::Driver>(driverSettings);
 
 	std::filesystem::create_directories(Utils::FileSystem::kEditorDataPath);
 
@@ -195,18 +198,18 @@ WpEditor::Core::Context::Context(const std::filesystem::path& p_projectFolder) :
 		);
 	}
 
-	/* Service Locator prwpiding */
-	ServiceLocator::Prwpide<WpPhysics::Core::PhysicsEngine>(*physicsEngine);
-	ServiceLocator::Prwpide<ModelManager>(modelManager);
-	ServiceLocator::Prwpide<TextureManager>(textureManager);
-	ServiceLocator::Prwpide<ShaderManager>(shaderManager);
-	ServiceLocator::Prwpide<MaterialManager>(materialManager);
-	ServiceLocator::Prwpide<SoundManager>(soundManager);
-	ServiceLocator::Prwpide<WpWindowing::Inputs::InputManager>(*inputManager);
-	ServiceLocator::Prwpide<WpWindowing::Window>(*window);
-	ServiceLocator::Prwpide<WpCore::SceneSystem::SceneManager>(sceneManager);
-	ServiceLocator::Prwpide<WpAudio::Core::AudioEngine>(*audioEngine);
-	ServiceLocator::Prwpide<WpCore::Scripting::ScriptEngine>(*scriptEngine);
+	/* Service Locator providing */
+	ServiceLocator::Provide<WpPhysics::Core::PhysicsEngine>(*physicsEngine);
+	ServiceLocator::Provide<ModelManager>(modelManager);
+	ServiceLocator::Provide<TextureManager>(textureManager);
+	ServiceLocator::Provide<ShaderManager>(shaderManager);
+	ServiceLocator::Provide<MaterialManager>(materialManager);
+	ServiceLocator::Provide<SoundManager>(soundManager);
+	ServiceLocator::Provide<WpWindowing::Inputs::InputManager>(*inputManager);
+	ServiceLocator::Provide<WpWindowing::Window>(*window);
+	ServiceLocator::Provide<WpCore::SceneSystem::SceneManager>(sceneManager);
+	ServiceLocator::Provide<WpAudio::Core::AudioEngine>(*audioEngine);
+	ServiceLocator::Provide<WpCore::Scripting::ScriptEngine>(*scriptEngine);
 
 	ApplyProjectSettings();
 }
@@ -222,7 +225,7 @@ WpEditor::Core::Context::~Context()
 
 void WpEditor::Core::Context::ResetProjectSettings()
 {
-	projectSettings.RemwpeAll();
+	projectSettings.RemoveAll();
 	projectSettings.Add<float>("gravity", -9.81f);
 	projectSettings.Add<int>("physics_frequency", 60);
 	projectSettings.Add<int>("x_resolution", 1280);

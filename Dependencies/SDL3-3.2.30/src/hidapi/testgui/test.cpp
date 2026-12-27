@@ -157,7 +157,7 @@ MainWindow::MainWindow(FXApp *app)
 	new FXHorizontalFrame(vf);
 	
 	// Output Group Box
-	FXGroupBox *gb = new FXGroupBox(vf, "Output", FRAME_GROWPE|LAYOUT_FILL_X);
+	FXGroupBox *gb = new FXGroupBox(vf, "Output", FRAME_GROOVE|LAYOUT_FILL_X);
 	FXMatrix *matrix = new FXMatrix(gb, 3, MATRIX_BY_COLUMNS|LAYOUT_FILL_X);
 	new FXLabel(matrix, "Data");
 	new FXLabel(matrix, "Length");
@@ -184,7 +184,7 @@ MainWindow::MainWindow(FXApp *app)
 
 
 	// Input Group Box
-	gb = new FXGroupBox(vf, "Input", FRAME_GROWPE|LAYOUT_FILL_X|LAYOUT_FILL_Y);
+	gb = new FXGroupBox(vf, "Input", FRAME_GROOVE|LAYOUT_FILL_X|LAYOUT_FILL_Y);
 	FXVerticalFrame *innerVF = new FXVerticalFrame(gb, LAYOUT_FILL_X|LAYOUT_FILL_Y);
 	input_text = new FXText(new FXHorizontalFrame(innerVF,LAYOUT_FILL_X|LAYOUT_FILL_Y|FRAME_SUNKEN|FRAME_THICK, 0,0,0,0, 0,0,0,0), NULL, 0, LAYOUT_FILL_X|LAYOUT_FILL_Y);
 	input_text->setEditable(false);
@@ -274,7 +274,7 @@ MainWindow::onDisconnect(FXObject *sender, FXSelector sel, void *ptr)
 	connect_button->enable();
 	disconnect_button->disable();
 
-	getApp()->remwpeTimeout(this, ID_TIMER);
+	getApp()->removeTimeout(this, ID_TIMER);
 	
 	return 1;
 }

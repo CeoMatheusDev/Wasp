@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #ifndef SDL_gamepad_c_h_
@@ -33,7 +33,7 @@ extern bool SDL_InitGamepads(void);
 extern void SDL_QuitGamepads(void);
 
 extern void SDL_PrivateGamepadAdded(SDL_JoystickID instance_id);
-extern void SDL_PrivateGamepadRemwped(SDL_JoystickID instance_id);
+extern void SDL_PrivateGamepadRemoved(SDL_JoystickID instance_id);
 
 // Function to return whether a joystick name and GUID is a gamepad
 extern bool SDL_IsGamepadNameAndGUID(const char *name, SDL_GUID guid);

@@ -13,7 +13,7 @@ Pod::Spec.new do |spec|
   spec.license      = { :type=> "GNU GPLv3 or BSD or HIDAPI original", :file => "LICENSE.txt" }
 
   spec.authors      = { "Alan Ott" => "alan@signal11.us",
-                        "Ludwpic Rousseau" => "rousseau@debian.org",
+                        "Ludovic Rousseau" => "rousseau@debian.org",
                         "libusb/hidapi Team" => "https://github.com/libusb/hidapi/blob/master/AUTHORS.txt",
                       }
 

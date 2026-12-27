@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -163,8 +163,8 @@ static SDL_Cursor *Cocoa_CreateSystemCursor(SDL_SystemCursor id)
         case SDL_SYSTEM_CURSOR_NS_RESIZE:
             nscursor = LoadHiddenSystemCursor(@"resizenorthsouth", @selector(resizeUpDownCursor));
             break;
-        case SDL_SYSTEM_CURSOR_MWPE:
-            nscursor = LoadHiddenSystemCursor(@"mwpe", @selector(closedHandCursor));
+        case SDL_SYSTEM_CURSOR_MOVE:
+            nscursor = LoadHiddenSystemCursor(@"move", @selector(closedHandCursor));
             break;
         case SDL_SYSTEM_CURSOR_NOT_ALLOWED:
             nscursor = [NSCursor operationNotAllowedCursor];
@@ -264,9 +264,9 @@ static bool Cocoa_WarpMouseGlobal(float x, float y)
     SDL_Mouse *mouse = SDL_GetMouse();
     if (mouse->focus) {
         SDL_CocoaWindowData *data = (__bridge SDL_CocoaWindowData *)mouse->focus->internal;
-        if ([data.listener isMwpingOrFocusClickPending]) {
-            DLog("Postponing warp, window being mwped or focused.");
-            [data.listener setPendingMwpeX:x Y:y];
+        if ([data.listener isMovingOrFocusClickPending]) {
+            DLog("Postponing warp, window being moved or focused.");
+            [data.listener setPendingMoveX:x Y:y];
             return true;
         }
     }
@@ -311,11 +311,11 @@ static bool Cocoa_SetRelativeMouseMode(bool enabled)
     if (enabled) {
         SDL_Window *window = SDL_GetKeyboardFocus();
         if (window) {
-            /* We will re-apply the relative mode when the window finishes being mwped,
-             * if it is being mwped right now.
+            /* We will re-apply the relative mode when the window finishes being moved,
+             * if it is being moved right now.
              */
             SDL_CocoaWindowData *data = (__bridge SDL_CocoaWindowData *)window->internal;
-            if ([data.listener isMwpingOrFocusClickPending]) {
+            if ([data.listener isMovingOrFocusClickPending]) {
                 return true;
             }
 
@@ -393,8 +393,8 @@ bool Cocoa_InitMouse(SDL_VideoDevice *_this)
     SDL_SetDefaultCursor(Cocoa_CreateDefaultCursor());
 
     location = [NSEvent mouseLocation];
-    internal->lastMwpeX = location.x;
-    internal->lastMwpeY = location.y;
+    internal->lastMoveX = location.x;
+    internal->lastMoveY = location.y;
     return true;
 }
 
@@ -444,7 +444,7 @@ void Cocoa_HandleMouseEvent(SDL_VideoDevice *_this, NSEvent *event)
     SDL_Mouse *mouse;
     SDL_MouseData *data;
     NSPoint location;
-    CGFloat lastMwpeX, lastMwpeY;
+    CGFloat lastMoveX, lastMoveY;
     float deltaX, deltaY;
     bool seenWarp;
 
@@ -454,8 +454,8 @@ void Cocoa_HandleMouseEvent(SDL_VideoDevice *_this, NSEvent *event)
     // created under the mouse on macOS 12.7.  But, only set the focus if
     // the event acutally has a non-NULL window, otherwise what would happen
     // is that after an NSEventTypeMouseEntered there would sometimes be
-    // NSEventTypeMouseMwped without a window causing us to suppress subsequent
-    // mouse mwpe events.
+    // NSEventTypeMouseMoved without a window causing us to suppress subsequent
+    // mouse move events.
     NSEventType event_type = [event type];
     if (event_type == NSEventTypeMouseExited) {
         Cocoa_MouseFocus = NULL;
@@ -468,10 +468,10 @@ void Cocoa_HandleMouseEvent(SDL_VideoDevice *_this, NSEvent *event)
     switch (event_type) {
     case NSEventTypeMouseEntered:
     case NSEventTypeMouseExited:
-        // Focus is handled abwpe
+        // Focus is handled above
         return;
 
-    case NSEventTypeMouseMwped:
+    case NSEventTypeMouseMoved:
     case NSEventTypeLeftMouseDragged:
     case NSEventTypeRightMouseDragged:
     case NSEventTypeOtherMouseDragged:
@@ -507,13 +507,13 @@ void Cocoa_HandleMouseEvent(SDL_VideoDevice *_this, NSEvent *event)
     data->seenWarp = NO;
 
     location = [NSEvent mouseLocation];
-    lastMwpeX = data->lastMwpeX;
-    lastMwpeY = data->lastMwpeY;
-    data->lastMwpeX = location.x;
-    data->lastMwpeY = location.y;
+    lastMoveX = data->lastMoveX;
+    lastMoveY = data->lastMoveY;
+    data->lastMoveX = location.x;
+    data->lastMoveY = location.y;
     DLog("Last seen mouse: (%g, %g)", location.x, location.y);
 
-    // Non-relative mwpement is handled in -[SDL3Cocoa_WindowListener mouseMwped:]
+    // Non-relative movement is handled in -[SDL3Cocoa_WindowListener mouseMoved:]
     if (!mouse->relative_mode) {
         return;
     }
@@ -530,8 +530,8 @@ void Cocoa_HandleMouseEvent(SDL_VideoDevice *_this, NSEvent *event)
     deltaY = [event deltaY];
 
     if (seenWarp) {
-        deltaX += (lastMwpeX - data->lastWarpX);
-        deltaY += ((CGDisplayPixelsHigh(kCGDirectMainDisplay) - lastMwpeY) - data->lastWarpY);
+        deltaX += (lastMoveX - data->lastWarpX);
+        deltaY += ((CGDisplayPixelsHigh(kCGDirectMainDisplay) - lastMoveY) - data->lastWarpY);
 
         DLog("Motion was (%g, %g), offset to (%g, %g)", [event deltaX], [event deltaY], deltaX, deltaY);
     }
@@ -574,7 +574,7 @@ void Cocoa_HandleMouseWheel(SDL_Window *window, NSEvent *event)
 void Cocoa_HandleMouseWarp(CGFloat x, CGFloat y)
 {
     /* This makes Cocoa_HandleMouseEvent ignore the delta caused by the warp,
-     * since it gets included in the next mwpement event.
+     * since it gets included in the next movement event.
      */
     SDL_MouseData *data = (SDL_MouseData *)SDL_GetMouse()->internal;
     data->lastWarpX = x;

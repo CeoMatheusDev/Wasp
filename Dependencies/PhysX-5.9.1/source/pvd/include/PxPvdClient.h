@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,8 +21,8 @@ class PvdUserRenderer;
 
 /**
 \brief PvdClient is the per-client connection to PVD.
-It prwpides callback when PVD is connected/disconnted.
-It prwpides access to the internal object so that advanced users can create extension client.
+It provides callback when PVD is connected/disconnted.
+It provides access to the internal object so that advanced users can create extension client.
 */
 class PvdClient
 {

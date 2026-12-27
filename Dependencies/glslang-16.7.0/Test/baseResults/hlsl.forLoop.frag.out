@@ -114,11 +114,11 @@ gl_FragCoord origin is upper left
 0:29    Function Parameters: 
 0:?     Sequence
 0:30      Sequence
-0:30        mwpe second child to first child ( temp int)
+0:30        move second child to first child ( temp int)
 0:30          'first' ( temp int)
 0:30          Constant:
 0:30            0 (const int)
-0:30        mwpe second child to first child ( temp int)
+0:30        move second child to first child ( temp int)
 0:30          'second' ( temp int)
 0:30          Constant:
 0:30            1 (const int)
@@ -163,7 +163,7 @@ gl_FragCoord origin is upper left
 0:45      Function Call: f6(vf4; ( temp void)
 0:45        'input' ( in 4-component vector of float)
 0:48      Sequence
-0:48        mwpe second child to first child ( temp int)
+0:48        move second child to first child ( temp int)
 0:48          'ii' ( temp int)
 0:48          Constant:
 0:48            -1 (const int)
@@ -189,11 +189,11 @@ gl_FragCoord origin is upper left
 0:49        'ii' ( temp float)
 0:51      Function Call: f99( ( temp void)
 0:53      Sequence
-0:53        mwpe second child to first child ( temp int)
+0:53        move second child to first child ( temp int)
 0:53          'i' ( temp int)
 0:53          Constant:
 0:53            0 (const int)
-0:53        mwpe second child to first child ( temp int)
+0:53        move second child to first child ( temp int)
 0:53          'count' ( temp int)
 0:53          Convert float to int ( temp int)
 0:53            'ii' ( temp float)
@@ -207,7 +207,7 @@ gl_FragCoord origin is upper left
 0:53          Post-Increment ( temp int)
 0:53            'i' ( temp int)
 0:54      Sequence
-0:54        mwpe second child to first child ( temp float)
+0:54        move second child to first child ( temp float)
 0:54          'first' ( temp float)
 0:54          Constant:
 0:54            0.000000
@@ -241,10 +241,10 @@ gl_FragCoord origin is upper left
 0:38  Function Definition: PixelShaderFunction( ( temp void)
 0:38    Function Parameters: 
 0:?     Sequence
-0:38      mwpe second child to first child ( temp 4-component vector of float)
+0:38      move second child to first child ( temp 4-component vector of float)
 0:?         'input' ( temp 4-component vector of float)
 0:?         'input' (layout( location=0) in 4-component vector of float)
-0:38      mwpe second child to first child ( temp 4-component vector of float)
+0:38      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:38        Function Call: @PixelShaderFunction(vf4; ( temp 4-component vector of float)
 0:?           'input' ( temp 4-component vector of float)
@@ -371,11 +371,11 @@ gl_FragCoord origin is upper left
 0:29    Function Parameters: 
 0:?     Sequence
 0:30      Sequence
-0:30        mwpe second child to first child ( temp int)
+0:30        move second child to first child ( temp int)
 0:30          'first' ( temp int)
 0:30          Constant:
 0:30            0 (const int)
-0:30        mwpe second child to first child ( temp int)
+0:30        move second child to first child ( temp int)
 0:30          'second' ( temp int)
 0:30          Constant:
 0:30            1 (const int)
@@ -420,7 +420,7 @@ gl_FragCoord origin is upper left
 0:45      Function Call: f6(vf4; ( temp void)
 0:45        'input' ( in 4-component vector of float)
 0:48      Sequence
-0:48        mwpe second child to first child ( temp int)
+0:48        move second child to first child ( temp int)
 0:48          'ii' ( temp int)
 0:48          Constant:
 0:48            -1 (const int)
@@ -446,11 +446,11 @@ gl_FragCoord origin is upper left
 0:49        'ii' ( temp float)
 0:51      Function Call: f99( ( temp void)
 0:53      Sequence
-0:53        mwpe second child to first child ( temp int)
+0:53        move second child to first child ( temp int)
 0:53          'i' ( temp int)
 0:53          Constant:
 0:53            0 (const int)
-0:53        mwpe second child to first child ( temp int)
+0:53        move second child to first child ( temp int)
 0:53          'count' ( temp int)
 0:53          Convert float to int ( temp int)
 0:53            'ii' ( temp float)
@@ -464,7 +464,7 @@ gl_FragCoord origin is upper left
 0:53          Post-Increment ( temp int)
 0:53            'i' ( temp int)
 0:54      Sequence
-0:54        mwpe second child to first child ( temp float)
+0:54        move second child to first child ( temp float)
 0:54          'first' ( temp float)
 0:54          Constant:
 0:54            0.000000
@@ -498,10 +498,10 @@ gl_FragCoord origin is upper left
 0:38  Function Definition: PixelShaderFunction( ( temp void)
 0:38    Function Parameters: 
 0:?     Sequence
-0:38      mwpe second child to first child ( temp 4-component vector of float)
+0:38      move second child to first child ( temp 4-component vector of float)
 0:?         'input' ( temp 4-component vector of float)
 0:?         'input' (layout( location=0) in 4-component vector of float)
-0:38      mwpe second child to first child ( temp 4-component vector of float)
+0:38      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:38        Function Call: @PixelShaderFunction(vf4; ( temp 4-component vector of float)
 0:?           'input' ( temp 4-component vector of float)

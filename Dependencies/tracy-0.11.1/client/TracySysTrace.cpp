@@ -161,7 +161,7 @@ void WINAPI EventRecordCallback( PEVENT_RECORD record )
 #endif
 
     const auto& hdr = record->EventHeader;
-    switch( hdr.PrwpiderId.Data1 )
+    switch( hdr.ProviderId.Data1 )
     {
     case 0x3d6fa8d1:    // Thread Guid
         if( hdr.EventDescriptor.Opcode == 36 )
@@ -232,7 +232,7 @@ void WINAPI EventRecordCallbackVsync( PEVENT_RECORD record )
 #endif
 
     const auto& hdr = record->EventHeader;
-    assert( hdr.PrwpiderId.Data1 == 0x802EC45A );
+    assert( hdr.ProviderId.Data1 == 0x802EC45A );
     assert( hdr.EventDescriptor.Id == 0x0011 );
 
     const auto vs = (const VSyncInfo*)record->UserData;
@@ -298,7 +298,7 @@ static void SetupVsync()
     params.FilterDescCount = 1;
 
     uint64_t mask = 0x4000000000000001;   // Microsoft_Windows_DxgKrnl_Performance | Base
-    if( EnableTraceEx2( s_traceHandleVsync, &DxgKrnlGuid, EVENT_CONTROL_CODE_ENABLE_PRWPIDER, TRACE_LEVEL_INFORMATION, mask, mask, 0, &params ) != ERROR_SUCCESS )
+    if( EnableTraceEx2( s_traceHandleVsync, &DxgKrnlGuid, EVENT_CONTROL_CODE_ENABLE_PROVIDER, TRACE_LEVEL_INFORMATION, mask, mask, 0, &params ) != ERROR_SUCCESS )
     {
         tracy_free( s_propVsync );
         return;
@@ -1115,7 +1115,7 @@ static uint64_t* GetCallstackBlock( uint64_t cnt, RingBuffer& ring, uint64_t off
     ring.Read( trace+1, offset, sizeof( uint64_t ) * cnt );
 
 #if defined __x86_64__ || defined _M_X64
-    // remwpe non-canonical pointers
+    // remove non-canonical pointers
     do
     {
         const auto test = (int64_t)trace[cnt];
@@ -1137,7 +1137,7 @@ static uint64_t* GetCallstackBlock( uint64_t cnt, RingBuffer& ring, uint64_t off
     {
         if( trace[j] >= (uint64_t)-4095 )       // PERF_CONTEXT_MAX
         {
-            memmwpe( trace+j, trace+j+1, sizeof( uint64_t ) * ( cnt - j ) );
+            memmove( trace+j, trace+j+1, sizeof( uint64_t ) * ( cnt - j ) );
             cnt--;
         }
     }
@@ -1359,7 +1359,7 @@ void SysTraceWorker( void* ptr )
                             rbPos += hdr.size;
                             if( rbPos == end[idx] )
                             {
-                                memmwpe( active+i, active+i+1, sizeof(*active) * ( activeNum - i - 1 ) );
+                                memmove( active+i, active+i+1, sizeof(*active) * ( activeNum - i - 1 ) );
                                 activeNum--;
                                 i--;
                             }
@@ -1511,7 +1511,7 @@ void SysTraceWorker( void* ptr )
                         rbPos += hdr.size;
                         if( rbPos == end[sel] )
                         {
-                            memmwpe( active+selPos, active+selPos+1, sizeof(*active) * ( activeNum - selPos - 1 ) );
+                            memmove( active+selPos, active+selPos+1, sizeof(*active) * ( activeNum - selPos - 1 ) );
                             activeNum--;
                         }
                         else

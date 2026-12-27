@@ -21,7 +21,7 @@
 */
 #define LUA_TUPVAL	LUA_NUMTYPES  /* upvalues */
 #define LUA_TPROTO	(LUA_NUMTYPES+1)  /* function prototypes */
-#define LUA_TDEADKEY	(LUA_NUMTYPES+2)  /* remwped keys in tables */
+#define LUA_TDEADKEY	(LUA_NUMTYPES+2)  /* removed keys in tables */
 
 
 
@@ -77,14 +77,14 @@ typedef struct TValue {
 #define rawtt(o)	((o)->tt_)
 
 /* tag with no variants (bits 0-3) */
-#define nwpariant(t)	((t) & 0x0F)
+#define novariant(t)	((t) & 0x0F)
 
 /* type tag of a TValue (bits 0-3 for tags + variant bits 4-5) */
 #define withvariant(t)	((t) & 0x3F)
 #define ttypetag(o)	withvariant(rawtt(o))
 
 /* type of a TValue */
-#define ttype(o)	(nwpariant(rawtt(o)))
+#define ttype(o)	(novariant(rawtt(o)))
 
 
 /* Macros to test type */
@@ -306,7 +306,7 @@ typedef struct GCObject {
 
 #define gcvalueraw(v)	((v).gc)
 
-#define setgcwpalue(L,obj,x) \
+#define setgcovalue(L,obj,x) \
   { TValue *io = (obj); GCObject *i_g=(x); \
     val_(io).gc = i_g; settt_(io, ctb(i_g->tt)); }
 
@@ -771,7 +771,7 @@ typedef struct Table {
 ** Dead keys in tables have the tag DEADKEY but keep their original
 ** gcvalue. This distinguishes them from regular keys but allows them to
 ** be found when searched in a special way. ('next' needs that to find
-** keys remwped from a table during a traversal.)
+** keys removed from a table during a traversal.)
 */
 #define setdeadkey(node)	(keytt(node) = LUA_TDEADKEY)
 #define keyisdead(node)		(keytt(node) == LUA_TDEADKEY)

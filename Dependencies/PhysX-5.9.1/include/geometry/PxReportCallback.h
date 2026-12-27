@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -153,9 +153,9 @@ namespace physx
 	/**
 	\brief External storage report callback
 
-	This is the same as a regular callback, except the destination buffer is a user-prwpided external buffer.
+	This is the same as a regular callback, except the destination buffer is a user-provided external buffer.
 
-	Typically the prwpided buffer can be larger here than for PxLocalStorageReportCallback, and it could
+	Typically the provided buffer can be larger here than for PxLocalStorageReportCallback, and it could
 	even be a scratchpad-kind of memory shared by multiple sub-systems.
 
 	This would be the same as having a C-style buffer to write out results in the query interface.
@@ -198,10 +198,10 @@ namespace physx
 	/**
 	\brief Dynamic array report callback
 
-	This callback emulates the behavior of pushing results to a (user-prwpided) dynamic array.
+	This callback emulates the behavior of pushing results to a (user-provided) dynamic array.
 
 	This customized callback does not actually call users back during the query, results are
-	available afterwards in the prwpided dynamic array. This would be the same as having a PxArray
+	available afterwards in the provided dynamic array. This would be the same as having a PxArray
 	directly in the query interface.
 
 	\see PxReportCallback

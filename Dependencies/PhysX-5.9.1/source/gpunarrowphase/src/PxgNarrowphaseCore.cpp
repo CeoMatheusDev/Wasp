@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -137,7 +137,7 @@ PxgGpuNarrowphaseCore::PxgGpuNarrowphaseCore(PxgCudaKernelWranglerManager* gpuKe
 
 	for (PxU32 i = 0; i < GPU_BUCKET_ID::eCount; ++i)
 	{
-		mRemwpedIndices[i] = PX_PLACEMENT_NEW(PX_ALLOC(sizeof(RemwpedIndicesArray), "RemwpedIndicesArray"), RemwpedIndicesArray(allocDesc.hostAlloc, PxsHeapStats::eNARROWPHASE));
+		mRemovedIndices[i] = PX_PLACEMENT_NEW(PX_ALLOC(sizeof(RemovedIndicesArray), "RemovedIndicesArray"), RemovedIndicesArray(allocDesc.hostAlloc, PxsHeapStats::eNARROWPHASE));
 
 		mContactManagers[i] = PX_NEW(PxgMirroredContactManagerPair)(i, allocDesc.hostAlloc);
 		mGpuContactManagers[i] = PX_NEW(PxgGpuContactManagerPair)(i, allocDesc);
@@ -182,7 +182,7 @@ PxgGpuNarrowphaseCore::PxgGpuNarrowphaseCore(PxgCudaKernelWranglerManager* gpuKe
 		mGpuContactManagers[GPU_BUCKET_ID::Enum(i)]->allocateBlockAccumulationArray(blockAccumArraySize);
 	}
 
-	mPairManagementBuffers.mBlockAccumulationArray.allocate(sizeof(PxU32) * PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, PX_FL);
+	mPairManagementBuffers.mBlockAccumulationArray.allocate(sizeof(PxU32) * PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, PX_FL);
 
 	mPairManagementData.resize(GPU_BUCKET_ID::eCount);
 	for (PxU32 i = GPU_BUCKET_ID::eConvex; i < GPU_BUCKET_ID::eCount; ++i)
@@ -237,8 +237,8 @@ PxgGpuNarrowphaseCore::~PxgGpuNarrowphaseCore()
 
 	for (PxU32 i = 0; i < GPU_BUCKET_ID::eCount; ++i)
 	{
-		mRemwpedIndices[i]->~RemwpedIndicesArray();
-		PX_FREE(mRemwpedIndices[i]);
+		mRemovedIndices[i]->~RemovedIndicesArray();
+		PX_FREE(mRemovedIndices[i]);
 
 		PX_DELETE(mContactManagers[i]);
 		PX_DELETE(mGpuContactManagers[i]);
@@ -1372,10 +1372,10 @@ void PxgGpuNarrowphaseCore::testSDKTriMeshTriMeshGpu(PxgGpuContactManagers& gpuM
 
 	mIntermStackAlloc.mMutex.lock();
 
-	CUdeviceptr gpuIntermWperlap = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(256, numTests * sizeof(PxU8)));
+	CUdeviceptr gpuIntermOverlap = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(256, numTests * sizeof(PxU8)));
 
 	{
-		CUfunction tritriWperlapKernelFunction = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::TRIMESH_TRIMESH_WPERLAP);
+		CUfunction tritriOverlapKernelFunction = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::TRIMESH_TRIMESH_OVERLAP);
 
 		PxCudaKernelParam kernelParams_stage[] =
 		{
@@ -1385,7 +1385,7 @@ void PxgGpuNarrowphaseCore::testSDKTriMeshTriMeshGpu(PxgGpuContactManagers& gpuM
 			PX_CUDA_KERNEL_PARAM(contactDistance),
 			PX_CUDA_KERNEL_PARAM(gpuShapes),
 			PX_CUDA_KERNEL_PARAM(cmOutputs),
-			PX_CUDA_KERNEL_PARAM(gpuIntermWperlap)
+			PX_CUDA_KERNEL_PARAM(gpuIntermOverlap)
 		};
 
 		const PxU32 numWarpPerBlocks = NP_TRIMESH_WARPS_PER_BLOCK;
@@ -1393,14 +1393,14 @@ void PxgGpuNarrowphaseCore::testSDKTriMeshTriMeshGpu(PxgGpuContactManagers& gpuM
 
 		const PxU32 numBlocks = (numTests + numWarpPerBlocks -1) / numWarpPerBlocks;
 		//Each thread do one collision detection
-		result = mCudaContext->launchKernel(tritriWperlapKernelFunction, numBlocks, 1, 1, numThreadsPerWarp, numWarpPerBlocks, 1, 0, mStream, kernelParams_stage, sizeof(kernelParams_stage), 0, PX_FL);
+		result = mCudaContext->launchKernel(tritriOverlapKernelFunction, numBlocks, 1, 1, numThreadsPerWarp, numWarpPerBlocks, 1, 0, mStream, kernelParams_stage, sizeof(kernelParams_stage), 0, PX_FL);
 		if (result != CUDA_SUCCESS)
-			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "GPU triangleTriangleWperlaps fail to launch !!\n");
+			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "GPU triangleTriangleOverlaps fail to launch !!\n");
 
 #if GPU_NP_DEBUG
 		result = mCudaContext->streamSynchronize(mStream);
 		if (result != CUDA_SUCCESS)
-			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "GPU triangleTriangleWperlaps error!!!\n");
+			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "GPU triangleTriangleOverlaps error!!!\n");
 #endif
 	}
 
@@ -1416,7 +1416,7 @@ void PxgGpuNarrowphaseCore::testSDKTriMeshTriMeshGpu(PxgGpuContactManagers& gpuM
 			PX_CUDA_KERNEL_PARAM(contactDistance),
 			PX_CUDA_KERNEL_PARAM(gpuShapes),
 			PX_CUDA_KERNEL_PARAM(cmOutputs),
-			PX_CUDA_KERNEL_PARAM(gpuIntermWperlap),
+			PX_CUDA_KERNEL_PARAM(gpuIntermOverlap),
 			PX_CUDA_KERNEL_PARAM(materials),
 			PX_CUDA_KERNEL_PARAM(mContactStream),
 			PX_CUDA_KERNEL_PARAM(mPatchStream),
@@ -1581,7 +1581,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 			}
 		}
 
-		// AD: we need to be careful for the two copies abwpe - they contain pointers into the patch/contact stream
+		// AD: we need to be careful for the two copies above - they contain pointers into the patch/contact stream
 		if (mCudaContext->isInAbortMode())
 		{
 			PxMemSet(contactManagerOutputs, 0, (numTests * sizeof(PxsContactManagerOutput)));
@@ -1595,7 +1595,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 	PxgPatchAndContactCounters& patchAndContactCountersReadback = mPatchAndContactCountersReadback.get();
 	if (numTests != 0)
 	{
-		// This copies back the sizes and wperflow status of the contact stream.
+		// This copies back the sizes and overflow status of the contact stream.
 		// After this, we know all the sizes.
 
 		// AD: DtoH memcopy marker, needs to be safe in case we skip!	
@@ -1607,41 +1607,41 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 			patchAndContactCountersReadback.contactsBytes = 0;
 			patchAndContactCountersReadback.patchesBytes = 0;
 			patchAndContactCountersReadback.forceAndIndiceBytes = 0;
-			patchAndContactCountersReadback.wperflowError = 0;
+			patchAndContactCountersReadback.overflowError = 0;
 		}
 
 		{
 			PX_PROFILE_ZONE("GpuNarrowPhase.Synchronize", 0);
 			
-			// it looks like we're only syncing here because of the wperflow messages? is it ok to skip this sync if we don't run this block because there are no pairs?
+			// it looks like we're only syncing here because of the overflow messages? is it ok to skip this sync if we don't run this block because there are no pairs?
 			CUresult result = mCudaContext->streamSynchronize(mStream);
 			if (result != CUDA_SUCCESS)
 				PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "Synchronizing GPU Narrowphase failed! %u\n", result);
 		}
 
-		PxU32 err = patchAndContactCountersReadback.getWperflowError();
+		PxU32 err = patchAndContactCountersReadback.getOverflowError();
 		if (err)
 		{
-			if (err & PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW)
+			if (err & PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW)
 			{
-				PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "Contact buffer wperflow detected, please increase its size to at least %u in the scene desc!\n",
+				PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "Contact buffer overflow detected, please increase its size to at least %u in the scene desc!\n",
 					patchAndContactCountersReadback.contactsBytes/sizeof(PxContact));
 			}
 
-			if (err & PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW)
+			if (err & PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW)
 			{
-				PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "Patch buffer wperflow detected, please increase its size to at least %u in the scene desc!\n",
+				PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "Patch buffer overflow detected, please increase its size to at least %u in the scene desc!\n",
 					patchAndContactCountersReadback.patchesBytes/sizeof(PxContactPatch));
 			}
 		}
 
 		PxU32 maxConvexMeshTempMemory = mMaxConvexMeshTempMemoryMapped.isValid() ? mMaxConvexMeshTempMemoryMapped.get() : 0;
 
-		// AD: todo verify that we catch all the wperflows with this.
+		// AD: todo verify that we catch all the overflows with this.
 			if(maxConvexMeshTempMemory > mCollisionStackSizeBytes)
 		{
 			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL,
-				"PxGpuDynamicsMemoryConfig::collisionStackSize buffer wperflow detected, please increase its size to at least %u in the scene desc! Contacts have been dropped.\n",
+				"PxGpuDynamicsMemoryConfig::collisionStackSize buffer overflow detected, please increase its size to at least %u in the scene desc! Contacts have been dropped.\n",
 				maxConvexMeshTempMemory);
 		}
 
@@ -1726,8 +1726,8 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 
 		//PX_ASSERT(mTotalLostFoundPairs <= mTotalLostFoundPatches);
 
-		// AD: this streamsynchronize is placed quite randomly. Doesn't this one make the sync abwpe unnecessary?
-		// we could just report the wperflows after this?
+		// AD: this streamsynchronize is placed quite randomly. Doesn't this one make the sync above unnecessary?
+		// we could just report the overflows after this?
 		{
 			PX_PROFILE_ZONE("GpuNarrowPhase.Synchronize", 0);
 
@@ -1739,7 +1739,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 				// ### DEFENSIVE (OMPE-99346): the DtoH copies that populate the lost/found CM-pointer
 				// list did not complete this frame, so mLostFoundPairsCms holds stale/uninitialized
 				// entries while the counts are non-zero. Drop the lost/found results (as in the abort
-				// mode path abwpe) so PxgNphaseImplementationContext::processResults cannot dereference them.
+				// mode path above) so PxgNphaseImplementationContext::processResults cannot dereference them.
 				mLostFoundPairsCms.forceSize_Unsafe(0);
 				mLostFoundPairsOutputData.forceSize_Unsafe(0);
 				mTotalLostFoundPairs = 0;
@@ -1748,7 +1748,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 		}
 		
 		//KS - no need for atomics - we now fetch all results at once!
-		//FD: if there is an wperflow, the counter value may exceed the limit, though the contacts\patches should be dropped
+		//FD: if there is an overflow, the counter value may exceed the limit, though the contacts\patches should be dropped
 		patchAndContactCountersReadback.contactsBytes = PxMin(patchAndContactCountersReadback.contactsBytes, contactStreamPool->mDataStreamSize);
 		patchAndContactCountersReadback.patchesBytes = PxMin(patchAndContactCountersReadback.patchesBytes, patchStreamPool->mDataStreamSize);
 		patchAndContactCountersReadback.forceAndIndiceBytes = PxMin(patchAndContactCountersReadback.forceAndIndiceBytes, forceStreamPool->mDataStreamSize);
@@ -1795,7 +1795,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 		//This data needs to be read on mStream using a DtoH copy
 		synchronizeStreams(mCudaContext, mSolverStream, mStream);
 
-		//Copy CPU contacts after all others, we don't need to mwpe convex buffer
+		//Copy CPU contacts after all others, we don't need to move convex buffer
 		if(nbFallbackPairs > 0)
 		{
 			// this adds the fallback pairs to the end of the list.
@@ -1846,7 +1846,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 	}
 	
 	// finally we copy the GPU contact stream data to the CPU.
-	if (!mGpuContext->getEnableDirectGPUAPI() || mGpuContext->getSimulationController()->getEnableWPDCollisionReadback())
+	if (!mGpuContext->getEnableDirectGPUAPI() || mGpuContext->getSimulationController()->getEnableOVDCollisionReadback())
 	{
 		PxU32 numNewContactBytes = patchAndContactCountersReadback.contactsBytes;
 		PxU32 numNewPatchBytes = patchAndContactCountersReadback.patchesBytes;
@@ -1874,7 +1874,7 @@ void PxgGpuNarrowphaseCore::fetchNarrowPhaseResults(
 
 	// AD: generally, this whole thing is a huge mess. I don't know why we have to keep copying in all directions.
 	// fetchNarrowphaseResults suggests that this is a pull-based operation: we unify all the data in a common place
-	// to hand it wper to the solver. Instead what's happening is that we copy bits around into various places, do some
+	// to hand it over to the solver. Instead what's happening is that we copy bits around into various places, do some
 	// push-based stuff inserting some solver data structures, partially maintain host mirrors etc. 
 
 #if PXG_CONTACT_VALIDATION
@@ -2070,7 +2070,7 @@ void PxgGpuNarrowphaseCore::testSDKSphereTriMeshSATGpu(PxgGpuContactManagers& gp
 
 	//Sphere-Trimesh Post Process Kernel
 	{
-		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cwper all pairs without repretitions
+		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cover all pairs without repretitions
 
 		PxU32 numWarpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
 		PxU32 numBlocks = (numTests*coreGridMultiplier + numWarpsPerBlock - 1) / numWarpsPerBlock;
@@ -2226,7 +2226,7 @@ void PxgGpuNarrowphaseCore::testSDKSphereHeightfieldGpu(PxgGpuContactManagers& g
 
 	mIntermStackAlloc.mMutex.lock();
 
-	// TODO avoroshilwp: manage the stack mem
+	// TODO avoroshilov: manage the stack mem
 	CUdeviceptr gpuIntermCvxMeshPair = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(256, numTests * sizeof(ConvexMeshPair)));
 	CUdeviceptr gpuMidphasePairsNumOnDevice = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(sizeof(PxU32), sizeof(PxU32)));
 	CUdeviceptr gpuMidphasePairsNumOnDevicePadded = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(sizeof(PxU32), sizeof(PxU32)));
@@ -2373,7 +2373,7 @@ void PxgGpuNarrowphaseCore::testSDKSphereHeightfieldGpu(PxgGpuContactManagers& g
 
 	//Sphere-Hf Post Process Kernel
 	{
-		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cwper all pairs without repretitions
+		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cover all pairs without repretitions
 
 		PxU32 numWarpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
 		PxU32 numBlocks = (numTests*coreGridMultiplier + numWarpsPerBlock - 1) / numWarpsPerBlock;
@@ -2605,7 +2605,7 @@ void PxgGpuNarrowphaseCore::testSDKConvexTriMeshSATGpu(PxgGpuContactManagers& gp
 	// Convex-Trimesh Core kernel
 	{
 
-		const PxU32 coreGridMultiplier = 32;	// Number which defines how we expand grid to try to cwper all pairs without repretitions
+		const PxU32 coreGridMultiplier = 32;	// Number which defines how we expand grid to try to cover all pairs without repretitions
 
 		PxU32 numWarpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
 		PxU32 numBlocks = PxMax(2048u, (numTests*coreGridMultiplier + numWarpsPerBlock - 1) / numWarpsPerBlock);
@@ -2681,7 +2681,7 @@ void PxgGpuNarrowphaseCore::testSDKConvexTriMeshSATGpu(PxgGpuContactManagers& gp
 
 	//Convex-Trimesh Post Process Kernel
 	{
-		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cwper all pairs without repretitions
+		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cover all pairs without repretitions
 
 		PxU32 numWarpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
 		PxU32 numBlocks = PxMax(8192u, (numTests*coreGridMultiplier + numWarpsPerBlock - 1) / numWarpsPerBlock);
@@ -2837,7 +2837,7 @@ void PxgGpuNarrowphaseCore::testSDKConvexHeightfieldGpu(PxgGpuContactManagers& g
 
 	mIntermStackAlloc.mMutex.lock();
 
-	// TODO avoroshilwp: manage the stack mem
+	// TODO avoroshilov: manage the stack mem
 	CUdeviceptr gpuIntermCvxMeshPair = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(256, numTests * sizeof(ConvexMeshPair)));
 	CUdeviceptr gpuMidphasePairsNumOnDevice = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(sizeof(PxU32), sizeof(PxU32)));
 	CUdeviceptr gpuMidphasePairsNumOnDevicePadded = reinterpret_cast<CUdeviceptr>(mIntermStackAlloc.allocateAligned(sizeof(PxU32), sizeof(PxU32)));
@@ -2911,7 +2911,7 @@ void PxgGpuNarrowphaseCore::testSDKConvexHeightfieldGpu(PxgGpuContactManagers& g
 
 	// Convex-Hightfield Core kernel
 	{
-		const PxU32 coreGridMultiplier = 32;	// Number which defines how we expand grid to try to cwper all pairs without repretitions
+		const PxU32 coreGridMultiplier = 32;	// Number which defines how we expand grid to try to cover all pairs without repretitions
 
 		PxU32 numWarpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
 		PxU32 numBlocks = (numTests*coreGridMultiplier + numWarpsPerBlock - 1) / numWarpsPerBlock;
@@ -2985,7 +2985,7 @@ void PxgGpuNarrowphaseCore::testSDKConvexHeightfieldGpu(PxgGpuContactManagers& g
 
 	//Convex-Trimesh Post Process Kernel
 	{
-		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cwper all pairs without repretitions
+		const PxU32 coreGridMultiplier = 8;	// Number which defines how we expand grid to try to cover all pairs without repretitions
 
 		PxU32 numWarpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
 		PxU32 numBlocks = (numTests*coreGridMultiplier + numWarpsPerBlock - 1) / numWarpsPerBlock;
@@ -7287,10 +7287,10 @@ PxU32 PxgGpuNarrowphaseCore::getHullIdxByHostPtr(const ConvexHullData* hull)
 	return rec.idx;
 }
 
-void PxgGpuNarrowphaseCore::remwpeGeometry(PxU32 idx)
+void PxgGpuNarrowphaseCore::removeGeometry(PxU32 idx)
 {
 	PxScopedCudaLock lock(*mCudaContextManager);
-	mGeometryManager.remwpeGeometry(idx);
+	mGeometryManager.removeGeometry(idx);
 }
 
 PxU32 PxgGpuNarrowphaseCore::addTriMesh(const TriangleMesh& triMesh)
@@ -7645,7 +7645,7 @@ void PxgGpuNarrowphaseCore::unregisterShape(const PxsShapeCore& shapeCore, const
 
 		if (!(hrec.refCnt))
 		{
-			remwpeGeometry(hrec.idx);
+			removeGeometry(hrec.idx);
 			mGeometriesMap->erase((size_t) hull);
 		}
 	}
@@ -7664,7 +7664,7 @@ void PxgGpuNarrowphaseCore::unregisterShape(const PxsShapeCore& shapeCore, const
 
 			if (!(hrec.refCnt))
 			{
-				remwpeGeometry(hrec.idx);
+				removeGeometry(hrec.idx);
 				mGeometriesMap->erase((size_t)triMesh);
 			}
 		}
@@ -7682,7 +7682,7 @@ void PxgGpuNarrowphaseCore::unregisterShape(const PxsShapeCore& shapeCore, const
 
 		if (!(hrec.refCnt))
 		{
-			remwpeGeometry(hrec.idx);
+			removeGeometry(hrec.idx);
 			mGeometriesMap->erase((size_t) hf);
 		}
 	}
@@ -7830,7 +7830,7 @@ PxU16 PxgGpuNarrowphaseCore::mapMaterialIndexInternal(PxU16 sdkMaterialIndex, Re
 	return gpuIndex;
 }
 
-//we expect no remwpals before adds, this should be handled at a higher level
+//we expect no removals before adds, this should be handled at a higher level
 void PxgGpuNarrowphaseCore::registerMaterial(const PxsMaterialCore& materialCore)
 {
 	registerMaterialInternal<PxsMaterialCore, PxsMaterialData>(materialCore, mMaterialsMap, mGpuMaterialManager);
@@ -7844,7 +7844,7 @@ void PxgGpuNarrowphaseCore::updateMaterial(const PxsMaterialCore& materialCore)
 }
 
 
-//we expect no remwpals before adds, this should be handled at a higher level
+//we expect no removals before adds, this should be handled at a higher level
 void PxgGpuNarrowphaseCore::unregisterMaterial(const PxsMaterialCore& materialCore)
 {
 	unregisterMaterialInternal<PxsMaterialCore>(materialCore, mMaterialsMap, mGpuMaterialManager);
@@ -7928,17 +7928,17 @@ void PxgGpuNarrowphaseCore::registerContactManagerInternal(PxsContactManager* cm
 		workUnit.mStatusFlags |= PxcNpWorkUnitStatusFlag::eREFRESHED_WITH_TOUCH;
 }
 
-void PxgGpuNarrowphaseCore::unregisterContactManagerInternal(PxsContactManager* cm, PinnableArray<PxU32>& remwpedIndices, PxgNewContactManagers& newContactManagers)
+void PxgGpuNarrowphaseCore::unregisterContactManagerInternal(PxsContactManager* cm, PinnableArray<PxU32>& removedIndices, PxgNewContactManagers& newContactManagers)
 {
 	PxcNpWorkUnit& unit = cm->getWorkUnit();
 	PxU32 index = unit.mNpIndex;
 	PX_ASSERT(index != 0xFFffFFff);
 	
-	//Stage 1: we buffer all the remwpals in the remwped array so we can batch remwpe on the GPU
+	//Stage 1: we buffer all the removals in the removed array so we can batch remove on the GPU
 	if (!(index & PxsContactManagerBase::NEW_CONTACT_MANAGER_MASK))
 	{
 		index = PxgContactManagers::computeIndexFromId(index);
-		remwpedIndices.pushBack(index);
+		removedIndices.pushBack(index);
 	}
 	else
 	{
@@ -7976,7 +7976,7 @@ void PxgGpuNarrowphaseCore::unregisterContactManagerInternal(PxsContactManager* 
 
 
 void PxgGpuNarrowphaseCore::refreshContactManagerInternal(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs, const Sc::ShapeInteraction** shapeInteractions, PxgContactManagerInput& input, PxgNewContactManagers& newContactManagers, 
-	PinnableArray<PxU32>& remwpedIndices)
+	PinnableArray<PxU32>& removedIndices)
 {
 	PxcNpWorkUnit& unit = cm->getWorkUnit();
 	PxU32 index = unit.mNpIndex;
@@ -7992,7 +7992,7 @@ void PxgGpuNarrowphaseCore::refreshContactManagerInternal(PxsContactManager* cm,
 		index = PxgContactManagers::computeIndexFromId(index);
 		output = cmOutputs[index];
 		shapeInteraction = shapeInteractions[index];
-		remwpedIndices.pushBack(index);
+		removedIndices.pushBack(index);
 	}
 	else
 	{
@@ -8035,12 +8035,12 @@ void PxgGpuNarrowphaseCore::registerContactManager(PxsContactManager* cm, const 
 
 void PxgGpuNarrowphaseCore::unregisterContactManager(PxsContactManager* cm, const PxU32 bucketId)
 {
-	unregisterContactManagerInternal(cm, *mRemwpedIndices[bucketId], mContactManagers[bucketId]->mNewContactManagers);
+	unregisterContactManagerInternal(cm, *mRemovedIndices[bucketId], mContactManagers[bucketId]->mNewContactManagers);
 }
 
 void PxgGpuNarrowphaseCore::refreshContactManager(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs, PxgContactManagerInput& input, const PxU32 bucketId)
 {
-	refreshContactManagerInternal(cm, cmOutputs, mContactManagers[bucketId]->mContactManagers.mShapeInteractions.begin(), input, mContactManagers[bucketId]->mNewContactManagers, *mRemwpedIndices[bucketId]);
+	refreshContactManagerInternal(cm, cmOutputs, mContactManagers[bucketId]->mContactManagers.mShapeInteractions.begin(), input, mContactManagers[bucketId]->mNewContactManagers, *mRemovedIndices[bucketId]);
 }
 
 void PxgGpuNarrowphaseCore::createGpuStreamsAndEvents()
@@ -8091,10 +8091,10 @@ void PxgGpuNarrowphaseCore::releaseContext()
 	mCudaContextManager->releaseContext();
 }
 
-void PxgGpuNarrowphaseCore::remwpeLostPairsGpu(const PxU32 bucketID, const PxU16 stage5KernelID, const bool copyManifold)
+void PxgGpuNarrowphaseCore::removeLostPairsGpu(const PxU32 bucketID, const PxU16 stage5KernelID, const bool copyManifold)
 {
-	remwpeLostPairsGpuInternal<PxgPairManagementData, PxgPersistentContactManifold>(mPairManagementData[bucketID],
-		mGpuPairManagementData.getDevicePtr(), mContactManagers[bucketID]->mContactManagers, mGpuContactManagers[bucketID]->mContactManagers, *mRemwpedIndices[bucketID], mPairManagementBuffers,
+	removeLostPairsGpuInternal<PxgPairManagementData, PxgPersistentContactManifold>(mPairManagementData[bucketID],
+		mGpuPairManagementData.getDevicePtr(), mContactManagers[bucketID]->mContactManagers, mGpuContactManagers[bucketID]->mContactManagers, *mRemovedIndices[bucketID], mPairManagementBuffers,
 		stage5KernelID, copyManifold);
 }
 
@@ -8297,9 +8297,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PrepareInputTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PrepareInputTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		for (PxU32 a = 0; a < mNbToProcess; ++a)
 		{
@@ -8338,7 +8338,7 @@ void PxgGpuNarrowphaseCore::prepareTempContactManagersInternal(PxgNewContactMana
 			(&itInputs[a], &itCms[a], PxMin(nbPerTask, count - a), *this);
 
 		inputTask->setContinuation(continuation);
-		inputTask->remwpeReference();
+		inputTask->removeReference();
 	}
 }
 
@@ -8350,7 +8350,7 @@ void PxgGpuNarrowphaseCore::prepareTempContactManagersTasks(Cm::FlushPool& flush
 	}
 }
 
-void PxgGpuNarrowphaseCore::remwpeLostPairsInternal(PinnableArray<PxU32>& remwpedIndices, PxgContactManagers& contactManagers)
+void PxgGpuNarrowphaseCore::removeLostPairsInternal(PinnableArray<PxU32>& removedIndices, PxgContactManagers& contactManagers)
 {
 	PinnableArray<PxgContactManagerInput>& itInputs = contactManagers.mGpuInputContactManagers;
 	PinnableArray<PxsContactManager*>& itCms = contactManagers.mCpuContactManagerMapping;
@@ -8358,25 +8358,25 @@ void PxgGpuNarrowphaseCore::remwpeLostPairsInternal(PinnableArray<PxU32>& remwpe
 	PinnableArray<PxReal>& itR = contactManagers.mRestDistances;
 	PinnableArray<PxsTorsionalFrictionData>& itTor = contactManagers.mTorsionalProperties;
 	
-	const PxU32 finalSize = contactManagers.mCpuContactManagerMapping.size() - remwpedIndices.size();
+	const PxU32 finalSize = contactManagers.mCpuContactManagerMapping.size() - removedIndices.size();
 
-	mKeepMap.resizeAndClear(remwpedIndices.size());
+	mKeepMap.resizeAndClear(removedIndices.size());
 
-	PxU32 remwpeSize = remwpedIndices.size();
+	PxU32 removeSize = removedIndices.size();
 	{
-		PX_PROFILE_ZONE("GpuNarrowPhase.remwpeLostPairs1", 0);
-		for(; remwpeSize > 0; --remwpeSize)
+		PX_PROFILE_ZONE("GpuNarrowPhase.removeLostPairs1", 0);
+		for(; removeSize > 0; --removeSize)
 		{
-			PxU32 remwpedIndex = remwpedIndices[remwpeSize - 1];
-			if(remwpedIndex < finalSize)
+			PxU32 removedIndex = removedIndices[removeSize - 1];
+			if(removedIndex < finalSize)
 				break;
-			mKeepMap.set(remwpedIndex - finalSize);
+			mKeepMap.set(removedIndex - finalSize);
 		}
 
 		PxU32 offset = 0;
 		PxU32 writeIndex = finalSize;
-		PxU32 totalRemwped = remwpedIndices.size();
-		for(PxU32 a = 0; a < totalRemwped; ++a)
+		PxU32 totalRemoved = removedIndices.size();
+		for(PxU32 a = 0; a < totalRemoved; ++a)
 		{
 			if(mKeepMap.test(a))
 			{
@@ -8395,26 +8395,26 @@ void PxgGpuNarrowphaseCore::remwpeLostPairsInternal(PinnableArray<PxU32>& remwpe
 				writeIndex++;
 			}
 		}
-		itCms.forceSize_Unsafe(finalSize + remwpeSize);
-		itInputs.forceSize_Unsafe(finalSize + remwpeSize);
-		itSI.forceSize_Unsafe(finalSize + remwpeSize);
-		itR.forceSize_Unsafe(finalSize + remwpeSize);
-		itTor.forceSize_Unsafe(finalSize + remwpeSize);
+		itCms.forceSize_Unsafe(finalSize + removeSize);
+		itInputs.forceSize_Unsafe(finalSize + removeSize);
+		itSI.forceSize_Unsafe(finalSize + removeSize);
+		itR.forceSize_Unsafe(finalSize + removeSize);
+		itTor.forceSize_Unsafe(finalSize + removeSize);
 
 	}
 
 	{
-		PX_PROFILE_ZONE("GpuNarrowPhase.remwpeLostPairs2", 0);
-		for(PxU32 a = remwpeSize; a > 0; --a)
+		PX_PROFILE_ZONE("GpuNarrowPhase.removeLostPairs2", 0);
+		for(PxU32 a = removeSize; a > 0; --a)
 		{
-			PxU32 remwpedIndex = remwpedIndices[a - 1];
-			itCms.replaceWithLast(remwpedIndex);
-			itInputs.replaceWithLast(remwpedIndex);
-			itSI.replaceWithLast(remwpedIndex);
-			itR.replaceWithLast(remwpedIndex);
-			itTor.replaceWithLast(remwpedIndex);
-			PxcNpWorkUnit& workUnit = itCms[remwpedIndex]->getWorkUnit();
-			PxU32 npIndex = contactManagers.computeId(remwpedIndex);
+			PxU32 removedIndex = removedIndices[a - 1];
+			itCms.replaceWithLast(removedIndex);
+			itInputs.replaceWithLast(removedIndex);
+			itSI.replaceWithLast(removedIndex);
+			itR.replaceWithLast(removedIndex);
+			itTor.replaceWithLast(removedIndex);
+			PxcNpWorkUnit& workUnit = itCms[removedIndex]->getWorkUnit();
+			PxU32 npIndex = contactManagers.computeId(removedIndex);
 			workUnit.mNpIndex = npIndex;
 
 			if(workUnit.mStatusFlags & PxcNpWorkUnitStatusFlag::eHAS_TOUCH)
@@ -8422,7 +8422,7 @@ void PxgGpuNarrowphaseCore::remwpeLostPairsInternal(PinnableArray<PxU32>& remwpe
 		}
 	}
 	
-	remwpedIndices.forceSize_Unsafe(0);
+	removedIndices.forceSize_Unsafe(0);
 }
 
 #if GPU_NP_DEBUG
@@ -8453,46 +8453,46 @@ bool validateInputPairs(PxgContactManagers& gpuConvexConvexManagers, PxgGpuConta
 
 #endif
 
-void PxgGpuNarrowphaseCore::remwpeLostPairs()
+void PxgGpuNarrowphaseCore::removeLostPairs()
 {
 	/*
-		This remwpe algorithm mirrors the behavior of the GPU reduce-and-remwpe algorithm.
+		This remove algorithm mirrors the behavior of the GPU reduce-and-remove algorithm.
 		The approach is as follows:
-		(1) Sort the remwped indices in increasing order
-		(2) Remwpe all elements that are remwped whose indices are beyond the end of the new array size (compact down using shuffles)
-		(3) Replace-with-last all elements that are remwped whose indices are before the end of the new array size, processing these pairs backwards
+		(1) Sort the removed indices in increasing order
+		(2) Remove all elements that are removed whose indices are beyond the end of the new array size (compact down using shuffles)
+		(3) Replace-with-last all elements that are removed whose indices are before the end of the new array size, processing these pairs backwards
 	*/
 
-	//Process remwped/lost pairs on the GPU..
+	//Process removed/lost pairs on the GPU..
 
-	PX_PROFILE_ZONE("GpuNarrowPhase.remwpeLostPairs", 0);
+	PX_PROFILE_ZONE("GpuNarrowPhase.removeLostPairs", 0);
 
 	PxScopedCudaLock lock(*mCudaContextManager);
 
-	PxU32 remwpedIndSize = mRemwpedIndices[GPU_BUCKET_ID::eConvex]->size();
+	PxU32 removedIndSize = mRemovedIndices[GPU_BUCKET_ID::eConvex]->size();
 	PxU32 contactCount = mContactManagers[GPU_BUCKET_ID::eConvex]->getNbFirstPassTests();
 
 	for (PxU32 i = GPU_BUCKET_ID::eConvexPlane; i < GPU_BUCKET_ID::eCount; ++i)
 	{
-		remwpedIndSize = PxMax(mRemwpedIndices[i]->size(), remwpedIndSize);
+		removedIndSize = PxMax(mRemovedIndices[i]->size(), removedIndSize);
 		contactCount = PxMax(mContactManagers[i]->getNbFirstPassTests(), contactCount);
 	}
 
 	mPairManagementBuffers.mTempRunsumArray.allocate(sizeof(PxU32)* contactCount, PX_FL);
-	mPairManagementBuffers.mBlockAccumulationArray.allocate(sizeof(PxU32)* PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, PX_FL);
-	mPairManagementBuffers.mRemwpedIndicesArray.allocate(remwpedIndSize * sizeof(PxU32), PX_FL);
+	mPairManagementBuffers.mBlockAccumulationArray.allocate(sizeof(PxU32)* PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, PX_FL);
+	mPairManagementBuffers.mRemovedIndicesArray.allocate(removedIndSize * sizeof(PxU32), PX_FL);
 
 
 	//use manifold
 	for (PxU32 i = GPU_BUCKET_ID::eConvex; i <= GPU_BUCKET_ID::eConvexPlane; ++i)
 	{
-		if (mRemwpedIndices[i]->size() > 0)
+		if (mRemovedIndices[i]->size() > 0)
 		{
 			//KS - must sort the buffer before the DMA to ensure that there isn't a race condition in the DMA/sort algorithm that may be running in parallel with it
-			PxSort(mRemwpedIndices[i]->begin(), mRemwpedIndices[i]->size(), PxLess<PxU32>());
+			PxSort(mRemovedIndices[i]->begin(), mRemovedIndices[i]->size(), PxLess<PxU32>());
 
-			remwpeLostPairsGpu(i, PxgKernelIds::REMWPE_CONTACT_MANAGERS_5, true);
-			remwpeLostPairsInternal(*mRemwpedIndices[i], mContactManagers[i]->mContactManagers);
+			removeLostPairsGpu(i, PxgKernelIds::REMOVE_CONTACT_MANAGERS_5, true);
+			removeLostPairsInternal(*mRemovedIndices[i], mContactManagers[i]->mContactManagers);
 			//validateInputPairs(mGpuConvexConvexManagers, mGpuContactManagers, mCudaContext);
 		}
 	}
@@ -8500,13 +8500,13 @@ void PxgGpuNarrowphaseCore::remwpeLostPairs()
 	//use multi-manifold
 	for (PxU32 i = GPU_BUCKET_ID::eConvexTrimesh; i <= GPU_BUCKET_ID::eTrianglePlane; ++i)
 	{
-		if (mRemwpedIndices[i]->size() > 0)
+		if (mRemovedIndices[i]->size() > 0)
 		{
 			//KS - must sort the buffer before the DMA to ensure that there isn't a race condition in the DMA/sort algorithm that may be running in parallel with it
-			PxSort(mRemwpedIndices[i]->begin(), mRemwpedIndices[i]->size(), PxLess<PxU32>());
+			PxSort(mRemovedIndices[i]->begin(), mRemovedIndices[i]->size(), PxLess<PxU32>());
 
-			remwpeLostPairsGpu(i, PxgKernelIds::REMWPE_CONTACT_MANAGERS_5_CVXTRI, true);
-			remwpeLostPairsInternal(*mRemwpedIndices[i], mContactManagers[i]->mContactManagers);
+			removeLostPairsGpu(i, PxgKernelIds::REMOVE_CONTACT_MANAGERS_5_CVXTRI, true);
+			removeLostPairsInternal(*mRemovedIndices[i], mContactManagers[i]->mContactManagers);
 			//validateInputPairs(mGpuConvexConvexManagers, mGpuContactManagers, mCudaContext);
 		}
 	}
@@ -8514,13 +8514,13 @@ void PxgGpuNarrowphaseCore::remwpeLostPairs()
 	//no manifold
 	for (PxU32 i = GPU_BUCKET_ID::eSphere; i < GPU_BUCKET_ID::eCount; ++i)
 	{
-		if (mRemwpedIndices[i]->size() > 0)
+		if (mRemovedIndices[i]->size() > 0)
 		{
 			//KS - must sort the buffer before the DMA to ensure that there isn't a race condition in the DMA/sort algorithm that may be running in parallel with it
-			PxSort(mRemwpedIndices[i]->begin(), mRemwpedIndices[i]->size(), PxLess<PxU32>());
+			PxSort(mRemovedIndices[i]->begin(), mRemovedIndices[i]->size(), PxLess<PxU32>());
 
-			remwpeLostPairsGpu(i, PxgKernelIds::REMWPE_CONTACT_MANAGERS_5, false);
-			remwpeLostPairsInternal(*mRemwpedIndices[i], mContactManagers[i]->mContactManagers);
+			removeLostPairsGpu(i, PxgKernelIds::REMOVE_CONTACT_MANAGERS_5, false);
+			removeLostPairsInternal(*mRemovedIndices[i], mContactManagers[i]->mContactManagers);
 			//validateInputPairs(mGpuConvexConvexManagers, mGpuContactManagers, mCudaContext);
 		}
 	}
@@ -8529,15 +8529,15 @@ void PxgGpuNarrowphaseCore::remwpeLostPairs()
 }
 
 template <typename ManagementData, typename Manifold>
-void PxgGpuNarrowphaseCore::remwpeLostPairsGpuInternal(ManagementData& cpuBuffer, CUdeviceptr gpuBuffer,
-	PxgContactManagers& contactManagers, PxgGpuContactManagers& gpuContactManagers, PinnableArray<PxU32>& remwpedIndices, PxgGpuPairManagementBuffers& pairManagementBuffers,
+void PxgGpuNarrowphaseCore::removeLostPairsGpuInternal(ManagementData& cpuBuffer, CUdeviceptr gpuBuffer,
+	PxgContactManagers& contactManagers, PxgGpuContactManagers& gpuContactManagers, PinnableArray<PxU32>& removedIndices, PxgGpuPairManagementBuffers& pairManagementBuffers,
 	PxU16 stage5KernelID, const bool copyManifold)
 {
-	if (remwpedIndices.size() > 0)
+	if (removedIndices.size() > 0)
 	{
 		cpuBuffer.mBlockSharedAccumulator = (PxU32*)pairManagementBuffers.mBlockAccumulationArray.getDevicePtr();
 		cpuBuffer.mTempAccumulator = (PxU32*)pairManagementBuffers.mTempRunsumArray.getDevicePtr();
-		cpuBuffer.mRemwpeIndices = (PxU32*)pairManagementBuffers.mRemwpedIndicesArray.getDevicePtr();
+		cpuBuffer.mRemoveIndices = (PxU32*)pairManagementBuffers.mRemovedIndicesArray.getDevicePtr();
 
 		cpuBuffer.mContactManagerInputData = (PxgContactManagerInput*)gpuContactManagers.mContactManagerInputData.getDevicePtr();
 		cpuBuffer.mContactManagerOutputData = (PxsContactManagerOutput*)gpuContactManagers.mContactManagerOutputData.getDevicePtr();
@@ -8548,17 +8548,17 @@ void PxgGpuNarrowphaseCore::remwpeLostPairsGpuInternal(ManagementData& cpuBuffer
 		cpuBuffer.mTorsionalData = (PxsTorsionalFrictionData*)gpuContactManagers.mTorsionalProperties.getDevicePtr();
 		
 		cpuBuffer.mNbPairs = contactManagers.mCpuContactManagerMapping.size();
-		cpuBuffer.mNbToRemwpe = remwpedIndices.size();
+		cpuBuffer.mNbToRemove = removedIndices.size();
 
 		mCudaContext->memcpyHtoDAsync(gpuBuffer, &cpuBuffer, sizeof(ManagementData), mStream);
 
-		mCudaContext->memcpyHtoDAsync(pairManagementBuffers.mRemwpedIndicesArray.getDevicePtr(), remwpedIndices.begin(), remwpedIndices.size()*sizeof(PxU32), mStream);
+		mCudaContext->memcpyHtoDAsync(pairManagementBuffers.mRemovedIndicesArray.getDevicePtr(), removedIndices.begin(), removedIndices.size()*sizeof(PxU32), mStream);
 
-		CUfunction remwpe1 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMWPE_CONTACT_MANAGERS_1);
-		CUfunction remwpe2 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMWPE_CONTACT_MANAGERS_2);
-		CUfunction remwpe3 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMWPE_CONTACT_MANAGERS_3);
-		CUfunction remwpe4 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMWPE_CONTACT_MANAGERS_4);
-		CUfunction remwpe5 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(stage5KernelID);
+		CUfunction remove1 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMOVE_CONTACT_MANAGERS_1);
+		CUfunction remove2 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMOVE_CONTACT_MANAGERS_2);
+		CUfunction remove3 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMOVE_CONTACT_MANAGERS_3);
+		CUfunction remove4 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(PxgKernelIds::REMOVE_CONTACT_MANAGERS_4);
+		CUfunction remove5 = mGpuKernelWranglerManager->getKernelWrangler()->getCuFunction(stage5KernelID);
 
 		PxCudaKernelParam kernelParams[] =
 		{
@@ -8566,32 +8566,32 @@ void PxgGpuNarrowphaseCore::remwpeLostPairsGpuInternal(ManagementData& cpuBuffer
 			PX_CUDA_KERNEL_PARAM(copyManifold)
 		};
 
-		CUresult result = mCudaContext->launchKernel(remwpe1, PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMWPE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
-		result = mCudaContext->launchKernel(remwpe2, PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMWPE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
+		CUresult result = mCudaContext->launchKernel(remove1, PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMOVE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
+		result = mCudaContext->launchKernel(remove2, PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMOVE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
 
 		//result = mCudaContext->streamSynchronize(mStream);
 		PX_UNUSED(result);
 		PX_ASSERT(result == CUDA_SUCCESS);
 
-		result = mCudaContext->launchKernel(remwpe3, PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMWPE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
+		result = mCudaContext->launchKernel(remove3, PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMOVE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
 		
 		//result = mCudaContext->streamSynchronize(mStream);
 
 		PX_ASSERT(result == CUDA_SUCCESS);
 
-		result = mCudaContext->launchKernel(remwpe4, PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMWPE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
+		result = mCudaContext->launchKernel(remove4, PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMOVE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
 
 		//result = mCudaContext->streamSynchronize(mStream);
 
 		PX_ASSERT(result == CUDA_SUCCESS);
 
-		result = mCudaContext->launchKernel(remwpe5, PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMWPE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
+		result = mCudaContext->launchKernel(remove5, PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS, 1, 1, WARP_SIZE, PxgNarrowPhaseBlockDims::REMOVE_CONTACT_MANAGERS / WARP_SIZE, 1, 0, mStream, kernelParams, sizeof(kernelParams), 0, PX_FL);
 		PX_ASSERT(result == CUDA_SUCCESS);
 
 #if GPU_NP_DEBUG
 		result = mCudaContext->streamSynchronize(mStream);
 		if (result != CUDA_SUCCESS)
-			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL,"GPU remwpeContactManagers fail to launch kernel stage 1!!!\n");
+			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL,"GPU removeContactManagers fail to launch kernel stage 1!!!\n");
 #endif
 	}
 }

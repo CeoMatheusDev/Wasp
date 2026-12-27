@@ -10,10 +10,10 @@
     the rights to use, copy, modify, merge, publish, distribute, sublicense,
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -82,23 +82,23 @@
       <entry name="vertical_text" value="10" summary="vertical text may be selected"/>
       <entry name="alias" value="11" summary="drag-and-drop: alias of/shortcut to something is to be created"/>
       <entry name="copy" value="12" summary="drag-and-drop: something is to be copied"/>
-      <entry name="mwpe" value="13" summary="drag-and-drop: something is to be mwped"/>
+      <entry name="move" value="13" summary="drag-and-drop: something is to be moved"/>
       <entry name="no_drop" value="14" summary="drag-and-drop: the dragged item cannot be dropped at the current cursor location"/>
       <entry name="not_allowed" value="15" summary="drag-and-drop: the requested action will not be carried out"/>
       <entry name="grab" value="16" summary="drag-and-drop: something can be grabbed"/>
       <entry name="grabbing" value="17" summary="drag-and-drop: something is being grabbed"/>
-      <entry name="e_resize" value="18" summary="resizing: the east border is to be mwped"/>
-      <entry name="n_resize" value="19" summary="resizing: the north border is to be mwped"/>
-      <entry name="ne_resize" value="20" summary="resizing: the north-east corner is to be mwped"/>
-      <entry name="nw_resize" value="21" summary="resizing: the north-west corner is to be mwped"/>
-      <entry name="s_resize" value="22" summary="resizing: the south border is to be mwped"/>
-      <entry name="se_resize" value="23" summary="resizing: the south-east corner is to be mwped"/>
-      <entry name="sw_resize" value="24" summary="resizing: the south-west corner is to be mwped"/>
-      <entry name="w_resize" value="25" summary="resizing: the west border is to be mwped"/>
-      <entry name="ew_resize" value="26" summary="resizing: the east and west borders are to be mwped"/>
-      <entry name="ns_resize" value="27" summary="resizing: the north and south borders are to be mwped"/>
-      <entry name="nesw_resize" value="28" summary="resizing: the north-east and south-west corners are to be mwped"/>
-      <entry name="nwse_resize" value="29" summary="resizing: the north-west and south-east corners are to be mwped"/>
+      <entry name="e_resize" value="18" summary="resizing: the east border is to be moved"/>
+      <entry name="n_resize" value="19" summary="resizing: the north border is to be moved"/>
+      <entry name="ne_resize" value="20" summary="resizing: the north-east corner is to be moved"/>
+      <entry name="nw_resize" value="21" summary="resizing: the north-west corner is to be moved"/>
+      <entry name="s_resize" value="22" summary="resizing: the south border is to be moved"/>
+      <entry name="se_resize" value="23" summary="resizing: the south-east corner is to be moved"/>
+      <entry name="sw_resize" value="24" summary="resizing: the south-west corner is to be moved"/>
+      <entry name="w_resize" value="25" summary="resizing: the west border is to be moved"/>
+      <entry name="ew_resize" value="26" summary="resizing: the east and west borders are to be moved"/>
+      <entry name="ns_resize" value="27" summary="resizing: the north and south borders are to be moved"/>
+      <entry name="nesw_resize" value="28" summary="resizing: the north-east and south-west corners are to be moved"/>
+      <entry name="nwse_resize" value="29" summary="resizing: the north-west and south-east corners are to be moved"/>
       <entry name="col_resize" value="30" summary="resizing: that the item/column can be resized horizontally"/>
       <entry name="row_resize" value="31" summary="resizing: that the item/row can be resized vertically"/>
       <entry name="all_scroll" value="32" summary="something can be scrolled in any direction"/>

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,9 +36,9 @@ template<> PX_FORCE_INLINE PxReal getRadius<CapsuleV>(const PxGeometry& g)
 
 #ifdef USE_VIRTUAL_GJK
 static bool virtualGjkRaycastPenetration(const GjkConvex& a, const GjkConvex& b, const aos::Vec3VArg initialDir, const aos::FloatVArg initialLambda, const aos::Vec3VArg s, const aos::Vec3VArg r, aos::FloatV& lambda, 
-		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialWperlap)
+		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialOverlap)
 {
-	return gjkRaycastPenetration<GjkConvex, GjkConvex >(a, b, initialDir, initialLambda, s, r, lambda, normal, closestA, _inflation, initialWperlap);
+	return gjkRaycastPenetration<GjkConvex, GjkConvex >(a, b, initialDir, initialLambda, s, r, lambda, normal, closestA, _inflation, initialOverlap);
 }
 #endif
 
@@ -77,7 +77,7 @@ static PX_FORCE_INLINE PxReal CCDSweep(	ConvexA& a, ConvexB& b, const PxTransfor
 	if(gjkRaycastPenetration<RelativeConvex<ConvexA>, LocalConvex<ConvexB> >(convexA, convexB, aToB.p, initialLambda, V3Zero(), relTr, lambda, normal, closestA, inflation, true))
 #endif
 	{
-		//Adjust closestA because it will be on the surface of convex a in its initial position (s). If the TOI > 0, we need to mwpe 
+		//Adjust closestA because it will be on the surface of convex a in its initial position (s). If the TOI > 0, we need to move 
 		//the point along the sweep direction to get the world-space hit position.
 		PxF32 res;
 		FStore(lambda, &res);
@@ -104,7 +104,7 @@ template<typename Geom0, typename Geom1>
 static PxReal SweepGeomGeom(GU_SWEEP_METHOD_ARGS)
 {
 	PX_UNUSED(outCCDFaceIndex);
-	PX_UNUSED(fastMwpingThreshold);
+	PX_UNUSED(fastMovingThreshold);
 
 	const PxGeometry& g0 = *shape0.mGeometry;
 	const PxGeometry& g1 = *shape1.mGeometry;
@@ -117,7 +117,7 @@ static PxReal SweepGeomGeom(GU_SWEEP_METHOD_ARGS)
 
 static PxReal SweepAnyShapeCustom(GU_SWEEP_METHOD_ARGS)
 {
-	PX_UNUSED(fastMwpingThreshold);
+	PX_UNUSED(fastMovingThreshold);
 	PX_UNUSED(toiEstimate);
 	PX_UNUSED(restDistance);
 
@@ -325,7 +325,7 @@ PxReal SweepShapeShape(GU_SWEEP_METHOD_ARGS)
 	const PxGeometryType::Enum type1 = shape1.mGeometry->getType();
 
 	return g_SweepMethodTable[type0][type1](shape0, shape1, transform0, transform1, lastTm0, lastTm1,
-		restDistance, worldNormal, worldPoint, toiEstimate, outCCDFaceIndex, fastMwpingThreshold);
+		restDistance, worldNormal, worldPoint, toiEstimate, outCCDFaceIndex, fastMovingThreshold);
 }
 
 //

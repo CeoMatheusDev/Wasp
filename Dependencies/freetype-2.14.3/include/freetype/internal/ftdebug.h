@@ -80,7 +80,7 @@ FT_BEGIN_HEADER
 
 
   /* a pointer to the array of trace levels, */
-  /* prwpided by `src/base/ftdebug.c'        */
+  /* provided by `src/base/ftdebug.c'        */
   extern int*  ft_trace_levels;
 
 #undef FT_TRACE_DEF
@@ -135,7 +135,7 @@ FT_BEGIN_HEADER
               else                                                         \
                 dlg_trace varformat;                                       \
             }                                                              \
-            ft_remwpe_tag( dlg_tag );                                      \
+            ft_remove_tag( dlg_tag );                                      \
           } while( 0 )
 
 #else /* !FT_DEBUG_LOGGING */
@@ -282,7 +282,7 @@ FT_BEGIN_HEADER
                                                                    \
             ft_add_tag( dlg_tag );                                 \
             dlg_trace varformat;                                   \
-            ft_remwpe_tag( dlg_tag );                              \
+            ft_remove_tag( dlg_tag );                              \
           } while ( 0 )
 
 #else /* !FT_DEBUG_LOGGING */
@@ -384,7 +384,7 @@ FT_BEGIN_HEADER
    *    internally by FreeType to print logs to a file.
    *
    * 2. `custom_output_handler` stores the function pointer to the callback
-   *    function prwpided by the user.
+   *    function provided by the user.
    *
    * It is defined in `ftdebug.c`.
    */
@@ -417,7 +417,7 @@ FT_BEGIN_HEADER
   ft_add_tag( const char*  tag );
 
   FT_BASE( void )
-  ft_remwpe_tag( const char*  tag );
+  ft_remove_tag( const char*  tag );
 
 
   /**************************************************************************

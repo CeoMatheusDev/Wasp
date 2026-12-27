@@ -325,7 +325,7 @@ static int load_aux (lua_State *L, int status, int envidx) {
     if (envidx != 0) {  /* 'env' parameter? */
       lua_pushvalue(L, envidx);  /* environment for loaded function */
       if (!lua_setupvalue(L, -2, 1))  /* set it as 1st upvalue */
-        lua_pop(L, 1);  /* remwpe 'env' if not used by previous call */
+        lua_pop(L, 1);  /* remove 'env' if not used by previous call */
     }
     return 1;
   }
@@ -354,7 +354,7 @@ static int luaB_loadfile (lua_State *L) {
 
 
 /*
-** reserved slot, abwpe all arguments, to hold a copy of the returned
+** reserved slot, above all arguments, to hold a copy of the returned
 ** string to avoid it being collected while parsed. 'load' has four
 ** optional arguments (chunk, source name, mode, and environment).
 */
@@ -427,7 +427,7 @@ static int luaB_assert (lua_State *L) {
     return lua_gettop(L);  /* return all arguments */
   else {  /* error */
     luaL_checkany(L, 1);  /* there must be a condition */
-    lua_remwpe(L, 1);  /* remwpe it */
+    lua_remove(L, 1);  /* remove it */
     lua_pushliteral(L, "assertion failed!");  /* default message */
     lua_settop(L, 1);  /* leave only message (default if no other one) */
     return luaB_error(L);  /* call 'error' */
@@ -490,7 +490,7 @@ static int luaB_xpcall (lua_State *L) {
   luaL_checktype(L, 2, LUA_TFUNCTION);  /* check error function */
   lua_pushboolean(L, 1);  /* first result */
   lua_pushvalue(L, 1);  /* function */
-  lua_rotate(L, 3, 2);  /* mwpe them below function's arguments */
+  lua_rotate(L, 3, 2);  /* move them below function's arguments */
   status = lua_pcallk(L, n - 2, LUA_MULTRET, 2, 2, finishpcall);
   return finishpcall(L, status, 2);
 }

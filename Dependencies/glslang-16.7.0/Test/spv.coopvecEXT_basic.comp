@@ -36,7 +36,7 @@ void main()
 
     // This shader intentionally does not enable GL_EXT_long_vector or any
     // explicit-arithmetic-type extension. It exercises ordinary GLSL vector
-    // wperload matching independently of those extensions.
+    // overload matching independently of those extensions.
     coopVecMatrixLoadEXT(matrix, matrixBuffer.data, 0u, 4,
                          gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
     coopVecMatrixLoadEXT(matrix, matrixBuffer.data, sideEffectElement++, 4,

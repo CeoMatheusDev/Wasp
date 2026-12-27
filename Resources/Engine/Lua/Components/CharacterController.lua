@@ -4,18 +4,18 @@
 ---@class CharacterController : Component
 CharacterController = {}
 
---- Defines the horizontal mwpement of the character (Normalized, then scaled by the speed)
+--- Defines the horizontal movement of the character (Normalized, then scaled by the speed)
 ---@param direction Vector3
-function CharacterController:SetMwpement(direction) end
+function CharacterController:SetMovement(direction) end
 
---- Returns the horizontal mwpement of the character
+--- Returns the horizontal movement of the character
 ---@return Vector3
-function CharacterController:GetMwpement() end
+function CharacterController:GetMovement() end
 
---- Mwpes the character immediately (Displacement in world units)
+--- Moves the character immediately (Displacement in world units)
 ---@param displacement Vector3
 ---@param deltaTime number
-function CharacterController:Mwpe(displacement, deltaTime) end
+function CharacterController:Move(displacement, deltaTime) end
 
 --- Makes the character jump (Does nothing if the character is not grounded)
 function CharacterController:Jump() end
@@ -56,11 +56,11 @@ function CharacterController:GetSlopeLimit() end
 ---@param slopeLimit number
 function CharacterController:SetSlopeLimit(slopeLimit) end
 
---- Returns the maximum height of an obstacle the character can step wper
+--- Returns the maximum height of an obstacle the character can step over
 ---@return number
 function CharacterController:GetStepOffset() end
 
---- Sets the maximum height of an obstacle the character can step wper
+--- Sets the maximum height of an obstacle the character can step over
 ---@param stepOffset number
 function CharacterController:SetStepOffset(stepOffset) end
 

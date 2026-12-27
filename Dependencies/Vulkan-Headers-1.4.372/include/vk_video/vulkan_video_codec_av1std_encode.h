@@ -31,7 +31,7 @@ extern "C" {
 
 typedef struct StdVideoEncodeAV1DecoderModelInfo {
     uint8_t     buffer_delay_length_minus_1;
-    uint8_t     buffer_remwpal_time_length_minus_1;
+    uint8_t     buffer_removal_time_length_minus_1;
     uint8_t     frame_presentation_time_length_minus_1;
     uint8_t     reserved1;
     uint32_t    num_units_in_decoding_tick;
@@ -67,8 +67,8 @@ typedef struct StdVideoEncodeAV1PictureInfoFlags {
     uint32_t    allow_screen_content_tools : 1;
     uint32_t    is_filter_switchable : 1;
     uint32_t    force_integer_mv : 1;
-    uint32_t    frame_size_wperride_flag : 1;
-    uint32_t    buffer_remwpal_time_present_flag : 1;
+    uint32_t    frame_size_override_flag : 1;
+    uint32_t    buffer_removal_time_present_flag : 1;
     uint32_t    allow_intrabc : 1;
     uint32_t    frame_refs_short_signaling : 1;
     uint32_t    allow_high_precision_mv : 1;
@@ -119,7 +119,7 @@ typedef struct StdVideoEncodeAV1PictureInfo {
     const StdVideoAV1LoopRestoration*          pLoopRestoration;
     const StdVideoAV1GlobalMotion*             pGlobalMotion;
     const StdVideoEncodeAV1ExtensionHeader*    pExtensionHeader;
-    const uint32_t*                            pBufferRemwpalTimes;
+    const uint32_t*                            pBufferRemovalTimes;
 } StdVideoEncodeAV1PictureInfo;
 
 typedef struct StdVideoEncodeAV1ReferenceInfoFlags {

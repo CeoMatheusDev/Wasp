@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -621,8 +621,8 @@ __device__ static bool satEdgeCrossDirection2(const ConvexScratch* s_scratch, Px
 
 						supportConvex(vertices, numVertices, shapeSpaceV, minConv, maxConv);
 
-						PxReal tempWperlap0 = minTri - maxConv;
-						PxReal tempWperlap1 = minConv - maxTri;
+						PxReal tempOverlap0 = minTri - maxConv;
+						PxReal tempOverlap1 = minConv - maxTri;
 
 						if (minConv > (maxTri + contactDist) || minTri > (maxConv + contactDist))
 						{
@@ -630,15 +630,15 @@ __device__ static bool satEdgeCrossDirection2(const ConvexScratch* s_scratch, Px
 						}
 						else
 						{
-							if (_separation < tempWperlap0)
+							if (_separation < tempOverlap0)
 							{
-								_separation = tempWperlap0;
+								_separation = tempOverlap0;
 								_faceNormal = shapeSpaceV;
 							}
 
-							if (_separation < tempWperlap1)
+							if (_separation < tempOverlap1)
 							{
-								_separation = tempWperlap1;
+								_separation = tempOverlap1;
 								_faceNormal = -shapeSpaceV;
 							}
 						}
@@ -791,8 +791,8 @@ __device__ static bool satEdgeCrossDirection2(const ConvexScratch* s_scratch, Px
 //
 //				supportConvexWarp<LogGroupSize, NbThreadsPerTest>(vertices, numVertices, shapeSpaceV, minConv, maxConv, threadIndexInGroup, Mask);
 //
-//				PxReal tempWperlap0 = minTri - maxConv;
-//				PxReal tempWperlap1 = minConv - maxTri;
+//				PxReal tempOverlap0 = minTri - maxConv;
+//				PxReal tempOverlap1 = minConv - maxTri;
 //
 //				if (minConv > (maxTri + contactDist) || minTri > (maxConv + contactDist))
 //				{
@@ -800,15 +800,15 @@ __device__ static bool satEdgeCrossDirection2(const ConvexScratch* s_scratch, Px
 //				}
 //				else
 //				{
-//					if (_separation < tempWperlap0)
+//					if (_separation < tempOverlap0)
 //					{
-//						_separation = tempWperlap0;
+//						_separation = tempOverlap0;
 //						_faceNormal = shapeSpaceV;
 //					}
 //
-//					if (_separation < tempWperlap1)
+//					if (_separation < tempOverlap1)
 //					{
-//						_separation = tempWperlap1;
+//						_separation = tempOverlap1;
 //						_faceNormal = -shapeSpaceV;
 //					}
 //				}
@@ -893,7 +893,7 @@ __device__ inline static bool convexMeshSAT(ConvexScratch* s_scratch, PxU32 & fe
 
 __device__ __forceinline__ void addContacts(int flags, PxVec3 pos, PxReal sep, PxReal maxSep, volatile float * s_contactsTransposed, int& nbContacts)
 {
-	flags &= __ballot_sync(FULL_MASK, !(sep > maxSep)); //Inverting test cwpers us for nans
+	flags &= __ballot_sync(FULL_MASK, !(sep > maxSep)); //Inverting test covers us for nans
 
 	int index = warpScanExclusive(flags, threadIdx.x) + nbContacts;
 
@@ -930,7 +930,7 @@ __device__ static int polyClip(const PxPlane plane0, PxVec3 v0, PxU32 nbVerts0, 
 	const PxReal t0 = plane1.distance(v0);
 	const PxReal t1 = plane0.distance(v1);
 
-	//ML: if the distance is wper the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
+	//ML: if the distance is over the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
 	const PxReal s0 = ((t0 > maxSep) || (dnom0 == 0.f)) ? PX_MAX_F32 : -t0 / dnom0;
 	const PxReal s1 = ((t1 > maxSep) || (dnom1 == 0.f)) ? PX_MAX_F32 : t1 / dnom1;
 
@@ -1023,7 +1023,7 @@ __device__ static int polyClip(const PxPlane plane0, PxVec3 v0, PxU32 nbVerts0, 
 		//calculate the projection point to the triangle
 		const PxReal t = -(p - triVert0).dot(plane1.n);
 	
-		//ML: if the distance is wper the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
+		//ML: if the distance is over the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
 		//dnom0 = plane1.n.dot(axis)
 		const PxReal sep = ((denom == 0.f || dnom0 == 0.f)) ? PX_MAX_F32 : t / dnom0;
 		
@@ -1048,7 +1048,7 @@ __device__ static int polyClip(const PxPlane plane0, PxVec3 v0, PxU32 nbVerts0, 
 //	const PxReal t0 = plane1.distance(v0);
 //	const PxReal t1 = plane0.distance(v1);
 //
-//	//ML: if the distance is wper the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
+//	//ML: if the distance is over the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
 //	const PxReal s0 = ((t0 > maxSep) || (dnom0 == 0.f)) ? PX_MAX_F32 : -t0 / dnom0;
 //	const PxReal s1 = ((t1 > maxSep) || (dnom1 == 0.f)) ? PX_MAX_F32 : t1 / dnom1;
 //
@@ -1175,7 +1175,7 @@ __device__ static int polyClip(const PxPlane plane0, PxVec3 v0, PxU32 nbVerts0, 
 //		//calculate the projection point to the triangle
 //		const PxReal t = -(p - triVert0).dot(plane1.n);
 //
-//		//ML: if the distance is wper the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
+//		//ML: if the distance is over the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
 //		//dnom0 = plane1.n.dot(axis)
 //		const PxReal sep = ((t < -maxSep) || (denom == 0.f || dnom0 == 0.f)) ? PX_MAX_F32 : t / dnom0;
 //
@@ -1201,7 +1201,7 @@ __device__ static int polyClip(const PxPlane plane0, PxVec3 v0, PxU32 nbVerts0, 
 //	const PxReal t0 = plane1.distance(v0);
 //	const PxReal t1 = plane0.distance(v1);
 //
-//	//ML: if the distance is wper the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
+//	//ML: if the distance is over the other poly plane and is large than contact dist, we need to get rid of that contact. Otherwise, we will have phantom contacts 
 //	/*const PxReal s0 = ((t0 > maxSep) || (dnom0 == 0.f)) ? PX_MAX_F32 : -t0 / dnom0;
 //	const PxReal s1 = ((t1 > maxSep) || (dnom1 == 0.f)) ? PX_MAX_F32 : t1 / dnom1;*/
 //
@@ -1426,7 +1426,7 @@ static __device__ PxU32 selectPolygonFeatureIndex(const ConvexScratch* s_scratch
 		minProj = warpReduction<MaxOpFloat, PxReal>(FULL_MASK, minProj, winnerLane);
 		polyFaceIndex = __shfl_sync(FULL_MASK, bestConvexFaceIndex, winnerLane);
 
-		//Now we loop wper edges to find out whether there is an edge normal that is better. If there is, we choose the faces that contribute to
+		//Now we loop over edges to find out whether there is an edge normal that is better. If there is, we choose the faces that contribute to
 		//that edge. In this case, we will generate contacts with *two faces rather than one*.
 		// PT: additionally we also now look for the "best" neighbor from the face we previously retrieved (polyFaceIndex). The best neighbor is
 		// the one whose normal is closest to the one from polyFaceIndex. The idea here is that we're going to also return "two faces rather than one"
@@ -1703,7 +1703,7 @@ static __device__ void convexTriangleContactGen(
 		if(faceIndex2 != 0xFFFFFFFF)
 			plane1 = PxPlane(planeNs[faceIndex2], planeDs[faceIndex2]);
 
-		__syncwarp(); //s_scratch and s_contactsTransposed points to the same shared memory. s_scratch is read abwpe and s_contactsTransposed is written below.
+		__syncwarp(); //s_scratch and s_contactsTransposed points to the same shared memory. s_scratch is read above and s_contactsTransposed is written below.
 
 		for (PxU32 faceIndex = faceIndex1; faceIndex != 0xFFFFFFFF;)
 		{

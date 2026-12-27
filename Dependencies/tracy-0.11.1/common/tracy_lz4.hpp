@@ -6,17 +6,17 @@
    BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.php)
 
    Redistribution and use in source and binary forms, with or without
-   modification, are permitted prwpided that the following conditions are
+   modification, are permitted provided that the following conditions are
    met:
 
-       * Redistributions of source code must retain the abwpe copyright
+       * Redistributions of source code must retain the above copyright
    notice, this list of conditions and the following disclaimer.
-       * Redistributions in binary form must reproduce the abwpe
+       * Redistributions in binary form must reproduce the above
    copyright notice, this list of conditions and the following disclaimer
-   in the documentation and/or other materials prwpided with the
+   in the documentation and/or other materials provided with the
    distribution.
 
-   THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
    A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -44,11 +44,11 @@
 /**
   Introduction
 
-  LZ4 is lossless compression algorithm, prwpiding compression speed >500 MB/s per core,
+  LZ4 is lossless compression algorithm, providing compression speed >500 MB/s per core,
   scalable with multi-cores CPU. It features an extremely fast decoder, with speed in
   multiple GB/s per core, typically reaching RAM speed limits on multi-core systems.
 
-  The LZ4 compression library prwpides in-memory compression and decompression functions.
+  The LZ4 compression library provides in-memory compression and decompression functions.
   It gives full buffer control to user.
   Compression can be done in:
     - a single step (described as Simple Functions)
@@ -102,7 +102,7 @@
  *
  *  - LZ4_FREESTANDING is a compile-time switch.
  *  - It requires the following macros to be defined:
- *    LZ4_memcpy, LZ4_memmwpe, LZ4_memset.
+ *    LZ4_memcpy, LZ4_memmove, LZ4_memset.
  *  - It only enables LZ4/HC functions which don't use heap.
  *    All LZ4F_* functions are not supported.
  *  - See tests/freestanding.c to check its basic setup.
@@ -117,8 +117,8 @@
 #  if !defined(LZ4_memset)
 #    error "LZ4_FREESTANDING requires macro 'LZ4_memset'."
 #  endif
-#  if !defined(LZ4_memmwpe)
-#    error "LZ4_FREESTANDING requires macro 'LZ4_memmwpe'."
+#  if !defined(LZ4_memmove)
+#    error "LZ4_FREESTANDING requires macro 'LZ4_memmove'."
 #  endif
 #elif ! defined(LZ4_FREESTANDING)
 #  define LZ4_FREESTANDING 0
@@ -154,8 +154,8 @@ LZ4LIB_API const char* LZ4_versionString (void);   /**< library version string; 
 /*!
  * LZ4_MEMORY_USAGE :
  * Memory usage formula : N->2^N Bytes (examples : 10 -> 1KB; 12 -> 4KB ; 16 -> 64KB; 20 -> 1MB; )
- * Increasing memory usage imprwpes compression ratio, at the cost of speed.
- * Reduced memory usage may imprwpe speed at the cost of ratio, thanks to better cache locality.
+ * Increasing memory usage improves compression ratio, at the cost of speed.
+ * Reduced memory usage may improve speed at the cost of ratio, thanks to better cache locality.
  * Default value is 14, for 16KB, which nicely fits into Intel x86 L1 cache
  */
 #ifndef LZ4_MEMORY_USAGE
@@ -185,7 +185,7 @@ LZ4LIB_API const char* LZ4_versionString (void);   /**< library version string; 
  *      dstCapacity : size of buffer 'dst' (which must be already allocated)
  *     @return  : the number of bytes written into buffer 'dst' (necessarily <= dstCapacity)
  *                or 0 if compression fails
- * Note : This function is protected against buffer wperflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
+ * Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
  */
 LZ4LIB_API int LZ4_compress_default(const char* src, char* dst, int srcSize, int dstCapacity);
 
@@ -199,7 +199,7 @@ LZ4LIB_API int LZ4_compress_default(const char* src, char* dst, int srcSize, int
  *          it will never writes outside 'dst' buffer, nor read outside 'source' buffer,
  *          even if the compressed block is maliciously modified to order the decoder to do these actions.
  *          In such case, the decoder stops immediately, and considers the compressed block malformed.
- * Note 2 : compressedSize and dstCapacity must be prwpided to the function, the compressed block does not contain them.
+ * Note 2 : compressedSize and dstCapacity must be provided to the function, the compressed block does not contain them.
  *          The implementation is free to send / store / derive this information in whichever way is most beneficial.
  *          If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
  */
@@ -213,9 +213,9 @@ LZ4LIB_API int LZ4_decompress_safe (const char* src, char* dst, int compressedSi
 #define LZ4_COMPRESSBOUND(isize)  ((unsigned)(isize) > (unsigned)LZ4_MAX_INPUT_SIZE ? 0 : (isize) + ((isize)/255) + 16)
 
 /*! LZ4_compressBound() :
-    Prwpides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible)
+    Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible)
     This function is primarily useful for memory allocation purposes (destination buffer size).
-    Macro LZ4_COMPRESSBOUND() is also prwpided for compilation-time evaluation (stack memory allocation for example).
+    Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example).
     Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
         inputSize  : max supported value is LZ4_MAX_INPUT_SIZE
         return : maximum output size in a "worst case" scenario
@@ -226,7 +226,7 @@ LZ4LIB_API int LZ4_compressBound(int inputSize);
 /*! LZ4_compress_fast() :
     Same as LZ4_compress_default(), but allows selection of "acceleration" factor.
     The larger the acceleration value, the faster the algorithm, but also the lesser the compression.
-    It's a trade-off. It can be fine tuned, with each successive value prwpiding roughly +~3% to speed.
+    It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed.
     An acceleration value of "1" is the same as regular LZ4_compress_default()
     Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see lz4.c).
     Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see lz4.c).
@@ -238,7 +238,7 @@ LZ4LIB_API int LZ4_compress_fast (const char* src, char* dst, int srcSize, int d
  *  Same as LZ4_compress_fast(), using an externally allocated memory space for its state.
  *  Use LZ4_sizeofState() to know how much memory must be allocated,
  *  and allocate it on 8-bytes boundaries (using `malloc()` typically).
- *  Then, prwpide this buffer as `void* state` to compression function.
+ *  Then, provide this buffer as `void* state` to compression function.
  */
 LZ4LIB_API int LZ4_sizeofState(void);
 LZ4LIB_API int LZ4_compress_fast_extState (void* state, const char* src, char* dst, int srcSize, int dstCapacity, int acceleration);
@@ -263,7 +263,7 @@ LZ4LIB_API int LZ4_compress_fast_extState (void* state, const char* src, char* d
  *        If an application uses `LZ4_compress_destSize()`,
  *        it's highly recommended to update liblz4 to v1.9.2 or better.
  *        If this can't be done or ensured,
- *        the receiving decompression function should prwpide
+ *        the receiving decompression function should provide
  *        a dstCapacity which is > decompressedSize, by at least 1 byte.
  *        See https://github.com/lz4/lz4/issues/859 for details
  */
@@ -344,7 +344,7 @@ LZ4LIB_API int           LZ4_freeStream (LZ4_stream_t* streamPtr);
  *  After init, start any new stream with LZ4_resetStream_fast().
  *  A same LZ4_stream_t can be re-used multiple times consecutively
  *  and compress multiple streams,
- *  prwpided that it starts each new stream with LZ4_resetStream_fast().
+ *  provided that it starts each new stream with LZ4_resetStream_fast().
  *
  *  LZ4_resetStream_fast() is much faster than LZ4_initStream(),
  *  but is not compatible with memory regions containing garbage data.
@@ -436,7 +436,7 @@ LZ4LIB_API int LZ4_setStreamDecode (LZ4_streamDecode_t* LZ4_streamDecode, const 
  *  up to the moment there is not enough remaining space for next block (remainingSize < maxBlockSize),
  *  at which stage it resumes from beginning of ring buffer.
  *  When setting such a ring buffer for streaming decompression,
- *  prwpides the minimum size of this ring buffer
+ *  provides the minimum size of this ring buffer
  *  to be compatible with any source respecting maxBlockSize condition.
  * @return : minimum ring buffer size,
  *           or 0 if there is an error (invalid maxBlockSize).
@@ -459,7 +459,7 @@ LZ4LIB_API int LZ4_decoderRingBufferSize(int maxBlockSize);
  *  - Synchronized mode :
  *    Decompression buffer size is _exactly_ the same as compression buffer size,
  *    and follows exactly same update rule (block boundaries at same positions),
- *    and decoding function is prwpided with exact decompressed size of each block (exception for last block of the stream),
+ *    and decoding function is provided with exact decompressed size of each block (exception for last block of the stream),
  *    _then_ decoding & encoding ring buffer can have any size, including small ones ( < 64 KB).
  *  - Decompression buffer is larger than encoding buffer, by a minimum of maxBlockSize more bytes.
  *    In which case, encoding and decoding buffers do not need to be synchronized,
@@ -507,7 +507,7 @@ LZ4_decompress_safe_partial_usingDict(const char* src, char* dst,
  * Experimental section
  *
  * Symbols declared in this section must be considered unstable. Their
- * signatures or semantics may change, or they may be remwped altogether in the
+ * signatures or semantics may change, or they may be removed altogether in the
  * future. They are therefore only safe to depend on when the caller is
  * statically linked against the library.
  *
@@ -542,9 +542,9 @@ namespace tracy
  *
  *  Using this variant avoids an expensive initialization step.
  *  It is only safe to call if the state buffer is known to be correctly initialized already
- *  (see abwpe comment on LZ4_resetStream_fast() for a definition of "correctly initialized").
+ *  (see above comment on LZ4_resetStream_fast() for a definition of "correctly initialized").
  *  From a high level, the difference is that
- *  this function initializes the prwpided state with a call to something like LZ4_resetStream_fast()
+ *  this function initializes the provided state with a call to something like LZ4_resetStream_fast()
  *  while LZ4_compress_fast_extState() starts with a call to LZ4_resetStream().
  */
 LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset (void* state, const char* src, char* dst, int srcSize, int dstCapacity, int acceleration);
@@ -562,10 +562,10 @@ LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset (void* state, const c
  *  Currently, only streams which have been prepared by LZ4_loadDict() should
  *  be expected to work.
  *
- *  Alternatively, the prwpided dictionaryStream may be NULL,
+ *  Alternatively, the provided dictionaryStream may be NULL,
  *  in which case any existing dictionary stream is unset.
  *
- *  If a dictionary is prwpided, it replaces any pre-existing stream history.
+ *  If a dictionary is provided, it replaces any pre-existing stream history.
  *  The dictionary contents are the only history that can be referenced and
  *  logically immediately precede the data compressed in the first subsequent
  *  compression call.
@@ -632,7 +632,7 @@ LZ4_attach_dictionary(LZ4_stream_t* workingStream,
  */
 
 #define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 32)
-#define LZ4_DECOMPRESS_INPLACE_BUFFER_SIZE(decompressedSize)   ((decompressedSize) + LZ4_DECOMPRESS_INPLACE_MARGIN(decompressedSize))  /**< note: presumes that compressedSize < decompressedSize. note2: margin is wperestimated a bit, since it could use compressedSize instead */
+#define LZ4_DECOMPRESS_INPLACE_BUFFER_SIZE(decompressedSize)   ((decompressedSize) + LZ4_DECOMPRESS_INPLACE_MARGIN(decompressedSize))  /**< note: presumes that compressedSize < decompressedSize. note2: margin is overestimated a bit, since it could use compressedSize instead */
 
 #ifndef LZ4_DISTANCE_MAX   /* history window size; can be user-defined at compile time */
 #  define LZ4_DISTANCE_MAX 65535   /* set to maximum value by default */

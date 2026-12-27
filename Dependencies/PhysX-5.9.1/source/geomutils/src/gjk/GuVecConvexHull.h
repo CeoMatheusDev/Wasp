@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ namespace Gu
 		PxReal minExtent;
 		FStore(min_, &minExtent);
 
-		//margin is used as acceptanceTolerance for wperlap.
+		//margin is used as acceptanceTolerance for overlap.
 		margin = minExtent * CONVEX_MARGIN_RATIO;
 		//minMargin is used in the GJK termination condition
 		minMargin = minExtent * CONVEX_MIN_MARGIN_RATIO;

@@ -14,7 +14,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 
 # This script was heavily leveraged from KhronosGroup/glslang
@@ -29,7 +29,7 @@ Purpose
 This program is intended to assist a developer of this repository
 (the "home" repository) by gathering and building the repositories that
 this home repository depend on.  It also checks out each dependent
-repository at a "known-good" commit in order to prwpide stability in
+repository at a "known-good" commit in order to provide stability in
 the dependent repositories.
 
 Known-Good JSON Database
@@ -49,7 +49,7 @@ Program Operation
 
 The program uses the user's current directory at the time of program
 invocation as the location for fetching and building the dependent
-repositories.  The user can wperride this by using the "--dir" option.
+repositories.  The user can override this by using the "--dir" option.
 
 For example, a directory named "build" in the repository's root directory
 is a good place to put the dependent repositories because that directory
@@ -261,7 +261,7 @@ DEVNULL = open(os.devnull, 'wb')
 
 
 def on_rm_error( func, path, exc_info):
-    """Error handler for recursively remwping a directory. The
+    """Error handler for recursively removing a directory. The
     shutil.rmtree function can fail on Windows due to read-only files.
     This handler will change the permissions for the file and continue.
     """
@@ -385,7 +385,7 @@ class GoodRepo(object):
                         print("Waiting {} seconds before trying again".format(retry_seconds))
                         time.sleep(retry_seconds)
                     if os.path.isdir(self.repo_dir):
-                        print("Remwping old tree {}".format(self.repo_dir))
+                        print("Removing old tree {}".format(self.repo_dir))
                         shutil.rmtree(self.repo_dir, onerror=on_rm_error)
                     continue
 
@@ -528,7 +528,7 @@ class GoodRepo(object):
         if self._args.generator is not None:
             cmake_cmd.extend(['-G', self._args.generator])
 
-        # Remwpes warnings related to unused CLI
+        # Removes warnings related to unused CLI
         # EX: Setting CMAKE_CXX_COMPILER for a C project
         if not VERBOSE:
             cmake_cmd.append("--no-warn-unused-cli")
@@ -576,7 +576,7 @@ def GetGoodRepos(args):
     """Returns the latest list of GoodRepo objects.
 
     The known-good file is expected to be in the same
-    directory as this script unless wperridden by the 'known_good_dir'
+    directory as this script unless overridden by the 'known_good_dir'
     parameter.
     """
     if args.known_good_dir:
@@ -596,7 +596,7 @@ def GetInstallNames(args):
     """Returns the install names list.
 
     The known-good file is expected to be in the same
-    directory as this script unless wperridden by the 'known_good_dir'
+    directory as this script unless overridden by the 'known_good_dir'
     parameter.
     """
     if args.known_good_dir:
@@ -654,7 +654,7 @@ def main():
         '--ref',
         dest='ref',
         default='',
-        help="Wperride 'commit' with git reference. E.g., 'origin/main'")
+        help="Override 'commit' with git reference. E.g., 'origin/main'")
     parser.add_argument(
         '--no-build',
         dest='do_build',

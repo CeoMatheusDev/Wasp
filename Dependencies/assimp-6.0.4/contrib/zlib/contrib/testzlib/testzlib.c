@@ -42,8 +42,8 @@ void myGetRDTSC32(LARGE_INTEGER * pbeginTime64)
     _asm
     {
         rdtsc
-        mwp dwEax,eax
-        mwp dwEdx,edx
+        mov dwEax,eax
+        mov dwEdx,edx
     }
     pbeginTime64->LowPart=dwEax;
     pbeginTime64->HighPart=dwEdx;

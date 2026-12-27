@@ -12,10 +12,10 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The abwpe copyright notice and this permission notice shall be included in
+The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -178,7 +178,7 @@ THE SOFTWARE.
       FT_TRACE1(( "bdf_cmap_char_next: charcode 0x%lx > 32bit API",
                   charcode ));
       *acharcode = 0;
-      /* XXX: result should be changed to indicate an wperflow error */
+      /* XXX: result should be changed to indicate an overflow error */
     }
     else
       *acharcode = (FT_UInt32)charcode;
@@ -867,7 +867,7 @@ THE SOFTWARE.
 
     /*
      * XXX DWIDTH1 and VVECTOR should be parsed and
-     * used here, prwpided such fonts do exist.
+     * used here, provided such fonts do exist.
      */
     ft_synthesize_vertical_metrics( &slot->metrics,
                                     bdf->bdffont->bbx.height * 64 );

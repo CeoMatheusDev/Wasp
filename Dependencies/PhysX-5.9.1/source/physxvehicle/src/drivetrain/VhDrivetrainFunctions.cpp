@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -67,14 +67,14 @@ void PxVehicleDirectDriveUpdate
 	//Apply implicit trick and rearrange.
 	//w(t+dt)[1 + (1/inertia)*damping*dt] = w(t) + (1/inertia)*(brakeTorque + driveTorque + tireTorque)*dt		(2)
 	const PxF32 wheelRotSpeed = whlState.rotationSpeed;
-	const PxF32 dtWperMOI = dt/whlParams.moi;
+	const PxF32 dtOverMOI = dt/whlParams.moi;
 	const PxF32 tireTorque = trForce.wheelTorque;
 	const PxF32 brakeTorque = -brkTorque*PxVehicleComputeSign(wheelRotSpeed);
 	const PxF32 driveTorque = drvTorque;
 	const PxF32 wheelDampingRate = whlParams.dampingRate;
 
 	//Integrate the wheel rotation speed.
-	const PxF32 newRotSpeedNoBrakelock = (wheelRotSpeed + dtWperMOI*(tireTorque + driveTorque + brakeTorque)) / (1.0f + wheelDampingRate*dtWperMOI);
+	const PxF32 newRotSpeedNoBrakelock = (wheelRotSpeed + dtOverMOI*(tireTorque + driveTorque + brakeTorque)) / (1.0f + wheelDampingRate*dtOverMOI);
 	//If the brake is applied and the sign flipped then lock the brake.
 	const bool isBrakeApplied = actState.isBrakeApplied;
 	const PxF32 newRotSpeedWithBrakelock = (isBrakeApplied && ((wheelRotSpeed*newRotSpeedNoBrakelock) <= 0)) ? 0.0f : newRotSpeedNoBrakelock;
@@ -594,7 +594,7 @@ void countConnectedWheelsNotInConstraintGroup
 		}
 	}
 
-	//Iterate wper all connected wheels and count the number not in a group.
+	//Iterate over all connected wheels and count the number not in a group.
 	for (PxU32 i = 0; i < nbConnectedWheelIds; i++)
 	{
 		const PxU32 wheelId = connectedWheelIds[i];

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -218,7 +218,7 @@ static void Blit_XRGB8888_RGB565Altivec(SDL_BlitInfo *info)
 
     while (height--) {
         vector unsigned char valigner;
-        vector unsigned char vwperflow;
+        vector unsigned char voverflow;
         vector unsigned char vsrc;
 
         int width = info->dst_w;
@@ -252,13 +252,13 @@ static void Blit_XRGB8888_RGB565Altivec(SDL_BlitInfo *info)
             vector unsigned int vsrc1, vsrc2;
             vector unsigned char vdst;
 
-            vwperflow = vec_ld(15, src);
-            vsrc = vec_perm(vsrc, vwperflow, valigner);
+            voverflow = vec_ld(15, src);
+            vsrc = vec_perm(vsrc, voverflow, valigner);
             vsrc1 = (vector unsigned int)vec_perm(vsrc, valpha, vpermute);
             src += 16;
-            vsrc = vwperflow;
-            vwperflow = vec_ld(15, src);
-            vsrc = vec_perm(vsrc, vwperflow, valigner);
+            vsrc = voverflow;
+            voverflow = vec_ld(15, src);
+            vsrc = vec_perm(vsrc, voverflow, valigner);
             vsrc2 = (vector unsigned int)vec_perm(vsrc, valpha, vpermute);
             // 1555
             vpixel = (vector unsigned short)vec_packpx(vsrc1, vsrc2);
@@ -278,7 +278,7 @@ static void Blit_XRGB8888_RGB565Altivec(SDL_BlitInfo *info)
             width -= 8;
             src += 16;
             dst += 16;
-            vsrc = vwperflow;
+            vsrc = voverflow;
         }
 
         SDL_assert(width == 0);
@@ -287,7 +287,7 @@ static void Blit_XRGB8888_RGB565Altivec(SDL_BlitInfo *info)
         ONE_PIXEL_BLEND((extrawidth), extrawidth);
 #undef ONE_PIXEL_BLEND
 
-        src += srcskip; // mwpe to next row, accounting for pitch.
+        src += srcskip; // move to next row, accounting for pitch.
         dst += dstskip;
     }
 }
@@ -359,7 +359,7 @@ static void Blit_RGB565_32Altivec(SDL_BlitInfo *info)
     vpermute = calc_swizzle32(NULL, dstfmt);
     while (height--) {
         vector unsigned char valigner;
-        vector unsigned char vwperflow;
+        vector unsigned char voverflow;
         vector unsigned char vsrc;
 
         int width = info->dst_w;
@@ -390,8 +390,8 @@ static void Blit_RGB565_32Altivec(SDL_BlitInfo *info)
             vector unsigned short vR, vG, vB;
             vector unsigned char vdst1, vdst2;
 
-            vwperflow = vec_ld(15, src);
-            vsrc = vec_perm(vsrc, vwperflow, valigner);
+            voverflow = vec_ld(15, src);
+            vsrc = vec_perm(vsrc, voverflow, valigner);
 
             vR = vec_and((vector unsigned short)vsrc, vf800);
             vB = vec_sl((vector unsigned short)vsrc, v3);
@@ -416,7 +416,7 @@ static void Blit_RGB565_32Altivec(SDL_BlitInfo *info)
             width -= 8;
             dst += 32;
             src += 16;
-            vsrc = vwperflow;
+            vsrc = voverflow;
         }
 
         SDL_assert(width == 0);
@@ -425,7 +425,7 @@ static void Blit_RGB565_32Altivec(SDL_BlitInfo *info)
         ONE_PIXEL_BLEND((extrawidth), extrawidth);
 #undef ONE_PIXEL_BLEND
 
-        src += srcskip; // mwpe to next row, accounting for pitch.
+        src += srcskip; // move to next row, accounting for pitch.
         dst += dstskip;
     }
 }
@@ -497,7 +497,7 @@ static void Blit_RGB555_32Altivec(SDL_BlitInfo *info)
     vpermute = calc_swizzle32(NULL, dstfmt);
     while (height--) {
         vector unsigned char valigner;
-        vector unsigned char vwperflow;
+        vector unsigned char voverflow;
         vector unsigned char vsrc;
 
         int width = info->dst_w;
@@ -528,8 +528,8 @@ static void Blit_RGB555_32Altivec(SDL_BlitInfo *info)
             vector unsigned short vR, vG, vB;
             vector unsigned char vdst1, vdst2;
 
-            vwperflow = vec_ld(15, src);
-            vsrc = vec_perm(vsrc, vwperflow, valigner);
+            voverflow = vec_ld(15, src);
+            vsrc = vec_perm(vsrc, voverflow, valigner);
 
             vR = vec_and(vec_sl((vector unsigned short)vsrc, v1), vf800);
             vB = vec_sl((vector unsigned short)vsrc, v3);
@@ -554,7 +554,7 @@ static void Blit_RGB555_32Altivec(SDL_BlitInfo *info)
             width -= 8;
             dst += 32;
             src += 16;
-            vsrc = vwperflow;
+            vsrc = voverflow;
         }
 
         SDL_assert(width == 0);
@@ -563,7 +563,7 @@ static void Blit_RGB555_32Altivec(SDL_BlitInfo *info)
         ONE_PIXEL_BLEND((extrawidth), extrawidth);
 #undef ONE_PIXEL_BLEND
 
-        src += srcskip; // mwpe to next row, accounting for pitch.
+        src += srcskip; // move to next row, accounting for pitch.
         dst += dstskip;
     }
 }
@@ -661,9 +661,9 @@ static void Blit32to32KeyAltivec(SDL_BlitInfo *info)
             while (width) {
                 vector unsigned char vsel;
                 vector unsigned int vd;
-                vector unsigned int vwperflow = vec_ld(15, srcp);
+                vector unsigned int voverflow = vec_ld(15, srcp);
                 // load the source vec
-                vs = vec_perm(vs, vwperflow, valigner);
+                vs = vec_perm(vs, voverflow, valigner);
                 // vsel is set for items that match the key
                 vsel = (vector unsigned char)vec_and(vs, vrgbmask);
                 vsel = (vector unsigned char)vec_cmpeq(vs, vckey);
@@ -680,7 +680,7 @@ static void Blit32to32KeyAltivec(SDL_BlitInfo *info)
                 srcp += 4;
                 width -= 4;
                 dstp += 4;
-                vs = vwperflow;
+                vs = voverflow;
             }
             ONE_PIXEL_BLEND((extrawidth), extrawidth);
 #undef ONE_PIXEL_BLEND
@@ -722,7 +722,7 @@ static void ConvertAltivec32to32_noprefetch(SDL_BlitInfo *info)
     while (height--) {
         vector unsigned char valigner;
         vector unsigned int vbits;
-        vector unsigned int vwperflow;
+        vector unsigned int voverflow;
         Uint32 bits;
         Uint8 r, g, b, a;
 
@@ -746,19 +746,19 @@ static void ConvertAltivec32to32_noprefetch(SDL_BlitInfo *info)
         vbits = vec_ld(0, src);
 
         while (width) {
-            vwperflow = vec_ld(15, src);
+            voverflow = vec_ld(15, src);
             src += 4;
             width -= 4;
-            vbits = vec_perm(vbits, vwperflow, valigner); // src is ready.
+            vbits = vec_perm(vbits, voverflow, valigner); // src is ready.
             vbits = vec_perm(vbits, vzero, vpermute); // swizzle it.
             vec_st(vbits, 0, dst);                    // store it back out.
             dst += 4;
-            vbits = vwperflow;
+            vbits = voverflow;
         }
 
         SDL_assert(width == 0);
 
-        // cwper pixels at the end of the row that didn't fit in 16 bytes.
+        // cover pixels at the end of the row that didn't fit in 16 bytes.
         while (extrawidth) {
             bits = *(src++); // max 7 pixels, don't bother with prefetch.
             RGBA_FROM_8888(bits, srcfmt, r, g, b, a);
@@ -808,7 +808,7 @@ static void ConvertAltivec32to32_prefetch(SDL_BlitInfo *info)
     while (height--) {
         vector unsigned char valigner;
         vector unsigned int vbits;
-        vector unsigned int vwperflow;
+        vector unsigned int voverflow;
         Uint32 bits;
         Uint8 r, g, b, a;
 
@@ -840,19 +840,19 @@ static void ConvertAltivec32to32_prefetch(SDL_BlitInfo *info)
                      DST_CHAN_SRC);
             vec_dstst(dst + vector_dst_lead, DST_CTRL(2, 32, 1024),
                       DST_CHAN_DEST);
-            vwperflow = vec_ld(15, src);
+            voverflow = vec_ld(15, src);
             src += 4;
             width -= 4;
-            vbits = vec_perm(vbits, vwperflow, valigner); // src is ready.
+            vbits = vec_perm(vbits, voverflow, valigner); // src is ready.
             vbits = vec_perm(vbits, vzero, vpermute); // swizzle it.
             vec_st(vbits, 0, dst);                    // store it back out.
             dst += 4;
-            vbits = vwperflow;
+            vbits = voverflow;
         }
 
         SDL_assert(width == 0);
 
-        // cwper pixels at the end of the row that didn't fit in 16 bytes.
+        // cover pixels at the end of the row that didn't fit in 16 bytes.
         while (extrawidth) {
             bits = *(src++); // max 7 pixels, don't bother with prefetch.
             RGBA_FROM_8888(bits, srcfmt, r, g, b, a);
@@ -976,7 +976,7 @@ static void Blit_XRGB8888_RGB555(SDL_BlitInfo *info)
                 src += 2;
                 dst += 2;
             }
-            // Get any leftwpers
+            // Get any leftovers
             switch (width & 3) {
             case 3:
                 RGB888_RGB555(dst, src);
@@ -1008,7 +1008,7 @@ static void Blit_XRGB8888_RGB555(SDL_BlitInfo *info)
                 src += 2;
                 dst += 2;
             }
-            // Get any leftwpers
+            // Get any leftovers
             switch (width & 3) {
             case 3:
                 RGB888_RGB555(dst, src);
@@ -1106,7 +1106,7 @@ static void Blit_XRGB8888_RGB565(SDL_BlitInfo *info)
                 src += 2;
                 dst += 2;
             }
-            // Get any leftwpers
+            // Get any leftovers
             switch (width & 3) {
             case 3:
                 RGB888_RGB565(dst, src);
@@ -1138,7 +1138,7 @@ static void Blit_XRGB8888_RGB565(SDL_BlitInfo *info)
                 src += 2;
                 dst += 2;
             }
-            // Get any leftwpers
+            // Get any leftovers
             switch (width & 3) {
             case 3:
                 RGB888_RGB565(dst, src);
@@ -1211,7 +1211,7 @@ static void Blit_RGB565_32(SDL_BlitInfo *info, const Uint32 *map)
             *dst++ = RGB565_32(dst, src, map);
             src += 2;
         }
-        // Get any leftwpers
+        // Get any leftovers
         switch (width & 3) {
         case 3:
             *dst++ = RGB565_32(dst, src, map);
@@ -1884,7 +1884,7 @@ static void Blit4to4MaskAlpha(SDL_BlitInfo *info)
     }
 }
 
-// permutation for mapping srcfmt to dstfmt, wperloading or not the alpha channel
+// permutation for mapping srcfmt to dstfmt, overloading or not the alpha channel
 static void get_permutation(const SDL_PixelFormatDetails *srcfmt, const SDL_PixelFormatDetails *dstfmt,
                             int *_p0, int *_p1, int *_p2, int *_p3, int *_alpha_channel)
 {
@@ -2774,7 +2774,7 @@ static void Blit8888to8888PixelSwizzleNEON(SDL_BlitInfo *info)
             dst += 16;
         }
 
-        // Process 1 pixel per iteration, max 3 iterations, same calculations as abwpe
+        // Process 1 pixel per iteration, max 3 iterations, same calculations as above
         for (; i < width; ++i) {
             // Top 32-bits will be not used in src32
             uint8x8_t src32 = vreinterpret_u8_u32(vld1_dup_u32((Uint32*)src));

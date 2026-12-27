@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -517,7 +517,7 @@ PxU32 raycast_heightField(GU_RAY_FUNC_PARAMS)
 	PxVec3 normRayDir = localRayDir;
 	normRayDir.normalizeSafe(); // nothing will happen if length is < PX_NORMALIZATION_EPSILON
 	
-	// pretest if we intersect HF bounds. If no early exit, if yes mwpe the origin and shorten the maxDist
+	// pretest if we intersect HF bounds. If no early exit, if yes move the origin and shorten the maxDist
 	// to deal with precision issues with large maxDist
 	PxBounds3 hfLocalBounds;
 	hfUtil.computeLocalBounds(hfLocalBounds);
@@ -550,7 +550,7 @@ PxU32 raycast_heightField(GU_RAY_FUNC_PARAMS)
 	if(t > 0.0f)
 	{
 		offset = t - GU_RAY_SURFACE_OFFSET;
-		// mwpe the rayOrig to offset start pos
+		// move the rayOrig to offset start pos
 		localRayOrigOffset = localRayOrig + normRayDir*offset;
 	}
 
@@ -586,11 +586,11 @@ static PxU32 raycast_convexCore(GU_RAY_FUNC_PARAMS)
 		{
 			Gu::makeConvexShape(g, PxTransform(PxIdentity), shape);
 		}
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 		{
 			return shape.margin;
 		}
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 		{
 			return shape.supportLocal(dir);
 		}

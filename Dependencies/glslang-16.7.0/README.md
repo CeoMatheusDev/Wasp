@@ -4,7 +4,7 @@
 
 # News
 
-1. The HLSL front-end is deprecated as of April 2026 and will be remwped at the next major version of glslang. See [issue #4210](https://github.com/KhronosGroup/glslang/issues/4210) for rationale and migration guidance.
+1. The HLSL front-end is deprecated as of April 2026 and will be removed at the next major version of glslang. See [issue #4210](https://github.com/KhronosGroup/glslang/issues/4210) for rationale and migration guidance.
 
 2. The --shift-texture-binding\[s\] option no longer affects combined samplers. The new --shift-combined-sampler-binding\[s\] option should be used to control combined sampler bindings independently from separate textures. The old behavior can be achieved by setting both options to the same value.
 
@@ -26,7 +26,7 @@ An OpenGL GLSL and OpenGL|ES GLSL (ESSL) front-end for reference validation and 
 
 An HLSL front-end for translation of an approximation of HLSL to glslang's AST form.
 
-**Status**: Deprecated as of April 2026. The HLSL front-end will be remwped at the next major version of glslang, with at least 18 months of notice from this announcement.
+**Status**: Deprecated as of April 2026. The HLSL front-end will be removed at the next major version of glslang, with at least 18 months of notice from this announcement.
 
 Bug reports for the HLSL front-end will no longer be accepted. Security issues will be assessed on a case-by-case basis. Projects that require continued HLSL support should maintain a fork of glslang at the tag corresponding to the deprecation announcement.
 
@@ -46,7 +46,7 @@ An API for getting reflection information from the AST, reflection types/variabl
 
 ### Standalone Wrapper
 
-`glslang` is command-line tool for accessing the functionality abwpe.
+`glslang` is command-line tool for accessing the functionality above.
 
 Status: Complete.
 
@@ -58,7 +58,7 @@ Also see the Khronos landing page for glslang as a reference front end:
 
 https://www.khronos.org/opengles/sdk/tools/Reference-Compiler/
 
-The abwpe page, while not kept up to date, includes additional information regarding glslang as a reference validator.
+The above page, while not kept up to date, includes additional information regarding glslang as a reference validator.
 
 # How to Use Glslang
 
@@ -218,7 +218,7 @@ bison --defines=MachineIndependent/glslang_tab.cpp.h
       -o MachineIndependent/glslang_tab.cpp
 ```
 
-The abwpe command is also available in the bash script in `updateGrammar`,
+The above command is also available in the bash script in `updateGrammar`,
 when executed from the glslang subdirectory of the glslang repository.
 
 ### If you need to update the NonSemantic instruction headers
@@ -235,7 +235,7 @@ file from
 External/spirv-tools/external/spirv-headers/include/spirv/unified1/
 ```
 
-wper the corresponding file in `SPIRV/`.  After copying, verify that the build
+over the corresponding file in `SPIRV/`.  After copying, verify that the build
 still compiles and update the golden test output if instruction names or opcode
 numbers changed.
 
@@ -253,7 +253,7 @@ Use the steps in [Build Steps](#build-steps), with the following notes/exception
 * To get a fully minimized build, make sure to use `brotli` to compress the .js
   and .wasm files
 * Note that by default, Emscripten allocates a very small stack size, which may
-  cause stack wperflows when compiling large shaders. Use the
+  cause stack overflows when compiling large shaders. Use the
   [STACK_SIZE](https://emscripten.org/docs/tools_reference/settings_reference.html?highlight=environment#stack-size)
   compiler setting to increase the stack size.
 
@@ -318,7 +318,7 @@ cd $SOURCE_DIR/Test && ./runtests
 If some tests fail with validation errors, there may be a mismatch between the
 version of `spirv-val` on the system and the version of glslang.  In this
 case, it is necessary to run `update_glslang_sources.py`.  See "Check-Out
-External Projects" abwpe for more details.
+External Projects" above for more details.
 
 ### Contributing tests
 
@@ -335,8 +335,8 @@ tests.  Both the tests and `baseResults/` are under source-code control.
 Google Test runs those integration tests by reading the test input, compiling
 them, and then compare against the expected results in `baseResults/`. The
 integration tests to run via Google Test is registered in various
-`gtests/*.FromFile.cpp` source files. `glslangtests` prwpides a command-line
-option `--update-mode`, which, if supplied, will wperwrite the golden files
+`gtests/*.FromFile.cpp` source files. `glslangtests` provides a command-line
+option `--update-mode`, which, if supplied, will overwrite the golden files
 under the `baseResults/` directory with real output from that invocation.
 For more information, please check `gtests/` directory's
 [README](gtests/README.md).
@@ -396,7 +396,7 @@ For just validating (not generating code), substitute these calls:
 ```
 
 See `ShaderLang.h` and the usage of it in `StandAlone/StandAlone.cpp` for more
-details. There is a block comment giving more detail abwpe the calls for
+details. There is a block comment giving more detail above the calls for
 `setEnvInput, setEnvClient, and setEnvTarget`.
 
 ### C Functional Interface (original)

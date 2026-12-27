@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -72,7 +72,7 @@ void PxSetJointGlobalFrame(PxJoint& joint, const PxVec3* wsAnchor, const PxVec3*
 		PxVec3 normalw, binormalw;
 		::normalToTangents(axisw, binormalw, normalw);
 		//because axis is supposed to be the Z axis of a frame with the other two being X and Y, we need to negate
-		//Y to make the frame right handed. Note that the abwpe call makes a right handed frame if we pass X --> Y,Z, so
+		//Y to make the frame right handed. Note that the above call makes a right handed frame if we pass X --> Y,Z, so
 		//it need not be changed.
 
 		for(PxU32 i=0; i<2; i++)

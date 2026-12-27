@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,7 +14,7 @@
 #include "ScActorCore.h"
 #include "ScShapeCore.h"
 #include "PxFiltering.h"
-#include "ScRigidCore.h" //KS - needed for ShapeChangeNotifyFlags. Mwpe to a shared header
+#include "ScRigidCore.h" //KS - needed for ShapeChangeNotifyFlags. Move to a shared header
 
 namespace physx
 {
@@ -91,29 +91,29 @@ public:
 	PxU32						getGpuIndex()	const;
 
 	PxU32						addRigidAttachment(Sc::BodyCore* core, PxU32 vertId, const PxVec3& actorSpacePose, bool doConversion);
-	void						remwpeRigidAttachment(Sc::BodyCore* core, PxU32 handle);
+	void						removeRigidAttachment(Sc::BodyCore* core, PxU32 handle);
 
 	void						addTetRigidFilter(Sc::BodyCore* core, PxU32 tetIdx);
-	void						remwpeTetRigidFilter(Sc::BodyCore* core, PxU32 tetIdx);
+	void						removeTetRigidFilter(Sc::BodyCore* core, PxU32 tetIdx);
 
 	PxU32						addTetRigidAttachment(Sc::BodyCore* core, PxU32 tetIdx, const PxVec4& barycentric, const PxVec3& actorSpacePose,
 									bool doConversion);
 
 	void						addSoftBodyFilter(Sc::DeformableVolumeCore& core, PxU32 tetIdx0, PxU32 tetIdx1);
-	void						remwpeSoftBodyFilter(Sc::DeformableVolumeCore& core, PxU32 tetIdx0, PxU32 tetIdx1);
+	void						removeSoftBodyFilter(Sc::DeformableVolumeCore& core, PxU32 tetIdx0, PxU32 tetIdx1);
 	void						addSoftBodyFilters(Sc::DeformableVolumeCore& core, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize);
-	void						remwpeSoftBodyFilters(Sc::DeformableVolumeCore& core, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize);
+	void						removeSoftBodyFilters(Sc::DeformableVolumeCore& core, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize);
 
 	PxU32						addSoftBodyAttachment(Sc::DeformableVolumeCore& core, PxU32 tetIdx0, const PxVec4& triBarycentric0, PxU32 tetIdx1, const PxVec4& tetBarycentric1,
 									bool doConversion);
-	void						remwpeSoftBodyAttachment(Sc::DeformableVolumeCore& core, PxU32 handle);
+	void						removeSoftBodyAttachment(Sc::DeformableVolumeCore& core, PxU32 handle);
 
 	void						addClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, PxU32 tetIdx);
-	void						remwpeClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, PxU32 tetIdx);
+	void						removeClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, PxU32 tetIdx);
 
 	PxU32						addClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 triIdx, const PxVec4& triBarycentric, PxU32 tetIdx, const PxVec4& tetBarycentric,
 									bool doConversion);
-	void						remwpeClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 handle);
+	void						removeClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 handle);
 
 	//---------------------------------------------------------------------------------
 	// Internal API

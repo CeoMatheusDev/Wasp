@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@ namespace physx
 
 	This is a helper class for delay loading the PhysXCommon dll and PhysXFoundation dll. 
 	If a PhysXCommon dll or PhysXFoundation dll with a non-default file name needs to be loaded, 
-	PxDelayLoadHook can be sub-classed to prwpide the custom filenames.
+	PxDelayLoadHook can be sub-classed to provide the custom filenames.
 
 	Once the names are set, the instance must be set for use by PhysX.dll using PxSetPhysXDelayLoadHook(), 
 	PhysXCooking.dll using PxSetPhysXCookingDelayLoadHook()	or by PhysXCommon.dll using PxSetPhysXCommonDelayLoadHook().

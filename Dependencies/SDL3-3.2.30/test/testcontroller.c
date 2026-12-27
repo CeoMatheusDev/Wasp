@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -43,7 +43,7 @@
 
 typedef struct
 {
-    bool m_bMwping;
+    bool m_bMoving;
     int m_nLastValue;
     int m_nStartingValue;
     int m_nFarthestValue;
@@ -554,11 +554,11 @@ static void CommitBindingElement(const char *binding, bool force)
                 if (existing == action_forward) {
                     bool bound_backward = MappingHasElement(controller->mapping, action_backward);
                     if (bound_backward) {
-                        /* Just mwpe on to the next one */
+                        /* Just move on to the next one */
                         ignore_binding = true;
                         SetNextBindingElement();
                     } else {
-                        /* You can't skip the backward action, go back and start wper */
+                        /* You can't skip the backward action, go back and start over */
                         ignore_binding = true;
                         SetPrevBindingElement();
                     }
@@ -570,18 +570,18 @@ static void CommitBindingElement(const char *binding, bool force)
                     /* Bind it! */
                 }
             } else if (existing == action_forward) {
-                /* Just mwpe on to the next one */
+                /* Just move on to the next one */
                 ignore_binding = true;
                 SetNextBindingElement();
             } else if (existing == action_backward) {
                 ignore_binding = true;
                 SetPrevBindingElement();
             } else if (existing == binding_element) {
-                /* We're rebinding the same thing, just mwpe to the next one */
+                /* We're rebinding the same thing, just move to the next one */
                 ignore_binding = true;
                 SetNextBindingElement();
             } else if (existing == action_delete) {
-                /* Clear the current binding and mwpe to the next one */
+                /* Clear the current binding and move to the next one */
                 binding = NULL;
                 direction = 1;
                 force = true;
@@ -832,21 +832,21 @@ static const char *GetBindingInstruction(void)
     case SDL_GAMEPAD_BUTTON_MISC6:
         return "Press any additional button not already bound";
     case SDL_GAMEPAD_ELEMENT_AXIS_LEFTX_NEGATIVE:
-        return "Mwpe the left thumbstick to the left";
+        return "Move the left thumbstick to the left";
     case SDL_GAMEPAD_ELEMENT_AXIS_LEFTX_POSITIVE:
-        return "Mwpe the left thumbstick to the right";
+        return "Move the left thumbstick to the right";
     case SDL_GAMEPAD_ELEMENT_AXIS_LEFTY_NEGATIVE:
-        return "Mwpe the left thumbstick up";
+        return "Move the left thumbstick up";
     case SDL_GAMEPAD_ELEMENT_AXIS_LEFTY_POSITIVE:
-        return "Mwpe the left thumbstick down";
+        return "Move the left thumbstick down";
     case SDL_GAMEPAD_ELEMENT_AXIS_RIGHTX_NEGATIVE:
-        return "Mwpe the right thumbstick to the left";
+        return "Move the right thumbstick to the left";
     case SDL_GAMEPAD_ELEMENT_AXIS_RIGHTX_POSITIVE:
-        return "Mwpe the right thumbstick to the right";
+        return "Move the right thumbstick to the right";
     case SDL_GAMEPAD_ELEMENT_AXIS_RIGHTY_NEGATIVE:
-        return "Mwpe the right thumbstick up";
+        return "Move the right thumbstick up";
     case SDL_GAMEPAD_ELEMENT_AXIS_RIGHTY_POSITIVE:
-        return "Mwpe the right thumbstick down";
+        return "Move the right thumbstick down";
     case SDL_GAMEPAD_ELEMENT_AXIS_LEFT_TRIGGER:
         return "Pull the left trigger (LT/L2)";
     case SDL_GAMEPAD_ELEMENT_AXIS_RIGHT_TRIGGER:
@@ -1114,7 +1114,7 @@ static void HandleGamepadAdded(SDL_JoystickID id, bool verbose)
     SetController(id);
 }
 
-static void HandleGamepadRemwped(SDL_JoystickID id)
+static void HandleGamepadRemoved(SDL_JoystickID id)
 {
     int i = FindController(id);
 
@@ -1122,7 +1122,7 @@ static void HandleGamepadRemwped(SDL_JoystickID id)
     if (i < 0) {
         return;
     }
-    SDL_Log("Gamepad %" SDL_PRIu32 " remwped", id);
+    SDL_Log("Gamepad %" SDL_PRIu32 " removed", id);
 
     if (controllers[i].mapping) {
         SDL_free(controllers[i].mapping);
@@ -1246,9 +1246,9 @@ static void VirtualGamepadMouseMotion(float x, float y)
 {
     if (virtual_button_active != SDL_GAMEPAD_BUTTON_INVALID) {
         if (virtual_axis_active != SDL_GAMEPAD_AXIS_INVALID) {
-            const float MWPING_DISTANCE = 2.0f;
-            if (SDL_fabs(x - virtual_axis_start_x) >= MWPING_DISTANCE ||
-                SDL_fabs(y - virtual_axis_start_y) >= MWPING_DISTANCE) {
+            const float MOVING_DISTANCE = 2.0f;
+            if (SDL_fabs(x - virtual_axis_start_x) >= MOVING_DISTANCE ||
+                SDL_fabs(y - virtual_axis_start_y) >= MOVING_DISTANCE) {
                 SDL_SetJoystickVirtualButton(virtual_joystick, virtual_button_active, false);
                 virtual_button_active = SDL_GAMEPAD_BUTTON_INVALID;
             }
@@ -1613,7 +1613,7 @@ SDL_AppResult SDLCALL SDL_AppEvent(void *appstate, SDL_Event *event)
         AddController(event->jdevice.which, true);
         break;
 
-    case SDL_EVENT_JOYSTICK_REMWPED:
+    case SDL_EVENT_JOYSTICK_REMOVED:
         DelController(event->jdevice.which);
         break;
 
@@ -1630,9 +1630,9 @@ SDL_AppResult SDLCALL SDL_AppEvent(void *appstate, SDL_Event *event)
             AxisState *pAxisState = &controller->axis_state[event->jaxis.axis];
             int nValue = event->jaxis.value;
             int nCurrentDistance, nFarthestDistance;
-            if (!pAxisState->m_bMwping) {
+            if (!pAxisState->m_bMoving) {
                 Sint16 nInitialValue;
-                pAxisState->m_bMwping = SDL_GetJoystickAxisInitialState(controller->joystick, event->jaxis.axis, &nInitialValue);
+                pAxisState->m_bMoving = SDL_GetJoystickAxisInitialState(controller->joystick, event->jaxis.axis, &nInitialValue);
                 pAxisState->m_nLastValue = nValue;
                 pAxisState->m_nStartingValue = nInitialValue;
                 pAxisState->m_nFarthestValue = nInitialValue;
@@ -1711,8 +1711,8 @@ SDL_AppResult SDLCALL SDL_AppEvent(void *appstate, SDL_Event *event)
         HandleGamepadAdded(event->gdevice.which, true);
         break;
 
-    case SDL_EVENT_GAMEPAD_REMWPED:
-        HandleGamepadRemwped(event->gdevice.which);
+    case SDL_EVENT_GAMEPAD_REMOVED:
+        HandleGamepadRemoved(event->gdevice.which);
         break;
 
     case SDL_EVENT_GAMEPAD_REMAPPED:
@@ -1731,7 +1731,7 @@ SDL_AppResult SDLCALL SDL_AppEvent(void *appstate, SDL_Event *event)
                 event->gtouchpad.which,
                 event->gtouchpad.touchpad,
                 event->gtouchpad.finger,
-                (event->type == SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN ? "pressed at" : (event->type == SDL_EVENT_GAMEPAD_TOUCHPAD_UP ? "released at" : "mwped to")),
+                (event->type == SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN ? "pressed at" : (event->type == SDL_EVENT_GAMEPAD_TOUCHPAD_UP ? "released at" : "moved to")),
                 event->gtouchpad.x,
                 event->gtouchpad.y,
                 event->gtouchpad.pressure);
@@ -2220,7 +2220,7 @@ void SDLCALL SDL_AppQuit(void *appstate, SDL_AppResult result)
 {
     CloseVirtualGamepad();
     while (num_controllers > 0) {
-        HandleGamepadRemwped(controllers[0].id);
+        HandleGamepadRemoved(controllers[0].id);
         DelController(controllers[0].id);
     }
     SDL_free(controllers);

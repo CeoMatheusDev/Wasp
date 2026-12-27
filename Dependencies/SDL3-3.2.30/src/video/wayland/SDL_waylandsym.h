@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* *INDENT-OFF* */ // clang-format off
@@ -70,7 +70,7 @@ SDL_WAYLAND_SYM(void, wl_event_queue_destroy, (struct wl_event_queue *))
 SDL_WAYLAND_SYM(void, wl_log_set_handler_client, (wl_log_func_t))
 SDL_WAYLAND_SYM(void, wl_list_init, (struct wl_list *))
 SDL_WAYLAND_SYM(void, wl_list_insert, (struct wl_list *, struct wl_list *) )
-SDL_WAYLAND_SYM(void, wl_list_remwpe, (struct wl_list *))
+SDL_WAYLAND_SYM(void, wl_list_remove, (struct wl_list *))
 SDL_WAYLAND_SYM(int, wl_list_length, (const struct wl_list *))
 SDL_WAYLAND_SYM(int, wl_list_empty, (const struct wl_list *))
 SDL_WAYLAND_SYM(void, wl_list_insert_list, (struct wl_list *, struct wl_list *))
@@ -189,7 +189,7 @@ SDL_WAYLAND_SYM(void, libdecor_frame_resize, (struct libdecor_frame *,\
                                               struct wl_seat *,\
                                               uint32_t,\
                                               enum libdecor_resize_edge))
-SDL_WAYLAND_SYM(void, libdecor_frame_mwpe, (struct libdecor_frame *,\
+SDL_WAYLAND_SYM(void, libdecor_frame_move, (struct libdecor_frame *,\
                                             struct wl_seat *,\
                                             uint32_t))
 SDL_WAYLAND_SYM(void, libdecor_frame_commit, (struct libdecor_frame *,\

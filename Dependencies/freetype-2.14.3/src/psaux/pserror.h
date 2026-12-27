@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@
 #include <cstring>
 #include <stdint.h>
 
-#define PX_PHYSICS_WPD_INTEGRATION_VERSION_MAJOR 1
+#define PX_PHYSICS_OVD_INTEGRATION_VERSION_MAJOR 1
 
 enum OmniPvdPhysXClassEnum
 {
@@ -143,18 +143,18 @@ public:
     ~OmniPvdUniqueList();
     // Add this data if no element has this data
     void addElement(const uint8_t* data, uint32_t dataLen);
-    // Remwpe any element that has the same data
-    void remwpeElement(const uint8_t* data, uint32_t dataLen);
+    // Remove any element that has the same data
+    void removeElement(const uint8_t* data, uint32_t dataLen);
 
     std::list<OmniPvdUniqueListElement*> mElements;
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-// OmniPvdClass -- Schema definition for one type in the WPD stream.
+// OmniPvdClass -- Schema definition for one type in the OVD stream.
 //
 // Inheritance Model
 // -----------------
-// WPD classes form single-inheritance chains replicating the PhysX SDK hierarchy.
+// OVD classes form single-inheritance chains replicating the PhysX SDK hierarchy.
 // Example: PxActor -> PxRigidActor -> PxRigidBody -> PxRigidDynamic
 //
 // Each class defines its OWN attributes only in mAttributeDefinitions.
@@ -252,7 +252,7 @@ public:
     OmniPvdObject();
     void appendChild(OmniPvdObject* child);
     void insertChildFirst(OmniPvdObject* child);
-    void remwpeChild(OmniPvdObject* child);
+    void removeChild(OmniPvdObject* child);
     OmniPvdObject* getChild(const std::string& name);
     OmniPvdObject* findAncestorWithClass(OmniPvdClass* omniPvdClass);
 
@@ -261,7 +261,7 @@ public:
     OmniPvdObjectHandle mUID; // unique object ID
     std::string mPath;
 
-    // Parallel to mOmniPvdClass->mInheritanceChain (see OmniPvdClass docs abwpe).
+    // Parallel to mOmniPvdClass->mInheritanceChain (see OmniPvdClass docs above).
     //   [i] holds attribute values for the class at mOmniPvdClass->mInheritanceChain[i]
     //   [0]    = root ancestor attribute values
     //   [last] = this class's own attribute values
@@ -347,7 +347,7 @@ public:
     OmniPvdDOMState();
     ~OmniPvdDOMState();
 
-    void parentUnderClassGroup(OmniPvdObject* wpdObject, bool isShared);
+    void parentUnderClassGroup(OmniPvdObject* ovdObject, bool isShared);
 
     std::list<OmniPvdObject*> mObjectCreations;
     std::list<OmniPvdObject*> mSceneCreations;
@@ -456,22 +456,22 @@ public:
 
     OmniPvdObject* mSharedShapesBranch; // path = /shared/shapes
 
-    uint32_t mWpdIntegrationVersionMajor; // What WPD integration major version that we accept
+    uint32_t mOvdIntegrationVersionMajor; // What OVD integration major version that we accept
 
-    // mWpdIntegVersionWasChecked is true if the first object if of class type PxOmniPvdMetaData
-    //   AND its attribute wpdIntegrationVersionMajor was tested against domState.mWpdIntegrationVersionMajor
-    // mWpdIntegVersionWasChecked is also true if the first object does not contain the attribute
-    // wpdIntegrationVersionMajor -> older WPD stream
-    bool mWpdIntegVersionWasChecked;
-    // mWpdIntegVersionPassed is only relevant if mWpdIntegVersionWasChecked is true, then if the
-    // wpdIntegrationVersionMajor of the reader/parser was larger or equal to the version of the stream,
-    // mWpdIntegVersionPassed is set to true, otherwise false
-    bool mWpdIntegVersionPassed;
+    // mOvdIntegVersionWasChecked is true if the first object if of class type PxOmniPvdMetaData
+    //   AND its attribute ovdIntegrationVersionMajor was tested against domState.mOvdIntegrationVersionMajor
+    // mOvdIntegVersionWasChecked is also true if the first object does not contain the attribute
+    // ovdIntegrationVersionMajor -> older OVD stream
+    bool mOvdIntegVersionWasChecked;
+    // mOvdIntegVersionPassed is only relevant if mOvdIntegVersionWasChecked is true, then if the
+    // ovdIntegrationVersionMajor of the reader/parser was larger or equal to the version of the stream,
+    // mOvdIntegVersionPassed is set to true, otherwise false
+    bool mOvdIntegVersionPassed;
     // Conclusion. To make use of this variable pair use for example:
-    // if (mWpdIntegVersionWasChecked && !mWpdIntegVersionPassed) -> exit parsing
+    // if (mOvdIntegVersionWasChecked && !mOvdIntegVersionPassed) -> exit parsing
 
-    uint32_t mStreamWpdIntegVersionMajor;
-    uint32_t mStreamWpdIntegVersionMinor;
+    uint32_t mStreamOvdIntegVersionMajor;
+    uint32_t mStreamOvdIntegVersionMinor;
 
     // PhysX specific
     OmniPvdClass* mPxSceneClass;

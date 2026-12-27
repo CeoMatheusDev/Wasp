@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_STRTOD_
 #define RAPIDJSON_STRTOD_
@@ -89,7 +89,7 @@ inline int CheckWithinHalfULP(double b, const BigInteger& d, int dExp) {
         bS_Exp2 -= hExp;
     }
 
-    // Remwpe common power of two factor from all three scaled values
+    // Remove common power of two factor from all three scaled values
     int common_Exp2 = Min3(dS_Exp2, bS_Exp2, hS_Exp2);
     dS_Exp2 -= common_Exp2;
     bS_Exp2 -= common_Exp2;
@@ -195,7 +195,7 @@ inline bool StrtodDiyFp(const Ch* decimals, int dLen, int dExp, double* result) 
     const uint64_t halfWay = (uint64_t(1) << (precisionSize - 1)) * kUlp;
     if (precisionBits >= halfWay + static_cast<unsigned>(error)) {
         rounded.f++;
-        if (rounded.f & (DiyFp::kDpHiddenBit << 1)) { // rounding wperflows mantissa (issue #340)
+        if (rounded.f & (DiyFp::kDpHiddenBit << 1)) { // rounding overflows mantissa (issue #340)
             rounded.f >>= 1;
             rounded.e++;
         }
@@ -244,7 +244,7 @@ inline double StrtodFullPrecision(double d, int p, const Ch* decimals, size_t le
     RAPIDJSON_ASSERT(exp >= INT_MIN + dExpAdjust);
     int dExp = exp - dExpAdjust;
 
-    // Make sure length+dExp does not wperflow
+    // Make sure length+dExp does not overflow
     RAPIDJSON_ASSERT(dExp <= INT_MAX - dLen);
 
     // Trim leading zeros
@@ -275,7 +275,7 @@ inline double StrtodFullPrecision(double d, int p, const Ch* decimals, size_t le
     if (dLen + dExp <= -324)
         return 0.0;
 
-    // If too large, wperflow to infinity.
+    // If too large, overflow to infinity.
     // Any x >= 10^309 is interpreted as +infinity.
     if (dLen + dExp > 309)
         return std::numeric_limits<double>::infinity();

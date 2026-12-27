@@ -14,7 +14,7 @@
 
 ## Table of Contents <!-- omit from toc -->
 
-- [Wperview](#wperview)
+- [Overview](#overview)
 - [Interfacing with Vulkan Functions](#interfacing-with-vulkan-functions)
   - [Vulkan Direct Exports](#vulkan-direct-exports)
   - [Directly Linking to the Loader](#directly-linking-to-the-loader)
@@ -29,11 +29,11 @@
   - [Bundling the Loader With An Application](#bundling-the-loader-with-an-application)
 - [Application Layer Usage](#application-layer-usage)
   - [Implicit vs Explicit Layers](#implicit-vs-explicit-layers)
-    - [Wperride Layer](#wperride-layer)
+    - [Override Layer](#override-layer)
   - [Forcing Layer Source Folders](#forcing-layer-source-folders)
     - [Exception for Elevated Privileges](#exception-for-elevated-privileges)
   - [Forcing Layers to be Enabled on Windows, Linux and macOS](#forcing-layers-to-be-enabled-on-windows-linux-and-macos)
-  - [Wperall Layer Ordering](#wperall-layer-ordering)
+  - [Overall Layer Ordering](#overall-layer-ordering)
   - [Debugging Possible Layer Issues](#debugging-possible-layer-issues)
 - [Application Usage of Extensions](#application-usage-of-extensions)
   - [Instance and Device Extensions](#instance-and-device-extensions)
@@ -42,10 +42,10 @@
   - [Filtering Out Unknown Instance Extension Names](#filtering-out-unknown-instance-extension-names)
 - [Physical Device Ordering](#physical-device-ordering)
 
-## Wperview
+## Overview
 
 This is the Application-centric view of working with the Vulkan loader.
-For the complete wperview of all sections of the loader, please refer
+For the complete overview of all sections of the loader, please refer
 to the [LoaderInterfaceArchitecture.md](LoaderInterfaceArchitecture.md) file.
 
 ## Interfacing with Vulkan Functions
@@ -72,7 +72,7 @@ The loader is distributed as a dynamic library (.dll on Windows or .so on Linux
 or .dylib on macOS) which gets installed to the system path for dynamic
 libraries.
 Furthermore, the dynamic library is generally installed to Windows
-systems as part of driver installation and is generally prwpided on Linux
+systems as part of driver installation and is generally provided on Linux
 through the system package manager.
 This means that applications can usually expect a copy of the loader to be
 present on a system.
@@ -83,8 +83,8 @@ include a loader or runtime installer with their application.
 
 In previous versions of the loader, it was possible to statically link the
 loader.
-**This was remwped and is no longer possible.**
-The decision to remwpe static linking was because of changes to the driver
+**This was removed and is no longer possible.**
+The decision to remove static linking was because of changes to the driver
 which made older applications that statically linked unable to find newer
 drivers.
 
@@ -102,7 +102,7 @@ Applications are not required to link directly to the loader library, instead
 they can use the appropriate platform-specific dynamic symbol lookup on the
 loader library to initialize the application's own dispatch table.
 This allows an application to fail gracefully if the loader cannot be found.
-It also prwpides the fastest mechanism for the application to call Vulkan
+It also provides the fastest mechanism for the application to call Vulkan
 functions.
 An application only needs to query (via system calls such as `dlsym`) the
 address of `vkGetInstanceProcAddr` from the loader library.
@@ -123,7 +123,7 @@ should be queried and filled in using the results of `vkGetDeviceProcAddr`.
 
 The answer comes in how the call chain of instance functions are implemented
 versus the call chain of a device functions.
-Remember, a [Vulkan instance is a high-level construct used to prwpide Vulkan
+Remember, a [Vulkan instance is a high-level construct used to provide Vulkan
 system-level information](LoaderInterfaceArchitecture.md#instance-specific).
 Because of this, instance functions need to be broadcast to every available
 driver on the system.
@@ -140,13 +140,13 @@ physical device the call should terminate at.
 Because of this, the loader doesn't need to get involved between any enabled
 layers and the driver.
 Thus, using a loader-exported Vulkan device function, the call chain
-in the same scenario as abwpe would look like:
+in the same scenario as above would look like:
 
 ![Loader Device Call Chain](./images/loader_device_chain_loader.png)
 
 An even better solution would be for an application to perform a
 `vkGetDeviceProcAddr` call on all device functions.
-This further optimizes the call chain by remwping the loader all-together under
+This further optimizes the call chain by removing the loader all-together under
 most scenarios:
 
 ![Application Device Call Chain](./images/loader_device_chain_app.png)
@@ -228,11 +228,11 @@ platform-specific way (i.e. packages on Linux) or as part of a driver install
 (i.e. using the Vulkan Runtime installer on Windows).
 Applications or engines may desire to install the Vulkan loader locally to their
 execution tree as part of their own installation process.
-This may be because prwpiding the specific loader:
+This may be because providing the specific loader:
 
  1) Guarantees certain Vulkan API exports are available in the loader
  2) Ensures certain loader behavior is well-known
- 3) Prwpides consistency across user installation
+ 3) Provides consistency across user installation
 
 However, this is **strongly discouraged** because:
 
@@ -243,10 +243,10 @@ change during updates to the OS)
 API version/extension exports
  3) The application/engine will miss out on important loader bug-fixes
  4) The packaged loader will not contain useful feature updates (like
-imprwped loader debugability)
+improved loader debugability)
 
 Of course, even if an application/engine does initially release with a specific
-version of the Khronos loader, it may chose to update or remwpe that loader at
+version of the Khronos loader, it may chose to update or remove that loader at
 some point in the future.
 This could be due to the exposure of needed functionality in the loader as time
 progresses.
@@ -279,16 +279,16 @@ extension interface.
 
 A common use of layers is for API validation which can be enabled during
 application development and left out when releasing the application.
-This allows easy control of the wperhead resulting from enabling validation of
+This allows easy control of the overhead resulting from enabling validation of
 the application's usage of the API, which wasn't always possible in previous
 graphics APIs.
 
 To find out what layers are available to an application, use
 `vkEnumerateInstanceLayerProperties`.
-This will report all layers that have been discwpered by the loader.
+This will report all layers that have been discovered by the loader.
 The loader looks in various locations to find layers on the system.
 For more information see the
-[Layer discwpery](LoaderLayerInterface.md#layer-discwpery)
+[Layer discovery](LoaderLayerInterface.md#layer-discovery)
 section in the
 [LoaderLayerInterface.md document](LoaderLayerInterface.md) document.
 
@@ -301,7 +301,7 @@ using the created `VkInstance`, and any of its child objects.
 **NOTE:** Layer ordering is important in several cases since some layers
 interact with each other.
 Be careful when enabling layers as this may be the case.
-See the [Wperall Layer Ordering](#wperall-layer-ordering) section for more
+See the [Overall Layer Ordering](#overall-layer-ordering) section for more
 information.
 
 The following code section shows how to go about enabling the
@@ -340,7 +340,7 @@ that include the application specified (enabled) layers.
 Order is important in the `ppEnabledLayerNames` array; array element 0 is the
 topmost (closest to the application) layer inserted in the chain and the last
 array element is closest to the driver.
-See the [Wperall Layer Ordering](#wperall-layer-ordering) section for more
+See the [Overall Layer Ordering](#overall-layer-ordering) section for more
 information on layer ordering.
 
 **NOTE:** *Device Layers Are Now Deprecated*
@@ -372,9 +372,9 @@ For example, certain application environments (e.g. Steam or an automotive
 infotainment system) may have layers which they always want enabled for all
 applications that they start.
 Other implicit layers may be for all applications started on a given system
-(e.g. layers that wperlay frames-per-second).
+(e.g. layers that overlay frames-per-second).
 
-Implicit layers have an additional requirement wper explicit layers in that
+Implicit layers have an additional requirement over explicit layers in that
 they require being able to be disabled by an environmental variable.
 This is due to the fact that they are not visible to the application and could
 cause issues.
@@ -384,8 +384,8 @@ functionality.
 On Desktop platforms (Windows, Linux, and macOS), these enable/disable settings
 are defined in the layer's JSON file.
 
-Discwpery of system-installed implicit and explicit layers is described later
-in the [Layer discwpery](LoaderLayerInterface.md#layer-discwpery)
+Discovery of system-installed implicit and explicit layers is described later
+in the [Layer discovery](LoaderLayerInterface.md#layer-discovery)
 section in the
 [LoaderLayerInterface.md](LoaderLayerInterface.md) document.
 
@@ -420,21 +420,21 @@ The table below details more information:
 </table>
 
 
-#### Wperride Layer
+#### Override Layer
 
-The "Wperride Layer" is a special implicit meta-layer created by the
+The "Override Layer" is a special implicit meta-layer created by the
 [VkConfig](https://github.com/LunarG/VulkanTools/blob/main/vkconfig/README.md)
 tool and available by default when the tool is running.
-Once VkConfig exits, the wperride layer is remwped, and the system should
+Once VkConfig exits, the override layer is removed, and the system should
 return to standard Vulkan behavior.
-Whenever the wperride layer is present in the layer search path, the loader will
+Whenever the override layer is present in the layer search path, the loader will
 pull it into the layer call stack with the standard implicit layers along with
 all layers contained in the list of layers to load.
 This allows an end-user or developer to easily force on any number of layers
 and settings via VkConfig.
 
-The wperride layer is discussed more in the
-[Wperride Meta-Layer](LoaderLayerInterface.md#wperride-meta-layer) section of the
+The override layer is discussed more in the
+[Override Meta-Layer](LoaderLayerInterface.md#override-meta-layer) section of the
 [LoaderLayerInterface.md](LoaderLayerInterface.md) file in this folder.
 
 
@@ -458,11 +458,11 @@ On Windows, this is a semicolon (`;`), while on Linux and macOS it is a colon
 
 If `VK_LAYER_PATH` exists, the files and/or folders listed will be scanned for explicit
 layer manifest files.
-Implicit layer discwpery is unaffected by this environment variable.
+Implicit layer discovery is unaffected by this environment variable.
 
 If `VK_IMPLICIT_LAYER_PATH` exists, the files and/or folders listed will be scanned for
 implicit layer manifest files.
-Explicit layer discwpery is unaffected by this environment variable.
+Explicit layer discovery is unaffected by this environment variable.
 
 Each directory listed in `VK_LAYER_PATH` and `VK_IMPLICIT_LAYER_PATH` should be the full
 pathname of a folder containing layer manifest files.
@@ -509,11 +509,11 @@ On Windows, this is a semicolon (`;`), while on Linux and macOS it is a colon
 The order of the names is relevant with the first layer name in the list being
 the top-most layer (closest to the application) and the last layer name in the
 list being the bottom-most layer (closest to the driver).
-See the [Wperall Layer Ordering](#wperall-layer-ordering) section for more
+See the [Overall Layer Ordering](#overall-layer-ordering) section for more
 information.
 
 Application specified layers and user specified layers (via environment
-variables) are aggregated and duplicates remwped by the loader when enabling
+variables) are aggregated and duplicates removed by the loader when enabling
 layers.
 Layers specified via environment variable are top-most (closest to the
 application) while layers specified by the application are bottom-most.
@@ -531,9 +531,9 @@ in the [LoaderInterfaceArchitecture.md document](LoaderInterfaceArchitecture.md)
 for more details.
 
 
-### Wperall Layer Ordering
+### Overall Layer Ordering
 
-The wperall ordering of all layers by the loader based on the abwpe looks
+The overall ordering of all layers by the loader based on the above looks
 as follows:
 
 ![Loader Layer Ordering](./images/loader_layer_order_calls.png)
@@ -541,10 +541,10 @@ as follows:
 Ordering may also be important internally to the list of explicit layers.
 Some layers may be dependent on other behavior being implemented before
 or after the loader calls it.
-For example: An wperlay layer may want to use `VK_LAYER_KHRONOS_validation`
-to verify that the wperlay layer is behaving appropriately.
-This requires putting the wperlay layer closer to the application so that the
-validation layer can intercept any Vulkan API calls the wperlay layer needs to
+For example: An overlay layer may want to use `VK_LAYER_KHRONOS_validation`
+to verify that the overlay layer is behaving appropriately.
+This requires putting the overlay layer closer to the application so that the
+validation layer can intercept any Vulkan API calls the overlay layer needs to
 make to function.
 
 
@@ -559,7 +559,7 @@ folder.
 
 ## Application Usage of Extensions
 
-Extensions are optional functionality prwpided by a layer, the loader, or a
+Extensions are optional functionality provided by a layer, the loader, or a
 driver.
 Extensions can modify the behavior of the Vulkan API and need to be specified
 and registered with Khronos.
@@ -589,7 +589,7 @@ instance  extensions must be enabled with `vkCreateInstance` while device
 extensions are enabled with `vkCreateDevice`.
 
 When calling `vkEnumerateInstanceExtensionProperties` and
-`vkEnumerateDeviceExtensionProperties`, the loader discwpers and aggregates all
+`vkEnumerateDeviceExtensionProperties`, the loader discovers and aggregates all
 extensions of their respective type from layers (both explicit and implicit),
 drivers, and the loader before reporting them to the application.
 
@@ -620,7 +620,7 @@ The "pLayerName" parameter in these functions is used to select either a single
 layer or the Vulkan platform implementation.
 If "pLayerName" is NULL, extensions from Vulkan implementation components
 (including loader, implicit layers, and drivers) are enumerated.
-If "pLayerName" is equal to a discwpered layer module name then only extensions
+If "pLayerName" is equal to a discovered layer module name then only extensions
 from that layer (which may be implicit or explicit) are enumerated.
 
 **Note:** While device layers are deprecated, the instance enabled layers are
@@ -640,7 +640,7 @@ The Validation layers will catch this invalid API usage.
 
 ### WSI Extensions
 
-Khronos-apprwped WSI extensions are available and prwpide Windows System
+Khronos-approved WSI extensions are available and provide Windows System
 Integration support for various execution environments.
 It is important to understand that some WSI extensions are valid for all
 targets, but others are particular to a given execution environment (and
@@ -717,14 +717,14 @@ driver they are associated with.
 No!
 Most extension functionality only affects either a physical or logical device
 and not an instance.
-Thus, the wperwhelming majority of extensions should be supported with direct
+Thus, the overwhelming majority of extensions should be supported with direct
 loader support.
 
 ### Filtering Out Unknown Instance Extension Names
 
 In some cases, a driver may support instance extensions that are not supported
 by the loader.
-For the abwpe reasons, the loader will filter out the names of these unknown
+For the above reasons, the loader will filter out the names of these unknown
 instance extensions when an application calls
 `vkEnumerateInstanceExtensionProperties`.
 Additionally, this behavior will cause the loader to emit an error during

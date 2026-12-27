@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -140,32 +140,32 @@ void BindLuaActor(sol::state& p_luaState)
 		"AddReflectionProbe", &Actor::AddComponent<CReflectionProbe>,
 
 		/* Components Destructors */
-		"RemwpeModelRenderer", &Actor::RemwpeComponent<CModelRenderer>,
-		"RemwpePhysicalBox", &Actor::RemwpeComponent<CPhysicalBox>,
-		"RemwpePhysicalSphere", &Actor::RemwpeComponent<CPhysicalSphere>,
-		"RemwpePhysicalCapsule", &Actor::RemwpeComponent<CPhysicalCapsule>,
-		"RemwpePhysicalMesh", &Actor::RemwpeComponent<CPhysicalMesh>,
-		"RemwpePhysicalConvex", &Actor::RemwpeComponent<CPhysicalConvex>,
-		"RemwpeCharacterController", &Actor::RemwpeComponent<CCharacterController>,
-		"RemwpeJoint", &Actor::RemwpeComponent<CJoint>,
-		"RemwpeCamera", &Actor::RemwpeComponent<CCamera>,
-		"RemwpePointLight", &Actor::RemwpeComponent<CPointLight>,
-		"RemwpeSpotLight", &Actor::RemwpeComponent<CSpotLight>,
-		"RemwpeDirectionalLight", &Actor::RemwpeComponent<CDirectionalLight>,
-		"RemwpeAmbientBoxLight", &Actor::RemwpeComponent<CAmbientBoxLight>,
-		"RemwpeAmbientSphereLight", &Actor::RemwpeComponent<CAmbientSphereLight>,
-		"RemwpeMaterialRenderer", &Actor::RemwpeComponent<CMaterialRenderer>,
-		"RemwpeSkinnedMeshRenderer", &Actor::RemwpeComponent<CSkinnedMeshRenderer>,
-		"RemwpeAudioSource", &Actor::RemwpeComponent<CAudioSource>,
-		"RemwpeAudioListener", &Actor::RemwpeComponent<CAudioListener>,
-		"RemwpePostProcessStack", & Actor::RemwpeComponent<CPostProcessStack>,
-		"RemwpeReflectionProbe", &Actor::RemwpeComponent<CReflectionProbe>,
+		"RemoveModelRenderer", &Actor::RemoveComponent<CModelRenderer>,
+		"RemovePhysicalBox", &Actor::RemoveComponent<CPhysicalBox>,
+		"RemovePhysicalSphere", &Actor::RemoveComponent<CPhysicalSphere>,
+		"RemovePhysicalCapsule", &Actor::RemoveComponent<CPhysicalCapsule>,
+		"RemovePhysicalMesh", &Actor::RemoveComponent<CPhysicalMesh>,
+		"RemovePhysicalConvex", &Actor::RemoveComponent<CPhysicalConvex>,
+		"RemoveCharacterController", &Actor::RemoveComponent<CCharacterController>,
+		"RemoveJoint", &Actor::RemoveComponent<CJoint>,
+		"RemoveCamera", &Actor::RemoveComponent<CCamera>,
+		"RemovePointLight", &Actor::RemoveComponent<CPointLight>,
+		"RemoveSpotLight", &Actor::RemoveComponent<CSpotLight>,
+		"RemoveDirectionalLight", &Actor::RemoveComponent<CDirectionalLight>,
+		"RemoveAmbientBoxLight", &Actor::RemoveComponent<CAmbientBoxLight>,
+		"RemoveAmbientSphereLight", &Actor::RemoveComponent<CAmbientSphereLight>,
+		"RemoveMaterialRenderer", &Actor::RemoveComponent<CMaterialRenderer>,
+		"RemoveSkinnedMeshRenderer", &Actor::RemoveComponent<CSkinnedMeshRenderer>,
+		"RemoveAudioSource", &Actor::RemoveComponent<CAudioSource>,
+		"RemoveAudioListener", &Actor::RemoveComponent<CAudioListener>,
+		"RemovePostProcessStack", & Actor::RemoveComponent<CPostProcessStack>,
+		"RemoveReflectionProbe", &Actor::RemoveComponent<CReflectionProbe>,
 
 		/* Behaviour management */
 		"AddBehaviour", &Actor::AddBehaviour,
-		"RemwpeBehaviour", sol::wperload(
-			sol::resolve<bool(Behaviour&)>(&Actor::RemwpeBehaviour),
-			sol::resolve<bool(const std::string&)>(&Actor::RemwpeBehaviour)
+		"RemoveBehaviour", sol::overload(
+			sol::resolve<bool(Behaviour&)>(&Actor::RemoveBehaviour),
+			sol::resolve<bool(const std::string&)>(&Actor::RemoveBehaviour)
 		)
 	);
 }

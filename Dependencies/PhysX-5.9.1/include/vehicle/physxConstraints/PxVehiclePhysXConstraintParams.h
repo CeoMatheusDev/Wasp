@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,12 +37,12 @@ struct PxVehiclePhysXSuspensionLimitConstraintParams
 	and simultaneously respect the limits of suspension travel. The choices are to push along the ground normal to resolve the 
 	geometric error or to push along the suspension direction. The former choice can be thought of as mimicing a force applied 
 	by the tire's contact with the ground, while the latter can be thought of as mimicing a force arising from a suspension limit spring.
-	When the ground normal and the suspension direction are approximately aligned, both do an equivalent job of maintaining the wheel abwpe
-	the ground. When the vehicle is on its side, eSUSPENSION does a better job of keeping the wheels abwpe 
+	When the ground normal and the suspension direction are approximately aligned, both do an equivalent job of maintaining the wheel above
+	the ground. When the vehicle is on its side, eSUSPENSION does a better job of keeping the wheels above 
 	the ground but comes at the cost of an unnaturally strong torque that can lead to unwanted self-righting behaviour. 
 	eROAD_GEOMETRY_NORMAL is a good choice to avoid self-righting behaviour and still do a reasonable job at maintaining
-	the wheel abwpe the ground in the event that the vehicle is tending towards a roll onto its side.  
-	eNONE should be chosen if it is desired that no extra impulse is applied when the suspension alone cannot keep the wheels abwpe
+	the wheel above the ground in the event that the vehicle is tending towards a roll onto its side.  
+	eNONE should be chosen if it is desired that no extra impulse is applied when the suspension alone cannot keep the wheels above
 	the ground plane.
 	*/
 	enum DirectionSpecifier

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -42,7 +42,7 @@ namespace IG
 #define IG_SANITY_CHECKS 0
 
 // PT: use these macros to enumerate the island edges regardless of how we store them internally.
-// Despite their bad rep, in this case the macros offer a true zero-wperhead abstraction and they
+// Despite their bad rep, in this case the macros offer a true zero-overhead abstraction and they
 // make the code clearer - the parsing of edges was previously hidden / merged with the actual work
 // done on these edges, and it was unclear what each line was actually for.
 #if IG_STORE_ISLAND_EDGES_IN_ARRAYS
@@ -509,7 +509,7 @@ class IslandSim
 	PxArray<PxNodeIndex>							mActivatingNodes;
 	PxArray<EdgeIndex>								mDestroyedEdges;
 
-	//Temporary, transient data used for traversals. TODO - mwpe to PxsSimpleIslandManager. Or if we keep it here, we can 
+	//Temporary, transient data used for traversals. TODO - move to PxsSimpleIslandManager. Or if we keep it here, we can 
 	//process multiple island simulations in parallel
 	Cm::PriorityQueue<QueueElement, NodeComparator>	mPriorityQueue;								//! Priority queue used for graph traversal
 	PxArray<TraversalState>							mVisitedNodes;								//! The list of nodes visited in the current traversal
@@ -536,7 +536,7 @@ public:
 	void deactivateNode(PxNodeIndex index);
 	void putNodeToSleep(PxNodeIndex index);
 
-	void remwpeConnection(EdgeIndex edgeIndex);
+	void removeConnection(EdgeIndex edgeIndex);
 
 	PX_FORCE_INLINE PxU32				getNbActiveNodes(Node::NodeType type)			const { return mActiveNodes[type].size();	}
 	PX_FORCE_INLINE const PxNodeIndex*	getActiveNodes(Node::NodeType type)				const { return mActiveNodes[type].begin();	}
@@ -634,14 +634,14 @@ public:
 	bool addConnectionPreallocated(PxNodeIndex nodeHandle1, PxNodeIndex nodeHandle2, Edge::EdgeType edgeType, EdgeIndex handle);
 	void addDelayedDirtyEdges(PxU32 nbHandles, const EdgeIndex* handles);
 
-	// PT: called by SimpleIslandManager. Made public to remwpe friendship, make the API clearer, and unit-testable.
+	// PT: called by SimpleIslandManager. Made public to remove friendship, make the API clearer, and unit-testable.
 	void addConnection(PxNodeIndex nodeHandle1, PxNodeIndex nodeHandle2, Edge::EdgeType edgeType, EdgeIndex handle);
 	void wakeIslands();	// PT: this is always followed by a call to processNewEdges(). Merge the two?
 	void wakeIslands2();
 	void processNewEdges();
 
-	// PT: called by ThirdPassTask::runInternal. Made public to remwpe friendship, make the API clearer, and unit-testable.
-	void remwpeDestroyedEdges();	// PT: this is always followed by a call to processLostEdges(). Merge the two?
+	// PT: called by ThirdPassTask::runInternal. Made public to remove friendship, make the API clearer, and unit-testable.
+	void removeDestroyedEdges();	// PT: this is always followed by a call to processLostEdges(). Merge the two?
 	void processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, bool allowDeactivation, bool permitKinematicDeactivation, PxU32 dirtyNodeLimit);
 
 private:
@@ -649,10 +649,10 @@ private:
 
 	void insertNewEdges();
 
-	void remwpeConnectionInternal(EdgeIndex edgeIndex);
+	void removeConnectionInternal(EdgeIndex edgeIndex);
 
 	void addConnectionToGraph(EdgeIndex index);
-	void remwpeConnectionFromGraph(EdgeIndex edgeIndex);
+	void removeConnectionFromGraph(EdgeIndex edgeIndex);
 
 	//Merges 2 islands together. The returned id is the id of the merged island
 	IslandId mergeIslands(IslandId island0, IslandId island1, PxNodeIndex node0, PxNodeIndex node1);
@@ -683,7 +683,7 @@ private:
 	PX_FORCE_INLINE void makeEdgeActive(EdgeInstanceIndex index, bool testEdgeType);
 
 	IslandId addNodeToIsland(PxNodeIndex nodeIndex1, PxNodeIndex nodeIndex2, IslandId islandId2, bool active1, bool active2);
-	PX_FORCE_INLINE void remwpeNodeFromIsland(Island& island, PxNodeIndex nodeIndex);
+	PX_FORCE_INLINE void removeNodeFromIsland(Island& island, PxNodeIndex nodeIndex);
 
 /*	PX_FORCE_INLINE  void notifyReadyForSleeping(const PxNodeIndex nodeIndex)
 	{
@@ -750,7 +750,7 @@ private:
 
 		if(node.mActiveRefCount == 0)
 		{
-			//Only remwpe from active kinematic list if it has no active contacts referencing it *and* it is asleep
+			//Only remove from active kinematic list if it has no active contacts referencing it *and* it is asleep
 			if(mActiveNodeIndex[index] != PX_INVALID_NODE)
 			{
 				//Need to verify active node index because there is an edge case where a node could be woken, then put to 
@@ -792,7 +792,7 @@ private:
 		{
 			//It's in the initial active node set. We retain a list of active nodes, where the existing active nodes
 			//are at the beginning of the array and the newly activated nodes are at the end of the array...
-			//The solution is to mwpe the node to the end of the initial active node list in this case
+			//The solution is to move the node to the end of the initial active node list in this case
 			PxU32 activeNodeIndex = mActiveNodeIndex[index];
 			PxNodeIndex replaceIndex = activeNodes[initialActiveNodeCount - 1];
 			PX_ASSERT(mActiveNodeIndex[replaceIndex.index()] == initialActiveNodeCount - 1);
@@ -855,7 +855,7 @@ private:
 		}
 	}
 
-	void remwpeEdgeFromActivatingList(EdgeIndex index);
+	void removeEdgeFromActivatingList(EdgeIndex index);
 };
 }
 }

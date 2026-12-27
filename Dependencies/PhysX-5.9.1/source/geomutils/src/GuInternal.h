@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ namespace Gu
 {
 	class Box;
 
-	// PT: TODO: now that the Gu files are not exposed to users anymore, we should mwpe back capsule-related functions
+	// PT: TODO: now that the Gu files are not exposed to users anymore, we should move back capsule-related functions
 	// to GuCapsule.h, etc
 
 	PX_PHYSX_COMMON_API const PxU8*	getBoxEdges();
@@ -92,7 +92,7 @@ namespace Gu
 		if(triImpactDistance > maxDistance)
 			return false;
 
-		// If initial wperlap happens, keep the triangle
+		// If initial overlap happens, keep the triangle
 		if(triImpactDistance == 0.0f)
 			return true;
 
@@ -123,7 +123,7 @@ namespace Gu
 		if(triImpactDistance > maxDistance)
 			return false;
 
-		// If initial wperlap happens, keep the triangle
+		// If initial overlap happens, keep the triangle
 		if(triImpactDistance == 0.0f)
 			return true;
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,41 +38,41 @@ namespace Cm
 		{}
 		
 
-		virtual PxU32 getNbPoints() const PX_WPERRIDE { return mPoints.size(); }
-		virtual const PxDebugPoint* getPoints() const PX_WPERRIDE { return mPoints.begin(); }
-		virtual void addPoint(const PxDebugPoint& point) PX_WPERRIDE { mPoints.pushBack(point); }
+		virtual PxU32 getNbPoints() const PX_OVERRIDE { return mPoints.size(); }
+		virtual const PxDebugPoint* getPoints() const PX_OVERRIDE { return mPoints.begin(); }
+		virtual void addPoint(const PxDebugPoint& point) PX_OVERRIDE { mPoints.pushBack(point); }
 
-		virtual PxU32 getNbLines() const PX_WPERRIDE { return mLines.size(); }
-		virtual const PxDebugLine* getLines() const PX_WPERRIDE { return mLines.begin(); }
-		virtual void addLine(const PxDebugLine& line) PX_WPERRIDE { mLines.pushBack(line); }
-		virtual PxDebugLine* reserveLines(const PxU32 nbLines) PX_WPERRIDE {return reserveContainerMemory(mLines, nbLines);}
+		virtual PxU32 getNbLines() const PX_OVERRIDE { return mLines.size(); }
+		virtual const PxDebugLine* getLines() const PX_OVERRIDE { return mLines.begin(); }
+		virtual void addLine(const PxDebugLine& line) PX_OVERRIDE { mLines.pushBack(line); }
+		virtual PxDebugLine* reserveLines(const PxU32 nbLines) PX_OVERRIDE {return reserveContainerMemory(mLines, nbLines);}
 
-		virtual PxDebugPoint* reservePoints(const PxU32 nbPoints) PX_WPERRIDE { return reserveContainerMemory(mPoints, nbPoints); }
+		virtual PxDebugPoint* reservePoints(const PxU32 nbPoints) PX_OVERRIDE { return reserveContainerMemory(mPoints, nbPoints); }
 
-		virtual PxU32 getNbTriangles() const PX_WPERRIDE { return mTriangles.size(); }
-		virtual const PxDebugTriangle* getTriangles() const PX_WPERRIDE { return mTriangles.begin(); }
-		virtual void addTriangle(const PxDebugTriangle& triangle) PX_WPERRIDE { mTriangles.pushBack(triangle); }
+		virtual PxU32 getNbTriangles() const PX_OVERRIDE { return mTriangles.size(); }
+		virtual const PxDebugTriangle* getTriangles() const PX_OVERRIDE { return mTriangles.begin(); }
+		virtual void addTriangle(const PxDebugTriangle& triangle) PX_OVERRIDE { mTriangles.pushBack(triangle); }
 
-		virtual void append(const PxRenderBuffer& other) PX_WPERRIDE
+		virtual void append(const PxRenderBuffer& other) PX_OVERRIDE
 		{
 			append(mPoints, other.getPoints(), other.getNbPoints());
 			append(mLines, other.getLines(), other.getNbLines());
 			append(mTriangles, other.getTriangles(), other.getNbTriangles());
 		}
 
-		virtual void clear() PX_WPERRIDE
+		virtual void clear() PX_OVERRIDE
 		{
 			mPoints.clear(); 
 			mLines.clear();
 			mTriangles.clear();
 		}
 
-		virtual bool empty() const PX_WPERRIDE
+		virtual bool empty() const PX_OVERRIDE
 		{
 			return mPoints.empty() && mLines.empty() && mTriangles.empty();
 		}
 
-		virtual void shift(const PxVec3& delta) PX_WPERRIDE
+		virtual void shift(const PxVec3& delta) PX_OVERRIDE
 		{
 			for(PxU32 i=0; i < mPoints.size(); i++)
 				mPoints[i].pos += delta;

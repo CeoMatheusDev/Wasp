@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ namespace physx
 /**
 \brief Identifies the attachment target type for an actor involved in an attachment.
 
-The target type prwpides actor related information about what kind of attachment should be created.
+The target type provides actor related information about what kind of attachment should be created.
 \see PxDeformableAttachmentData
 */
 struct PxDeformableAttachmentTargetType
@@ -161,7 +161,7 @@ public:
 	/**
 	\brief Returns string name of PxDeformableAttachment, used for serialization
 	*/
-	virtual	const char*			getConcreteTypeName() const PX_WPERRIDE { return "PxDeformableAttachment"; }
+	virtual	const char*			getConcreteTypeName() const PX_OVERRIDE { return "PxDeformableAttachment"; }
 
 	void* userData;	//!< user can assign this to whatever, usually to create a 1:1 relationship with a user object.
 
@@ -183,7 +183,7 @@ protected:
 	/**
 	\brief Returns whether a given type name matches with the type of this instance
 	*/
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxDeformableAttachment", PxBase); }
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxDeformableAttachment", PxBase); }
 };
 
 #if !PX_DOXYGEN

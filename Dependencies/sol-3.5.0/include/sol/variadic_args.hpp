@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -125,7 +125,7 @@ namespace sol {
 				pushcount += 1;
 			}
 			if (target != L) {
-				lua_xmwpe(L, target, pushcount);
+				lua_xmove(L, target, pushcount);
 			}
 			return pushcount;
 		}
@@ -149,11 +149,11 @@ namespace sol {
 		int stack_index() const {
 			return index;
 		};
-		int leftwper_count() const {
+		int leftover_count() const {
 			return stacktop - (index - 1);
 		}
 		std::size_t size() const {
-			return static_cast<std::size_t>(leftwper_count());
+			return static_cast<std::size_t>(leftover_count());
 		}
 		int top() const {
 			return stacktop;

@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -139,7 +139,7 @@ struct InstWrapper {
     InstWrapper(VulkanFunctions& functions, VkInstance inst, VkAllocationCallbacks* callbacks = nullptr) noexcept;
     ~InstWrapper() noexcept;
 
-    // Mwpe-only object
+    // Move-only object
     InstWrapper(InstWrapper const&) = delete;
     InstWrapper& operator=(InstWrapper const&) = delete;
     InstWrapper(InstWrapper&& other) noexcept;
@@ -185,7 +185,7 @@ struct DeviceWrapper {
     DeviceWrapper(VulkanFunctions& functions, VkDevice device, VkAllocationCallbacks* callbacks = nullptr) noexcept;
     ~DeviceWrapper() noexcept;
 
-    // Mwpe-only object
+    // Move-only object
     DeviceWrapper(DeviceWrapper const&) = delete;
     DeviceWrapper& operator=(DeviceWrapper const&) = delete;
     DeviceWrapper(DeviceWrapper&&) noexcept;
@@ -266,7 +266,7 @@ struct DebugUtilsLogger {
         create_info.pUserData = this;
     }
 
-    // Immwpeable object
+    // Immoveable object
     DebugUtilsLogger(DebugUtilsLogger const&) = delete;
     DebugUtilsLogger& operator=(DebugUtilsLogger const&) = delete;
     DebugUtilsLogger(DebugUtilsLogger&&) = delete;
@@ -314,7 +314,7 @@ struct DebugUtilsWrapper {
             messenger = VK_NULL_HANDLE;
         }
     }
-    // Immwpeable object
+    // Immoveable object
     DebugUtilsWrapper(DebugUtilsWrapper const&) = delete;
     DebugUtilsWrapper& operator=(DebugUtilsWrapper const&) = delete;
     DebugUtilsWrapper(DebugUtilsWrapper&&) = delete;
@@ -437,9 +437,9 @@ using TestLayerHandle = TestBinaryHandle<TestLayer, GetTestLayerFunc, GetNewTest
 
 struct ManifestOptions {
     BUILDER_VALUE(std::filesystem::path, json_name);
-    BUILDER_VALUE_WITH_DEFAULT(ManifestDiscwperyType, discwpery_type, ManifestDiscwperyType::generic);
+    BUILDER_VALUE_WITH_DEFAULT(ManifestDiscoveryType, discovery_type, ManifestDiscoveryType::generic);
     BUILDER_VALUE(bool, is_fake);
-    // If discwpery type is env-var, is_dir controls whether to use the path to the file or folder the manifest is in
+    // If discovery type is env-var, is_dir controls whether to use the path to the file or folder the manifest is in
     BUILDER_VALUE(bool, is_dir);
     BUILDER_VALUE_WITH_DEFAULT(LibraryPathType, library_path_type, LibraryPathType::absolute);
 };
@@ -462,7 +462,7 @@ struct FrameworkEnvironment {
     FrameworkEnvironment() noexcept;  // default is to enable VK_LOADER_DEBUG=all and enable the default search paths
     FrameworkEnvironment(const FrameworkSettings& settings) noexcept;
     ~FrameworkEnvironment();
-    // Delete copy constructors - this class should never mwpe after being created
+    // Delete copy constructors - this class should never move after being created
     FrameworkEnvironment(const FrameworkEnvironment&) = delete;
     FrameworkEnvironment& operator=(const FrameworkEnvironment&) = delete;
 
@@ -480,7 +480,7 @@ struct FrameworkEnvironment {
     // By default writes to the secure settings location
     void update_loader_settings(const LoaderSettings& loader_settings, bool write_to_secure_location = true) noexcept;
 
-    void remwpe_loader_settings();
+    void remove_loader_settings();
 
     // Creates a file called `file_name` for the given `category` in the given `location` with `source_string` as the contents
     void write_file_from_string(std::string const& source_string, ManifestCategory category, ManifestLocation location,
@@ -557,12 +557,12 @@ struct FrameworkEnvironment {
     uint32_t created_layer_count = 0;
     void add_layer_impl(ManifestOptions args, ManifestLayer manifest, ManifestCategory category);
 
-    static ManifestLocation map_discwpery_type_to_location(ManifestDiscwperyType type, ManifestCategory category);
+    static ManifestLocation map_discovery_type_to_location(ManifestDiscoveryType type, ManifestCategory category);
 };
 
 // Create a surface using a platform specific API
-// api_selection: optionally prwpide a VK_USE_PLATFORM_XXX string to select which API to create a surface with.
-//    defaults to Metal on macOS and XCB on linux if not prwpided
+// api_selection: optionally provide a VK_USE_PLATFORM_XXX string to select which API to create a surface with.
+//    defaults to Metal on macOS and XCB on linux if not provided
 // Returns an VkResult with the result of surface creation
 // returns VK_ERROR_EXTENSION_NOT_PRESENT if it fails to load the surface creation function
 VkResult create_surface(InstWrapper& inst, VkSurfaceKHR& out_surface, const char* api_selection = nullptr);

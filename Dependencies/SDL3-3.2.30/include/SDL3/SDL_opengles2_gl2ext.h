@@ -28,14 +28,14 @@ extern "C" {
  * Versions emitted: _nomatch_^
  * Default extensions included: gles2
  * Additional extensions included: _nomatch_^
- * Extensions remwped: _nomatch_^
+ * Extensions removed: _nomatch_^
  */
 
 #ifndef GL_KHR_blend_equation_advanced
 #define GL_KHR_blend_equation_advanced 1
 #define GL_MULTIPLY_KHR                   0x9294
 #define GL_SCREEN_KHR                     0x9295
-#define GL_WPERLAY_KHR                    0x9296
+#define GL_OVERLAY_KHR                    0x9296
 #define GL_DARKEN_KHR                     0x9297
 #define GL_LIGHTEN_KHR                    0x9298
 #define GL_COLORDODGE_KHR                 0x9299
@@ -107,7 +107,7 @@ typedef void (GL_APIENTRY  *GLDEBUGPROCKHR)(GLenum source,GLenum type,GLuint id,
 #define GL_DEBUG_SEVERITY_LOW_KHR         0x9148
 #define GL_DEBUG_OUTPUT_KHR               0x92E0
 #define GL_CONTEXT_FLAG_DEBUG_BIT_KHR     0x00000002
-#define GL_STACK_WPERFLOW_KHR             0x0503
+#define GL_STACK_OVERFLOW_KHR             0x0503
 #define GL_STACK_UNDERFLOW_KHR            0x0504
 typedef void (GL_APIENTRYP PFNGLDEBUGMESSAGECONTROLKHRPROC) (GLenum source, GLenum type, GLenum severity, GLsizei count, const GLuint *ids, GLboolean enabled);
 typedef void (GL_APIENTRYP PFNGLDEBUGMESSAGEINSERTKHRPROC) (GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar *buf);
@@ -364,7 +364,7 @@ GL_APICALL void GL_APIENTRY glMultiDrawElementsBaseVertexEXT (GLenum mode, const
 #define GL_GEOMETRY_LINKED_INPUT_TYPE_OES 0x8917
 #define GL_GEOMETRY_LINKED_OUTPUT_TYPE_OES 0x8918
 #define GL_GEOMETRY_SHADER_INVOCATIONS_OES 0x887F
-#define GL_LAYER_PRWPOKING_VERTEX_OES     0x825E
+#define GL_LAYER_PROVOKING_VERTEX_OES     0x825E
 #define GL_LINES_ADJACENCY_OES            0x000A
 #define GL_LINE_STRIP_ADJACENCY_OES       0x000B
 #define GL_TRIANGLES_ADJACENCY_OES        0x000C
@@ -762,7 +762,7 @@ GL_APICALL GLboolean GL_APIENTRY glIsVertexArrayOES (GLuint array);
 #define GL_MAX_VIEWPORTS_OES              0x825B
 #define GL_VIEWPORT_SUBPIXEL_BITS_OES     0x825C
 #define GL_VIEWPORT_BOUNDS_RANGE_OES      0x825D
-#define GL_VIEWPORT_INDEX_PRWPOKING_VERTEX_OES 0x825F
+#define GL_VIEWPORT_INDEX_PROVOKING_VERTEX_OES 0x825F
 typedef void (GL_APIENTRYP PFNGLVIEWPORTARRAYVOESPROC) (GLuint first, GLsizei count, const GLfloat *v);
 typedef void (GL_APIENTRYP PFNGLVIEWPORTINDEXEDFOESPROC) (GLuint index, GLfloat x, GLfloat y, GLfloat w, GLfloat h);
 typedef void (GL_APIENTRYP PFNGLVIEWPORTINDEXEDFVOESPROC) (GLuint index, const GLfloat *v);
@@ -1471,7 +1471,7 @@ GL_APICALL void GL_APIENTRY glFramebufferShadingRateEXT (GLenum target, GLenum a
 #define GL_GEOMETRY_LINKED_INPUT_TYPE_EXT 0x8917
 #define GL_GEOMETRY_LINKED_OUTPUT_TYPE_EXT 0x8918
 #define GL_GEOMETRY_SHADER_INVOCATIONS_EXT 0x887F
-#define GL_LAYER_PRWPOKING_VERTEX_EXT     0x825E
+#define GL_LAYER_PROVOKING_VERTEX_EXT     0x825E
 #define GL_LINES_ADJACENCY_EXT            0x000A
 #define GL_LINE_STRIP_ADJACENCY_EXT       0x000B
 #define GL_TRIANGLES_ADJACENCY_EXT        0x000C
@@ -1700,9 +1700,9 @@ GL_APICALL void GL_APIENTRY glPolygonOffsetClampEXT (GLfloat factor, GLfloat uni
 #endif
 #endif /* GL_EXT_polygon_offset_clamp */
 
-#ifndef GL_EXT_post_depth_cwperage
-#define GL_EXT_post_depth_cwperage 1
-#endif /* GL_EXT_post_depth_cwperage */
+#ifndef GL_EXT_post_depth_coverage
+#define GL_EXT_post_depth_coverage 1
+#endif /* GL_EXT_post_depth_coverage */
 
 #ifndef GL_EXT_primitive_bounding_box
 #define GL_EXT_primitive_bounding_box 1
@@ -2215,10 +2215,10 @@ GL_APICALL void GL_APIENTRY glTexBufferRangeEXT (GLenum target, GLenum internalf
 #define GL_EXT_texture_format_BGRA8888 1
 #endif /* GL_EXT_texture_format_BGRA8888 */
 
-#ifndef GL_EXT_texture_format_sRGB_wperride
-#define GL_EXT_texture_format_sRGB_wperride 1
-#define GL_TEXTURE_FORMAT_SRGB_WPERRIDE_EXT 0x8FBF
-#endif /* GL_EXT_texture_format_sRGB_wperride */
+#ifndef GL_EXT_texture_format_sRGB_override
+#define GL_EXT_texture_format_sRGB_override 1
+#define GL_TEXTURE_FORMAT_SRGB_OVERRIDE_EXT 0x8FBF
+#endif /* GL_EXT_texture_format_sRGB_override */
 
 #ifndef GL_EXT_texture_mirror_clamp_to_edge
 #define GL_EXT_texture_mirror_clamp_to_edge 1
@@ -2595,7 +2595,7 @@ GL_APICALL GLboolean GL_APIENTRY glIsImageHandleResidentNV (GLuint64 handle);
 
 #ifndef GL_NV_blend_equation_advanced
 #define GL_NV_blend_equation_advanced 1
-#define GL_BLEND_WPERLAP_NV               0x9281
+#define GL_BLEND_OVERLAP_NV               0x9281
 #define GL_BLEND_PREMULTIPLIED_SRC_NV     0x9280
 #define GL_BLUE_NV                        0x1905
 #define GL_COLORBURN_NV                   0x929A
@@ -2609,7 +2609,7 @@ GL_APICALL GLboolean GL_APIENTRY glIsImageHandleResidentNV (GLuint64 handle);
 #define GL_DST_IN_NV                      0x928B
 #define GL_DST_NV                         0x9287
 #define GL_DST_OUT_NV                     0x928D
-#define GL_DST_WPER_NV                    0x9289
+#define GL_DST_OVER_NV                    0x9289
 #define GL_EXCLUSION_NV                   0x92A0
 #define GL_GREEN_NV                       0x1904
 #define GL_HARDLIGHT_NV                   0x929B
@@ -2618,7 +2618,7 @@ GL_APICALL GLboolean GL_APIENTRY glIsImageHandleResidentNV (GLuint64 handle);
 #define GL_HSL_HUE_NV                     0x92AD
 #define GL_HSL_LUMINOSITY_NV              0x92B0
 #define GL_HSL_SATURATION_NV              0x92AE
-#define GL_INVERT_WPG_NV                  0x92B4
+#define GL_INVERT_OVG_NV                  0x92B4
 #define GL_INVERT_RGB_NV                  0x92A3
 #define GL_LIGHTEN_NV                     0x9298
 #define GL_LINEARBURN_NV                  0x92A5
@@ -2627,7 +2627,7 @@ GL_APICALL GLboolean GL_APIENTRY glIsImageHandleResidentNV (GLuint64 handle);
 #define GL_MINUS_CLAMPED_NV               0x92B3
 #define GL_MINUS_NV                       0x929F
 #define GL_MULTIPLY_NV                    0x9294
-#define GL_WPERLAY_NV                     0x9296
+#define GL_OVERLAY_NV                     0x9296
 #define GL_PINLIGHT_NV                    0x92A8
 #define GL_PLUS_CLAMPED_ALPHA_NV          0x92B2
 #define GL_PLUS_CLAMPED_NV                0x92B1
@@ -2640,7 +2640,7 @@ GL_APICALL GLboolean GL_APIENTRY glIsImageHandleResidentNV (GLuint64 handle);
 #define GL_SRC_IN_NV                      0x928A
 #define GL_SRC_NV                         0x9286
 #define GL_SRC_OUT_NV                     0x928C
-#define GL_SRC_WPER_NV                    0x9288
+#define GL_SRC_OVER_NV                    0x9288
 #define GL_UNCORRELATED_NV                0x9282
 #define GL_VIVIDLIGHT_NV                  0x92A6
 #define GL_XOR_NV                         0x1506
@@ -2730,24 +2730,24 @@ GL_APICALL void GL_APIENTRY glCopyBufferSubDataNV (GLenum readTarget, GLenum wri
 #endif
 #endif /* GL_NV_copy_buffer */
 
-#ifndef GL_NV_cwperage_sample
-#define GL_NV_cwperage_sample 1
-#define GL_CWPERAGE_COMPONENT_NV          0x8ED0
-#define GL_CWPERAGE_COMPONENT4_NV         0x8ED1
-#define GL_CWPERAGE_ATTACHMENT_NV         0x8ED2
-#define GL_CWPERAGE_BUFFERS_NV            0x8ED3
-#define GL_CWPERAGE_SAMPLES_NV            0x8ED4
-#define GL_CWPERAGE_ALL_FRAGMENTS_NV      0x8ED5
-#define GL_CWPERAGE_EDGE_FRAGMENTS_NV     0x8ED6
-#define GL_CWPERAGE_AUTOMATIC_NV          0x8ED7
-#define GL_CWPERAGE_BUFFER_BIT_NV         0x00008000
-typedef void (GL_APIENTRYP PFNGLCWPERAGEMASKNVPROC) (GLboolean mask);
-typedef void (GL_APIENTRYP PFNGLCWPERAGEOPERATIONNVPROC) (GLenum operation);
+#ifndef GL_NV_coverage_sample
+#define GL_NV_coverage_sample 1
+#define GL_COVERAGE_COMPONENT_NV          0x8ED0
+#define GL_COVERAGE_COMPONENT4_NV         0x8ED1
+#define GL_COVERAGE_ATTACHMENT_NV         0x8ED2
+#define GL_COVERAGE_BUFFERS_NV            0x8ED3
+#define GL_COVERAGE_SAMPLES_NV            0x8ED4
+#define GL_COVERAGE_ALL_FRAGMENTS_NV      0x8ED5
+#define GL_COVERAGE_EDGE_FRAGMENTS_NV     0x8ED6
+#define GL_COVERAGE_AUTOMATIC_NV          0x8ED7
+#define GL_COVERAGE_BUFFER_BIT_NV         0x00008000
+typedef void (GL_APIENTRYP PFNGLCOVERAGEMASKNVPROC) (GLboolean mask);
+typedef void (GL_APIENTRYP PFNGLCOVERAGEOPERATIONNVPROC) (GLenum operation);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glCwperageMaskNV (GLboolean mask);
-GL_APICALL void GL_APIENTRY glCwperageOperationNV (GLenum operation);
+GL_APICALL void GL_APIENTRY glCoverageMaskNV (GLboolean mask);
+GL_APICALL void GL_APIENTRY glCoverageOperationNV (GLenum operation);
 #endif
-#endif /* GL_NV_cwperage_sample */
+#endif /* GL_NV_coverage_sample */
 
 #ifndef GL_NV_depth_nonlinear
 #define GL_NV_depth_nonlinear 1
@@ -2859,15 +2859,15 @@ GL_APICALL void GL_APIENTRY glSetFenceNV (GLuint fence, GLenum condition);
 #define GL_FILL_RECTANGLE_NV              0x933C
 #endif /* GL_NV_fill_rectangle */
 
-#ifndef GL_NV_fragment_cwperage_to_color
-#define GL_NV_fragment_cwperage_to_color 1
-#define GL_FRAGMENT_CWPERAGE_TO_COLOR_NV  0x92DD
-#define GL_FRAGMENT_CWPERAGE_COLOR_NV     0x92DE
-typedef void (GL_APIENTRYP PFNGLFRAGMENTCWPERAGECOLORNVPROC) (GLuint color);
+#ifndef GL_NV_fragment_coverage_to_color
+#define GL_NV_fragment_coverage_to_color 1
+#define GL_FRAGMENT_COVERAGE_TO_COLOR_NV  0x92DD
+#define GL_FRAGMENT_COVERAGE_COLOR_NV     0x92DE
+typedef void (GL_APIENTRYP PFNGLFRAGMENTCOVERAGECOLORNVPROC) (GLuint color);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glFragmentCwperageColorNV (GLuint color);
+GL_APICALL void GL_APIENTRY glFragmentCoverageColorNV (GLuint color);
 #endif
-#endif /* GL_NV_fragment_cwperage_to_color */
+#endif /* GL_NV_fragment_coverage_to_color */
 
 #ifndef GL_NV_fragment_shader_barycentric
 #define GL_NV_fragment_shader_barycentric 1
@@ -2891,21 +2891,21 @@ GL_APICALL void GL_APIENTRY glBlitFramebufferNV (GLint srcX0, GLint srcY0, GLint
 
 #ifndef GL_NV_framebuffer_mixed_samples
 #define GL_NV_framebuffer_mixed_samples 1
-#define GL_CWPERAGE_MODULATION_TABLE_NV   0x9331
+#define GL_COVERAGE_MODULATION_TABLE_NV   0x9331
 #define GL_COLOR_SAMPLES_NV               0x8E20
 #define GL_DEPTH_SAMPLES_NV               0x932D
 #define GL_STENCIL_SAMPLES_NV             0x932E
 #define GL_MIXED_DEPTH_SAMPLES_SUPPORTED_NV 0x932F
 #define GL_MIXED_STENCIL_SAMPLES_SUPPORTED_NV 0x9330
-#define GL_CWPERAGE_MODULATION_NV         0x9332
-#define GL_CWPERAGE_MODULATION_TABLE_SIZE_NV 0x9333
-typedef void (GL_APIENTRYP PFNGLCWPERAGEMODULATIONTABLENVPROC) (GLsizei n, const GLfloat *v);
-typedef void (GL_APIENTRYP PFNGLGETCWPERAGEMODULATIONTABLENVPROC) (GLsizei bufSize, GLfloat *v);
-typedef void (GL_APIENTRYP PFNGLCWPERAGEMODULATIONNVPROC) (GLenum components);
+#define GL_COVERAGE_MODULATION_NV         0x9332
+#define GL_COVERAGE_MODULATION_TABLE_SIZE_NV 0x9333
+typedef void (GL_APIENTRYP PFNGLCOVERAGEMODULATIONTABLENVPROC) (GLsizei n, const GLfloat *v);
+typedef void (GL_APIENTRYP PFNGLGETCOVERAGEMODULATIONTABLENVPROC) (GLsizei bufSize, GLfloat *v);
+typedef void (GL_APIENTRYP PFNGLCOVERAGEMODULATIONNVPROC) (GLenum components);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glCwperageModulationTableNV (GLsizei n, const GLfloat *v);
-GL_APICALL void GL_APIENTRY glGetCwperageModulationTableNV (GLsizei bufSize, GLfloat *v);
-GL_APICALL void GL_APIENTRY glCwperageModulationNV (GLenum components);
+GL_APICALL void GL_APIENTRY glCoverageModulationTableNV (GLsizei n, const GLfloat *v);
+GL_APICALL void GL_APIENTRY glGetCoverageModulationTableNV (GLsizei bufSize, GLfloat *v);
+GL_APICALL void GL_APIENTRY glCoverageModulationNV (GLenum components);
 #endif
 #endif /* GL_NV_framebuffer_mixed_samples */
 
@@ -3207,8 +3207,8 @@ typedef double GLdouble;
 #define GL_PATH_CLIENT_LENGTH_NV          0x907F
 #define GL_PATH_FILL_MODE_NV              0x9080
 #define GL_PATH_FILL_MASK_NV              0x9081
-#define GL_PATH_FILL_CWPER_MODE_NV        0x9082
-#define GL_PATH_STROKE_CWPER_MODE_NV      0x9083
+#define GL_PATH_FILL_COVER_MODE_NV        0x9082
+#define GL_PATH_STROKE_COVER_MODE_NV      0x9083
 #define GL_PATH_STROKE_MASK_NV            0x9084
 #define GL_COUNT_UP_NV                    0x9088
 #define GL_COUNT_DOWN_NV                  0x9089
@@ -3252,13 +3252,13 @@ typedef double GLdouble;
 #define GL_PATH_STENCIL_VALUE_MASK_NV     0x90B9
 #define GL_PATH_STENCIL_DEPTH_OFFSET_FACTOR_NV 0x90BD
 #define GL_PATH_STENCIL_DEPTH_OFFSET_UNITS_NV 0x90BE
-#define GL_PATH_CWPER_DEPTH_FUNC_NV       0x90BF
+#define GL_PATH_COVER_DEPTH_FUNC_NV       0x90BF
 #define GL_PATH_DASH_OFFSET_RESET_NV      0x90B4
-#define GL_MWPE_TO_RESETS_NV              0x90B5
-#define GL_MWPE_TO_CONTINUES_NV           0x90B6
+#define GL_MOVE_TO_RESETS_NV              0x90B5
+#define GL_MOVE_TO_CONTINUES_NV           0x90B6
 #define GL_CLOSE_PATH_NV                  0x00
-#define GL_MWPE_TO_NV                     0x02
-#define GL_RELATIVE_MWPE_TO_NV            0x03
+#define GL_MOVE_TO_NV                     0x02
+#define GL_RELATIVE_MOVE_TO_NV            0x03
 #define GL_LINE_TO_NV                     0x04
 #define GL_RELATIVE_LINE_TO_NV            0x05
 #define GL_HORIZONTAL_LINE_TO_NV          0x06
@@ -3367,11 +3367,11 @@ typedef void (GL_APIENTRYP PFNGLSTENCILFILLPATHNVPROC) (GLuint path, GLenum fill
 typedef void (GL_APIENTRYP PFNGLSTENCILSTROKEPATHNVPROC) (GLuint path, GLint reference, GLuint mask);
 typedef void (GL_APIENTRYP PFNGLSTENCILFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum transformType, const GLfloat *transformValues);
 typedef void (GL_APIENTRYP PFNGLSTENCILSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum transformType, const GLfloat *transformValues);
-typedef void (GL_APIENTRYP PFNGLPATHCWPERDEPTHFUNCNVPROC) (GLenum func);
-typedef void (GL_APIENTRYP PFNGLCWPERFILLPATHNVPROC) (GLuint path, GLenum cwperMode);
-typedef void (GL_APIENTRYP PFNGLCWPERSTROKEPATHNVPROC) (GLuint path, GLenum cwperMode);
-typedef void (GL_APIENTRYP PFNGLCWPERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-typedef void (GL_APIENTRYP PFNGLCWPERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GL_APIENTRYP PFNGLPATHCOVERDEPTHFUNCNVPROC) (GLenum func);
+typedef void (GL_APIENTRYP PFNGLCOVERFILLPATHNVPROC) (GLuint path, GLenum coverMode);
+typedef void (GL_APIENTRYP PFNGLCOVERSTROKEPATHNVPROC) (GLuint path, GLenum coverMode);
+typedef void (GL_APIENTRYP PFNGLCOVERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GL_APIENTRYP PFNGLCOVERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
 typedef void (GL_APIENTRYP PFNGLGETPATHPARAMETERIVNVPROC) (GLuint path, GLenum pname, GLint *value);
 typedef void (GL_APIENTRYP PFNGLGETPATHPARAMETERFVNVPROC) (GLuint path, GLenum pname, GLfloat *value);
 typedef void (GL_APIENTRYP PFNGLGETPATHCOMMANDSNVPROC) (GLuint path, GLubyte *commands);
@@ -3390,10 +3390,10 @@ typedef void (GL_APIENTRYP PFNGLMATRIXLOADTRANSPOSE3X3FNVPROC) (GLenum matrixMod
 typedef void (GL_APIENTRYP PFNGLMATRIXMULT3X2FNVPROC) (GLenum matrixMode, const GLfloat *m);
 typedef void (GL_APIENTRYP PFNGLMATRIXMULT3X3FNVPROC) (GLenum matrixMode, const GLfloat *m);
 typedef void (GL_APIENTRYP PFNGLMATRIXMULTTRANSPOSE3X3FNVPROC) (GLenum matrixMode, const GLfloat *m);
-typedef void (GL_APIENTRYP PFNGLSTENCILTHENCWPERFILLPATHNVPROC) (GLuint path, GLenum fillMode, GLuint mask, GLenum cwperMode);
-typedef void (GL_APIENTRYP PFNGLSTENCILTHENCWPERSTROKEPATHNVPROC) (GLuint path, GLint reference, GLuint mask, GLenum cwperMode);
-typedef void (GL_APIENTRYP PFNGLSTENCILTHENCWPERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-typedef void (GL_APIENTRYP PFNGLSTENCILTHENCWPERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GL_APIENTRYP PFNGLSTENCILTHENCOVERFILLPATHNVPROC) (GLuint path, GLenum fillMode, GLuint mask, GLenum coverMode);
+typedef void (GL_APIENTRYP PFNGLSTENCILTHENCOVERSTROKEPATHNVPROC) (GLuint path, GLint reference, GLuint mask, GLenum coverMode);
+typedef void (GL_APIENTRYP PFNGLSTENCILTHENCOVERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GL_APIENTRYP PFNGLSTENCILTHENCOVERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
 typedef GLenum (GL_APIENTRYP PFNGLPATHGLYPHINDEXRANGENVPROC) (GLenum fontTarget, const void *fontName, GLbitfield fontStyle, GLuint pathParameterTemplate, GLfloat emScale, GLuint *baseAndCount);
 typedef GLenum (GL_APIENTRYP PFNGLPATHGLYPHINDEXARRAYNVPROC) (GLuint firstPathName, GLenum fontTarget, const void *fontName, GLbitfield fontStyle, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale);
 typedef GLenum (GL_APIENTRYP PFNGLPATHMEMORYGLYPHINDEXARRAYNVPROC) (GLuint firstPathName, GLenum fontTarget, GLsizeiptr fontSize, const void *fontData, GLsizei faceIndex, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale);
@@ -3444,11 +3444,11 @@ GL_APICALL void GL_APIENTRY glStencilFillPathNV (GLuint path, GLenum fillMode, G
 GL_APICALL void GL_APIENTRY glStencilStrokePathNV (GLuint path, GLint reference, GLuint mask);
 GL_APICALL void GL_APIENTRY glStencilFillPathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum transformType, const GLfloat *transformValues);
 GL_APICALL void GL_APIENTRY glStencilStrokePathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum transformType, const GLfloat *transformValues);
-GL_APICALL void GL_APIENTRY glPathCwperDepthFuncNV (GLenum func);
-GL_APICALL void GL_APIENTRY glCwperFillPathNV (GLuint path, GLenum cwperMode);
-GL_APICALL void GL_APIENTRY glCwperStrokePathNV (GLuint path, GLenum cwperMode);
-GL_APICALL void GL_APIENTRY glCwperFillPathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-GL_APICALL void GL_APIENTRY glCwperStrokePathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
+GL_APICALL void GL_APIENTRY glPathCoverDepthFuncNV (GLenum func);
+GL_APICALL void GL_APIENTRY glCoverFillPathNV (GLuint path, GLenum coverMode);
+GL_APICALL void GL_APIENTRY glCoverStrokePathNV (GLuint path, GLenum coverMode);
+GL_APICALL void GL_APIENTRY glCoverFillPathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+GL_APICALL void GL_APIENTRY glCoverStrokePathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
 GL_APICALL void GL_APIENTRY glGetPathParameterivNV (GLuint path, GLenum pname, GLint *value);
 GL_APICALL void GL_APIENTRY glGetPathParameterfvNV (GLuint path, GLenum pname, GLfloat *value);
 GL_APICALL void GL_APIENTRY glGetPathCommandsNV (GLuint path, GLubyte *commands);
@@ -3467,10 +3467,10 @@ GL_APICALL void GL_APIENTRY glMatrixLoadTranspose3x3fNV (GLenum matrixMode, cons
 GL_APICALL void GL_APIENTRY glMatrixMult3x2fNV (GLenum matrixMode, const GLfloat *m);
 GL_APICALL void GL_APIENTRY glMatrixMult3x3fNV (GLenum matrixMode, const GLfloat *m);
 GL_APICALL void GL_APIENTRY glMatrixMultTranspose3x3fNV (GLenum matrixMode, const GLfloat *m);
-GL_APICALL void GL_APIENTRY glStencilThenCwperFillPathNV (GLuint path, GLenum fillMode, GLuint mask, GLenum cwperMode);
-GL_APICALL void GL_APIENTRY glStencilThenCwperStrokePathNV (GLuint path, GLint reference, GLuint mask, GLenum cwperMode);
-GL_APICALL void GL_APIENTRY glStencilThenCwperFillPathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-GL_APICALL void GL_APIENTRY glStencilThenCwperStrokePathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
+GL_APICALL void GL_APIENTRY glStencilThenCoverFillPathNV (GLuint path, GLenum fillMode, GLuint mask, GLenum coverMode);
+GL_APICALL void GL_APIENTRY glStencilThenCoverStrokePathNV (GLuint path, GLint reference, GLuint mask, GLenum coverMode);
+GL_APICALL void GL_APIENTRY glStencilThenCoverFillPathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+GL_APICALL void GL_APIENTRY glStencilThenCoverStrokePathInstancedNV (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
 GL_APICALL GLenum GL_APIENTRY glPathGlyphIndexRangeNV (GLenum fontTarget, const void *fontName, GLbitfield fontStyle, GLuint pathParameterTemplate, GLfloat emScale, GLuint *baseAndCount);
 GL_APICALL GLenum GL_APIENTRY glPathGlyphIndexArrayNV (GLuint firstPathName, GLenum fontTarget, const void *fontName, GLbitfield fontStyle, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale);
 GL_APICALL GLenum GL_APIENTRY glPathMemoryGlyphIndexArrayNV (GLuint firstPathName, GLenum fontTarget, GLsizeiptr fontSize, const void *fontData, GLsizei faceIndex, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale);
@@ -3595,9 +3595,9 @@ GL_APICALL void GL_APIENTRY glResolveDepthValuesNV (void);
 #endif
 #endif /* GL_NV_sample_locations */
 
-#ifndef GL_NV_sample_mask_wperride_cwperage
-#define GL_NV_sample_mask_wperride_cwperage 1
-#endif /* GL_NV_sample_mask_wperride_cwperage */
+#ifndef GL_NV_sample_mask_override_coverage
+#define GL_NV_sample_mask_override_coverage 1
+#endif /* GL_NV_sample_mask_override_coverage */
 
 #ifndef GL_NV_scissor_exclusive
 #define GL_NV_scissor_exclusive 1
@@ -3719,7 +3719,7 @@ GL_APICALL void GL_APIENTRY glGetSemaphoreParameterivNV (GLuint semaphore, GLenu
 #define GL_MAX_VIEWPORTS_NV               0x825B
 #define GL_VIEWPORT_SUBPIXEL_BITS_NV      0x825C
 #define GL_VIEWPORT_BOUNDS_RANGE_NV       0x825D
-#define GL_VIEWPORT_INDEX_PRWPOKING_VERTEX_NV 0x825F
+#define GL_VIEWPORT_INDEX_PROVOKING_VERTEX_NV 0x825F
 typedef void (GL_APIENTRYP PFNGLVIEWPORTARRAYVNVPROC) (GLuint first, GLsizei count, const GLfloat *v);
 typedef void (GL_APIENTRYP PFNGLVIEWPORTINDEXEDFNVPROC) (GLuint index, GLfloat x, GLfloat y, GLfloat w, GLfloat h);
 typedef void (GL_APIENTRYP PFNGLVIEWPORTINDEXEDFVNVPROC) (GLuint index, const GLfloat *v);
@@ -3772,29 +3772,29 @@ GL_APICALL void GL_APIENTRY glViewportSwizzleNV (GLuint index, GLenum swizzlex, 
 #endif
 #endif /* GL_NV_viewport_swizzle */
 
-#ifndef GL_WPR_multiview
-#define GL_WPR_multiview 1
-#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_WPR 0x9630
-#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_WPR 0x9632
-#define GL_MAX_VIEWS_WPR                  0x9631
-#define GL_FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_WPR 0x9633
-typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERTEXTUREMULTIVIEWWPRPROC) (GLenum target, GLenum attachment, GLuint texture, GLint level, GLint baseViewIndex, GLsizei numViews);
+#ifndef GL_OVR_multiview
+#define GL_OVR_multiview 1
+#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_OVR 0x9630
+#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_OVR 0x9632
+#define GL_MAX_VIEWS_OVR                  0x9631
+#define GL_FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR 0x9633
+typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERTEXTUREMULTIVIEWOVRPROC) (GLenum target, GLenum attachment, GLuint texture, GLint level, GLint baseViewIndex, GLsizei numViews);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glFramebufferTextureMultiviewWPR (GLenum target, GLenum attachment, GLuint texture, GLint level, GLint baseViewIndex, GLsizei numViews);
+GL_APICALL void GL_APIENTRY glFramebufferTextureMultiviewOVR (GLenum target, GLenum attachment, GLuint texture, GLint level, GLint baseViewIndex, GLsizei numViews);
 #endif
-#endif /* GL_WPR_multiview */
+#endif /* GL_OVR_multiview */
 
-#ifndef GL_WPR_multiview2
-#define GL_WPR_multiview2 1
-#endif /* GL_WPR_multiview2 */
+#ifndef GL_OVR_multiview2
+#define GL_OVR_multiview2 1
+#endif /* GL_OVR_multiview2 */
 
-#ifndef GL_WPR_multiview_multisampled_render_to_texture
-#define GL_WPR_multiview_multisampled_render_to_texture 1
-typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERTEXTUREMULTISAMPLEMULTIVIEWWPRPROC) (GLenum target, GLenum attachment, GLuint texture, GLint level, GLsizei samples, GLint baseViewIndex, GLsizei numViews);
+#ifndef GL_OVR_multiview_multisampled_render_to_texture
+#define GL_OVR_multiview_multisampled_render_to_texture 1
+typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERTEXTUREMULTISAMPLEMULTIVIEWOVRPROC) (GLenum target, GLenum attachment, GLuint texture, GLint level, GLsizei samples, GLint baseViewIndex, GLsizei numViews);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glFramebufferTextureMultisampleMultiviewWPR (GLenum target, GLenum attachment, GLuint texture, GLint level, GLsizei samples, GLint baseViewIndex, GLsizei numViews);
+GL_APICALL void GL_APIENTRY glFramebufferTextureMultisampleMultiviewOVR (GLenum target, GLenum attachment, GLuint texture, GLint level, GLsizei samples, GLint baseViewIndex, GLsizei numViews);
 #endif
-#endif /* GL_WPR_multiview_multisampled_render_to_texture */
+#endif /* GL_OVR_multiview_multisampled_render_to_texture */
 
 #ifndef GL_QCOM_YUV_texture_gather
 #define GL_QCOM_YUV_texture_gather 1
@@ -3851,7 +3851,7 @@ typedef void (GL_APIENTRYP PFNGLEXTGETBUFFERSQCOMPROC) (GLuint *buffers, GLint m
 typedef void (GL_APIENTRYP PFNGLEXTGETRENDERBUFFERSQCOMPROC) (GLuint *renderbuffers, GLint maxRenderbuffers, GLint *numRenderbuffers);
 typedef void (GL_APIENTRYP PFNGLEXTGETFRAMEBUFFERSQCOMPROC) (GLuint *framebuffers, GLint maxFramebuffers, GLint *numFramebuffers);
 typedef void (GL_APIENTRYP PFNGLEXTGETTEXLEVELPARAMETERIVQCOMPROC) (GLuint texture, GLenum face, GLint level, GLenum pname, GLint *params);
-typedef void (GL_APIENTRYP PFNGLEXTTEXOBJECTSTATEWPERRIDEIQCOMPROC) (GLenum target, GLenum pname, GLint param);
+typedef void (GL_APIENTRYP PFNGLEXTTEXOBJECTSTATEOVERRIDEIQCOMPROC) (GLenum target, GLenum pname, GLint param);
 typedef void (GL_APIENTRYP PFNGLEXTGETTEXSUBIMAGEQCOMPROC) (GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, void *texels);
 typedef void (GL_APIENTRYP PFNGLEXTGETBUFFERPOINTERVQCOMPROC) (GLenum target, void **params);
 #ifdef GL_GLEXT_PROTOTYPES
@@ -3860,7 +3860,7 @@ GL_APICALL void GL_APIENTRY glExtGetBuffersQCOM (GLuint *buffers, GLint maxBuffe
 GL_APICALL void GL_APIENTRY glExtGetRenderbuffersQCOM (GLuint *renderbuffers, GLint maxRenderbuffers, GLint *numRenderbuffers);
 GL_APICALL void GL_APIENTRY glExtGetFramebuffersQCOM (GLuint *framebuffers, GLint maxFramebuffers, GLint *numFramebuffers);
 GL_APICALL void GL_APIENTRY glExtGetTexLevelParameterivQCOM (GLuint texture, GLenum face, GLint level, GLenum pname, GLint *params);
-GL_APICALL void GL_APIENTRY glExtTexObjectStateWperrideiQCOM (GLenum target, GLenum pname, GLint param);
+GL_APICALL void GL_APIENTRY glExtTexObjectStateOverrideiQCOM (GLenum target, GLenum pname, GLint param);
 GL_APICALL void GL_APIENTRY glExtGetTexSubImageQCOM (GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, void *texels);
 GL_APICALL void GL_APIENTRY glExtGetBufferPointervQCOM (GLenum target, void **params);
 #endif
@@ -3888,17 +3888,17 @@ GL_APICALL void GL_APIENTRY glExtrapolateTex2DQCOM (GLuint src1, GLuint src2, GL
 #endif
 #endif /* GL_QCOM_frame_extrapolation */
 
-#ifndef GL_QCOM_framebuffer_fwpeated
-#define GL_QCOM_framebuffer_fwpeated 1
-#define GL_FWPEATION_ENABLE_BIT_QCOM      0x00000001
-#define GL_FWPEATION_SCALED_BIN_METHOD_BIT_QCOM 0x00000002
-typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERFWPEATIONCONFIGQCOMPROC) (GLuint framebuffer, GLuint numLayers, GLuint focalPointsPerLayer, GLuint requestedFeatures, GLuint *prwpidedFeatures);
-typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERFWPEATIONPARAMETERSQCOMPROC) (GLuint framebuffer, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat fwpeaArea);
+#ifndef GL_QCOM_framebuffer_foveated
+#define GL_QCOM_framebuffer_foveated 1
+#define GL_FOVEATION_ENABLE_BIT_QCOM      0x00000001
+#define GL_FOVEATION_SCALED_BIN_METHOD_BIT_QCOM 0x00000002
+typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERFOVEATIONCONFIGQCOMPROC) (GLuint framebuffer, GLuint numLayers, GLuint focalPointsPerLayer, GLuint requestedFeatures, GLuint *providedFeatures);
+typedef void (GL_APIENTRYP PFNGLFRAMEBUFFERFOVEATIONPARAMETERSQCOMPROC) (GLuint framebuffer, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat foveaArea);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glFramebufferFwpeationConfigQCOM (GLuint framebuffer, GLuint numLayers, GLuint focalPointsPerLayer, GLuint requestedFeatures, GLuint *prwpidedFeatures);
-GL_APICALL void GL_APIENTRY glFramebufferFwpeationParametersQCOM (GLuint framebuffer, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat fwpeaArea);
+GL_APICALL void GL_APIENTRY glFramebufferFoveationConfigQCOM (GLuint framebuffer, GLuint numLayers, GLuint focalPointsPerLayer, GLuint requestedFeatures, GLuint *providedFeatures);
+GL_APICALL void GL_APIENTRY glFramebufferFoveationParametersQCOM (GLuint framebuffer, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat foveaArea);
 #endif
-#endif /* GL_QCOM_framebuffer_fwpeated */
+#endif /* GL_QCOM_framebuffer_foveated */
 
 #ifndef GL_QCOM_motion_estimation
 #define GL_QCOM_motion_estimation 1
@@ -3950,29 +3950,29 @@ GL_APICALL void GL_APIENTRY glShadingRateQCOM (GLenum rate);
 #endif
 #endif /* GL_QCOM_shading_rate */
 
-#ifndef GL_QCOM_texture_fwpeated
-#define GL_QCOM_texture_fwpeated 1
-#define GL_TEXTURE_FWPEATED_FEATURE_BITS_QCOM 0x8BFB
-#define GL_TEXTURE_FWPEATED_MIN_PIXEL_DENSITY_QCOM 0x8BFC
-#define GL_TEXTURE_FWPEATED_FEATURE_QUERY_QCOM 0x8BFD
-#define GL_TEXTURE_FWPEATED_NUM_FOCAL_POINTS_QUERY_QCOM 0x8BFE
-#define GL_FRAMEBUFFER_INCOMPLETE_FWPEATION_QCOM 0x8BFF
-typedef void (GL_APIENTRYP PFNGLTEXTUREFWPEATIONPARAMETERSQCOMPROC) (GLuint texture, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat fwpeaArea);
+#ifndef GL_QCOM_texture_foveated
+#define GL_QCOM_texture_foveated 1
+#define GL_TEXTURE_FOVEATED_FEATURE_BITS_QCOM 0x8BFB
+#define GL_TEXTURE_FOVEATED_MIN_PIXEL_DENSITY_QCOM 0x8BFC
+#define GL_TEXTURE_FOVEATED_FEATURE_QUERY_QCOM 0x8BFD
+#define GL_TEXTURE_FOVEATED_NUM_FOCAL_POINTS_QUERY_QCOM 0x8BFE
+#define GL_FRAMEBUFFER_INCOMPLETE_FOVEATION_QCOM 0x8BFF
+typedef void (GL_APIENTRYP PFNGLTEXTUREFOVEATIONPARAMETERSQCOMPROC) (GLuint texture, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat foveaArea);
 #ifdef GL_GLEXT_PROTOTYPES
-GL_APICALL void GL_APIENTRY glTextureFwpeationParametersQCOM (GLuint texture, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat fwpeaArea);
+GL_APICALL void GL_APIENTRY glTextureFoveationParametersQCOM (GLuint texture, GLuint layer, GLuint focalPoint, GLfloat focalX, GLfloat focalY, GLfloat gainX, GLfloat gainY, GLfloat foveaArea);
 #endif
-#endif /* GL_QCOM_texture_fwpeated */
+#endif /* GL_QCOM_texture_foveated */
 
-#ifndef GL_QCOM_texture_fwpeated2
-#define GL_QCOM_texture_fwpeated2 1
-#define GL_TEXTURE_FWPEATED_CUTOFF_DENSITY_QCOM 0x96A0
-#endif /* GL_QCOM_texture_fwpeated2 */
+#ifndef GL_QCOM_texture_foveated2
+#define GL_QCOM_texture_foveated2 1
+#define GL_TEXTURE_FOVEATED_CUTOFF_DENSITY_QCOM 0x96A0
+#endif /* GL_QCOM_texture_foveated2 */
 
-#ifndef GL_QCOM_texture_fwpeated_subsampled_layout
-#define GL_QCOM_texture_fwpeated_subsampled_layout 1
-#define GL_FWPEATION_SUBSAMPLED_LAYOUT_METHOD_BIT_QCOM 0x00000004
+#ifndef GL_QCOM_texture_foveated_subsampled_layout
+#define GL_QCOM_texture_foveated_subsampled_layout 1
+#define GL_FOVEATION_SUBSAMPLED_LAYOUT_METHOD_BIT_QCOM 0x00000004
 #define GL_MAX_SHADER_SUBSAMPLED_IMAGE_UNITS_QCOM 0x8FA1
-#endif /* GL_QCOM_texture_fwpeated_subsampled_layout */
+#endif /* GL_QCOM_texture_foveated_subsampled_layout */
 
 #ifndef GL_QCOM_tiled_rendering
 #define GL_QCOM_tiled_rendering 1

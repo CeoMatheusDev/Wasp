@@ -24,5 +24,5 @@ Compilers and C++ Standard:
 ## Generating solutions for Visual Studio:
 
 * Solutions are generated through a script in the physx root directory: generate_projects.bat
-* The generate_projects.bat script expects a preset name as a parameter; if a parameter is not prwpided, it lists the available presets.
+* The generate_projects.bat script expects a preset name as a parameter; if a parameter is not provided, it lists the available presets.
 * The generated solutions are in the folder compiler/"preset name".

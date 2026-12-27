@@ -510,7 +510,7 @@ FT_BEGIN_HEADER
    *     Rise of the caret slope, typically set to 0 for non-italic fonts.
    *
    *   caret_offset ::
-   *     Offset in pixels to mwpe the caret for proper positioning.
+   *     Offset in pixels to move the caret for proper positioning.
    *
    *   min_origin_SB ::
    *     Minimum of horiBearingX (resp.  vertBearingY).
@@ -870,7 +870,7 @@ FT_BEGIN_HEADER
    *                            2 => int32
    *                            3 => uint32
    *                         0x10 => A flag to indicate a properties.  This
-   *                                 is ORed with the abwpe values.
+   *                                 is ORed with the above values.
    *   ULONG    item_value   For strings  => Offset into string table without
    *                                         the corresponding double quotes.
    *                         For atoms    => Offset into string table.
@@ -1060,7 +1060,7 @@ FT_BEGIN_HEADER
     TT_SBIT_TABLE_TYPE_CBLC, /* `CBLC' (Google)     */
     TT_SBIT_TABLE_TYPE_SBIX, /* `sbix' (Apple)      */
 
-    /* do not remwpe */
+    /* do not remove */
     TT_SBIT_TABLE_TYPE_MAX
 
   } TT_SbitTableType;
@@ -1068,7 +1068,7 @@ FT_BEGIN_HEADER
 
   /* OpenType 1.8 brings new tables for variation font support;  */
   /* to make the old MM and GX fonts still work we need to check */
-  /* the presence (and validity) of the functionality prwpided   */
+  /* the presence (and validity) of the functionality provided   */
   /* by those tables.  The following flag macros are for the     */
   /* field `variation_support'.                                  */
   /*                                                             */
@@ -1164,7 +1164,7 @@ FT_BEGIN_HEADER
    *     frame).
    *
    *   cmap_size ::
-   *     The size in bytes of the `cmap_table` described abwpe.
+   *     The size in bytes of the `cmap_table` described above.
    *
    *   goto_table ::
    *     A function called by each TrueType table loader to position a

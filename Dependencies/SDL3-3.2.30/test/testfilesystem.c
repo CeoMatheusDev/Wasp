@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -176,22 +176,22 @@ int main(int argc, char *argv[])
             SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_CreateDirectory('testfilesystem-test/1') failed: %s", SDL_GetError());
         } else if (!SDL_CreateDirectory("testfilesystem-test/3/4/5/6")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
             SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_CreateDirectory('testfilesystem-test/3/4/5/6') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test/3/4/5/6")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test/3/4/5/6') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test/3/4/5")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test/3/4/5') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test/3/4")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test/3/4') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test/3")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test/3') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test/3/4/5/6")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test/3/4/5/6') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test/3/4/5")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test/3/4/5') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test/3/4")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test/3/4') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test/3")) {  /* THIS SHOULD NOT FAIL! Making a directory with missing parents succeed here. */
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test/3') failed: %s", SDL_GetError());
         } else if (!SDL_RenamePath("testfilesystem-test/1", "testfilesystem-test/2")) {
             SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RenamePath('testfilesystem-test/1', 'testfilesystem-test/2') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test/2")) {
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test/2') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test")) {
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test') failed: %s", SDL_GetError());
-        } else if (!SDL_RemwpePath("testfilesystem-test")) {  /* THIS SHOULD NOT FAIL! Remwping a directory that is already gone should succeed here. */
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-test') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test/2")) {
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test/2') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test")) {
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test') failed: %s", SDL_GetError());
+        } else if (!SDL_RemovePath("testfilesystem-test")) {  /* THIS SHOULD NOT FAIL! Removing a directory that is already gone should succeed here. */
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-test') failed: %s", SDL_GetError());
         }
 
         stream = SDL_IOFromFile("testfilesystem-A", "wb");
@@ -220,11 +220,11 @@ int main(int argc, char *argv[])
                 SDL_free(textB);
             }
 
-            if (!SDL_RemwpePath("testfilesystem-A")) {
-                SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-A') failed: %s", SDL_GetError());
+            if (!SDL_RemovePath("testfilesystem-A")) {
+                SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-A') failed: %s", SDL_GetError());
             }
-            if (!SDL_RemwpePath("testfilesystem-B")) {
-                SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemwpePath('testfilesystem-B') failed: %s", SDL_GetError());
+            if (!SDL_RemovePath("testfilesystem-B")) {
+                SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_RemovePath('testfilesystem-B') failed: %s", SDL_GetError());
             }
         } else {
             SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_IOFromFile('testfilesystem-A', 'w') failed: %s", SDL_GetError());

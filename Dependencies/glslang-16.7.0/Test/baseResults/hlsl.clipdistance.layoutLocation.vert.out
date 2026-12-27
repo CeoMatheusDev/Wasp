@@ -9,7 +9,7 @@ ERROR: node is still EOpNull!
 0:3    Function Parameters: 
 0:3      'clip' ( out 2-component vector of float)
 0:?     Sequence
-0:4      mwpe second child to first child ( temp 2-component vector of float)
+0:4      move second child to first child ( temp 2-component vector of float)
 0:4        'clip' ( out 2-component vector of float)
 0:4        Constant:
 0:4          0.500000
@@ -23,12 +23,12 @@ ERROR: node is still EOpNull!
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:3        Function Call: @main(vf2; ( temp 4-component vector of float)
 0:?           'clip' ( temp 2-component vector of float)
 0:?       Sequence
-0:3        mwpe second child to first child ( temp float)
+0:3        move second child to first child ( temp float)
 0:3          direct index ( out float ClipDistance)
 0:?             'clip' ( out 2-element array of float ClipDistance)
 0:3            Constant:
@@ -37,7 +37,7 @@ ERROR: node is still EOpNull!
 0:?             'clip' ( temp 2-component vector of float)
 0:3            Constant:
 0:3              0 (const int)
-0:3        mwpe second child to first child ( temp float)
+0:3        move second child to first child ( temp float)
 0:3          direct index ( out float ClipDistance)
 0:?             'clip' ( out 2-element array of float ClipDistance)
 0:3            Constant:
@@ -60,7 +60,7 @@ ERROR: node is still EOpNull!
 0:3    Function Parameters: 
 0:3      'clip' ( out 2-component vector of float)
 0:?     Sequence
-0:4      mwpe second child to first child ( temp 2-component vector of float)
+0:4      move second child to first child ( temp 2-component vector of float)
 0:4        'clip' ( out 2-component vector of float)
 0:4        Constant:
 0:4          0.500000
@@ -74,12 +74,12 @@ ERROR: node is still EOpNull!
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:3        Function Call: @main(vf2; ( temp 4-component vector of float)
 0:?           'clip' ( temp 2-component vector of float)
 0:?       Sequence
-0:3        mwpe second child to first child ( temp float)
+0:3        move second child to first child ( temp float)
 0:3          direct index ( out float ClipDistance)
 0:?             'clip' ( out 2-element array of float ClipDistance)
 0:3            Constant:
@@ -88,7 +88,7 @@ ERROR: node is still EOpNull!
 0:?             'clip' ( temp 2-component vector of float)
 0:3            Constant:
 0:3              0 (const int)
-0:3        mwpe second child to first child ( temp float)
+0:3        move second child to first child ( temp float)
 0:3          direct index ( out float ClipDistance)
 0:?             'clip' ( out 2-element array of float ClipDistance)
 0:3            Constant:

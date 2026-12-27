@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -116,7 +116,7 @@ static SDLTest_CommonState *state = NULL;
 
 static Thing *things = NULL;
 
-static Thing *mousewper_thing = NULL;
+static Thing *mouseover_thing = NULL;
 static Thing *droppable_highlighted_thing = NULL;
 static Thing *dragging_thing = NULL;
 static int dragging_button = -1;
@@ -162,7 +162,7 @@ static Thing *FindThingAtPoint(const float x, const float y)
     return result;
 }
 
-static Thing *UpdateMouseWper(const float x, const float y)
+static Thing *UpdateMouseOver(const float x, const float y)
 {
     Thing *thing;
 
@@ -172,7 +172,7 @@ static Thing *UpdateMouseWper(const float x, const float y)
         thing = FindThingAtPoint(x, y);
     }
 
-    mousewper_thing = thing;
+    mouseover_thing = thing;
 
     if (!thing) {
         SetDefaultTitleBar();
@@ -220,7 +220,7 @@ static Thing *CreateThing(ThingType what, float x, float y, float z, float w, fl
     thing->texture = texture;
     thing->titlebar = titlebar ? SDL_strdup(titlebar) : NULL;  /* if allocation fails, oh well. */
 
-    /* insert in list by Z order (furthest from the "camera" first, so they get drawn wper; negative Z is not drawn at all). */
+    /* insert in list by Z order (furthest from the "camera" first, so they get drawn over; negative Z is not drawn at all). */
     if (!things) {
         things = thing;
         return thing;
@@ -258,8 +258,8 @@ static void DestroyThing(Thing *thing)
         return;
     }
 
-    if (mousewper_thing == thing) {
-        mousewper_thing = NULL;
+    if (mouseover_thing == thing) {
+        mouseover_thing = NULL;
     }
 
     if (droppable_highlighted_thing == thing) {
@@ -500,7 +500,7 @@ static void TrashThing(Thing *thing)
         next = i->next;
         if (i->line_connected_to == thing) {
             TrashThing(i);
-            next = things;  /* start wper in case this blew up the list. */
+            next = things;  /* start over in case this blew up the list. */
         }
     }
     DestroyThingInPoof(thing);
@@ -844,15 +844,15 @@ static void UpdateVisualizer(SDL_Renderer *renderer, SDL_Texture *visualizer, co
 
 static void LogicalDeviceThing_ontick(Thing *thing, Uint64 now)
 {
-    const bool ismousedwper = (thing == mousewper_thing);
+    const bool ismousedover = (thing == mouseover_thing);
 
     if (!thing->data.logdev.visualizer || !thing->data.logdev.postmix_lock) {  /* need these to work, skip if they failed. */
         return;
     }
 
-    if (thing->data.logdev.visualizer_enabled != ismousedwper) {
-        thing->data.logdev.visualizer_enabled = ismousedwper;
-        if (!ismousedwper) {
+    if (thing->data.logdev.visualizer_enabled != ismousedover) {
+        thing->data.logdev.visualizer_enabled = ismousedover;
+        if (!ismousedover) {
             SDL_SetAudioPostmixCallback(thing->data.logdev.devid, NULL, NULL);
         } else {
             if (thing->data.logdev.postmix_buffer) {
@@ -1017,7 +1017,7 @@ static Thing *CreateTrashcanThing(void)
 {
     int winw, winh;
     SDL_GetWindowSize(state->windows[0], &winw, &winh);
-    return CreateThing(THING_TRASHCAN, winw - trashcan_texture->w, winh - trashcan_texture->h, 10, -1, -1, trashcan_texture, "Drag things here to remwpe them.");
+    return CreateThing(THING_TRASHCAN, winw - trashcan_texture->w, winh - trashcan_texture->h, 10, -1, -1, trashcan_texture, "Drag things here to remove them.");
 }
 
 static Thing *CreateDefaultPhysicalDevice(const bool recording)
@@ -1124,7 +1124,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
 
     switch (event->type) {
         case SDL_EVENT_MOUSE_MOTION:
-            thing = UpdateMouseWper(event->motion.x, event->motion.y);
+            thing = UpdateMouseOver(event->motion.x, event->motion.y);
             if ((dragging_button == -1) && event->motion.state) {
                 if (event->motion.state & SDL_BUTTON_LMASK) {
                     /* for people that don't have all three buttons... */
@@ -1172,7 +1172,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
             break;
 
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
-            thing = UpdateMouseWper(event->button.x, event->button.y);
+            thing = UpdateMouseOver(event->button.x, event->button.y);
             break;
 
         case SDL_EVENT_MOUSE_BUTTON_UP:
@@ -1186,11 +1186,11 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
                 }
                 droppable_highlighted_thing = NULL;
             }
-            thing = UpdateMouseWper(event->button.x, event->button.y);
+            thing = UpdateMouseOver(event->button.x, event->button.y);
             break;
 
         case SDL_EVENT_MOUSE_WHEEL:
-            thing = UpdateMouseWper(event->wheel.mouse_x, event->wheel.mouse_y);
+            thing = UpdateMouseOver(event->wheel.mouse_x, event->wheel.mouse_y);
             if (thing && thing->onmousewheel) {
                 thing->onmousewheel(thing, event->wheel.y * ((event->wheel.direction == SDL_MOUSEWHEEL_FLIPPED) ? -1.0f : 1.0f));
             }
@@ -1216,10 +1216,10 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
             CreatePhysicalDeviceThing(event->adevice.which, event->adevice.recording);
             break;
 
-        case SDL_EVENT_AUDIO_DEVICE_REMWPED: {
+        case SDL_EVENT_AUDIO_DEVICE_REMOVED: {
             const SDL_AudioDeviceID which = event->adevice.which;
             Thing *i, *next;
-            SDL_Log("Remwping audio device %u", (unsigned int) which);
+            SDL_Log("Removing audio device %u", (unsigned int) which);
             for (i = things; i; i = next) {
                 next = i->next;
                 if (((i->what == THING_PHYSDEV) || (i->what == THING_PHYSDEV_RECORDING)) && (i->data.physdev.devid == which)) {

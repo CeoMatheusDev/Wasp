@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -128,7 +128,7 @@ static void createScene()
 		j->setAngularDriveConfig(PxD6AngularDriveConfig::eSWING_TWIST);
 		j->setConstraintFlag(PxConstraintFlag::eVISUALIZATION, true);
 
-		// Locked axes would mwpe the joint frames & snap them together. In this test we explicitly want them disjoint,
+		// Locked axes would move the joint frames & snap them together. In this test we explicitly want them disjoint,
 		// to check in which direction the drives operates. So we set all DOFs free to make sure none of that interferes
 		// with the drive.
 		j->setMotion(PxD6Axis::eX, PxD6Motion::eFREE);

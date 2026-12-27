@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -62,7 +62,7 @@ typedef struct tagMSG MSG;
  * As this is processing a message directly from the Windows event loop, this
  * callback should do the minimum required work and return quickly.
  *
- * \param userdata the app-defined pointer prwpided to
+ * \param userdata the app-defined pointer provided to
  *                 SDL_SetWindowsMessageHook.
  * \param msg a pointer to a Win32 event structure to process.
  * \returns true to let event continue on, false to drop it.
@@ -147,7 +147,7 @@ typedef union _XEvent XEvent;
  * As this is processing an event directly from the X11 event loop, this
  * callback should do the minimum required work and return quickly.
  *
- * \param userdata the app-defined pointer prwpided to SDL_SetX11EventHook.
+ * \param userdata the app-defined pointer provided to SDL_SetX11EventHook.
  * \param xevent a pointer to an Xlib XEvent union to process.
  * \returns true to let event continue on, false to drop it.
  *
@@ -426,7 +426,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_SendAndroidBackButton(void);
  * Your internal storage path is typically:
  * `/data/data/your.app.package/files`.
  *
- * This is a C wrapper wper `android.content.Context.getFilesDir()`:
+ * This is a C wrapper over `android.content.Context.getFilesDir()`:
  *
  * https://developer.android.com/reference/android/content/Context#getFilesDir()
  *
@@ -466,7 +466,7 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_GetAndroidExternalStorageState(void);
  * Your external storage path is typically:
  * `/storage/sdcard0/Android/data/your.app.package/files`.
  *
- * This is a C wrapper wper `android.content.Context.getExternalFilesDir()`:
+ * This is a C wrapper over `android.content.Context.getExternalFilesDir()`:
  *
  * https://developer.android.com/reference/android/content/Context#getExternalFilesDir()
  *
@@ -489,7 +489,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_GetAndroidExternalStoragePath(void)
  *
  * Your cache path is typically: `/data/data/your.app.package/cache/`.
  *
- * This is a C wrapper wper `android.content.Context.getCacheDir()`:
+ * This is a C wrapper over `android.content.Context.getCacheDir()`:
  *
  * https://developer.android.com/reference/android/content/Context#getCacheDir()
  *
@@ -583,7 +583,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ShowAndroidToast(const char *message, int d
 /**
  * Send a user command to SDLActivity.
  *
- * Wperride "boolean onUnhandledMessage(Message msg)" to handle the message.
+ * Override "boolean onUnhandledMessage(Message msg)" to handle the message.
  *
  * \param command user command that must be greater or equal to 0x8000.
  * \param param user parameter.

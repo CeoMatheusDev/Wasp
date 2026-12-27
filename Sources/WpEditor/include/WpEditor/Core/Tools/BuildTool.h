@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -38,12 +38,12 @@ namespace WpEditor::Core::Tools
 		/** Name of the tool in the registry */
 		static constexpr std::string_view kToolName = "Build";
 
-		std::string GetName() const wperride;
-		std::string GetCategory() const wperride;
-		int GetPriority() const wperride;
+		std::string GetName() const override;
+		std::string GetCategory() const override;
+		int GetPriority() const override;
 
-		void OnAttach(EditorToolHost& p_host) wperride;
-		void OnDetach() wperride;
+		void OnAttach(EditorToolHost& p_host) override;
+		void OnDetach() override;
 
 		/**
 		* Runs the build pipeline.

@@ -1,10 +1,10 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 // Declare OMNI_PVD Types and Attributes here!
-// The last two attribute parameters could now be derived from the other data, so could be remwped in a refactor, 
+// The last two attribute parameters could now be derived from the other data, so could be removed in a refactor, 
 // though explicit control may be better.
 // Note that HANDLE attributes have to use (Type const *) style, otherwise it won't compile!
 
@@ -206,8 +206,8 @@ OMNI_PVD_CLASS_UNTYPED_BEGIN (PxOmniPvdMetaData)
 OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, physxVersionMajor, PxU32, OmniPvdDataType::eUINT32)
 OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, physxVersionMinor, PxU32, OmniPvdDataType::eUINT32)
 OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, physxVersionBugfix, PxU32, OmniPvdDataType::eUINT32)
-OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, wpdIntegrationVersionMajor, PxU32, OmniPvdDataType::eUINT32)
-OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, wpdIntegrationVersionMinor, PxU32, OmniPvdDataType::eUINT32)
+OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, ovdIntegrationVersionMajor, PxU32, OmniPvdDataType::eUINT32)
+OMNI_PVD_ATTRIBUTE	 (PxOmniPvdMetaData, ovdIntegrationVersionMinor, PxU32, OmniPvdDataType::eUINT32)
 OMNI_PVD_CLASS_END   (PxOmniPvdMetaData)
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -300,7 +300,7 @@ OMNI_PVD_ATTRIBUTE						(PxScene,		limitsMaxNbDynamicShapes,	PxU32,		OmniPvdData
 OMNI_PVD_ATTRIBUTE						(PxScene,		limitsMaxNbAggregates,	PxU32,		OmniPvdDataType::eUINT32)
 OMNI_PVD_ATTRIBUTE						(PxScene,		limitsMaxNbConstraints,	PxU32,		OmniPvdDataType::eUINT32)
 OMNI_PVD_ATTRIBUTE						(PxScene,		limitsMaxNbRegions,		PxU32,		OmniPvdDataType::eUINT32)
-OMNI_PVD_ATTRIBUTE						(PxScene,		limitsMaxNbBroadPhaseWperlaps,	PxU32,	OmniPvdDataType::eUINT32)
+OMNI_PVD_ATTRIBUTE						(PxScene,		limitsMaxNbBroadPhaseOverlaps,	PxU32,	OmniPvdDataType::eUINT32)
 OMNI_PVD_ATTRIBUTE_ARRAY_FIXED_SIZE		(PxScene,		sanityBounds,			PxBounds3,	OmniPvdDataType::eFLOAT32, 6)
 OMNI_PVD_ATTRIBUTE						(PxScene,		gpuDynamicsConfig,	PxGpuDynamicsMemoryConfig* const, OmniPvdDataType::eOBJECT_HANDLE)
 OMNI_PVD_ATTRIBUTE						(PxScene,		gpuMaxNumPartitions,	PxU32,	OmniPvdDataType::eUINT32)
@@ -401,7 +401,7 @@ OMNI_PVD_CLASS_END              (PxAggregate)
 ////////////////////////////////////////////////////////////////////////////////
 // PxConstraint
 ////////////////////////////////////////////////////////////////////////////////
-// Just a place holder class to be extended and imprwped in
+// Just a place holder class to be extended and improved in
 // JIRA: PX-3394
 ////////////////////////////////////////////////////////////////////////////////
 OMNI_PVD_CLASS_BEGIN				(PxConstraint)

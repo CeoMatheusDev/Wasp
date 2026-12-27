@@ -4,22 +4,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -59,16 +59,16 @@ public:
     typedef std::array<TSlotSetMap, EResCount> TSlotSetMapResourceArray;
 
     // grow the reflection stage by stage
-    void notifyBinding(EShLanguage, TVarEntryInfo& /*ent*/) wperride {}
-    void notifyInOut(EShLanguage, TVarEntryInfo& /*ent*/) wperride {}
-    void beginNotifications(EShLanguage) wperride {}
-    void endNotifications(EShLanguage) wperride {}
-    void beginResolve(EShLanguage) wperride {}
-    void endResolve(EShLanguage) wperride {}
-    void beginCollect(EShLanguage) wperride {}
-    void endCollect(EShLanguage) wperride {}
-    void reserverResourceSlot(TVarEntryInfo& /*ent*/, TInfoSink& /*infoSink*/) wperride {}
-    void reserverStorageSlot(TVarEntryInfo& /*ent*/, TInfoSink& /*infoSink*/) wperride {}
+    void notifyBinding(EShLanguage, TVarEntryInfo& /*ent*/) override {}
+    void notifyInOut(EShLanguage, TVarEntryInfo& /*ent*/) override {}
+    void beginNotifications(EShLanguage) override {}
+    void endNotifications(EShLanguage) override {}
+    void beginResolve(EShLanguage) override {}
+    void endResolve(EShLanguage) override {}
+    void beginCollect(EShLanguage) override {}
+    void endCollect(EShLanguage) override {}
+    void reserverResourceSlot(TVarEntryInfo& /*ent*/, TInfoSink& /*infoSink*/) override {}
+    void reserverStorageSlot(TVarEntryInfo& /*ent*/, TInfoSink& /*infoSink*/) override {}
     int getBaseBinding(EShLanguage stage, TResourceType res, unsigned int set) const;
     const std::vector<std::string>& getResourceSetBinding(EShLanguage stage) const;
     virtual TResourceType getResourceType(const glslang::TType& type) = 0;
@@ -76,15 +76,15 @@ public:
     bool doAutoLocationMapping() const;
     TSlotSet::iterator findSlot(int resource, int set, int slot);
     bool checkEmpty(int resource, int set, int slot);
-    bool validateInOut(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) wperride { return true; }
+    bool validateInOut(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) override { return true; }
     int reserveSlot(int resource, int set, int slot, int size = 1);
     int getFreeSlot(int resource, int set, int base, int size = 1);
-    int resolveSet(EShLanguage /*stage*/, TVarEntryInfo& ent) wperride;
-    int resolveUniformLocation(EShLanguage /*stage*/, TVarEntryInfo& ent) wperride;
-    int resolveInOutLocation(EShLanguage stage, TVarEntryInfo& ent) wperride;
-    int resolveInOutComponent(EShLanguage /*stage*/, TVarEntryInfo& ent) wperride;
-    int resolveInOutIndex(EShLanguage /*stage*/, TVarEntryInfo& ent) wperride;
-    void addStage(EShLanguage stage, TIntermediate& stageIntermediate) wperride {
+    int resolveSet(EShLanguage /*stage*/, TVarEntryInfo& ent) override;
+    int resolveUniformLocation(EShLanguage /*stage*/, TVarEntryInfo& ent) override;
+    int resolveInOutLocation(EShLanguage stage, TVarEntryInfo& ent) override;
+    int resolveInOutComponent(EShLanguage /*stage*/, TVarEntryInfo& ent) override;
+    int resolveInOutIndex(EShLanguage /*stage*/, TVarEntryInfo& ent) override;
+    void addStage(EShLanguage stage, TIntermediate& stageIntermediate) override {
         if ((unsigned)stage < EShLangCount) {
             stageMask[(unsigned)stage] = true;
             stageIntermediates[(unsigned)stage] = &stageIntermediate;
@@ -177,17 +177,17 @@ public:
     typedef std::map<int, TVarSlotMap> TSlotMap; // <resourceKey, TVarSlotMap>
     typedef std::array<TSlotMap, EResCount> TResourceSlotMap;
     TDefaultGlslIoResolver(const TIntermediate& intermediate);
-    bool validateBinding(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) wperride { return true; }
-    TResourceType getResourceType(const glslang::TType& type) wperride;
-    int resolveInOutLocation(EShLanguage stage, TVarEntryInfo& ent) wperride;
-    int resolveUniformLocation(EShLanguage /*stage*/, TVarEntryInfo& ent) wperride;
-    int resolveBinding(EShLanguage /*stage*/, TVarEntryInfo& ent) wperride;
-    void beginResolve(EShLanguage /*stage*/) wperride;
-    void endResolve(EShLanguage stage) wperride;
-    void beginCollect(EShLanguage) wperride;
-    void endCollect(EShLanguage) wperride;
-    void reserverStorageSlot(TVarEntryInfo& ent, TInfoSink& infoSink) wperride;
-    void reserverResourceSlot(TVarEntryInfo& ent, TInfoSink& infoSink) wperride;
+    bool validateBinding(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) override { return true; }
+    TResourceType getResourceType(const glslang::TType& type) override;
+    int resolveInOutLocation(EShLanguage stage, TVarEntryInfo& ent) override;
+    int resolveUniformLocation(EShLanguage /*stage*/, TVarEntryInfo& ent) override;
+    int resolveBinding(EShLanguage /*stage*/, TVarEntryInfo& ent) override;
+    void beginResolve(EShLanguage /*stage*/) override;
+    void endResolve(EShLanguage stage) override;
+    void beginCollect(EShLanguage) override;
+    void endCollect(EShLanguage) override;
+    void reserverStorageSlot(TVarEntryInfo& ent, TInfoSink& infoSink) override;
+    void reserverResourceSlot(TVarEntryInfo& ent, TInfoSink& infoSink) override;
     // in/out symbol and uniform symbol are stored in the same resourceSlotMap, the storage key is used to identify each type of symbol.
     // We use stage and storage qualifier to construct a storage key. it can help us identify the same storage resource used in different stage.
     // if a resource is a program resource and we don't need know it usage stage, we can use same stage to build storage key.
@@ -217,15 +217,15 @@ public:
     virtual ~TGlslIoMapper();
     // If set, the uniform block with the given name will be changed to be backed by
     // push_constant if it's size is <= maxSize
-    bool setAutoPushConstantBlock(const char* name, unsigned int maxSize, TLayoutPacking packing) wperride {
+    bool setAutoPushConstantBlock(const char* name, unsigned int maxSize, TLayoutPacking packing) override {
         autoPushConstantBlockName = name;
         autoPushConstantMaxSize = maxSize;
         autoPushConstantBlockPacking = packing;
         return true;
     }
     // grow the reflection stage by stage
-    bool addStage(EShLanguage, TIntermediate&, TInfoSink&, TIoMapResolver*) wperride;
-    bool doMap(TIoMapResolver*, TInfoSink&) wperride;
+    bool addStage(EShLanguage, TIntermediate&, TInfoSink&, TIoMapResolver*) override;
+    bool doMap(TIoMapResolver*, TInfoSink&) override;
     TIntermediate* intermediates[EShLangCount];
     bool hadError = false;
     bool relaxSetBindingLimits = false;

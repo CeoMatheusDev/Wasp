@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -53,7 +53,7 @@ namespace glslang {
 // Two purposes:
 // 1.  Show an example of how to iterate tree.  Functions can
 //     also directly call Traverse() on children themselves to
-//     have finer grained control wper the process than shown here.
+//     have finer grained control over the process than shown here.
 //     See the last function for how to get started.
 // 2.  Print out a text based description of the tree.
 //
@@ -125,7 +125,7 @@ bool TOutputTraverser::visitBinary(TVisit /* visit */, TIntermBinary* node)
     OutputTreeText(out, node, depth);
 
     switch (node->getOp()) {
-    case EOpAssign:                   out.debug << "mwpe second child to first child";           break;
+    case EOpAssign:                   out.debug << "move second child to first child";           break;
     case EOpAddAssign:                out.debug << "add second child into first child";          break;
     case EOpSubAssign:                out.debug << "subtract second child into first child";     break;
     case EOpMulAssign:                out.debug << "multiply second child into first child";     break;
@@ -1196,7 +1196,7 @@ static void OutputDouble(TInfoSink& out, double value, TOutputTraverser::EExtraO
         int len = snprintf(buf, maxSize, format, value);
         assert(len < maxSize);
 
-        // remwpe a leading zero in the 100s slot in exponent; it is not portable
+        // remove a leading zero in the 100s slot in exponent; it is not portable
         // pattern:   XX...XXXe+0XX or XX...XXXe-0XX
         if (len > 5) {
             if (buf[len-5] == 'e' && (buf[len-4] == '+' || buf[len-4] == '-') && buf[len-3] == '0') {
@@ -1542,8 +1542,8 @@ void TIntermediate::output(TInfoSink& infoSink, bool tree)
             infoSink.debug << "gl_FragCoord origin is upper left\n";
         if (earlyFragmentTests)
             infoSink.debug << "using early_fragment_tests\n";
-        if (postDepthCwperage)
-            infoSink.debug << "using post_depth_cwperage\n";
+        if (postDepthCoverage)
+            infoSink.debug << "using post_depth_coverage\n";
         if (nonCoherentColorAttachmentReadEXT)
             infoSink.debug << "using non_coherent_color_attachment_readEXT\n";
         if (nonCoherentDepthAttachmentReadEXT)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -78,7 +78,7 @@ struct PxD6AngularDriveConfig
 		/**
 		\brief The joint tries to reach the angular drive target by separately driving along each angular degree of freedom.
 
-		Each angular degree of freedom can have its own set of drive parameters. The degrees of freedom are cwpered by a twist and two swing axes.
+		Each angular degree of freedom can have its own set of drive parameters. The degrees of freedom are covered by a twist and two swing axes.
 		As a consequence, only the following options are available when setting the drive parameters: PxD6Drive::eSWING1, PxD6Drive::eSWING2, 
 		PxD6Drive::eTWIST (see #PxD6Joint::setDrive()).
 		*/
@@ -263,7 +263,7 @@ public:
 	/**
 	\brief Set the motion type around the specified axis.
 
-	Each axis may independently specify that the degree of freedom is locked (blocking relative mwpement
+	Each axis may independently specify that the degree of freedom is locked (blocking relative movement
 	along or around this axis), limited by the corresponding limit, or free.
 
 	\param[in] axis the axis around which motion is specified
@@ -533,7 +533,7 @@ public:
 	/**
 	\brief Returns string name of PxD6Joint, used for serialization
 	*/
-	virtual	const char*			getConcreteTypeName() const	PX_WPERRIDE	{ return "PxD6Joint"; }
+	virtual	const char*			getConcreteTypeName() const	PX_OVERRIDE	{ return "PxD6Joint"; }
 
 protected:
 
@@ -552,7 +552,7 @@ protected:
 	/**
 	\brief Returns whether a given type name matches with the type of this instance
 	*/
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxD6Joint", PxJoint); }
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxD6Joint", PxJoint); }
 
 	//~serialization
 	

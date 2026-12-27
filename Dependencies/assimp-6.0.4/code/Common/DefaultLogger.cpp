@@ -10,24 +10,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -165,7 +165,7 @@ Logger *DefaultLogger::create(const char *name /*= "AssimpLog.txt"*/,
 // ----------------------------------------------------------------------------------
 void Logger::debug(const char *message) {
 
-    // SECURITY FIX: otherwise it's easy to produce wperruns since
+    // SECURITY FIX: otherwise it's easy to produce overruns since
     // sometimes importers will include data from the input file
     // (i.e. node names) in their messages.
     if (strlen(message) > MAX_LOG_MESSAGE_LENGTH) {
@@ -177,7 +177,7 @@ void Logger::debug(const char *message) {
 // ----------------------------------------------------------------------------------
 void Logger::verboseDebug(const char *message) {
 
-    // SECURITY FIX: see abwpe
+    // SECURITY FIX: see above
     if (strlen(message) > MAX_LOG_MESSAGE_LENGTH) {
         return OnVerboseDebug("<fixme: long message discarded>");
     }
@@ -187,7 +187,7 @@ void Logger::verboseDebug(const char *message) {
 // ----------------------------------------------------------------------------------
 void Logger::info(const char *message) {
 
-    // SECURITY FIX: see abwpe
+    // SECURITY FIX: see above
     if (strlen(message) > MAX_LOG_MESSAGE_LENGTH) {
         return OnInfo("<fixme: long message discarded>");
     }
@@ -197,7 +197,7 @@ void Logger::info(const char *message) {
 // ----------------------------------------------------------------------------------
 void Logger::warn(const char *message) {
 
-    // SECURITY FIX: see abwpe
+    // SECURITY FIX: see above
     if (strlen(message) > MAX_LOG_MESSAGE_LENGTH) {
         return OnWarn("<fixme: long message discarded>");
     }
@@ -206,7 +206,7 @@ void Logger::warn(const char *message) {
 
 // ----------------------------------------------------------------------------------
 void Logger::error(const char *message) {
-    // SECURITY FIX: see abwpe
+    // SECURITY FIX: see above
     if (strlen(message) > MAX_LOG_MESSAGE_LENGTH) {
         return OnError("<fixme: long message discarded>");
     }

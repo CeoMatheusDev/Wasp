@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -39,7 +39,7 @@ bool Gu::getConvexData(const PxConvexMeshGeometry& shapeConvex, Cm::FastVertex2S
 	if(!idtScale)
 		scaling.init(shapeConvex.scale);
 
-	// PT: this version remwpes all the FCMPs and almost all LHS. This is temporary until
+	// PT: this version removes all the FCMPs and almost all LHS. This is temporary until
 	// the legacy 3x3 matrix totally vanishes but meanwhile do NOT do useless matrix conversions,
 	// it's a perfect recipe for LHS.
 	const ConvexHullData* hullData = _getHullData(shapeConvex);

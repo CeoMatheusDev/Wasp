@@ -1,5 +1,5 @@
 // This will test having the PCF input to the domain shader not be given at the end of
-// the argument list.  We must mwpe it to the end of the linkage in this case.
+// the argument list.  We must move it to the end of the linkage in this case.
 
 struct ds_in_t 
 { 

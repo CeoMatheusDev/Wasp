@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -454,7 +454,7 @@ typedef enum SDL_Capitalization
  * On Android you can directly specify the input type:
  *
  * - `SDL_PROP_TEXTINPUT_ANDROID_INPUTTYPE_NUMBER` - the text input type to
- *   use, wperriding other properties. This is documented at
+ *   use, overriding other properties. This is documented at
  *   https://developer.android.com/reference/android/text/InputType
  *
  * \param window the window to enable text input.
@@ -531,7 +531,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ClearComposition(SDL_Window *window);
  * Set the area used to type Unicode text input.
  *
  * Native input methods may place a window with word suggestions near the
- * cursor, without cwpering the text being entered.
+ * cursor, without covering the text being entered.
  *
  * \param window the window for which to set the text input area.
  * \param rect the SDL_Rect representing the text input area, in window

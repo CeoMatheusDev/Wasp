@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -120,7 +120,7 @@ void NpOmniPvdSceneClient::addRigidDynamicReset(const physx::PxRigidDynamic* rig
 	mResetRigidDynamicTorque.insert(rigidDynamic);
 }
 
-void NpOmniPvdSceneClient::remwpeRigidDynamicReset(const physx::PxRigidDynamic* rigidDynamic)
+void NpOmniPvdSceneClient::removeRigidDynamicReset(const physx::PxRigidDynamic* rigidDynamic)
 {
 	mResetRigidDynamicForce.erase(rigidDynamic);
 	mResetRigidDynamicTorque.erase(rigidDynamic);
@@ -220,7 +220,7 @@ void setSingleArticulationJointForces(const PxArticulationReducedCoordinate* pxA
 	}
 }
 
-void NpOmniPvdSceneClient::remwpeArticulationReset(const PxArticulationReducedCoordinate* articulation)
+void NpOmniPvdSceneClient::removeArticulationReset(const PxArticulationReducedCoordinate* articulation)
 {
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)
 		PxVec3 zeroForce(0.0f, 0.0f, 0.0f);
@@ -296,8 +296,8 @@ bool OmniPvdStreamContainer::initOmniPvd()
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, physxVersionMajor,  metaDataInstanceHandle, mOmniPvdInstance->mMetaData.physxVersionMajor);
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, physxVersionMinor,  metaDataInstanceHandle, mOmniPvdInstance->mMetaData.physxVersionMinor);
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, physxVersionBugfix, metaDataInstanceHandle, mOmniPvdInstance->mMetaData.physxVersionBugfix);
-	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, wpdIntegrationVersionMajor, metaDataInstanceHandle, mOmniPvdInstance->mMetaData.wpdIntegrationVersionMajor);
-	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, wpdIntegrationVersionMinor, metaDataInstanceHandle, mOmniPvdInstance->mMetaData.wpdIntegrationVersionMinor);
+	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, ovdIntegrationVersionMajor, metaDataInstanceHandle, mOmniPvdInstance->mMetaData.ovdIntegrationVersionMajor);
+	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxOmniPvdMetaData, ovdIntegrationVersionMinor, metaDataInstanceHandle, mOmniPvdInstance->mMetaData.ovdIntegrationVersionMinor);
 
 	PxPhysics& physicsRef = static_cast<PxPhysics&>(NpPhysics::getInstance());
 	OMNI_PVD_CREATE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxPhysics, physicsRef);
@@ -370,7 +370,7 @@ void streamActorName(const physx::PxActor & a, const char* name)
 	int strLen = streamStringLength(name);
 	if (strLen)
 	{
-		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxActor, name, a, name, strLen + 1); // copies wper the trailing zero too
+		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxActor, name, a, name, strLen + 1); // copies over the trailing zero too
 	}
 #endif
 }
@@ -381,7 +381,7 @@ void streamSceneName(const physx::PxScene & s, const char* name)
 	int strLen = streamStringLength(name);
 	if (strLen)
 	{
-		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxScene, name, s, name, strLen + 1); // copies wper the trailing zero too
+		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxScene, name, s, name, strLen + 1); // copies over the trailing zero too
 	}
 #endif
 }
@@ -392,7 +392,7 @@ void streamArticulationName(const physx::PxArticulationReducedCoordinate & art, 
 	int strLen = streamStringLength(name);
 	if (strLen)
 	{
-		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxArticulationReducedCoordinate, name, art, name, strLen + 1); // copies wper the trailing zero too
+		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxArticulationReducedCoordinate, name, art, name, strLen + 1); // copies over the trailing zero too
 	}
 #endif
 }
@@ -403,7 +403,7 @@ void streamArticulationJointName(const physx::PxArticulationJointReducedCoordina
 	int strLen = streamStringLength(name);
 	if (strLen)
 	{
-		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxArticulationJointReducedCoordinate, name, joint, name, strLen + 1); // copies wper the trailing zero too
+		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxArticulationJointReducedCoordinate, name, joint, name, strLen + 1); // copies over the trailing zero too
 	}
 #endif
 }
@@ -414,7 +414,7 @@ void streamParticleBufferName(const physx::PxParticleBuffer& pb, const char* nam
 	int strLen = streamStringLength(name);
 	if (strLen)
 	{
-		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxParticleBuffer, name, pb, name, strLen + 1); // copies wper the trailing zero too
+		OMNI_PVD_SET_ARRAY(OMNI_PVD_CONTEXT_HANDLE, PxParticleBuffer, name, pb, name, strLen + 1); // copies over the trailing zero too
 	}
 #endif
 }
@@ -949,7 +949,7 @@ void streamDeformableVolumeAttributes(const physx::PxDeformableVolume& dv)
 
 	// Collision shape is added in NpDeformableVolume::attachShape.
 	// Simulation mesh shape is added here (deferred) because the tet mesh object
-	// may not exist in the WPD stream yet when attachSimulationMesh fires.
+	// may not exist in the OVD stream yet when attachSimulationMesh fires.
 	const PxShape* shape = const_cast<PxDeformableVolume&>(dv).getShape();
 	if (shape)
 	{
@@ -1355,13 +1355,13 @@ void streamShape(const physx::PxShape& shape)
 
 	// Stream shape materials. Try deformable-specific getters first to get the
 	// correct pointer values (multiple inheritance can adjust PxMaterial* pointers
-	// away from the original PxDeformable*Material* address used in WPD registration).
+	// away from the original PxDeformable*Material* address used in OVD registration).
 	const int nbrMaterials = shape.getNbMaterials();
 	void* tmpMaterials = PX_ALLOC(sizeof(void*) * nbrMaterials, "tmpMaterials");
 	// Use internal shape core flags to determine the actual material type.
-	// All public getMaterials wperloads return materials regardless of type,
+	// All public getMaterials overloads return materials regardless of type,
 	// but pointer values differ due to multiple inheritance - we must use
-	// the getter matching the registered WPD material type.
+	// the getter matching the registered OVD material type.
 	const NpShape& npShape = static_cast<const NpShape&>(shape);
 	const PxShapeCoreFlags coreFlags = npShape.getCore().mShapeCoreFlags;
 	if (coreFlags & PxShapeCoreFlag::eDEFORMABLE_VOLUME_SHAPE)
@@ -1973,7 +1973,7 @@ void OmniPvdPxSampler::onObjectAdd(const physx::PxBase& object)
 	}
 }
 
-void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
+void OmniPvdPxSampler::onObjectRemove(const physx::PxBase& object)
 {
 	if (!isSampling()) return;
 
@@ -1984,14 +1984,14 @@ void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
 		case physx::PxConcreteType::eHEIGHTFIELD:
 		{
 			const PxHeightField& hf = static_cast<const PxHeightField&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, heightFields, physics, hf);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, heightFields, physics, hf);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxHeightField, hf);
 		}
 		break;
 		case physx::PxConcreteType::eCONVEX_MESH:
 		{
 			const PxConvexMesh& cm = static_cast<const PxConvexMesh&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, convexMeshes, physics, cm);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, convexMeshes, physics, cm);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxConvexMesh, cm);
 		}
 		break;
@@ -1999,35 +1999,35 @@ void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
 		case physx::PxConcreteType::eTRIANGLE_MESH_BVH34:
 		{
 			const PxTriangleMesh& m = static_cast<const PxTriangleMesh&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, triangleMeshes, physics, m);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, triangleMeshes, physics, m);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxTriangleMesh, m);
 		}
 		break;
 		case physx::PxConcreteType::eTETRAHEDRON_MESH:
 		{
 			const PxTetrahedronMesh& tm = static_cast<const PxTetrahedronMesh&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, tetrahedronMeshes, physics, tm);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, tetrahedronMeshes, physics, tm);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxTetrahedronMesh, tm);
 		}
 		break;
 		case physx::PxConcreteType::eDEFORMABLE_VOLUME_MESH:
 		{
 			const PxDeformableVolumeMesh& dm = static_cast<const PxDeformableVolumeMesh&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableVolumeMeshes, physics, dm);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableVolumeMeshes, physics, dm);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxDeformableVolumeMesh, dm);
 		}
 		break;
 		case physx::PxConcreteType::eBVH:
 		{
 			const PxBVH& bvh = static_cast<const PxBVH&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, bvhs, physics, bvh);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, bvhs, physics, bvh);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxBVH, bvh);
 		}
 		break;
 		case physx::PxConcreteType::eSHAPE:
 		{
 			const PxShape& shape = static_cast<const physx::PxShape&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, shapes, physics, shape);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, shapes, physics, shape);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxShape, shape);
 			destroyGeometry(shape.getGeometry());
 		}
@@ -2035,42 +2035,42 @@ void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
 		case physx::PxConcreteType::eMATERIAL:
 		{
 			const PxMaterial& mat = static_cast<const PxMaterial&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, materials, physics, mat);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, materials, physics, mat);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxMaterial, mat);
 		}
 		break;
 		case physx::PxConcreteType::eDEFORMABLE_SURFACE_MATERIAL:
 		{
 			const PxDeformableSurfaceMaterial& dsMat = static_cast<const PxDeformableSurfaceMaterial&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableSurfaceMaterials, physics, dsMat);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableSurfaceMaterials, physics, dsMat);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxDeformableSurfaceMaterial, dsMat);
 		}
 		break;
 		case physx::PxConcreteType::eDEFORMABLE_VOLUME_MATERIAL:
 		{
 			const PxDeformableVolumeMaterial& sbMat = static_cast<const PxDeformableVolumeMaterial&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableVolumeMaterials, physics, sbMat);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableVolumeMaterials, physics, sbMat);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxDeformableVolumeMaterial, sbMat);
 		}
 		break;
 		case physx::PxConcreteType::ePBD_MATERIAL:
 		{
 			const PxPBDMaterial& pbdhMat = static_cast<const PxPBDMaterial&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, PBDMaterials, physics, pbdhMat);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, PBDMaterials, physics, pbdhMat);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxPBDMaterial, pbdhMat);
 		}
 		break;
 		case physx::PxConcreteType::eAGGREGATE:
 		{
 			const PxAggregate& agg = static_cast<const PxAggregate&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, aggregates, physics, agg);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, aggregates, physics, agg);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxAggregate, agg);
 		}
 		break;
 		case physx::PxConcreteType::eARTICULATION_REDUCED_COORDINATE:
 		{
 			const PxArticulationReducedCoordinate& art = static_cast<const PxArticulationReducedCoordinate&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, articulations, physics, art);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, articulations, physics, art);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxArticulationReducedCoordinate, art);
 		}
 		break;
@@ -2096,21 +2096,21 @@ void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
 		case physx::PxConcreteType::eRIGID_DYNAMIC:
 		{
 			const PxRigidDynamic& rd = static_cast<const PxRigidDynamic&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, rigidDynamics, physics, rd);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, rigidDynamics, physics, rd);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxActor, rd);
 		}
 		break;
 		case physx::PxConcreteType::eRIGID_STATIC:
 		{
 			const PxRigidStatic& rs = static_cast<const PxRigidStatic&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, rigidStatics, physics, rs);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, rigidStatics, physics, rs);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxActor, rs);
 		}
 		break;
 		case physx::PxConcreteType::ePBD_PARTICLESYSTEM:
 		{
 			const PxPBDParticleSystem& ps = static_cast<const PxPBDParticleSystem&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, pbdParticleSystems, physics, ps);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, pbdParticleSystems, physics, ps);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxActor, ps);
 		}
 		break;
@@ -2119,14 +2119,14 @@ void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
 		case physx::PxConcreteType::eDEFORMABLE_VOLUME:
 		{
 			const PxDeformableVolume& dv = static_cast<const PxDeformableVolume&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableVolumes, physics, dv);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableVolumes, physics, dv);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxActor, dv);
 		}
 		break;
 		case physx::PxConcreteType::eDEFORMABLE_SURFACE:
 		{
 			const PxDeformableSurface& ds = static_cast<const PxDeformableSurface&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableSurfaces, physics, ds);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, deformableSurfaces, physics, ds);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxActor, ds);
 		}
 		break;
@@ -2134,15 +2134,15 @@ void OmniPvdPxSampler::onObjectRemwpe(const physx::PxBase& object)
 		case physx::PxConcreteType::ePARTICLE_BUFFER:
 		{
 			const PxParticleBuffer& pb = static_cast<const PxParticleBuffer&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, particleBuffers, physics, pb);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, particleBuffers, physics, pb);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxParticleBuffer, pb);
 		}
 		break;
 		case physx::PxConcreteType::ePARTICLE_DIFFUSE_BUFFER:
 		{
-			//need to remwpe PxDiffuseParticleParams before releasing the low level object
+			//need to remove PxDiffuseParticleParams before releasing the low level object
 			const PxParticleAndDiffuseBuffer& pb = static_cast<const PxParticleAndDiffuseBuffer&>(object);
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, particleBuffers, physics, pb);
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, particleBuffers, physics, pb);
 			OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxParticleAndDiffuseBuffer, pb);
 		}
 		break;
@@ -2177,7 +2177,7 @@ void OmniPvdPxSampler::reportError(PxErrorCode::Enum code, const char* message, 
 	{
 		// The pvdPxErrorCode.classHandle is generate by the OMNI_PVD_ENUM_BEGIN(PxErrorCode) macro in OmniPvdTypes.h
 		// If new messages and message types are to be added and recorded, add a new enum in OmniPvdTypes.h so
-		// the type (code) parameter can be indexed in the class data (see OmniPvdWpdParser.cpp).
+		// the type (code) parameter can be indexed in the class data (see OmniPvdOvdParser.cpp).
 		handle = registrationData->pvdPxErrorCode.classHandle;
 	}
 	else

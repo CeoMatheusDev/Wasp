@@ -4,20 +4,20 @@
 //  Copyright (c) 2006-2013 Alexander Chemeris
 // 
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions are met:
+// modification, are permitted provided that the following conditions are met:
 // 
-//   1. Redistributions of source code must retain the abwpe copyright notice,
+//   1. Redistributions of source code must retain the above copyright notice,
 //      this list of conditions and the following disclaimer.
 // 
-//   2. Redistributions in binary form must reproduce the abwpe copyright
+//   2. Redistributions in binary form must reproduce the above copyright
 //      notice, this list of conditions and the following disclaimer in the
-//      documentation and/or other materials prwpided with the distribution.
+//      documentation and/or other materials provided with the distribution.
 // 
 //   3. Neither the name of the product nor the names of its contributors may
 //      be used to endorse or promote products derived from this software
 //      without specific prior written permission.
 // 
-// THIS SOFTWARE IS PRWPIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR IMPLIED
+// THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR IMPLIED
 // WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
 // MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
 // EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
@@ -30,7 +30,7 @@
 // 
 ///////////////////////////////////////////////////////////////////////////////
 
-// The abwpe software in this distribution may have been modified by 
+// The above software in this distribution may have been modified by 
 // THL A29 Limited ("Tencent Modifications"). 
 // All Tencent Modifications are Copyright (C) 2015 THL A29 Limited.
 
@@ -91,7 +91,7 @@
 // For Visual Studio 6 in C++ mode and for many Visual Studio versions when
 // compiling for ARM we have to wrap <wchar.h> include with 'extern "C++" {}'
 // or compiler would give many errors like this:
-//   error C2733: second C linkage of wperloaded function 'wmemchr' not allowed
+//   error C2733: second C linkage of overloaded function 'wmemchr' not allowed
 #if defined(__cplusplus) && !defined(_M_ARM)
 extern "C" {
 #endif

@@ -29,7 +29,7 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="003f", TAG+="uacc
 
 # TAG+="uaccess" only gives permission to physically present users, which
 # is appropriate in most scenarios. If you require access to the device
-# from a remote session (e.g. wper SSH), add
+# from a remote session (e.g. over SSH), add
 # GROUP="plugdev", MODE="660"
 # to the end of the udev rule lines, add your user to the plugdev group with:
 # usermod -aG plugdev USERNAME

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -36,14 +36,14 @@ std::array<int, 4> CalculateOptimalWindowSizeAndPosition(
 
 	if (finalResolution != p_resolution)
 	{
-		WPLOG_WARNING("The target resolution didn't fit in the work area. It has been reduced to " + std::to_string(p_resolution[0]) + "x" + std::to_string(p_resolution[1]));
+		WPLOG_WARNING("The target resolution didn't fit in the work area. It has been reduced to " + std::to_string(finalResolution[0]) + "x" + std::to_string(finalResolution[1]));
 	}
 
-	return { 
-		workAreaX + workAreaWidth / 2 - p_resolution[0] / 2,
-		workAreaY + workAreaHeight / 2 - p_resolution[1] / 2,
-		p_resolution[0],
-		p_resolution[1]
+	return {
+		workAreaX + workAreaWidth / 2 - finalResolution[0] / 2,
+		workAreaY + workAreaHeight / 2 - finalResolution[1] / 2,
+		finalResolution[0],
+		finalResolution[1]
 	};
 }
 
@@ -53,13 +53,13 @@ WpGame::Core::Context::Context() :
 	projectSettings((std::filesystem::current_path() / "Data" / "User" / "Game.ini").string()),
 	sceneManager(projectAssetsPath.string(), engineAssetsPath.string())
 {
-	ModelManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	TextureManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	ShaderManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	MaterialManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
-	SoundManager::PrwpideAssetPaths(projectAssetsPath, engineAssetsPath);
+	ModelManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	TextureManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	ShaderManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	MaterialManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
+	SoundManager::ProvideAssetPaths(projectAssetsPath, engineAssetsPath);
 
-	materialManager.PrwpideStandardShaderDefinition({
+	materialManager.ProvideStandardShaderDefinition({
 		.shaderPath = ":Shaders/Standard.wpfx"
 	});
 
@@ -122,14 +122,15 @@ WpGame::Core::Context::Context() :
 	basePSO.multisample = projectSettings.GetOrDefault<bool>("multisampling", false);
 
 	/* Graphics context creation */
-	driver = std::make_unique<WpRendering::Context::Driver>(WpRendering::Settings::DriverSettings{
+	WpRendering::Settings::DriverSettings driverSettings;
 #ifdef _DEBUG
-		true,
+	driverSettings.debugMode = true;
 #else
-		false,
+	driverSettings.debugMode = false;
 #endif
-		basePSO
-	});
+	driverSettings.defaultPipelineState = basePSO;
+	driverSettings.window = window.get();
+	driver = std::make_unique<WpRendering::Context::Driver>(driverSettings);
 
 	uiManager = std::make_unique<WpUI::Core::UIManager>(
 		*window,
@@ -163,18 +164,18 @@ WpGame::Core::Context::Context() :
 		engineAssetsPath
 	);
 
-	/* Service Locator prwpiding */
-	ServiceLocator::Prwpide<WpPhysics::Core::PhysicsEngine>(*physicsEngine);
-	ServiceLocator::Prwpide<ModelManager>(modelManager);
-	ServiceLocator::Prwpide<TextureManager>(textureManager);
-	ServiceLocator::Prwpide<ShaderManager>(shaderManager);
-	ServiceLocator::Prwpide<MaterialManager>(materialManager);
-	ServiceLocator::Prwpide<SoundManager>(soundManager);
-	ServiceLocator::Prwpide<WpWindowing::Inputs::InputManager>(*inputManager);
-	ServiceLocator::Prwpide<WpWindowing::Window>(*window);
-	ServiceLocator::Prwpide<WpCore::SceneSystem::SceneManager>(sceneManager);
-	ServiceLocator::Prwpide<WpAudio::Core::AudioEngine>(*audioEngine);
-	ServiceLocator::Prwpide<WpCore::Scripting::ScriptEngine>(*scriptEngine);
+	/* Service Locator providing */
+	ServiceLocator::Provide<WpPhysics::Core::PhysicsEngine>(*physicsEngine);
+	ServiceLocator::Provide<ModelManager>(modelManager);
+	ServiceLocator::Provide<TextureManager>(textureManager);
+	ServiceLocator::Provide<ShaderManager>(shaderManager);
+	ServiceLocator::Provide<MaterialManager>(materialManager);
+	ServiceLocator::Provide<SoundManager>(soundManager);
+	ServiceLocator::Provide<WpWindowing::Inputs::InputManager>(*inputManager);
+	ServiceLocator::Provide<WpWindowing::Window>(*window);
+	ServiceLocator::Provide<WpCore::SceneSystem::SceneManager>(sceneManager);
+	ServiceLocator::Provide<WpAudio::Core::AudioEngine>(*audioEngine);
+	ServiceLocator::Provide<WpCore::Scripting::ScriptEngine>(*scriptEngine);
 
 	framebuffer = std::make_unique<WpRendering::Graphics::Framebuffer>("Main");
 

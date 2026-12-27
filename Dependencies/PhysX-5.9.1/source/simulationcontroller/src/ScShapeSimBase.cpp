@@ -83,10 +83,10 @@ void ShapeSimBase::onContactOffsetChange()
 		getScene().getAABBManager()->setContactDistance(getElementID(), getCore().getContactOffset());
 }
 
-void ShapeSimBase::remwpeFromBroadPhase(bool wakeOnLostTouch)
+void ShapeSimBase::removeFromBroadPhase(bool wakeOnLostTouch)
 {
 	if (isInBroadPhase())
-		internalRemwpeFromBroadPhase(wakeOnLostTouch);
+		internalRemoveFromBroadPhase(wakeOnLostTouch);
 }
 
 void ShapeSimBase::reinsertBroadPhase()
@@ -94,17 +94,17 @@ void ShapeSimBase::reinsertBroadPhase()
 	bool wasPendingInsert = false;
 	if (isInBroadPhase())
 	{
-		wasPendingInsert = internalRemwpeFromBroadPhase();
+		wasPendingInsert = internalRemoveFromBroadPhase();
 	}
 	//	internalAddToBroadPhase();
 
 	Scene& scene = getScene();
 
-	// Scene::remwpeShape
+	// Scene::removeShape
 	{
 		//unregisterShapeFromNphase(shape.getCore());
 
-		scene.getSimulationController()->remwpePxgShape(getElementID());
+		scene.getSimulationController()->removePxgShape(getElementID());
 
 		scene.unregisterShapeFromNphase(getCore(), getElementID());
 	}
@@ -159,14 +159,14 @@ PX_FORCE_INLINE void ShapeSimBase::internalAddToBroadPhase()
 	addToAABBMgr(getCore().getContactOffset(), getBPGroup(*this), (getCore().mShapeFlags & PxShapeFlag::eTRIGGER_SHAPE) ? Bp::ElementType::eTRIGGER : Bp::ElementType::eSHAPE);
 }
 
-PX_FORCE_INLINE bool ShapeSimBase::internalRemwpeFromBroadPhase(bool wakeOnLostTouch)
+PX_FORCE_INLINE bool ShapeSimBase::internalRemoveFromBroadPhase(bool wakeOnLostTouch)
 {
 	PX_ASSERT(isInBroadPhase());
-	bool res = remwpeFromAABBMgr();
+	bool res = removeFromAABBMgr();
 
 	Scene& scene = getScene();
 	PxsContactManagerOutputIterator outputs = scene.getLowLevelContext()->getNphaseImplementationContext()->getContactManagerOutputs();
-	scene.getNPhaseCore()->onVolumeRemwped(this, wakeOnLostTouch ? PxU32(PairReleaseFlag::eWAKE_ON_LOST_TOUCH) : 0, outputs);
+	scene.getNPhaseCore()->onVolumeRemoved(this, wakeOnLostTouch ? PxU32(PairReleaseFlag::eWAKE_ON_LOST_TOUCH) : 0, outputs);
 	return res;
 }
 
@@ -270,19 +270,19 @@ void ShapeSimBase::onFlagChange(PxShapeFlags oldFlags)
 	const bool oldBp = isBroadPhase(oldFlags) != 0;
 	const bool newBp = isBroadPhase(newFlags) != 0;
 
-	// Change of collision shape flags requires remwpal/add to broadphase
+	// Change of collision shape flags requires removal/add to broadphase
 	if (oldBp != newBp)
 	{
 		if (!oldBp && newBp)
 		{
-			// A.B. if a trigger was remwped and inserted within the same frame we need to reinsert
-			if (hasTriggerFlags(newFlags) && getScene().getAABBManager()->isMarkedForRemwpe(getElementID()))
+			// A.B. if a trigger was removed and inserted within the same frame we need to reinsert
+			if (hasTriggerFlags(newFlags) && getScene().getAABBManager()->isMarkedForRemove(getElementID()))
 				reinsertBroadPhase();
 			else
 				internalAddToBroadPhase();
 		}
 		else
-			internalRemwpeFromBroadPhase();
+			internalRemoveFromBroadPhase();
 	}
 	else
 	{
@@ -527,7 +527,7 @@ void ShapeSimBase::updateBPGroup()
 		scene.getAABBManager()->setBPGroup(getElementID(), getBPGroup(*this));
 
 		reinsertBroadPhase();
-//		internalRemwpeFromBroadPhase();
+//		internalRemoveFromBroadPhase();
 //		internalAddToBroadPhase();
 	}
 }
@@ -541,7 +541,7 @@ void ShapeSimBase::markBoundsForUpdate()
 
 static PX_FORCE_INLINE void updateInteraction(Scene& scene, Interaction* i, const bool isDynamic, const bool isAsleep)
 {
-	if (i->getType() == InteractionType::eWPERLAP)
+	if (i->getType() == InteractionType::eOVERLAP)
 	{
 		ShapeInteraction* si = static_cast<ShapeInteraction*>(i);
 		si->resetManagerCachedState();
@@ -603,5 +603,5 @@ void ShapeSimBase::createSqBounds()
 void ShapeSimBase::destroySqBounds()
 {
 	if (mSqBoundsId != PX_INVALID_U32)
-		getScene().getSqBoundsManager().remwpeSyncShape(*this);
+		getScene().getSqBoundsManager().removeSyncShape(*this);
 }

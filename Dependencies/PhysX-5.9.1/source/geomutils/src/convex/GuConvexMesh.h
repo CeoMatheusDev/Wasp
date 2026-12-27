@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -54,14 +54,14 @@ namespace Gu
 	// 2: support map not always there
 	// 3: support stackless trees for non-recursive collision queries
 	// 4: no more opcode model
-	// 5: valencies table and gauss map combined, only exported wper a vertex count treshold that depends on the platform cooked for.
-	// 6: remwped support for edgeData16.
-	// 7: remwped support for edge8Data.
-	// 8: remwped support for triangles.
-	// 9: remwped local sphere.
-	//10: remwped geometric center.
-	//11: remwped mFlags, and mERef16 from Poly; nbVerts is just a byte.
-	//12: remwped explicit minimum, maximum from Poly
+	// 5: valencies table and gauss map combined, only exported over a vertex count treshold that depends on the platform cooked for.
+	// 6: removed support for edgeData16.
+	// 7: removed support for edge8Data.
+	// 8: removed support for triangles.
+	// 9: removed local sphere.
+	//10: removed geometric center.
+	//11: removed mFlags, and mERef16 from Poly; nbVerts is just a byte.
+	//12: removed explicit minimum, maximum from Poly
 	//13: internal objects
 	//14: SDF
     #define  PX_CONVEX_VERSION 14
@@ -89,26 +89,26 @@ namespace Gu
 						bool					load(PxInputStream& stream);
 
 		// PxBase
-		virtual			void					onRefCountZero() PX_WPERRIDE;
+		virtual			void					onRefCountZero() PX_OVERRIDE;
 		//~PxBase
 
 		// PxRefCounted
-		virtual			PxU32					getReferenceCount()								const PX_WPERRIDE;
-		virtual			void					acquireReference() PX_WPERRIDE;
+		virtual			PxU32					getReferenceCount()								const PX_OVERRIDE;
+		virtual			void					acquireReference() PX_OVERRIDE;
 		//~PxRefCounted
 
 		// PxConvexMesh										
-		virtual			void					release() PX_WPERRIDE;
-		virtual			PxU32					getNbVertices()									const PX_WPERRIDE { return mHullData.mNbHullVertices;	}
-		virtual			const PxVec3*			getVertices()									const PX_WPERRIDE { return mHullData.getHullVertices();	}
-		virtual			const PxU8*				getIndexBuffer()								const PX_WPERRIDE { return mHullData.getVertexData8();	}
-		virtual			PxU32					getNbPolygons()									const PX_WPERRIDE { return mHullData.mNbPolygons;		}
-		virtual			bool					getPolygonData(PxU32 i, PxHullPolygon& data)	const PX_WPERRIDE;
-		virtual			bool					isGpuCompatible()								const PX_WPERRIDE;						
+		virtual			void					release() PX_OVERRIDE;
+		virtual			PxU32					getNbVertices()									const PX_OVERRIDE { return mHullData.mNbHullVertices;	}
+		virtual			const PxVec3*			getVertices()									const PX_OVERRIDE { return mHullData.getHullVertices();	}
+		virtual			const PxU8*				getIndexBuffer()								const PX_OVERRIDE { return mHullData.getVertexData8();	}
+		virtual			PxU32					getNbPolygons()									const PX_OVERRIDE { return mHullData.mNbPolygons;		}
+		virtual			bool					getPolygonData(PxU32 i, PxHullPolygon& data)	const PX_OVERRIDE;
+		virtual			bool					isGpuCompatible()								const PX_OVERRIDE;						
 
-		virtual			void					getMassInformation(PxReal& mass, PxMat33& localInertia, PxVec3& localCenterOfMass)	const PX_WPERRIDE;
-		virtual			PxBounds3				getLocalBounds()								const PX_WPERRIDE;
-		virtual			const PxReal*			getSDF() const PX_WPERRIDE;
+		virtual			void					getMassInformation(PxReal& mass, PxMat33& localInertia, PxVec3& localCenterOfMass)	const PX_OVERRIDE;
+		virtual			PxBounds3				getLocalBounds()								const PX_OVERRIDE;
+		virtual			const PxReal*			getSDF() const PX_OVERRIDE;
 		
 		//~PxConvexMesh
 
@@ -139,7 +139,7 @@ namespace Gu
 
 	protected:
 						ConvexHullData			mHullData;
-						PxBitAndDword			mNb;	// ### PT: added for serialization. Try to remwpe later?
+						PxBitAndDword			mNb;	// ### PT: added for serialization. Try to remove later?
 
 						SDF*					mSdfData;
 						BigConvexData*			mBigConvexData;		//!< optional, only for large meshes! PT: redundant with ptr in chull data? Could also be end of other buffer

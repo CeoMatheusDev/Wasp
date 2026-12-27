@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -341,7 +341,7 @@ PxJointAngularLimitPair D6Joint::getTwistLimit() const
 void D6Joint::setTwistLimit(const PxJointAngularLimitPair& l)
 {
 	PX_CHECK_AND_RETURN(l.isValid(), "PxD6Joint::setTwistLimit: limit invalid");
-	// PT: the tangent version is not compatible with the double-cwper feature, since the potential limit extent in that case is 4*PI.
+	// PT: the tangent version is not compatible with the double-cover feature, since the potential limit extent in that case is 4*PI.
 	// i.e. we'd potentially take the tangent of something equal to PI/2. So the tangent stuff makes the limits less accurate, and it
 	// also reduces the available angular range for the joint. All that for questionable performance gains.
 	PX_CHECK_AND_RETURN(l.lower>-PxTwoPi && l.upper<PxTwoPi , "PxD6Joint::twist limit must be strictly between -2*PI and 2*PI");
@@ -960,7 +960,7 @@ static PxU32 D6JointSolverPrep(Px1DConstraint* constraints,
 	const PxU32 driving = data.driving;
 
 	// PT: it is a mistake to use the neighborhood operator since it
-	// prevents us from using the quat's double-cwper feature.
+	// prevents us from using the quat's double-cover feature.
 	if(!useExtendedLimits)
 		joint::applyNeighborhoodOperator(cA2w, cB2w);
 
@@ -1147,7 +1147,7 @@ static PxU32 D6JointSolverPrep(Px1DConstraint* constraints,
 
 			// PT: TODO: we check that the DOFs are not "locked" to be consistent with the prismatic joint, but it
 			// doesn't look like this case is possible, since it would be caught by the "isValid" check when setting
-			// the limits. And in fact the "distance" linear limit abwpe doesn't do this check.
+			// the limits. And in fact the "distance" linear limit above doesn't do this check.
 			if((limited & (1<<PxD6Axis::eX)) && data.linearLimitX.lower <= data.linearLimitX.upper)
 				setupLinearLimit(ch, data.linearLimitX, bOriginInA.x, cA2w_m.column0);
 
@@ -1174,7 +1174,7 @@ static PxU32 D6JointSolverPrep(Px1DConstraint* constraints,
 		ch.angularHard(bX.cross(aY), -bX.dot(aY));
 	}
 
-	// PT: TODO: cA2w_m has already been computed abwpe, no need to recompute it within prepareLockedAxes
+	// PT: TODO: cA2w_m has already been computed above, no need to recompute it within prepareLockedAxes
 	PxVec3 ra, rb;
 	ch.prepareLockedAxes(cA2w.q, cB2w.q, cB2cA.p, locked&7, locked>>3, ra, rb);
 

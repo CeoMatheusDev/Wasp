@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -65,8 +65,8 @@ namespace WpPhysics::Entities
 		std::vector<WpMaths::FVector3> GetHullTriangles() const;
 
 	protected:
-		virtual void CreateShape() wperride;
-		virtual void UpdateShapeGeometry() wperride;
+		virtual void CreateShape() override;
+		virtual void UpdateShapeGeometry() override;
 
 	private:
 		void AttachShape();

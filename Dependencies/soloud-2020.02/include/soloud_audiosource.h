@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2015 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -88,7 +88,7 @@ namespace SoLoud
 
 		// Doppler sample rate multiplier
 		float mDopplerValue;		
-		// Wperall 3d volume
+		// Overall 3d volume
 		float m3dVolume;
 		// Channel volume
 		float mChannelVolume[MAX_CHANNELS];
@@ -139,8 +139,8 @@ namespace SoLoud
 		float mChannelVolume[MAX_CHANNELS];
 		// Set volume
 		float mSetVolume;
-		// Wperall volume wperall = set * 3d
-		float mWperallVolume;
+		// Overall volume overall = set * 3d
+		float mOverallVolume;
 		// Base samplerate; samplerate = base samplerate * relative play speed
 		float mBaseSamplerate;
 		// Samplerate; samplerate = base samplerate * relative play speed
@@ -149,8 +149,8 @@ namespace SoLoud
 		unsigned int mChannels;
 		// Relative play speed; samplerate = base samplerate * relative play speed
 		float mSetRelativePlaySpeed;
-		// Wperall relative plays peed; wperall = set * 3d
-		float mWperallRelativePlaySpeed;
+		// Overall relative plays peed; overall = set * 3d
+		float mOverallRelativePlaySpeed;
 		// How long this stream has played, in seconds.
 		time mStreamTime;
 		// Position of this stream, in seconds.
@@ -181,8 +181,8 @@ namespace SoLoud
 		float *mResampleData[2];
 		// Sub-sample playhead; 16.16 fixed point
 		unsigned int mSrcOffset;
-		// Samples left wper from earlier pass
-		unsigned int mLeftwperSamples;
+		// Samples left over from earlier pass
+		unsigned int mLeftoverSamples;
 		// Number of samples to delay streaming
 		unsigned int mDelaySamples;
 		// When looping, start playing from this time

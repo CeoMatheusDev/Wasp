@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -38,7 +38,7 @@ void WpEditor::Panels::BuildReportPanel::SetReport(const WpCore::BuildSystem::Bu
 
 void WpEditor::Panels::BuildReportPanel::Refresh()
 {
-	m_details.RemwpeAllWidgets();
+	m_details.RemoveAllWidgets();
 
 	if (!m_report)
 	{

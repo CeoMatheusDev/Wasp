@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -66,7 +66,7 @@ namespace WpUI::Styling
 		Types::Color Border;
 		Types::Color BorderShadow;
 		Types::Color FrameBg;
-		Types::Color FrameBgHwpered;
+		Types::Color FrameBgHovered;
 		Types::Color FrameBgActive;
 		Types::Color TitleBg;
 		Types::Color TitleBgActive;
@@ -74,37 +74,37 @@ namespace WpUI::Styling
 		Types::Color MenuBarBg;
 		Types::Color ScrollbarBg;
 		Types::Color ScrollbarGrab;
-		Types::Color ScrollbarGrabHwpered;
+		Types::Color ScrollbarGrabHovered;
 		Types::Color ScrollbarGrabActive;
 		Types::Color CheckMark;
 		Types::Color SliderGrab;
 		Types::Color SliderGrabActive;
 		Types::Color Button;
-		Types::Color ButtonHwpered;
+		Types::Color ButtonHovered;
 		Types::Color ButtonActive;
 		Types::Color Header;
-		Types::Color HeaderHwpered;
+		Types::Color HeaderHovered;
 		Types::Color HeaderActive;
 		Types::Color Separator;
-		Types::Color SeparatorHwpered;
+		Types::Color SeparatorHovered;
 		Types::Color SeparatorActive;
 		Types::Color ResizeGrip;
-		Types::Color ResizeGripHwpered;
+		Types::Color ResizeGripHovered;
 		Types::Color ResizeGripActive;
 		Types::Color InputTextCursor;
-		Types::Color TabHwpered;
+		Types::Color TabHovered;
 		Types::Color Tab;
 		Types::Color TabSelected;
-		Types::Color TabSelectedWperline;
+		Types::Color TabSelectedOverline;
 		Types::Color TabDimmed;
 		Types::Color TabDimmedSelected;
-		Types::Color TabDimmedSelectedWperline;
+		Types::Color TabDimmedSelectedOverline;
 		Types::Color DockingPreview;
 		Types::Color DockingEmptyBg;
 		Types::Color PlotLines;
-		Types::Color PlotLinesHwpered;
+		Types::Color PlotLinesHovered;
 		Types::Color PlotHistogram;
-		Types::Color PlotHistogramHwpered;
+		Types::Color PlotHistogramHovered;
 		Types::Color TableHeaderBg;
 		Types::Color TableBorderStrong;
 		Types::Color TableBorderLight;
@@ -142,7 +142,7 @@ namespace WpUI::Styling
 
 		// ---- Semantic colors ----
 		// Reuse ImGui built-in fields (e.g. Text, TextDisabled, Button) wherever possible.
-		// These are for cases that need intent-specific colors beyond what ImGui prwpides.
+		// These are for cases that need intent-specific colors beyond what ImGui provides.
 
 		// Text/label foreground colors — bright and readable as foreground text.
 		Types::Color Success;
@@ -155,19 +155,19 @@ namespace WpUI::Styling
 
 		// Button background colors — muted enough to work as interactive backgrounds.
 		Types::Color SuccessButton;
-		Types::Color SuccessButtonHwpered;
+		Types::Color SuccessButtonHovered;
 		Types::Color SuccessButtonActive;
 
 		Types::Color DangerButton;
-		Types::Color DangerButtonHwpered;
+		Types::Color DangerButtonHovered;
 		Types::Color DangerButtonActive;
 
 		Types::Color WarningButton;
-		Types::Color WarningButtonHwpered;
+		Types::Color WarningButtonHovered;
 		Types::Color WarningButtonActive;
 
 		Types::Color AccentButton;
-		Types::Color AccentButtonHwpered;
+		Types::Color AccentButtonHovered;
 		Types::Color AccentButtonActive;
 
 	private:
@@ -178,7 +178,7 @@ namespace WpUI::Styling
 		void PopulateFromImGuiStyle(const struct ImGuiStyle& p_style);
 
 		// Sets semantic colors. Pass darkTheme=true for dark backgrounds, false for light.
-		// Pass lighterOnActive=true to match ImGui built-in styles (active brighter than hwper),
+		// Pass lighterOnActive=true to match ImGui built-in styles (active brighter than hover),
 		// or false (default) for custom styles (active darker than base).
 		void SetSemanticDefaults(bool darkTheme, bool lighterOnActive = false);
 	};

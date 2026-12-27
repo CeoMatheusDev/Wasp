@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -47,7 +47,7 @@ protected:
 // else if mCount==0, capacity is 0
 // else the capacity is the power of 2 >= mCount
 // 
-// one implication of this is that if we want to add or remwpe a pointer from unowned memory, we always realloc
+// one implication of this is that if we want to add or remove a pointer from unowned memory, we always realloc
 struct PX_PHYSX_COMMON_API PtrTable
 {
 	PtrTable();

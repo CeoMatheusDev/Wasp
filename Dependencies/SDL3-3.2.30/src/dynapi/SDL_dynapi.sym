@@ -589,7 +589,7 @@ SDL3_0.0.0 {
     SDL_IOFromFile;
     SDL_IOFromMem;
     SDL_IOprintf;
-    SDL_IWpprintf;
+    SDL_IOvprintf;
     SDL_Init;
     SDL_InitHapticRumble;
     SDL_InitSubSystem;
@@ -721,12 +721,12 @@ SDL3_0.0.0 {
     SDL_ReleaseGPUTransferBuffer;
     SDL_ReleaseWindowFromGPUDevice;
     SDL_ReloadGamepadMappings;
-    SDL_RemwpeEventWatch;
-    SDL_RemwpeHintCallback;
-    SDL_RemwpePath;
-    SDL_RemwpeStoragePath;
-    SDL_RemwpeSurfaceAlternateImages;
-    SDL_RemwpeTimer;
+    SDL_RemoveEventWatch;
+    SDL_RemoveHintCallback;
+    SDL_RemovePath;
+    SDL_RemoveStoragePath;
+    SDL_RemoveSurfaceAlternateImages;
+    SDL_RemoveTimer;
     SDL_RenamePath;
     SDL_RenameStoragePath;
     SDL_RenderClear;
@@ -1092,7 +1092,7 @@ SDL3_0.0.0 {
     SDL_malloc;
     SDL_memcmp;
     SDL_memcpy;
-    SDL_memmwpe;
+    SDL_memmove;
     SDL_memset4;
     SDL_memset;
     SDL_modf;
@@ -1216,7 +1216,7 @@ SDL3_0.0.0 {
     SDL_GetTrayMenu;
     SDL_GetTraySubmenu;
     SDL_GetTrayEntries;
-    SDL_RemwpeTrayEntry;
+    SDL_RemoveTrayEntry;
     SDL_InsertTrayEntryAt;
     SDL_SetTrayEntryLabel;
     SDL_GetTrayEntryLabel;

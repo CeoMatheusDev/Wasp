@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2019 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -112,7 +112,7 @@ namespace SoLoud
 
 		HRESULT STDMETHODCALLTYPE OnDeviceStateChanged(LPCWSTR /*pwstrDeviceId*/, DWORD /*dwNewState*/) { return S_OK; }
 		HRESULT STDMETHODCALLTYPE OnDeviceAdded(LPCWSTR /*pwstrDeviceId*/) { return S_OK; }
-		HRESULT STDMETHODCALLTYPE OnDeviceRemwped(LPCWSTR /*pwstrDeviceId*/) { return S_OK; }
+		HRESULT STDMETHODCALLTYPE OnDeviceRemoved(LPCWSTR /*pwstrDeviceId*/) { return S_OK; }
 		HRESULT STDMETHODCALLTYPE OnPropertyValueChanged(LPCWSTR /*pwstrDeviceId*/, const PROPERTYKEY /*key*/) { return S_OK; }
 		HRESULT STDMETHODCALLTYPE OnDefaultDeviceChanged(EDataFlow flow, ERole /*role*/, LPCWSTR /*pwstrDefaultDeviceId*/)
 		{

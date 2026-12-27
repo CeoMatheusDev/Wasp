@@ -12,10 +12,10 @@
 #include "lstate.h"
 
 
-/* Increments 'L->top.p', checking for stack wperflows */
+/* Increments 'L->top.p', checking for stack overflows */
 #define api_incr_top(L)	{L->top.p++; \
 			 api_check(L, L->top.p <= L->ci->top.p, \
-					"stack wperflow");}
+					"stack overflow");}
 
 
 /*
@@ -35,10 +35,10 @@
 
 
 /*
-** To reduce the wperhead of returning from C functions, the presence of
+** To reduce the overhead of returning from C functions, the presence of
 ** to-be-closed variables in these functions is coded in the CallInfo's
 ** field 'nresults', in a way that functions with no to-be-closed variables
-** with zero, one, or "all" wanted results have no wperhead. Functions
+** with zero, one, or "all" wanted results have no overhead. Functions
 ** with other number of wanted results, as well as functions with
 ** variables to be closed, have an extra check.
 */

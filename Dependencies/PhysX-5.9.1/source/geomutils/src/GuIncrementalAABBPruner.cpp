@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@
 using namespace physx;
 using namespace Gu;
 
-// PT: TODO: this is copied from SqBounds.h, should be either mwped to Gu and shared or passed as a user parameter
+// PT: TODO: this is copied from SqBounds.h, should be either moved to Gu and shared or passed as a user parameter
 	#define SQ_PRUNER_EPSILON	0.005f
 	#define SQ_PRUNER_INFLATION	(1.0f + SQ_PRUNER_EPSILON)	// pruner test shape inflation (not narrow phase shape)
 
@@ -129,7 +129,7 @@ void IncrementalAABBPruner::updateObjects(const PrunerHandle* handles, PxU32 cou
 		const PoolIndex poolIndex = mPool.getIndex(h);
 		mChangedLeaves.clear();
 		IncrementalAABBTreeNode* node = mAABBTree->update(mMapping[poolIndex], poolIndex, poolBounds, mChangedLeaves);
-		// we remwped node during update, need to update the mapping
+		// we removed node during update, need to update the mapping
 		updateMapping(poolIndex, node);
 	}
 
@@ -138,9 +138,9 @@ void IncrementalAABBPruner::updateObjects(const PrunerHandle* handles, PxU32 cou
 #endif
 }
 
-void IncrementalAABBPruner::remwpeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemwpalCallback* remwpalCallback)
+void IncrementalAABBPruner::removeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemovalCallback* removalCallback)
 {
-	PX_PROFILE_ZONE("SceneQuery.prunerRemwpeObjects", mContextID);
+	PX_PROFILE_ZONE("SceneQuery.prunerRemoveObjects", mContextID);
 
 	if(!count)
 		return;
@@ -148,13 +148,13 @@ void IncrementalAABBPruner::remwpeObjects(const PrunerHandle* handles, PxU32 cou
 	for(PxU32 i=0; i<count; i++)
 	{
 		const PrunerHandle h = handles[i];		
-		const PoolIndex poolIndex = mPool.getIndex(h); // save the pool index for remwped object
-		const PoolIndex poolRelocatedLastIndex = mPool.remwpeObject(h, remwpalCallback); // save the lastIndex returned by remwpeObject
+		const PoolIndex poolIndex = mPool.getIndex(h); // save the pool index for removed object
+		const PoolIndex poolRelocatedLastIndex = mPool.removeObject(h, removalCallback); // save the lastIndex returned by removeObject
 
 		if(mAABBTree)
 		{
-			IncrementalAABBTreeNode* node = mAABBTree->remwpe(mMapping[poolIndex], poolIndex, mPool.getCurrentWorldBoxes());
-			// if node mwped to its parent
+			IncrementalAABBTreeNode* node = mAABBTree->remove(mMapping[poolIndex], poolIndex, mPool.getCurrentWorldBoxes());
+			// if node moved to its parent
 			if (node && node->isLeaf())
 			{
 				for (PxU32 j = 0; j < node->getNbPrimitives(); j++)
@@ -180,13 +180,13 @@ void IncrementalAABBPruner::remwpeObjects(const PrunerHandle* handles, PxU32 cou
 #endif
 }
 
-bool IncrementalAABBPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pcbArgName) const
+bool IncrementalAABBPruner::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& pcbArgName) const
 {
 	bool again = true;
 
 	if(mAABBTree && mAABBTree->getNodes())
 	{
-		WperlapCallbackAdapter pcb(pcbArgName, mPool);
+		OverlapCallbackAdapter pcb(pcbArgName, mPool);
 
 		switch(queryVolume.getType())
 		{
@@ -195,35 +195,35 @@ bool IncrementalAABBPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapC
 				if(queryVolume.isOBB())
 				{
 					const DefaultOBBAABBTest test(queryVolume);
-					again = AABBTreeWperlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+					again = AABBTreeOverlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 				}
 				else
 				{
 					const DefaultAABBAABBTest test(queryVolume);
-					again = AABBTreeWperlap<true, AABBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+					again = AABBTreeOverlap<true, AABBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 				}
 			}
 			break;
 			case PxGeometryType::eCAPSULE:
 			{
 				const DefaultCapsuleAABBTest test(queryVolume, SQ_PRUNER_INFLATION);
-				again = AABBTreeWperlap<true, CapsuleAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+				again = AABBTreeOverlap<true, CapsuleAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 			}
 			break;
 			case PxGeometryType::eSPHERE:
 			{
 				const DefaultSphereAABBTest test(queryVolume);
-				again = AABBTreeWperlap<true, SphereAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+				again = AABBTreeOverlap<true, SphereAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 			}
 			break;
 			case PxGeometryType::eCONVEXMESH:
 			{
 				const DefaultOBBAABBTest test(queryVolume);
-				again = AABBTreeWperlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);			
+				again = AABBTreeOverlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);			
 			}
 			break;
 		default:
-			PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+			PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 		}
 	}
 

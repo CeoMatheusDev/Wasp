@@ -12,7 +12,7 @@ inline void MyFunc(in float x, out float y, inout float z, in out float w)
     w *= 1;
 }
 
-PS_OUTPUT main(noperspective in float4 inpos : SV_Position, out int sampleMask : SV_Cwperage)
+PS_OUTPUT main(noperspective in float4 inpos : SV_Position, out int sampleMask : SV_Coverage)
 {
    PS_OUTPUT psout;
 

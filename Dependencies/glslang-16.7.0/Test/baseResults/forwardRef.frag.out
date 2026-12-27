@@ -5,17 +5,17 @@ Shader version: 110
 0:11    Function Parameters: 
 0:13    Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 4-component vector of float)
+0:13        move second child to first child ( temp 4-component vector of float)
 0:13          'color' ( temp 4-component vector of float)
 0:13          Construct vec4 ( temp 4-component vector of float)
 0:13            Function Call: foo(vf4; ( global float)
 0:13              'BaseColor' ( smooth in 4-component vector of float)
 0:15      Function Call: bar( ( global void)
 0:16      Sequence
-0:16        mwpe second child to first child ( temp float)
+0:16        move second child to first child ( temp float)
 0:16          'f' ( temp float)
 0:16          Function Call: unreachableReturn( ( global float)
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:18        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:18        vector-scale ( temp 4-component vector of float)
 0:18          'color' ( temp 4-component vector of float)
@@ -69,17 +69,17 @@ Shader version: 110
 0:11    Function Parameters: 
 0:13    Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 4-component vector of float)
+0:13        move second child to first child ( temp 4-component vector of float)
 0:13          'color' ( temp 4-component vector of float)
 0:13          Construct vec4 ( temp 4-component vector of float)
 0:13            Function Call: foo(vf4; ( global float)
 0:13              'BaseColor' ( smooth in 4-component vector of float)
 0:15      Function Call: bar( ( global void)
 0:16      Sequence
-0:16        mwpe second child to first child ( temp float)
+0:16        move second child to first child ( temp float)
 0:16          'f' ( temp float)
 0:16          Function Call: unreachableReturn( ( global float)
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:18        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:18        vector-scale ( temp 4-component vector of float)
 0:18          'color' ( temp 4-component vector of float)

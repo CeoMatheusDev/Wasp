@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -86,7 +86,7 @@ inline void PrefixString(aiString &string, const char *prefix, unsigned int len)
     }
 
     // Add the prefix
-    ::memmwpe(string.data + len, string.data, string.length + 1);
+    ::memmove(string.data + len, string.data, string.length + 1);
     ::memcpy(string.data, prefix, len);
 
     // And update the string's length
@@ -412,7 +412,7 @@ void SceneCombiner::MergeScenes(aiScene **_dest, aiScene *master, std::vector<At
                             // Check whether this texture is an embedded texture.
                             // In this case the property looks like this: *<n>,
                             // where n is the index of the texture.
-                            // Copy here because we wperwrite the string data in-place and the buffer inside of aiString
+                            // Copy here because we overwrite the string data in-place and the buffer inside of aiString
                             // will be a lie if we just reinterpret from prop->mData. The size of mData is not guaranteed to be
                             // AI_MAXLEN in size.
                             aiString s(*(aiString *)prop->mData);
@@ -905,7 +905,7 @@ void SceneCombiner::MergeMeshes(aiMesh **_out, unsigned int /*flags*/,
         }
     }
 
-    // bones - as this is quite lengthy, I mwped the code to a separate function
+    // bones - as this is quite lengthy, I moved the code to a separate function
     if (out->mNumBones)
         MergeBones(out, begin, end);
 

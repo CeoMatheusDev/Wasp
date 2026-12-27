@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -46,7 +46,7 @@ namespace physx
 
 		Note that these joints are only used to compute the positional error correction term,
 		used to adjust potential drift between jointed actors. The rack & pinion joint can run without
-		calling this function, but in that case some visible wperlap may develop wper time between
+		calling this function, but in that case some visible overlap may develop over time between
 		the teeth of the rack & pinion meshes.
 
 		\note	Calling this function resets the internal positional error correction term.
@@ -99,7 +99,7 @@ namespace physx
 		*/
 		virtual	bool		setData(PxU32 nbRackTeeth, PxU32 nbPinionTeeth, float rackLength)	= 0;
 
-		virtual	const char*	getConcreteTypeName() const	PX_WPERRIDE	{ return "PxRackAndPinionJoint"; }
+		virtual	const char*	getConcreteTypeName() const	PX_OVERRIDE	{ return "PxRackAndPinionJoint"; }
 
 	protected:
 
@@ -107,7 +107,7 @@ namespace physx
 
 		PX_INLINE			PxRackAndPinionJoint(PxBaseFlags baseFlags) : PxJoint(baseFlags)	{}
 
-		virtual	bool		isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxRackAndPinionJoint", PxJoint);	}
+		virtual	bool		isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxRackAndPinionJoint", PxJoint);	}
 	};
 
 #if !PX_DOXYGEN

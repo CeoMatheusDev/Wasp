@@ -52,14 +52,14 @@
    * `ftcsbits.h', which both extend FTC_GCache with additional
    * optimizations.
    *
-   * A typical FTC_GCache implementation must prwpide at least the
+   * A typical FTC_GCache implementation must provide at least the
    * following:
    *
    * - FTC_GNode sub-class, e.g. MyNode, with relevant methods:
    *     my_node_new            (must call FTC_GNode_Init)
    *     my_node_free           (must call FTC_GNode_Done)
    *     my_node_compare        (must call ftc_gnode_compare)
-   *     my_node_remwpe_faceid  (must call ftc_gnode_unselect in case
+   *     my_node_remove_faceid  (must call ftc_gnode_unselect in case
    *                             of match)
    *
    * - FTC_Family sub-class, e.g. MyFamily, with relevant methods:
@@ -92,7 +92,7 @@
    *
    * Important: The functions defined in this file are only used to
    *            implement an abstract glyph cache class.  You need to
-   *            prwpide additional logic to implement a complete cache.
+   *            provide additional logic to implement a complete cache.
    *
    */
 
@@ -168,7 +168,7 @@ FT_BEGIN_HEADER
   /**************************************************************************
    *
    * These functions are exported so that they can be called from
-   * user-prwpided cache classes; otherwise, they are really part of the
+   * user-provided cache classes; otherwise, they are really part of the
    * cache sub-system internals.
    */
 
@@ -179,7 +179,7 @@ FT_BEGIN_HEADER
                   FTC_Family  family );
 
   /* call this function to clear a node's family -- this is necessary */
-  /* to implement the `node_remwpe_faceid' cache method correctly     */
+  /* to implement the `node_remove_faceid' cache method correctly     */
   FT_LOCAL( void )
   FTC_GNode_UnselectFamily( FTC_GNode  gnode,
                             FTC_Cache  cache );
@@ -256,7 +256,7 @@ FT_BEGIN_HEADER
 
 
 #define FTC_FAMILY_FREE( family, cache )                      \
-          FTC_MruList_Remwpe( &FTC_GCACHE((cache))->families, \
+          FTC_MruList_Remove( &FTC_GCACHE((cache))->families, \
                               (FTC_MruNode)(family) )
 
 

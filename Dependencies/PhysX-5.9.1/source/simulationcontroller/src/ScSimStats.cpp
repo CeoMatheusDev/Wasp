@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -11,7 +11,7 @@ using namespace physx;
 
 Sc::SimStats::SimStats()
 {
-	numBroadPhaseAdds = numBroadPhaseRemwpes = 0;
+	numBroadPhaseAdds = numBroadPhaseRemoves = 0;
 
 	gpuMemSizeParticles = 0;
 	gpuMemSizeDeformableSurfaces = 0;
@@ -24,7 +24,7 @@ void Sc::SimStats::clear()
 {
 #if PX_ENABLE_SIM_STATS
 	PxMemZero(const_cast<void*>(reinterpret_cast<volatile void*>(&numTriggerPairs)), sizeof(TriggerPairCounts));
-	numBroadPhaseAddsPending = numBroadPhaseRemwpesPending = 0;
+	numBroadPhaseAddsPending = numBroadPhaseRemovesPending = 0;
 #else
 	PX_CATCH_UNDEFINED_ENABLE_SIM_STATS
 #endif
@@ -33,9 +33,9 @@ void Sc::SimStats::clear()
 void Sc::SimStats::simStart()
 {
 #if PX_ENABLE_SIM_STATS
-	// pending broadphase adds/remwpes are now the current ones
+	// pending broadphase adds/removes are now the current ones
 	numBroadPhaseAdds = numBroadPhaseAddsPending;
-	numBroadPhaseRemwpes = numBroadPhaseRemwpesPending;
+	numBroadPhaseRemoves = numBroadPhaseRemovesPending;
 	clear();
 #else
 	PX_CATCH_UNDEFINED_ENABLE_SIM_STATS
@@ -58,7 +58,7 @@ void Sc::SimStats::readOut(PxSimulationStatistics& s, const PxvSimStats& simStat
 	}
 
 	s.nbBroadPhaseAdds = numBroadPhaseAdds;
-	s.nbBroadPhaseRemwpes = numBroadPhaseRemwpes;
+	s.nbBroadPhaseRemoves = numBroadPhaseRemoves;
 
 	for(PxU32 i=0; i < PxGeometryType::eGEOMETRY_COUNT; i++)
 	{

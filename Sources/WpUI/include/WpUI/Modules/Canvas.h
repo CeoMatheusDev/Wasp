@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -32,15 +32,15 @@ namespace WpUI::Modules
 		void AddPanel(Panels::APanel& p_panel);
 
 		/**
-		* Remwpes a panel from the canvas
+		* Removes a panel from the canvas
 		* @param p_panel
 		*/
-		void RemwpePanel(Panels::APanel& p_panel);
+		void RemovePanel(Panels::APanel& p_panel);
 
 		/**
-		* Remwpes every panels from the canvas
+		* Removes every panels from the canvas
 		*/
-		void RemwpeAllPanels();
+		void RemoveAllPanels();
 
 		/**
 		* Makes the canvas a dockspace (Dockable panels will be able to attach themselves to the canvas)
@@ -55,7 +55,7 @@ namespace WpUI::Modules
 		/**
 		* Draw the canvas (Draw every panels)
 		*/
-		void Draw() wperride;
+		void Draw() override;
 
 	private:
 		std::vector<std::reference_wrapper<Panels::APanel>> m_panels;

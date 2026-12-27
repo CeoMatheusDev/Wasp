@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,7 +37,7 @@ class HeightFieldTraceSegmentSweepHelper
 	PX_NOCOPY(HeightFieldTraceSegmentSweepHelper)
 public:
 	HeightFieldTraceSegmentSweepHelper(const HeightFieldTraceUtil& hfUtil, const PxVec3& aabbExtentHfLocalSpace)
-		: mHfUtil(hfUtil), mWperlapObjectExtent(aabbExtentHfLocalSpace)
+		: mHfUtil(hfUtil), mOverlapObjectExtent(aabbExtentHfLocalSpace)
 	{
 		mHfUtil.computeLocalBounds(mLocalBounds);
 		// extend the bounds
@@ -48,12 +48,12 @@ public:
 	template<class T>
 	PX_INLINE void traceSegment(const PxVec3& aP0, const PxVec3& rayDirNorm, const float rayLength, T* aCallback) const
 	{
-		mHfUtil.traceSegment<T, false, true>(aP0, rayDirNorm, rayLength, aCallback, mLocalBounds, false, &mWperlapObjectExtent);
+		mHfUtil.traceSegment<T, false, true>(aP0, rayDirNorm, rayLength, aCallback, mLocalBounds, false, &mOverlapObjectExtent);
 	}
 
 private:
 	const HeightFieldTraceUtil&	mHfUtil;
-	const PxVec3&				mWperlapObjectExtent;
+	const PxVec3&				mOverlapObjectExtent;
 	PxBounds3					mLocalBounds;
 };
 
@@ -68,7 +68,7 @@ public:
 		mHfUtil			(hfUtil),
 		mHitFlags		(hitFlags),
 		mStatus			(false),
-		mInitialWperlap	(false),
+		mInitialOverlap	(false),
 		mIsDoubleSided	((hfUtil.getHeightFieldGeometry().heightFieldFlags & PxMeshGeometryFlag::eDOUBLE_SIDED) || (hitFlags & PxHitFlag::eMESH_BOTH_SIDES)),
 		mIsAnyHit		(hitFlags & PxHitFlag::eANY_HIT)
 	{
@@ -88,7 +88,7 @@ public:
 	const HeightFieldUtil&	mHfUtil;
 	const PxHitFlags		mHitFlags;
 	bool					mStatus;
-	bool					mInitialWperlap;
+	bool					mInitialOverlap;
 	const bool				mIsDoubleSided;
 	const bool				mIsAnyHit;
 };
@@ -112,7 +112,7 @@ public:
 		mSweepHit.faceIndex = 0xFFFFffff;
 	}
 
-	virtual bool onEvent(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool onEvent(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		PX_ALIGN_PREFIX(16) PxU8 tribuf[HF_SWEEP_REPORT_BUFFER_SIZE*sizeof(PxTriangle)] PX_ALIGN_SUFFIX(16);
 		PxTriangle* tmpT = reinterpret_cast<PxTriangle*>(tribuf);
@@ -138,7 +138,7 @@ public:
 			mStatus = true;
 			if(h.distance == 0.0f)
 			{
-				mInitialWperlap = true;
+				mInitialOverlap = true;
 				return AbortTraversal;
 			}
 
@@ -153,9 +153,9 @@ public:
 		if(!mStatus)
 			return false;
 
-		if(mInitialWperlap)
+		if(mInitialOverlap)
 		{
-			// PT: TODO: consider using 'setInitialWperlapResults' here
+			// PT: TODO: consider using 'setInitialOverlapResults' here
 			sweepHit.flags = PxHitFlag::eNORMAL | PxHitFlag::eFACE_INDEX;
 
 			if(mHitFlags & PxHitFlag::eMTD)
@@ -274,7 +274,7 @@ public:
 		mConvexHull.initialize(&hull, V3Zero(), vScale, vQuat, convexScale.isIdentity());
 	}
 
-	virtual bool onEvent(PxU32 nbEntities, const PxU32* entities) PX_WPERRIDE
+	virtual bool onEvent(PxU32 nbEntities, const PxU32* entities) PX_OVERRIDE
 	{
 		const PxTransform idt(PxIdentity);
 		for(PxU32 i=0; i<nbEntities; i++)
@@ -285,7 +285,7 @@ public:
 			// use mSweepHit.distance as max sweep distance so far, mSweepHit.distance will be clipped by this function
 			if(sweepConvexVsTriangle(	tri.verts[0], tri.verts[1], tri.verts[2], mConvexHull, mMeshToConvex, mConvexPoseV,
 										mConvexSpaceDir, mUnitDir, mMeshSpaceUnitDir, mDistance, mSweepHit.distance, mSweepHit, mIsDoubleSided,
-										mInflation, mInitialWperlap, entities[i]))
+										mInflation, mInitialOverlap, entities[i]))
 			{
 				mStatus = true;
 				if(mIsAnyHit || mSweepHit.distance == 0.0f)
@@ -303,7 +303,7 @@ public:
 		if(!mStatus)
 			return false;
 
-		if(mInitialWperlap)
+		if(mInitialOverlap)
 		{
 			if(mHitFlags & PxHitFlag::eMTD)
 			{
@@ -323,7 +323,7 @@ public:
 			}
 			else
 			{
-				setInitialWperlapResults(sweepHit, unitDir, mSweepHit.faceIndex);	// hit index must be set to closest for IO
+				setInitialOverlapResults(sweepHit, unitDir, mSweepHit.faceIndex);	// hit index must be set to closest for IO
 			}
 		}
 		else
@@ -406,7 +406,7 @@ public:
 		mSweepHit.faceIndex = 0xFFFFffff;
 	}
 
-	virtual bool onEvent(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool onEvent(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		const FloatV zero = FZero();
 		const Vec3V zeroV = V3Zero();
@@ -439,7 +439,7 @@ public:
 
 			const TriangleV triangle(triV0, triV1, triV2);
 
-			////mwpe triangle to box space
+			////move triangle to box space
 			//const Vec3V localV0 = Vec3V_From_PxVec3(WorldToBox.transform(currentTriangle.verts[0]));
 			//const Vec3V localV1 = Vec3V_From_PxVec3(WorldToBox.transform(currentTriangle.verts[1]));
 			//const Vec3V localV2 = Vec3V_From_PxVec3(WorldToBox.transform(currentTriangle.verts[2]));
@@ -470,7 +470,7 @@ public:
 				{
 					mSweepHit.distance = 0.0f;
 					mSweepHit.faceIndex	= triangleIndex;
-					mInitialWperlap = true;
+					mInitialOverlap = true;
 					return AbortTraversal;
 				}
 			}
@@ -486,9 +486,9 @@ public:
 		if(!mStatus)
 			return false;
 
-		if(mInitialWperlap)
+		if(mInitialOverlap)
 		{
-			// PT: TODO: consider using 'setInitialWperlapResults' here
+			// PT: TODO: consider using 'setInitialOverlapResults' here
 
 			sweepHit.flags = PxHitFlag::eNORMAL | PxHitFlag::eFACE_INDEX;
 
@@ -548,7 +548,7 @@ bool sweepBox_HeightFieldGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 
 	const PxVec3 boxAABBExtent = box.computeAABBExtent() + PxVec3(inflation);
 
-	// Mwpe to AABB space
+	// Move to AABB space
 	PX_ALIGN_PREFIX(16) PxTransform WorldToBox PX_ALIGN_SUFFIX(16);
 	WorldToBox = boxPose_.getInverse();
 

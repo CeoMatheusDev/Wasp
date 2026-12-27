@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -48,8 +48,8 @@ public:
 		*/
 		SphereSupport(const PxSphereGeometry& geom);
 
-		virtual PxReal getMargin() const PX_WPERRIDE PX_FINAL;
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE PX_FINAL;
+		virtual PxReal getMargin() const PX_OVERRIDE PX_FINAL;
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE PX_FINAL;
 	};
 
 	/**
@@ -72,8 +72,8 @@ public:
 		*/
 		CapsuleSupport(const PxCapsuleGeometry& geom);
 
-		virtual PxReal getMargin() const PX_WPERRIDE PX_FINAL;
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE PX_FINAL;
+		virtual PxReal getMargin() const PX_OVERRIDE PX_FINAL;
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE PX_FINAL;
 	};
 
 	/**
@@ -97,8 +97,8 @@ public:
 		*/
 		BoxSupport(const PxBoxGeometry& box, PxReal margin = 0);
 
-		virtual PxReal getMargin() const PX_WPERRIDE PX_FINAL;
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE PX_FINAL;
+		virtual PxReal getMargin() const PX_OVERRIDE PX_FINAL;
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE PX_FINAL;
 	};
 
 	/**
@@ -117,8 +117,8 @@ public:
 		*/
 		ConvexCoreSupport(const PxConvexCoreGeometry& geom, PxReal margin = 0);
 
-		virtual PxReal getMargin() const PX_WPERRIDE PX_FINAL;
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE PX_FINAL;
+		virtual PxReal getMargin() const PX_OVERRIDE PX_FINAL;
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE PX_FINAL;
 	};
 
 	/**
@@ -144,8 +144,8 @@ public:
 		*/
 		ConvexMeshSupport(const PxConvexMeshGeometry& convexMesh, PxReal margin = 0);
 
-		virtual PxReal getMargin() const PX_WPERRIDE PX_FINAL;
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE PX_FINAL;
+		virtual PxReal getMargin() const PX_OVERRIDE PX_FINAL;
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE PX_FINAL;
 	};
 
 	/**
@@ -171,8 +171,8 @@ public:
 		*/
 		bool isValid() const;
 
-		virtual PxReal getMargin() const PX_WPERRIDE PX_FINAL;
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE PX_FINAL;
+		virtual PxReal getMargin() const PX_OVERRIDE PX_FINAL;
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE PX_FINAL;
 
 	private:
 		PxGeometryType::Enum mType;

@@ -15,7 +15,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Ian Elliot <ian@lunarg.com>
@@ -181,7 +181,7 @@ char* loader_platform_executable_path(const struct loader_instance* inst, bool* 
 #endif
 
 // When loading the library, we use RTLD_LAZY so that not all symbols have to be
-// resolved at this time (which imprwpes performance). Note that if not all symbols
+// resolved at this time (which improves performance). Note that if not all symbols
 // can be resolved, this could cause crashes later. Use the LD_BIND_NOW environment
 // variable to force all symbols to be resolved here.
 #define LOADER_DLOPEN_MODE (RTLD_LAZY | RTLD_LOCAL)
@@ -495,7 +495,7 @@ wchar_t* loader_wcsncpy(wchar_t* dest, size_t dest_sz, const wchar_t* src, size_
 
 #warning The "vk_loader_platform.h" file must be modified for this OS.
 
-// NOTE: In order to support another OS, an #elif needs to be added (abwpe the
+// NOTE: In order to support another OS, an #elif needs to be added (above the
 // "#else // defined(_WIN32)") for that OS, and OS-specific versions of the
 // contents of this file must be created.
 

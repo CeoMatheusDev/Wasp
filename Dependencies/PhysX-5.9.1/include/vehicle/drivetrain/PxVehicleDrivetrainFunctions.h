@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -89,7 +89,7 @@ void PxVehicleDirectDriveUpdate
 \param[in] gearboxState describes the current and target gear.
 \param[in] dt is the time that has lapsed since the last call to PxVehicleAutoBoxUpdate.
 \param[in,out] targetGearCommand specifies the desired target gear for the gearbox. If set to
-               PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR, the value will get wperwritten
+               PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR, the value will get overwritten
 			   with a target gear chosen by the autobox.
 \param[out] autoboxState specifies the time that has lapsed since the last automated gear change and contains a record of 
 any ongoing automated gear change.
@@ -172,7 +172,7 @@ void PxVehicleEngineDriveActuationStateUpdate
  PxVehicleArrayData<PxVehicleWheelActuationState>& actuationStates);
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute the fraction of available torque to be delivered to each wheel and gather a list of all 
 wheels connected to the differential.

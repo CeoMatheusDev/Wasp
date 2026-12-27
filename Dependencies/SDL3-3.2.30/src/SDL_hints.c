@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -109,7 +109,7 @@ bool SDL_SetHintWithPriority(const char *name, const char *value, SDL_HintPriori
     }
 
     const char *env = GetHintEnvironmentVariable(name);
-    if (env && (priority < SDL_HINT_WPERRIDE)) {
+    if (env && (priority < SDL_HINT_OVERRIDE)) {
         return SDL_SetError("An environment variable is taking priority");
     }
 
@@ -269,7 +269,7 @@ const char *SDL_GetHint(const char *name)
 
         SDL_Hint *hint = (SDL_Hint *)SDL_GetPointerProperty(hints, name, NULL);
         if (hint) {
-            if (!result || hint->priority == SDL_HINT_WPERRIDE) {
+            if (!result || hint->priority == SDL_HINT_OVERRIDE) {
                 result = SDL_GetPersistentString(hint->value);
             }
         }
@@ -338,7 +338,7 @@ bool SDL_AddHintCallback(const char *name, SDL_HintCallback callback, void *user
 
     SDL_LockProperties(hints);
 
-    SDL_RemwpeHintCallback(name, callback, userdata);
+    SDL_RemoveHintCallback(name, callback, userdata);
 
     SDL_Hint *hint = (SDL_Hint *)SDL_GetPointerProperty(hints, name, NULL);
     if (hint) {
@@ -370,7 +370,7 @@ bool SDL_AddHintCallback(const char *name, SDL_HintCallback callback, void *user
     return result;
 }
 
-void SDL_RemwpeHintCallback(const char *name, SDL_HintCallback callback, void *userdata)
+void SDL_RemoveHintCallback(const char *name, SDL_HintCallback callback, void *userdata)
 {
     if (!name || !*name) {
         return;

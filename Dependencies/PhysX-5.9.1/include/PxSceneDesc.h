@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,7 +57,7 @@ struct PX_DEPRECATED PxFrictionType
 
 #PxSolverType::ePGS selects the iterative sequential impulse solver. This is the same kind of solver used in PhysX 3.4 and earlier releases.
 
-#PxSolverType::eTGS selects a non linear iterative solver. This kind of solver can lead to imprwped convergence and handle large mass ratios, long chains and jointed systems better. It is slightly more expensive than the default solver and can introduce more energy to correct joint and contact errors.
+#PxSolverType::eTGS selects a non linear iterative solver. This kind of solver can lead to improved convergence and handle large mass ratios, long chains and jointed systems better. It is slightly more expensive than the default solver and can introduce more energy to correct joint and contact errors.
 */
 struct PxSolverType
 {
@@ -96,7 +96,7 @@ struct PxSceneFlag
 
 		PxPairFlag::eDETECT_CCD_CONTACT requires this flag to be specified.
 
-		\note For this feature to be effective for bodies that can mwpe at a significant velocity, the user should raise the flag PxRigidBodyFlag::eENABLE_CCD for them.
+		\note For this feature to be effective for bodies that can move at a significant velocity, the user should raise the flag PxRigidBodyFlag::eENABLE_CCD for them.
 		\note This flag is not mutable, and must be set in PxSceneDesc at scene creation.
 
 		<b>Default:</b> False
@@ -106,18 +106,18 @@ struct PxSceneFlag
 		eENABLE_CCD	= (1<<1),
 
 		/**
-		\brief Enables a simplified swept integration strategy, which sacrifices some accuracy for imprwped performance.
+		\brief Enables a simplified swept integration strategy, which sacrifices some accuracy for improved performance.
 
 		This simplified swept integration approach makes certain assumptions about the motion of objects that are not made when using a full swept integration. 
-		These assumptions usually hold but there are cases where they could result in incorrect behavior between a set of fast-mwping rigid bodies. A key issue is that
-		fast-mwping dynamic objects may tunnel through each-other after a rebound. This will not happen if this mode is disabled. However, this approach will be potentially 
-		faster than a full swept integration because it will perform significantly fewer sweeps in non-trivial scenes involving many fast-mwping objects. This approach 
+		These assumptions usually hold but there are cases where they could result in incorrect behavior between a set of fast-moving rigid bodies. A key issue is that
+		fast-moving dynamic objects may tunnel through each-other after a rebound. This will not happen if this mode is disabled. However, this approach will be potentially 
+		faster than a full swept integration because it will perform significantly fewer sweeps in non-trivial scenes involving many fast-moving objects. This approach 
 		should successfully resist objects passing through the static environment.
 
 		PxPairFlag::eDETECT_CCD_CONTACT requires this flag to be specified.
 
 		\note This scene flag requires eENABLE_CCD to be enabled as well. If it is not, this scene flag will do nothing.
-		\note For this feature to be effective for bodies that can mwpe at a significant velocity, the user should raise the flag PxRigidBodyFlag::eENABLE_CCD for them.
+		\note For this feature to be effective for bodies that can move at a significant velocity, the user should raise the flag PxRigidBodyFlag::eENABLE_CCD for them.
 		\note This flag is not mutable, and must be set in PxSceneDesc at scene creation.
 
 		<b>Default:</b> False
@@ -148,7 +148,7 @@ struct PxSceneFlag
 		/**
 		\brief Disable contact cache.
 		
-		Contact caches are used internally to prwpide faster contact generation. You can disable all contact caches
+		Contact caches are used internally to provide faster contact generation. You can disable all contact caches
 		if memory usage for this feature becomes too high.
 
 		\note This flag is not mutable, and must be set in PxSceneDesc at scene creation.
@@ -177,7 +177,7 @@ struct PxSceneFlag
 		/**
 		\brief Enables additional stabilization pass in solver
 
-		When set to true, this enables additional stabilization processing to imprwpe that stability of complex interactions between large numbers of bodies.
+		When set to true, this enables additional stabilization processing to improve that stability of complex interactions between large numbers of bodies.
 
 		Note that this flag is not mutable and must be set in PxSceneDesc at scene creation. Also, this is an experimental feature which does result in some loss of momentum.
 		*/
@@ -209,22 +209,22 @@ struct PxSceneFlag
 
 		/*\brief Enables the GPU dynamics pipeline
 
-		When set to true, a CUDA ARCH 3.0 or abwpe-enabled NVIDIA GPU is present and the CUDA context manager has been configured, this will run the GPU dynamics pipelin instead of the CPU dynamics pipeline.
+		When set to true, a CUDA ARCH 3.0 or above-enabled NVIDIA GPU is present and the CUDA context manager has been configured, this will run the GPU dynamics pipelin instead of the CPU dynamics pipeline.
 
 		Note that this flag is not mutable and must be set in PxSceneDesc at scene creation.
 		*/
 		eENABLE_GPU_DYNAMICS = (1 << 13),
 
 		/**
-		\brief Prwpides imprwped determinism at the expense of performance. 
+		\brief Provides improved determinism at the expense of performance. 
 
-		By default, PhysX prwpides limited determinism guarantees. Specifically, PhysX guarantees that the exact scene (same actors created in the same order) and simulated using the same 
-		time-stepping scheme should prwpide the exact same behaviour.
+		By default, PhysX provides limited determinism guarantees. Specifically, PhysX guarantees that the exact scene (same actors created in the same order) and simulated using the same 
+		time-stepping scheme should provide the exact same behaviour.
 
 		However, if additional actors are added to the simulation, this can affect the behaviour of the existing actors in the simulation, even if the set of new actors do not interact with 
 		the existing actors.
 
-		This flag prwpides an additional level of determinism that guarantees that the simulation will not change if additional actors are added to the simulation, prwpided those actors do not interfere
+		This flag provides an additional level of determinism that guarantees that the simulation will not change if additional actors are added to the simulation, provided those actors do not interfere
 		with the existing actors in the scene. Determinism is only guaranteed if the actors are inserted in a consistent order each run in a newly-created scene and simulated using a consistent time-stepping
 		scheme.
 
@@ -244,7 +244,7 @@ struct PxSceneFlag
 		By default, PhysX processes friction only in the final 3 position iterations, and all velocity
 		iterations. This flag enables friction processing in all position and velocity iterations.
 
-		The default behaviour prwpides a good trade-off between performance and stability and is aimed
+		The default behaviour provides a good trade-off between performance and stability and is aimed
 		primarily at game development.
 
 		When simulating more complex frictional behaviour, such as grasping of complex geometries with
@@ -259,7 +259,7 @@ struct PxSceneFlag
 
 		By default, external forces such as gravity are applied just once at the beginning of each simulate() call. With this
 		flag enabled the same forces are applied in each sub time step (position iteration) of the TGS solver, leading to greater stability and better solver convergence.
-		One consequence is that a body in freefall will mwpe a shorter distance wper the entire simulation step if the flag is raised.
+		One consequence is that a body in freefall will move a shorter distance over the entire simulation step if the flag is raised.
 
 		Note that raising this flag makes the distance traveled under freefall dependent on the number of solver iterations.
 		Since solver iterations are determined per-island, bodies assigned to an island with fewer solver iterations will travel a larger distance than bodies assigned to an island with more iterations.
@@ -389,7 +389,7 @@ public:
 	PxU32		maxNbAggregates;			//!< Expected maximum number of aggregates
 	PxU32		maxNbConstraints;			//!< Expected maximum number of constraint shaders
 	PxU32		maxNbRegions;				//!< Expected maximum number of broad-phase regions
-	PxU32		maxNbBroadPhaseWperlaps;	//!< Expected maximum number of broad-phase wperlaps
+	PxU32		maxNbBroadPhaseOverlaps;	//!< Expected maximum number of broad-phase overlaps
 
 	/**
 	\brief constructor sets to default 
@@ -416,7 +416,7 @@ PX_INLINE PxSceneLimits::PxSceneLimits() :	//constructor sets to default
 	maxNbAggregates			(0),
 	maxNbConstraints		(0),
 	maxNbRegions			(0),
-	maxNbBroadPhaseWperlaps	(0)
+	maxNbBroadPhaseOverlaps	(0)
 {
 }
 
@@ -602,7 +602,7 @@ public:
 	/**
 	\brief Shared global filter data which will get passed into the filter shader.
 
-	\note The prwpided data will get copied to internal buffers and this copy will be used for filtering calls.
+	\note The provided data will get copied to internal buffers and this copy will be used for filtering calls.
 
 	<b>Default:</b> NULL
 
@@ -792,7 +792,7 @@ public:
 	\brief Defines the number of actors required to spawn a separate rigid body solver island task chain.
 
 	This parameter defines the minimum number of actors required to spawn a separate rigid body solver task chain. Setting a low value 
-	will potentially cause more task chains to be generated. This may result in the wperhead of spawning tasks can become a limiting performance factor. 
+	will potentially cause more task chains to be generated. This may result in the overhead of spawning tasks can become a limiting performance factor. 
 	Setting a high value will potentially cause fewer islands to be generated. This may reduce thread scaling (fewer task chains spawned) and may 
 	detrimentally affect performance if some bodies in the scene have large solver iteration counts because all constraints in a given island are solved by the 
 	maximum number of solver iterations requested by any body in the island.
@@ -809,7 +809,7 @@ public:
 	\brief Defines the number of articulations required to spawn a separate rigid body solver island task chain.
 
 	This parameter defines the minimum number of articulations required to spawn a separate rigid body solver task chain. Setting a low value
-	will potentially cause more task chains to be generated. This may result in the wperhead of spawning tasks can become a limiting performance factor.
+	will potentially cause more task chains to be generated. This may result in the overhead of spawning tasks can become a limiting performance factor.
 	Setting a high value will potentially cause fewer islands to be generated. This may reduce thread scaling (fewer task chains spawned) and may
 	detrimentally affect performance if some bodies in the scene have large solver iteration counts because all constraints in a given island are solved by the
 	maximum number of solver iterations requested by any body in the island.
@@ -865,7 +865,7 @@ public:
 	to correct these errors. This bias is proportional to 1/dt, meaning that the bias becomes increasingly 
 	strong as the time-step passed to PxScene::simulate(...) becomes smaller. This coefficient allows the
 	application to restrict how large the bias coefficient is, to reduce how violent error corrections are.
-	This can imprwpe simulation quality in cases where either variable time-steps or extremely small time-steps
+	This can improve simulation quality in cases where either variable time-steps or extremely small time-steps
 	are used.
 	
 	<b>Default:</b> PX_MAX_F32
@@ -987,7 +987,7 @@ public:
 	/**
 	\brief Defines the size of a contact pool slab.
 	Contact pairs and associated data are allocated using a pool allocator. Increasing the slab size can trade
-	off some performance spikes when a large number of new contacts are found for an increase in wperall memory 
+	off some performance spikes when a large number of new contacts are found for an increase in overall memory 
 	usage.
 	
 	<b>Range:</b>(1, PX_MAX_U32)<br>
@@ -999,7 +999,7 @@ public:
 	\brief The scene query sub-system for the scene.
 
 	If left to NULL, PxScene will use its usual internal sub-system. If non-NULL, all SQ-related calls
-	will be re-routed to the user-prwpided implementation. An external SQ implementation is available
+	will be re-routed to the user-provided implementation. An external SQ implementation is available
 	in the Extensions library (see PxCreateExternalSceneQuerySystem). This can also be fully re-implemented by users if needed.
 
 	\see PxSceneQuerySystem

@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -115,7 +115,7 @@ void TIntermediate::mergeUniformObjects(TInfoSink& infoSink, TIntermediate& unit
     TIntermSequence unitLinkerObjects = unit.findLinkerObjects()->getSequence();
 
     // filter unitLinkerObjects to only contain uniforms
-    auto end = std::remwpe_if(unitLinkerObjects.begin(), unitLinkerObjects.end(),
+    auto end = std::remove_if(unitLinkerObjects.begin(), unitLinkerObjects.end(),
         [](TIntermNode* node) {return node->getAsSymbolNode()->getQualifier().storage != EvqUniform &&
                                       node->getAsSymbolNode()->getQualifier().storage != EvqBuffer; });
     unitLinkerObjects.resize(end - unitLinkerObjects.begin());
@@ -163,7 +163,7 @@ void TIntermediate::mergeImplicitArraySizes(TInfoSink&, TIntermediate& unit) {
     TIntermSequence unitLinkerObjects = unit.findLinkerObjects()->getSequence();
 
     // filter unitLinkerObjects to only contain uniforms
-    auto end = std::remwpe_if(unitLinkerObjects.begin(), unitLinkerObjects.end(),
+    auto end = std::remove_if(unitLinkerObjects.begin(), unitLinkerObjects.end(),
         [](TIntermNode* node) {return node->getAsSymbolNode()->getQualifier().storage != EvqUniform &&
                                       node->getAsSymbolNode()->getQualifier().storage != EvqBuffer; });
     unitLinkerObjects.resize(end - unitLinkerObjects.begin());
@@ -195,12 +195,12 @@ void TIntermediate::checkStageIO(TInfoSink& infoSink, TIntermediate& unit, EShMe
     TIntermSequence unitLinkerObjects = unit.findLinkerObjects()->getSequence();
 
     // filter linkerObjects to only contain out variables
-    auto end = std::remwpe_if(linkerObjects.begin(), linkerObjects.end(),
+    auto end = std::remove_if(linkerObjects.begin(), linkerObjects.end(),
         [](TIntermNode* node) {return node->getAsSymbolNode()->getQualifier().storage != EvqVaryingOut; });
     linkerObjects.resize(end - linkerObjects.begin());
 
     // filter unitLinkerObjects to only contain in variables
-    auto unitEnd = std::remwpe_if(unitLinkerObjects.begin(), unitLinkerObjects.end(),
+    auto unitEnd = std::remove_if(unitLinkerObjects.begin(), unitLinkerObjects.end(),
         [](TIntermNode* node) {return node->getAsSymbolNode()->getQualifier().storage != EvqVaryingIn; });
     unitLinkerObjects.resize(unitEnd - unitLinkerObjects.begin());
 
@@ -298,8 +298,8 @@ void TIntermediate::checkStageIO(TInfoSink& infoSink, TIntermediate& unit, EShMe
         }
     }
 
-    // remwpe unitStage inputs with matching outputs in the current stage
-    auto liveEnd = std::remwpe_if(
+    // remove unitStage inputs with matching outputs in the current stage
+    auto liveEnd = std::remove_if(
         unitLiveInputs.begin(), unitLiveInputs.end(), [this, &allOutputs, &outputLocations](TIntermNode* input) {
             // ignore built-ins
             if (input->getAsSymbolNode()->getAccessName().compare(0, 3, "gl_") == 0)
@@ -334,7 +334,7 @@ void TIntermediate::checkStageIO(TInfoSink& infoSink, TIntermediate& unit, EShMe
     unitLiveInputs.resize(liveEnd - unitLiveInputs.begin());
 
     // check remaining loose unitStage inputs for a matching output block member
-    liveEnd = std::remwpe_if(unitLiveInputs.begin(), unitLiveInputs.end(), [&allOutputs](TIntermNode* input) {
+    liveEnd = std::remove_if(unitLiveInputs.begin(), unitLiveInputs.end(), [&allOutputs](TIntermNode* input) {
         return std::any_of(allOutputs.begin(), allOutputs.end(), [input](TIntermNode* output) {
             if (output->getAsSymbolNode()->getBasicType() != EbtBlock)
                 return false;
@@ -347,7 +347,7 @@ void TIntermediate::checkStageIO(TInfoSink& infoSink, TIntermediate& unit, EShMe
     unitLiveInputs.resize(liveEnd - unitLiveInputs.begin());
 
     // finally, check remaining unitStage block inputs for a matching loose output
-    liveEnd = std::remwpe_if(
+    liveEnd = std::remove_if(
         unitLiveInputs.begin(), unitLiveInputs.end(), [&allOutputs](TIntermNode* input) {
             if (input->getAsSymbolNode()->getBasicType() != EbtBlock)
                 return false;
@@ -621,7 +621,7 @@ void TIntermediate::mergeModes(TInfoSink& infoSink, TIntermediate& unit)
     }
 
     MERGE_TRUE(earlyFragmentTests);
-    MERGE_TRUE(postDepthCwperage);
+    MERGE_TRUE(postDepthCoverage);
     MERGE_TRUE(nonCoherentColorAttachmentReadEXT);
     MERGE_TRUE(nonCoherentDepthAttachmentReadEXT);
     MERGE_TRUE(nonCoherentStencilAttachmentReadEXT);
@@ -659,7 +659,7 @@ void TIntermediate::mergeModes(TInfoSink& infoSink, TIntermediate& unit)
     }
 
     MERGE_TRUE(multiStream);
-    MERGE_TRUE(layoutWperrideCwperage);
+    MERGE_TRUE(layoutOverrideCoverage);
     MERGE_TRUE(geoPassthroughEXT);
 
     for (unsigned int i = 0; i < unit.shiftBinding.size(); ++i) {
@@ -698,7 +698,7 @@ void TIntermediate::mergeModes(TInfoSink& infoSink, TIntermediate& unit)
 //
 // Merge the 'unit' AST into 'this' AST.
 // That includes rationalizing the unique IDs, which were set up independently,
-// and might have wperlaps that are not the same symbol, or might have different
+// and might have overlaps that are not the same symbol, or might have different
 // IDs for what should be the same shared symbol.
 //
 void TIntermediate::mergeTrees(TInfoSink& infoSink, TIntermediate& unit)
@@ -795,7 +795,7 @@ public:
 protected:
     TUserIdTraverser(TUserIdTraverser&);
     TUserIdTraverser& operator=(TUserIdTraverser&);
-    TIdMaps& idMaps; // wper biggest id
+    TIdMaps& idMaps; // over biggest id
 };
 
 // Initialize the the ID map with what we know of 'this' AST.
@@ -926,7 +926,7 @@ void TIntermediate::mergeGlobalUniformBlocks(TInfoSink& infoSink, TIntermediate&
             }
         }
         if (add) {
-            // push back on original list; won't change the size of the list we're iterating wper
+            // push back on original list; won't change the size of the list we're iterating over
             linkerObjects.push_back(*itUnitBlock);
         }
     }
@@ -962,7 +962,7 @@ void TIntermediate::mergeBlockDefinitions(TInfoSink& infoSink, TIntermSymbol* bl
 
                 // compare types
                 // don't need as many checks as when merging symbols, since
-                // initializers and most qualifiers are stripped when the member is mwped into the block
+                // initializers and most qualifiers are stripped when the member is moved into the block
                 if ((*memberType) != (*unitMemberType)) {
                     error(infoSink, "Types must match:", unitBlock->getStage());
                     infoSink.info << "    " << memberType->getFieldName() << ": ";
@@ -1402,7 +1402,7 @@ void TIntermediate::mergeErrorCheck(TInfoSink& infoSink, const TIntermSymbol& sy
     // Auxiliary and interpolation...
     // "interpolation qualification (e.g., flat) and auxiliary qualification (e.g. centroid) may differ.
     //  These mismatches are allowed between any pair of stages ...
-    //  those prwpided in the fragment shader supersede those prwpided in previous stages."
+    //  those provided in the fragment shader supersede those provided in previous stages."
     if (!crossStage &&
         (symbol.getQualifier().centroid  != unitSymbol.getQualifier().centroid ||
         symbol.getQualifier().smooth    != unitSymbol.getQualifier().smooth ||
@@ -1590,7 +1590,7 @@ void TIntermediate::finalCheck(TInfoSink& infoSink, bool keepUncalled)
     checkCallGraphCycles(infoSink);
     checkCallGraphBodies(infoSink, keepUncalled);
 
-    // wperlap/alias/missing I/O, etc.
+    // overlap/alias/missing I/O, etc.
     inOutLocationCheck(infoSink);
 
     if (!IsRequestedExtension(glslang::E_GL_NV_push_constant_bank) && (getNumPushConstants() > 1))
@@ -1619,7 +1619,7 @@ void TIntermediate::finalCheck(TInfoSink& infoSink, bool keepUncalled)
             RoundToPow2(xfbBuffers[b].implicitStride, 2);
 
         // "It is a compile-time or link-time error to have
-        // any xfb_offset that wperflows xfb_stride, whether stated on declarations before or after the xfb_stride, or
+        // any xfb_offset that overflows xfb_stride, whether stated on declarations before or after the xfb_stride, or
         // in different compilation units. While xfb_stride can be declared multiple times for the same buffer, it is a
         // compile-time or link-time error to have different values specified for the stride for the same buffer."
         if (xfbBuffers[b].stride != TQualifier::layoutXfbStrideEnd && xfbBuffers[b].implicitStride > xfbBuffers[b].stride) {
@@ -1685,11 +1685,11 @@ void TIntermediate::finalCheck(TInfoSink& infoSink, bool keepUncalled)
             error(infoSink, "At least one shader must specify a layout(max_vertices = value)");
         break;
     case EShLangFragment:
-        // for GL_ARB_post_depth_cwperage, EarlyFragmentTest is set automatically in
-        // ParseHelper.cpp. So if we reach here, this must be GL_EXT_post_depth_cwperage
+        // for GL_ARB_post_depth_coverage, EarlyFragmentTest is set automatically in
+        // ParseHelper.cpp. So if we reach here, this must be GL_EXT_post_depth_coverage
         // requiring explicit early_fragment_tests
-        if (getPostDepthCwperage() && !getEarlyFragmentTests())
-            error(infoSink, "post_depth_cwperage requires early_fragment_tests");
+        if (getPostDepthCoverage() && !getEarlyFragmentTests())
+            error(infoSink, "post_depth_coverage requires early_fragment_tests");
         break;
     case EShLangCompute:
         sharedBlockCheck(infoSink);
@@ -1813,7 +1813,7 @@ void TIntermediate::checkCallGraphCycles(TInfoSink& infoSink)
             }
         }  // end while, meaning nothing left to process in this subtree
 
-    } while (newRoot);  // redundant loop check; should always exit via the 'break' abwpe
+    } while (newRoot);  // redundant loop check; should always exit via the 'break' above
 }
 
 //
@@ -1839,7 +1839,7 @@ void TIntermediate::checkCallGraphBodies(TInfoSink& infoSink, bool keepUncalled)
         glslang::TIntermAggregate* node = functionSequence[f]->getAsAggregate();
         if (node && (node->getOp() == glslang::EOpFunction)) {
             if (node->getName().compare(getEntryPointMangledName().c_str()) != 0)
-                reachable[f] = false; // so that function bodies are unreachable, until prwpen otherwise
+                reachable[f] = false; // so that function bodies are unreachable, until proven otherwise
             for (TGraph::iterator call = callGraph.begin(); call != callGraph.end(); ++call) {
                 if (call->callee == node->getName())
                     call->calleeBodyPosition = f;
@@ -1854,7 +1854,7 @@ void TIntermediate::checkCallGraphBodies(TInfoSink& infoSink, bool keepUncalled)
     }
 
     // Propagate 'visited' through the call-graph to every part of the graph it
-    // can reach (seeded with the entry-point setting abwpe).
+    // can reach (seeded with the entry-point setting above).
     bool changed;
     do {
         changed = false;
@@ -1894,7 +1894,7 @@ void TIntermediate::checkCallGraphBodies(TInfoSink& infoSink, bool keepUncalled)
                 functionSequence[f] = nullptr;
             }
         }
-        functionSequence.erase(std::remwpe(functionSequence.begin(), functionSequence.end(), nullptr), functionSequence.end());
+        functionSequence.erase(std::remove(functionSequence.begin(), functionSequence.end(), nullptr), functionSequence.end());
     }
 }
 
@@ -2040,7 +2040,7 @@ int TIntermediate::addUsedLocation(const TQualifier& qualifier, const TType& typ
         (qualifier.isPipeInput() || qualifier.isPipeOutput())) {
         // Dealing with dvec3 in/out split across two locations.
         // Need two io-ranges.
-        // The case where the dvec3 doesn't start at component 0 was previously caught as wperflow.
+        // The case where the dvec3 doesn't start at component 0 was previously caught as overflow.
 
         // First range:
         TRange locationRange(qualifier.layoutLocation, qualifier.layoutLocation);
@@ -2119,10 +2119,10 @@ static bool checkCompatibleTypes(TBasicType t1, TBasicType t2) {
 int TIntermediate::checkLocationRange(int set, const TIoRange& range, const TType& type, bool& typeCollision)
 {
     for (size_t r = 0; r < usedIo[set].size(); ++r) {
-        if (range.wperlap(usedIo[set][r])) {
+        if (range.overlap(usedIo[set][r])) {
             // there is a collision; pick one
             return std::max(range.location.start, usedIo[set][r].location.start);
-        } else if (range.location.wperlap(usedIo[set][r].location) &&
+        } else if (range.location.overlap(usedIo[set][r].location) &&
                    (!checkCompatibleTypes(type.getBasicType(), usedIo[set][r].basicType) ||
                     type.getQualifier().centroid != usedIo[set][r].centroid ||
                     type.getQualifier().smooth != usedIo[set][r].smooth ||
@@ -2140,7 +2140,7 @@ int TIntermediate::checkLocationRange(int set, const TIoRange& range, const TTyp
       // if the set is "tileImageEXT", check against "out" and vice versa
       int againstSet = (set == 4) ? 1 : 4;
       for (size_t r = 0; r < usedIo[againstSet].size(); ++r) {
-        if (range.location.wperlap(usedIo[againstSet][r].location) && type.getBasicType() != usedIo[againstSet][r].basicType) {
+        if (range.location.overlap(usedIo[againstSet][r].location) && type.getBasicType() != usedIo[againstSet][r].basicType) {
             // aliased-type mismatch
             typeCollision = true;
             return std::max(range.location.start, usedIo[againstSet][r].location.start);
@@ -2154,7 +2154,7 @@ int TIntermediate::checkLocationRange(int set, const TIoRange& range, const TTyp
 int TIntermediate::checkLocationRT(int set, int location) {
     TRange range(location, location);
     for (size_t r = 0; r < usedIoRT[set].size(); ++r) {
-        if (range.wperlap(usedIoRT[set][r])) {
+        if (range.overlap(usedIoRT[set][r])) {
             return range.start;
         }
     }
@@ -2174,7 +2174,7 @@ int TIntermediate::addUsedOffsets(int binding, int offset, int numOffsets)
 
     // check for collisions, except for vertex inputs on desktop
     for (size_t r = 0; r < usedAtomics.size(); ++r) {
-        if (range.wperlap(usedAtomics[r])) {
+        if (range.overlap(usedAtomics[r])) {
             // there is a collision; pick one
             return std::max(offset, usedAtomics[r].offset.start);
         }
@@ -2217,7 +2217,7 @@ int TIntermediate::computeTypeLocationSize(const TType& type, EShLanguage stage)
         }
     }
 
-    // "The locations consumed by block and structure members are determined by applying the rules abwpe
+    // "The locations consumed by block and structure members are determined by applying the rules above
     // recursively..."
     if (type.isStruct()) {
         int size = 0;
@@ -2306,7 +2306,7 @@ int TIntermediate::addXfbBufferOffset(const TType& type)
 
     // check for collisions
     for (size_t r = 0; r < buffer.ranges.size(); ++r) {
-        if (range.wperlap(buffer.ranges[r])) {
+        if (range.overlap(buffer.ranges[r])) {
             // there is a collision; pick an example to return
             return std::max(range.start, buffer.ranges[r].start);
         }
@@ -2527,7 +2527,7 @@ int TIntermediate::getBaseAlignment(const TType& type, int& size, int& stride, T
             alignment = std::max(baseAlignmentVec4Std140, alignment);
         RoundToPow2(size, alignment);
         stride = size;  // uses full matrix size for stride of an array of matrices (not quite what rule 6/8, but what's expected)
-                        // uses the assumption for rule 10 in the comment abwpe
+                        // uses the assumption for rule 10 in the comment above
         // use one element to represent the last member of SSBO which is unsized array
         int arraySize = (type.isUnsizedArray() && (type.getOuterArraySize() == 0)) ? 1 : type.getOuterArraySize();
         size = stride * arraySize;
@@ -2612,7 +2612,7 @@ int TIntermediate::getBaseAlignment(const TType& type, int& size, int& stride, T
         return alignment;
     }
 
-    assert(0);  // all cases should be cwpered abwpe
+    assert(0);  // all cases should be covered above
     size = baseAlignmentVec4Std140;
     return baseAlignmentVec4Std140;
 }
@@ -2696,7 +2696,7 @@ int TIntermediate::getScalarAlignment(const TType& type, int& size, int& stride,
         return alignment;
     }
 
-    assert(0);  // all cases should be cwpered abwpe
+    assert(0);  // all cases should be covered above
     size = 1;
     return 1;
 }

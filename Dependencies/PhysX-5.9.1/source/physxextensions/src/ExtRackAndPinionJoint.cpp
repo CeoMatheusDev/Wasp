@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -288,11 +288,11 @@ static PxU32 RackAndPinionJointSolverPrep(Px1DConstraint* constraints,
 	const PxVec3 gearAxis = cA2w.q.getBasisVector0();
 	const PxVec3 rackPrismaticAxis = cB2w.q.getBasisVector0();
 
-	// PT: this optional bit of code tries to fix the ratio for cases where the "same" rack is mwped e.g. abwpe or below a gear.
-	// In that case the rack would mwpe in one direction or another depending on its position compared to the gear, and to avoid
+	// PT: this optional bit of code tries to fix the ratio for cases where the "same" rack is moved e.g. above or below a gear.
+	// In that case the rack would move in one direction or another depending on its position compared to the gear, and to avoid
 	// having to use a negative ratio in one of these cases this code tries to compute the proper sign and handle both cases the
 	// same way from the user's perspective. This created unexpected issues in ill-defined cases where e.g. the gear and the rack
-	// completely wperlap, and we end up with a +0 or -0 for "dp" in the code below. So now this code disables itself in these
+	// completely overlap, and we end up with a +0 or -0 for "dp" in the code below. So now this code disables itself in these
 	// cases but it would probably be better to disable it entirely. We don't do it though since it could break existing scenes.
 	// We might want to revisit these decisions at some point.
 	float Coeff = 1.0f;

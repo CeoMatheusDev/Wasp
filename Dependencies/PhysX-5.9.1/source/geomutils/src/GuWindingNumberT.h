@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -148,7 +148,7 @@ namespace Gu
 	template<typename R, typename V3>
 	PX_FORCE_INLINE R evaluateExact(V3 a, V3 b, V3 c, const V3& p)
 	{
-		const R twoWper4PI = R(0.5 / 3.141592653589793238462643383);
+		const R twoOver4PI = R(0.5 / 3.141592653589793238462643383);
 
 		a -= p;
 		b -= p;
@@ -161,7 +161,7 @@ namespace Gu
 		const R y = a.x * b.y * c.z - a.x * b.z * c.y - a.y * b.x * c.z + a.y * b.z * c.x + a.z * b.x * c.y - a.z * b.y * c.x;
 		const R x = (la * lb * lc + (a.x * b.x + a.y * b.y + a.z * b.z) * lc +
 			(b.x * c.x + b.y * c.y + b.z * c.z) * la + (c.x * a.x + c.y * a.y + c.z * a.z) * lb);
-		return twoWper4PI * PxAtan2(y, x);
+		return twoOver4PI * PxAtan2(y, x);
 	}
 
 	struct Section

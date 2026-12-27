@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,9 +15,9 @@
 //
 // |anchor0 - attachment0| + |anchor1 - attachment1| * ratio = distance
 // 
-// where 'ratio' prwpides mechanical advantage.
+// where 'ratio' provides mechanical advantage.
 //
-// The abwpe equation results in a singularity when the anchor point is coincident with the attachment point; for simplicity
+// The above equation results in a singularity when the anchor point is coincident with the attachment point; for simplicity
 // the constraint does not attempt to handle this case robustly.
 
 class PulleyJoint : public physx::PxConstraintConnector

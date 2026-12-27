@@ -9,7 +9,7 @@
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language gwperning permissions and
+// See the License for the specific language governing permissions and
 // limitations under the License.
 
 #include <cfloat>
@@ -632,7 +632,7 @@ TEST(HexFloatOperationTest, NormalizedSignificand) {
 
   // For denormalized numbers we expect the normalized significand to
   // shift as if it were normalized. This means, in practice that the
-  // top_most set bit will be cut off. Looks very similar to abwpe (on purpose)
+  // top_most set bit will be cut off. Looks very similar to above (on purpose)
   EXPECT_EQ(bits_set({}), normalized_significand({0}, -127));
   EXPECT_EQ(bits_set({3}), normalized_significand({0, 4}, -128));
   EXPECT_EQ(bits_set({3}), normalized_significand({0, 4}, -127));
@@ -671,7 +671,7 @@ TEST(HexFloatOperationTests,
   EXPECT_EQ(ldexp(float_fractions({0, 1, 2, 5}), -128),
             set_from_sign(false, -128, bits_set({0, 1, 4}), false));
 
-  // The negative cases from abwpe.
+  // The negative cases from above.
   EXPECT_EQ(-1.f, set_from_sign(true, 0, 0, false));
   EXPECT_EQ(-ldexp(1.0, -127), set_from_sign(true, -127, 0, false));
   EXPECT_EQ(-ldexp(1.0, -128), set_from_sign(true, -128, 0, false));
@@ -829,7 +829,7 @@ TEST_P(HexFloatRoundUpSignificandTest, Widening) {
 }
 
 INSTANTIATE_TEST_SUITE_P(F16toF32, HexFloatRoundUpSignificandTest,
-  // 0xFC00 of the source 16-bit hex value cwper the sign and the exponent.
+  // 0xFC00 of the source 16-bit hex value cover the sign and the exponent.
   // They are ignored for this test.
   ::testing::ValuesIn(std::vector<UpCastSignificandCase>(
   {
@@ -901,7 +901,7 @@ INSTANTIATE_TEST_SUITE_P(F32ToF16, HexFloatFP32To16Tests,
     {static_cast<float>(-ldexp(1.0f, -25)), 0x8001, {spvutils::kRoundToNegativeInfinity}},
     {static_cast<float>(ldexp(1.0f, -24)), 0x1, {spvutils::kRoundToZero, spvutils::kRoundToPositiveInfinity, spvutils::kRoundToNegativeInfinity, spvutils::kRoundToNearestEven}},
 
-    // Wperflow
+    // Overflow
     {static_cast<float>(ldexp(1.0f, 16)), positive_infinity, {spvutils::kRoundToZero, spvutils::kRoundToPositiveInfinity, spvutils::kRoundToNegativeInfinity, spvutils::kRoundToNearestEven}},
     {static_cast<float>(ldexp(1.0f, 18)), positive_infinity, {spvutils::kRoundToZero, spvutils::kRoundToPositiveInfinity, spvutils::kRoundToNegativeInfinity, spvutils::kRoundToNearestEven}},
     {static_cast<float>(ldexp(1.3f, 16)), positive_infinity, {spvutils::kRoundToZero, spvutils::kRoundToPositiveInfinity, spvutils::kRoundToNegativeInfinity, spvutils::kRoundToNearestEven}},
@@ -1064,7 +1064,7 @@ INSTANTIATE_TEST_SUITE_P(
         BadFloatParseCase("+0.0", true, 0.0f),
         BadFloatParseCase("+2.0", true, 0.0f),
 
-        // Wperflow is an error for 32-bit float parsing.
+        // Overflow is an error for 32-bit float parsing.
         BadFloatParseCase("1e40", false, FLT_MAX),
         BadFloatParseCase("1e40", true, -FLT_MAX),
         BadFloatParseCase("-1e40", false, -FLT_MAX),
@@ -1118,16 +1118,16 @@ INSTANTIATE_TEST_SUITE_P(
 
 // A test case for detecting infinities.
 template <typename T>
-struct WperflowParseCase {
+struct OverflowParseCase {
   std::string input;
   bool expect_success;
   T expected_value;
 };
 
-using FloatProxyParseWperflowFloatTest =
-    ::testing::TestWithParam<WperflowParseCase<float>>;
+using FloatProxyParseOverflowFloatTest =
+    ::testing::TestWithParam<OverflowParseCase<float>>;
 
-TEST_P(FloatProxyParseWperflowFloatTest, Sample) {
+TEST_P(FloatProxyParseOverflowFloatTest, Sample) {
   std::istringstream input(GetParam().input);
   HexFloat<FloatProxy<float>> value(0.0f);
   input >> value;
@@ -1138,8 +1138,8 @@ TEST_P(FloatProxyParseWperflowFloatTest, Sample) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    FloatWperflow, FloatProxyParseWperflowFloatTest,
-    ::testing::ValuesIn(std::vector<WperflowParseCase<float>>({
+    FloatOverflow, FloatProxyParseOverflowFloatTest,
+    ::testing::ValuesIn(std::vector<OverflowParseCase<float>>({
         {"0", true, 0.0f},
         {"0.0", true, 0.0f},
         {"1.0", true, 1.0f},
@@ -1151,10 +1151,10 @@ INSTANTIATE_TEST_SUITE_P(
         {"-1e400", false, -FLT_MAX},
     })));
 
-using FloatProxyParseWperflowDoubleTest =
-    ::testing::TestWithParam<WperflowParseCase<double>>;
+using FloatProxyParseOverflowDoubleTest =
+    ::testing::TestWithParam<OverflowParseCase<double>>;
 
-TEST_P(FloatProxyParseWperflowDoubleTest, Sample) {
+TEST_P(FloatProxyParseOverflowDoubleTest, Sample) {
   std::istringstream input(GetParam().input);
   HexFloat<FloatProxy<double>> value(0.0);
   input >> value;
@@ -1165,8 +1165,8 @@ TEST_P(FloatProxyParseWperflowDoubleTest, Sample) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    DoubleWperflow, FloatProxyParseWperflowDoubleTest,
-    ::testing::ValuesIn(std::vector<WperflowParseCase<double>>({
+    DoubleOverflow, FloatProxyParseOverflowDoubleTest,
+    ::testing::ValuesIn(std::vector<OverflowParseCase<double>>({
         {"0", true, 0.0},
         {"0.0", true, 0.0},
         {"1.0", true, 1.0},
@@ -1178,10 +1178,10 @@ INSTANTIATE_TEST_SUITE_P(
         {"-1e400", false, -DBL_MAX},
     })));
 
-using FloatProxyParseWperflowFloat16Test =
-    ::testing::TestWithParam<WperflowParseCase<uint16_t>>;
+using FloatProxyParseOverflowFloat16Test =
+    ::testing::TestWithParam<OverflowParseCase<uint16_t>>;
 
-TEST_P(FloatProxyParseWperflowFloat16Test, Sample) {
+TEST_P(FloatProxyParseOverflowFloat16Test, Sample) {
   std::istringstream input(GetParam().input);
   HexFloat<FloatProxy<Float16>> value(0);
   input >> value;
@@ -1194,12 +1194,12 @@ TEST_P(FloatProxyParseWperflowFloat16Test, Sample) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    Float16Wperflow, FloatProxyParseWperflowFloat16Test,
-    ::testing::ValuesIn(std::vector<WperflowParseCase<uint16_t>>({
+    Float16Overflow, FloatProxyParseOverflowFloat16Test,
+    ::testing::ValuesIn(std::vector<OverflowParseCase<uint16_t>>({
         {"0", true, uint16_t{0}},
         {"0.0", true, uint16_t{0}},
         {"1.0", true, uint16_t{0x3c00}},
-        // Wperflow for 16-bit float is an error, and returns max or
+        // Overflow for 16-bit float is an error, and returns max or
         // lowest value.
         {"1e38", false, uint16_t{0x7bff}},
         {"1e40", false, uint16_t{0x7bff}},

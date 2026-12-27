@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,15 +30,15 @@ namespace
 		if (metaFile.GetOrDefault("JOIN_IDENTICAL_VERTICES",		true))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::JOIN_IDENTICAL_VERTICES;
 		if (metaFile.GetOrDefault("MAKE_LEFT_HANDED",				false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::MAKE_LEFT_HANDED;
 		if (metaFile.GetOrDefault("TRIANGULATE",					true))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::TRIANGULATE;
-		if (metaFile.GetOrDefault("REMWPE_COMPONENT",				false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::REMWPE_COMPONENT;
+		if (metaFile.GetOrDefault("REMOVE_COMPONENT",				false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::REMOVE_COMPONENT;
 		if (metaFile.GetOrDefault("GEN_NORMALS",					false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::GEN_NORMALS;
 		if (metaFile.GetOrDefault("GEN_SMOOTH_NORMALS",			true))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::GEN_SMOOTH_NORMALS;
 		if (metaFile.GetOrDefault("SPLIT_LARGE_MESHES",			false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::SPLIT_LARGE_MESHES;
 		if (metaFile.GetOrDefault("PRE_TRANSFORM_VERTICES",		false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::PRE_TRANSFORM_VERTICES;
 		if (metaFile.GetOrDefault("LIMIT_BONE_WEIGHTS",			true))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::LIMIT_BONE_WEIGHTS;
 		if (metaFile.GetOrDefault("VALIDATE_DATA_STRUCTURE",		false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::VALIDATE_DATA_STRUCTURE;
-		if (metaFile.GetOrDefault("IMPRWPE_CACHE_LOCALITY",		true))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::IMPRWPE_CACHE_LOCALITY;
-		if (metaFile.GetOrDefault("REMWPE_REDUNDANT_MATERIALS",	false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::REMWPE_REDUNDANT_MATERIALS;
+		if (metaFile.GetOrDefault("IMPROVE_CACHE_LOCALITY",		true))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::IMPROVE_CACHE_LOCALITY;
+		if (metaFile.GetOrDefault("REMOVE_REDUNDANT_MATERIALS",	false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::REMOVE_REDUNDANT_MATERIALS;
 		if (metaFile.GetOrDefault("FIX_INFACING_NORMALS",			false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::FIX_INFACING_NORMALS;
 		if (metaFile.GetOrDefault("SORT_BY_PTYPE",					false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::SORT_BY_PTYPE;
 		if (metaFile.GetOrDefault("FIND_DEGENERATES",				false))	modelMetadata.parserFlags |= WpRendering::Resources::Parsers::EModelParserFlags::FIND_DEGENERATES;

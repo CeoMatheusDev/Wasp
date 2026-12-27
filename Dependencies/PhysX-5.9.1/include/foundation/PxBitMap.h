@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -422,14 +422,14 @@ namespace physx
 		// PX_SERIALIZATION
 		PX_FORCE_INLINE PxU32			getWordCount()		const	{ return mWordCount & ~PX_SIGN_BITMASK; }
 
-		// We need one bit to mark arrays that have been deserialized from a user-prwpided memory block.
+		// We need one bit to mark arrays that have been deserialized from a user-provided memory block.
 		PX_FORCE_INLINE	PxU32			isInUserMemory()	const	{ return mWordCount & PX_SIGN_BITMASK; }
 		//~PX_SERIALIZATION
 
 		/*!
-		Iterate wper indices in a bitmap
+		Iterate over indices in a bitmap
 
-		This iterator is good because it finds the set bit without looping wper the cached bits upto 31 times.
+		This iterator is good because it finds the set bit without looping over the cached bits upto 31 times.
 		However it does require a variable shift.
 		*/
 		class Iterator
@@ -523,7 +523,7 @@ namespace physx
 			PxI32 mWordCount;
 		};
 
-		//Class to iterate wper the bitmap from a particular start location rather than the beginning of the list
+		//Class to iterate over the bitmap from a particular start location rather than the beginning of the list
 		class PxCircularIterator
 		{
 		public:

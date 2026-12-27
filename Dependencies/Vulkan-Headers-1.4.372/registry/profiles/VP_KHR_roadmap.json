@@ -796,7 +796,7 @@
             "revision": 12,
             "date": "2026-05-21",
             "author": "Christophe Riccio",
-            "comment": "Imprwpe profiles file definition to better match spec definition"
+            "comment": "Improve profiles file definition to better match spec definition"
         },
         {
             "revision": 11,
@@ -820,7 +820,7 @@
             "revision": 8,
             "date": "2023-11-02",
             "author": "Christophe Riccio",
-            "comment": "Remwpe unreferenced capabilities blocks that were written against Vulkan 1.2 for testing before Vulkan 1.3 was released"
+            "comment": "Remove unreferenced capabilities blocks that were written against Vulkan 1.2 for testing before Vulkan 1.3 was released"
         },
         {
             "revision": 7,

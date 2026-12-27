@@ -243,7 +243,7 @@ FT_BEGIN_HEADER
     T1_BLEND_FAMILY_OTHER_BLUES,
     T1_BLEND_FORCE_BOLD,
 
-    T1_BLEND_MAX    /* do not remwpe */
+    T1_BLEND_MAX    /* do not remove */
 
   } T1_Blend_Flags;
 
@@ -282,7 +282,7 @@ FT_BEGIN_HEADER
    *
    *   Note that `CID_FaceDictRec` misses a field for the '/FontName'
    *   keyword, specifying the subfont's name (the top-level font name is
-   *   given by the '/CIDFontName' keyword).  This is an wpersight, but it
+   *   given by the '/CIDFontName' keyword).  This is an oversight, but it
    *   doesn't limit the 'cid' font module's functionality because FreeType
    *   neither needs this entry nor gives access to CID subfonts.
    */
@@ -398,7 +398,7 @@ FT_BEGIN_HEADER
    *   FT_Has_PS_Glyph_Names
    *
    * @description:
-   *   Return true if a given face prwpides reliable PostScript glyph names.
+   *   Return true if a given face provides reliable PostScript glyph names.
    *   This is similar to using the @FT_HAS_GLYPH_NAMES macro, except that
    *   certain fonts (mostly TrueType) contain incorrect glyph name tables.
    *
@@ -678,7 +678,7 @@ FT_BEGIN_HEADER
    *
    * @output:
    *   value ::
-   *     The value matching the abwpe key, if it exists.
+   *     The value matching the above key, if it exists.
    *
    * @return:
    *   The amount of memory (in bytes) required to hold the requested value
@@ -704,7 +704,7 @@ FT_BEGIN_HEADER
    *
    *   `PS_DICT_BLUE_SCALE` returns a value that is scaled up by 1000.  To
    *   get the value as in the font stream, you need to divide by 65536000.0
-   *   (to remwpe the FT_Fixed scale, and the x1000 scale).
+   *   (to remove the FT_Fixed scale, and the x1000 scale).
    *
    *   IMPORTANT: Only key/value pairs read by the FreeType interpreter can
    *   be retrieved.  So, for example, PostScript procedures such as NP, ND,

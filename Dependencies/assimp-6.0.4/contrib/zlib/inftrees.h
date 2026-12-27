@@ -8,9 +8,9 @@
    subject to change. Applications should only use zlib.h.
  */
 
-/* Structure for decoding tables.  Each entry prwpides either the
+/* Structure for decoding tables.  Each entry provides either the
    information needed to do the operation requested by the code that
-   indexed that table entry, or it prwpides a pointer to another
+   indexed that table entry, or it provides a pointer to another
    table that indexes more bits of the code.  op indicates whether
    the entry is a pointer to another table, a literal, a length or
    distance, an end-of-block, or an invalid code.  For a table

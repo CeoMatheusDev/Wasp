@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,7 +27,7 @@
 #include "PxContact.h"
 #include "geometry/PxGeometry.h"
 
-#include "SparseRemwpe.cuh"
+#include "SparseRemove.cuh"
 #include "contactPatchUtils.cuh"
 
 #include "dataReadWriteHelper.cuh"
@@ -347,7 +347,7 @@ int reduce(PxVec3 point, PxReal separation, PxVec3 normal, int nbContacts, int a
 	//ML: if those two extreme points are on the same side, we need to re-choose another point which will be on the side has maximum absolute value. 
 	const PxReal wv = w *v;
 
-	//ML: initialize i3 to be one of the extreme point. If this extreme point is on the same side of another extreme point, we need to wperwrite this
+	//ML: initialize i3 to be one of the extreme point. If this extreme point is on the same side of another extreme point, we need to overwrite this
 	//value and get the second extreme point from the same side
 	int i3 = chooseMinIndex ? f : g;
 
@@ -511,7 +511,7 @@ PxVec3 calculateLocalNormal(float4* manifoldNormalPen, const PxU8 numContacts)
 	// what I know is that __shfl_sync does not imply a memory barrier, so that might 
 	// be part of the reason things break here. That does not explain why we deadlock though.
 	//
-	// At runtime, what I saw is that the threads that did not do the reduction abwpe ran 
+	// At runtime, what I saw is that the threads that did not do the reduction above ran 
 	// ahead and things go somehow out of sync, and I verified that it could also be fixed
 	// by just having the whole warp do the reduction.
 	__syncwarp();
@@ -1770,13 +1770,13 @@ static __device__ inline void writeContactsToStream4threads(
 
 				if ((contactByteOffset + sizeof(PxContact) * totalContacts) >= contactBytesLimit)
 				{
-					patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-					contactByteOffset = 0xFFFFFFFF; //wperflow
+					patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+					contactByteOffset = 0xFFFFFFFF; //overflow
 				}
 				else if ((forceAndIndiceByteOffset + sizeof(PxU32)* totalContacts) >= forceBytesLimit)
 				{
-					patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-					forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+					patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+					forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 				}
 			}
 			
@@ -1856,7 +1856,7 @@ static __device__ inline void writeContactsToStream4threads(
 
 
 // AD: I don't know why it has to be this complex. Looks like this was optimized but then stuff was added and the optimizations weren't considered anymore.
-// It seems wperkill given the layout of PxContactPatch right now.
+// It seems overkill given the layout of PxContactPatch right now.
 
 // Every thread is looking up whether there's a corresponding field that was filled with a value for their part of PxContactPatch using
 // the patchOffsets array. For everything that is not filled, there is a 0 there which means we are taking the "fallback" into patchConstants.
@@ -2085,14 +2085,14 @@ __global__ void finishContactsKernel(PxU32 numTests,
 		
 		if ((patchIndex + totalSz) > patchBytesLimit)
 		{
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-			patchIndex = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+			patchIndex = 0xFFFFFFFF; //overflow
 		}
 	}
 
 	patchIndex = __shfl_sync(FULL_MASK, patchIndex, WARP_SIZE - 1);
 	
-	if (patchIndex == 0xFFFFFFFF && patchMask) //wperflow
+	if (patchIndex == 0xFFFFFFFF && patchMask) //overflow
 	{
 		patchMask = 0;
 		sscratch.contactParams[threadIdx.x].nbContacts = 0;
@@ -3057,14 +3057,14 @@ __device__ void convexPlaneNphase_kernel_core(
 
 		if ((contactByteOffset + sizeof(PxContact)) > contactBytesLimit)
 		{
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-			contactByteOffset = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+			contactByteOffset = 0xFFFFFFFF; //overflow
 		}
 		
 		if ((forceAndIndiceByteOffset + sizeof(PxU32)) > forceBytesLimit)
 		{
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-			forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+			forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 		}
 	}
 
@@ -3133,11 +3133,11 @@ __device__ void convexPlaneNphase_kernel_core(
 
 		if ((patchIndex + sizeof(PxContactPatch)) > patchBytesLimit)
 		{
-			//patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-			//patchIndex = 0xFFFFFFFF; //wperflow
+			//patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+			//patchIndex = 0xFFFFFFFF; //overflow
 
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-			patchIndex = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+			patchIndex = 0xFFFFFFFF; //overflow
 
 			statusFlags &= (~PxsContactManagerStatusFlag::eTOUCH_KNOWN);
 			statusFlags |= PxsContactManagerStatusFlag::eHAS_NO_TOUCH;

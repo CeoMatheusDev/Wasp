@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -83,8 +83,8 @@ namespace WpCore::Rendering
 		struct SceneDescriptor
 		{
 			WpCore::SceneSystem::Scene& scene;
-			WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustumWperride;
-			WpTools::Utils::OptRef<WpRendering::Data::Material> wperrideMaterial;
+			WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustumOverride;
+			WpTools::Utils::OptRef<WpRendering::Data::Material> overrideMaterial;
 			WpTools::Utils::OptRef<WpRendering::Data::Material> fallbackMaterial;
 		};
 
@@ -124,8 +124,8 @@ namespace WpCore::Rendering
 		struct SceneDrawablesFilteringInput
 		{
 			const WpRendering::Entities::Camera& camera;
-			WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustumWperride;
-			WpTools::Utils::OptRef<WpRendering::Data::Material> wperrideMaterial;
+			WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustumOverride;
+			WpTools::Utils::OptRef<WpRendering::Data::Material> overrideMaterial;
 			WpTools::Utils::OptRef<WpRendering::Data::Material> fallbackMaterial;
 			EVisibilityFlags requiredVisibilityFlags = EVisibilityFlags::NONE;
 			bool includeUI = true; // Whether to include UI drawables in the filtering
@@ -144,7 +144,7 @@ namespace WpCore::Rendering
 		* Begin Frame
 		* @param p_frameDescriptor
 		*/
-		virtual void BeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) wperride;
+		virtual void BeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) override;
 
 		/**
 		* Draw a model with a single material

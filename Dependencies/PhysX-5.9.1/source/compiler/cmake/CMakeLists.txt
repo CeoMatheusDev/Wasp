@@ -45,7 +45,7 @@ MESSAGE("Using CXX Compiler: " ${CMAKE_CXX_COMPILER})
 # NvidiaBuildOptions.cmake sets up WINCRT_DEBUG/WINCRT_NDEBUG variables,
 # CMAKE_*_POSTFIX values, and platform-specific compiler flags.
 # PhysXConfigurationTypes.cmake is NOT included here because it would
-# FORCE-wperwrite the flags NvidiaBuildOptions just set. It is only used
+# FORCE-overwrite the flags NvidiaBuildOptions just set. It is only used
 # by the FetchContent entry point (physx/CMakeLists.txt) where
 # NvidiaBuildOptions is not included.
 INCLUDE(NvidiaBuildOptions)

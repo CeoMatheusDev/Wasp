@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -304,7 +304,7 @@ public:
 	PxVehicleComponentSequence mComponentSequence;
 	
 	//A sub-group of components can be simulated with multiple substeps
-	//to imprwpe simulation fidelity without running the full sequence
+	//to improve simulation fidelity without running the full sequence
 	//at a lower timestep.
 	PxU8 mComponentSequenceSubstepGroupHandle;
 };

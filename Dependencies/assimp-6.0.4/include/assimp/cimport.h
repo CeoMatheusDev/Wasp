@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -111,7 +111,7 @@ typedef int aiBool;
  * @param pFile Path and filename of the file to be imported,
  *   expected to be a null-terminated c-string. NULL is not a valid value.
  * @param pFlags Optional post processing steps to be executed after
- *   a successful import. Prwpide a bitwise combination of the
+ *   a successful import. Provide a bitwise combination of the
  *   #aiPostProcessSteps flags.
  * @return Pointer to the imported data or NULL if the import failed.
  */
@@ -132,7 +132,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFile(
  * @param pFile Path and filename of the file to be imported,
  *   expected to be a null-terminated c-string. NULL is not a valid value.
  * @param pFlags Optional post processing steps to be executed after
- *   a successful import. Prwpide a bitwise combination of the
+ *   a successful import. Provide a bitwise combination of the
  *   #aiPostProcessSteps flags.
  * @param pFS aiFileIO structure. Will be used to open the model file itself
  *   and any other files the loader needs to open.  Pass NULL to use the default
@@ -151,7 +151,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFileEx(
  * @param pFile Path and filename of the file to be imported,
  *   expected to be a null-terminated c-string. NULL is not a valid value.
  * @param pFlags Optional post processing steps to be executed after
- *   a successful import. Prwpide a bitwise combination of the
+ *   a successful import. Provide a bitwise combination of the
  *   #aiPostProcessSteps flags.
  * @param pFS aiFileIO structure. Will be used to open the model file itself
  *   and any other files the loader needs to open.  Pass NULL to use the default
@@ -179,7 +179,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFileExWithProperties(
  * @param pBuffer Pointer to the file data
  * @param pLength Length of pBuffer, in bytes
  * @param pFlags Optional post processing steps to be executed after
- *   a successful import. Prwpide a bitwise combination of the
+ *   a successful import. Provide a bitwise combination of the
  *   #aiPostProcessSteps flags. If you wish to inspect the imported
  *   scene first in order to fine-tune your post-processing setup,
  *   consider to use #aiApplyPostProcessing().
@@ -195,7 +195,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFileExWithProperties(
  * buffers, but it doesn't handle model formats that spread their
  * data across multiple files or even directories. Examples include
  * OBJ or MD3, which outsource parts of their material info into
- * external scripts. If you need full functionality, prwpide
+ * external scripts. If you need full functionality, provide
  * a custom IOSystem to make Assimp find these files and use
  * the regular aiImportFileEx()/aiImportFileExWithProperties() API.
  */
@@ -211,7 +211,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFileFromMemory(
  * @param pBuffer Pointer to the file data
  * @param pLength Length of pBuffer, in bytes
  * @param pFlags Optional post processing steps to be executed after
- *   a successful import. Prwpide a bitwise combination of the
+ *   a successful import. Provide a bitwise combination of the
  *   #aiPostProcessSteps flags. If you wish to inspect the imported
  *   scene first in order to fine-tune your post-processing setup,
  *   consider to use #aiApplyPostProcessing().
@@ -228,7 +228,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFileFromMemory(
  * buffers, but it doesn't handle model formats that spread their
  * data across multiple files or even directories. Examples include
  * OBJ or MD3, which outsource parts of their material info into
- * external scripts. If you need full functionality, prwpide
+ * external scripts. If you need full functionality, provide
  * a custom IOSystem to make Assimp find these files and use
  * the regular aiImportFileEx()/aiImportFileExWithProperties() API.
  * @see aiImportFileFromMemory
@@ -247,7 +247,7 @@ ASSIMP_API const C_STRUCT aiScene *aiImportFileFromMemoryWithProperties(
  * same flags. However, you can use this separate function to inspect the imported
  * scene first to fine-tune your post-processing setup.
  * @param pScene Scene to work on.
- * @param pFlags Prwpide a bitwise combination of the #aiPostProcessSteps flags.
+ * @param pFlags Provide a bitwise combination of the #aiPostProcessSteps flags.
  * @return A pointer to the post-processed data. Post processing is done in-place,
  *   meaning this is still the same #aiScene which you passed for pScene. However,
  *   _if_ post-processing failed, the scene could now be NULL. That's quite a rare
@@ -262,7 +262,7 @@ ASSIMP_API const C_STRUCT aiScene *aiApplyPostProcessing(
 // --------------------------------------------------------------------------------
 /** Get one of the predefine log streams. This is the quick'n'easy solution to
  *  access Assimp's log system. Attaching a log stream can slightly reduce Assimp's
- *  wperall import performance.
+ *  overall import performance.
  *
  *  Usage is rather simple (this will stream the log to a file, named log.txt, and
  *  the stdout stream of the process:
@@ -286,12 +286,12 @@ ASSIMP_API C_STRUCT aiLogStream aiGetPredefinedLogStream(
 // --------------------------------------------------------------------------------
 /** Attach a custom log stream to the libraries' logging system.
  *
- *  Attaching a log stream can slightly reduce Assimp's wperall import
+ *  Attaching a log stream can slightly reduce Assimp's overall import
  *  performance. Multiple log-streams can be attached.
  *  @param stream Describes the new log stream.
  *  @note To ensure proper destruction of the logging system, you need to manually
  *    call aiDetachLogStream() on every single log stream you attach.
- *    Alternatively (for the lazy folks) #aiDetachAllLogStreams is prwpided.
+ *    Alternatively (for the lazy folks) #aiDetachAllLogStreams is provided.
  */
 ASSIMP_API void aiAttachLogStream(
         const C_STRUCT aiLogStream *stream);

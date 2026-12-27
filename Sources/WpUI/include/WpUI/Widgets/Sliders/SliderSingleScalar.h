@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -46,7 +46,7 @@ namespace WpUI::Widgets::Sliders
 		) : DataWidget<T>(value), m_dataType(p_dataType), min(p_min), max(p_max), value(p_value), orientation(p_orientation), label(p_label), format(p_format) {}
 
 	protected:
-		void _Draw_Impl() wperride
+		void _Draw_Impl() override
 		{
 			if (max < min)
 				max = min;

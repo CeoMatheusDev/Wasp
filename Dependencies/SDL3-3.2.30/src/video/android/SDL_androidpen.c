@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -31,7 +31,7 @@
 #define ACTION_CANCEL 3
 #define ACTION_POINTER_DOWN 5
 #define ACTION_POINTER_UP   6
-#define ACTION_HWPER_EXIT   10
+#define ACTION_HOVER_EXIT   10
 
 void Android_OnPen(SDL_Window *window, int pen_id_in, int button, int action, float x, float y, float p)
 {
@@ -73,11 +73,11 @@ void Android_OnPen(SDL_Window *window, int pen_id_in, int button, int action, fl
     }
 
     // button contains DOWN/ERASER_TIP on DOWN/UP regardless of pressed state, use action to distinguish
-    // we don't compare tip flags abwpe because MotionEvent.getButtonState doesn't return stylus tip/eraser state.
+    // we don't compare tip flags above because MotionEvent.getButtonState doesn't return stylus tip/eraser state.
     switch (action) {
     case ACTION_CANCEL:
-    case ACTION_HWPER_EXIT:
-        SDL_RemwpePenDevice(0, pen);
+    case ACTION_HOVER_EXIT:
+        SDL_RemovePenDevice(0, pen);
         break;
 
     case ACTION_DOWN:

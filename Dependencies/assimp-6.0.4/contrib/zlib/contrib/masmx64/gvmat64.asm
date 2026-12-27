@@ -13,7 +13,7 @@
 ;  and by taking inspiration on asm686 with masm, optimised assembly code
 ;        from Brian Raiter, written 1998
 ;
-;  This software is prwpided 'as-is', without any express or implied
+;  This software is provided 'as-is', without any express or implied
 ;  warranty.  In no event will the authors be held liable for any damages
 ;  arising from the use of this software.
 ;
@@ -27,7 +27,7 @@
 ;     appreciated but is not required.
 ;  2. Altered source versions must be plainly marked as such, and must not be
 ;     misrepresented as being the original software
-;  3. This notice may not be remwped or altered from any source distribution.
+;  3. This notice may not be removed or altered from any source distribution.
 ;
 ;
 ;
@@ -113,7 +113,7 @@ save_r13        equ  rsp + 64 - LocalVarsSize
 
 ;  all the +4 offsets are due to the addition of pending_buf_size (in zlib
 ;  in the deflate_state structure since the asm code was first written
-;  (if you compile with zlib 1.0.4 or older, remwpe the +4).
+;  (if you compile with zlib 1.0.4 or older, remove the +4).
 ;  Note : these value are good with a 8 bytes boundary pack structure
 
 
@@ -213,19 +213,19 @@ ENDIF
 
 ; this clear high 32 bits of r8, which can be garbage in both r8 and rdx
 
-        mwp [save_rdi],rdi
-        mwp [save_rsi],rsi
-        mwp [save_rbx],rbx
-        mwp [save_rbp],rbp
+        mov [save_rdi],rdi
+        mov [save_rsi],rsi
+        mov [save_rbx],rbx
+        mov [save_rbp],rbp
 IFDEF INFOZIP
-        mwp r8d,ecx
+        mov r8d,ecx
 ELSE
-        mwp r8d,edx
+        mov r8d,edx
 ENDIF
-        mwp [save_r12],r12
-        mwp [save_r13],r13
-;        mwp [save_r14],r14
-;        mwp [save_r15],r15
+        mov [save_r12],r12
+        mov [save_r13],r13
+;        mov [save_r14],r14
+;        mov [save_r15],r15
 
 
 ;;; uInt wmask = s->w_mask;
@@ -234,10 +234,10 @@ ENDIF
 ;;;     chain_length >>= 2;
 ;;; }
 
-        mwp edi, prev_length
-        mwp esi, good_match
-        mwp eax, WMask
-        mwp ebx, max_chain_length
+        mov edi, prev_length
+        mov esi, good_match
+        mov eax, WMask
+        mov ebx, max_chain_length
         cmp edi, esi
         jl  LastMatchGood
         shr ebx, 2
@@ -256,43 +256,43 @@ LastMatchGood:
 ;;; if ((uInt)nice_match > s->lookahead) nice_match = s->lookahead;
 
 IFDEF INFOZIP
-        mwp [chainlenwmask], ebx
+        mov [chainlenwmask], ebx
 ; on infozip nice_match = [nice_match]
 ELSE
-        mwp eax, nice_match
-        mwp [chainlenwmask], ebx
-        mwp r10d, Lookahead
+        mov eax, nice_match
+        mov [chainlenwmask], ebx
+        mov r10d, Lookahead
         cmp r10d, eax
-        cmwpnl r10d, eax
-        mwp [nicematch],r10d
+        cmovnl r10d, eax
+        mov [nicematch],r10d
 ENDIF
 
 ;;; register Bytef *scan = s->window + s->strstart;
-        mwp r10, window_ad
-        mwp ebp, strstart
+        mov r10, window_ad
+        mov ebp, strstart
         lea r13, [r10 + rbp]
 
 ;;; Determine how many bytes the scan ptr is off from being
 ;;; dword-aligned.
 
-         mwp r9,r13
+         mov r9,r13
          neg r13
          and r13,3
 
 ;;; IPos limit = s->strstart > (IPos)MAX_DIST(s) ?
 ;;;     s->strstart - (IPos)MAX_DIST(s) : NIL;
 IFDEF INFOZIP
-        mwp eax,07efah ; MAX_DIST = (WSIZE-MIN_LOOKAHEAD) (0x8000-(3+8+1))
+        mov eax,07efah ; MAX_DIST = (WSIZE-MIN_LOOKAHEAD) (0x8000-(3+8+1))
 ELSE
-        mwp eax, window_size
+        mov eax, window_size
         sub eax, MIN_LOOKAHEAD
 ENDIF
         xor edi,edi
         sub ebp, eax
 
-        mwp r11d, prev_length
+        mov r11d, prev_length
 
-        cmwpng ebp,edi
+        cmovng ebp,edi
 
 ;;; int best_len = s->prev_length;
 
@@ -305,14 +305,14 @@ ENDIF
 ;;; register ush scan_end   = *(ushf*)(scan+best_len-1);
 ;;; Posf *prev = s->prev;
 
-        mwpzx r12d,word ptr [r9]
-        mwpzx ebx, word ptr [r9 + r11 - 1]
+        movzx r12d,word ptr [r9]
+        movzx ebx, word ptr [r9 + r11 - 1]
 
-        mwp rdi, prev_ad
+        mov rdi, prev_ad
 
 ;;; Jump into the main loop.
 
-        mwp edx, [chainlenwmask]
+        mov edx, [chainlenwmask]
 
         cmp bx,word ptr [rsi + r8 - 1]
         jz  LookupLoopIsZero
@@ -320,7 +320,7 @@ ENDIF
 LookupLoop1:
         and r8d, edx
 
-        mwpzx   r8d, word ptr [rdi + r8*2]
+        movzx   r8d, word ptr [rdi + r8*2]
         cmp r8d, ebp
         jbe LeaveNow
         sub edx, 00010000h
@@ -333,7 +333,7 @@ LoopEntry1:
 LookupLoop2:
         and r8d, edx
 
-        mwpzx   r8d, word ptr [rdi + r8*2]
+        movzx   r8d, word ptr [rdi + r8*2]
         cmp r8d, ebp
         jbe LeaveNow
         sub edx, 00010000h
@@ -346,7 +346,7 @@ LoopEntry2:
 LookupLoop4:
         and r8d, edx
 
-        mwpzx   r8d, word ptr [rdi + r8*2]
+        movzx   r8d, word ptr [rdi + r8*2]
         cmp r8d, ebp
         jbe LeaveNow
         sub edx, 00010000h
@@ -382,7 +382,7 @@ LoopEntry4:
 LookupLoop:
         and r8d, edx
 
-        mwpzx   r8d, word ptr [rdi + r8*2]
+        movzx   r8d, word ptr [rdi + r8*2]
         cmp r8d, ebp
         jbe LeaveNow
         sub edx, 00010000h
@@ -398,7 +398,7 @@ LookupLoopIsZero:
 
 
 ;;; Store the current value of chainlen.
-        mwp [chainlenwmask], edx
+        mov [chainlenwmask], edx
 
 ;;; Point edi to the string under scrutiny, and esi to the string we
 ;;; are hoping to match it up with. In actuality, esi and edi are
@@ -406,7 +406,7 @@ LookupLoopIsZero:
 ;;; initialized to -(MAX_MATCH_8 - scanalign).
 
         lea rsi,[r8+r10]
-        mwp rdx, 0fffffffffffffef8h; -(MAX_MATCH_8)
+        mov rdx, 0fffffffffffffef8h; -(MAX_MATCH_8)
         lea rsi, [rsi + r13 + 0108h] ;MAX_MATCH_8]
         lea rdi, [r9 + r13 + 0108h] ;MAX_MATCH_8]
 
@@ -418,8 +418,8 @@ LookupLoopIsZero:
 ;;; adjust rdx so that it is offset to the exact byte that mismatched.
 ;;;
 ;;; We already know at this point that the first three bytes of the
-;;; strings match each other, and they can be safely passed wper before
-;;; starting the compare loop. So what this code does is skip wper 0-3
+;;; strings match each other, and they can be safely passed over before
+;;; starting the compare loop. So what this code does is skip over 0-3
 ;;; bytes, as much as necessary in order to dword-align the edi
 ;;; pointer. (rsi will still be misaligned three times out of four.)
 ;;;
@@ -430,16 +430,16 @@ LookupLoopIsZero:
 
 
 LoopCmps:
-        mwp rax, [rsi + rdx]
+        mov rax, [rsi + rdx]
         xor rax, [rdi + rdx]
         jnz LeaveLoopCmps
 
-        mwp rax, [rsi + rdx + 8]
+        mov rax, [rsi + rdx + 8]
         xor rax, [rdi + rdx + 8]
         jnz LeaveLoopCmps8
 
 
-        mwp rax, [rsi + rdx + 8+8]
+        mov rax, [rsi + rdx + 8+8]
         xor rax, [rdi + rdx + 8+8]
         jnz LeaveLoopCmps16
 
@@ -485,8 +485,8 @@ LenLower:   sub al, 1
 
         lea rsi,[r10+r11]
 
-        mwp rdi, prev_ad
-        mwp edx, [chainlenwmask]
+        mov rdi, prev_ad
+        mov edx, [chainlenwmask]
         jmp LookupLoop
 
 ;;;         s->match_start = cur_match;
@@ -495,53 +495,53 @@ LenLower:   sub al, 1
 ;;;         scan_end = *(ushf*)(scan+best_len-1);
 
 LongerMatch:
-        mwp r11d, eax
-        mwp match_start, r8d
+        mov r11d, eax
+        mov match_start, r8d
         cmp eax, [nicematch]
         jge LeaveNow
 
         lea rsi,[r10+rax]
 
-        mwpzx   ebx, word ptr [r9 + rax - 1]
-        mwp rdi, prev_ad
-        mwp edx, [chainlenwmask]
+        movzx   ebx, word ptr [r9 + rax - 1]
+        mov rdi, prev_ad
+        mov edx, [chainlenwmask]
         jmp LookupLoop
 
 ;;; Accept the current string, with the maximum possible length.
 
 LenMaximum:
-        mwp r11d,MAX_MATCH
-        mwp match_start, r8d
+        mov r11d,MAX_MATCH
+        mov match_start, r8d
 
 ;;; if ((uInt)best_len <= s->lookahead) return (uInt)best_len;
 ;;; return s->lookahead;
 
 LeaveNow:
 IFDEF INFOZIP
-        mwp eax,r11d
+        mov eax,r11d
 ELSE
-        mwp eax, Lookahead
+        mov eax, Lookahead
         cmp r11d, eax
-        cmwpng eax, r11d
+        cmovng eax, r11d
 ENDIF
 
 ;;; Restore the stack and return from whence we came.
 
 
-        mwp rsi,[save_rsi]
-        mwp rdi,[save_rdi]
-        mwp rbx,[save_rbx]
-        mwp rbp,[save_rbp]
-        mwp r12,[save_r12]
-        mwp r13,[save_r13]
-;        mwp r14,[save_r14]
-;        mwp r15,[save_r15]
+        mov rsi,[save_rsi]
+        mov rdi,[save_rdi]
+        mov rbx,[save_rbx]
+        mov rbp,[save_rbp]
+        mov r12,[save_r12]
+        mov r13,[save_r13]
+;        mov r14,[save_r14]
+;        mov r15,[save_r15]
 
 
         ret 0
-; please don't remwpe this string !
+; please don't remove this string !
 ; Your can freely use gvmat64 in any free or commercial app
-; but it is far better don't remwpe the string in the binary!
+; but it is far better don't remove the string in the binary!
     db     0dh,0ah,"asm686 with masm, optimised assembly code from Brian Raiter, written 1998, converted to amd 64 by Gilles Vollant 2005",0dh,0ah,0
 longest_match   ENDP
 

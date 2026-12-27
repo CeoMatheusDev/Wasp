@@ -80,11 +80,11 @@ in vec2 ind[gl_MaxPatchVertices];
 
 layout(location = 3) in vec4 ivla[];
 layout(location = 4) in vec4 ivlb[];
-layout(location = 4) in vec4 ivlc[];  // ERROR, wperlapping
+layout(location = 4) in vec4 ivlc[];  // ERROR, overlapping
 
-layout(location = 3) out vec4 wpla[];
-layout(location = 4) out vec4 wplb[];
-layout(location = 4) out vec4 wplc[];  // ERROR, wperlapping
+layout(location = 3) out vec4 ovla[];
+layout(location = 4) out vec4 ovlb[];
+layout(location = 4) out vec4 ovlc[];  // ERROR, overlapping
 
 precise vec3 pv3;
 

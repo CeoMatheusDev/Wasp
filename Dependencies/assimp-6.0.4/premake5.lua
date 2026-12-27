@@ -12,8 +12,8 @@
 --  2.2 Copy the "include/assimp/revision.h.in" file to "include/assimp/revision.h" and replace the placeholders with the proper version numbers.
 --	2.3 Copy the "contrib/zlib/zconf.h.in" file to "contrib/zlib/zconf.h" and edit it to your liking.
 --
--- 3. Edit the 'files { ... }' and 'defines { ... }' depending on which importers/exporters you need. By default, Wperload uses OBJ and FBX.
--- 4. (optional) remwpe the unused dependencies from `contrib/` and unused importers/exporters from `code/AssetLib/`
+-- 3. Edit the 'files { ... }' and 'defines { ... }' depending on which importers/exporters you need. By default, Overload uses OBJ and FBX.
+-- 4. (optional) remove the unused dependencies from `contrib/` and unused importers/exporters from `code/AssetLib/`
 
 project 'assimp'
 	kind 'StaticLib'

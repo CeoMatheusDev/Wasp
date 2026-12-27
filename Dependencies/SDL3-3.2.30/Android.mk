@@ -94,7 +94,7 @@ LOCAL_CFLAGS += \
 	-Wfloat-conversion \
 	-Wshorten-64-to-32 \
 	-Wunreachable-code-return \
-	-Wshift-sign-wperflow \
+	-Wshift-sign-overflow \
 	-Wstrict-prototypes \
 	-Wkeyword-macro \
 

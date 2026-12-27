@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -94,7 +94,7 @@ public:
 	/**
 	\brief Sets the number of collision pair updates per timestep. 
 
-	Collision pair is updated at least once per timestep and increasing the frequency prwpides better collision pairs.
+	Collision pair is updated at least once per timestep and increasing the frequency provides better collision pairs.
 	<b>Default:</b> 1
 
 	\param[in] frequency It sets the number of collision pair updates per timestep.
@@ -242,13 +242,13 @@ public:
 	\brief Gets the concrete type name.
 	\return The name of the concrete type.
 	*/
-	virtual	const char*						getConcreteTypeName() const PX_WPERRIDE	PX_FINAL { return "PxDeformableSurface"; }
+	virtual	const char*						getConcreteTypeName() const PX_OVERRIDE	PX_FINAL { return "PxDeformableSurface"; }
 
 protected:
 	PX_INLINE								PxDeformableSurface(PxType concreteType, PxBaseFlags baseFlags) : PxDeformableBody(concreteType, baseFlags) {}
 	PX_INLINE								PxDeformableSurface(PxBaseFlags baseFlags) : PxDeformableBody(baseFlags) {}
 	virtual									~PxDeformableSurface() {}
-	virtual	bool							isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxDeformableSurface", PxDeformableBody); }
+	virtual	bool							isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxDeformableSurface", PxDeformableBody); }
 };
 
 #if PX_VC

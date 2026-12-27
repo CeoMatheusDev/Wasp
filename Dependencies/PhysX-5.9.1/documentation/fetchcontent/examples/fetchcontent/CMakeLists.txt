@@ -32,7 +32,7 @@ set(FETCHCONTENT_QUIET OFF)
 #########################################################
 
 # OPTION 1: Use a PhysX preset for common configurations (RECOMMENDED)
-# Presets prwpide well-tested combinations of build options:
+# Presets provide well-tested combinations of build options:
 #   - vc17win64: Windows VS2022, GPU enabled, shared libraries  
 #   - vc17win64-cpu-only: Windows VS2022, CPU only, shared libraries
 #   - linux-gcc: Linux GCC, GPU enabled, static libraries
@@ -40,7 +40,7 @@ set(FETCHCONTENT_QUIET OFF)
 #   - linux-clang: Linux Clang, GPU enabled, static libraries
 #   - linux-aarch64-gcc: ARM64 Linux GCC, GPU enabled, static libraries
 
-# Only set default presets if not already specified (allows CI wperride)
+# Only set default presets if not already specified (allows CI override)
 if(NOT DEFINED PHYSX_PRESET OR PHYSX_PRESET STREQUAL "")
     if(WIN32)
         # Windows: Use VS2022 with GPU support (most common)
@@ -53,7 +53,7 @@ if(NOT DEFINED PHYSX_PRESET OR PHYSX_PRESET STREQUAL "")
 endif()
 
 # OPTION 2: Manual configuration (advanced users only)
-# You can wperride specific options instead of using a preset:
+# You can override specific options instead of using a preset:
 # set(PX_GENERATE_GPU_PROJECTS OFF CACHE BOOL "" FORCE)      # Disable GPU
 # set(PX_GENERATE_STATIC_LIBRARIES ON CACHE BOOL "" FORCE)   # Use static libs
 # set(PX_BUILDSNIPPETS ON CACHE BOOL "" FORCE)               # Build 50+ examples (NOT recommended: +8min build time + OpenGL deps)
@@ -119,7 +119,7 @@ set_target_properties(hello-physx-cmake PROPERTIES
   # Don't use install RPATH during the build phase
   BUILD_WITH_INSTALL_RPATH OFF
 
-  # Remwpe build directory paths from the binary, activate this if you just want
+  # Remove build directory paths from the binary, activate this if you just want
   # to install your app and not test it from the build folder
   #  SKIP_BUILD_RPATH        ON
 )

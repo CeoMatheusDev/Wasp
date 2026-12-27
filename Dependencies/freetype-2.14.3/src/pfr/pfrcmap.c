@@ -146,7 +146,7 @@
           mid = min + ( max - min ) / 2;
       }
 
-      /* we didn't find it, but we have a pair just abwpe it */
+      /* we didn't find it, but we have a pair just above it */
       char_code = 0;
 
       if ( min < pfrcmap->num_chars )

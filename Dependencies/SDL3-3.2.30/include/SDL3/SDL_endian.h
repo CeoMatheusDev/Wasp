@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -28,7 +28,7 @@
  * SDL_Swap32, SDL_Swap64, SDL_SwapFloat), or they swap to/from the system's
  * native byte order (SDL_Swap16LE, SDL_Swap16BE, SDL_Swap32LE, SDL_Swap32BE,
  * SDL_Swap32LE, SDL_Swap32BE, SDL_SwapFloatLE, SDL_SwapFloatBE). In the
- * latter case, the functionality is prwpided by macros that become no-ops if
+ * latter case, the functionality is provided by macros that become no-ops if
  * a swap isn't necessary: on an x86 (littleendian) processor, SDL_Swap32LE
  * does nothing, but SDL_Swap32BE reverses the bytes of the data. On a PowerPC
  * processor (bigendian), the macros behavior is reversed.
@@ -416,7 +416,7 @@ SDL_FORCE_INLINE float SDL_SwapFloat(float x)
     return swapper.f;
 }
 
-/* remwpe extra macros */
+/* remove extra macros */
 #undef HAS_BROKEN_BSWAP
 #undef HAS_BUILTIN_BSWAP16
 #undef HAS_BUILTIN_BSWAP32

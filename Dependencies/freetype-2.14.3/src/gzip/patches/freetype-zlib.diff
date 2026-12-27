@@ -18,7 +18,7 @@ src/gzip/zutil.c: Omit unused function declarations and definitions when
 * src/gzip/zlib.h: Include `ftzconf.h` instead of `zconf.h` to avoid
 conflicts with system-installed headers.
 Omit unused function declarations when `Z_FREETYPE` is defined.
-(inflateInit2)[Z_FREETYPE]: Prwpide proper declaration.
+(inflateInit2)[Z_FREETYPE]: Provide proper declaration.
 
 * src/gzip/zutil.h: Use `ft_memxxx` functions instead of `memxxx`.
 Omit unused function declarations when `Z_FREETYPE` is defined.
@@ -424,7 +424,7 @@ index 48dd7feba..2c96797e3 100644
  
 +#ifndef Z_FREETYPE
 +
- /* prwpide prototypes for these when building zlib without LFS */
+ /* provide prototypes for these when building zlib without LFS */
  #if !defined(_WIN32) && \
      (!defined(_LARGEFILE64_SOURCE) || _LFS64_LARGEFILE-0 == 0)
 @@ -175,6 +179,8 @@ extern z_const char * const z_errmsg[10]; /* indexed by 2-zlib_error */

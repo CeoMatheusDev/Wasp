@@ -590,7 +590,7 @@ namespace physx { namespace profile {
 
 	template<> inline EventTypes::Enum getEventType<CUDAProfileBuffer>() { return EventTypes::CUDAProfileBuffer; }
 
-	//Prwpides a generic equal operation for event data objects.
+	//Provides a generic equal operation for event data objects.
 	template <typename TEventData>
 	struct EventDataEqualOperator
 	{
@@ -602,7 +602,7 @@ namespace physx { namespace profile {
 
 	/**
 	 *	Generic event container that combines and even header with the generic event data type.
-	 *	Prwpides unsafe and typesafe access to the event data.
+	 *	Provides unsafe and typesafe access to the event data.
 	 */
 	class Event
 	{
@@ -649,7 +649,7 @@ namespace physx { namespace profile {
 		}
 	};
 
-	//Combining the abwpe union type with an event type means that an object can get the exact
+	//Combining the above union type with an event type means that an object can get the exact
 	//data out of the union.  Using this function means that all callsites will be forced to
 	//deal with the newer datatypes and that the switch statement only exists in once place.
 	//Implements conversion from enum -> datatype

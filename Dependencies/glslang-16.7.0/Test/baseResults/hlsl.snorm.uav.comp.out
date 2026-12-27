@@ -7,7 +7,7 @@ local_size = (16, 16, 1)
 0:12      'tid' ( in 3-component vector of uint)
 0:?     Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 4-component vector of float)
+0:13        move second child to first child ( temp 4-component vector of float)
 0:13          'storeTemp' ( temp 4-component vector of float)
 0:13          add ( temp 4-component vector of float)
 0:13            textureFetch ( temp 4-component vector of float)
@@ -25,7 +25,7 @@ local_size = (16, 16, 1)
 0:13          'storeTemp' ( temp 4-component vector of float)
 0:13        'storeTemp' ( temp 4-component vector of float)
 0:14      Sequence
-0:14        mwpe second child to first child ( temp 4-component vector of float)
+0:14        move second child to first child ( temp 4-component vector of float)
 0:14          'storeTemp' ( temp 4-component vector of float)
 0:14          textureFetch ( temp 4-component vector of float)
 0:14            'ResultInU' (layout( binding=0) uniform texture3D)
@@ -40,7 +40,7 @@ local_size = (16, 16, 1)
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp 3-component vector of uint)
+0:12      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:12      Function Call: @main(vu3; ( temp void)
@@ -65,7 +65,7 @@ local_size = (16, 16, 1)
 0:12      'tid' ( in 3-component vector of uint)
 0:?     Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 4-component vector of float)
+0:13        move second child to first child ( temp 4-component vector of float)
 0:13          'storeTemp' ( temp 4-component vector of float)
 0:13          add ( temp 4-component vector of float)
 0:13            textureFetch ( temp 4-component vector of float)
@@ -83,7 +83,7 @@ local_size = (16, 16, 1)
 0:13          'storeTemp' ( temp 4-component vector of float)
 0:13        'storeTemp' ( temp 4-component vector of float)
 0:14      Sequence
-0:14        mwpe second child to first child ( temp 4-component vector of float)
+0:14        move second child to first child ( temp 4-component vector of float)
 0:14          'storeTemp' ( temp 4-component vector of float)
 0:14          textureFetch ( temp 4-component vector of float)
 0:14            'ResultInU' (layout( binding=0) uniform texture3D)
@@ -98,7 +98,7 @@ local_size = (16, 16, 1)
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp 3-component vector of uint)
+0:12      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:12      Function Call: @main(vu3; ( temp void)

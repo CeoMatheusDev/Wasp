@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -42,7 +42,7 @@ namespace physx
 			Cm::PinnableArray<PxgConstraintPrePrep>	mJointPrePrepMapped;			// input (PxgConstraintPrePrep) we need to DMA to GPU so that GPU can fill in PxgConstraintData
 			Cm::PinnableArray<PxU32>				mDirtyIndicesMapped;			// the dirty list indices of PxgD6JointData
 			Cm::IDPool								mIDPool;						// each PxgD6JointData has an unique id. We can recycle the id when a joint has been
-																					// remwped from the joint manager
+																					// removed from the joint manager
 		};
 
 		struct CpuJoints
@@ -70,11 +70,11 @@ namespace physx
 		~PxgJointManager();
 
 		void	reserveMemory(PxU32 maxConstraintRows);
-		void	reserveMemoryPreAddRemwpe();  // reserveMemory() abwpe can not be used because it gets called after 
-		                                      // joints get added/remwped during constraint partitioning
+		void	reserveMemoryPreAddRemove();  // reserveMemory() above can not be used because it gets called after 
+		                                      // joints get added/removed during constraint partitioning
 
 		void	registerJoint(const Dy::Constraint& constraint);
-		void	remwpeJoint(PxU32 edgeIndex, PxArray<PxU32>& jointIndices, const IG::CPUExternalData& islandSimCpuData, const IG::GPUExternalData& islandSimGpuData);
+		void	removeJoint(PxU32 edgeIndex, PxArray<PxU32>& jointIndices, const IG::CPUExternalData& islandSimCpuData, const IG::GPUExternalData& islandSimGpuData);
 		void	addJoint(	PxU32 edgeIndex, const Dy::Constraint* constraint, IG::IslandSim& islandSim, PxArray<PxU32>& jointIndices, 
 							Cm::PinnableArray<PxgSolverConstraintManagerConstants>& managerIter, PxU32 uniqueId);
 		void	updateJoint(PxU32 edgeIndex, const Dy::Constraint* constraint);

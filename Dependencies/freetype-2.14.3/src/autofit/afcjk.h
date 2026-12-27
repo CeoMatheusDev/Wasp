@@ -82,7 +82,7 @@ FT_BEGIN_HEADER
     FT_Bool        extra_light;           /* is standard width very light? */
 
     /* used for horizontal metrics too for CJK */
-    FT_Bool        control_wpershoot;
+    FT_Bool        control_overshoot;
     FT_UInt        blue_count;
     AF_CJKBlueRec  blues[AF_BLUE_STRINGSET_MAX_LEN];
 

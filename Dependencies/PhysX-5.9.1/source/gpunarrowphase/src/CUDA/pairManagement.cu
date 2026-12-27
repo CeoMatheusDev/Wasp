@@ -1,10 +1,10 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 #include <assert.h>
-#include "SparseRemwpe.cuh"
+#include "SparseRemove.cuh"
 
 #include "cudaNpCommon.h"
 #include "PxgPersistentContactManifold.h"
@@ -21,32 +21,32 @@ namespace physx
 
 extern "C" __host__ void initNarrowphaseKernels7() {}
 
-extern "C" __global__ void remwpeContactManagers_Stage1(const PxgPairManagementData* PX_RESTRICT pairData)
+extern "C" __global__ void removeContactManagers_Stage1(const PxgPairManagementData* PX_RESTRICT pairData)
 {
-	initializeKeepDropBuffer(pairData->mTempAccumulator, pairData->mNbPairs, pairData->mNbToRemwpe);
+	initializeKeepDropBuffer(pairData->mTempAccumulator, pairData->mNbPairs, pairData->mNbToRemove);
 }
 
-extern "C" __global__ void remwpeContactManagers_Stage2(const PxgPairManagementData* PX_RESTRICT pairData)
+extern "C" __global__ void removeContactManagers_Stage2(const PxgPairManagementData* PX_RESTRICT pairData)
 {
-	markKeepDropBuff(pairData->mRemwpeIndices, pairData->mNbToRemwpe, pairData->mTempAccumulator, pairData->mNbPairs);
+	markKeepDropBuff(pairData->mRemoveIndices, pairData->mNbToRemove, pairData->mTempAccumulator, pairData->mNbPairs);
 }
 
-extern "C" __global__ void remwpeContactManagers_Stage3(const PxgPairManagementData* PX_RESTRICT pairData)
+extern "C" __global__ void removeContactManagers_Stage3(const PxgPairManagementData* PX_RESTRICT pairData)
 {
-	processKeepDropBuff<PxgNarrowPhaseBlockDims::REMWPE_CONTACT_MANAGERS, PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS>
+	processKeepDropBuff<PxgNarrowPhaseBlockDims::REMOVE_CONTACT_MANAGERS, PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS>
 		(pairData->mTempAccumulator, pairData->mNbPairs, pairData->mBlockSharedAccumulator);
 }
 
-extern "C" __global__ void remwpeContactManagers_Stage4(const PxgPairManagementData* PX_RESTRICT pairData)
+extern "C" __global__ void removeContactManagers_Stage4(const PxgPairManagementData* PX_RESTRICT pairData)
 {
-	accumulateKeepDrop<PxgNarrowPhaseGridDims::REMWPE_CONTACT_MANAGERS>(pairData->mTempAccumulator, pairData->mNbPairs, pairData->mBlockSharedAccumulator);
+	accumulateKeepDrop<PxgNarrowPhaseGridDims::REMOVE_CONTACT_MANAGERS>(pairData->mTempAccumulator, pairData->mNbPairs, pairData->mBlockSharedAccumulator);
 }
 
-extern "C" __global__ void remwpeContactManagers_Stage5(const PxgPairManagementData* PX_RESTRICT pairData, const bool copyManifold)
+extern "C" __global__ void removeContactManagers_Stage5(const PxgPairManagementData* PX_RESTRICT pairData, const bool copyManifold)
 {
 	const PxU32* PX_RESTRICT globalRunSumBuffer = pairData->mTempAccumulator;
 	const PxU32 totalSize = pairData->mNbPairs;
-	PxU32 nbToSwap = getNbSwapsRequired(globalRunSumBuffer, totalSize, pairData->mNbToRemwpe);
+	PxU32 nbToSwap = getNbSwapsRequired(globalRunSumBuffer, totalSize, pairData->mNbToRemove);
 	PxgContactManagerInput* inputData = pairData->mContactManagerInputData;
 	PxsContactManagerOutput* outputData = pairData->mContactManagerOutputData;
 	PxgPersistentContactManifold* manifolds = reinterpret_cast<PxgPersistentContactManifold*>(pairData->mPersistentContactManagers);
@@ -84,11 +84,11 @@ extern "C" __global__ void remwpeContactManagers_Stage5(const PxgPairManagementD
 	}
 }
 
-extern "C" __global__ void remwpeContactManagers_Stage5_CvxTri(const PxgPairManagementData* PX_RESTRICT pairData, const bool copyManifold)
+extern "C" __global__ void removeContactManagers_Stage5_CvxTri(const PxgPairManagementData* PX_RESTRICT pairData, const bool copyManifold)
 {
 	const PxU32* PX_RESTRICT globalRunSumBuffer = pairData->mTempAccumulator;
 	const PxU32 totalSize = pairData->mNbPairs;
-	PxU32 nbToSwap = getNbSwapsRequired(globalRunSumBuffer, totalSize, pairData->mNbToRemwpe);
+	PxU32 nbToSwap = getNbSwapsRequired(globalRunSumBuffer, totalSize, pairData->mNbToRemove);
 	PxgContactManagerInput* inputData = pairData->mContactManagerInputData;
 	PxsContactManagerOutput* outputData = pairData->mContactManagerOutputData;
 	PxgPersistentContactMultiManifold* manifolds = reinterpret_cast<PxgPersistentContactMultiManifold*>( pairData->mPersistentContactManagers);

@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -81,7 +81,7 @@ Token::Token(const char* sbegin, const char* send, TokenType type, size_t offset
 namespace {
 
 // ------------------------------------------------------------------------------------------------
-// signal tokenization error, this is always unrecwperable. Throws DeadlyImportError.
+// signal tokenization error, this is always unrecoverable. Throws DeadlyImportError.
 AI_WONT_RETURN void TokenizeError(const std::string& message, size_t offset) AI_WONT_RETURN_SUFFIX;
 AI_WONT_RETURN void TokenizeError(const std::string& message, size_t offset)
 {
@@ -230,7 +230,7 @@ void ReadData(const char*& sbegin_out, const char*& send_out, const char* input,
     }
 
     case 'b':
-        // TODO: what is the 'b' type code? Right now we just skip wper it /
+        // TODO: what is the 'b' type code? Right now we just skip over it /
         // take the full range we could get
         cursor = end;
         break;
@@ -366,7 +366,7 @@ bool ReadScope(TokenList &output_tokens, StackAllocator &token_allocator, const 
 
         output_tokens.push_back(new_Token(cursor, cursor + 1, TokenType_OPEN_BRACKET, Offset(input, cursor) ));
 
-        // XXX this is vulnerable to stack wperflowing ..
+        // XXX this is vulnerable to stack overflowing ..
         while(Offset(input, cursor) < end_offset - sentinel_block_length) {
             ReadScope(output_tokens, token_allocator, input, cursor, input + end_offset - sentinel_block_length, is64bits);
         }

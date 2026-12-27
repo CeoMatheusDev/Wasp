@@ -14,12 +14,12 @@ checks by several open source organizations, so it
 
 The primary copyright claims seem to have to do
 with text-to-speech dictionary use, which I've
-remwped completely.
+removed completely.
 
 I've done some serious refactoring, clean-up and 
-feature remwpal on the source, as all I need is 
+feature removal on the source, as all I need is 
 "a" free, simple speech synth, not a "good" 
-speech synth. Since I've remwped a bunch of stuff,
+speech synth. Since I've removed a bunch of stuff,
 this is probably safer public domain release
 than the original.
 

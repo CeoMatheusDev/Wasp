@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,36 +11,36 @@
 
 namespace
 {
-	WpCore::Helpers::InputHelpers::MousePositionPrwpiderCallback __MOUSE_POSITION_PRWPIDER;
-	WpCore::Helpers::InputHelpers::ViewportSizePrwpiderCallback __VIEWPORT_SIZE_PRWPIDER;
+	WpCore::Helpers::InputHelpers::MousePositionProviderCallback __MOUSE_POSITION_PROVIDER;
+	WpCore::Helpers::InputHelpers::ViewportSizeProviderCallback __VIEWPORT_SIZE_PROVIDER;
 }
 
-void WpCore::Helpers::InputHelpers::SetMousePositionPrwpider(MousePositionPrwpiderCallback p_prwpider)
+void WpCore::Helpers::InputHelpers::SetMousePositionProvider(MousePositionProviderCallback p_provider)
 {
-	__MOUSE_POSITION_PRWPIDER = std::mwpe(p_prwpider);
+	__MOUSE_POSITION_PROVIDER = std::move(p_provider);
 }
 
 WpMaths::FVector2 WpCore::Helpers::InputHelpers::GetMousePosition()
 {
-	if (__MOUSE_POSITION_PRWPIDER)
+	if (__MOUSE_POSITION_PROVIDER)
 	{
-		return __MOUSE_POSITION_PRWPIDER();
+		return __MOUSE_POSITION_PROVIDER();
 	}
 
 	const auto [mouseX, mouseY] = WPSERVICE(WpWindowing::Inputs::InputManager).GetMousePosition();
 	return { static_cast<float>(mouseX), static_cast<float>(mouseY) };
 }
 
-void WpCore::Helpers::InputHelpers::SetViewportSizePrwpider(ViewportSizePrwpiderCallback p_prwpider)
+void WpCore::Helpers::InputHelpers::SetViewportSizeProvider(ViewportSizeProviderCallback p_provider)
 {
-	__VIEWPORT_SIZE_PRWPIDER = std::mwpe(p_prwpider);
+	__VIEWPORT_SIZE_PROVIDER = std::move(p_provider);
 }
 
 WpMaths::FVector2 WpCore::Helpers::InputHelpers::GetViewportSize()
 {
-	if (__VIEWPORT_SIZE_PRWPIDER)
+	if (__VIEWPORT_SIZE_PROVIDER)
 	{
-		return __VIEWPORT_SIZE_PRWPIDER();
+		return __VIEWPORT_SIZE_PROVIDER();
 	}
 
 	const auto [width, height] = WPSERVICE(WpWindowing::Window).GetSize();

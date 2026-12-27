@@ -9,10 +9,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -70,7 +70,7 @@
 #endif
 
 #if (defined(__GNUC__) && __GNUC__ == 4 && __GNUC_MINOR__ <= 9 && !defined(__clang__))
-// GCC < 5 doesn't support wperloading on const&& for member functions
+// GCC < 5 doesn't support overloading on const&& for member functions
 #define SOL_TL_OPTIONAL_NO_CONSTRR
 
 // GCC < 5 doesn't support some standard C++11 type traits
@@ -133,9 +133,9 @@ namespace sol {
 #define SOL_TL_TRAITS_MUTEX
 		// C++14-style aliases for brevity
 		template <class T>
-		using remwpe_const_t = typename std::remwpe_const<T>::type;
+		using remove_const_t = typename std::remove_const<T>::type;
 		template <class T>
-		using remwpe_reference_t = typename std::remwpe_reference<T>::type;
+		using remove_reference_t = typename std::remove_reference<T>::type;
 		template <class T>
 		using decay_t = typename std::decay<T>::type;
 		template <bool E, class T = void>
@@ -183,7 +183,7 @@ namespace sol {
 #endif
 
 		// std::invoke from C++17
-		// https://stackwperflow.com/questions/38288042/c11-14-invoke-workaround
+		// https://stackoverflow.com/questions/38288042/c11-14-invoke-workaround
 		template <typename Fn, typename... Args,
 #ifdef SOL_TL_OPTIONAL_LIBCXX_MEM_FN_WORKAROUND
 		     typename = enable_if_t<!(is_pointer_to_non_const_member_func<Fn>::value && is_const_or_const_ref<Args...>::value)>,
@@ -286,7 +286,7 @@ namespace sol {
 		template <class T, class U = T>
 		struct is_nothrow_swappable : std::true_type { };
 #else
-		// https://stackwperflow.com/questions/26744589/what-is-a-proper-way-to-implement-is-swappable-to-test-for-the-swappable-concept
+		// https://stackoverflow.com/questions/26744589/what-is-a-proper-way-to-implement-is-swappable-to-test-for-the-swappable-concept
 		namespace swap_adl_tests {
 			// if swap ADL finds this then it would call std::swap otherwise (same
 			// signature)
@@ -311,7 +311,7 @@ namespace sol {
 
 			template <class T>
 			struct is_std_swap_noexcept
-			: std::integral_constant<bool, std::is_nothrow_mwpe_constructible<T>::value && std::is_nothrow_mwpe_assignable<T>::value> { };
+			: std::integral_constant<bool, std::is_nothrow_move_constructible<T>::value && std::is_nothrow_move_assignable<T>::value> { };
 
 			template <class T, std::size_t N>
 			struct is_std_swap_noexcept<T[N]> : is_std_swap_noexcept<T> { };
@@ -324,7 +324,7 @@ namespace sol {
 		struct is_swappable : std::integral_constant<bool,
 		                           decltype(detail::swap_adl_tests::can_swap<T, U>(0))::value
 		                                && (!decltype(detail::swap_adl_tests::uses_std<T, U>(0))::value
-		                                     || (std::is_mwpe_assignable<T>::value && std::is_mwpe_constructible<T>::value))> { };
+		                                     || (std::is_move_assignable<T>::value && std::is_move_constructible<T>::value))> { };
 
 		template <class T, std::size_t N>
 		struct is_swappable<T[N], T[N]> : std::integral_constant<bool,
@@ -388,7 +388,7 @@ namespace sol {
 			bool m_has_value = false;
 		};
 
-		// This base class prwpides some handy member functions which can be used in
+		// This base class provides some handy member functions which can be used in
 		// further derived classes
 		template <class T>
 		struct optional_operations_base : optional_storage_base<T> {
@@ -433,11 +433,11 @@ namespace sol {
 				return this->m_value;
 			}
 			SOL_TL_OPTIONAL_11_CONSTEXPR T&& get() && {
-				return std::mwpe(this->m_value);
+				return std::move(this->m_value);
 			}
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 			constexpr const T&& get() const&& {
-				return std::mwpe(this->m_value);
+				return std::move(this->m_value);
 			}
 #endif
 		};
@@ -471,50 +471,50 @@ namespace sol {
 			optional_copy_base& operator=(optional_copy_base&& rhs) = default;
 		};
 
-// This class manages conditionally having a trivial mwpe constructor
+// This class manages conditionally having a trivial move constructor
 // Unfortunately there's no way to achieve this in GCC < 5 AFAIK, since it
-// doesn't implement an analogue to std::is_trivially_mwpe_constructible. We
-// have to make do with a non-trivial mwpe constructor even if T is trivially
-// mwpe constructible
+// doesn't implement an analogue to std::is_trivially_move_constructible. We
+// have to make do with a non-trivial move constructor even if T is trivially
+// move constructible
 #ifndef SOL_TL_OPTIONAL_GCC49
-		template <class T, bool = std::is_trivially_mwpe_constructible<T>::value>
-		struct optional_mwpe_base : optional_copy_base<T> {
+		template <class T, bool = std::is_trivially_move_constructible<T>::value>
+		struct optional_move_base : optional_copy_base<T> {
 			using optional_copy_base<T>::optional_copy_base;
 		};
 #else
 		template <class T, bool = false>
-		struct optional_mwpe_base;
+		struct optional_move_base;
 #endif
 		template <class T>
-		struct optional_mwpe_base<T, false> : optional_copy_base<T> {
+		struct optional_move_base<T, false> : optional_copy_base<T> {
 			using optional_copy_base<T>::optional_copy_base;
 
-			optional_mwpe_base() = default;
-			optional_mwpe_base(const optional_mwpe_base& rhs) = default;
+			optional_move_base() = default;
+			optional_move_base(const optional_move_base& rhs) = default;
 
-			optional_mwpe_base(optional_mwpe_base&& rhs) noexcept(std::is_nothrow_mwpe_constructible<T>::value) {
+			optional_move_base(optional_move_base&& rhs) noexcept(std::is_nothrow_move_constructible<T>::value) {
 				if (rhs.has_value()) {
-					this->construct(std::mwpe(rhs.get()));
+					this->construct(std::move(rhs.get()));
 				}
 				else {
 					this->m_has_value = false;
 				}
 			}
-			optional_mwpe_base& operator=(const optional_mwpe_base& rhs) = default;
-			optional_mwpe_base& operator=(optional_mwpe_base&& rhs) = default;
+			optional_move_base& operator=(const optional_move_base& rhs) = default;
+			optional_move_base& operator=(optional_move_base&& rhs) = default;
 		};
 
 		// This class manages conditionally having a trivial copy assignment operator
 		template <class T,
 		     bool = SOL_TL_OPTIONAL_IS_TRIVIALLY_COPY_ASSIGNABLE(T) && SOL_TL_OPTIONAL_IS_TRIVIALLY_COPY_CONSTRUCTIBLE(T)
 		          && SOL_TL_OPTIONAL_IS_TRIVIALLY_DESTRUCTIBLE(T)>
-		struct optional_copy_assign_base : optional_mwpe_base<T> {
-			using optional_mwpe_base<T>::optional_mwpe_base;
+		struct optional_copy_assign_base : optional_move_base<T> {
+			using optional_move_base<T>::optional_move_base;
 		};
 
 		template <class T>
-		struct optional_copy_assign_base<T, false> : optional_mwpe_base<T> {
-			using optional_mwpe_base<T>::optional_mwpe_base;
+		struct optional_copy_assign_base<T, false> : optional_move_base<T> {
+			using optional_move_base<T>::optional_move_base;
 
 			optional_copy_assign_base() = default;
 			optional_copy_assign_base(const optional_copy_assign_base& rhs) = default;
@@ -527,43 +527,43 @@ namespace sol {
 			optional_copy_assign_base& operator=(optional_copy_assign_base&& rhs) = default;
 		};
 
-// This class manages conditionally having a trivial mwpe assignment operator
+// This class manages conditionally having a trivial move assignment operator
 // Unfortunately there's no way to achieve this in GCC < 5 AFAIK, since it
-// doesn't implement an analogue to std::is_trivially_mwpe_assignable. We have
-// to make do with a non-trivial mwpe assignment operator even if T is trivially
-// mwpe assignable
+// doesn't implement an analogue to std::is_trivially_move_assignable. We have
+// to make do with a non-trivial move assignment operator even if T is trivially
+// move assignable
 #ifndef SOL_TL_OPTIONAL_GCC49
 		template <class T,
-		     bool = std::is_trivially_destructible<T>::value&& std::is_trivially_mwpe_constructible<T>::value&& std::is_trivially_mwpe_assignable<T>::value>
-		struct optional_mwpe_assign_base : optional_copy_assign_base<T> {
+		     bool = std::is_trivially_destructible<T>::value&& std::is_trivially_move_constructible<T>::value&& std::is_trivially_move_assignable<T>::value>
+		struct optional_move_assign_base : optional_copy_assign_base<T> {
 			using optional_copy_assign_base<T>::optional_copy_assign_base;
 		};
 #else
 		template <class T, bool = false>
-		struct optional_mwpe_assign_base;
+		struct optional_move_assign_base;
 #endif
 
 		template <class T>
-		struct optional_mwpe_assign_base<T, false> : optional_copy_assign_base<T> {
+		struct optional_move_assign_base<T, false> : optional_copy_assign_base<T> {
 			using optional_copy_assign_base<T>::optional_copy_assign_base;
 
-			optional_mwpe_assign_base() = default;
-			optional_mwpe_assign_base(const optional_mwpe_assign_base& rhs) = default;
+			optional_move_assign_base() = default;
+			optional_move_assign_base(const optional_move_assign_base& rhs) = default;
 
-			optional_mwpe_assign_base(optional_mwpe_assign_base&& rhs) = default;
+			optional_move_assign_base(optional_move_assign_base&& rhs) = default;
 
-			optional_mwpe_assign_base& operator=(const optional_mwpe_assign_base& rhs) = default;
+			optional_move_assign_base& operator=(const optional_move_assign_base& rhs) = default;
 
-			optional_mwpe_assign_base& operator=(optional_mwpe_assign_base&& rhs) noexcept(
-			     std::is_nothrow_mwpe_constructible<T>::value&& std::is_nothrow_mwpe_assignable<T>::value) {
-				this->assign(std::mwpe(rhs));
+			optional_move_assign_base& operator=(optional_move_assign_base&& rhs) noexcept(
+			     std::is_nothrow_move_constructible<T>::value&& std::is_nothrow_move_assignable<T>::value) {
+				this->assign(std::move(rhs));
 				return *this;
 			}
 		};
 
-		// optional_delete_ctor_base will conditionally delete copy and mwpe
-		// constructors depending on whether T is copy/mwpe constructible
-		template <class T, bool EnableCopy = std::is_copy_constructible<T>::value, bool EnableMwpe = std::is_mwpe_constructible<T>::value>
+		// optional_delete_ctor_base will conditionally delete copy and move
+		// constructors depending on whether T is copy/move constructible
+		template <class T, bool EnableCopy = std::is_copy_constructible<T>::value, bool EnableMove = std::is_move_constructible<T>::value>
 		struct optional_delete_ctor_base {
 			optional_delete_ctor_base() = default;
 			optional_delete_ctor_base(const optional_delete_ctor_base&) = default;
@@ -599,10 +599,10 @@ namespace sol {
 			optional_delete_ctor_base& operator=(optional_delete_ctor_base&&) noexcept = default;
 		};
 
-		// optional_delete_assign_base will conditionally delete copy and mwpe
-		// constructors depending on whether T is copy/mwpe constructible + assignable
+		// optional_delete_assign_base will conditionally delete copy and move
+		// constructors depending on whether T is copy/move constructible + assignable
 		template <class T, bool EnableCopy = (std::is_copy_constructible<T>::value && std::is_copy_assignable<T>::value),
-		     bool EnableMwpe = (std::is_mwpe_constructible<T>::value && std::is_mwpe_assignable<T>::value)>
+		     bool EnableMove = (std::is_move_constructible<T>::value && std::is_move_assignable<T>::value)>
 		struct optional_delete_assign_base {
 			optional_delete_assign_base() = default;
 			optional_delete_assign_base(const optional_delete_assign_base&) = default;
@@ -660,7 +660,7 @@ namespace sol {
 		/// @brief Default-constructs an optional exception.
 		bad_optional_access() = default;
 		/// @brief Returns a pointer to a null-terminated string containing the reason for the exception.
-		const char* what() const noexcept wperride {
+		const char* what() const noexcept override {
 			return "Optional has no value";
 		}
 	};
@@ -672,17 +672,17 @@ namespace sol {
 	/// destroyed. The initialization state of the contained object is tracked by
 	/// the optional object.
 	template <class T>
-	class optional : private detail::optional_mwpe_assign_base<T>,
+	class optional : private detail::optional_move_assign_base<T>,
 	                 private detail::optional_delete_ctor_base<T>,
 	                 private detail::optional_delete_assign_base<T> {
-		using base = detail::optional_mwpe_assign_base<T>;
+		using base = detail::optional_move_assign_base<T>;
 
 		static_assert(!std::is_same<T, in_place_t>::value, "instantiation of optional with in_place_t is ill-formed");
 		static_assert(!std::is_same<detail::decay_t<T>, nullopt_t>::value, "instantiation of optional with nullopt_t is ill-formed");
 
 	public:
 // The different versions for C++14 and 11 are needed because deduced return
-// types are not SFINAE-safe. This prwpides better support for things like
+// types are not SFINAE-safe. This provides better support for things like
 // generic lambdas. C.f.
 // http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0826r0.html
 #if defined(SOL_TL_OPTIONAL_CXX14) && !defined(SOL_TL_OPTIONAL_GCC49) && !defined(SOL_TL_OPTIONAL_GCC54) && !defined(SOL_TL_OPTIONAL_GCC55)
@@ -711,7 +711,7 @@ namespace sol {
 			using result = detail::invoke_result_t<F, T&&>;
 			static_assert(detail::is_optional<result>::value, "F must return an optional");
 
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : result(nullopt);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : result(nullopt);
 		}
 
 		/// \group and_then
@@ -732,7 +732,7 @@ namespace sol {
 			using result = detail::invoke_result_t<F, const T&&>;
 			static_assert(detail::is_optional<result>::value, "F must return an optional");
 
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : result(nullopt);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : result(nullopt);
 		}
 #endif
 #else
@@ -761,7 +761,7 @@ namespace sol {
 			using result = detail::invoke_result_t<F, T&&>;
 			static_assert(detail::is_optional<result>::value, "F must return an optional");
 
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : result(nullopt);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : result(nullopt);
 		}
 
 		/// \group and_then
@@ -782,7 +782,7 @@ namespace sol {
 			using result = detail::invoke_result_t<F, const T&&>;
 			static_assert(detail::is_optional<result>::value, "F must return an optional");
 
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : result(nullopt);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : result(nullopt);
 		}
 #endif
 #endif
@@ -806,7 +806,7 @@ namespace sol {
 		/// \synopsis template <class F> constexpr auto map(F &&f) &&;
 		template <class F>
 		SOL_TL_OPTIONAL_11_CONSTEXPR auto map(F&& f) && {
-			return optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 
 		/// \group map
@@ -820,7 +820,7 @@ namespace sol {
 		/// \synopsis template <class F> constexpr auto map(F &&f) const&&;
 		template <class F>
 		constexpr auto map(F&& f) const&& {
-			return optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 #else
 		/// \brief Carries out some operation on the stored object if there is one.
@@ -841,7 +841,7 @@ namespace sol {
 		/// \synopsis template <class F> auto map(F &&f) &&;
 		template <class F>
 		SOL_TL_OPTIONAL_11_CONSTEXPR decltype(optional_map_impl(std::declval<optional&&>(), std::declval<F&&>())) map(F&& f) && {
-			return optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 
 		/// \group map
@@ -856,7 +856,7 @@ namespace sol {
 		/// \synopsis template <class F> auto map(F &&f) const&&;
 		template <class F>
 		constexpr decltype(optional_map_impl(std::declval<const optional&&>(), std::declval<F&&>())) map(F&& f) const&& {
-			return optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 #endif
 #endif
@@ -890,7 +890,7 @@ namespace sol {
 		template <class F, detail::enable_if_ret_void<F>* = nullptr>
 		optional<T> or_else(F&& f) && {
 			if (has_value())
-				return std::mwpe(*this);
+				return std::move(*this);
 
 			std::forward<F>(f)();
 			return nullopt;
@@ -899,7 +899,7 @@ namespace sol {
 		/// \exclude
 		template <class F, detail::disable_if_ret_void<F>* = nullptr>
 		optional<T> SOL_TL_OPTIONAL_11_CONSTEXPR or_else(F&& f) && {
-			return has_value() ? std::mwpe(*this) : std::forward<F>(f)();
+			return has_value() ? std::move(*this) : std::forward<F>(f)();
 		}
 
 		/// \group or_else
@@ -924,7 +924,7 @@ namespace sol {
 		template <class F, detail::enable_if_ret_void<F>* = nullptr>
 		optional<T> or_else(F&& f) const&& {
 			if (has_value())
-				return std::mwpe(*this);
+				return std::move(*this);
 
 			std::forward<F>(f)();
 			return nullopt;
@@ -933,7 +933,7 @@ namespace sol {
 		/// \exclude
 		template <class F, detail::disable_if_ret_void<F>* = nullptr>
 		optional<T> or_else(F&& f) const&& {
-			return has_value() ? std::mwpe(*this) : std::forward<F>(f)();
+			return has_value() ? std::move(*this) : std::forward<F>(f)();
 		}
 #endif
 
@@ -952,7 +952,7 @@ namespace sol {
 		/// \group map_or
 		template <class F, class U>
 		U map_or(F&& f, U&& u) && {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u);
 		}
 
 		/// \group map_or
@@ -965,7 +965,7 @@ namespace sol {
 		/// \group map_or
 		template <class F, class U>
 		U map_or(F&& f, U&& u) const&& {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u);
 		}
 #endif
 
@@ -988,7 +988,7 @@ namespace sol {
 		/// &&;
 		template <class F, class U>
 		detail::invoke_result_t<U> map_or_else(F&& f, U&& u) && {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u)();
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u)();
 		}
 
 		/// \group map_or_else
@@ -1005,7 +1005,7 @@ namespace sol {
 		/// const &&;
 		template <class F, class U>
 		detail::invoke_result_t<U> map_or_else(F&& f, U&& u) const&& {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u)();
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u)();
 		}
 #endif
 
@@ -1029,35 +1029,35 @@ namespace sol {
 
 		/// \group disjunction
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional disjunction(const optional& rhs) && {
-			return has_value() ? std::mwpe(*this) : rhs;
+			return has_value() ? std::move(*this) : rhs;
 		}
 
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \group disjunction
 		constexpr optional disjunction(const optional& rhs) const&& {
-			return has_value() ? std::mwpe(*this) : rhs;
+			return has_value() ? std::move(*this) : rhs;
 		}
 #endif
 
 		/// \group disjunction
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional disjunction(optional&& rhs) & {
-			return has_value() ? *this : std::mwpe(rhs);
+			return has_value() ? *this : std::move(rhs);
 		}
 
 		/// \group disjunction
 		constexpr optional disjunction(optional&& rhs) const& {
-			return has_value() ? *this : std::mwpe(rhs);
+			return has_value() ? *this : std::move(rhs);
 		}
 
 		/// \group disjunction
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional disjunction(optional&& rhs) && {
-			return has_value() ? std::mwpe(*this) : std::mwpe(rhs);
+			return has_value() ? std::move(*this) : std::move(rhs);
 		}
 
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \group disjunction
 		constexpr optional disjunction(optional&& rhs) const&& {
-			return has_value() ? std::mwpe(*this) : std::mwpe(rhs);
+			return has_value() ? std::move(*this) : std::move(rhs);
 		}
 #endif
 
@@ -1078,7 +1078,7 @@ namespace sol {
 
 		/// \group take
 		optional take() && {
-			optional ret = std::mwpe(*this);
+			optional ret = std::move(*this);
 			reset();
 			return ret;
 		}
@@ -1086,7 +1086,7 @@ namespace sol {
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \group take
 		optional take() const&& {
-			optional ret = std::mwpe(*this);
+			optional ret = std::move(*this);
 			reset();
 			return ret;
 		}
@@ -1108,7 +1108,7 @@ namespace sol {
 		/// it. Otherwise, the constructed optional is empty.
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional(const optional& rhs) = default;
 
-		/// Mwpe constructor
+		/// Move constructor
 		///
 		/// If `rhs` contains a value, the stored value is direct-initialized with
 		/// it. Otherwise, the constructed optional is empty.
@@ -1144,7 +1144,7 @@ namespace sol {
 #else
 		/// Constructs the stored value with `u`.
 		/// \synopsis template <class U=T> constexpr optional(U &&u);
-		constexpr optional(T&& u) : base(in_place, std::mwpe(u)) {
+		constexpr optional(T&& u) : base(in_place, std::move(u)) {
 		}
 
 		/// \exclude
@@ -1169,19 +1169,19 @@ namespace sol {
 			}
 		}
 
-		/// Converting mwpe constructor.
+		/// Converting move constructor.
 		/// \synopsis template <class U> optional(optional<U> &&rhs);
 		template <class U, detail::enable_from_other<T, U, U&&>* = nullptr, detail::enable_if_t<std::is_convertible<U&&, T>::value>* = nullptr>
 		optional(optional<U>&& rhs) {
 			if (rhs.has_value()) {
-				this->construct(std::mwpe(*rhs));
+				this->construct(std::move(*rhs));
 			}
 		}
 
 		/// \exclude
 		template <class U, detail::enable_from_other<T, U, U&&>* = nullptr, detail::enable_if_t<!std::is_convertible<U&&, T>::value>* = nullptr>
 		explicit optional(optional<U>&& rhs) {
-			this->construct(std::mwpe(*rhs));
+			this->construct(std::move(*rhs));
 		}
 
 		/// Destroys the stored value if there is one.
@@ -1205,9 +1205,9 @@ namespace sol {
 		/// value in `*this`.
 		optional& operator=(const optional& rhs) = default;
 
-		/// Mwpe assignment.
+		/// Move assignment.
 		///
-		/// Mwpes the value from `rhs` if there is one. Otherwise resets the stored
+		/// Moves the value from `rhs` if there is one. Otherwise resets the stored
 		/// value in `*this`.
 		optional& operator=(optional&& rhs) = default;
 
@@ -1250,16 +1250,16 @@ namespace sol {
 		}
 
 		// TODO check exception guarantee
-		/// Converting mwpe assignment operator.
+		/// Converting move assignment operator.
 		///
-		/// Mwpes the value from `rhs` if there is one. Otherwise resets the stored
+		/// Moves the value from `rhs` if there is one. Otherwise resets the stored
 		/// value in `*this`.
 		/// \synopsis optional &operator=(optional<U> && rhs);
 		template <class U, detail::enable_assign_from_other<T, U, U>* = nullptr>
 		optional& operator=(optional<U>&& rhs) {
 			if (has_value()) {
 				if (rhs.has_value()) {
-					this->m_value = std::mwpe(*rhs);
+					this->m_value = std::move(*rhs);
 				}
 				else {
 					this->hard_reset();
@@ -1267,7 +1267,7 @@ namespace sol {
 			}
 
 			if (rhs.has_value()) {
-				this->construct(std::mwpe(*rhs));
+				this->construct(std::move(*rhs));
 			}
 
 			return *this;
@@ -1298,21 +1298,21 @@ namespace sol {
 		///
 		/// If neither optionals have a value, nothing happens.
 		/// If both have a value, the values are swapped.
-		/// If one has a value, it is mwped to the other and the mwpee is left
+		/// If one has a value, it is moved to the other and the movee is left
 		/// valueless.
-		void swap(optional& rhs) noexcept(std::is_nothrow_mwpe_constructible<T>::value&& detail::is_nothrow_swappable<T>::value) {
+		void swap(optional& rhs) noexcept(std::is_nothrow_move_constructible<T>::value&& detail::is_nothrow_swappable<T>::value) {
 			if (has_value()) {
 				if (rhs.has_value()) {
 					using std::swap;
 					swap(**this, *rhs);
 				}
 				else {
-					new (std::addressof(rhs.m_value)) T(std::mwpe(this->m_value));
+					new (std::addressof(rhs.m_value)) T(std::move(this->m_value));
 					this->m_value.T::~T();
 				}
 			}
 			else if (rhs.has_value()) {
-				new (std::addressof(this->m_value)) T(std::mwpe(rhs.m_value));
+				new (std::addressof(this->m_value)) T(std::move(rhs.m_value));
 				rhs.m_value.T::~T();
 			}
 		}
@@ -1347,13 +1347,13 @@ namespace sol {
 
 		/// \exclude
 		SOL_TL_OPTIONAL_11_CONSTEXPR T&& operator*() && {
-			return std::mwpe(this->m_value);
+			return std::move(this->m_value);
 		}
 
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \exclude
 		constexpr const T&& operator*() const&& {
-			return std::mwpe(this->m_value);
+			return std::move(this->m_value);
 		}
 #endif
 
@@ -1395,7 +1395,7 @@ namespace sol {
 		/// \exclude
 		SOL_TL_OPTIONAL_11_CONSTEXPR T&& value() && {
 			if (has_value())
-				return std::mwpe(this->m_value);
+				return std::move(this->m_value);
 #if SOL_IS_OFF(SOL_EXCEPTIONS)
 			std::abort();
 #else
@@ -1407,7 +1407,7 @@ namespace sol {
 		/// \exclude
 		SOL_TL_OPTIONAL_11_CONSTEXPR const T&& value() const&& {
 			if (has_value())
-				return std::mwpe(this->m_value);
+				return std::move(this->m_value);
 #if SOL_IS_OFF(SOL_EXCEPTIONS)
 			std::abort();
 #else
@@ -1427,7 +1427,7 @@ namespace sol {
 		/// \group value_or
 		template <class U>
 		SOL_TL_OPTIONAL_11_CONSTEXPR T value_or(U&& u) && {
-			static_assert(std::is_mwpe_constructible<T>::value && std::is_convertible<U&&, T>::value, "T must be mwpe constructible and convertible from U");
+			static_assert(std::is_move_constructible<T>::value && std::is_convertible<U&&, T>::value, "T must be move constructible and convertible from U");
 			return has_value() ? **this : static_cast<T>(std::forward<U>(u));
 		}
 
@@ -1605,7 +1605,7 @@ namespace sol {
 	}
 
 	/// \synopsis template <class T>  \n  void swap(optional<T> &lhs, optional<T> &rhs);
-	template <class T, detail::enable_if_t<std::is_mwpe_constructible<T>::value>* = nullptr, detail::enable_if_t<detail::is_swappable<T>::value>* = nullptr>
+	template <class T, detail::enable_if_t<std::is_move_constructible<T>::value>* = nullptr, detail::enable_if_t<detail::is_swappable<T>::value>* = nullptr>
 	void swap(optional<T>& lhs, optional<T>& rhs) noexcept(noexcept(lhs.swap(rhs))) {
 		return lhs.swap(rhs);
 	}
@@ -1675,7 +1675,7 @@ namespace sol {
 	} // namespace detail
 
 	/// Specialization for when `T` is a reference. `optional<T&>` acts similarly
-	/// to a `T*`, but prwpides more operations and shows intent more clearly.
+	/// to a `T*`, but provides more operations and shows intent more clearly.
 	///
 	/// *Examples*:
 	///
@@ -1700,7 +1700,7 @@ namespace sol {
 	class optional<T&> {
 	public:
 // The different versions for C++14 and 11 are needed because deduced return
-// types are not SFINAE-safe. This prwpides better support for things like
+// types are not SFINAE-safe. This provides better support for things like
 // generic lambdas. C.f.
 // http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0826r0.html
 #if defined(SOL_TL_OPTIONAL_CXX14) && !defined(SOL_TL_OPTIONAL_GCC49) && !defined(SOL_TL_OPTIONAL_GCC54) && !defined(SOL_TL_OPTIONAL_GCC55)
@@ -1824,7 +1824,7 @@ namespace sol {
 		/// \synopsis template <class F> constexpr auto map(F &&f) &&;
 		template <class F>
 		SOL_TL_OPTIONAL_11_CONSTEXPR auto map(F&& f) && {
-			return detail::optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return detail::optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 
 		/// \group map
@@ -1838,7 +1838,7 @@ namespace sol {
 		/// \synopsis template <class F> constexpr auto map(F &&f) const&&;
 		template <class F>
 		constexpr auto map(F&& f) const&& {
-			return detail::optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return detail::optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 #else
 		/// \brief Carries out some operation on the stored object if there is one.
@@ -1859,7 +1859,7 @@ namespace sol {
 		/// \synopsis template <class F> auto map(F &&f) &&;
 		template <class F>
 		SOL_TL_OPTIONAL_11_CONSTEXPR decltype(detail::optional_map_impl(std::declval<optional&&>(), std::declval<F&&>())) map(F&& f) && {
-			return detail::optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return detail::optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 
 		/// \group map
@@ -1874,7 +1874,7 @@ namespace sol {
 		/// \synopsis template <class F> auto map(F &&f) const&&;
 		template <class F>
 		constexpr decltype(detail::optional_map_impl(std::declval<const optional&&>(), std::declval<F&&>())) map(F&& f) const&& {
-			return detail::optional_map_impl(std::mwpe(*this), std::forward<F>(f));
+			return detail::optional_map_impl(std::move(*this), std::forward<F>(f));
 		}
 #endif
 #endif
@@ -1907,7 +1907,7 @@ namespace sol {
 		template <class F, detail::enable_if_ret_void<F>* = nullptr>
 		optional<T> or_else(F&& f) && {
 			if (has_value())
-				return std::mwpe(*this);
+				return std::move(*this);
 
 			std::forward<F>(f)();
 			return nullopt;
@@ -1916,7 +1916,7 @@ namespace sol {
 		/// \exclude
 		template <class F, detail::disable_if_ret_void<F>* = nullptr>
 		optional<T> SOL_TL_OPTIONAL_11_CONSTEXPR or_else(F&& f) && {
-			return has_value() ? std::mwpe(*this) : std::forward<F>(f)();
+			return has_value() ? std::move(*this) : std::forward<F>(f)();
 		}
 
 		/// \group or_else
@@ -1941,7 +1941,7 @@ namespace sol {
 		template <class F, detail::enable_if_ret_void<F>* = nullptr>
 		optional<T> or_else(F&& f) const&& {
 			if (has_value())
-				return std::mwpe(*this);
+				return std::move(*this);
 
 			std::forward<F>(f)();
 			return nullopt;
@@ -1950,7 +1950,7 @@ namespace sol {
 		/// \exclude
 		template <class F, detail::disable_if_ret_void<F>* = nullptr>
 		optional<T> or_else(F&& f) const&& {
-			return has_value() ? std::mwpe(*this) : std::forward<F>(f)();
+			return has_value() ? std::move(*this) : std::forward<F>(f)();
 		}
 #endif
 
@@ -1969,7 +1969,7 @@ namespace sol {
 		/// \group map_or
 		template <class F, class U>
 		U map_or(F&& f, U&& u) && {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u);
 		}
 
 		/// \group map_or
@@ -1982,7 +1982,7 @@ namespace sol {
 		/// \group map_or
 		template <class F, class U>
 		U map_or(F&& f, U&& u) const&& {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u);
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u);
 		}
 #endif
 
@@ -2005,7 +2005,7 @@ namespace sol {
 		/// &&;
 		template <class F, class U>
 		detail::invoke_result_t<U> map_or_else(F&& f, U&& u) && {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u)();
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u)();
 		}
 
 		/// \group map_or_else
@@ -2022,7 +2022,7 @@ namespace sol {
 		/// const &&;
 		template <class F, class U>
 		detail::invoke_result_t<U> map_or_else(F&& f, U&& u) const&& {
-			return has_value() ? detail::invoke(std::forward<F>(f), std::mwpe(**this)) : std::forward<U>(u)();
+			return has_value() ? detail::invoke(std::forward<F>(f), std::move(**this)) : std::forward<U>(u)();
 		}
 #endif
 
@@ -2046,35 +2046,35 @@ namespace sol {
 
 		/// \group disjunction
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional disjunction(const optional& rhs) && {
-			return has_value() ? std::mwpe(*this) : rhs;
+			return has_value() ? std::move(*this) : rhs;
 		}
 
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \group disjunction
 		constexpr optional disjunction(const optional& rhs) const&& {
-			return has_value() ? std::mwpe(*this) : rhs;
+			return has_value() ? std::move(*this) : rhs;
 		}
 #endif
 
 		/// \group disjunction
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional disjunction(optional&& rhs) & {
-			return has_value() ? *this : std::mwpe(rhs);
+			return has_value() ? *this : std::move(rhs);
 		}
 
 		/// \group disjunction
 		constexpr optional disjunction(optional&& rhs) const& {
-			return has_value() ? *this : std::mwpe(rhs);
+			return has_value() ? *this : std::move(rhs);
 		}
 
 		/// \group disjunction
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional disjunction(optional&& rhs) && {
-			return has_value() ? std::mwpe(*this) : std::mwpe(rhs);
+			return has_value() ? std::move(*this) : std::move(rhs);
 		}
 
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \group disjunction
 		constexpr optional disjunction(optional&& rhs) const&& {
-			return has_value() ? std::mwpe(*this) : std::mwpe(rhs);
+			return has_value() ? std::move(*this) : std::move(rhs);
 		}
 #endif
 
@@ -2095,7 +2095,7 @@ namespace sol {
 
 		/// \group take
 		optional take() && {
-			optional ret = std::mwpe(*this);
+			optional ret = std::move(*this);
 			reset();
 			return ret;
 		}
@@ -2103,7 +2103,7 @@ namespace sol {
 #ifndef SOL_TL_OPTIONAL_NO_CONSTRR
 		/// \group take
 		optional take() const&& {
-			optional ret = std::mwpe(*this);
+			optional ret = std::move(*this);
 			reset();
 			return ret;
 		}
@@ -2126,7 +2126,7 @@ namespace sol {
 		/// it. Otherwise, the constructed optional is empty.
 		SOL_TL_OPTIONAL_11_CONSTEXPR optional(const optional& rhs) noexcept = default;
 
-		/// Mwpe constructor
+		/// Move constructor
 		///
 		/// If `rhs` contains a value, the stored value is direct-initialized with
 		/// it. Otherwise, the constructed optional is empty.
@@ -2196,7 +2196,7 @@ namespace sol {
 		///
 		/// If neither optionals have a value, nothing happens.
 		/// If both have a value, the values are swapped.
-		/// If one has a value, it is mwped to the other and the mwpee is left
+		/// If one has a value, it is moved to the other and the movee is left
 		/// valueless.
 		void swap(optional& rhs) noexcept {
 			std::swap(m_value, rhs.m_value);
@@ -2293,7 +2293,7 @@ namespace std {
 			if (!o.has_value())
 				return 0;
 
-			return ::std::hash<::sol::detail::remwpe_const_t<T>>()(*o);
+			return ::std::hash<::sol::detail::remove_const_t<T>>()(*o);
 		}
 	};
 } // namespace std

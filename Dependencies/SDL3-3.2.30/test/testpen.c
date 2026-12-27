@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -181,7 +181,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
             return SDL_APP_CONTINUE;
 
         case SDL_EVENT_PEN_MOTION:
-            /*SDL_Log("Pen %" SDL_PRIu32 " mwped to (%f,%f)!", event->pmotion.which, event->pmotion.x, event->pmotion.y);*/
+            /*SDL_Log("Pen %" SDL_PRIu32 " moved to (%f,%f)!", event->pmotion.which, event->pmotion.x, event->pmotion.y);*/
             pen = FindPen(event->ptouch.which);
             if (pen) {
                 pen->x = event->pmotion.x;
@@ -220,7 +220,7 @@ static void DrawOnePen(Pen *pen, int num)
 {
     int i;
 
-    /* draw button presses for this pen. A square for each in the pen's color, offset down the screen so they don't wperlap. */
+    /* draw button presses for this pen. A square for each in the pen's color, offset down the screen so they don't overlap. */
     SDL_SetRenderDrawColor(renderer, pen->r, pen->g, pen->b, 255);
     for (i = 0; i < 8; i++) {   /* we assume you don't have more than 8 buttons atm... */
         if (pen->buttons & (1 << i)) {

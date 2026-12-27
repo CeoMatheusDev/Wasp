@@ -1,10 +1,10 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 #include "GuSweepBoxSphere.h"
-#include "GuWperlapTests.h"
+#include "GuOverlapTests.h"
 #include "GuSphere.h"
 #include "GuBoxConversion.h"
 #include "GuCapsule.h"
@@ -30,12 +30,12 @@ static const PxVec3 gNearPlaneNormal[] =
 
 bool Gu::sweepBoxSphere(const Box& box, PxReal sphereRadius, const PxVec3& spherePos, const PxVec3& dir, PxReal length, PxReal& min_dist, PxVec3& normal, PxHitFlags hitFlags)
 {
-	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 	{
-		// PT: test if shapes initially wperlap
+		// PT: test if shapes initially overlap
 		if(intersectSphereBox(Sphere(spherePos, sphereRadius), box))
 		{
-			// Wperlap
+			// Overlap
 			min_dist	= 0.0f;
 			normal		= -dir;
 			return true;
@@ -85,7 +85,7 @@ bool Gu::sweepBoxSphere(const Box& box, PxReal sphereRadius, const PxVec3& spher
 
 	const PxVec3 localDir = box.rotateInv(dir);
 
-	// PT: when the box exactly touches the sphere, the test for initial wperlap can fail on some platforms.
+	// PT: when the box exactly touches the sphere, the test for initial overlap can fail on some platforms.
 	// In this case we reach the sweep code below, which may return a slightly negative time of impact (it should be 0.0
 	// but it ends up a bit negative because of limited FPU accuracy). The epsilon ensures that we correctly detect a hit
 	// in this case.

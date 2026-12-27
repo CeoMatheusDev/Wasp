@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,14 +25,14 @@ void WpUI::Widgets::Buttons::Toggle::_Draw_Impl()
 	const ImVec2 origin = ImGui::GetCursorScreenPos();
 	const ImVec2 posB   = { origin.x + widthA + kSep, origin.y };
 
-	// Single interaction area cwpering the entire pill
+	// Single interaction area covering the entire pill
 	const bool clicked = ImGui::InvisibleButton(m_widgetID.c_str(), { widthA + kSep + widthB, height });
-	const bool hwpered = ImGui::IsItemHwpered();
+	const bool hovered = ImGui::IsItemHovered();
 	const bool pressed = ImGui::IsItemActive();
 
 	auto pickColor = [&](bool isActive) -> ImU32 {
 		const Types::ColorEffector& effector = pressed ? (isActive ? activePressedColor   : inactivePressedColor)
-		                                     : hwpered ? (isActive ? activeHwperedColor   : inactiveHwperedColor)
+		                                     : hovered ? (isActive ? activeHoveredColor   : inactiveHoveredColor)
 		                                     :           (isActive ? activeColor          : inactiveColor);
 		const Types::Color c = effector.Resolve();
 		return ImGui::ColorConvertFloat4ToU32({ c.r, c.g, c.b, c.a });

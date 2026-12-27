@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -114,7 +114,7 @@ static __device__ void updateWakeCounter(bool& freeze, float4& solverBodyLinVel,
 			}
 
 			/*KS: New algorithm for sleeping when using stabilization:
-			* Energy *this frame* must be higher than sleep threshold and accumulated energy wper previous frames
+			* Energy *this frame* must be higher than sleep threshold and accumulated energy over previous frames
 			* must be higher than clusterFactor*energyThreshold.
 			*/
 			if (wc < wakeCounterResetTime * 0.5f || wc < dt)
@@ -133,7 +133,7 @@ static __device__ void updateWakeCounter(bool& freeze, float4& solverBodyLinVel,
 
 				if (frameNormalizedEnergy >= sleepThreshold)
 				{
-					//Compute energy wper sleep preparation time
+					//Compute energy over sleep preparation time
 		
 					const PxReal sleepAngular = sleepAngVelAcc.multiply(sleepAngVelAcc).dot(inertia) * invMass;
 					const PxReal sleepLinear = sleepLinVelAcc.magnitudeSquared();
@@ -144,7 +144,7 @@ static __device__ void updateWakeCounter(bool& freeze, float4& solverBodyLinVel,
 					// scale threshold by cluster factor (more contacts => higher sleep threshold)
 					const PxReal threshold = sleepClusterFactor * sleepThreshold;
 
-					//If energy wper sleep preparation time is high
+					//If energy over sleep preparation time is high
 					if (normalizedEnergy >= threshold)
 					{
 						//Wake up

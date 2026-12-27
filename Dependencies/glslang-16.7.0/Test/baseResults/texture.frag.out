@@ -1,6 +1,6 @@
 texture.frag
-WARNING: 0:14: varying deprecated in version 130; may be remwped in future release
-WARNING: 0:15: varying deprecated in version 130; may be remwped in future release
+WARNING: 0:14: varying deprecated in version 130; may be removed in future release
+WARNING: 0:15: varying deprecated in version 130; may be removed in future release
 
 Shader version: 130
 0:? Sequence
@@ -8,39 +8,39 @@ Shader version: 130
 0:17    Function Parameters: 
 0:19    Sequence
 0:19      Sequence
-0:19        mwpe second child to first child ( temp float)
+0:19        move second child to first child ( temp float)
 0:19          'blendscale' ( temp float)
 0:19          Constant:
 0:19            1.789000
 0:20      Sequence
-0:20        mwpe second child to first child ( temp float)
+0:20        move second child to first child ( temp float)
 0:20          'bias' ( temp float)
 0:20          Constant:
 0:20            2.000000
 0:21      Sequence
-0:21        mwpe second child to first child ( temp float)
+0:21        move second child to first child ( temp float)
 0:21          'lod' ( temp float)
 0:21          Constant:
 0:21            3.000000
 0:22      Sequence
-0:22        mwpe second child to first child ( temp float)
+0:22        move second child to first child ( temp float)
 0:22          'proj' ( temp float)
 0:22          Constant:
 0:22            2.000000
 0:23      Sequence
-0:23        mwpe second child to first child ( temp float)
+0:23        move second child to first child ( temp float)
 0:23          'coords1D' ( temp float)
 0:23          Constant:
 0:23            1.789000
 0:24      Sequence
-0:24        mwpe second child to first child ( temp 3-component vector of float)
+0:24        move second child to first child ( temp 3-component vector of float)
 0:24          'coords3D' ( temp 3-component vector of float)
 0:24          Constant:
 0:24            1.789000
 0:24            2.718000
 0:24            3.453000
 0:25      Sequence
-0:25        mwpe second child to first child ( temp 4-component vector of float)
+0:25        move second child to first child ( temp 4-component vector of float)
 0:25          'coords4D' ( temp 4-component vector of float)
 0:25          Constant:
 0:25            1.789000
@@ -48,7 +48,7 @@ Shader version: 130
 0:25            3.453000
 0:25            2.000000
 0:26      Sequence
-0:26        mwpe second child to first child ( temp 4-component vector of float)
+0:26        move second child to first child ( temp 4-component vector of float)
 0:26          'color' ( temp 4-component vector of float)
 0:26          Constant:
 0:26            0.000000
@@ -188,13 +188,13 @@ Shader version: 130
 0:55          'coords4D' ( temp 4-component vector of float)
 0:55          'bias' ( temp float)
 0:57      Sequence
-0:57        mwpe second child to first child ( temp 2-component vector of int)
+0:57        move second child to first child ( temp 2-component vector of int)
 0:57          'iCoords2D' ( temp 2-component vector of int)
 0:57          Constant:
 0:57            0 (const int)
 0:57            5 (const int)
 0:58      Sequence
-0:58        mwpe second child to first child ( temp int)
+0:58        move second child to first child ( temp int)
 0:58          'iLod' ( temp int)
 0:58          Constant:
 0:58            1 (const int)
@@ -205,12 +205,12 @@ Shader version: 130
 0:60          'iCoords2D' ( temp 2-component vector of int)
 0:60          'iLod' ( temp int)
 0:62      Sequence
-0:62        mwpe second child to first child ( temp 2-component vector of float)
+0:62        move second child to first child ( temp 2-component vector of float)
 0:62          'gradX' ( temp 2-component vector of float)
 0:62          dPdx ( global 2-component vector of float)
 0:62            'coords2D' ( smooth in 2-component vector of float)
 0:63      Sequence
-0:63        mwpe second child to first child ( temp 2-component vector of float)
+0:63        move second child to first child ( temp 2-component vector of float)
 0:63          'gradY' ( temp 2-component vector of float)
 0:63          dPdy ( global 2-component vector of float)
 0:63            'coords2D' ( smooth in 2-component vector of float)
@@ -259,7 +259,7 @@ Shader version: 130
 0:70            'lod' ( temp float)
 0:70          'gradX' ( temp 2-component vector of float)
 0:70          'gradY' ( temp 2-component vector of float)
-0:72      mwpe second child to first child ( temp 4-component vector of float)
+0:72      move second child to first child ( temp 4-component vector of float)
 0:72        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:72        mix ( global 4-component vector of float)
 0:72          'color' ( temp 4-component vector of float)
@@ -290,39 +290,39 @@ Shader version: 130
 0:17    Function Parameters: 
 0:19    Sequence
 0:19      Sequence
-0:19        mwpe second child to first child ( temp float)
+0:19        move second child to first child ( temp float)
 0:19          'blendscale' ( temp float)
 0:19          Constant:
 0:19            1.789000
 0:20      Sequence
-0:20        mwpe second child to first child ( temp float)
+0:20        move second child to first child ( temp float)
 0:20          'bias' ( temp float)
 0:20          Constant:
 0:20            2.000000
 0:21      Sequence
-0:21        mwpe second child to first child ( temp float)
+0:21        move second child to first child ( temp float)
 0:21          'lod' ( temp float)
 0:21          Constant:
 0:21            3.000000
 0:22      Sequence
-0:22        mwpe second child to first child ( temp float)
+0:22        move second child to first child ( temp float)
 0:22          'proj' ( temp float)
 0:22          Constant:
 0:22            2.000000
 0:23      Sequence
-0:23        mwpe second child to first child ( temp float)
+0:23        move second child to first child ( temp float)
 0:23          'coords1D' ( temp float)
 0:23          Constant:
 0:23            1.789000
 0:24      Sequence
-0:24        mwpe second child to first child ( temp 3-component vector of float)
+0:24        move second child to first child ( temp 3-component vector of float)
 0:24          'coords3D' ( temp 3-component vector of float)
 0:24          Constant:
 0:24            1.789000
 0:24            2.718000
 0:24            3.453000
 0:25      Sequence
-0:25        mwpe second child to first child ( temp 4-component vector of float)
+0:25        move second child to first child ( temp 4-component vector of float)
 0:25          'coords4D' ( temp 4-component vector of float)
 0:25          Constant:
 0:25            1.789000
@@ -330,7 +330,7 @@ Shader version: 130
 0:25            3.453000
 0:25            2.000000
 0:26      Sequence
-0:26        mwpe second child to first child ( temp 4-component vector of float)
+0:26        move second child to first child ( temp 4-component vector of float)
 0:26          'color' ( temp 4-component vector of float)
 0:26          Constant:
 0:26            0.000000
@@ -470,13 +470,13 @@ Shader version: 130
 0:55          'coords4D' ( temp 4-component vector of float)
 0:55          'bias' ( temp float)
 0:57      Sequence
-0:57        mwpe second child to first child ( temp 2-component vector of int)
+0:57        move second child to first child ( temp 2-component vector of int)
 0:57          'iCoords2D' ( temp 2-component vector of int)
 0:57          Constant:
 0:57            0 (const int)
 0:57            5 (const int)
 0:58      Sequence
-0:58        mwpe second child to first child ( temp int)
+0:58        move second child to first child ( temp int)
 0:58          'iLod' ( temp int)
 0:58          Constant:
 0:58            1 (const int)
@@ -487,12 +487,12 @@ Shader version: 130
 0:60          'iCoords2D' ( temp 2-component vector of int)
 0:60          'iLod' ( temp int)
 0:62      Sequence
-0:62        mwpe second child to first child ( temp 2-component vector of float)
+0:62        move second child to first child ( temp 2-component vector of float)
 0:62          'gradX' ( temp 2-component vector of float)
 0:62          dPdx ( global 2-component vector of float)
 0:62            'coords2D' ( smooth in 2-component vector of float)
 0:63      Sequence
-0:63        mwpe second child to first child ( temp 2-component vector of float)
+0:63        move second child to first child ( temp 2-component vector of float)
 0:63          'gradY' ( temp 2-component vector of float)
 0:63          dPdy ( global 2-component vector of float)
 0:63            'coords2D' ( smooth in 2-component vector of float)
@@ -541,7 +541,7 @@ Shader version: 130
 0:70            'lod' ( temp float)
 0:70          'gradX' ( temp 2-component vector of float)
 0:70          'gradY' ( temp 2-component vector of float)
-0:72      mwpe second child to first child ( temp 4-component vector of float)
+0:72      move second child to first child ( temp 4-component vector of float)
 0:72        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:72        mix ( global 4-component vector of float)
 0:72          'color' ( temp 4-component vector of float)

@@ -26,7 +26,7 @@ float cos(float x)   // ERROR: can't redefine built-in functions
 {
 	return 1.0;
 }
-bool radians(bool x) // ERROR: can't wperload built-in functions
+bool radians(bool x) // ERROR: can't overload built-in functions
 {
     return true;
 }

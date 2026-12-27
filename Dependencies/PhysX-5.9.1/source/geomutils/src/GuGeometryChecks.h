@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@
 namespace physx
 {
 
-	// We sometimes wperload capsule code for spheres, so every sphere should have 
+	// We sometimes overload capsule code for spheres, so every sphere should have 
 	// valid capsule data (height = 0). This is preferable to a typedef so that we
 	// can maintain traits separately for a sphere, but some care is required to deal
 	// with the fact that when a reference to a capsule is extracted, it may have its

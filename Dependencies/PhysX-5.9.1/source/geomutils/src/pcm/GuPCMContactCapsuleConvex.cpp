@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@ using namespace aos;
 
 static bool fullContactsGenerationCapsuleConvex(const CapsuleV& capsule, const ConvexHullV& convexHull, const PxMatTransformV& aToB, const PxTransformV& transf0,const PxTransformV& transf1,
 												PersistentContact* manifoldContacts, PxContactBuffer& contactBuffer, bool idtScale, PersistentContactManifold& manifold, Vec3VArg normal, 
-												const Vec3VArg closest, PxReal tolerance, const FloatVArg contactDist, bool doWperlapTest, PxRenderOutput* renderOutput, PxReal toleranceLength)
+												const Vec3VArg closest, PxReal tolerance, const FloatVArg contactDist, bool doOverlapTest, PxRenderOutput* renderOutput, PxReal toleranceLength)
 {
 	PX_UNUSED(renderOutput);
 	PolygonalData polyData;
@@ -30,7 +30,7 @@ static bool fullContactsGenerationCapsuleConvex(const CapsuleV& capsule, const C
 	static_cast<SupportLocal*>(PX_PLACEMENT_NEW(buff, SupportLocalImpl<ConvexHullV>)(convexHull, transf1, convexHull.vertex2Shape, convexHull.shape2Vertex, idtScale)));
 
 	PxU32 numContacts = 0;
-	if(!generateFullContactManifold(capsule, polyData, map, aToB, manifoldContacts, numContacts, contactDist, normal, closest, tolerance, doWperlapTest, toleranceLength))
+	if(!generateFullContactManifold(capsule, polyData, map, aToB, manifoldContacts, numContacts, contactDist, normal, closest, tolerance, doOverlapTest, toleranceLength))
 		return false;
 
 	if (numContacts > 0)
@@ -42,7 +42,7 @@ static bool fullContactsGenerationCapsuleConvex(const CapsuleV& capsule, const C
 	}
 	else
 	{
-		if (!doWperlapTest)
+		if (!doOverlapTest)
 		{
 			normal = transf1.rotate(normal);
 			manifold.addManifoldContactsToContactBuffer(contactBuffer, normal, normal, transf0, capsule.radius, contactDist);
@@ -125,7 +125,7 @@ bool Gu::pcmContactCapsuleConvex(GU_CONTACT_METHOD_ARGS)
 		}
 
 		PersistentContact* manifoldContacts = PX_CP_TO_PCP(contactBuffer.contacts);
-		bool doWperlapTest = false;
+		bool doOverlapTest = false;
 		if(status == GJK_NON_INTERSECT)
 		{
 			return false;
@@ -182,14 +182,14 @@ bool Gu::pcmContactCapsuleConvex(GU_CONTACT_METHOD_ARGS)
 				}
 				else
 				{
-					doWperlapTest = true;   
+					doOverlapTest = true;   
 				}
 			}
 		
-			if(initialContacts == 0 || bLostContacts || doWperlapTest)
+			if(initialContacts == 0 || bLostContacts || doOverlapTest)
 			{
 				return fullContactsGenerationCapsuleConvex(capsule, convexHull, aToB, transf0, transf1, manifoldContacts, contactBuffer, idtScale, manifold, output.normal, 
-					output.closestB, convexHull.getMarginF(), contactDist, doWperlapTest, renderOutput, toleranceLength);
+					output.closestB, convexHull.getMarginF(), contactDist, doOverlapTest, renderOutput, toleranceLength);
 			}
 			else
 			{

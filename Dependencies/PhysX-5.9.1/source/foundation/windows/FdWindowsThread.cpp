@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -301,7 +301,7 @@ void PxThreadImpl::setName(const char* name)
 		info.dwFlags = 0;
 
 		// C++ Exceptions are disabled for this project, but SEH is not (and cannot be)
-		// http://stackwperflow.com/questions/943087/what-exactly-will-happen-if-i-disable-c-exceptions-in-a-project
+		// http://stackoverflow.com/questions/943087/what-exactly-will-happen-if-i-disable-c-exceptions-in-a-project
 		__try
 		{
 			RaiseException(NS_MS_VC_EXCEPTION, 0, sizeof(info) / sizeof(ULONG_PTR), (ULONG_PTR*)&info);
@@ -321,8 +321,8 @@ void PxThreadImpl::setPriority(PxThreadPriority::Enum prio)
 	case PxThreadPriority::eHIGH:
 		rc = SetThreadPriority(getThread(this)->thread, THREAD_PRIORITY_HIGHEST);
 		break;
-	case PxThreadPriority::eABWPE_NORMAL:
-		rc = SetThreadPriority(getThread(this)->thread, THREAD_PRIORITY_ABWPE_NORMAL);
+	case PxThreadPriority::eABOVE_NORMAL:
+		rc = SetThreadPriority(getThread(this)->thread, THREAD_PRIORITY_ABOVE_NORMAL);
 		break;
 	case PxThreadPriority::eNORMAL:
 		rc = SetThreadPriority(getThread(this)->thread, THREAD_PRIORITY_NORMAL);
@@ -346,11 +346,11 @@ PxThreadPriority::Enum PxThreadImpl::getPriority(Id threadId)
 {
 	PxThreadPriority::Enum retval = PxThreadPriority::eLOW;
 	int priority = GetThreadPriority((HANDLE)threadId);
-	PX_COMPILE_TIME_ASSERT(THREAD_PRIORITY_HIGHEST > THREAD_PRIORITY_ABWPE_NORMAL);
+	PX_COMPILE_TIME_ASSERT(THREAD_PRIORITY_HIGHEST > THREAD_PRIORITY_ABOVE_NORMAL);
 	if(priority >= THREAD_PRIORITY_HIGHEST)
 		retval = PxThreadPriority::eHIGH;
-	else if(priority >= THREAD_PRIORITY_ABWPE_NORMAL)
-		retval = PxThreadPriority::eABWPE_NORMAL;
+	else if(priority >= THREAD_PRIORITY_ABOVE_NORMAL)
+		retval = PxThreadPriority::eABOVE_NORMAL;
 	else if(priority >= THREAD_PRIORITY_NORMAL)
 		retval = PxThreadPriority::eNORMAL;
 	else if(priority >= THREAD_PRIORITY_BELOW_NORMAL)

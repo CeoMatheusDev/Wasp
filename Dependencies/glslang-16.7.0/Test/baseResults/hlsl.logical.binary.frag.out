@@ -33,7 +33,7 @@ gl_FragCoord origin is upper left
 0:14              Constant:
 0:14                2 (const uint)
 0:14        true case is null
-0:17      mwpe second child to first child ( temp 4-component vector of float)
+0:17      move second child to first child ( temp 4-component vector of float)
 0:17        Color: direct index for structure ( temp 4-component vector of float)
 0:17          'psout' ( temp structure{ temp 4-component vector of float Color})
 0:17          Constant:
@@ -49,7 +49,7 @@ gl_FragCoord origin is upper left
 0:12    Function Parameters: 
 0:?     Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Color' (layout( location=0) out 4-component vector of float)
 0:12          Color: direct index for structure ( temp 4-component vector of float)
 0:12            Function Call: @main( ( temp structure{ temp 4-component vector of float Color})
@@ -97,7 +97,7 @@ gl_FragCoord origin is upper left
 0:14              Constant:
 0:14                2 (const uint)
 0:14        true case is null
-0:17      mwpe second child to first child ( temp 4-component vector of float)
+0:17      move second child to first child ( temp 4-component vector of float)
 0:17        Color: direct index for structure ( temp 4-component vector of float)
 0:17          'psout' ( temp structure{ temp 4-component vector of float Color})
 0:17          Constant:
@@ -113,7 +113,7 @@ gl_FragCoord origin is upper left
 0:12    Function Parameters: 
 0:?     Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Color' (layout( location=0) out 4-component vector of float)
 0:12          Color: direct index for structure ( temp 4-component vector of float)
 0:12            Function Call: @main( ( temp structure{ temp 4-component vector of float Color})

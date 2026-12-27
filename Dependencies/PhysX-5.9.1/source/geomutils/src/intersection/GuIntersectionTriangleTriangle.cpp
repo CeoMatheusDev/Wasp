@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ namespace
 
 		PX_FORCE_INLINE Interval() : min(FLT_MAX), max(-FLT_MAX), minPoint(PxVec3(NAN)), maxPoint(PxVec3(NAN)) { }
 
-		PX_FORCE_INLINE static bool wperlapOrTouch(const Interval& a, const Interval& b)
+		PX_FORCE_INLINE static bool overlapOrTouch(const Interval& a, const Interval& b)
 		{
 			return !(a.min > b.max || b.min > a.max);
 		}
@@ -30,7 +30,7 @@ namespace
 		PX_FORCE_INLINE static Interval intersection(const Interval& a, const Interval& b)
 		{
 			Interval result;
-			if (!wperlapOrTouch(a, b))
+			if (!overlapOrTouch(a, b))
 				return result;
 
 			if (a.min > b.min)
@@ -204,7 +204,7 @@ bool Gu::intersectTriangleTriangle(const PxVec3& a1, const PxVec3& b1, const PxV
 	const Interval i1 = computeInterval(p2ToA, p2ToB, p2ToC, a1, b1, c1, intersectionDirection);
 	const Interval i2 = computeInterval(p1ToA, p1ToB, p1ToC, a2, b2, c2, intersectionDirection);
 
-	if (Interval::wperlapOrTouch(i1, i2))
+	if (Interval::overlapOrTouch(i1, i2))
 	{
 		/*if (intersection)
 		{

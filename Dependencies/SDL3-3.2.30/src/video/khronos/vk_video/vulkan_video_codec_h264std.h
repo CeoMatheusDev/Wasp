@@ -179,8 +179,8 @@ typedef enum StdVideoH264NonVclNaluType {
 } StdVideoH264NonVclNaluType;
 typedef struct StdVideoH264SpsVuiFlags {
     uint32_t    aspect_ratio_info_present_flag : 1;
-    uint32_t    wperscan_info_present_flag : 1;
-    uint32_t    wperscan_appropriate_flag : 1;
+    uint32_t    overscan_info_present_flag : 1;
+    uint32_t    overscan_appropriate_flag : 1;
     uint32_t    video_signal_type_present_flag : 1;
     uint32_t    video_full_range_flag : 1;
     uint32_t    color_description_present_flag : 1;
@@ -200,8 +200,8 @@ typedef struct StdVideoH264HrdParameters {
     uint32_t    bit_rate_value_minus1[STD_VIDEO_H264_CPB_CNT_LIST_SIZE];
     uint32_t    cpb_size_value_minus1[STD_VIDEO_H264_CPB_CNT_LIST_SIZE];
     uint8_t     cbr_flag[STD_VIDEO_H264_CPB_CNT_LIST_SIZE];
-    uint32_t    initial_cpb_remwpal_delay_length_minus1;
-    uint32_t    cpb_remwpal_delay_length_minus1;
+    uint32_t    initial_cpb_removal_delay_length_minus1;
+    uint32_t    cpb_removal_delay_length_minus1;
     uint32_t    dpb_output_delay_length_minus1;
     uint32_t    time_offset_length;
 } StdVideoH264HrdParameters;

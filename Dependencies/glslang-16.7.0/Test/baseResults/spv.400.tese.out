@@ -51,7 +51,7 @@ spv.400.tese
                               Name 88  "bld"
                               Name 91  "ivla"
                               Name 92  "ivlb"
-                              Name 95  "wpla"
+                              Name 95  "ovla"
                               Decorate 17(gl_PerVertex) Block
                               MemberDecorate 17(gl_PerVertex) 0 BuiltIn Position
                               MemberDecorate 17(gl_PerVertex) 1 BuiltIn PointSize
@@ -77,7 +77,7 @@ spv.400.tese
                               Decorate 88(bld) Location 4
                               Decorate 91(ivla) Location 23
                               Decorate 92(ivlb) Location 24
-                              Decorate 95(wpla) Location 23
+                              Decorate 95(ovla) Location 23
                2:             TypeVoid
                3:             TypeFunction 2
                6:             TypeInt 32 1
@@ -141,7 +141,7 @@ spv.400.tese
         92(ivlb):     90(ptr) Variable Input
               93:             TypeArray 11(fvec4) 58
               94:             TypePointer Output 93
-        95(wpla):     94(ptr) Variable Output
+        95(ovla):     94(ptr) Variable Output
          4(main):           2 Function None 3
                5:             Label
             8(a):      7(ptr) Variable Function

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -72,10 +72,10 @@ public:
 
 	Note that this must be called once for each prior call to PxCreatePhysics, as
 	there is a reference counter. Also note that you mustn't destroy the PxFoundation instance (holding the allocator, error callback etc.)
-	until after the reference count reaches 0 and the SDK is actually remwped.
+	until after the reference count reaches 0 and the SDK is actually removed.
 
 	Releasing an SDK will also release any objects created through it (scenes, triangle meshes, convex meshes, heightfields, shapes etc.),
-	prwpided the user hasn't already done so.
+	provided the user hasn't already done so.
 
 	\note Releasing the PxPhysics instance is a prerequisite to releasing the PxFoundation instance.
 
@@ -123,7 +123,7 @@ public:
 	to a PxAggregateType::eGENERIC aggregate with its self-collision bit.
 
 	Use PxAggregateType::eSTATIC or PxAggregateType::eKINEMATIC for aggregates that will
-	only contain static or kinematic actors. This prwpides faster filtering when used in
+	only contain static or kinematic actors. This provides faster filtering when used in
 	combination with PxPairFilteringMode.
 
 	\param	[in] maxActor		The maximum number of actors that may be placed in the aggregate.
@@ -436,14 +436,14 @@ public:
 	/**
 	\brief Creates a pruning structure from actors.
 
-	\note Every prwpided actor needs at least one shape with the eSCENE_QUERY_SHAPE flag set.
-	\note Both static and dynamic actors can be prwpided.
+	\note Every provided actor needs at least one shape with the eSCENE_QUERY_SHAPE flag set.
+	\note Both static and dynamic actors can be provided.
 	\note It is not allowed to pass in actors which are already part of a scene.
-	\note Articulation links cannot be prwpided.
+	\note Articulation links cannot be provided.
 
 	\param	[in] actors		Array of actors to add to the pruning structure. Must be non NULL.
 	\param	[in] nbActors	Number of actors in the array. Must be >0.
-	\return Pruning structure created from given actors, or NULL if any of the actors did not comply with the abwpe requirements.
+	\return Pruning structure created from given actors, or NULL if any of the actors did not comply with the above requirements.
 	\see PxActor PxPruningStructure
 	*/
 	virtual PxPruningStructure* createPruningStructure(PxRigidActor*const* actors, PxU32 nbActors) = 0;
@@ -637,7 +637,7 @@ public:
 	//\{
 
 	/**
-	\brief Creates an attachment between two actors, based on the prwpided PxDeformableAttachmentData. At least one of the actors must be a deformable.
+	\brief Creates an attachment between two actors, based on the provided PxDeformableAttachmentData. At least one of the actors must be a deformable.
 
 	An attachment is a collection of one or more positional constraints between a point on one actor and a point on another actor.
 	Attachments between two rigid objects are not permitted, use joints instead.
@@ -651,7 +651,7 @@ public:
 	virtual PxDeformableAttachment* createDeformableAttachment(const PxDeformableAttachmentData& data) = 0;
 
 	/**
-	\brief Creates an element-level collision filter between two actors, based on the prwpided PxDeformableElementFilterData. At least one of the actors must be a deformable.
+	\brief Creates an element-level collision filter between two actors, based on the provided PxDeformableElementFilterData. At least one of the actors must be a deformable.
 
 	Element filters define how parts of deformable actors are excluded from collisions.
 	They are usually added to avoid conflicting attachment and contact constraints.
@@ -691,8 +691,8 @@ public:
 	mass-spring constraints and rigid bodies by shape matching the bodies with particles.
 
 	In order to accelerate neighborhood finding for particle-particle interactions (e.g.: for fluid density constraints) a regular grid is used.
-	This grid is built every time step but may prwpide inaccurate neighborhood information during the solver iterations. The neighborhood scale
-	parameter can be used to configure the grid such that it prwpides a more conservative neighborhood at the cost of run-time performance. 
+	This grid is built every time step but may provide inaccurate neighborhood information during the solver iterations. The neighborhood scale
+	parameter can be used to configure the grid such that it provides a more conservative neighborhood at the cost of run-time performance. 
 	The grid cell width is defined as 2*particleContactOffset*neighborhoodScale. \see PxParticleSystem::setParticleContactOffset.
 	The neighborhood scale parameter should typically not be much larger than 1.
 
@@ -915,7 +915,7 @@ public:
 
 	\note By default a registered listener will receive events from all objects. Set the restrictedObjectSet parameter to true on registration and use #registerDeletionListenerObjects to restrict the received events to specific objects.
 
-	\note The deletion events are only supported on core PhysX objects. In general, objects in extension modules do not prwpide this functionality, however, in the case of PxJoint objects, the underlying PxConstraint will send the events.
+	\note The deletion events are only supported on core PhysX objects. In general, objects in extension modules do not provide this functionality, however, in the case of PxJoint objects, the underlying PxConstraint will send the events.
 
 	\param	[in] observer				Observer object to send notifications to.
 	\param	[in] deletionEvents			The deletion event types to get notified of.

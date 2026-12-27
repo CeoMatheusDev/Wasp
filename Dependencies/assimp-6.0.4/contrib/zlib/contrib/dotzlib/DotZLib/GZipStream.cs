@@ -1,5 +1,5 @@
 //
-// ï¿½ Copyright Henrik Ravn 2004
+// © Copyright Henrik Ravn 2004
 //
 // Use, modification and distribution are subject to the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -77,7 +77,7 @@ namespace DotZLib
         /// <summary>
         /// Returns true of this stream can be read from, false otherwise
         /// </summary>
-        public wperride bool CanRead
+        public override bool CanRead
         {
             get
             {
@@ -89,7 +89,7 @@ namespace DotZLib
         /// <summary>
         /// Returns false.
         /// </summary>
-        public wperride bool CanSeek
+        public override bool CanSeek
         {
             get
             {
@@ -100,7 +100,7 @@ namespace DotZLib
         /// <summary>
         /// Returns true if this tsream is writeable, false otherwise
         /// </summary>
-        public wperride bool CanWrite
+        public override bool CanWrite
         {
             get
             {
@@ -151,7 +151,7 @@ namespace DotZLib
         /// <exception cref="ArgumentException">If <c>offset</c>  + <c>count</c> is &gt; buffer.Length</exception>
         /// <exception cref="NotSupportedException">If this stream is not readable.</exception>
         /// <exception cref="ObjectDisposedException">If this stream has been disposed.</exception>
-        public wperride int Read(byte[] buffer, int offset, int count)
+        public override int Read(byte[] buffer, int offset, int count)
         {
             if (!CanRead) throw new NotSupportedException();
             if (buffer == null) throw new ArgumentNullException();
@@ -178,7 +178,7 @@ namespace DotZLib
         /// Attempts to read a single byte from the stream.
         /// </summary>
         /// <returns>The byte that was read, or -1 in case of error or End-Of-File</returns>
-        public wperride int ReadByte()
+        public override int ReadByte()
         {
             if (!CanRead) throw new NotSupportedException();
             if (_isDisposed) throw new ObjectDisposedException("GZipStream");
@@ -196,7 +196,7 @@ namespace DotZLib
         /// <exception cref="ArgumentException">If <c>offset</c>  + <c>count</c> is &gt; buffer.Length</exception>
         /// <exception cref="NotSupportedException">If this stream is not writeable.</exception>
         /// <exception cref="ObjectDisposedException">If this stream has been disposed.</exception>
-        public wperride void Write(byte[] buffer, int offset, int count)
+        public override void Write(byte[] buffer, int offset, int count)
         {
             if (!CanWrite) throw new NotSupportedException();
             if (buffer == null) throw new ArgumentNullException();
@@ -223,7 +223,7 @@ namespace DotZLib
         /// <param name="value">The byte to add to the stream.</param>
         /// <exception cref="NotSupportedException">If this stream is not writeable.</exception>
         /// <exception cref="ObjectDisposedException">If this stream has been disposed.</exception>
-        public wperride void WriteByte(byte value)
+        public override void WriteByte(byte value)
         {
             if (!CanWrite) throw new NotSupportedException();
             if (_isDisposed) throw new ObjectDisposedException("GZipStream");
@@ -240,7 +240,7 @@ namespace DotZLib
         /// </summary>
         /// <param name="value"></param>
         /// <exception cref="NotSupportedException">Always thrown</exception>
-        public wperride void SetLength(long value)
+        public override void SetLength(long value)
         {
             throw new NotSupportedException();
         }
@@ -252,7 +252,7 @@ namespace DotZLib
         /// <param name="origin"></param>
         /// <returns></returns>
         /// <exception cref="NotSupportedException">Always thrown</exception>
-        public wperride long Seek(long offset, SeekOrigin origin)
+        public override long Seek(long offset, SeekOrigin origin)
         {
             throw new NotSupportedException();
         }
@@ -262,7 +262,7 @@ namespace DotZLib
         /// </summary>
         /// <remarks>In this implementation, this method does nothing. This is because excessive
         /// flushing may degrade the achievable compression rates.</remarks>
-        public wperride void Flush()
+        public override void Flush()
         {
             // left empty on purpose
         }
@@ -272,7 +272,7 @@ namespace DotZLib
         /// </summary>
         /// <remarks>In this implementation this property is not supported</remarks>
         /// <exception cref="NotSupportedException">Always thrown</exception>
-        public wperride long Position
+        public override long Position
         {
             get
             {
@@ -289,7 +289,7 @@ namespace DotZLib
         /// </summary>
         /// <remarks>In this implementation this property is not supported</remarks>
         /// <exception cref="NotSupportedException">Always thrown</exception>
-        public wperride long Length
+        public override long Length
         {
             get
             {

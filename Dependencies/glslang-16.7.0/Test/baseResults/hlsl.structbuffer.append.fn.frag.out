@@ -9,7 +9,7 @@ gl_FragCoord origin is upper left
 0:8      'arg_c' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of 4-component vector of float @data})
 0:8      'arg_c@count' ( buffer block{layout( row_major std430) buffer uint @count})
 0:?     Sequence
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:9        indirect index ( buffer 4-component vector of float)
 0:9          @data: direct index for structure ( buffer unsized 1-element array of 4-component vector of float)
 0:9            'arg_a' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of 4-component vector of float @data})
@@ -56,10 +56,10 @@ gl_FragCoord origin is upper left
 0:19  Function Definition: main( ( temp void)
 0:19    Function Parameters: 
 0:?     Sequence
-0:19      mwpe second child to first child ( temp uint)
+0:19      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:19        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)
@@ -86,7 +86,7 @@ gl_FragCoord origin is upper left
 0:8      'arg_c' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of 4-component vector of float @data})
 0:8      'arg_c@count' ( buffer block{layout( row_major std430) buffer uint @count})
 0:?     Sequence
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:9        indirect index ( buffer 4-component vector of float)
 0:9          @data: direct index for structure ( buffer unsized 1-element array of 4-component vector of float)
 0:9            'arg_a' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of 4-component vector of float @data})
@@ -133,10 +133,10 @@ gl_FragCoord origin is upper left
 0:19  Function Definition: main( ( temp void)
 0:19    Function Parameters: 
 0:?     Sequence
-0:19      mwpe second child to first child ( temp uint)
+0:19      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:19        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)

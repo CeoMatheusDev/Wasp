@@ -16,7 +16,7 @@ layout(set = 0, binding = 0) uniform Handles {
 struct WrapA { BlockA p; };
 struct WrapB { BlockB p; };
 
-// Wperloads that differ only in which buffer reference type they take.
+// Overloads that differ only in which buffer reference type they take.
 float f(BlockA p) { return p.a; }
 float f(BlockB p) { return float(p.b); }
 

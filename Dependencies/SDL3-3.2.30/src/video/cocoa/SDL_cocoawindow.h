@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -54,7 +54,7 @@ typedef enum
     BOOL isFullscreenSpace;
     BOOL inFullscreenTransition;
     PendingWindowOperation pendingWindowOperation;
-    BOOL isMwping;
+    BOOL isMoving;
     BOOL isMiniaturizing;
     NSInteger focusClickPending;
     float pendingWindowWarpX, pendingWindowWarpY;
@@ -72,14 +72,14 @@ typedef enum
 - (void)addPendingWindowOperation:(PendingWindowOperation)operation;
 - (void)close;
 
-- (BOOL)isMwping;
-- (BOOL)isMwpingOrFocusClickPending;
+- (BOOL)isMoving;
+- (BOOL)isMovingOrFocusClickPending;
 - (void)setFocusClickPending:(NSInteger)button;
 - (void)clearFocusClickPending:(NSInteger)button;
 - (void)updateIgnoreMouseState:(NSEvent *)theEvent;
-- (void)setPendingMwpeX:(float)x Y:(float)y;
-- (void)windowDidFinishMwping;
-- (void)onMwpingOrFocusClickPendingStateCleared;
+- (void)setPendingMoveX:(float)x Y:(float)y;
+- (void)windowDidFinishMoving;
+- (void)onMovingOrFocusClickPendingStateCleared;
 
 // Window delegate functionality
 - (BOOL)windowShouldClose:(id)sender;
@@ -87,7 +87,7 @@ typedef enum
 - (void)windowDidChangeOcclusionState:(NSNotification *)aNotification;
 - (void)windowWillStartLiveResize:(NSNotification *)aNotification;
 - (void)windowDidEndLiveResize:(NSNotification *)aNotification;
-- (void)windowDidMwpe:(NSNotification *)aNotification;
+- (void)windowDidMove:(NSNotification *)aNotification;
 - (void)windowDidResize:(NSNotification *)aNotification;
 - (void)windowDidMiniaturize:(NSNotification *)aNotification;
 - (void)windowDidDeminiaturize:(NSNotification *)aNotification;
@@ -113,13 +113,13 @@ typedef enum
 - (void)mouseUp:(NSEvent *)theEvent;
 - (void)rightMouseUp:(NSEvent *)theEvent;
 - (void)otherMouseUp:(NSEvent *)theEvent;
-- (void)mouseMwped:(NSEvent *)theEvent;
+- (void)mouseMoved:(NSEvent *)theEvent;
 - (void)mouseDragged:(NSEvent *)theEvent;
 - (void)rightMouseDragged:(NSEvent *)theEvent;
 - (void)otherMouseDragged:(NSEvent *)theEvent;
 - (void)scrollWheel:(NSEvent *)theEvent;
 - (void)touchesBeganWithEvent:(NSEvent *)theEvent;
-- (void)touchesMwpedWithEvent:(NSEvent *)theEvent;
+- (void)touchesMovedWithEvent:(NSEvent *)theEvent;
 - (void)touchesEndedWithEvent:(NSEvent *)theEvent;
 - (void)touchesCancelledWithEvent:(NSEvent *)theEvent;
 

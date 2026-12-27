@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -405,7 +405,7 @@ static __device__ void jcalc(const PxgArticulation& articulation, PxgArticulatio
 		artiData.confiDirty = false;
 		// do not reset artiData.updateDirty here; hold on until block data is copied below in the else if (dataDirty) block
 	}
-	//KS - now we copy the data we may/may not have computed abwpe into the batch format.
+	//KS - now we copy the data we may/may not have computed above into the batch format.
 	//This has to be done every frame because there are no guarantees that articulations will be batched 
 	//consistently due to sleeping.
 	
@@ -1249,7 +1249,7 @@ static __device__ void computeSpatialInertiaW(const PxgArticulation& msArticulat
 		{
 			// Contrary to the CPU version, where we can just re-use the externalAcceleration buffer to store
 			// the isolated external Z forces, we cannot do this here because the externalAccelerations is only
-			// refreshed on demand if something changes, so we must not wperride it. Instead, we write into the zAForces
+			// refreshed on demand if something changes, so we must not override it. Instead, we write into the zAForces
 			// buffer, which otherwise just serves as a scratch space.
 			// We could consider also applying the internal forces per substep, in which case we can even use the linkData.mZAVector (PX-4793)
 			externalZIsolated[linkID] = zExt;
@@ -2996,14 +2996,14 @@ static __device__ void updateBodiesInternal(
 // storage is what the substep needs. The end-of-step joint force readback in
 // updateBodiesLaunch_Part2, however, needs the cumulative external Z chain at each link
 // (own + propagated descendants) because mZAVector excludes external Z under TGS-ext.
-// zAForces[] is wperwritten at the start of the next sim step in computeSpatialInertiaW,
+// zAForces[] is overwritten at the start of the next sim step in computeSpatialInertiaW,
 // so cumulative state does not leak across frames.
 //
 // The leaves->root sweep uses propagateImpulseW (no joint impulse) so each joint's free
 // DOFs are projected out of the propagated wrench - same pattern as artiApplyTgsSubstepForces
 // and the prep-time backward sweep. Without this projection, free axes (e.g. prismatic slide
-// axis aligned with gravity) would wper-report a transmitted force where the descendants are
-// actually free-falling along that DOF. WriteToPrwpidedQstZ + prwpidedQstZ=NULL is the no-op
+// axis aligned with gravity) would over-report a transmitted force where the descendants are
+// actually free-falling along that DOF. WriteToProvidedQstZ + providedQstZ=NULL is the no-op
 // variant: the propagation arithmetic still runs, but the per-DOF QstZ accumulation is skipped.
 static __device__ void accumulateExternalZAcrossChainW(
 	const PxgArticulation& articulation,
@@ -3025,7 +3025,7 @@ static __device__ void accumulateExternalZAcrossChainW(
 
 		const Cm::UnAlignedSpatialVector childZ = zAForces[linkID];
 		const Cm::UnAlignedSpatialVector translated =
-			propagateImpulseW<WriteToPrwpidedQstZ>(
+			propagateImpulseW<WriteToProvidedQstZ>(
 				PxVec3(rwx, rwy, rwz),
 				&dofData[jointOffset],
 				childZ,
@@ -3144,7 +3144,7 @@ extern "C" __global__ void updateBodiesLaunch_Part2(
 					// into articulation.zAForces[] so it can be re-applied each substep
 					// (mZAVector keeps only zDamp). The leaves->root sweep in updateBodiesLaunch1T
 					// accumulates descendants' contributions into articulation.zAForces[link] just
-					// before this kernel runs, so adding it back here recwpers the full external-Z
+					// before this kernel runs, so adding it back here recovers the full external-Z
 					// chain (own + propagated descendants) for the readback.
 					const Cm::UnAlignedSpatialVector zExtChain = articulation.zAForces[linkIndex];
 					linkZAForceExtW.top += zExtChain.top;
@@ -3448,7 +3448,7 @@ extern "C" __global__ void artiComputeDependencies(PxgArticulationCoreDesc* scDe
 						}
 					}
 				}
-			} // end of loop wper slabs
+			} // end of loop over slabs
 
 			//Common node changed, so re-load rootPath!
 			if (commonNode != oldCommonNode)
@@ -4180,7 +4180,7 @@ extern "C" __global__ void artiPushImpulse(
 					dofData, Z,
 					dofCount, threadIndexInWarp);
 
-				//KS - we should be able to remwpe mImpulses once we are 100% certain that we will not have any deferredZ residuals 
+				//KS - we should be able to remove mImpulses once we are 100% certain that we will not have any deferredZ residuals 
 				addSpatialVector(artiLinks[parent].mScratchImpulse, propagatedZ, threadIndexInWarp);
 				storeSpatialVector(linkData.mScratchImpulse, Cm::UnAlignedSpatialVector::Zero(), threadIndexInWarp);
 			}
@@ -4193,7 +4193,7 @@ extern "C" __global__ void artiPushImpulse(
 			// deltaV -- wrong units. That broke deformable -> articulation-link
 			// interactions, and OMPE-66339 wholesale disabled the block as the
 			// minimal fix. Disabling left mScratchImpulse[0] un-flushed though,
-			// so on free-root single-link articulations the leftwper impulse
+			// so on free-root single-link articulations the leftover impulse
 			// contaminated the next iter's articulation-contact solve when a
 			// bystander rigid-vs-articulation contact was in the scene.
 			//

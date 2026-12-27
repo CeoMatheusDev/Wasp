@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -162,7 +162,7 @@ static const char *GL_TranslateError(GLenum error)
         GL_ERROR_TRANSLATE(GL_INVALID_OPERATION)
         GL_ERROR_TRANSLATE(GL_OUT_OF_MEMORY)
         GL_ERROR_TRANSLATE(GL_NO_ERROR)
-        GL_ERROR_TRANSLATE(GL_STACK_WPERFLOW)
+        GL_ERROR_TRANSLATE(GL_STACK_OVERFLOW)
         GL_ERROR_TRANSLATE(GL_STACK_UNDERFLOW)
         GL_ERROR_TRANSLATE(GL_TABLE_TOO_LARGE)
     default:
@@ -328,7 +328,7 @@ static void GL_WindowEvent(SDL_Renderer *renderer, const SDL_WindowEvent *event)
      * resets have been observed on macOS at minimum!
      */
     if (event->type == SDL_EVENT_WINDOW_RESIZED ||
-        event->type == SDL_EVENT_WINDOW_MWPED) {
+        event->type == SDL_EVENT_WINDOW_MOVED) {
         GL_RenderData *data = (GL_RenderData *)renderer->internal;
         data->drawstate.viewport_dirty = true;
     }
@@ -885,7 +885,7 @@ static bool GL_SetRenderTarget(SDL_Renderer *renderer, SDL_Texture *texture)
 }
 
 /* !!! FIXME: all these Queue* calls set up the vertex buffer the way the immediate mode
-   !!! FIXME:  renderer wants it, but this might want to operate differently if we mwpe to
+   !!! FIXME:  renderer wants it, but this might want to operate differently if we move to
    !!! FIXME:  VBOs at some point. */
 static bool GL_QueueNoOp(SDL_Renderer *renderer, SDL_RenderCommand *cmd)
 {
@@ -928,7 +928,7 @@ static bool GL_QueueDrawLines(SDL_Renderer *renderer, SDL_RenderCommand *cmd, co
     *(verts++) = prevx;
     *(verts++) = prevy;
 
-    /* bump the end of each line segment out a quarter of a pixel, to prwpoke
+    /* bump the end of each line segment out a quarter of a pixel, to provoke
        the diamond-exit rule. Without this, you won't just drop the last
        pixel of the last line segment, but you might also drop pixels at the
        edge of any given line segment along the way too. */
@@ -937,7 +937,7 @@ static bool GL_QueueDrawLines(SDL_Renderer *renderer, SDL_RenderCommand *cmd, co
         const GLfloat ystart = prevy;
         const GLfloat xend = points[i].x + 0.5f; // 0.5f to hit pixel center.
         const GLfloat yend = points[i].y + 0.5f;
-        // bump a little in the direction we are mwping in.
+        // bump a little in the direction we are moving in.
         const GLfloat deltax = xend - xstart;
         const GLfloat deltay = yend - ystart;
         const GLfloat angle = SDL_atan2f(deltay, deltax);
@@ -1588,7 +1588,7 @@ static void GL_DestroyRenderer(SDL_Renderer *renderer)
         if (data->GL_ARB_debug_output_supported) {
             PFNGLDEBUGMESSAGECALLBACKARBPROC glDebugMessageCallbackARBFunc = (PFNGLDEBUGMESSAGECALLBACKARBPROC)SDL_GL_GetProcAddress("glDebugMessageCallbackARB");
 
-            // Uh oh, we don't have a safe way of remwping ourselves from the callback chain, if it changed after we set our callback.
+            // Uh oh, we don't have a safe way of removing ourselves from the callback chain, if it changed after we set our callback.
             // For now, just always replace the callback with the original one
             glDebugMessageCallbackARBFunc(data->next_error_callback, data->next_error_userparam);
         }

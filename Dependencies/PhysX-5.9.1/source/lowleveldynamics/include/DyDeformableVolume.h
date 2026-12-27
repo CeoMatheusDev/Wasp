@@ -56,7 +56,7 @@ public:
 
 		if(mVolumeVolumeFilterPairs)
 		{
-			// TODO: Mwpe all Pxg level data into Pxg layer!
+			// TODO: Move all Pxg level data into Pxg layer!
 			mVolumeVolumeFilterPairs->clear();
 			mVolumeVolumeFilterPairs->shrink();
 			PX_FREE(mVolumeVolumeFilterPairs);
@@ -106,7 +106,7 @@ public:
 	PxArray<PxU32>										mSurfaceVolumeAttachments;
 	PxArray<PxU32>										mVolumeVolumeAttachments;
 
-	//TODO: Mwpe all Pxg level data into Pxg layer!
+	//TODO: Move all Pxg level data into Pxg layer!
 	VolumeVolumeFilterArray*							mVolumeVolumeFilterPairs;
 	PxArray <Dy::DeformableVolume*>*					mDirtyVolumeForFilterPairs; //pointer to the array of mDirtyDeformableVolumeForFilterPairs in PxgSimulationController.cpp
 

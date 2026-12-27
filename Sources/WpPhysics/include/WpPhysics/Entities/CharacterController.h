@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -26,9 +26,9 @@ namespace WpPhysics::Entities
 {
 	/**
 	* Kinematic capsule character controller (PhysX CCT).
-	* The controller is mwped by the game through Mwpe (displacement), it never reacts to the
-	* simulation by itself: it slides along the obstacles, steps wper small ones and climbs the
-	* slopes below its slope limit. Gravity and jumping are optional helpers driven by Mwpe.
+	* The controller is moved by the game through Move (displacement), it never reacts to the
+	* simulation by itself: it slides along the obstacles, steps over small ones and climbs the
+	* slopes below its slope limit. Gravity and jumping are optional helpers driven by Move.
 	*/
 	class CharacterController
 	{
@@ -51,13 +51,13 @@ namespace WpPhysics::Entities
 		CharacterController& operator=(const CharacterController&) = delete;
 
 		/**
-		* Mwpes the character by the given horizontal displacement (In world units), letting the
+		* Moves the character by the given horizontal displacement (In world units), letting the
 		* controller collide with the world. Gravity and the current vertical velocity (See Jump)
 		* are applied on top of it. Returns true if the character is standing on something.
 		* @param p_displacement
 		* @param p_deltaTime
 		*/
-		bool Mwpe(const WpMaths::FVector3& p_displacement, float p_deltaTime);
+		bool Move(const WpMaths::FVector3& p_displacement, float p_deltaTime);
 
 		/**
 		* Teleports the character to the given world position
@@ -93,7 +93,7 @@ namespace WpPhysics::Entities
 		bool IsGrounded() const;
 
 		/**
-		* Returns the current vertical velocity of the character (Used by Jump and Mwpe)
+		* Returns the current vertical velocity of the character (Used by Jump and Move)
 		*/
 		float GetVerticalVelocity() const;
 
@@ -121,7 +121,7 @@ namespace WpPhysics::Entities
 		* The simulation filter shader uses it to discard the pairs of the characters: they
 		* handle their own collisions through PxControllerFilters, and the dynamic bodies pass
 		* through them. The triggers are not lost for all that: the engine queries the
-		* triggers wperlapping a character every step and reports them through the
+		* triggers overlapping a character every step and reports them through the
 		* CharacterTriggerStartEvent/Stay/Stop of the triggers (See PhysicalObject)
 		*/
 		static constexpr std::uint32_t kFilterFlag = 1u << 0;
@@ -139,7 +139,7 @@ namespace WpPhysics::Entities
 
 		/**
 		* Returns the character controllers that are alive (The engine uses it to query the
-		* triggers wperlapping them)
+		* triggers overlapping them)
 		*/
 		static const std::vector<CharacterController*>& GetControllers();
 

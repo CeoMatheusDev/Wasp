@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,7 +35,7 @@ namespace WpPhysics::Settings
 		float slopeLimit = 45.0f;
 
 		/**
-		* Maximum height of an obstacle the character can step wper
+		* Maximum height of an obstacle the character can step over
 		*/
 		float stepOffset = 0.3f;
 

@@ -7,7 +7,7 @@ gl_FragCoord origin is upper left
 0:30    Function Parameters: 
 0:30      'vpos' ( in 4-component vector of float)
 0:?     Sequence
-0:33      mwpe second child to first child ( temp sampler)
+0:33      move second child to first child ( temp sampler)
 0:33        ss: direct index for structure ( temp sampler)
 0:33          s0: direct index for structure ( temp structure{ temp int x,  temp int y,  temp sampler ss})
 0:33            's1' ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
@@ -16,7 +16,7 @@ gl_FragCoord origin is upper left
 0:33          Constant:
 0:33            2 (const int)
 0:33        'samp' ( uniform sampler)
-0:34      mwpe second child to first child ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
+0:34      move second child to first child ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
 0:34        resources: direct index for structure ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
 0:34          's2' ( temp structure{ temp int a1,  temp int a2,  temp int a3,  temp int a4,  temp int a5,  temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a} resources})
 0:34          Constant:
@@ -42,10 +42,10 @@ gl_FragCoord origin is upper left
 0:30  Function Definition: main( ( temp void)
 0:30    Function Parameters: 
 0:?     Sequence
-0:30      mwpe second child to first child ( temp 4-component vector of float)
+0:30      move second child to first child ( temp 4-component vector of float)
 0:?         'vpos' ( temp 4-component vector of float)
 0:?         'vpos' (layout( location=0) in 4-component vector of float)
-0:30      mwpe second child to first child ( temp 4-component vector of float)
+0:30      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:30        Function Call: @main(vf4; ( temp 4-component vector of float)
 0:?           'vpos' ( temp 4-component vector of float)
@@ -66,7 +66,7 @@ gl_FragCoord origin is upper left
 0:30    Function Parameters: 
 0:30      'vpos' ( in 4-component vector of float)
 0:?     Sequence
-0:33      mwpe second child to first child ( temp sampler)
+0:33      move second child to first child ( temp sampler)
 0:33        ss: direct index for structure ( temp sampler)
 0:33          s0: direct index for structure ( temp structure{ temp int x,  temp int y,  temp sampler ss})
 0:33            's1' ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
@@ -75,7 +75,7 @@ gl_FragCoord origin is upper left
 0:33          Constant:
 0:33            2 (const int)
 0:33        'samp' ( uniform sampler)
-0:34      mwpe second child to first child ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
+0:34      move second child to first child ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
 0:34        resources: direct index for structure ( temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a})
 0:34          's2' ( temp structure{ temp int a1,  temp int a2,  temp int a3,  temp int a4,  temp int a5,  temp structure{ temp float b,  temp sampler samplerState,  temp structure{ temp int x,  temp int y,  temp sampler ss} s0,  temp int a} resources})
 0:34          Constant:
@@ -101,10 +101,10 @@ gl_FragCoord origin is upper left
 0:30  Function Definition: main( ( temp void)
 0:30    Function Parameters: 
 0:?     Sequence
-0:30      mwpe second child to first child ( temp 4-component vector of float)
+0:30      move second child to first child ( temp 4-component vector of float)
 0:?         'vpos' ( temp 4-component vector of float)
 0:?         'vpos' (layout( location=0) in 4-component vector of float)
-0:30      mwpe second child to first child ( temp 4-component vector of float)
+0:30      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:30        Function Call: @main(vf4; ( temp 4-component vector of float)
 0:?           'vpos' ( temp 4-component vector of float)

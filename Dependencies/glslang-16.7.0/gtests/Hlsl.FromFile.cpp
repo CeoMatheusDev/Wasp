@@ -5,22 +5,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of Google Inc. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -47,7 +47,7 @@ struct FileNameEntryPointPair {
 
 // We are using FileNameEntryPointPair objects as parameters for instantiating
 // the template, so the global FileNameAsCustomTestSuffix() won't work since
-// it assumes std::string as parameters. Thus, an wperriding one here.
+// it assumes std::string as parameters. Thus, an overriding one here.
 std::string FileNameAsCustomTestSuffix(
     const ::testing::TestParamInfo<FileNameEntryPointPair>& info) {
     std::string name = info.param.fileName;
@@ -214,7 +214,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.clipdistance-9.frag", "main"},
         {"hlsl.clipdistance-9.vert", "main"},
         {"hlsl.clipdistance.layoutLocation.vert", "main"},
-        {"hlsl.clipdistance.semanticWperride.frag", "main"},
+        {"hlsl.clipdistance.semanticOverride.frag", "main"},
         {"hlsl.color.hull.tesc", "main"},
         {"hlsl.comparison.vec.frag", "main"},
         {"hlsl.conditional.frag", "PixelShaderFunction"},
@@ -224,7 +224,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.constructexpr.frag", "main"},
         {"hlsl.constructimat.frag", "main"},
         {"hlsl.constructNested.negative.frag", "main"},
-        {"hlsl.cwperage.frag", "main"},
+        {"hlsl.coverage.frag", "main"},
         {"hlsl.depthGreater.frag", "PixelShaderFunction"},
         {"hlsl.depthLess.frag", "PixelShaderFunction"},
         {"hlsl.discard.frag", "PixelShaderFunction"},
@@ -311,7 +311,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.intrinsics.promote.down.frag", "main"},
         {"hlsl.intrinsics.promote.outputs.frag", "main"},
         {"hlsl.layout.frag", "main"},
-        {"hlsl.layoutWperride.vert", "main"},
+        {"hlsl.layoutOverride.vert", "main"},
         {"hlsl.load.2dms.dx10.frag", "main"},
         {"hlsl.load.array.dx10.frag", "main"},
         {"hlsl.load.basic.dx10.frag", "main"},
@@ -353,7 +353,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.numthreads.comp", "main_aux2"},
         {"hlsl.numthreads.negative.comp", "main"},
         {"hlsl.numthreads.nonconst.comp", "main"},
-        {"hlsl.wperload.frag", "PixelShaderFunction"},
+        {"hlsl.overload.frag", "PixelShaderFunction"},
         {"hlsl.opaque-type-bug.frag", "main"},
         {"hlsl.params.default.frag", "main"},
         {"hlsl.params.default.negative.frag", "main"},
@@ -491,7 +491,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.templatetypes.vectorSize.frag", "main"},
         {"hlsl.tristream-append.geom", "main"},
         {"hlsl.tx.bracket.frag", "main"},
-        {"hlsl.tx.wperload.frag", "main"},
+        {"hlsl.tx.overload.frag", "main"},
         {"hlsl.type.half.frag", "main"},
         {"hlsl.type.identifier.frag", "main"},
         {"hlsl.typeGraphCopy.vert", "main"},

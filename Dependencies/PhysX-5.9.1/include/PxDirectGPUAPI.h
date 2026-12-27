@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -252,14 +252,14 @@ protected:
 public:
 
 	/**
-	\brief Copies the simulation state for a set of PxRigidDynamic actors into a user-prwpided GPU data buffer.
+	\brief Copies the simulation state for a set of PxRigidDynamic actors into a user-provided GPU data buffer.
 
-	\param[out] data User-prwpided GPU data buffer which has size nbElements * sizeof(type). For the types, see the dataType options in PxRigidDynamicGPUAPIReadType.
-	\param[in] gpuIndices User-prwpided GPU index buffer containing elements of PxRigidDynamicGPUIndex. This buffer contains the GPU indices of the PxRigidDynamic objects that are part of this get operation. See #PxRigidDynamic::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxRigidDynamicGPUIndex). The data requested for the PxRigidDynamic with its GPU index at position x in the gpuIndices array will be located at position x in the data array.
+	\param[out] data User-provided GPU data buffer which has size nbElements * sizeof(type). For the types, see the dataType options in PxRigidDynamicGPUAPIReadType.
+	\param[in] gpuIndices User-provided GPU index buffer containing elements of PxRigidDynamicGPUIndex. This buffer contains the GPU indices of the PxRigidDynamic objects that are part of this get operation. See #PxRigidDynamic::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxRigidDynamicGPUIndex). The data requested for the PxRigidDynamic with its GPU index at position x in the gpuIndices array will be located at position x in the data array.
 	\param[in] dataType The type of data to get. See #PxRigidDynamicGPUAPIReadType.
 	\param[in] nbElements The number of rigid bodies to be copied.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 	
@@ -267,28 +267,28 @@ public:
 	virtual bool getRigidDynamicData(void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent = NULL, CUevent finishEvent = NULL) const = 0;
 	
 	/**
-	\brief Sets the simulation state for a set of PxRigidDynamic actors from a user-prwpided GPU data buffer.
+	\brief Sets the simulation state for a set of PxRigidDynamic actors from a user-provided GPU data buffer.
 
-	\param[in] data User-prwpided GPU data buffer which has size nbElements * sizeof(type). For the types, see the dataType options in PxRigidDynamicGPUAPIWriteType.
-	\param[in] gpuIndices User-prwpided GPU index buffer containing elements of PxRigidDynamicGPUIndex. This buffer contains the GPU indices of the PxRigidDynamic objects that are part of this set operation. See #PxRigidDynamic::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxRigidDynamicGPUIndex). The data for the PxRigidDynamic with its GPU index at position x in the gpuIndices array needs to be located at position x in the data array.
+	\param[in] data User-provided GPU data buffer which has size nbElements * sizeof(type). For the types, see the dataType options in PxRigidDynamicGPUAPIWriteType.
+	\param[in] gpuIndices User-provided GPU index buffer containing elements of PxRigidDynamicGPUIndex. This buffer contains the GPU indices of the PxRigidDynamic objects that are part of this set operation. See #PxRigidDynamic::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxRigidDynamicGPUIndex). The data for the PxRigidDynamic with its GPU index at position x in the gpuIndices array needs to be located at position x in the data array.
 	\param[in] dataType The type of data to set. See #PxRigidDynamicGPUAPIWriteType.
 	\param[in] nbElements The number of rigid bodies to be set.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 	*/
 	virtual bool setRigidDynamicData(const void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements, CUevent startEvent = NULL, CUevent finishEvent = NULL) = 0;
 
 	/**
-	\brief Gets the simulation state for a set of articulations, i.e. PxArticulationReducedCoordinate objects and copies into a user-prwpided GPU data buffer.
+	\brief Gets the simulation state for a set of articulations, i.e. PxArticulationReducedCoordinate objects and copies into a user-provided GPU data buffer.
 
-	\param[out] data User-prwpided GPU data buffer that is appropriately sized for the data being requested. The sizing is explained in detail below.
-	\param[in] gpuIndices User-prwpided GPU index buffer containing elements of PxArticulationGPUIndex. This buffer contains the GPU indices of the PxArticulationReducedCoordinate objects that are part of this get operation. See #PxArticulationReducedCoordinate::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxArticulationGPUIndex). The data for the PxArticulationReducedCoordinate with its GPU index at position x in the gpuIndices array will have its data block located at position x in the data array.
+	\param[out] data User-provided GPU data buffer that is appropriately sized for the data being requested. The sizing is explained in detail below.
+	\param[in] gpuIndices User-provided GPU index buffer containing elements of PxArticulationGPUIndex. This buffer contains the GPU indices of the PxArticulationReducedCoordinate objects that are part of this get operation. See #PxArticulationReducedCoordinate::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxArticulationGPUIndex). The data for the PxArticulationReducedCoordinate with its GPU index at position x in the gpuIndices array will have its data block located at position x in the data array.
 	\param[in] dataType The type of data to get. See #PxArticulationGPUAPIReadType.
 	\param[in] nbElements The number of articulations to copy data from.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 
@@ -303,14 +303,14 @@ public:
 	virtual bool getArticulationData(void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent = NULL, CUevent finishEvent = NULL) const = 0;
 	
 	/**
-	\brief Sets the simulation state for a set of articulations, i.e. PxArticulationReducedCoordinate objects from a user-prwpided GPU data buffer.
+	\brief Sets the simulation state for a set of articulations, i.e. PxArticulationReducedCoordinate objects from a user-provided GPU data buffer.
 
-	\param[in] data User-prwpided GPU data buffer that is appropriately sized for the data to be set. The sizing is explained in detail below.
-	\param[in] gpuIndices User-prwpided GPU index buffer containing elements of PxArticulationGPUIndex. This buffer contains the GPU indices of the PxArticulationReducedCoordinate objects that are part of this set operation. See #PxArticulationReducedCoordinate::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxArticulationGPUIndex). The data for the PxArticulationReducedCoordinate with its GPU index at position x in the gpuIndices array needs to have its data block located at position x in the data array.
+	\param[in] data User-provided GPU data buffer that is appropriately sized for the data to be set. The sizing is explained in detail below.
+	\param[in] gpuIndices User-provided GPU index buffer containing elements of PxArticulationGPUIndex. This buffer contains the GPU indices of the PxArticulationReducedCoordinate objects that are part of this set operation. See #PxArticulationReducedCoordinate::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxArticulationGPUIndex). The data for the PxArticulationReducedCoordinate with its GPU index at position x in the gpuIndices array needs to have its data block located at position x in the data array.
 	\param[in] dataType The type of data to set. See #PxArticulationGPUAPIWriteType.
 	\param[in] nbElements The number of articulations to set data for.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 
@@ -327,12 +327,12 @@ public:
 	/**
 	\brief performs a compute operation on a set of articulations, i.e. PxArticulationReducedCoordinate objects.
 
-	\param[in,out] data User-prwpided GPU data buffer that is appropriately sized for the operation to be performed. Depending on the operation, can be input or output data.
-	\param[in] gpuIndices User-prwpided GPU index buffer containing elements of PxArticulationGPUIndex. This buffer contains the GPU indices of the PxArticulationReducedCoordinate objects that are part of this compute operation. See #PxArticulationReducedCoordinate::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxArticulationGPUIndex).
+	\param[in,out] data User-provided GPU data buffer that is appropriately sized for the operation to be performed. Depending on the operation, can be input or output data.
+	\param[in] gpuIndices User-provided GPU index buffer containing elements of PxArticulationGPUIndex. This buffer contains the GPU indices of the PxArticulationReducedCoordinate objects that are part of this compute operation. See #PxArticulationReducedCoordinate::getGPUIndex(). The size of this buffer needs to be nbElements * sizeof(PxArticulationGPUIndex).
 	\param[in] operation The operation to perform. See PxArticulationGPUAPIComputeType::Enum.
 	\param[in] nbElements The number of articulations to perform this compute operation on.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the computation immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the computation to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the computation immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the computation to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 
@@ -341,16 +341,16 @@ public:
 	virtual bool computeArticulationData(void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIComputeType::Enum operation, PxU32 nbElements, CUevent startEvent = NULL, CUevent finishEvent = NULL) = 0;
 
 	/**
-	\brief Copy rigid body (PxRigidBody) and articulation (PxArticulationReducedCoordinate) contact data to a user-prwpided GPU data buffer.
+	\brief Copy rigid body (PxRigidBody) and articulation (PxArticulationReducedCoordinate) contact data to a user-provided GPU data buffer.
 
 	\note This function only reports contact data for actor pairs where both actors are either rigid bodies or articulations.
 	\note The contact data contains pointers to internal state and is only valid until the next call to simulate().
 
-	\param[out] data User-prwpided GPU data buffer, which should be the size of PxGpuContactPair * maxPairs
-	\param[out] nbContactPairs User-prwpided GPU data buffer of 1 * sizeof(PxU32) that contains the actual number of pairs that was written.
+	\param[out] data User-provided GPU data buffer, which should be the size of PxGpuContactPair * maxPairs
+	\param[out] nbContactPairs User-provided GPU data buffer of 1 * sizeof(PxU32) that contains the actual number of pairs that was written.
 	\param[in] maxPairs  The maximum number of pairs that the buffer can contain.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 	*/
@@ -358,14 +358,14 @@ public:
 	
 	/**
 	\brief Evaluate sample point distances and gradients on SDF shapes in local space. Local space is the space in which the mesh's raw vertex positions are represented.
-	\param[out] localGradientAndSignedDistanceConcatenated User-prwpided GPU buffer where the evaluated gradients and distances in SDF local space get stored. It has the same structure as localSamplePointsConcatenated. The PxVec4 elements contain the gradient and the distance (gradX, gradY, gradZ, distance).
-	\param[in] shapeIndices User-prwpided GPU index buffer containing elements of PxShapeGPUIndex. This buffer contains the GPU indices of the PxShape objects that are part of this operation. See #PxShape::getGPUIndex(). The size of this buffer (in bytes) needs to be nbElements * sizeof(PxShapeGPUIndex). The shapes must be triangle mesh shapes with SDFs.
-	\param[in] localSamplePointsConcatenated User-prwpided GPU buffer containing the sample point locations for every shape in the shapes' local space. The buffer stride is maxPointCount.
-	\param[in] samplePointCountPerShape User-prwpided GPU buffer containing the number of sample points for every shape.
+	\param[out] localGradientAndSignedDistanceConcatenated User-provided GPU buffer where the evaluated gradients and distances in SDF local space get stored. It has the same structure as localSamplePointsConcatenated. The PxVec4 elements contain the gradient and the distance (gradX, gradY, gradZ, distance).
+	\param[in] shapeIndices User-provided GPU index buffer containing elements of PxShapeGPUIndex. This buffer contains the GPU indices of the PxShape objects that are part of this operation. See #PxShape::getGPUIndex(). The size of this buffer (in bytes) needs to be nbElements * sizeof(PxShapeGPUIndex). The shapes must be triangle mesh shapes with SDFs.
+	\param[in] localSamplePointsConcatenated User-provided GPU buffer containing the sample point locations for every shape in the shapes' local space. The buffer stride is maxPointCount.
+	\param[in] samplePointCountPerShape User-provided GPU buffer containing the number of sample points for every shape.
 	\param[in] nbElements The number of shapes to be queried.
 	\param[in] maxPointCount The maximum value in the array samplePointCountPerShape. Note that the arrays localGradientAndSignedDistanceConcatenated and localSamplePointsConcatenated must have the size (in bytes) nbElements * maxPointCount * sizeof(PxVec4).
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the computation immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the computation to finish before returning.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the computation immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the computation to finish before returning.
 
 	Example: Ten shapes are part of the simulation. Three of them have an SDF (shapeIndices of the SDF meshes are 2, 4 and 6). For the first shape, the SDF distance of 10 sample points should be queried. 20 sample 
 	points for the second mesh and 30 sample points for the third mesh. The slice size (=maxPointCount) is the maximum of sample points required for any shape participating in the query, 30 = max(10, 20, 30) for this example.
@@ -402,16 +402,16 @@ public:
 	virtual PxArticulationGPUAPIMaxCounts getArticulationGPUAPIMaxCounts()	const = 0;
 
 	/**
-	\brief Copies the simulation state for a set of PxD6Joint instances into a user-prwpided GPU data buffer.
+	\brief Copies the simulation state for a set of PxD6Joint instances into a user-provided GPU data buffer.
 
-	\param[out] data User-prwpided GPU data buffer which has size nbElements * sizeof(type). For the types, see the options in #PxD6JointGPUAPIReadType.
-	\param[in] gpuIndices User-prwpided GPU index buffer containing elements of PxD6JointGPUIndex. This buffer contains the GPU indices of the PxD6Joint objects that are part of this get operation
+	\param[out] data User-provided GPU data buffer which has size nbElements * sizeof(type). For the types, see the options in #PxD6JointGPUAPIReadType.
+	\param[in] gpuIndices User-provided GPU index buffer containing elements of PxD6JointGPUIndex. This buffer contains the GPU indices of the PxD6Joint objects that are part of this get operation
 	           (see #PxD6Joint::getGPUIndex()). The size of this buffer needs to be nbElements * sizeof(PxD6JointGPUIndex). The data requested for the PxD6Joint with its GPU index at position x in the
 			   gpuIndices array will be located at position x in the data array.
 	\param[in] dataType The type of data to get (see #PxD6JointGPUAPIReadType).
-	\param[in] nbElements The number of prwpided GPU indices and as such the number of data entries that will be written to the prwpided GPU data buffer.
-	\param[in] startEvent User-prwpided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
-	\param[in] finishEvent User-prwpided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
+	\param[in] nbElements The number of provided GPU indices and as such the number of data entries that will be written to the provided GPU data buffer.
+	\param[in] startEvent User-provided CUDA event that is awaited at the start of this function. Defaults to NULL which means the function will dispatch the copy immediately.
+	\param[in] finishEvent User-provided CUDA event that is recorded at the end of this function. Defaults to NULL which means the function will wait for the copy to finish before returning.
 
 	\return bool Whether the operation was successful. Note that this might not include asynchronous CUDA errors.
 	

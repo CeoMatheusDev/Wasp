@@ -1079,10 +1079,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       result += " UpdateAfterBind |";
     if ( value & DescriptorPoolCreateFlagBits::eHostOnlyEXT )
       result += " HostOnlyEXT |";
-    if ( value & DescriptorPoolCreateFlagBits::eAllowWperallocationSetsNV )
-      result += " AllowWperallocationSetsNV |";
-    if ( value & DescriptorPoolCreateFlagBits::eAllowWperallocationPoolsNV )
-      result += " AllowWperallocationPoolsNV |";
+    if ( value & DescriptorPoolCreateFlagBits::eAllowOverallocationSetsNV )
+      result += " AllowOverallocationSetsNV |";
+    if ( value & DescriptorPoolCreateFlagBits::eAllowOverallocationPoolsNV )
+      result += " AllowOverallocationPoolsNV |";
 
     if ( result.size() > 1 )
       result.back() = '}';
@@ -2840,8 +2840,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       result += " ConstrainedIntraPredFlagSet |";
     if ( value & VideoEncodeH265StdFlagBitsKHR::eEntropyCodingSyncEnabledFlagSet )
       result += " EntropyCodingSyncEnabledFlagSet |";
-    if ( value & VideoEncodeH265StdFlagBitsKHR::eDeblockingFilterWperrideEnabledFlagSet )
-      result += " DeblockingFilterWperrideEnabledFlagSet |";
+    if ( value & VideoEncodeH265StdFlagBitsKHR::eDeblockingFilterOverrideEnabledFlagSet )
+      result += " DeblockingFilterOverrideEnabledFlagSet |";
     if ( value & VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentsEnabledFlagSet )
       result += " DependentSliceSegmentsEnabledFlagSet |";
     if ( value & VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentFlagSet )
@@ -3219,9 +3219,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     return result;
   }
 
-  //=== VK_NV_fragment_cwperage_to_color ===
+  //=== VK_NV_fragment_coverage_to_color ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCwperageToColorStateCreateFlagsNV )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCoverageToColorStateCreateFlagsNV )
   {
     return "{}";
   }
@@ -3324,7 +3324,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_NV_framebuffer_mixed_samples ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCwperageModulationStateCreateFlagsNV )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCoverageModulationStateCreateFlagsNV )
   {
     return "{}";
   }
@@ -3419,9 +3419,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     return "{}";
   }
 
-  //=== VK_NV_cwperage_reduction_mode ===
+  //=== VK_NV_coverage_reduction_mode ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCwperageReductionStateCreateFlagsNV )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCoverageReductionStateCreateFlagsNV )
   {
     return "{}";
   }
@@ -3517,8 +3517,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       result += " BitstreamBufferOffset |";
     if ( value & VideoEncodeFeedbackFlagBitsKHR::eBitstreamBytesWritten )
       result += " BitstreamBytesWritten |";
-    if ( value & VideoEncodeFeedbackFlagBitsKHR::eBitstreamHasWperrides )
-      result += " BitstreamHasWperrides |";
+    if ( value & VideoEncodeFeedbackFlagBitsKHR::eBitstreamHasOverrides )
+      result += " BitstreamHasOverrides |";
     if ( value & VideoEncodeFeedbackFlagBitsKHR::eAverageQuantization )
       result += " AverageQuantization |";
     if ( value & VideoEncodeFeedbackFlagBitsKHR::eMinQuantization )
@@ -4234,8 +4234,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       result += " GenerateObuExtensionHeader |";
     if ( value & VideoEncodeAV1CapabilityFlagBitsKHR::ePrimaryReferenceCdfOnly )
       result += " PrimaryReferenceCdfOnly |";
-    if ( value & VideoEncodeAV1CapabilityFlagBitsKHR::eFrameSizeWperride )
-      result += " FrameSizeWperride |";
+    if ( value & VideoEncodeAV1CapabilityFlagBitsKHR::eFrameSizeOverride )
+      result += " FrameSizeOverride |";
     if ( value & VideoEncodeAV1CapabilityFlagBitsKHR::eMotionVectorScaling )
       result += " MotionVectorScaling |";
     if ( value & VideoEncodeAV1CapabilityFlagBitsKHR::eCompoundPredictionIntraRefresh )
@@ -4498,8 +4498,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       result += " FlagVendor |";
     if ( value & DeviceFaultFlagBitsKHR::eFlagWatchdogTimeout )
       result += " FlagWatchdogTimeout |";
-    if ( value & DeviceFaultFlagBitsKHR::eFlagWperflow )
-      result += " FlagWperflow |";
+    if ( value & DeviceFaultFlagBitsKHR::eFlagOverflow )
+      result += " FlagOverflow |";
 
     if ( result.size() > 1 )
       result.back() = '}';
@@ -5484,7 +5484,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::ePhysicalDeviceBlendOperationAdvancedFeaturesEXT      : return "PhysicalDeviceBlendOperationAdvancedFeaturesEXT";
       case StructureType::ePhysicalDeviceBlendOperationAdvancedPropertiesEXT    : return "PhysicalDeviceBlendOperationAdvancedPropertiesEXT";
       case StructureType::ePipelineColorBlendAdvancedStateCreateInfoEXT         : return "PipelineColorBlendAdvancedStateCreateInfoEXT";
-      case StructureType::ePipelineCwperageToColorStateCreateInfoNV             : return "PipelineCwperageToColorStateCreateInfoNV";
+      case StructureType::ePipelineCoverageToColorStateCreateInfoNV             : return "PipelineCoverageToColorStateCreateInfoNV";
       case StructureType::eWriteDescriptorSetAccelerationStructureKHR           : return "WriteDescriptorSetAccelerationStructureKHR";
       case StructureType::eAccelerationStructureBuildGeometryInfoKHR            : return "AccelerationStructureBuildGeometryInfoKHR";
       case StructureType::eAccelerationStructureDeviceAddressInfoKHR            : return "AccelerationStructureDeviceAddressInfoKHR";
@@ -5506,7 +5506,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::eRayTracingShaderGroupCreateInfoKHR                   : return "RayTracingShaderGroupCreateInfoKHR";
       case StructureType::eRayTracingPipelineInterfaceCreateInfoKHR             : return "RayTracingPipelineInterfaceCreateInfoKHR";
       case StructureType::ePhysicalDeviceRayQueryFeaturesKHR                    : return "PhysicalDeviceRayQueryFeaturesKHR";
-      case StructureType::ePipelineCwperageModulationStateCreateInfoNV          : return "PipelineCwperageModulationStateCreateInfoNV";
+      case StructureType::ePipelineCoverageModulationStateCreateInfoNV          : return "PipelineCoverageModulationStateCreateInfoNV";
       case StructureType::ePhysicalDeviceShaderSmBuiltinsFeaturesNV             : return "PhysicalDeviceShaderSmBuiltinsFeaturesNV";
       case StructureType::ePhysicalDeviceShaderSmBuiltinsPropertiesNV           : return "PhysicalDeviceShaderSmBuiltinsPropertiesNV";
       case StructureType::eDrmFormatModifierPropertiesListEXT                   : return "DrmFormatModifierPropertiesListEXT";
@@ -5550,7 +5550,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::eVideoDecodeH265ProfileInfoKHR                        : return "VideoDecodeH265ProfileInfoKHR";
       case StructureType::eVideoDecodeH265PictureInfoKHR                        : return "VideoDecodeH265PictureInfoKHR";
       case StructureType::eVideoDecodeH265DpbSlotInfoKHR                        : return "VideoDecodeH265DpbSlotInfoKHR";
-      case StructureType::eDeviceMemoryWperallocationCreateInfoAMD              : return "DeviceMemoryWperallocationCreateInfoAMD";
+      case StructureType::eDeviceMemoryOverallocationCreateInfoAMD              : return "DeviceMemoryOverallocationCreateInfoAMD";
       case StructureType::ePhysicalDeviceVertexAttributeDivisorPropertiesEXT    : return "PhysicalDeviceVertexAttributeDivisorPropertiesEXT";
 #if defined( VK_USE_PLATFORM_GGP )
       case StructureType::ePresentFrameTokenGGP: return "PresentFrameTokenGGP";
@@ -5579,7 +5579,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::eInitializePerformanceApiInfoINTEL                 : return "InitializePerformanceApiInfoINTEL";
       case StructureType::ePerformanceMarkerInfoINTEL                        : return "PerformanceMarkerInfoINTEL";
       case StructureType::ePerformanceStreamMarkerInfoINTEL                  : return "PerformanceStreamMarkerInfoINTEL";
-      case StructureType::ePerformanceWperrideInfoINTEL                      : return "PerformanceWperrideInfoINTEL";
+      case StructureType::ePerformanceOverrideInfoINTEL                      : return "PerformanceOverrideInfoINTEL";
       case StructureType::ePerformanceConfigurationAcquireInfoINTEL          : return "PerformanceConfigurationAcquireInfoINTEL";
       case StructureType::ePhysicalDevicePciBusInfoPropertiesEXT             : return "PhysicalDevicePciBusInfoPropertiesEXT";
       case StructureType::eDisplayNativeHdrSurfaceCapabilitiesAMD            : return "DisplayNativeHdrSurfaceCapabilitiesAMD";
@@ -5620,14 +5620,14 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::ePhysicalDeviceCooperativeMatrixFeaturesNV               : return "PhysicalDeviceCooperativeMatrixFeaturesNV";
       case StructureType::eCooperativeMatrixPropertiesNV                           : return "CooperativeMatrixPropertiesNV";
       case StructureType::ePhysicalDeviceCooperativeMatrixPropertiesNV             : return "PhysicalDeviceCooperativeMatrixPropertiesNV";
-      case StructureType::ePhysicalDeviceCwperageReductionModeFeaturesNV           : return "PhysicalDeviceCwperageReductionModeFeaturesNV";
-      case StructureType::ePipelineCwperageReductionStateCreateInfoNV              : return "PipelineCwperageReductionStateCreateInfoNV";
+      case StructureType::ePhysicalDeviceCoverageReductionModeFeaturesNV           : return "PhysicalDeviceCoverageReductionModeFeaturesNV";
+      case StructureType::ePipelineCoverageReductionStateCreateInfoNV              : return "PipelineCoverageReductionStateCreateInfoNV";
       case StructureType::eFramebufferMixedSamplesCombinationNV                    : return "FramebufferMixedSamplesCombinationNV";
       case StructureType::ePhysicalDeviceFragmentShaderInterlockFeaturesEXT        : return "PhysicalDeviceFragmentShaderInterlockFeaturesEXT";
       case StructureType::ePhysicalDeviceYcbcrImageArraysFeaturesEXT               : return "PhysicalDeviceYcbcrImageArraysFeaturesEXT";
-      case StructureType::ePhysicalDevicePrwpokingVertexFeaturesEXT                : return "PhysicalDevicePrwpokingVertexFeaturesEXT";
-      case StructureType::ePipelineRasterizationPrwpokingVertexStateCreateInfoEXT  : return "PipelineRasterizationPrwpokingVertexStateCreateInfoEXT";
-      case StructureType::ePhysicalDevicePrwpokingVertexPropertiesEXT              : return "PhysicalDevicePrwpokingVertexPropertiesEXT";
+      case StructureType::ePhysicalDeviceProvokingVertexFeaturesEXT                : return "PhysicalDeviceProvokingVertexFeaturesEXT";
+      case StructureType::ePipelineRasterizationProvokingVertexStateCreateInfoEXT  : return "PipelineRasterizationProvokingVertexStateCreateInfoEXT";
+      case StructureType::ePhysicalDeviceProvokingVertexPropertiesEXT              : return "PhysicalDeviceProvokingVertexPropertiesEXT";
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
       case StructureType::eSurfaceFullScreenExclusiveInfoEXT        : return "SurfaceFullScreenExclusiveInfoEXT";
       case StructureType::eSurfaceCapabilitiesFullScreenExclusiveEXT: return "SurfaceCapabilitiesFullScreenExclusiveEXT";
@@ -6098,7 +6098,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::eCalibratedTimestampInfoKHR                                : return "CalibratedTimestampInfoKHR";
       case StructureType::eSetDescriptorBufferOffsetsInfoEXT                         : return "SetDescriptorBufferOffsetsInfoEXT";
       case StructureType::eBindDescriptorBufferEmbeddedSamplersInfoEXT               : return "BindDescriptorBufferEmbeddedSamplersInfoEXT";
-      case StructureType::ePhysicalDeviceDescriptorPoolWperallocationFeaturesNV      : return "PhysicalDeviceDescriptorPoolWperallocationFeaturesNV";
+      case StructureType::ePhysicalDeviceDescriptorPoolOverallocationFeaturesNV      : return "PhysicalDeviceDescriptorPoolOverallocationFeaturesNV";
       case StructureType::ePhysicalDeviceTileMemoryHeapFeaturesQCOM                  : return "PhysicalDeviceTileMemoryHeapFeaturesQCOM";
       case StructureType::ePhysicalDeviceTileMemoryHeapPropertiesQCOM                : return "PhysicalDeviceTileMemoryHeapPropertiesQCOM";
       case StructureType::eTileMemoryRequirementsQCOM                                : return "TileMemoryRequirementsQCOM";
@@ -6150,7 +6150,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case StructureType::ePhysicalDeviceClusterAccelerationStructurePropertiesNV    : return "PhysicalDeviceClusterAccelerationStructurePropertiesNV";
       case StructureType::eClusterAccelerationStructureClustersBottomLevelInputNV    : return "ClusterAccelerationStructureClustersBottomLevelInputNV";
       case StructureType::eClusterAccelerationStructureTriangleClusterInputNV        : return "ClusterAccelerationStructureTriangleClusterInputNV";
-      case StructureType::eClusterAccelerationStructureMwpeObjectsInputNV            : return "ClusterAccelerationStructureMwpeObjectsInputNV";
+      case StructureType::eClusterAccelerationStructureMoveObjectsInputNV            : return "ClusterAccelerationStructureMoveObjectsInputNV";
       case StructureType::eClusterAccelerationStructureInputInfoNV                   : return "ClusterAccelerationStructureInputInfoNV";
       case StructureType::eClusterAccelerationStructureCommandsInfoNV                : return "ClusterAccelerationStructureCommandsInfoNV";
       case StructureType::eRayTracingPipelineClusterAccelerationStructureCreateInfoNV: return "RayTracingPipelineClusterAccelerationStructureCreateInfoNV";
@@ -7624,8 +7624,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case DescriptorPoolCreateFlagBits::eFreeDescriptorSet         : return "FreeDescriptorSet";
       case DescriptorPoolCreateFlagBits::eUpdateAfterBind           : return "UpdateAfterBind";
       case DescriptorPoolCreateFlagBits::eHostOnlyEXT               : return "HostOnlyEXT";
-      case DescriptorPoolCreateFlagBits::eAllowWperallocationSetsNV : return "AllowWperallocationSetsNV";
-      case DescriptorPoolCreateFlagBits::eAllowWperallocationPoolsNV: return "AllowWperallocationPoolsNV";
+      case DescriptorPoolCreateFlagBits::eAllowOverallocationSetsNV : return "AllowOverallocationSetsNV";
+      case DescriptorPoolCreateFlagBits::eAllowOverallocationPoolsNV: return "AllowOverallocationPoolsNV";
       default                                                       : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
@@ -7732,8 +7732,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case BlendOp::eZeroEXT            : return "ZeroEXT";
       case BlendOp::eSrcEXT             : return "SrcEXT";
       case BlendOp::eDstEXT             : return "DstEXT";
-      case BlendOp::eSrcWperEXT         : return "SrcWperEXT";
-      case BlendOp::eDstWperEXT         : return "DstWperEXT";
+      case BlendOp::eSrcOverEXT         : return "SrcOverEXT";
+      case BlendOp::eDstOverEXT         : return "DstOverEXT";
       case BlendOp::eSrcInEXT           : return "SrcInEXT";
       case BlendOp::eDstInEXT           : return "DstInEXT";
       case BlendOp::eSrcOutEXT          : return "SrcOutEXT";
@@ -7743,7 +7743,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case BlendOp::eXorEXT             : return "XorEXT";
       case BlendOp::eMultiplyEXT        : return "MultiplyEXT";
       case BlendOp::eScreenEXT          : return "ScreenEXT";
-      case BlendOp::eWperlayEXT         : return "WperlayEXT";
+      case BlendOp::eOverlayEXT         : return "OverlayEXT";
       case BlendOp::eDarkenEXT          : return "DarkenEXT";
       case BlendOp::eLightenEXT         : return "LightenEXT";
       case BlendOp::eColordodgeEXT      : return "ColordodgeEXT";
@@ -7771,7 +7771,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case BlendOp::eMinusEXT           : return "MinusEXT";
       case BlendOp::eMinusClampedEXT    : return "MinusClampedEXT";
       case BlendOp::eContrastEXT        : return "ContrastEXT";
-      case BlendOp::eInvertWpgEXT       : return "InvertWpgEXT";
+      case BlendOp::eInvertOvgEXT       : return "InvertOvgEXT";
       case BlendOp::eRedEXT             : return "RedEXT";
       case BlendOp::eGreenEXT           : return "GreenEXT";
       case BlendOp::eBlueEXT            : return "BlueEXT";
@@ -7851,7 +7851,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case DynamicState::ePolygonModeEXT                     : return "PolygonModeEXT";
       case DynamicState::eRasterizationSamplesEXT            : return "RasterizationSamplesEXT";
       case DynamicState::eSampleMaskEXT                      : return "SampleMaskEXT";
-      case DynamicState::eAlphaToCwperageEnableEXT           : return "AlphaToCwperageEnableEXT";
+      case DynamicState::eAlphaToCoverageEnableEXT           : return "AlphaToCoverageEnableEXT";
       case DynamicState::eAlphaToOneEnableEXT                : return "AlphaToOneEnableEXT";
       case DynamicState::eLogicOpEnableEXT                   : return "LogicOpEnableEXT";
       case DynamicState::eColorBlendEnableEXT                : return "ColorBlendEnableEXT";
@@ -7860,24 +7860,24 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case DynamicState::eTessellationDomainOriginEXT        : return "TessellationDomainOriginEXT";
       case DynamicState::eRasterizationStreamEXT             : return "RasterizationStreamEXT";
       case DynamicState::eConservativeRasterizationModeEXT   : return "ConservativeRasterizationModeEXT";
-      case DynamicState::eExtraPrimitiveWperestimationSizeEXT: return "ExtraPrimitiveWperestimationSizeEXT";
+      case DynamicState::eExtraPrimitiveOverestimationSizeEXT: return "ExtraPrimitiveOverestimationSizeEXT";
       case DynamicState::eDepthClipEnableEXT                 : return "DepthClipEnableEXT";
       case DynamicState::eSampleLocationsEnableEXT           : return "SampleLocationsEnableEXT";
       case DynamicState::eColorBlendAdvancedEXT              : return "ColorBlendAdvancedEXT";
-      case DynamicState::ePrwpokingVertexModeEXT             : return "PrwpokingVertexModeEXT";
+      case DynamicState::eProvokingVertexModeEXT             : return "ProvokingVertexModeEXT";
       case DynamicState::eLineRasterizationModeEXT           : return "LineRasterizationModeEXT";
       case DynamicState::eLineStippleEnableEXT               : return "LineStippleEnableEXT";
       case DynamicState::eDepthClipNegativeOneToOneEXT       : return "DepthClipNegativeOneToOneEXT";
       case DynamicState::eViewportWScalingEnableNV           : return "ViewportWScalingEnableNV";
       case DynamicState::eViewportSwizzleNV                  : return "ViewportSwizzleNV";
-      case DynamicState::eCwperageToColorEnableNV            : return "CwperageToColorEnableNV";
-      case DynamicState::eCwperageToColorLocationNV          : return "CwperageToColorLocationNV";
-      case DynamicState::eCwperageModulationModeNV           : return "CwperageModulationModeNV";
-      case DynamicState::eCwperageModulationTableEnableNV    : return "CwperageModulationTableEnableNV";
-      case DynamicState::eCwperageModulationTableNV          : return "CwperageModulationTableNV";
+      case DynamicState::eCoverageToColorEnableNV            : return "CoverageToColorEnableNV";
+      case DynamicState::eCoverageToColorLocationNV          : return "CoverageToColorLocationNV";
+      case DynamicState::eCoverageModulationModeNV           : return "CoverageModulationModeNV";
+      case DynamicState::eCoverageModulationTableEnableNV    : return "CoverageModulationTableEnableNV";
+      case DynamicState::eCoverageModulationTableNV          : return "CoverageModulationTableNV";
       case DynamicState::eShadingRateImageEnableNV           : return "ShadingRateImageEnableNV";
       case DynamicState::eRepresentativeFragmentTestEnableNV : return "RepresentativeFragmentTestEnableNV";
-      case DynamicState::eCwperageReductionModeNV            : return "CwperageReductionModeNV";
+      case DynamicState::eCoverageReductionModeNV            : return "CoverageReductionModeNV";
       case DynamicState::eAttachmentFeedbackLoopEnableEXT    : return "AttachmentFeedbackLoopEnableEXT";
       case DynamicState::eDepthClampRangeEXT                 : return "DepthClampRangeEXT";
       default                                                : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
@@ -9383,7 +9383,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case VideoEncodeH265StdFlagBitsKHR::eTransquantBypassEnabledFlagSet        : return "TransquantBypassEnabledFlagSet";
       case VideoEncodeH265StdFlagBitsKHR::eConstrainedIntraPredFlagSet           : return "ConstrainedIntraPredFlagSet";
       case VideoEncodeH265StdFlagBitsKHR::eEntropyCodingSyncEnabledFlagSet       : return "EntropyCodingSyncEnabledFlagSet";
-      case VideoEncodeH265StdFlagBitsKHR::eDeblockingFilterWperrideEnabledFlagSet: return "DeblockingFilterWperrideEnabledFlagSet";
+      case VideoEncodeH265StdFlagBitsKHR::eDeblockingFilterOverrideEnabledFlagSet: return "DeblockingFilterOverrideEnabledFlagSet";
       case VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentsEnabledFlagSet  : return "DependentSliceSegmentsEnabledFlagSet";
       case VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentFlagSet          : return "DependentSliceSegmentFlagSet";
       case VideoEncodeH265StdFlagBitsKHR::eSliceQpDelta                          : return "SliceQpDelta";
@@ -9609,7 +9609,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     switch ( value )
     {
       case ConservativeRasterizationModeEXT::eDisabled     : return "Disabled";
-      case ConservativeRasterizationModeEXT::eWperestimate : return "Wperestimate";
+      case ConservativeRasterizationModeEXT::eOverestimate : return "Overestimate";
       case ConservativeRasterizationModeEXT::eUnderestimate: return "Underestimate";
       default                                              : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
@@ -9910,20 +9910,20 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_EXT_blend_operation_advanced ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( BlendWperlapEXT value )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( BlendOverlapEXT value )
   {
     switch ( value )
     {
-      case BlendWperlapEXT::eUncorrelated: return "Uncorrelated";
-      case BlendWperlapEXT::eDisjoint    : return "Disjoint";
-      case BlendWperlapEXT::eConjoint    : return "Conjoint";
+      case BlendOverlapEXT::eUncorrelated: return "Uncorrelated";
+      case BlendOverlapEXT::eDisjoint    : return "Disjoint";
+      case BlendOverlapEXT::eConjoint    : return "Conjoint";
       default                            : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
 
-  //=== VK_NV_fragment_cwperage_to_color ===
+  //=== VK_NV_fragment_coverage_to_color ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCwperageToColorStateCreateFlagBitsNV )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCoverageToColorStateCreateFlagBitsNV )
   {
     return "(void)";
   }
@@ -10090,19 +10090,19 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_NV_framebuffer_mixed_samples ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( CwperageModulationModeNV value )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( CoverageModulationModeNV value )
   {
     switch ( value )
     {
-      case CwperageModulationModeNV::eNone : return "None";
-      case CwperageModulationModeNV::eRgb  : return "Rgb";
-      case CwperageModulationModeNV::eAlpha: return "Alpha";
-      case CwperageModulationModeNV::eRgba : return "Rgba";
+      case CoverageModulationModeNV::eNone : return "None";
+      case CoverageModulationModeNV::eRgb  : return "Rgb";
+      case CoverageModulationModeNV::eAlpha: return "Alpha";
+      case CoverageModulationModeNV::eRgba : return "Rgba";
       default                              : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCwperageModulationStateCreateFlagBitsNV )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCoverageModulationStateCreateFlagBitsNV )
   {
     return "(void)";
   }
@@ -10177,15 +10177,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     return "(void)";
   }
 
-  //=== VK_AMD_memory_wperallocation_behavior ===
+  //=== VK_AMD_memory_overallocation_behavior ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( MemoryWperallocationBehaviorAMD value )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( MemoryOverallocationBehaviorAMD value )
   {
     switch ( value )
     {
-      case MemoryWperallocationBehaviorAMD::eDefault   : return "Default";
-      case MemoryWperallocationBehaviorAMD::eAllowed   : return "Allowed";
-      case MemoryWperallocationBehaviorAMD::eDisallowed: return "Disallowed";
+      case MemoryOverallocationBehaviorAMD::eDefault   : return "Default";
+      case MemoryOverallocationBehaviorAMD::eAllowed   : return "Allowed";
+      case MemoryOverallocationBehaviorAMD::eDisallowed: return "Disallowed";
       default                                          : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
@@ -10230,7 +10230,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   {
     switch ( value )
     {
-      case PerformanceConfigurationTypeINTEL::eCommandQueueMetricsDiscwperyActivated: return "CommandQueueMetricsDiscwperyActivated";
+      case PerformanceConfigurationTypeINTEL::eCommandQueueMetricsDiscoveryActivated: return "CommandQueueMetricsDiscoveryActivated";
       default                                                                       : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
@@ -10244,12 +10244,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     }
   }
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PerformanceWperrideTypeINTEL value )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PerformanceOverrideTypeINTEL value )
   {
     switch ( value )
     {
-      case PerformanceWperrideTypeINTEL::eNullHardware  : return "NullHardware";
-      case PerformanceWperrideTypeINTEL::eFlushGpuCaches: return "FlushGpuCaches";
+      case PerformanceOverrideTypeINTEL::eNullHardware  : return "NullHardware";
+      case PerformanceOverrideTypeINTEL::eFlushGpuCaches: return "FlushGpuCaches";
       default                                           : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
@@ -10348,31 +10348,31 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     }
   }
 
-  //=== VK_NV_cwperage_reduction_mode ===
+  //=== VK_NV_coverage_reduction_mode ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( CwperageReductionModeNV value )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( CoverageReductionModeNV value )
   {
     switch ( value )
     {
-      case CwperageReductionModeNV::eMerge   : return "Merge";
-      case CwperageReductionModeNV::eTruncate: return "Truncate";
+      case CoverageReductionModeNV::eMerge   : return "Merge";
+      case CoverageReductionModeNV::eTruncate: return "Truncate";
       default                                : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCwperageReductionStateCreateFlagBitsNV )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PipelineCoverageReductionStateCreateFlagBitsNV )
   {
     return "(void)";
   }
 
-  //=== VK_EXT_prwpoking_vertex ===
+  //=== VK_EXT_provoking_vertex ===
 
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( PrwpokingVertexModeEXT value )
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_20 std::string to_string( ProvokingVertexModeEXT value )
   {
     switch ( value )
     {
-      case PrwpokingVertexModeEXT::eFirstVertex: return "FirstVertex";
-      case PrwpokingVertexModeEXT::eLastVertex : return "LastVertex";
+      case ProvokingVertexModeEXT::eFirstVertex: return "FirstVertex";
+      case ProvokingVertexModeEXT::eLastVertex : return "LastVertex";
       default                                  : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }
@@ -10509,7 +10509,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       case VideoEncodeFeedbackFlagBitsKHR::eBitstreamBufferOffset: return "BitstreamBufferOffset";
       case VideoEncodeFeedbackFlagBitsKHR::eBitstreamBytesWritten: return "BitstreamBytesWritten";
-      case VideoEncodeFeedbackFlagBitsKHR::eBitstreamHasWperrides: return "BitstreamHasWperrides";
+      case VideoEncodeFeedbackFlagBitsKHR::eBitstreamHasOverrides: return "BitstreamHasOverrides";
       case VideoEncodeFeedbackFlagBitsKHR::eAverageQuantization  : return "AverageQuantization";
       case VideoEncodeFeedbackFlagBitsKHR::eMinQuantization      : return "MinQuantization";
       case VideoEncodeFeedbackFlagBitsKHR::eMaxQuantization      : return "MaxQuantization";
@@ -11467,7 +11467,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case VideoEncodeAV1CapabilityFlagBitsKHR::ePerRateControlGroupMinMaxQIndex: return "PerRateControlGroupMinMaxQIndex";
       case VideoEncodeAV1CapabilityFlagBitsKHR::eGenerateObuExtensionHeader     : return "GenerateObuExtensionHeader";
       case VideoEncodeAV1CapabilityFlagBitsKHR::ePrimaryReferenceCdfOnly        : return "PrimaryReferenceCdfOnly";
-      case VideoEncodeAV1CapabilityFlagBitsKHR::eFrameSizeWperride              : return "FrameSizeWperride";
+      case VideoEncodeAV1CapabilityFlagBitsKHR::eFrameSizeOverride              : return "FrameSizeOverride";
       case VideoEncodeAV1CapabilityFlagBitsKHR::eMotionVectorScaling            : return "MotionVectorScaling";
       case VideoEncodeAV1CapabilityFlagBitsKHR::eCompoundPredictionIntraRefresh : return "CompoundPredictionIntraRefresh";
       default                                                                   : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
@@ -11693,7 +11693,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   {
     switch ( value )
     {
-      case ClusterAccelerationStructureOpTypeNV::eMwpeObjects                 : return "MwpeObjects";
+      case ClusterAccelerationStructureOpTypeNV::eMoveObjects                 : return "MoveObjects";
       case ClusterAccelerationStructureOpTypeNV::eBuildClustersBottomLevel    : return "BuildClustersBottomLevel";
       case ClusterAccelerationStructureOpTypeNV::eBuildTriangleCluster        : return "BuildTriangleCluster";
       case ClusterAccelerationStructureOpTypeNV::eBuildTriangleClusterTemplate: return "BuildTriangleClusterTemplate";
@@ -11832,7 +11832,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       case DeviceFaultFlagBitsKHR::eFlagInstructionAddress: return "FlagInstructionAddress";
       case DeviceFaultFlagBitsKHR::eFlagVendor            : return "FlagVendor";
       case DeviceFaultFlagBitsKHR::eFlagWatchdogTimeout   : return "FlagWatchdogTimeout";
-      case DeviceFaultFlagBitsKHR::eFlagWperflow          : return "FlagWperflow";
+      case DeviceFaultFlagBitsKHR::eFlagOverflow          : return "FlagOverflow";
       default                                             : return "invalid ( " + toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
   }

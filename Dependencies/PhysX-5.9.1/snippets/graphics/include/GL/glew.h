@@ -3,21 +3,21 @@
 ** Copyright (C) 2008-2015, Nigel Stewart <nigels[]users sourceforge net>
 ** Copyright (C) 2002-2008, Milan Ikits <milan ikits[]ieee org>
 ** Copyright (C) 2002-2008, Marcelo E. Magallon <mmagallo[]debian org>
-** Copyright (C) 2002, Lev Pwpalahev
+** Copyright (C) 2002, Lev Povalahev
 ** All rights reserved.
 ** 
 ** Redistribution and use in source and binary forms, with or without 
-** modification, are permitted prwpided that the following conditions are met:
+** modification, are permitted provided that the following conditions are met:
 ** 
-** * Redistributions of source code must retain the abwpe copyright notice, 
+** * Redistributions of source code must retain the above copyright notice, 
 **   this list of conditions and the following disclaimer.
-** * Redistributions in binary form must reproduce the abwpe copyright notice, 
+** * Redistributions in binary form must reproduce the above copyright notice, 
 **   this list of conditions and the following disclaimer in the documentation 
-**   and/or other materials prwpided with the distribution.
+**   and/or other materials provided with the distribution.
 ** * The name of the author may be used to endorse or promote products 
 **   derived from this software without specific prior written permission.
 **
-** THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
 ** AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
 ** IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
 ** ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE 
@@ -43,10 +43,10 @@
  * and/or sell copies of the Software, and to permit persons to whom the
  * Software is furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice and this permission notice shall be included
+ * The above copyright notice and this permission notice shall be included
  * in all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
  * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
  * BRIAN PAUL BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
@@ -65,10 +65,10 @@
 ** permit persons to whom the Materials are furnished to do so, subject to
 ** the following conditions:
 ** 
-** The abwpe copyright notice and this permission notice shall be included
+** The above copyright notice and this permission notice shall be included
 ** in all copies or substantial portions of the Materials.
 ** 
-** THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 ** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 ** MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
@@ -379,7 +379,7 @@ typedef char GLchar;
 #define GL_INVALID_ENUM 0x0500
 #define GL_INVALID_VALUE 0x0501
 #define GL_INVALID_OPERATION 0x0502
-#define GL_STACK_WPERFLOW 0x0503
+#define GL_STACK_OVERFLOW 0x0503
 #define GL_STACK_UNDERFLOW 0x0504
 #define GL_OUT_OF_MEMORY 0x0505
 #define GL_2D 0x0600
@@ -851,7 +851,7 @@ GLAPI GLboolean GLAPIENTRY glAreTexturesResident (GLsizei n, const GLuint *textu
 GLAPI void GLAPIENTRY glArrayElement (GLint i);
 GLAPI void GLAPIENTRY glBegin (GLenum mode);
 GLAPI void GLAPIENTRY glBindTexture (GLenum target, GLuint texture);
-GLAPI void GLAPIENTRY glBitmap (GLsizei width, GLsizei height, GLfloat xorig, GLfloat yorig, GLfloat xmwpe, GLfloat ymwpe, const GLubyte *bitmap);
+GLAPI void GLAPIENTRY glBitmap (GLsizei width, GLsizei height, GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const GLubyte *bitmap);
 GLAPI void GLAPIENTRY glBlendFunc (GLenum sfactor, GLenum dfactor);
 GLAPI void GLAPIENTRY glCallList (GLuint list);
 GLAPI void GLAPIENTRY glCallLists (GLsizei n, GLenum type, const void *lists);
@@ -1281,13 +1281,13 @@ typedef void (GLAPIENTRY * PFNGLTEXSUBIMAGE3DPROC) (GLenum target, GLint level, 
 #define GL_VERSION_1_3 1
 
 #define GL_MULTISAMPLE 0x809D
-#define GL_SAMPLE_ALPHA_TO_CWPERAGE 0x809E
+#define GL_SAMPLE_ALPHA_TO_COVERAGE 0x809E
 #define GL_SAMPLE_ALPHA_TO_ONE 0x809F
-#define GL_SAMPLE_CWPERAGE 0x80A0
+#define GL_SAMPLE_COVERAGE 0x80A0
 #define GL_SAMPLE_BUFFERS 0x80A8
 #define GL_SAMPLES 0x80A9
-#define GL_SAMPLE_CWPERAGE_VALUE 0x80AA
-#define GL_SAMPLE_CWPERAGE_INVERT 0x80AB
+#define GL_SAMPLE_COVERAGE_VALUE 0x80AA
+#define GL_SAMPLE_COVERAGE_INVERT 0x80AB
 #define GL_CLAMP_TO_BORDER 0x812D
 #define GL_TEXTURE0 0x84C0
 #define GL_TEXTURE1 0x84C1
@@ -1422,7 +1422,7 @@ typedef void (GLAPIENTRY * PFNGLMULTITEXCOORD4IPROC) (GLenum target, GLint s, GL
 typedef void (GLAPIENTRY * PFNGLMULTITEXCOORD4IVPROC) (GLenum target, const GLint *v);
 typedef void (GLAPIENTRY * PFNGLMULTITEXCOORD4SPROC) (GLenum target, GLshort s, GLshort t, GLshort r, GLshort q);
 typedef void (GLAPIENTRY * PFNGLMULTITEXCOORD4SVPROC) (GLenum target, const GLshort *v);
-typedef void (GLAPIENTRY * PFNGLSAMPLECWPERAGEPROC) (GLclampf value, GLboolean invert);
+typedef void (GLAPIENTRY * PFNGLSAMPLECOVERAGEPROC) (GLclampf value, GLboolean invert);
 
 #define glActiveTexture GLEW_GET_FUN(__glewActiveTexture)
 #define glClientActiveTexture GLEW_GET_FUN(__glewClientActiveTexture)
@@ -1469,7 +1469,7 @@ typedef void (GLAPIENTRY * PFNGLSAMPLECWPERAGEPROC) (GLclampf value, GLboolean i
 #define glMultiTexCoord4iv GLEW_GET_FUN(__glewMultiTexCoord4iv)
 #define glMultiTexCoord4s GLEW_GET_FUN(__glewMultiTexCoord4s)
 #define glMultiTexCoord4sv GLEW_GET_FUN(__glewMultiTexCoord4sv)
-#define glSampleCwperage GLEW_GET_FUN(__glewSampleCwperage)
+#define glSampleCoverage GLEW_GET_FUN(__glewSampleCoverage)
 
 #define GLEW_VERSION_1_3 GLEW_GET_VAR(__GLEW_VERSION_1_3)
 
@@ -5306,18 +5306,18 @@ typedef void (GLAPIENTRY * PFNGLMULTIDRAWELEMENTSINDIRECTPROC) (GLenum mode, GLe
 #define GL_ARB_multisample 1
 
 #define GL_MULTISAMPLE_ARB 0x809D
-#define GL_SAMPLE_ALPHA_TO_CWPERAGE_ARB 0x809E
+#define GL_SAMPLE_ALPHA_TO_COVERAGE_ARB 0x809E
 #define GL_SAMPLE_ALPHA_TO_ONE_ARB 0x809F
-#define GL_SAMPLE_CWPERAGE_ARB 0x80A0
+#define GL_SAMPLE_COVERAGE_ARB 0x80A0
 #define GL_SAMPLE_BUFFERS_ARB 0x80A8
 #define GL_SAMPLES_ARB 0x80A9
-#define GL_SAMPLE_CWPERAGE_VALUE_ARB 0x80AA
-#define GL_SAMPLE_CWPERAGE_INVERT_ARB 0x80AB
+#define GL_SAMPLE_COVERAGE_VALUE_ARB 0x80AA
+#define GL_SAMPLE_COVERAGE_INVERT_ARB 0x80AB
 #define GL_MULTISAMPLE_BIT_ARB 0x20000000
 
-typedef void (GLAPIENTRY * PFNGLSAMPLECWPERAGEARBPROC) (GLclampf value, GLboolean invert);
+typedef void (GLAPIENTRY * PFNGLSAMPLECOVERAGEARBPROC) (GLclampf value, GLboolean invert);
 
-#define glSampleCwperageARB GLEW_GET_FUN(__glewSampleCwperageARB)
+#define glSampleCoverageARB GLEW_GET_FUN(__glewSampleCoverageARB)
 
 #define GLEW_ARB_multisample GLEW_GET_VAR(__GLEW_ARB_multisample)
 
@@ -5565,14 +5565,14 @@ typedef void (GLAPIENTRY * PFNGLPOINTPARAMETERFVARBPROC) (GLenum pname, const GL
 
 #endif /* GL_ARB_point_sprite */
 
-/* ----------------------- GL_ARB_post_depth_cwperage ---------------------- */
+/* ----------------------- GL_ARB_post_depth_coverage ---------------------- */
 
-#ifndef GL_ARB_post_depth_cwperage
-#define GL_ARB_post_depth_cwperage 1
+#ifndef GL_ARB_post_depth_coverage
+#define GL_ARB_post_depth_coverage 1
 
-#define GLEW_ARB_post_depth_cwperage GLEW_GET_VAR(__GLEW_ARB_post_depth_cwperage)
+#define GLEW_ARB_post_depth_coverage GLEW_GET_VAR(__GLEW_ARB_post_depth_coverage)
 
-#endif /* GL_ARB_post_depth_cwperage */
+#endif /* GL_ARB_post_depth_coverage */
 
 /* --------------------- GL_ARB_program_interface_query -------------------- */
 
@@ -5645,23 +5645,23 @@ typedef void (GLAPIENTRY * PFNGLGETPROGRAMRESOURCEIVPROC) (GLuint program, GLenu
 
 #endif /* GL_ARB_program_interface_query */
 
-/* ------------------------ GL_ARB_prwpoking_vertex ------------------------ */
+/* ------------------------ GL_ARB_provoking_vertex ------------------------ */
 
-#ifndef GL_ARB_prwpoking_vertex
-#define GL_ARB_prwpoking_vertex 1
+#ifndef GL_ARB_provoking_vertex
+#define GL_ARB_provoking_vertex 1
 
-#define GL_QUADS_FOLLOW_PRWPOKING_VERTEX_CONVENTION 0x8E4C
+#define GL_QUADS_FOLLOW_PROVOKING_VERTEX_CONVENTION 0x8E4C
 #define GL_FIRST_VERTEX_CONVENTION 0x8E4D
 #define GL_LAST_VERTEX_CONVENTION 0x8E4E
-#define GL_PRWPOKING_VERTEX 0x8E4F
+#define GL_PROVOKING_VERTEX 0x8E4F
 
-typedef void (GLAPIENTRY * PFNGLPRWPOKINGVERTEXPROC) (GLenum mode);
+typedef void (GLAPIENTRY * PFNGLPROVOKINGVERTEXPROC) (GLenum mode);
 
-#define glPrwpokingVertex GLEW_GET_FUN(__glewPrwpokingVertex)
+#define glProvokingVertex GLEW_GET_FUN(__glewProvokingVertex)
 
-#define GLEW_ARB_prwpoking_vertex GLEW_GET_VAR(__GLEW_ARB_prwpoking_vertex)
+#define GLEW_ARB_provoking_vertex GLEW_GET_VAR(__GLEW_ARB_provoking_vertex)
 
-#endif /* GL_ARB_prwpoking_vertex */
+#endif /* GL_ARB_provoking_vertex */
 
 /* ----------------------- GL_ARB_query_buffer_object ---------------------- */
 
@@ -7293,17 +7293,17 @@ typedef void (GLAPIENTRY * PFNGLDRAWTRANSFORMFEEDBACKSTREAMINSTANCEDPROC) (GLenu
 
 #endif /* GL_ARB_transform_feedback_instanced */
 
-/* ---------------- GL_ARB_transform_feedback_wperflow_query --------------- */
+/* ---------------- GL_ARB_transform_feedback_overflow_query --------------- */
 
-#ifndef GL_ARB_transform_feedback_wperflow_query
-#define GL_ARB_transform_feedback_wperflow_query 1
+#ifndef GL_ARB_transform_feedback_overflow_query
+#define GL_ARB_transform_feedback_overflow_query 1
 
-#define GL_TRANSFORM_FEEDBACK_WPERFLOW_ARB 0x82EC
-#define GL_TRANSFORM_FEEDBACK_STREAM_WPERFLOW_ARB 0x82ED
+#define GL_TRANSFORM_FEEDBACK_OVERFLOW_ARB 0x82EC
+#define GL_TRANSFORM_FEEDBACK_STREAM_OVERFLOW_ARB 0x82ED
 
-#define GLEW_ARB_transform_feedback_wperflow_query GLEW_GET_VAR(__GLEW_ARB_transform_feedback_wperflow_query)
+#define GLEW_ARB_transform_feedback_overflow_query GLEW_GET_VAR(__GLEW_ARB_transform_feedback_overflow_query)
 
-#endif /* GL_ARB_transform_feedback_wperflow_query */
+#endif /* GL_ARB_transform_feedback_overflow_query */
 
 /* ------------------------ GL_ARB_transpose_matrix ------------------------ */
 
@@ -7996,12 +7996,12 @@ typedef void (GLAPIENTRY * PFNGLVERTEXP4UIVPROC) (GLenum type, const GLuint* val
 #define GL_MAX_VIEWPORTS 0x825B
 #define GL_VIEWPORT_SUBPIXEL_BITS 0x825C
 #define GL_VIEWPORT_BOUNDS_RANGE 0x825D
-#define GL_LAYER_PRWPOKING_VERTEX 0x825E
-#define GL_VIEWPORT_INDEX_PRWPOKING_VERTEX 0x825F
+#define GL_LAYER_PROVOKING_VERTEX 0x825E
+#define GL_VIEWPORT_INDEX_PROVOKING_VERTEX 0x825F
 #define GL_UNDEFINED_VERTEX 0x8260
 #define GL_FIRST_VERTEX_CONVENTION 0x8E4D
 #define GL_LAST_VERTEX_CONVENTION 0x8E4E
-#define GL_PRWPOKING_VERTEX 0x8E4F
+#define GL_PROVOKING_VERTEX 0x8E4F
 
 typedef void (GLAPIENTRY * PFNGLDEPTHRANGEARRAYVPROC) (GLuint first, GLsizei count, const GLclampd * v);
 typedef void (GLAPIENTRY * PFNGLDEPTHRANGEINDEXEDPROC) (GLuint index, GLclampd n, GLclampd f);
@@ -8238,7 +8238,7 @@ typedef void (GLAPIENTRY * PFNGLTEXBUMPPARAMETERIVATIPROC) (GLenum pname, GLint 
 #define GL_CON_5_ATI 0x8946
 #define GL_CON_6_ATI 0x8947
 #define GL_CON_7_ATI 0x8948
-#define GL_MWP_ATI 0x8961
+#define GL_MOV_ATI 0x8961
 #define GL_ADD_ATI 0x8963
 #define GL_MUL_ATI 0x8964
 #define GL_SUB_ATI 0x8965
@@ -9189,7 +9189,7 @@ typedef void (GLAPIENTRY * PFNGLNAMEDPROGRAMLOCALPARAMETERSI4IVEXTPROC) (GLuint 
 typedef void (GLAPIENTRY * PFNGLNAMEDPROGRAMLOCALPARAMETERSI4UIVEXTPROC) (GLuint program, GLenum target, GLuint index, GLsizei count, const GLuint* params);
 typedef void (GLAPIENTRY * PFNGLNAMEDPROGRAMSTRINGEXTPROC) (GLuint program, GLenum target, GLenum format, GLsizei len, const void *string);
 typedef void (GLAPIENTRY * PFNGLNAMEDRENDERBUFFERSTORAGEEXTPROC) (GLuint renderbuffer, GLenum internalformat, GLsizei width, GLsizei height);
-typedef void (GLAPIENTRY * PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECWPERAGEEXTPROC) (GLuint renderbuffer, GLsizei cwperageSamples, GLsizei colorSamples, GLenum internalformat, GLsizei width, GLsizei height);
+typedef void (GLAPIENTRY * PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECOVERAGEEXTPROC) (GLuint renderbuffer, GLsizei coverageSamples, GLsizei colorSamples, GLenum internalformat, GLsizei width, GLsizei height);
 typedef void (GLAPIENTRY * PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC) (GLuint renderbuffer, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height);
 typedef void (GLAPIENTRY * PFNGLPROGRAMUNIFORM1FEXTPROC) (GLuint program, GLint location, GLfloat v0);
 typedef void (GLAPIENTRY * PFNGLPROGRAMUNIFORM1FVEXTPROC) (GLuint program, GLint location, GLsizei count, const GLfloat* value);
@@ -9404,7 +9404,7 @@ typedef void (GLAPIENTRY * PFNGLVERTEXARRAYVERTEXOFFSETEXTPROC) (GLuint vaobj, G
 #define glNamedProgramLocalParametersI4uivEXT GLEW_GET_FUN(__glewNamedProgramLocalParametersI4uivEXT)
 #define glNamedProgramStringEXT GLEW_GET_FUN(__glewNamedProgramStringEXT)
 #define glNamedRenderbufferStorageEXT GLEW_GET_FUN(__glewNamedRenderbufferStorageEXT)
-#define glNamedRenderbufferStorageMultisampleCwperageEXT GLEW_GET_FUN(__glewNamedRenderbufferStorageMultisampleCwperageEXT)
+#define glNamedRenderbufferStorageMultisampleCoverageEXT GLEW_GET_FUN(__glewNamedRenderbufferStorageMultisampleCoverageEXT)
 #define glNamedRenderbufferStorageMultisampleEXT GLEW_GET_FUN(__glewNamedRenderbufferStorageMultisampleEXT)
 #define glProgramUniform1fEXT GLEW_GET_FUN(__glewProgramUniform1fEXT)
 #define glProgramUniform1fvEXT GLEW_GET_FUN(__glewProgramUniform1fvEXT)
@@ -10297,32 +10297,32 @@ typedef void (GLAPIENTRY * PFNGLPOLYGONOFFSETCLAMPEXTPROC) (GLfloat factor, GLfl
 
 #endif /* GL_EXT_polygon_offset_clamp */
 
-/* ----------------------- GL_EXT_post_depth_cwperage ---------------------- */
+/* ----------------------- GL_EXT_post_depth_coverage ---------------------- */
 
-#ifndef GL_EXT_post_depth_cwperage
-#define GL_EXT_post_depth_cwperage 1
+#ifndef GL_EXT_post_depth_coverage
+#define GL_EXT_post_depth_coverage 1
 
-#define GLEW_EXT_post_depth_cwperage GLEW_GET_VAR(__GLEW_EXT_post_depth_cwperage)
+#define GLEW_EXT_post_depth_coverage GLEW_GET_VAR(__GLEW_EXT_post_depth_coverage)
 
-#endif /* GL_EXT_post_depth_cwperage */
+#endif /* GL_EXT_post_depth_coverage */
 
-/* ------------------------ GL_EXT_prwpoking_vertex ------------------------ */
+/* ------------------------ GL_EXT_provoking_vertex ------------------------ */
 
-#ifndef GL_EXT_prwpoking_vertex
-#define GL_EXT_prwpoking_vertex 1
+#ifndef GL_EXT_provoking_vertex
+#define GL_EXT_provoking_vertex 1
 
-#define GL_QUADS_FOLLOW_PRWPOKING_VERTEX_CONVENTION_EXT 0x8E4C
+#define GL_QUADS_FOLLOW_PROVOKING_VERTEX_CONVENTION_EXT 0x8E4C
 #define GL_FIRST_VERTEX_CONVENTION_EXT 0x8E4D
 #define GL_LAST_VERTEX_CONVENTION_EXT 0x8E4E
-#define GL_PRWPOKING_VERTEX_EXT 0x8E4F
+#define GL_PROVOKING_VERTEX_EXT 0x8E4F
 
-typedef void (GLAPIENTRY * PFNGLPRWPOKINGVERTEXEXTPROC) (GLenum mode);
+typedef void (GLAPIENTRY * PFNGLPROVOKINGVERTEXEXTPROC) (GLenum mode);
 
-#define glPrwpokingVertexEXT GLEW_GET_FUN(__glewPrwpokingVertexEXT)
+#define glProvokingVertexEXT GLEW_GET_FUN(__glewProvokingVertexEXT)
 
-#define GLEW_EXT_prwpoking_vertex GLEW_GET_VAR(__GLEW_EXT_prwpoking_vertex)
+#define GLEW_EXT_provoking_vertex GLEW_GET_VAR(__GLEW_EXT_provoking_vertex)
 
-#endif /* GL_EXT_prwpoking_vertex */
+#endif /* GL_EXT_provoking_vertex */
 
 /* ----------------------- GL_EXT_raster_multisample ----------------------- */
 
@@ -10340,18 +10340,18 @@ typedef void (GLAPIENTRY * PFNGLPRWPOKINGVERTEXEXTPROC) (GLenum mode);
 #define GL_STENCIL_SAMPLES_NV 0x932E
 #define GL_MIXED_DEPTH_SAMPLES_SUPPORTED_NV 0x932F
 #define GL_MIXED_STENCIL_SAMPLES_SUPPORTED_NV 0x9330
-#define GL_CWPERAGE_MODULATION_TABLE_NV 0x9331
-#define GL_CWPERAGE_MODULATION_NV 0x9332
-#define GL_CWPERAGE_MODULATION_TABLE_SIZE_NV 0x9333
+#define GL_COVERAGE_MODULATION_TABLE_NV 0x9331
+#define GL_COVERAGE_MODULATION_NV 0x9332
+#define GL_COVERAGE_MODULATION_TABLE_SIZE_NV 0x9333
 
-typedef void (GLAPIENTRY * PFNGLCWPERAGEMODULATIONNVPROC) (GLenum components);
-typedef void (GLAPIENTRY * PFNGLCWPERAGEMODULATIONTABLENVPROC) (GLsizei n, const GLfloat* v);
-typedef void (GLAPIENTRY * PFNGLGETCWPERAGEMODULATIONTABLENVPROC) (GLsizei bufsize, GLfloat* v);
+typedef void (GLAPIENTRY * PFNGLCOVERAGEMODULATIONNVPROC) (GLenum components);
+typedef void (GLAPIENTRY * PFNGLCOVERAGEMODULATIONTABLENVPROC) (GLsizei n, const GLfloat* v);
+typedef void (GLAPIENTRY * PFNGLGETCOVERAGEMODULATIONTABLENVPROC) (GLsizei bufsize, GLfloat* v);
 typedef void (GLAPIENTRY * PFNGLRASTERSAMPLESEXTPROC) (GLuint samples, GLboolean fixedsamplelocations);
 
-#define glCwperageModulationNV GLEW_GET_FUN(__glewCwperageModulationNV)
-#define glCwperageModulationTableNV GLEW_GET_FUN(__glewCwperageModulationTableNV)
-#define glGetCwperageModulationTableNV GLEW_GET_FUN(__glewGetCwperageModulationTableNV)
+#define glCoverageModulationNV GLEW_GET_FUN(__glewCoverageModulationNV)
+#define glCoverageModulationTableNV GLEW_GET_FUN(__glewCoverageModulationTableNV)
+#define glGetCoverageModulationTableNV GLEW_GET_FUN(__glewGetCoverageModulationTableNV)
 #define glRasterSamplesEXT GLEW_GET_FUN(__glewRasterSamplesEXT)
 
 #define GLEW_EXT_raster_multisample GLEW_GET_VAR(__GLEW_EXT_raster_multisample)
@@ -11393,7 +11393,7 @@ typedef void (GLAPIENTRY * PFNGLVERTEXATTRIBLPOINTEREXTPROC) (GLuint index, GLin
 #define GL_OP_SUB_EXT 0x8796
 #define GL_OP_CROSS_PRODUCT_EXT 0x8797
 #define GL_OP_MULTIPLY_MATRIX_EXT 0x8798
-#define GL_OP_MWP_EXT 0x8799
+#define GL_OP_MOV_EXT 0x8799
 #define GL_OUTPUT_VERTEX_EXT 0x879A
 #define GL_OUTPUT_COLOR0_EXT 0x879B
 #define GL_OUTPUT_COLOR1_EXT 0x879C
@@ -11964,7 +11964,7 @@ typedef void (GLAPIENTRY * PFNGLTEXSCISSORINTELPROC) (GLenum target, GLclampf tl
 #define GL_BLEND_ADVANCED_COHERENT_KHR 0x9285
 #define GL_MULTIPLY_KHR 0x9294
 #define GL_SCREEN_KHR 0x9295
-#define GL_WPERLAY_KHR 0x9296
+#define GL_OVERLAY_KHR 0x9296
 #define GL_DARKEN_KHR 0x9297
 #define GL_LIGHTEN_KHR 0x9298
 #define GL_COLORDODGE_KHR 0x9299
@@ -12013,7 +12013,7 @@ typedef void (GLAPIENTRY * PFNGLBLENDBARRIERKHRPROC) (void);
 #define GL_KHR_debug 1
 
 #define GL_CONTEXT_FLAG_DEBUG_BIT 0x00000002
-#define GL_STACK_WPERFLOW 0x0503
+#define GL_STACK_OVERFLOW 0x0503
 #define GL_STACK_UNDERFLOW 0x0504
 #define GL_DEBUG_OUTPUT_SYNCHRONOUS 0x8242
 #define GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH 0x8243
@@ -12450,15 +12450,15 @@ typedef void (GLAPIENTRY * PFNGLUNIFORMHANDLEUI64VNVPROC) (GLint location, GLsiz
 #define GL_GREEN_NV 0x1904
 #define GL_BLUE_NV 0x1905
 #define GL_BLEND_PREMULTIPLIED_SRC_NV 0x9280
-#define GL_BLEND_WPERLAP_NV 0x9281
+#define GL_BLEND_OVERLAP_NV 0x9281
 #define GL_UNCORRELATED_NV 0x9282
 #define GL_DISJOINT_NV 0x9283
 #define GL_CONJOINT_NV 0x9284
 #define GL_BLEND_ADVANCED_COHERENT_NV 0x9285
 #define GL_SRC_NV 0x9286
 #define GL_DST_NV 0x9287
-#define GL_SRC_WPER_NV 0x9288
-#define GL_DST_WPER_NV 0x9289
+#define GL_SRC_OVER_NV 0x9288
+#define GL_DST_OVER_NV 0x9289
 #define GL_SRC_IN_NV 0x928A
 #define GL_DST_IN_NV 0x928B
 #define GL_SRC_OUT_NV 0x928C
@@ -12469,7 +12469,7 @@ typedef void (GLAPIENTRY * PFNGLUNIFORMHANDLEUI64VNVPROC) (GLint location, GLsiz
 #define GL_PLUS_DARKER_NV 0x9292
 #define GL_MULTIPLY_NV 0x9294
 #define GL_SCREEN_NV 0x9295
-#define GL_WPERLAY_NV 0x9296
+#define GL_OVERLAY_NV 0x9296
 #define GL_DARKEN_NV 0x9297
 #define GL_LIGHTEN_NV 0x9298
 #define GL_COLORDODGE_NV 0x9299
@@ -12494,7 +12494,7 @@ typedef void (GLAPIENTRY * PFNGLUNIFORMHANDLEUI64VNVPROC) (GLint location, GLsiz
 #define GL_PLUS_CLAMPED_NV 0x92B1
 #define GL_PLUS_CLAMPED_ALPHA_NV 0x92B2
 #define GL_MINUS_CLAMPED_NV 0x92B3
-#define GL_INVERT_WPG_NV 0x92B4
+#define GL_INVERT_OVG_NV 0x92B4
 
 typedef void (GLAPIENTRY * PFNGLBLENDBARRIERNVPROC) (void);
 typedef void (GLAPIENTRY * PFNGLBLENDPARAMETERINVPROC) (GLenum pname, GLint value);
@@ -12849,21 +12849,21 @@ typedef GLboolean (GLAPIENTRY * PFNGLTESTFENCENVPROC) (GLuint fence);
 
 #endif /* GL_NV_fog_distance */
 
-/* -------------------- GL_NV_fragment_cwperage_to_color ------------------- */
+/* -------------------- GL_NV_fragment_coverage_to_color ------------------- */
 
-#ifndef GL_NV_fragment_cwperage_to_color
-#define GL_NV_fragment_cwperage_to_color 1
+#ifndef GL_NV_fragment_coverage_to_color
+#define GL_NV_fragment_coverage_to_color 1
 
-#define GL_FRAGMENT_CWPERAGE_TO_COLOR_NV 0x92DD
-#define GL_FRAGMENT_CWPERAGE_COLOR_NV 0x92DE
+#define GL_FRAGMENT_COVERAGE_TO_COLOR_NV 0x92DD
+#define GL_FRAGMENT_COVERAGE_COLOR_NV 0x92DE
 
-typedef void (GLAPIENTRY * PFNGLFRAGMENTCWPERAGECOLORNVPROC) (GLuint color);
+typedef void (GLAPIENTRY * PFNGLFRAGMENTCOVERAGECOLORNVPROC) (GLuint color);
 
-#define glFragmentCwperageColorNV GLEW_GET_FUN(__glewFragmentCwperageColorNV)
+#define glFragmentCoverageColorNV GLEW_GET_FUN(__glewFragmentCoverageColorNV)
 
-#define GLEW_NV_fragment_cwperage_to_color GLEW_GET_VAR(__GLEW_NV_fragment_cwperage_to_color)
+#define GLEW_NV_fragment_coverage_to_color GLEW_GET_VAR(__GLEW_NV_fragment_coverage_to_color)
 
-#endif /* GL_NV_fragment_cwperage_to_color */
+#endif /* GL_NV_fragment_coverage_to_color */
 
 /* ------------------------- GL_NV_fragment_program ------------------------ */
 
@@ -12953,31 +12953,31 @@ typedef void (GLAPIENTRY * PFNGLPROGRAMNAMEDPARAMETER4FVNVPROC) (GLuint id, GLsi
 #define GL_STENCIL_SAMPLES_NV 0x932E
 #define GL_MIXED_DEPTH_SAMPLES_SUPPORTED_NV 0x932F
 #define GL_MIXED_STENCIL_SAMPLES_SUPPORTED_NV 0x9330
-#define GL_CWPERAGE_MODULATION_TABLE_NV 0x9331
-#define GL_CWPERAGE_MODULATION_NV 0x9332
-#define GL_CWPERAGE_MODULATION_TABLE_SIZE_NV 0x9333
+#define GL_COVERAGE_MODULATION_TABLE_NV 0x9331
+#define GL_COVERAGE_MODULATION_NV 0x9332
+#define GL_COVERAGE_MODULATION_TABLE_SIZE_NV 0x9333
 
 #define GLEW_NV_framebuffer_mixed_samples GLEW_GET_VAR(__GLEW_NV_framebuffer_mixed_samples)
 
 #endif /* GL_NV_framebuffer_mixed_samples */
 
-/* ----------------- GL_NV_framebuffer_multisample_cwperage ---------------- */
+/* ----------------- GL_NV_framebuffer_multisample_coverage ---------------- */
 
-#ifndef GL_NV_framebuffer_multisample_cwperage
-#define GL_NV_framebuffer_multisample_cwperage 1
+#ifndef GL_NV_framebuffer_multisample_coverage
+#define GL_NV_framebuffer_multisample_coverage 1
 
-#define GL_RENDERBUFFER_CWPERAGE_SAMPLES_NV 0x8CAB
+#define GL_RENDERBUFFER_COVERAGE_SAMPLES_NV 0x8CAB
 #define GL_RENDERBUFFER_COLOR_SAMPLES_NV 0x8E10
-#define GL_MAX_MULTISAMPLE_CWPERAGE_MODES_NV 0x8E11
-#define GL_MULTISAMPLE_CWPERAGE_MODES_NV 0x8E12
+#define GL_MAX_MULTISAMPLE_COVERAGE_MODES_NV 0x8E11
+#define GL_MULTISAMPLE_COVERAGE_MODES_NV 0x8E12
 
-typedef void (GLAPIENTRY * PFNGLRENDERBUFFERSTORAGEMULTISAMPLECWPERAGENVPROC) (GLenum target, GLsizei cwperageSamples, GLsizei colorSamples, GLenum internalformat, GLsizei width, GLsizei height);
+typedef void (GLAPIENTRY * PFNGLRENDERBUFFERSTORAGEMULTISAMPLECOVERAGENVPROC) (GLenum target, GLsizei coverageSamples, GLsizei colorSamples, GLenum internalformat, GLsizei width, GLsizei height);
 
-#define glRenderbufferStorageMultisampleCwperageNV GLEW_GET_FUN(__glewRenderbufferStorageMultisampleCwperageNV)
+#define glRenderbufferStorageMultisampleCoverageNV GLEW_GET_FUN(__glewRenderbufferStorageMultisampleCoverageNV)
 
-#define GLEW_NV_framebuffer_multisample_cwperage GLEW_GET_VAR(__GLEW_NV_framebuffer_multisample_cwperage)
+#define GLEW_NV_framebuffer_multisample_coverage GLEW_GET_VAR(__GLEW_NV_framebuffer_multisample_coverage)
 
-#endif /* GL_NV_framebuffer_multisample_cwperage */
+#endif /* GL_NV_framebuffer_multisample_coverage */
 
 /* ------------------------ GL_NV_geometry_program4 ------------------------ */
 
@@ -13337,16 +13337,16 @@ typedef void (GLAPIENTRY * PFNGLGETINTERNALFORMATSAMPLEIVNVPROC) (GLenum target,
 
 #endif /* GL_NV_light_max_exponent */
 
-/* ----------------------- GL_NV_multisample_cwperage ---------------------- */
+/* ----------------------- GL_NV_multisample_coverage ---------------------- */
 
-#ifndef GL_NV_multisample_cwperage
-#define GL_NV_multisample_cwperage 1
+#ifndef GL_NV_multisample_coverage
+#define GL_NV_multisample_coverage 1
 
 #define GL_COLOR_SAMPLES_NV 0x8E20
 
-#define GLEW_NV_multisample_cwperage GLEW_GET_VAR(__GLEW_NV_multisample_cwperage)
+#define GLEW_NV_multisample_coverage GLEW_GET_VAR(__GLEW_NV_multisample_coverage)
 
-#endif /* GL_NV_multisample_cwperage */
+#endif /* GL_NV_multisample_coverage */
 
 /* --------------------- GL_NV_multisample_filter_hint --------------------- */
 
@@ -13443,8 +13443,8 @@ typedef void (GLAPIENTRY * PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC) (GLenum target,
 #define GL_GLYPH_WIDTH_BIT_NV 0x01
 #define GL_GLYPH_HEIGHT_BIT_NV 0x02
 #define GL_ITALIC_BIT_NV 0x02
-#define GL_MWPE_TO_NV 0x02
-#define GL_RELATIVE_MWPE_TO_NV 0x03
+#define GL_MOVE_TO_NV 0x02
+#define GL_RELATIVE_MOVE_TO_NV 0x03
 #define GL_GLYPH_HORIZONTAL_BEARING_X_BIT_NV 0x04
 #define GL_LINE_TO_NV 0x04
 #define GL_RELATIVE_LINE_TO_NV 0x05
@@ -13515,8 +13515,8 @@ typedef void (GLAPIENTRY * PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC) (GLenum target,
 #define GL_PATH_CLIENT_LENGTH_NV 0x907F
 #define GL_PATH_FILL_MODE_NV 0x9080
 #define GL_PATH_FILL_MASK_NV 0x9081
-#define GL_PATH_FILL_CWPER_MODE_NV 0x9082
-#define GL_PATH_STROKE_CWPER_MODE_NV 0x9083
+#define GL_PATH_FILL_COVER_MODE_NV 0x9082
+#define GL_PATH_STROKE_COVER_MODE_NV 0x9083
 #define GL_PATH_STROKE_MASK_NV 0x9084
 #define GL_PATH_STROKE_BOUND_NV 0x9086
 #define GL_COUNT_UP_NV 0x9088
@@ -13559,14 +13559,14 @@ typedef void (GLAPIENTRY * PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC) (GLenum target,
 #define GL_PATH_GEN_COLOR_FORMAT_NV 0x90B2
 #define GL_PATH_GEN_COMPONENTS_NV 0x90B3
 #define GL_PATH_DASH_OFFSET_RESET_NV 0x90B4
-#define GL_MWPE_TO_RESETS_NV 0x90B5
-#define GL_MWPE_TO_CONTINUES_NV 0x90B6
+#define GL_MOVE_TO_RESETS_NV 0x90B5
+#define GL_MOVE_TO_CONTINUES_NV 0x90B6
 #define GL_PATH_STENCIL_FUNC_NV 0x90B7
 #define GL_PATH_STENCIL_REF_NV 0x90B8
 #define GL_PATH_STENCIL_VALUE_MASK_NV 0x90B9
 #define GL_PATH_STENCIL_DEPTH_OFFSET_FACTOR_NV 0x90BD
 #define GL_PATH_STENCIL_DEPTH_OFFSET_UNITS_NV 0x90BE
-#define GL_PATH_CWPER_DEPTH_FUNC_NV 0x90BF
+#define GL_PATH_COVER_DEPTH_FUNC_NV 0x90BF
 #define GL_FONT_GLYPHS_AVAILABLE_NV 0x9368
 #define GL_FONT_TARGET_UNAVAILABLE_NV 0x9369
 #define GL_FONT_UNAVAILABLE_NV 0x936A
@@ -13589,10 +13589,10 @@ typedef void (GLAPIENTRY * PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC) (GLenum target,
 #define GL_FONT_NUM_GLYPH_INDICES_BIT_NV 0x20000000
 
 typedef void (GLAPIENTRY * PFNGLCOPYPATHNVPROC) (GLuint resultPath, GLuint srcPath);
-typedef void (GLAPIENTRY * PFNGLCWPERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-typedef void (GLAPIENTRY * PFNGLCWPERFILLPATHNVPROC) (GLuint path, GLenum cwperMode);
-typedef void (GLAPIENTRY * PFNGLCWPERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-typedef void (GLAPIENTRY * PFNGLCWPERSTROKEPATHNVPROC) (GLuint path, GLenum cwperMode);
+typedef void (GLAPIENTRY * PFNGLCOVERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GLAPIENTRY * PFNGLCOVERFILLPATHNVPROC) (GLuint path, GLenum coverMode);
+typedef void (GLAPIENTRY * PFNGLCOVERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GLAPIENTRY * PFNGLCOVERSTROKEPATHNVPROC) (GLuint path, GLenum coverMode);
 typedef void (GLAPIENTRY * PFNGLDELETEPATHSNVPROC) (GLuint path, GLsizei range);
 typedef GLuint (GLAPIENTRY * PFNGLGENPATHSNVPROC) (GLsizei range);
 typedef void (GLAPIENTRY * PFNGLGETPATHCOLORGENFVNVPROC) (GLenum color, GLenum pname, GLfloat* value);
@@ -13622,7 +13622,7 @@ typedef void (GLAPIENTRY * PFNGLMATRIXMULTTRANSPOSE3X3FNVPROC) (GLenum matrixMod
 typedef void (GLAPIENTRY * PFNGLPATHCOLORGENNVPROC) (GLenum color, GLenum genMode, GLenum colorFormat, const GLfloat* coeffs);
 typedef void (GLAPIENTRY * PFNGLPATHCOMMANDSNVPROC) (GLuint path, GLsizei numCommands, const GLubyte* commands, GLsizei numCoords, GLenum coordType, const void*coords);
 typedef void (GLAPIENTRY * PFNGLPATHCOORDSNVPROC) (GLuint path, GLsizei numCoords, GLenum coordType, const void *coords);
-typedef void (GLAPIENTRY * PFNGLPATHCWPERDEPTHFUNCNVPROC) (GLenum zfunc);
+typedef void (GLAPIENTRY * PFNGLPATHCOVERDEPTHFUNCNVPROC) (GLenum zfunc);
 typedef void (GLAPIENTRY * PFNGLPATHDASHARRAYNVPROC) (GLuint path, GLsizei dashCount, const GLfloat* dashArray);
 typedef void (GLAPIENTRY * PFNGLPATHFOGGENNVPROC) (GLenum genMode);
 typedef GLenum (GLAPIENTRY * PFNGLPATHGLYPHINDEXARRAYNVPROC) (GLuint firstPathName, GLenum fontTarget, const void *fontName, GLbitfield fontStyle, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale);
@@ -13646,18 +13646,18 @@ typedef void (GLAPIENTRY * PFNGLSTENCILFILLPATHINSTANCEDNVPROC) (GLsizei numPath
 typedef void (GLAPIENTRY * PFNGLSTENCILFILLPATHNVPROC) (GLuint path, GLenum fillMode, GLuint mask);
 typedef void (GLAPIENTRY * PFNGLSTENCILSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum transformType, const GLfloat *transformValues);
 typedef void (GLAPIENTRY * PFNGLSTENCILSTROKEPATHNVPROC) (GLuint path, GLint reference, GLuint mask);
-typedef void (GLAPIENTRY * PFNGLSTENCILTHENCWPERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-typedef void (GLAPIENTRY * PFNGLSTENCILTHENCWPERFILLPATHNVPROC) (GLuint path, GLenum fillMode, GLuint mask, GLenum cwperMode);
-typedef void (GLAPIENTRY * PFNGLSTENCILTHENCWPERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum cwperMode, GLenum transformType, const GLfloat *transformValues);
-typedef void (GLAPIENTRY * PFNGLSTENCILTHENCWPERSTROKEPATHNVPROC) (GLuint path, GLint reference, GLuint mask, GLenum cwperMode);
+typedef void (GLAPIENTRY * PFNGLSTENCILTHENCOVERFILLPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GLAPIENTRY * PFNGLSTENCILTHENCOVERFILLPATHNVPROC) (GLuint path, GLenum fillMode, GLuint mask, GLenum coverMode);
+typedef void (GLAPIENTRY * PFNGLSTENCILTHENCOVERSTROKEPATHINSTANCEDNVPROC) (GLsizei numPaths, GLenum pathNameType, const void *paths, GLuint pathBase, GLint reference, GLuint mask, GLenum coverMode, GLenum transformType, const GLfloat *transformValues);
+typedef void (GLAPIENTRY * PFNGLSTENCILTHENCOVERSTROKEPATHNVPROC) (GLuint path, GLint reference, GLuint mask, GLenum coverMode);
 typedef void (GLAPIENTRY * PFNGLTRANSFORMPATHNVPROC) (GLuint resultPath, GLuint srcPath, GLenum transformType, const GLfloat* transformValues);
 typedef void (GLAPIENTRY * PFNGLWEIGHTPATHSNVPROC) (GLuint resultPath, GLsizei numPaths, const GLuint paths[], const GLfloat weights[]);
 
 #define glCopyPathNV GLEW_GET_FUN(__glewCopyPathNV)
-#define glCwperFillPathInstancedNV GLEW_GET_FUN(__glewCwperFillPathInstancedNV)
-#define glCwperFillPathNV GLEW_GET_FUN(__glewCwperFillPathNV)
-#define glCwperStrokePathInstancedNV GLEW_GET_FUN(__glewCwperStrokePathInstancedNV)
-#define glCwperStrokePathNV GLEW_GET_FUN(__glewCwperStrokePathNV)
+#define glCoverFillPathInstancedNV GLEW_GET_FUN(__glewCoverFillPathInstancedNV)
+#define glCoverFillPathNV GLEW_GET_FUN(__glewCoverFillPathNV)
+#define glCoverStrokePathInstancedNV GLEW_GET_FUN(__glewCoverStrokePathInstancedNV)
+#define glCoverStrokePathNV GLEW_GET_FUN(__glewCoverStrokePathNV)
 #define glDeletePathsNV GLEW_GET_FUN(__glewDeletePathsNV)
 #define glGenPathsNV GLEW_GET_FUN(__glewGenPathsNV)
 #define glGetPathColorGenfvNV GLEW_GET_FUN(__glewGetPathColorGenfvNV)
@@ -13687,7 +13687,7 @@ typedef void (GLAPIENTRY * PFNGLWEIGHTPATHSNVPROC) (GLuint resultPath, GLsizei n
 #define glPathColorGenNV GLEW_GET_FUN(__glewPathColorGenNV)
 #define glPathCommandsNV GLEW_GET_FUN(__glewPathCommandsNV)
 #define glPathCoordsNV GLEW_GET_FUN(__glewPathCoordsNV)
-#define glPathCwperDepthFuncNV GLEW_GET_FUN(__glewPathCwperDepthFuncNV)
+#define glPathCoverDepthFuncNV GLEW_GET_FUN(__glewPathCoverDepthFuncNV)
 #define glPathDashArrayNV GLEW_GET_FUN(__glewPathDashArrayNV)
 #define glPathFogGenNV GLEW_GET_FUN(__glewPathFogGenNV)
 #define glPathGlyphIndexArrayNV GLEW_GET_FUN(__glewPathGlyphIndexArrayNV)
@@ -13711,10 +13711,10 @@ typedef void (GLAPIENTRY * PFNGLWEIGHTPATHSNVPROC) (GLuint resultPath, GLsizei n
 #define glStencilFillPathNV GLEW_GET_FUN(__glewStencilFillPathNV)
 #define glStencilStrokePathInstancedNV GLEW_GET_FUN(__glewStencilStrokePathInstancedNV)
 #define glStencilStrokePathNV GLEW_GET_FUN(__glewStencilStrokePathNV)
-#define glStencilThenCwperFillPathInstancedNV GLEW_GET_FUN(__glewStencilThenCwperFillPathInstancedNV)
-#define glStencilThenCwperFillPathNV GLEW_GET_FUN(__glewStencilThenCwperFillPathNV)
-#define glStencilThenCwperStrokePathInstancedNV GLEW_GET_FUN(__glewStencilThenCwperStrokePathInstancedNV)
-#define glStencilThenCwperStrokePathNV GLEW_GET_FUN(__glewStencilThenCwperStrokePathNV)
+#define glStencilThenCoverFillPathInstancedNV GLEW_GET_FUN(__glewStencilThenCoverFillPathInstancedNV)
+#define glStencilThenCoverFillPathNV GLEW_GET_FUN(__glewStencilThenCoverFillPathNV)
+#define glStencilThenCoverStrokePathInstancedNV GLEW_GET_FUN(__glewStencilThenCoverStrokePathInstancedNV)
+#define glStencilThenCoverStrokePathNV GLEW_GET_FUN(__glewStencilThenCoverStrokePathNV)
 #define glTransformPathNV GLEW_GET_FUN(__glewTransformPathNV)
 #define glWeightPathsNV GLEW_GET_FUN(__glewWeightPathsNV)
 
@@ -13952,14 +13952,14 @@ typedef void (GLAPIENTRY * PFNGLNAMEDFRAMEBUFFERSAMPLELOCATIONSFVNVPROC) (GLuint
 
 #endif /* GL_NV_sample_locations */
 
-/* ------------------ GL_NV_sample_mask_wperride_cwperage ------------------ */
+/* ------------------ GL_NV_sample_mask_override_coverage ------------------ */
 
-#ifndef GL_NV_sample_mask_wperride_cwperage
-#define GL_NV_sample_mask_wperride_cwperage 1
+#ifndef GL_NV_sample_mask_override_coverage
+#define GL_NV_sample_mask_override_coverage 1
 
-#define GLEW_NV_sample_mask_wperride_cwperage GLEW_GET_VAR(__GLEW_NV_sample_mask_wperride_cwperage)
+#define GLEW_NV_sample_mask_override_coverage GLEW_GET_VAR(__GLEW_NV_sample_mask_override_coverage)
 
-#endif /* GL_NV_sample_mask_wperride_cwperage */
+#endif /* GL_NV_sample_mask_override_coverage */
 
 /* ---------------------- GL_NV_shader_atomic_counters --------------------- */
 
@@ -14162,21 +14162,21 @@ typedef void (GLAPIENTRY * PFNGLTEXTUREBARRIERNVPROC) (void);
 #ifndef GL_NV_texture_multisample
 #define GL_NV_texture_multisample 1
 
-#define GL_TEXTURE_CWPERAGE_SAMPLES_NV 0x9045
+#define GL_TEXTURE_COVERAGE_SAMPLES_NV 0x9045
 #define GL_TEXTURE_COLOR_SAMPLES_NV 0x9046
 
-typedef void (GLAPIENTRY * PFNGLTEXIMAGE2DMULTISAMPLECWPERAGENVPROC) (GLenum target, GLsizei cwperageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations);
-typedef void (GLAPIENTRY * PFNGLTEXIMAGE3DMULTISAMPLECWPERAGENVPROC) (GLenum target, GLsizei cwperageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations);
-typedef void (GLAPIENTRY * PFNGLTEXTUREIMAGE2DMULTISAMPLECWPERAGENVPROC) (GLuint texture, GLenum target, GLsizei cwperageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations);
+typedef void (GLAPIENTRY * PFNGLTEXIMAGE2DMULTISAMPLECOVERAGENVPROC) (GLenum target, GLsizei coverageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations);
+typedef void (GLAPIENTRY * PFNGLTEXIMAGE3DMULTISAMPLECOVERAGENVPROC) (GLenum target, GLsizei coverageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations);
+typedef void (GLAPIENTRY * PFNGLTEXTUREIMAGE2DMULTISAMPLECOVERAGENVPROC) (GLuint texture, GLenum target, GLsizei coverageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations);
 typedef void (GLAPIENTRY * PFNGLTEXTUREIMAGE2DMULTISAMPLENVPROC) (GLuint texture, GLenum target, GLsizei samples, GLint internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations);
-typedef void (GLAPIENTRY * PFNGLTEXTUREIMAGE3DMULTISAMPLECWPERAGENVPROC) (GLuint texture, GLenum target, GLsizei cwperageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations);
+typedef void (GLAPIENTRY * PFNGLTEXTUREIMAGE3DMULTISAMPLECOVERAGENVPROC) (GLuint texture, GLenum target, GLsizei coverageSamples, GLsizei colorSamples, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations);
 typedef void (GLAPIENTRY * PFNGLTEXTUREIMAGE3DMULTISAMPLENVPROC) (GLuint texture, GLenum target, GLsizei samples, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations);
 
-#define glTexImage2DMultisampleCwperageNV GLEW_GET_FUN(__glewTexImage2DMultisampleCwperageNV)
-#define glTexImage3DMultisampleCwperageNV GLEW_GET_FUN(__glewTexImage3DMultisampleCwperageNV)
-#define glTextureImage2DMultisampleCwperageNV GLEW_GET_FUN(__glewTextureImage2DMultisampleCwperageNV)
+#define glTexImage2DMultisampleCoverageNV GLEW_GET_FUN(__glewTexImage2DMultisampleCoverageNV)
+#define glTexImage3DMultisampleCoverageNV GLEW_GET_FUN(__glewTexImage3DMultisampleCoverageNV)
+#define glTextureImage2DMultisampleCoverageNV GLEW_GET_FUN(__glewTextureImage2DMultisampleCoverageNV)
 #define glTextureImage2DMultisampleNV GLEW_GET_FUN(__glewTextureImage2DMultisampleNV)
-#define glTextureImage3DMultisampleCwperageNV GLEW_GET_FUN(__glewTextureImage3DMultisampleCwperageNV)
+#define glTextureImage3DMultisampleCoverageNV GLEW_GET_FUN(__glewTextureImage3DMultisampleCoverageNV)
 #define glTextureImage3DMultisampleNV GLEW_GET_FUN(__glewTextureImage3DMultisampleNV)
 
 #define GLEW_NV_texture_multisample GLEW_GET_VAR(__GLEW_NV_texture_multisample)
@@ -15083,32 +15083,32 @@ typedef void (GLAPIENTRY * PFNGLORTHOFOESPROC) (GLfloat l, GLfloat r, GLfloat b,
 
 #endif /* GL_OML_subsample */
 
-/* ---------------------------- GL_WPR_multiview --------------------------- */
+/* ---------------------------- GL_OVR_multiview --------------------------- */
 
-#ifndef GL_WPR_multiview
-#define GL_WPR_multiview 1
+#ifndef GL_OVR_multiview
+#define GL_OVR_multiview 1
 
-#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_WPR 0x9630
-#define GL_MAX_VIEWS_WPR 0x9631
-#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_WPR 0x9632
-#define GL_FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_WPR 0x9633
+#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_OVR 0x9630
+#define GL_MAX_VIEWS_OVR 0x9631
+#define GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_OVR 0x9632
+#define GL_FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR 0x9633
 
-typedef void (GLAPIENTRY * PFNGLFRAMEBUFFERTEXTUREMULTIVIEWWPRPROC) (GLenum target, GLenum attachment, GLuint texture, GLint level, GLint baseViewIndex, GLsizei numViews);
+typedef void (GLAPIENTRY * PFNGLFRAMEBUFFERTEXTUREMULTIVIEWOVRPROC) (GLenum target, GLenum attachment, GLuint texture, GLint level, GLint baseViewIndex, GLsizei numViews);
 
-#define glFramebufferTextureMultiviewWPR GLEW_GET_FUN(__glewFramebufferTextureMultiviewWPR)
+#define glFramebufferTextureMultiviewOVR GLEW_GET_FUN(__glewFramebufferTextureMultiviewOVR)
 
-#define GLEW_WPR_multiview GLEW_GET_VAR(__GLEW_WPR_multiview)
+#define GLEW_OVR_multiview GLEW_GET_VAR(__GLEW_OVR_multiview)
 
-#endif /* GL_WPR_multiview */
+#endif /* GL_OVR_multiview */
 
-/* --------------------------- GL_WPR_multiview2 --------------------------- */
+/* --------------------------- GL_OVR_multiview2 --------------------------- */
 
-#ifndef GL_WPR_multiview2
-#define GL_WPR_multiview2 1
+#ifndef GL_OVR_multiview2
+#define GL_OVR_multiview2 1
 
-#define GLEW_WPR_multiview2 GLEW_GET_VAR(__GLEW_WPR_multiview2)
+#define GLEW_OVR_multiview2 GLEW_GET_VAR(__GLEW_OVR_multiview2)
 
-#endif /* GL_WPR_multiview2 */
+#endif /* GL_OVR_multiview2 */
 
 /* --------------------------- GL_PGI_misc_hints --------------------------- */
 
@@ -15204,7 +15204,7 @@ typedef void (GLAPIENTRY * PFNGLORTHOXPROC) (GLfixed left, GLfixed right, GLfixe
 typedef void (GLAPIENTRY * PFNGLPOINTSIZEXPROC) (GLfixed size);
 typedef void (GLAPIENTRY * PFNGLPOLYGONOFFSETXPROC) (GLfixed factor, GLfixed units);
 typedef void (GLAPIENTRY * PFNGLROTATEXPROC) (GLfixed angle, GLfixed x, GLfixed y, GLfixed z);
-typedef void (GLAPIENTRY * PFNGLSAMPLECWPERAGEXPROC) (GLclampx value, GLboolean invert);
+typedef void (GLAPIENTRY * PFNGLSAMPLECOVERAGEXPROC) (GLclampx value, GLboolean invert);
 typedef void (GLAPIENTRY * PFNGLSCALEXPROC) (GLfixed x, GLfixed y, GLfixed z);
 typedef void (GLAPIENTRY * PFNGLTEXENVXPROC) (GLenum target, GLenum pname, GLfixed param);
 typedef void (GLAPIENTRY * PFNGLTEXENVXVPROC) (GLenum target, GLenum pname, const GLfixed* params);
@@ -15236,7 +15236,7 @@ typedef void (GLAPIENTRY * PFNGLTRANSLATEXPROC) (GLfixed x, GLfixed y, GLfixed z
 #define glPointSizex GLEW_GET_FUN(__glewPointSizex)
 #define glPolygonOffsetx GLEW_GET_FUN(__glewPolygonOffsetx)
 #define glRotatex GLEW_GET_FUN(__glewRotatex)
-#define glSampleCwperagex GLEW_GET_FUN(__glewSampleCwperagex)
+#define glSampleCoveragex GLEW_GET_FUN(__glewSampleCoveragex)
 #define glScalex GLEW_GET_FUN(__glewScalex)
 #define glTexEnvx GLEW_GET_FUN(__glewTexEnvx)
 #define glTexEnvxv GLEW_GET_FUN(__glewTexEnvxv)
@@ -16476,7 +16476,7 @@ GLEW_FUN_EXPORT PFNGLMULTITEXCOORD4IPROC __glewMultiTexCoord4i;
 GLEW_FUN_EXPORT PFNGLMULTITEXCOORD4IVPROC __glewMultiTexCoord4iv;
 GLEW_FUN_EXPORT PFNGLMULTITEXCOORD4SPROC __glewMultiTexCoord4s;
 GLEW_FUN_EXPORT PFNGLMULTITEXCOORD4SVPROC __glewMultiTexCoord4sv;
-GLEW_FUN_EXPORT PFNGLSAMPLECWPERAGEPROC __glewSampleCwperage;
+GLEW_FUN_EXPORT PFNGLSAMPLECOVERAGEPROC __glewSampleCoverage;
 
 GLEW_FUN_EXPORT PFNGLBLENDCOLORPROC __glewBlendColor;
 GLEW_FUN_EXPORT PFNGLBLENDEQUATIONPROC __glewBlendEquation;
@@ -17176,7 +17176,7 @@ GLEW_FUN_EXPORT PFNGLBINDVERTEXBUFFERSPROC __glewBindVertexBuffers;
 GLEW_FUN_EXPORT PFNGLMULTIDRAWARRAYSINDIRECTPROC __glewMultiDrawArraysIndirect;
 GLEW_FUN_EXPORT PFNGLMULTIDRAWELEMENTSINDIRECTPROC __glewMultiDrawElementsIndirect;
 
-GLEW_FUN_EXPORT PFNGLSAMPLECWPERAGEARBPROC __glewSampleCwperageARB;
+GLEW_FUN_EXPORT PFNGLSAMPLECOVERAGEARBPROC __glewSampleCoverageARB;
 
 GLEW_FUN_EXPORT PFNGLACTIVETEXTUREARBPROC __glewActiveTextureARB;
 GLEW_FUN_EXPORT PFNGLCLIENTACTIVETEXTUREARBPROC __glewClientActiveTextureARB;
@@ -17234,7 +17234,7 @@ GLEW_FUN_EXPORT PFNGLGETPROGRAMRESOURCELOCATIONINDEXPROC __glewGetProgramResourc
 GLEW_FUN_EXPORT PFNGLGETPROGRAMRESOURCENAMEPROC __glewGetProgramResourceName;
 GLEW_FUN_EXPORT PFNGLGETPROGRAMRESOURCEIVPROC __glewGetProgramResourceiv;
 
-GLEW_FUN_EXPORT PFNGLPRWPOKINGVERTEXPROC __glewPrwpokingVertex;
+GLEW_FUN_EXPORT PFNGLPROVOKINGVERTEXPROC __glewProvokingVertex;
 
 GLEW_FUN_EXPORT PFNGLGETGRAPHICSRESETSTATUSARBPROC __glewGetGraphicsResetStatusARB;
 GLEW_FUN_EXPORT PFNGLGETNCOLORTABLEARBPROC __glewGetnColorTableARB;
@@ -17975,7 +17975,7 @@ GLEW_FUN_EXPORT PFNGLNAMEDPROGRAMLOCALPARAMETERSI4IVEXTPROC __glewNamedProgramLo
 GLEW_FUN_EXPORT PFNGLNAMEDPROGRAMLOCALPARAMETERSI4UIVEXTPROC __glewNamedProgramLocalParametersI4uivEXT;
 GLEW_FUN_EXPORT PFNGLNAMEDPROGRAMSTRINGEXTPROC __glewNamedProgramStringEXT;
 GLEW_FUN_EXPORT PFNGLNAMEDRENDERBUFFERSTORAGEEXTPROC __glewNamedRenderbufferStorageEXT;
-GLEW_FUN_EXPORT PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECWPERAGEEXTPROC __glewNamedRenderbufferStorageMultisampleCwperageEXT;
+GLEW_FUN_EXPORT PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECOVERAGEEXTPROC __glewNamedRenderbufferStorageMultisampleCoverageEXT;
 GLEW_FUN_EXPORT PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC __glewNamedRenderbufferStorageMultisampleEXT;
 GLEW_FUN_EXPORT PFNGLPROGRAMUNIFORM1FEXTPROC __glewProgramUniform1fEXT;
 GLEW_FUN_EXPORT PFNGLPROGRAMUNIFORM1FVEXTPROC __glewProgramUniform1fvEXT;
@@ -18184,11 +18184,11 @@ GLEW_FUN_EXPORT PFNGLPOLYGONOFFSETEXTPROC __glewPolygonOffsetEXT;
 
 GLEW_FUN_EXPORT PFNGLPOLYGONOFFSETCLAMPEXTPROC __glewPolygonOffsetClampEXT;
 
-GLEW_FUN_EXPORT PFNGLPRWPOKINGVERTEXEXTPROC __glewPrwpokingVertexEXT;
+GLEW_FUN_EXPORT PFNGLPROVOKINGVERTEXEXTPROC __glewProvokingVertexEXT;
 
-GLEW_FUN_EXPORT PFNGLCWPERAGEMODULATIONNVPROC __glewCwperageModulationNV;
-GLEW_FUN_EXPORT PFNGLCWPERAGEMODULATIONTABLENVPROC __glewCwperageModulationTableNV;
-GLEW_FUN_EXPORT PFNGLGETCWPERAGEMODULATIONTABLENVPROC __glewGetCwperageModulationTableNV;
+GLEW_FUN_EXPORT PFNGLCOVERAGEMODULATIONNVPROC __glewCoverageModulationNV;
+GLEW_FUN_EXPORT PFNGLCOVERAGEMODULATIONTABLENVPROC __glewCoverageModulationTableNV;
+GLEW_FUN_EXPORT PFNGLGETCOVERAGEMODULATIONTABLENVPROC __glewGetCoverageModulationTableNV;
 GLEW_FUN_EXPORT PFNGLRASTERSAMPLESEXTPROC __glewRasterSamplesEXT;
 
 GLEW_FUN_EXPORT PFNGLBEGINSCENEEXTPROC __glewBeginSceneEXT;
@@ -18488,7 +18488,7 @@ GLEW_FUN_EXPORT PFNGLISFENCENVPROC __glewIsFenceNV;
 GLEW_FUN_EXPORT PFNGLSETFENCENVPROC __glewSetFenceNV;
 GLEW_FUN_EXPORT PFNGLTESTFENCENVPROC __glewTestFenceNV;
 
-GLEW_FUN_EXPORT PFNGLFRAGMENTCWPERAGECOLORNVPROC __glewFragmentCwperageColorNV;
+GLEW_FUN_EXPORT PFNGLFRAGMENTCOVERAGECOLORNVPROC __glewFragmentCoverageColorNV;
 
 GLEW_FUN_EXPORT PFNGLGETPROGRAMNAMEDPARAMETERDVNVPROC __glewGetProgramNamedParameterdvNV;
 GLEW_FUN_EXPORT PFNGLGETPROGRAMNAMEDPARAMETERFVNVPROC __glewGetProgramNamedParameterfvNV;
@@ -18497,7 +18497,7 @@ GLEW_FUN_EXPORT PFNGLPROGRAMNAMEDPARAMETER4DVNVPROC __glewProgramNamedParameter4
 GLEW_FUN_EXPORT PFNGLPROGRAMNAMEDPARAMETER4FNVPROC __glewProgramNamedParameter4fNV;
 GLEW_FUN_EXPORT PFNGLPROGRAMNAMEDPARAMETER4FVNVPROC __glewProgramNamedParameter4fvNV;
 
-GLEW_FUN_EXPORT PFNGLRENDERBUFFERSTORAGEMULTISAMPLECWPERAGENVPROC __glewRenderbufferStorageMultisampleCwperageNV;
+GLEW_FUN_EXPORT PFNGLRENDERBUFFERSTORAGEMULTISAMPLECOVERAGENVPROC __glewRenderbufferStorageMultisampleCoverageNV;
 
 GLEW_FUN_EXPORT PFNGLPROGRAMVERTEXLIMITNVPROC __glewProgramVertexLimitNV;
 
@@ -18611,10 +18611,10 @@ GLEW_FUN_EXPORT PFNGLPROGRAMBUFFERPARAMETERSIUIVNVPROC __glewProgramBufferParame
 GLEW_FUN_EXPORT PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC __glewProgramBufferParametersfvNV;
 
 GLEW_FUN_EXPORT PFNGLCOPYPATHNVPROC __glewCopyPathNV;
-GLEW_FUN_EXPORT PFNGLCWPERFILLPATHINSTANCEDNVPROC __glewCwperFillPathInstancedNV;
-GLEW_FUN_EXPORT PFNGLCWPERFILLPATHNVPROC __glewCwperFillPathNV;
-GLEW_FUN_EXPORT PFNGLCWPERSTROKEPATHINSTANCEDNVPROC __glewCwperStrokePathInstancedNV;
-GLEW_FUN_EXPORT PFNGLCWPERSTROKEPATHNVPROC __glewCwperStrokePathNV;
+GLEW_FUN_EXPORT PFNGLCOVERFILLPATHINSTANCEDNVPROC __glewCoverFillPathInstancedNV;
+GLEW_FUN_EXPORT PFNGLCOVERFILLPATHNVPROC __glewCoverFillPathNV;
+GLEW_FUN_EXPORT PFNGLCOVERSTROKEPATHINSTANCEDNVPROC __glewCoverStrokePathInstancedNV;
+GLEW_FUN_EXPORT PFNGLCOVERSTROKEPATHNVPROC __glewCoverStrokePathNV;
 GLEW_FUN_EXPORT PFNGLDELETEPATHSNVPROC __glewDeletePathsNV;
 GLEW_FUN_EXPORT PFNGLGENPATHSNVPROC __glewGenPathsNV;
 GLEW_FUN_EXPORT PFNGLGETPATHCOLORGENFVNVPROC __glewGetPathColorGenfvNV;
@@ -18644,7 +18644,7 @@ GLEW_FUN_EXPORT PFNGLMATRIXMULTTRANSPOSE3X3FNVPROC __glewMatrixMultTranspose3x3f
 GLEW_FUN_EXPORT PFNGLPATHCOLORGENNVPROC __glewPathColorGenNV;
 GLEW_FUN_EXPORT PFNGLPATHCOMMANDSNVPROC __glewPathCommandsNV;
 GLEW_FUN_EXPORT PFNGLPATHCOORDSNVPROC __glewPathCoordsNV;
-GLEW_FUN_EXPORT PFNGLPATHCWPERDEPTHFUNCNVPROC __glewPathCwperDepthFuncNV;
+GLEW_FUN_EXPORT PFNGLPATHCOVERDEPTHFUNCNVPROC __glewPathCoverDepthFuncNV;
 GLEW_FUN_EXPORT PFNGLPATHDASHARRAYNVPROC __glewPathDashArrayNV;
 GLEW_FUN_EXPORT PFNGLPATHFOGGENNVPROC __glewPathFogGenNV;
 GLEW_FUN_EXPORT PFNGLPATHGLYPHINDEXARRAYNVPROC __glewPathGlyphIndexArrayNV;
@@ -18668,10 +18668,10 @@ GLEW_FUN_EXPORT PFNGLSTENCILFILLPATHINSTANCEDNVPROC __glewStencilFillPathInstanc
 GLEW_FUN_EXPORT PFNGLSTENCILFILLPATHNVPROC __glewStencilFillPathNV;
 GLEW_FUN_EXPORT PFNGLSTENCILSTROKEPATHINSTANCEDNVPROC __glewStencilStrokePathInstancedNV;
 GLEW_FUN_EXPORT PFNGLSTENCILSTROKEPATHNVPROC __glewStencilStrokePathNV;
-GLEW_FUN_EXPORT PFNGLSTENCILTHENCWPERFILLPATHINSTANCEDNVPROC __glewStencilThenCwperFillPathInstancedNV;
-GLEW_FUN_EXPORT PFNGLSTENCILTHENCWPERFILLPATHNVPROC __glewStencilThenCwperFillPathNV;
-GLEW_FUN_EXPORT PFNGLSTENCILTHENCWPERSTROKEPATHINSTANCEDNVPROC __glewStencilThenCwperStrokePathInstancedNV;
-GLEW_FUN_EXPORT PFNGLSTENCILTHENCWPERSTROKEPATHNVPROC __glewStencilThenCwperStrokePathNV;
+GLEW_FUN_EXPORT PFNGLSTENCILTHENCOVERFILLPATHINSTANCEDNVPROC __glewStencilThenCoverFillPathInstancedNV;
+GLEW_FUN_EXPORT PFNGLSTENCILTHENCOVERFILLPATHNVPROC __glewStencilThenCoverFillPathNV;
+GLEW_FUN_EXPORT PFNGLSTENCILTHENCOVERSTROKEPATHINSTANCEDNVPROC __glewStencilThenCoverStrokePathInstancedNV;
+GLEW_FUN_EXPORT PFNGLSTENCILTHENCOVERSTROKEPATHNVPROC __glewStencilThenCoverStrokePathNV;
 GLEW_FUN_EXPORT PFNGLTRANSFORMPATHNVPROC __glewTransformPathNV;
 GLEW_FUN_EXPORT PFNGLWEIGHTPATHSNVPROC __glewWeightPathsNV;
 
@@ -18727,11 +18727,11 @@ GLEW_FUN_EXPORT PFNGLUNIFORMUI64VNVPROC __glewUniformui64vNV;
 
 GLEW_FUN_EXPORT PFNGLTEXTUREBARRIERNVPROC __glewTextureBarrierNV;
 
-GLEW_FUN_EXPORT PFNGLTEXIMAGE2DMULTISAMPLECWPERAGENVPROC __glewTexImage2DMultisampleCwperageNV;
-GLEW_FUN_EXPORT PFNGLTEXIMAGE3DMULTISAMPLECWPERAGENVPROC __glewTexImage3DMultisampleCwperageNV;
-GLEW_FUN_EXPORT PFNGLTEXTUREIMAGE2DMULTISAMPLECWPERAGENVPROC __glewTextureImage2DMultisampleCwperageNV;
+GLEW_FUN_EXPORT PFNGLTEXIMAGE2DMULTISAMPLECOVERAGENVPROC __glewTexImage2DMultisampleCoverageNV;
+GLEW_FUN_EXPORT PFNGLTEXIMAGE3DMULTISAMPLECOVERAGENVPROC __glewTexImage3DMultisampleCoverageNV;
+GLEW_FUN_EXPORT PFNGLTEXTUREIMAGE2DMULTISAMPLECOVERAGENVPROC __glewTextureImage2DMultisampleCoverageNV;
 GLEW_FUN_EXPORT PFNGLTEXTUREIMAGE2DMULTISAMPLENVPROC __glewTextureImage2DMultisampleNV;
-GLEW_FUN_EXPORT PFNGLTEXTUREIMAGE3DMULTISAMPLECWPERAGENVPROC __glewTextureImage3DMultisampleCwperageNV;
+GLEW_FUN_EXPORT PFNGLTEXTUREIMAGE3DMULTISAMPLECOVERAGENVPROC __glewTextureImage3DMultisampleCoverageNV;
 GLEW_FUN_EXPORT PFNGLTEXTUREIMAGE3DMULTISAMPLENVPROC __glewTextureImage3DMultisampleNV;
 
 GLEW_FUN_EXPORT PFNGLACTIVEVARYINGNVPROC __glewActiveVaryingNV;
@@ -18886,7 +18886,7 @@ GLEW_FUN_EXPORT PFNGLFRUSTUMFOESPROC __glewFrustumfOES;
 GLEW_FUN_EXPORT PFNGLGETCLIPPLANEFOESPROC __glewGetClipPlanefOES;
 GLEW_FUN_EXPORT PFNGLORTHOFOESPROC __glewOrthofOES;
 
-GLEW_FUN_EXPORT PFNGLFRAMEBUFFERTEXTUREMULTIVIEWWPRPROC __glewFramebufferTextureMultiviewWPR;
+GLEW_FUN_EXPORT PFNGLFRAMEBUFFERTEXTUREMULTIVIEWOVRPROC __glewFramebufferTextureMultiviewOVR;
 
 GLEW_FUN_EXPORT PFNGLALPHAFUNCXPROC __glewAlphaFuncx;
 GLEW_FUN_EXPORT PFNGLCLEARCOLORXPROC __glewClearColorx;
@@ -18913,7 +18913,7 @@ GLEW_FUN_EXPORT PFNGLORTHOXPROC __glewOrthox;
 GLEW_FUN_EXPORT PFNGLPOINTSIZEXPROC __glewPointSizex;
 GLEW_FUN_EXPORT PFNGLPOLYGONOFFSETXPROC __glewPolygonOffsetx;
 GLEW_FUN_EXPORT PFNGLROTATEXPROC __glewRotatex;
-GLEW_FUN_EXPORT PFNGLSAMPLECWPERAGEXPROC __glewSampleCwperagex;
+GLEW_FUN_EXPORT PFNGLSAMPLECOVERAGEXPROC __glewSampleCoveragex;
 GLEW_FUN_EXPORT PFNGLSCALEXPROC __glewScalex;
 GLEW_FUN_EXPORT PFNGLTEXENVXPROC __glewTexEnvx;
 GLEW_FUN_EXPORT PFNGLTEXENVXVPROC __glewTexEnvxv;
@@ -19232,9 +19232,9 @@ GLEW_VAR_EXPORT GLboolean __GLEW_ARB_pipeline_statistics_query;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_pixel_buffer_object;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_point_parameters;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_point_sprite;
-GLEW_VAR_EXPORT GLboolean __GLEW_ARB_post_depth_cwperage;
+GLEW_VAR_EXPORT GLboolean __GLEW_ARB_post_depth_coverage;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_program_interface_query;
-GLEW_VAR_EXPORT GLboolean __GLEW_ARB_prwpoking_vertex;
+GLEW_VAR_EXPORT GLboolean __GLEW_ARB_provoking_vertex;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_query_buffer_object;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_robust_buffer_access_behavior;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_robustness;
@@ -19311,7 +19311,7 @@ GLEW_VAR_EXPORT GLboolean __GLEW_ARB_timer_query;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_transform_feedback2;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_transform_feedback3;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_transform_feedback_instanced;
-GLEW_VAR_EXPORT GLboolean __GLEW_ARB_transform_feedback_wperflow_query;
+GLEW_VAR_EXPORT GLboolean __GLEW_ARB_transform_feedback_overflow_query;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_transpose_matrix;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_uniform_buffer_object;
 GLEW_VAR_EXPORT GLboolean __GLEW_ARB_vertex_array_bgra;
@@ -19402,8 +19402,8 @@ GLEW_VAR_EXPORT GLboolean __GLEW_EXT_pixel_transform_color_table;
 GLEW_VAR_EXPORT GLboolean __GLEW_EXT_point_parameters;
 GLEW_VAR_EXPORT GLboolean __GLEW_EXT_polygon_offset;
 GLEW_VAR_EXPORT GLboolean __GLEW_EXT_polygon_offset_clamp;
-GLEW_VAR_EXPORT GLboolean __GLEW_EXT_post_depth_cwperage;
-GLEW_VAR_EXPORT GLboolean __GLEW_EXT_prwpoking_vertex;
+GLEW_VAR_EXPORT GLboolean __GLEW_EXT_post_depth_coverage;
+GLEW_VAR_EXPORT GLboolean __GLEW_EXT_provoking_vertex;
 GLEW_VAR_EXPORT GLboolean __GLEW_EXT_raster_multisample;
 GLEW_VAR_EXPORT GLboolean __GLEW_EXT_rescale_normal;
 GLEW_VAR_EXPORT GLboolean __GLEW_EXT_scene_marker;
@@ -19515,14 +19515,14 @@ GLEW_VAR_EXPORT GLboolean __GLEW_NV_fence;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fill_rectangle;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_float_buffer;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fog_distance;
-GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_cwperage_to_color;
+GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_coverage_to_color;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_program;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_program2;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_program4;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_program_option;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_fragment_shader_interlock;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_framebuffer_mixed_samples;
-GLEW_VAR_EXPORT GLboolean __GLEW_NV_framebuffer_multisample_cwperage;
+GLEW_VAR_EXPORT GLboolean __GLEW_NV_framebuffer_multisample_coverage;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_geometry_program4;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_geometry_shader4;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_geometry_shader_passthrough;
@@ -19534,7 +19534,7 @@ GLEW_VAR_EXPORT GLboolean __GLEW_NV_gpu_shader5;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_half_float;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_internalformat_sample_query;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_light_max_exponent;
-GLEW_VAR_EXPORT GLboolean __GLEW_NV_multisample_cwperage;
+GLEW_VAR_EXPORT GLboolean __GLEW_NV_multisample_coverage;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_multisample_filter_hint;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_occlusion_query;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_packed_depth_stencil;
@@ -19549,7 +19549,7 @@ GLEW_VAR_EXPORT GLboolean __GLEW_NV_primitive_restart;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_register_combiners;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_register_combiners2;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_sample_locations;
-GLEW_VAR_EXPORT GLboolean __GLEW_NV_sample_mask_wperride_cwperage;
+GLEW_VAR_EXPORT GLboolean __GLEW_NV_sample_mask_override_coverage;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_shader_atomic_counters;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_shader_atomic_float;
 GLEW_VAR_EXPORT GLboolean __GLEW_NV_shader_atomic_fp16_vector;
@@ -19593,8 +19593,8 @@ GLEW_VAR_EXPORT GLboolean __GLEW_OES_single_precision;
 GLEW_VAR_EXPORT GLboolean __GLEW_OML_interlace;
 GLEW_VAR_EXPORT GLboolean __GLEW_OML_resample;
 GLEW_VAR_EXPORT GLboolean __GLEW_OML_subsample;
-GLEW_VAR_EXPORT GLboolean __GLEW_WPR_multiview;
-GLEW_VAR_EXPORT GLboolean __GLEW_WPR_multiview2;
+GLEW_VAR_EXPORT GLboolean __GLEW_OVR_multiview;
+GLEW_VAR_EXPORT GLboolean __GLEW_OVR_multiview2;
 GLEW_VAR_EXPORT GLboolean __GLEW_PGI_misc_hints;
 GLEW_VAR_EXPORT GLboolean __GLEW_PGI_vertex_hints;
 GLEW_VAR_EXPORT GLboolean __GLEW_REGAL_ES1_0_compatibility;

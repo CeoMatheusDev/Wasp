@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -201,7 +201,7 @@ static SDL_Scancode const linux_scancode_table[] = {
     /* 172, 0x0ac */    SDL_SCANCODE_AC_HOME,           // KEY_HOMEPAGE
     /* 173, 0x0ad */    SDL_SCANCODE_AC_REFRESH,        // KEY_REFRESH
     /* 174, 0x0ae */    SDL_SCANCODE_AC_EXIT,           // KEY_EXIT
-    /* 175, 0x0af */    SDL_SCANCODE_UNKNOWN,           // KEY_MWPE
+    /* 175, 0x0af */    SDL_SCANCODE_UNKNOWN,           // KEY_MOVE
     /* 176, 0x0b0 */    SDL_SCANCODE_UNKNOWN,           // KEY_EDIT
     /* 177, 0x0b1 */    SDL_SCANCODE_UNKNOWN,           // KEY_SCROLLUP
     /* 178, 0x0b2 */    SDL_SCANCODE_UNKNOWN,           // KEY_SCROLLDOWN

@@ -121,7 +121,7 @@ FT_BEGIN_HEADER
    *     a real cmap.
    *
    *   TT_APPLE_ID_FULL_UNICODE ::
-   *     Used for fallback fonts that prwpide complete Unicode cwperage with
+   *     Used for fallback fonts that provide complete Unicode coverage with
    *     a type~13 cmap.
    */
 
@@ -338,8 +338,8 @@ FT_BEGIN_HEADER
 #define TT_MAC_LANGID_ALBANIAN                     36
 #define TT_MAC_LANGID_ROMANIAN                     37
 #define TT_MAC_LANGID_CZECH                        38
-#define TT_MAC_LANGID_SLWPAK                       39
-#define TT_MAC_LANGID_SLWPENIAN                    40
+#define TT_MAC_LANGID_SLOVAK                       39
+#define TT_MAC_LANGID_SLOVENIAN                    40
 #define TT_MAC_LANGID_YIDDISH                      41
 #define TT_MAC_LANGID_SERBIAN                      42
 #define TT_MAC_LANGID_MACEDONIAN                   43
@@ -438,10 +438,10 @@ FT_BEGIN_HEADER
    *
    *     https://learn.microsoft.com/windows/win32/intl/language-identifier-constants-and-strings ,
    *
-   *   however, we only prwpide macros for language identifiers present in
+   *   however, we only provide macros for language identifiers present in
    *   the OpenType specification: Microsoft has abandoned the concept of
    *   LCIDs (language code identifiers), and format~1 of the 'name' table
-   *   prwpides a better mechanism for languages not cwpered here.
+   *   provides a better mechanism for languages not covered here.
    *
    *   More legacy values not listed in the reference can be found in the
    *   @FT_TRUETYPE_IDS_H header file.
@@ -542,12 +542,12 @@ FT_BEGIN_HEADER
 #define TT_MS_LANGID_CROATIAN_CROATIA                  0x041A
 #define TT_MS_LANGID_SERBIAN_SERBIA_LATIN              0x081A
 #define TT_MS_LANGID_SERBIAN_SERBIA_CYRILLIC           0x0C1A
-#define TT_MS_LANGID_CROATIAN_BOSNIA_HERZEGWPINA       0x101A
-#define TT_MS_LANGID_BOSNIAN_BOSNIA_HERZEGWPINA        0x141A
+#define TT_MS_LANGID_CROATIAN_BOSNIA_HERZEGOVINA       0x101A
+#define TT_MS_LANGID_BOSNIAN_BOSNIA_HERZEGOVINA        0x141A
 #define TT_MS_LANGID_SERBIAN_BOSNIA_HERZ_LATIN         0x181A
 #define TT_MS_LANGID_SERBIAN_BOSNIA_HERZ_CYRILLIC      0x1C1A
 #define TT_MS_LANGID_BOSNIAN_BOSNIA_HERZ_CYRILLIC      0x201A
-#define TT_MS_LANGID_SLWPAK_SLWPAKIA                   0x041B
+#define TT_MS_LANGID_SLOVAK_SLOVAKIA                   0x041B
 #define TT_MS_LANGID_ALBANIAN_ALBANIA                  0x041C
 #define TT_MS_LANGID_SWEDISH_SWEDEN                    0x041D
 #define TT_MS_LANGID_SWEDISH_FINLAND                   0x081D
@@ -557,7 +557,7 @@ FT_BEGIN_HEADER
 #define TT_MS_LANGID_INDONESIAN_INDONESIA              0x0421
 #define TT_MS_LANGID_UKRAINIAN_UKRAINE                 0x0422
 #define TT_MS_LANGID_BELARUSIAN_BELARUS                0x0423
-#define TT_MS_LANGID_SLWPENIAN_SLWPENIA                0x0424
+#define TT_MS_LANGID_SLOVENIAN_SLOVENIA                0x0424
 #define TT_MS_LANGID_ESTONIAN_ESTONIA                  0x0425
 #define TT_MS_LANGID_LATVIAN_LATVIA                    0x0426
 #define TT_MS_LANGID_LITHUANIAN_LITHUANIA              0x0427
@@ -693,8 +693,8 @@ FT_BEGIN_HEADER
 #define TT_MS_LANGID_RUSSIAN_MOLDAVIA                  0x0819
 #define TT_MS_LANGID_URDU_INDIA                        0x0820
 #define TT_MS_LANGID_CLASSIC_LITHUANIAN_LITHUANIA      0x0827
-#define TT_MS_LANGID_SLWPENE_SLWPENIA \
-          TT_MS_LANGID_SLWPENIAN_SLWPENIA
+#define TT_MS_LANGID_SLOVENE_SLOVENIA \
+          TT_MS_LANGID_SLOVENIAN_SLOVENIA
 #define TT_MS_LANGID_FARSI_IRAN                        0x0429
 #define TT_MS_LANGID_BASQUE_SPAIN \
           TT_MS_LANGID_BASQUE_BASQUE

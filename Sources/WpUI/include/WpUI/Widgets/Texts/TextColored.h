@@ -23,6 +23,6 @@ namespace WpUI::Widgets::Texts
 		Types::ColorEffector color = WPUI_STYLE(Text);
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 	};
 }

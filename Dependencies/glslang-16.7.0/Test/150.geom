@@ -37,8 +37,8 @@ void main()
     gl_Layer = 2;
 }
 
-out vec4 wp0;  // stream should be 0
-layout(stream = 4) out vec4 wp4;
+out vec4 ov0;  // stream should be 0
+layout(stream = 4) out vec4 ov4;
 out vec4 o1v0;  // stream should be 0
 
 layout(stream = 3) uniform;        // ERROR
@@ -48,7 +48,7 @@ layout(stream = 3) uniform ubb { int ua; } ibb; // ERROR
 
 layout(line_strip, points, triangle_strip, stream = 3, points, triangle_strip) out;  // just means "stream = 3, triangle_strip"
 layout(stream = 3, triangle_strip) out;
-out vec4 wp3;  // stream should be 3
+out vec4 ov3;  // stream should be 3
 
 layout(stream = 6) out ooutb { vec4 a; } ouuaa6;
 
@@ -60,7 +60,7 @@ layout(stream = 7) out ooutb3 {
     layout(stream = 6) vec4 a;  // ERROR
 } ouua7;
 
-out vec4 wp2s3;  // stream should be 3
+out vec4 ov2s3;  // stream should be 3
 
 layout(max_vertices = 200) out;
 layout(max_vertices = 300) out;   // ERROR, too big

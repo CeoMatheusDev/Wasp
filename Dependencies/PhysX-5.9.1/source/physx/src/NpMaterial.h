@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,33 +36,33 @@ public:
 	virtual							~NpMaterial();
 
 	// PxBase
-	virtual		void				release()	PX_WPERRIDE;
+	virtual		void				release()	PX_OVERRIDE;
 	//~PxBase
 
 	// PxRefCounted
-	virtual		void				acquireReference()	PX_WPERRIDE;
-	virtual		PxU32				getReferenceCount() const	PX_WPERRIDE;
-	virtual		void				onRefCountZero()	PX_WPERRIDE;
+	virtual		void				acquireReference()	PX_OVERRIDE;
+	virtual		PxU32				getReferenceCount() const	PX_OVERRIDE;
+	virtual		void				onRefCountZero()	PX_OVERRIDE;
 	//~PxRefCounted
 
 	// PxMaterial
-	virtual		void				setDynamicFriction(PxReal)	PX_WPERRIDE;
-	virtual		PxReal				getDynamicFriction() const	PX_WPERRIDE;
-	virtual		void				setStaticFriction(PxReal)	PX_WPERRIDE;
-	virtual		PxReal				getStaticFriction() const	PX_WPERRIDE;
-	virtual		void				setRestitution(PxReal)	PX_WPERRIDE;
-	virtual		PxReal				getRestitution() const	PX_WPERRIDE; 
-	virtual		void				setDamping(PxReal)	PX_WPERRIDE;
-	virtual		PxReal				getDamping() const	PX_WPERRIDE;
-	virtual		void				setFlag(PxMaterialFlag::Enum flag, bool value)	PX_WPERRIDE;
-	virtual		void				setFlags(PxMaterialFlags inFlags)	PX_WPERRIDE;
-	virtual		PxMaterialFlags		getFlags() const	PX_WPERRIDE;
-	virtual		void				setFrictionCombineMode(PxCombineMode::Enum)	PX_WPERRIDE;
-	virtual		PxCombineMode::Enum	getFrictionCombineMode() const	PX_WPERRIDE;
-	virtual		void				setRestitutionCombineMode(PxCombineMode::Enum)	PX_WPERRIDE;
-	virtual		PxCombineMode::Enum	getRestitutionCombineMode() const	PX_WPERRIDE;
-	virtual		void				setDampingCombineMode(PxCombineMode::Enum combMode) PX_WPERRIDE;
-	virtual		PxCombineMode::Enum	getDampingCombineMode() const PX_WPERRIDE;
+	virtual		void				setDynamicFriction(PxReal)	PX_OVERRIDE;
+	virtual		PxReal				getDynamicFriction() const	PX_OVERRIDE;
+	virtual		void				setStaticFriction(PxReal)	PX_OVERRIDE;
+	virtual		PxReal				getStaticFriction() const	PX_OVERRIDE;
+	virtual		void				setRestitution(PxReal)	PX_OVERRIDE;
+	virtual		PxReal				getRestitution() const	PX_OVERRIDE; 
+	virtual		void				setDamping(PxReal)	PX_OVERRIDE;
+	virtual		PxReal				getDamping() const	PX_OVERRIDE;
+	virtual		void				setFlag(PxMaterialFlag::Enum flag, bool value)	PX_OVERRIDE;
+	virtual		void				setFlags(PxMaterialFlags inFlags)	PX_OVERRIDE;
+	virtual		PxMaterialFlags		getFlags() const	PX_OVERRIDE;
+	virtual		void				setFrictionCombineMode(PxCombineMode::Enum)	PX_OVERRIDE;
+	virtual		PxCombineMode::Enum	getFrictionCombineMode() const	PX_OVERRIDE;
+	virtual		void				setRestitutionCombineMode(PxCombineMode::Enum)	PX_OVERRIDE;
+	virtual		PxCombineMode::Enum	getRestitutionCombineMode() const	PX_OVERRIDE;
+	virtual		void				setDampingCombineMode(PxCombineMode::Enum combMode) PX_OVERRIDE;
+	virtual		PxCombineMode::Enum	getDampingCombineMode() const PX_OVERRIDE;
 
 	//~PxMaterial
 

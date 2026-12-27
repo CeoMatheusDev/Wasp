@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -42,7 +42,7 @@ public:
 	}
 
 	virtual PxAgain processHit(
-		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_OVERRIDE
 	{
 		if (!(static_cast<Derived*>(this))->doTest(v0, v1, v2))
 			return true;
@@ -91,7 +91,7 @@ protected:
 };
 
 template <typename Derived>
-struct PCMHeightfieldContactGenerationCallback : Gu::WperlapReport
+struct PCMHeightfieldContactGenerationCallback : Gu::OverlapReport
 {
 public:
 	const Gu::HeightFieldUtil&	mHfUtil;
@@ -105,7 +105,7 @@ public:
 	}
 
 	// PT: TODO: refactor/unify with similar code in other places
-	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		const PxU32 CacheSize = 16;
 		Gu::TriangleCache<CacheSize> cache;
@@ -207,7 +207,7 @@ public:
 	}
 
 	virtual PxAgain processHit(
-		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, const PxVec3& v3, PxReal&, const PxU32* vinds) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, const PxVec3& v3, PxReal&, const PxU32* vinds) PX_OVERRIDE
 	{
 		if (!(static_cast<Derived*>(this))->doTest(v0, v1, v2, v3))
 			return true;

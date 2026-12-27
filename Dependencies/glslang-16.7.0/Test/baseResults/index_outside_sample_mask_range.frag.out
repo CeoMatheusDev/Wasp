@@ -9,13 +9,13 @@ ERROR: node is still EOpNull!
 0:3    Function Parameters: 
 0:?     Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp highp int)
+0:6        move second child to first child ( temp highp int)
 0:6          'invalidValue' ( temp highp int)
 0:6          direct index ( temp highp int SampleMaskIn)
 0:6            'gl_SampleMask' ( out unsized 2-element array of highp int SampleMaskIn)
 0:6            Constant:
 0:6              1 (const int)
-0:7      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:7      move second child to first child ( temp mediump 4-component vector of float)
 0:7        'fs_color' (layout( location=0) out mediump 4-component vector of float)
 0:7        Constant:
 0:7          1.000000
@@ -36,13 +36,13 @@ ERROR: node is still EOpNull!
 0:3    Function Parameters: 
 0:?     Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp highp int)
+0:6        move second child to first child ( temp highp int)
 0:6          'invalidValue' ( temp highp int)
 0:6          direct index ( temp highp int SampleMaskIn)
 0:6            'gl_SampleMask' ( out 2-element array of highp int SampleMaskIn)
 0:6            Constant:
 0:6              1 (const int)
-0:7      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:7      move second child to first child ( temp mediump 4-component vector of float)
 0:7        'fs_color' (layout( location=0) out mediump 4-component vector of float)
 0:7        Constant:
 0:7          1.000000

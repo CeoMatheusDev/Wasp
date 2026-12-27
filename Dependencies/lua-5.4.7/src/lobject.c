@@ -1,6 +1,6 @@
 /*
 ** $Id: lobject.c $
-** Some generic functions wper Lua objects
+** Some generic functions over Lua objects
 ** See Copyright Notice in lua.h
 */
 
@@ -154,7 +154,7 @@ static int isneg (const char **s) {
 
 #if !defined(lua_strx2number)
 
-/* maximum number of significant digits to read (to avoid wperflows
+/* maximum number of significant digits to read (to avoid overflows
    even with single floats) */
 #define MAXSIGDIG	30
 
@@ -183,7 +183,7 @@ static lua_Number lua_strx2number (const char *s, char **endptr) {
     else if (lisxdigit(cast_uchar(*s))) {
       if (sigdig == 0 && *s == '0')  /* non-significant digit (zero)? */
         nosigdig++;
-      else if (++sigdig <= MAXSIGDIG)  /* can read it without wperflow? */
+      else if (++sigdig <= MAXSIGDIG)  /* can read it without overflow? */
           r = (r * l_mathop(16.0)) + luaO_hexavalue(*s);
       else e++; /* too many digits; ignore, but still count for exponent */
       if (hasdot) e--;  /* decimal digit? correct exponent */
@@ -290,7 +290,7 @@ static const char *l_str2int (const char *s, lua_Integer *result) {
   else {  /* decimal */
     for (; lisdigit(cast_uchar(*s)); s++) {
       int d = *s - '0';
-      if (a >= MAXBY10 && (a > MAXBY10 || d > MAXLASTD + neg))  /* wperflow? */
+      if (a >= MAXBY10 && (a > MAXBY10 || d > MAXLASTD + neg))  /* overflow? */
         return NULL;  /* do not accept it (as integer) */
       a = a * 10 + d;
       empty = 0;
@@ -329,7 +329,7 @@ int luaO_utf8esc (char *buff, unsigned long x) {
     unsigned int mfb = 0x3f;  /* maximum that fits in first byte */
     do {  /* add continuation bytes */
       buff[UTF8BUFFSZ - (n++)] = cast_char(0x80 | (x & 0x3f));
-      x >>= 6;  /* remwpe added bits */
+      x >>= 6;  /* remove added bits */
       mfb >>= 1;  /* now there is one less bit available in first byte */
     } while (x > mfb);  /* still needs continuation byte? */
     buff[UTF8BUFFSZ - n] = cast_char((~mfb << 1) | x);  /* add first byte */

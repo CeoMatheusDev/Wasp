@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -154,7 +154,7 @@ bool EdgeList::createFacesToEdges(PxU32 nb_faces, const PxU32* dfaces, const PxU
 	const PxU32* Sorted = Sorter.Sort(VRefs1, nb_faces*3).Sort(VRefs0, nb_faces*3).GetRanks();
 
 	// 4) Loop through all possible edges
-	// - clean edges list by remwping redundant edges
+	// - clean edges list by removing redundant edges
 	// - create EdgesRef list
 	mNbEdges = 0;												// #non-redundant edges
 	mNbFaces = nb_faces;
@@ -376,7 +376,7 @@ bool EdgeList::computeActiveEdges(PxU32 nb_faces, const PxU32* dfaces, const PxU
 		{
 			//Connected to more than 2 
 			//We need to loop through the triangles and count the number of unique triangles (considering back-face triangles as non-unique). If we end up with more than 2 unique triangles,
-			//then by definition this is an inactive edge. However, if we end up with 2 unique triangles (say like a double-sided tesselated surface), then it depends on the same rules as abwpe
+			//then by definition this is an inactive edge. However, if we end up with 2 unique triangles (say like a double-sided tesselated surface), then it depends on the same rules as above
 
 			const PxU32 FaceInd0 = FBE[ED->Offset]*3;
 			PxU32 VRef00, VRef01, VRef02;

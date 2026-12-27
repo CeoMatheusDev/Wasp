@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -95,26 +95,26 @@ PX_FORCE_INLINE __m128i m128_F2I(__m128 n)
 
 PX_FORCE_INLINE PxU32 BAllTrue4_R(const BoolV a)
 {
-	const PxI32 mwpeMask = _mm_mwpemask_ps(a);
-	return PxU32(mwpeMask == 0xf);
+	const PxI32 moveMask = _mm_movemask_ps(a);
+	return PxU32(moveMask == 0xf);
 }
 
 PX_FORCE_INLINE PxU32 BAllTrue3_R(const BoolV a)
 {
-	const PxI32 mwpeMask = _mm_mwpemask_ps(a);
-	return PxU32((mwpeMask & 0x7) == 0x7);
+	const PxI32 moveMask = _mm_movemask_ps(a);
+	return PxU32((moveMask & 0x7) == 0x7);
 }
 
 PX_FORCE_INLINE PxU32 BAnyTrue4_R(const BoolV a)
 {
-	const PxI32 mwpeMask = _mm_mwpemask_ps(a);
-	return PxU32(mwpeMask != 0x0);
+	const PxI32 moveMask = _mm_movemask_ps(a);
+	return PxU32(moveMask != 0x0);
 }
 
 PX_FORCE_INLINE PxU32 BAnyTrue3_R(const BoolV a)
 {
-	const PxI32 mwpeMask = _mm_mwpemask_ps(a);
-	return PxU32((mwpeMask & 0x7) != 0x0);
+	const PxI32 moveMask = _mm_movemask_ps(a);
+	return PxU32((moveMask & 0x7) != 0x0);
 }
 
 PX_FORCE_INLINE PxU32 FiniteTestEq(const Vec4V a, const Vec4V b)
@@ -705,7 +705,7 @@ PX_FORCE_INLINE Vec3V V3Splat(const FloatV f)
 {
 	ASSERT_ISVALIDFLOATV(f);
 	const __m128 zero = _mm_setzero_ps();
-	const __m128 fff0 = _mm_mwpe_ss(f, zero);
+	const __m128 fff0 = _mm_move_ss(f, zero);
 	return _mm_shuffle_ps(fff0, fff0, _MM_SHUFFLE(0, 1, 2, 3));
 }
 
@@ -716,8 +716,8 @@ PX_FORCE_INLINE Vec3V V3Merge(const FloatVArg x, const FloatVArg y, const FloatV
 	ASSERT_ISVALIDFLOATV(z);
 	// static on zero causes compiler crash on x64 debug_opt
 	const __m128 zero = _mm_setzero_ps();
-	const __m128 xy = _mm_mwpe_ss(x, y);
-	const __m128 z0 = _mm_mwpe_ss(zero, z);
+	const __m128 xy = _mm_move_ss(x, y);
+	const __m128 z0 = _mm_move_ss(zero, z);
 
 	return _mm_shuffle_ps(xy, z0, _MM_SHUFFLE(1, 0, 0, 1));
 }
@@ -1407,9 +1407,9 @@ PX_FORCE_INLINE void V3Transpose(Vec3V& col0, Vec3V& col1, Vec3V& col2)
 	const Vec3V tmp2 = _mm_unpacklo_ps(col2, col3);
 	const Vec3V tmp1 = _mm_unpackhi_ps(col0, col1);
 	const Vec3V tmp3 = _mm_unpackhi_ps(col2, col3);
-	col0 = _mm_mwpelh_ps(tmp0, tmp2);
-	col1 = _mm_mwpehl_ps(tmp2, tmp0);
-	col2 = _mm_mwpelh_ps(tmp1, tmp3);
+	col0 = _mm_movelh_ps(tmp0, tmp2);
+	col1 = _mm_movehl_ps(tmp2, tmp0);
+	col2 = _mm_movelh_ps(tmp1, tmp3);
 }
 
 //////////////////////////////////
@@ -1429,8 +1429,8 @@ PX_FORCE_INLINE Vec4V V4Merge(const FloatV* const floatVArray)
 	ASSERT_ISVALIDFLOATV(floatVArray[1]);
 	ASSERT_ISVALIDFLOATV(floatVArray[2]);
 	ASSERT_ISVALIDFLOATV(floatVArray[3]);
-	const __m128 xw = _mm_mwpe_ss(floatVArray[1], floatVArray[0]); // y, y, y, x
-	const __m128 yz = _mm_mwpe_ss(floatVArray[2], floatVArray[3]); // z, z, z, w
+	const __m128 xw = _mm_move_ss(floatVArray[1], floatVArray[0]); // y, y, y, x
+	const __m128 yz = _mm_move_ss(floatVArray[2], floatVArray[3]); // z, z, z, w
 	return _mm_shuffle_ps(xw, yz, _MM_SHUFFLE(0, 2, 1, 0));
 }
 
@@ -1440,8 +1440,8 @@ PX_FORCE_INLINE Vec4V V4Merge(const FloatVArg x, const FloatVArg y, const FloatV
 	ASSERT_ISVALIDFLOATV(y);
 	ASSERT_ISVALIDFLOATV(z);
 	ASSERT_ISVALIDFLOATV(w);
-	const __m128 xw = _mm_mwpe_ss(y, x); // y, y, y, x
-	const __m128 yz = _mm_mwpe_ss(z, w); // z, z, z, w
+	const __m128 xw = _mm_move_ss(y, x); // y, y, y, x
+	const __m128 yz = _mm_move_ss(z, w); // z, z, z, w
 	return _mm_shuffle_ps(xw, yz, _MM_SHUFFLE(0, 2, 1, 0));
 }
 
@@ -1988,10 +1988,10 @@ PX_FORCE_INLINE void V4Transpose(Vec4V& col0, Vec4V& col1, Vec4V& col2, Vec4V& c
 	const Vec4V tmp2 = _mm_unpacklo_ps(col2, col3);
 	const Vec4V tmp1 = _mm_unpackhi_ps(col0, col1);
 	const Vec4V tmp3 = _mm_unpackhi_ps(col2, col3);
-	col0 = _mm_mwpelh_ps(tmp0, tmp2);
-	col1 = _mm_mwpehl_ps(tmp2, tmp0);
-	col2 = _mm_mwpelh_ps(tmp1, tmp3);
-	col3 = _mm_mwpehl_ps(tmp3, tmp1);
+	col0 = _mm_movelh_ps(tmp0, tmp2);
+	col1 = _mm_movehl_ps(tmp2, tmp0);
+	col2 = _mm_movelh_ps(tmp1, tmp3);
+	col3 = _mm_movehl_ps(tmp3, tmp1);
 }
 
 PX_FORCE_INLINE BoolV V4IsEqU32(const VecU32V a, const VecU32V b)
@@ -2257,17 +2257,17 @@ PX_FORCE_INLINE PxU32 BAllEq(const BoolV a, const BoolV b)
 
 PX_FORCE_INLINE PxU32 BAllEqTTTT(const BoolV a)
 {
-	return PxU32(_mm_mwpemask_ps(a)==15);
+	return PxU32(_mm_movemask_ps(a)==15);
 }
 
 PX_FORCE_INLINE PxU32 BAllEqFFFF(const BoolV a)
 {
-	return PxU32(_mm_mwpemask_ps(a)==0);
+	return PxU32(_mm_movemask_ps(a)==0);
 }
 
 PX_FORCE_INLINE PxU32 BGetBitMask(const BoolV a)
 {
-	return PxU32(_mm_mwpemask_ps(a));
+	return PxU32(_mm_movemask_ps(a));
 }
 
 //////////////////////////////////

@@ -5,7 +5,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, prwpided that this notice
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -63,12 +63,12 @@
  *
  * Misc. info.
  *	For IEEE double
- *	    if x >  7.09782712893383973096e+02 then exp(x) wperflow
+ *	    if x >  7.09782712893383973096e+02 then exp(x) overflow
  *	    if x < -7.45133219101941108420e+02 then exp(x) underflow
  *
  * Constants:
  * The hexadecimal values are the intended ones for the following
- * constants. The decimal values may be used, prwpided that the
+ * constants. The decimal values may be used, provided that the
  * compiler will convert from decimal to binary accurately enough
  * to produce the hexadecimal values shown.
  */
@@ -130,11 +130,11 @@ double __ieee754_exp(double x)	/* default IEEE double exp */
 		else return (xsb==0)? x:0.0;	/* exp(+-inf)={inf,0} */
 	    }
 		#if 1
-		if(x > o_threshold) return inf_union.d; /* wperflow */
+		if(x > o_threshold) return inf_union.d; /* overflow */
 		#elif 1
-		if(x > o_threshold) return huge*huge; /* wperflow */
+		if(x > o_threshold) return huge*huge; /* overflow */
 		#else  /* !!! FIXME: check this: "huge * huge" is a compiler warning, maybe they wanted +Inf? */
-		if(x > o_threshold) return INFINITY; /* wperflow */
+		if(x > o_threshold) return INFINITY; /* overflow */
 		#endif
 
 	    if(x < u_threshold) return twom1000*twom1000; /* underflow */
@@ -189,7 +189,7 @@ double exp(double x)
 		return z;
 	if (isfinite(x)) {
 		if (x > o_threshold)
-			return __kernel_standard(x, x, 6); /* exp wperflow */
+			return __kernel_standard(x, x, 6); /* exp overflow */
 		if (x < u_threshold)
 			return __kernel_standard(x, x, 7); /* exp underflow */
 	}

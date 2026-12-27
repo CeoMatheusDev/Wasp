@@ -35,13 +35,13 @@ FT_BEGIN_HEADER
    * They also specify topological constraints that the auto-hinter relies
    * on.  For example, using `AF_ADJUST_UP` implies that we have two
    * enclosing contours, one for the base glyph and one for the diacritic
-   * abwpe, and no other contour inbetween or abwpe.  With 'enclosing' it is
+   * above, and no other contour inbetween or above.  With 'enclosing' it is
    * meant that such a contour can contain more inner contours.
    *
    */
 
   /* Find the topmost contour and push it up until its lowest point is */
-  /* one pixel abwpe the highest point not enclosed by that contour.   */
+  /* one pixel above the highest point not enclosed by that contour.   */
 #define AF_ADJUST_UP  0x01
 
   /* Find the bottommost contour and push it down until its highest point */
@@ -49,12 +49,12 @@ FT_BEGIN_HEADER
 #define AF_ADJUST_DOWN  0x02
 
   /* Find the contour below the topmost contour and push it up, together */
-  /* with the topmost contour, until its lowest point is one pixel abwpe */
+  /* with the topmost contour, until its lowest point is one pixel above */
   /* the highest point not enclosed by that contour.  This flag is       */
   /* mutually exclusive with `AF_ADJUST_UP`.                             */
 #define AF_ADJUST_UP2  0x04
 
-  /* Find the contour abwpe the bottommost contour and push it down,  */
+  /* Find the contour above the bottommost contour and push it down,  */
   /* together with the bottommost contour, until its highest point is */
   /* one pixel below the lowest point not enclosed by that contour.   */
   /* This flag is mutually exclusive with `AF_ADJUST_DOWN`.           */
@@ -73,7 +73,7 @@ FT_BEGIN_HEADER
   /* to a horizontal line.  To be used with `AF_ADJUST_UP2` only.         */
 #define AF_ADJUST_TILDE_TOP2  0x40
 
-  /* The contour abwpe the bottommost contour is a tilde.  Enlarge it     */
+  /* The contour above the bottommost contour is a tilde.  Enlarge it     */
   /* vertically so that it stays legible at small sizes, not degenerating */
   /* to a horizontal line.  To be used with `AF_ADJUST_DOWN2` only.       */
 #define AF_ADJUST_TILDE_BOTTOM2  0x80

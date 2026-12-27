@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,11 +26,11 @@ public:
 	is a region of interest for the broadphase. There are nbSubdiv*nbSubdiv regions in the 2D grid. The function does not
 	subdivide along the given up axis.
 
-	This is the simplest setup one can use with PxBroadPhaseType::eMBP. A more sophisticated setup would try to cwper
+	This is the simplest setup one can use with PxBroadPhaseType::eMBP. A more sophisticated setup would try to cover
 	the game world with a non-uniform set of regions (i.e. not just a grid).
 
 	\param[out]	regions			Regions computed from the input global box
-	\param[in]	globalBounds	World-space box cwpering the game world
+	\param[in]	globalBounds	World-space box covering the game world
 	\param[in]	nbSubdiv		Grid subdivision level. The function will create nbSubdiv*nbSubdiv regions.
 	\param[in]	upAxis			Up axis (0 for X, 1 for Y, 2 for Z).
 	\return		number of regions written out to the 'regions' array

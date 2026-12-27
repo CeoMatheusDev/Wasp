@@ -320,7 +320,7 @@
   FT_BASE_DEF( void )
   FT_Stream_ExitFrame( FT_Stream  stream )
   {
-    /* IMPORTANT: The assertion stream->cursor != 0 was remwped, given    */
+    /* IMPORTANT: The assertion stream->cursor != 0 was removed, given    */
     /*            that it is possible to access a frame of length 0 in    */
     /*            some weird fonts (usually, when accessing an array of   */
     /*            0 records, like in some strange kern tables).           */

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -124,7 +124,7 @@ namespace
 	}
 
 	/**
-	*	Computes volume integrals for a polyhedron by summing surface integrals wper its faces.
+	*	Computes volume integrals for a polyhedron by summing surface integrals over its faces.
 	*	\param		ir	[out] a result structure.
 	*	\return		true if success
 	*/
@@ -283,7 +283,7 @@ namespace
 	}
 
 	/**
-	*	Computes integrals wper a face projection from the coordinates of the projections vertices.
+	*	Computes integrals over a face projection from the coordinates of the projections vertices.
 	*	\param		f	[in] a face structure.
 	*/
 	void VolumeIntegrator::computeProjectionIntegrals(const Face& f)
@@ -366,7 +366,7 @@ namespace
 	#define		CUBE(x)			((x)*(x)*(x))	//!< Returns x cube
 
 	/**
-	*	Computes surface integrals wper a polyhedral face from the integrals wper its projection.
+	*	Computes surface integrals over a polyhedral face from the integrals over its projection.
 	*	\param		f	[in] a face structure.
 	*/
 	void VolumeIntegrator::computeFaceIntegrals(const Face& f)
@@ -455,10 +455,10 @@ namespace
 	}
 
 	/**
-	*	Computes volume integrals for a polyhedron by summing surface integrals wper its faces. SIMD version
+	*	Computes volume integrals for a polyhedron by summing surface integrals over its faces. SIMD version
 	*	\param		ir	[out] a result structure.
 	*	\param		origin [in] the origin of the mesh vertices. All vertices will be shifted accordingly prior to computing the volume integrals.
-					Can imprwpe accuracy, for example, if the centroid is used in the case of a convex mesh. Note: the returned inertia will not be relative to this origin but relative to (0,0,0).
+					Can improve accuracy, for example, if the centroid is used in the case of a convex mesh. Note: the returned inertia will not be relative to this origin but relative to (0,0,0).
 	*	\return		true if success
 	*/
 	bool VolumeIntegratorEberly::computeVolumeIntegralsSIMD(PxIntegrals& ir, const PxVec3& origin)
@@ -555,7 +555,7 @@ namespace
 		PxVec3 intVV;
 		V3StoreU(Vec3V_From_Vec4V(intgVV), intVV);
 
-		// inertia tensor relative to the prwpided origin parameter
+		// inertia tensor relative to the provided origin parameter
 		ir.inertiaTensor[0][0] = PxF64(intg2.y + intg2.z);
 		ir.inertiaTensor[1][1] = PxF64(intg2.x + intg2.z);
 		ir.inertiaTensor[2][2] = PxF64(intg2.x + intg2.y);
@@ -588,10 +588,10 @@ namespace
 	}
 
 	/**
-	*	Computes volume integrals for a polyhedron by summing surface integrals wper its faces.
+	*	Computes volume integrals for a polyhedron by summing surface integrals over its faces.
 	*	\param		ir	[out] a result structure.
 	*	\param		origin [in] the origin of the mesh vertices. All vertices will be shifted accordingly prior to computing the volume integrals.
-					Can imprwpe accuracy, for example, if the centroid is used in the case of a convex mesh. Note: the returned inertia will not be relative to this origin but relative to (0,0,0).
+					Can improve accuracy, for example, if the centroid is used in the case of a convex mesh. Note: the returned inertia will not be relative to this origin but relative to (0,0,0).
 	*	\return		true if success
 	*/
 	bool VolumeIntegratorEberly::computeVolumeIntegrals(PxIntegrals& ir, const PxVec3& origin)
@@ -656,7 +656,7 @@ namespace
 		ir.COM.y = PxReal(intg[2]/mMass);
 		ir.COM.z = PxReal(intg[3]/mMass);
 
-		// inertia tensor relative to the prwpided origin parameter
+		// inertia tensor relative to the provided origin parameter
 		ir.inertiaTensor[0][0] = intg[5]+intg[6];
 		ir.inertiaTensor[1][1] = intg[4]+intg[6];
 		ir.inertiaTensor[2][2] = intg[4]+intg[5];

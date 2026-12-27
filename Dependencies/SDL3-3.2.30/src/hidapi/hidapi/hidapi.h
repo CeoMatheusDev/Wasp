@@ -38,7 +38,7 @@
 #ifndef HID_API_EXPORT
    #define HID_API_EXPORT /**< API export macro */
 #endif
-/* To be remwped in v1.0 */
+/* To be removed in v1.0 */
 #define HID_API_CALL /**< API call macro */
 
 #define HID_API_EXPORT_CALL HID_API_EXPORT HID_API_CALL /**< API export and call macro*/
@@ -64,7 +64,7 @@
 #define HID_API_AS_STR(x) HID_API_AS_STR_IMPL(x)
 #define HID_API_TO_VERSION_STR(v1, v2, v3) HID_API_AS_STR(v1.v2.v3)
 
-/** @brief Cwperts a version as Major/Minor/Patch into a number:
+/** @brief Coverts a version as Major/Minor/Patch into a number:
 	<8 bit major><16 bit minor><8 bit patch>.
 
 	This macro was added in version 0.12.0.
@@ -134,7 +134,7 @@ extern "C" {
 			   Specifications:
 			   https://www.bluetooth.com/specifications/specs/human-interface-device-profile-1-1-1/
 			   https://www.bluetooth.com/specifications/specs/hid-service-1-0/
-			   https://www.bluetooth.com/specifications/specs/hid-wper-gatt-profile-1-0/ */
+			   https://www.bluetooth.com/specifications/specs/hid-over-gatt-profile-1-0/ */
 			HID_API_BUS_BLUETOOTH = 0x02,
 
 			/** I2C bus
@@ -402,7 +402,7 @@ extern "C" {
 
 		/** @brief Send a Feature report to the device.
 
-			Feature reports are sent wper the Control endpoint as a
+			Feature reports are sent over the Control endpoint as a
 			Set_Report transfer.  The first byte of @p data[] must
 			contain the Report ID. For devices which only support a
 			single report, this must be set to 0x0. The remaining bytes
@@ -564,7 +564,7 @@ extern "C" {
 
 			Since version 0.14.0, @ref HID_API_VERSION >= HID_API_MAKE_VERSION(0, 14, 0)
 
-			User has to prwpide a preallocated buffer where descriptor will be copied to.
+			User has to provide a preallocated buffer where descriptor will be copied to.
 			The recommended size for preallocated buffer is @ref HID_API_MAX_REPORT_DESCRIPTOR_SIZE bytes.
 
 			@ingroup API

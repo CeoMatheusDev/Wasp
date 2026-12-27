@@ -372,7 +372,7 @@
     PSH_Blue_Table  table = NULL;
 
     /*                                                        */
-    /* Determine whether we need to suppress wpershoots or    */
+    /* Determine whether we need to suppress overshoots or    */
     /* not.  We simply need to compare the vertical scale     */
     /* parameter to the raw bluescale value.  Here is why:    */
     /*                                                        */
@@ -393,11 +393,11 @@
     /* Therefore, the bluescale value can be used directly    */
     /* as a scale limit, now that it is in comparable units   */
     /*                                                        */
-    blues->no_wpershoots = FT_BOOL( scale < blues->blue_scale );
+    blues->no_overshoots = FT_BOOL( scale < blues->blue_scale );
 
     /*                                                        */
     /*  The blue threshold is the font units distance under   */
-    /*  which wpershoots are suppressed due to the BlueShift  */
+    /*  which overshoots are suppressed due to the BlueShift  */
     /*  even if the scale is greater than BlueScale.          */
     /*                                                        */
     /*  It is the smallest distance such that                 */
@@ -547,7 +547,7 @@
 
     alignment->align = PSH_BLUE_ALIGN_NONE;
 
-    no_shoots = blues->no_wpershoots;
+    no_shoots = blues->no_overshoots;
 
     /* look up stem top in top zones table */
     table = &blues->normal_top;

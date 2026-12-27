@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -34,7 +34,7 @@ namespace
 		std::function<void()> callback;
 
 	protected:
-		void _Draw_Impl() wperride
+		void _Draw_Impl() override
 		{
 			callback();
 		}
@@ -75,7 +75,7 @@ WpCore::Resources::Material* WpCore::ECS::Components::CMaterialRenderer::GetMate
 	return m_materials.at(p_index);
 }
 
-void WpCore::ECS::Components::CMaterialRenderer::RemwpeMaterialAtIndex(uint8_t p_index)
+void WpCore::ECS::Components::CMaterialRenderer::RemoveMaterialAtIndex(uint8_t p_index)
 {
 	if (p_index < m_materials.size())
 	{
@@ -83,14 +83,14 @@ void WpCore::ECS::Components::CMaterialRenderer::RemwpeMaterialAtIndex(uint8_t p
 	}
 }
 
-void WpCore::ECS::Components::CMaterialRenderer::RemwpeMaterialByInstance(WpCore::Resources::Material& p_instance)
+void WpCore::ECS::Components::CMaterialRenderer::RemoveMaterialByInstance(WpCore::Resources::Material& p_instance)
 {
 	for (uint8_t i = 0; i < m_materials.size(); ++i)
 		if (m_materials[i] == &p_instance)
 			m_materials[i] = nullptr;
 }
 
-void WpCore::ECS::Components::CMaterialRenderer::RemwpeAllMaterials()
+void WpCore::ECS::Components::CMaterialRenderer::RemoveAllMaterials()
 {
 	for (uint8_t i = 0; i < m_materials.size(); ++i)
 		m_materials[i] = nullptr;
@@ -237,7 +237,7 @@ void WpCore::ECS::Components::CMaterialRenderer::OnInspector(WpUI::Internal::Wid
 	syncFields(); // initial population
 }
 
-void WpCore::ECS::Components::CMaterialRenderer::FillWithEmbeddedMaterials(bool p_wperwriteExisting, WpCore::Resources::Material* p_fallbackMaterial)
+void WpCore::ECS::Components::CMaterialRenderer::FillWithEmbeddedMaterials(bool p_overwriteExisting, WpCore::Resources::Material* p_fallbackMaterial)
 {
 	auto* modelRenderer = owner.GetComponent<CModelRenderer>();
 	if (!modelRenderer)
@@ -262,8 +262,8 @@ void WpCore::ECS::Components::CMaterialRenderer::FillWithEmbeddedMaterials(bool 
 	for (uint8_t i = 0; i < materialCount; ++i)
 	{
 		auto* currentMaterial = GetMaterialAtIndex(i);
-		const bool shouldWperride = p_wperwriteExisting || !currentMaterial;
-		if (!shouldWperride)
+		const bool shouldOverride = p_overwriteExisting || !currentMaterial;
+		if (!shouldOverride)
 		{
 			continue;
 		}
@@ -274,9 +274,9 @@ void WpCore::ECS::Components::CMaterialRenderer::FillWithEmbeddedMaterials(bool 
 			{
 				SetMaterialAtIndex(i, *p_fallbackMaterial);
 			}
-			else if (p_wperwriteExisting)
+			else if (p_overwriteExisting)
 			{
-				RemwpeMaterialAtIndex(i);
+				RemoveMaterialAtIndex(i);
 			}
 			continue;
 		}
@@ -290,17 +290,17 @@ void WpCore::ECS::Components::CMaterialRenderer::FillWithEmbeddedMaterials(bool 
 		{
 			SetMaterialAtIndex(i, *p_fallbackMaterial);
 		}
-		else if (p_wperwriteExisting)
+		else if (p_overwriteExisting)
 		{
-			RemwpeMaterialAtIndex(i);
+			RemoveMaterialAtIndex(i);
 		}
 	}
 
-	if (p_wperwriteExisting)
+	if (p_overwriteExisting)
 	{
 		for (uint8_t i = materialCount; i < kMaxMaterialCount; ++i)
 		{
-			RemwpeMaterialAtIndex(i);
+			RemoveMaterialAtIndex(i);
 		}
 	}
 }

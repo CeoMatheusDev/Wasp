@@ -6,14 +6,14 @@
  * For conditions of distribution and use, see copyright notice in zlib.h
  *
  * Copyright (C) 2003 Chris Anderson <christop@charm.net>
- * Please use the copyright conditions abwpe.
+ * Please use the copyright conditions above.
  *
  * This version (Jan-23-2003) of inflate_fast was coded and tested under
  * GNU/Linux on a pentium 3, using the gcc-3.2 compiler distribution.  On that
  * machine, I found that gzip style archives decompressed about 20% faster than
  * the gcc-3.2 -O3 -fomit-frame-pointer compiled version.  Your results will
  * depend on how large of a buffer is used for z_stream.next_in & next_out
- * (8K-32K worked best for my 256K cpu cache) and how much wperhead there is in
+ * (8K-32K worked best for my 256K cpu cache) and how much overhead there is in
  * stream processing I/O and crc32/addler32.  In my case, this routine used
  * 70% of the cpu time and crc32 used 20%.
  *
@@ -36,14 +36,14 @@
  * Jan-28-2003 -- Tested Athlon XP... MMX mode is slower than no MMX (and
  * slower than compiler generated code).  Adjusted cpuid check to use the MMX
  * code only for Pentiums < P4 until I have more data on the P4.  Speed
- * imprwpment is only about 15% on the Athlon when compared with code generated
+ * improvment is only about 15% on the Athlon when compared with code generated
  * with MSVC++.  Not sure yet, but I think the P4 will also be slower using the
  * MMX mode because many of it's x86 ALU instructions execute in .5 cycles and
  * have less latency than MMX ops.  Added code to buffer the last 11 bytes of
  * the input stream since the MMX code grabs bits in chunks of 32, which
  * differs from the inffast.c algorithm.  I don't think there would have been
- * read wperruns where a page boundary was crossed (a segfault), but there
- * could have been wperruns when next_in ends on unaligned memory (unintialized
+ * read overruns where a page boundary was crossed (a segfault), but there
+ * could have been overruns when next_in ends on unaligned memory (unintialized
  * memory read).
  *
  * Mar-13-2003 -- P4 MMX is slightly slower than P4 NO_MMX.  I created a C
@@ -236,8 +236,8 @@ inflate_fast:
 #define strm_r  %esi
 #define state_r %edi
 
-        mwpl    strm_sp(%esp), strm_r
-        mwpl    state_strm(strm_r), state_r
+        movl    strm_sp(%esp), strm_r
+        movl    state_strm(strm_r), state_r
 
         /* in = strm->next_in;
          * out = strm->next_out;
@@ -245,18 +245,18 @@ inflate_fast:
          * beg = out - (start - strm->avail_out);
          * end = out + (strm->avail_out - 257);
          */
-        mwpl    avail_in_strm(strm_r), %edx
-        mwpl    next_in_strm(strm_r), %eax
+        movl    avail_in_strm(strm_r), %edx
+        movl    next_in_strm(strm_r), %eax
 
         addl    %eax, %edx      /* avail_in += next_in */
         subl    $11, %edx       /* avail_in -= 11 */
 
-        mwpl    %eax, in(%esp)
-        mwpl    %edx, last(%esp)
+        movl    %eax, in(%esp)
+        movl    %edx, last(%esp)
 
-        mwpl    start_sp(%esp), %ebp
-        mwpl    avail_out_strm(strm_r), %ecx
-        mwpl    next_out_strm(strm_r), %ebx
+        movl    start_sp(%esp), %ebp
+        movl    avail_out_strm(strm_r), %ecx
+        movl    next_out_strm(strm_r), %ebx
 
         subl    %ecx, %ebp      /* start -= avail_out */
         negl    %ebp            /* start = -start */
@@ -265,9 +265,9 @@ inflate_fast:
         subl    $257, %ecx      /* avail_out -= 257 */
         addl    %ebx, %ecx      /* avail_out += out */
 
-        mwpl    %ebx, out(%esp)
-        mwpl    %ebp, beg(%esp)
-        mwpl    %ecx, end(%esp)
+        movl    %ebx, out(%esp)
+        movl    %ebp, beg(%esp)
+        movl    %ecx, end(%esp)
 
         /* wsize = state->wsize;
          * write = state->write;
@@ -280,34 +280,34 @@ inflate_fast:
          * dmask = ( 1 << state->distbits ) - 1;
          */
 
-        mwpl    lencode_state(state_r), %eax
-        mwpl    distcode_state(state_r), %ecx
+        movl    lencode_state(state_r), %eax
+        movl    distcode_state(state_r), %ecx
 
-        mwpl    %eax, lcode(%esp)
-        mwpl    %ecx, dcode(%esp)
+        movl    %eax, lcode(%esp)
+        movl    %ecx, dcode(%esp)
 
-        mwpl    $1, %eax
-        mwpl    lenbits_state(state_r), %ecx
+        movl    $1, %eax
+        movl    lenbits_state(state_r), %ecx
         shll    %cl, %eax
         decl    %eax
-        mwpl    %eax, lmask(%esp)
+        movl    %eax, lmask(%esp)
 
-        mwpl    $1, %eax
-        mwpl    distbits_state(state_r), %ecx
+        movl    $1, %eax
+        movl    distbits_state(state_r), %ecx
         shll    %cl, %eax
         decl    %eax
-        mwpl    %eax, dmask(%esp)
+        movl    %eax, dmask(%esp)
 
-        mwpl    wsize_state(state_r), %eax
-        mwpl    write_state(state_r), %ecx
-        mwpl    window_state(state_r), %edx
+        movl    wsize_state(state_r), %eax
+        movl    write_state(state_r), %ecx
+        movl    window_state(state_r), %edx
 
-        mwpl    %eax, wsize(%esp)
-        mwpl    %ecx, write(%esp)
-        mwpl    %edx, window(%esp)
+        movl    %eax, wsize(%esp)
+        movl    %ecx, write(%esp)
+        movl    %edx, window(%esp)
 
-        mwpl    hold_state(state_r), %ebp
-        mwpl    bits_state(state_r), %ebx
+        movl    hold_state(state_r), %ebp
+        movl    bits_state(state_r), %ebx
 
 #undef strm_r
 #undef state_r
@@ -316,22 +316,22 @@ inflate_fast:
 #define from_r     %esi
 #define out_r      %edi
 
-        mwpl    in(%esp), in_r
-        mwpl    last(%esp), %ecx
+        movl    in(%esp), in_r
+        movl    last(%esp), %ecx
         cmpl    in_r, %ecx
         ja      .L_align_long           /* if in < last */
 
         addl    $11, %ecx               /* ecx = &in[ avail_in ] */
         subl    in_r, %ecx              /* ecx = avail_in */
-        mwpl    $12, %eax
+        movl    $12, %eax
         subl    %ecx, %eax              /* eax = 12 - avail_in */
         leal    buf(%esp), %edi
-        rep     mwpsb                   /* memcpy( buf, in, avail_in ) */
-        mwpl    %eax, %ecx
+        rep     movsb                   /* memcpy( buf, in, avail_in ) */
+        movl    %eax, %ecx
         xorl    %eax, %eax
         rep     stosb         /* memset( &buf[ avail_in ], 0, 12 - avail_in ) */
         leal    buf(%esp), in_r         /* in = buf */
-        mwpl    in_r, last(%esp)        /* last = in, do just one iteration */
+        movl    in_r, last(%esp)        /* last = in, do just one iteration */
         jmp     .L_is_aligned
 
         /* align in_r on long boundary */
@@ -339,16 +339,16 @@ inflate_fast:
         testl   $3, in_r
         jz      .L_is_aligned
         xorl    %eax, %eax
-        mwpb    (in_r), %al
+        movb    (in_r), %al
         incl    in_r
-        mwpl    %ebx, %ecx
+        movl    %ebx, %ecx
         addl    $8, %ebx
         shll    %cl, %eax
         orl     %eax, %ebp
         jmp     .L_align_long
 
 .L_is_aligned:
-        mwpl    out(%esp), out_r
+        movl    out(%esp), out_r
 
 #if defined( NO_MMX )
         jmp     .L_do_loop
@@ -371,7 +371,7 @@ inflate_fast:
         pushl   %ecx
         pushl   %edx
         pushf
-        mwpl    (%esp), %eax      /* copy eflags to eax */
+        movl    (%esp), %eax      /* copy eflags to eax */
         xorl    $0x200000, (%esp) /* try toggling ID bit of eflags (bit 21)
                                    * to see if cpu supports cpuid...
                                    * ID bit method not supported by NexGen but
@@ -390,7 +390,7 @@ inflate_fast:
         jne     .L_dont_use_mmx
         cmpl    $0x49656e69, %edx
         jne     .L_dont_use_mmx
-        mwpl    $1, %eax
+        movl    $1, %eax
         cpuid                     /* get cpu features */
         shrl    $8, %eax
         andl    $15, %eax
@@ -400,10 +400,10 @@ inflate_fast:
         jnz     .L_use_mmx
         jmp     .L_dont_use_mmx
 .L_use_mmx:
-        mwpl    $DO_USE_MMX, inflate_fast_use_mmx
+        movl    $DO_USE_MMX, inflate_fast_use_mmx
         jmp     .L_check_mmx_pop
 .L_dont_use_mmx:
-        mwpl    $DONT_USE_MMX, inflate_fast_use_mmx
+        movl    $DONT_USE_MMX, inflate_fast_use_mmx
 .L_check_mmx_pop:
         popl    %edx
         popl    %ecx
@@ -446,16 +446,16 @@ inflate_fast:
 
         xorl    %eax, %eax
         lodsw                           /* al = *(ushort *)in++ */
-        mwpb    bits_r, %cl             /* cl = bits, needs it for shifting */
+        movb    bits_r, %cl             /* cl = bits, needs it for shifting */
         addb    $16, bits_r             /* bits += 16 */
         shll    %cl, %eax
         orl     %eax, hold_r            /* hold |= *((ushort *)in)++ << bits */
 
 .L_get_length_code:
-        mwpl    lmask(%esp), %edx       /* edx = lmask */
-        mwpl    lcode(%esp), %ecx       /* ecx = lcode */
+        movl    lmask(%esp), %edx       /* edx = lmask */
+        movl    lcode(%esp), %ecx       /* ecx = lcode */
         andl    hold_r, %edx            /* edx &= hold */
-        mwpl    (%ecx,%edx,4), %eax     /* eax = lcode[hold & lmask] */
+        movl    (%ecx,%edx,4), %eax     /* eax = lcode[hold & lmask] */
 
 .L_dolen:
         /* regs: %esi = in, %ebp = hold, %bl = bits, %edi = out
@@ -464,7 +464,7 @@ inflate_fast:
          *    bits -= this.bits;
          *    hold >>= this.bits
          */
-        mwpb    %ah, %cl                /* cl = this.bits */
+        movb    %ah, %cl                /* cl = this.bits */
         subb    %ah, bits_r             /* bits -= this.bits */
         shrl    %cl, hold_r             /* hold >>= this.bits */
 
@@ -497,9 +497,9 @@ inflate_fast:
          *   }
          */
 #define len_r %edx
-        mwpl    %eax, len_r             /* len = this */
+        movl    %eax, len_r             /* len = this */
         shrl    $16, len_r              /* len = this.val */
-        mwpb    %al, %cl
+        movb    %al, %cl
 
         testb   $16, %al
         jz      .L_test_for_second_level_length /* if ((op & 16) == 0) 8% */
@@ -508,17 +508,17 @@ inflate_fast:
         cmpb    %cl, bits_r
         jae     .L_add_bits_to_len      /* if (op <= bits) */
 
-        mwpb    %cl, %ch                /* stash op in ch, freeing cl */
+        movb    %cl, %ch                /* stash op in ch, freeing cl */
         xorl    %eax, %eax
         lodsw                           /* al = *(ushort *)in++ */
-        mwpb    bits_r, %cl             /* cl = bits, needs it for shifting */
+        movb    bits_r, %cl             /* cl = bits, needs it for shifting */
         addb    $16, bits_r             /* bits += 16 */
         shll    %cl, %eax
         orl     %eax, hold_r            /* hold |= *((ushort *)in)++ << bits */
-        mwpb    %ch, %cl                /* mwpe op back to ecx */
+        movb    %ch, %cl                /* move op back to ecx */
 
 .L_add_bits_to_len:
-        mwpl    $1, %eax
+        movl    $1, %eax
         shll    %cl, %eax
         decl    %eax
         subb    %cl, bits_r
@@ -527,7 +527,7 @@ inflate_fast:
         addl    %eax, len_r             /* len += hold & mask[op] */
 
 .L_save_len:
-        mwpl    len_r, len(%esp)        /* save len */
+        movl    len_r, len(%esp)        /* save len */
 #undef  len_r
 
 .L_decode_distance:
@@ -549,22 +549,22 @@ inflate_fast:
 
         xorl    %eax, %eax
         lodsw                           /* al = *(ushort *)in++ */
-        mwpb    bits_r, %cl             /* cl = bits, needs it for shifting */
+        movb    bits_r, %cl             /* cl = bits, needs it for shifting */
         addb    $16, bits_r             /* bits += 16 */
         shll    %cl, %eax
         orl     %eax, hold_r            /* hold |= *((ushort *)in)++ << bits */
 
 .L_get_distance_code:
-        mwpl    dmask(%esp), %edx       /* edx = dmask */
-        mwpl    dcode(%esp), %ecx       /* ecx = dcode */
+        movl    dmask(%esp), %edx       /* edx = dmask */
+        movl    dcode(%esp), %ecx       /* ecx = dcode */
         andl    hold_r, %edx            /* edx &= hold */
-        mwpl    (%ecx,%edx,4), %eax     /* eax = dcode[hold & dmask] */
+        movl    (%ecx,%edx,4), %eax     /* eax = dcode[hold & dmask] */
 
 #define dist_r %edx
 .L_dodist:
-        mwpl    %eax, dist_r            /* dist = this */
+        movl    %eax, dist_r            /* dist = this */
         shrl    $16, dist_r             /* dist = this.val */
-        mwpb    %ah, %cl
+        movb    %ah, %cl
         subb    %ah, bits_r             /* bits -= this.bits */
         shrl    %cl, hold_r             /* hold >>= this.bits */
 
@@ -579,7 +579,7 @@ inflate_fast:
          *   bits -= op;
          *   hold >>= op;
          */
-        mwpb    %al, %cl                /* cl = this.op */
+        movb    %al, %cl                /* cl = this.op */
 
         testb   $16, %al                /* if ((op & 16) == 0) */
         jz      .L_test_for_second_level_dist
@@ -588,17 +588,17 @@ inflate_fast:
         cmpb    %cl, bits_r
         jae     .L_add_bits_to_dist     /* if (op <= bits) 97.6% */
 
-        mwpb    %cl, %ch                /* stash op in ch, freeing cl */
+        movb    %cl, %ch                /* stash op in ch, freeing cl */
         xorl    %eax, %eax
         lodsw                           /* al = *(ushort *)in++ */
-        mwpb    bits_r, %cl             /* cl = bits, needs it for shifting */
+        movb    bits_r, %cl             /* cl = bits, needs it for shifting */
         addb    $16, bits_r             /* bits += 16 */
         shll    %cl, %eax
         orl     %eax, hold_r            /* hold |= *((ushort *)in)++ << bits */
-        mwpb    %ch, %cl                /* mwpe op back to ecx */
+        movb    %ch, %cl                /* move op back to ecx */
 
 .L_add_bits_to_dist:
-        mwpl    $1, %eax
+        movl    $1, %eax
         shll    %cl, %eax
         decl    %eax                    /* (1 << op) - 1 */
         subb    %cl, bits_r
@@ -620,29 +620,29 @@ inflate_fast:
          * }
          */
 
-        mwpl    in_r, in(%esp)          /* save in so from can use it's reg */
-        mwpl    out_r, %eax
+        movl    in_r, in(%esp)          /* save in so from can use it's reg */
+        movl    out_r, %eax
         subl    beg(%esp), %eax         /* nbytes = out - beg */
 
         cmpl    dist_r, %eax
         jb      .L_clip_window          /* if (dist > nbytes) 4.2% */
 
-        mwpl    len(%esp), %ecx
-        mwpl    out_r, from_r
+        movl    len(%esp), %ecx
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
 
         subl    $3, %ecx
-        mwpb    (from_r), %al
-        mwpb    %al, (out_r)
-        mwpb    1(from_r), %al
-        mwpb    2(from_r), %dl
+        movb    (from_r), %al
+        movb    %al, (out_r)
+        movb    1(from_r), %al
+        movb    2(from_r), %dl
         addl    $3, from_r
-        mwpb    %al, 1(out_r)
-        mwpb    %dl, 2(out_r)
+        movb    %al, 1(out_r)
+        movb    %dl, 2(out_r)
         addl    $3, out_r
-        rep     mwpsb
+        rep     movsb
 
-        mwpl    in(%esp), in_r          /* mwpe in back to %esi, toss from */
+        movl    in(%esp), in_r          /* move in back to %esi, toss from */
         jmp     .L_while_test
 
 .align 16,0x90
@@ -653,13 +653,13 @@ inflate_fast:
         je      .L_check_window
 
         decl    out_r
-        mwpl    len(%esp), %ecx
-        mwpb    (out_r), %al
+        movl    len(%esp), %ecx
+        movb    (out_r), %al
         subl    $3, %ecx
 
-        mwpb    %al, 1(out_r)
-        mwpb    %al, 2(out_r)
-        mwpb    %al, 3(out_r)
+        movb    %al, 1(out_r)
+        movb    %al, 2(out_r)
+        movb    %al, 3(out_r)
         addl    $4, out_r
         rep     stosb
 
@@ -674,13 +674,13 @@ inflate_fast:
         testb   $64, %al
         jnz     .L_test_for_end_of_block  /* if ((op & 64) != 0) */
 
-        mwpl    $1, %eax
+        movl    $1, %eax
         shll    %cl, %eax
         decl    %eax
         andl    hold_r, %eax            /* eax &= hold */
         addl    %edx, %eax              /* eax += this.val */
-        mwpl    lcode(%esp), %edx       /* edx = lcode */
-        mwpl    (%edx,%eax,4), %eax     /* eax = lcode[val + (hold&mask[op])] */
+        movl    lcode(%esp), %edx       /* edx = lcode */
+        movl    (%edx,%eax,4), %eax     /* eax = lcode[val + (hold&mask[op])] */
         jmp     .L_dolen
 
 .align 16,0x90
@@ -692,13 +692,13 @@ inflate_fast:
         testb   $64, %al
         jnz     .L_invalid_distance_code  /* if ((op & 64) != 0) */
 
-        mwpl    $1, %eax
+        movl    $1, %eax
         shll    %cl, %eax
         decl    %eax
         andl    hold_r, %eax            /* eax &= hold */
         addl    %edx, %eax              /* eax += this.val */
-        mwpl    dcode(%esp), %edx       /* edx = dcode */
-        mwpl    (%edx,%eax,4), %eax     /* eax = dcode[val + (hold&mask[op])] */
+        movl    dcode(%esp), %edx       /* edx = dcode */
+        movl    (%edx,%eax,4), %eax     /* eax = dcode[val + (hold&mask[op])] */
         jmp     .L_dodist
 
 .align 16,0x90
@@ -716,10 +716,10 @@ inflate_fast:
          *     from += wsize - nbytes;
          */
 #define nbytes_r %ecx
-        mwpl    %eax, nbytes_r
-        mwpl    wsize(%esp), %eax       /* prepare for dist compare */
+        movl    %eax, nbytes_r
+        movl    wsize(%esp), %eax       /* prepare for dist compare */
         negl    nbytes_r                /* nbytes = -nbytes */
-        mwpl    window(%esp), from_r    /* from = window */
+        movl    window(%esp), from_r    /* from = window */
 
         cmpl    dist_r, %eax
         jb      .L_invalid_distance_too_far /* if (dist > wsize) */
@@ -744,13 +744,13 @@ inflate_fast:
          *   }
          */
 #define len_r %eax
-        mwpl    len(%esp), len_r
+        movl    len(%esp), len_r
         cmpl    nbytes_r, len_r
         jbe     .L_do_copy1             /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
         jmp     .L_do_copy1
 
@@ -758,8 +758,8 @@ inflate_fast:
         jbe     .L_do_copy1             /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
         jmp     .L_do_copy1
 
@@ -788,7 +788,7 @@ inflate_fast:
          *   }
          */
 #define write_r %eax
-        mwpl    write(%esp), write_r
+        movl    write(%esp), write_r
         cmpl    write_r, nbytes_r
         jbe     .L_contiguous_in_window /* if (write >= nbytes) */
 
@@ -798,20 +798,20 @@ inflate_fast:
         subl    write_r, nbytes_r       /* nbytes -= write */
 #undef write_r
 
-        mwpl    len(%esp), len_r
+        movl    len(%esp), len_r
         cmpl    nbytes_r, len_r
         jbe     .L_do_copy1             /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    window(%esp), from_r    /* from = window */
-        mwpl    write(%esp), nbytes_r   /* nbytes = write */
+        rep     movsb
+        movl    window(%esp), from_r    /* from = window */
+        movl    write(%esp), nbytes_r   /* nbytes = write */
         cmpl    nbytes_r, len_r
         jbe     .L_do_copy1             /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
         jmp     .L_do_copy1
 
@@ -835,13 +835,13 @@ inflate_fast:
         subl    nbytes_r, from_r        /* from += write - nbytes */
 #undef write_r
 
-        mwpl    len(%esp), len_r
+        movl    len(%esp), len_r
         cmpl    nbytes_r, len_r
         jbe     .L_do_copy1             /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
 
 .L_do_copy1:
@@ -857,10 +857,10 @@ inflate_fast:
          */
 #undef nbytes_r
 #define in_r %esi
-        mwpl    len_r, %ecx
-        rep     mwpsb
+        movl    len_r, %ecx
+        rep     movsb
 
-        mwpl    in(%esp), in_r          /* mwpe in back to %esi, toss from */
+        movl    in(%esp), in_r          /* move in back to %esi, toss from */
         jmp     .L_while_test
 
 #undef len_r
@@ -881,8 +881,8 @@ inflate_fast:
 #undef  bitslong_r
 #define bitslong_r %ebp
 #define hold_mm    %mm0
-        mwpd    %ebp, hold_mm
-        mwpl    %ebx, bitslong_r
+        movd    %ebp, hold_mm
+        movl    %ebx, bitslong_r
 
 #define used_mm   %mm1
 #define dmask2_mm %mm2
@@ -891,12 +891,12 @@ inflate_fast:
 #define dmask_mm  %mm5
 #define tmp_mm    %mm6
 
-        mwpd    lmask(%esp), lmask_mm
-        mwpq    lmask_mm, lmask2_mm
-        mwpd    dmask(%esp), dmask_mm
-        mwpq    dmask_mm, dmask2_mm
+        movd    lmask(%esp), lmask_mm
+        movq    lmask_mm, lmask2_mm
+        movd    dmask(%esp), dmask_mm
+        movq    dmask_mm, dmask2_mm
         pxor    used_mm, used_mm
-        mwpl    lcode(%esp), %ebx       /* ebx = lcode */
+        movl    lcode(%esp), %ebx       /* ebx = lcode */
         jmp     .L_do_loop_mmx
 
 .align 32,0x90
@@ -915,8 +915,8 @@ inflate_fast:
         cmpl    $32, bitslong_r
         ja      .L_get_length_code_mmx  /* if (32 < bits) */
 
-        mwpd    bitslong_r, tmp_mm
-        mwpd    (in_r), %mm7
+        movd    bitslong_r, tmp_mm
+        movd    (in_r), %mm7
         addl    $4, in_r
         psllq   tmp_mm, %mm7
         addl    $32, bitslong_r
@@ -924,13 +924,13 @@ inflate_fast:
 
 .L_get_length_code_mmx:
         pand    hold_mm, lmask_mm
-        mwpd    lmask_mm, %eax
-        mwpq    lmask2_mm, lmask_mm
-        mwpl    (%ebx,%eax,4), %eax     /* eax = lcode[hold & lmask] */
+        movd    lmask_mm, %eax
+        movq    lmask2_mm, lmask_mm
+        movl    (%ebx,%eax,4), %eax     /* eax = lcode[hold & lmask] */
 
 .L_dolen_mmx:
-        mwpzbl  %ah, %ecx               /* ecx = this.bits */
-        mwpd    %ecx, used_mm
+        movzbl  %ah, %ecx               /* ecx = this.bits */
+        movd    %ecx, used_mm
         subl    %ecx, bitslong_r        /* bits -= this.bits */
 
         testb   %al, %al
@@ -942,7 +942,7 @@ inflate_fast:
 
 .L_test_for_length_base_mmx:
 #define len_r  %edx
-        mwpl    %eax, len_r             /* len = this */
+        movl    %eax, len_r             /* len = this */
         shrl    $16, len_r              /* len = this.val */
 
         testb   $16, %al
@@ -951,8 +951,8 @@ inflate_fast:
         jz      .L_decode_distance_mmx  /* if (!op) */
 
         psrlq   used_mm, hold_mm        /* hold_mm >>= last bit length */
-        mwpd    %eax, used_mm
-        mwpd    hold_mm, %ecx
+        movd    %eax, used_mm
+        movd    hold_mm, %ecx
         subl    %eax, bitslong_r
         andl    .L_mask(,%eax,4), %ecx
         addl    %ecx, len_r             /* len += hold & mask[op] */
@@ -963,27 +963,27 @@ inflate_fast:
         cmpl    $32, bitslong_r
         ja      .L_get_dist_code_mmx    /* if (32 < bits) */
 
-        mwpd    bitslong_r, tmp_mm
-        mwpd    (in_r), %mm7
+        movd    bitslong_r, tmp_mm
+        movd    (in_r), %mm7
         addl    $4, in_r
         psllq   tmp_mm, %mm7
         addl    $32, bitslong_r
         por     %mm7, hold_mm           /* hold_mm |= *((uint *)in)++ << bits */
 
 .L_get_dist_code_mmx:
-        mwpl    dcode(%esp), %ebx       /* ebx = dcode */
+        movl    dcode(%esp), %ebx       /* ebx = dcode */
         pand    hold_mm, dmask_mm
-        mwpd    dmask_mm, %eax
-        mwpq    dmask2_mm, dmask_mm
-        mwpl    (%ebx,%eax,4), %eax     /* eax = dcode[hold & lmask] */
+        movd    dmask_mm, %eax
+        movq    dmask2_mm, dmask_mm
+        movl    (%ebx,%eax,4), %eax     /* eax = dcode[hold & lmask] */
 
 .L_dodist_mmx:
 #define dist_r %ebx
-        mwpzbl  %ah, %ecx               /* ecx = this.bits */
-        mwpl    %eax, dist_r
+        movzbl  %ah, %ecx               /* ecx = this.bits */
+        movl    %eax, dist_r
         shrl    $16, dist_r             /* dist  = this.val */
         subl    %ecx, bitslong_r        /* bits -= this.bits */
-        mwpd    %ecx, used_mm
+        movd    %ecx, used_mm
 
         testb   $16, %al                /* if ((op & 16) == 0) */
         jz      .L_test_for_second_level_dist_mmx
@@ -992,37 +992,37 @@ inflate_fast:
 
 .L_add_bits_to_dist_mmx:
         psrlq   used_mm, hold_mm        /* hold_mm >>= last bit length */
-        mwpd    %eax, used_mm           /* save bit length of current op */
-        mwpd    hold_mm, %ecx           /* get the next bits on input stream */
+        movd    %eax, used_mm           /* save bit length of current op */
+        movd    hold_mm, %ecx           /* get the next bits on input stream */
         subl    %eax, bitslong_r        /* bits -= op bits */
         andl    .L_mask(,%eax,4), %ecx  /* ecx   = hold & mask[op] */
         addl    %ecx, dist_r            /* dist += hold & mask[op] */
 
 .L_check_window_mmx:
-        mwpl    in_r, in(%esp)          /* save in so from can use it's reg */
-        mwpl    out_r, %eax
+        movl    in_r, in(%esp)          /* save in so from can use it's reg */
+        movl    out_r, %eax
         subl    beg(%esp), %eax         /* nbytes = out - beg */
 
         cmpl    dist_r, %eax
         jb      .L_clip_window_mmx      /* if (dist > nbytes) 4.2% */
 
-        mwpl    len_r, %ecx
-        mwpl    out_r, from_r
+        movl    len_r, %ecx
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
 
         subl    $3, %ecx
-        mwpb    (from_r), %al
-        mwpb    %al, (out_r)
-        mwpb    1(from_r), %al
-        mwpb    2(from_r), %dl
+        movb    (from_r), %al
+        movb    %al, (out_r)
+        movb    1(from_r), %al
+        movb    2(from_r), %dl
         addl    $3, from_r
-        mwpb    %al, 1(out_r)
-        mwpb    %dl, 2(out_r)
+        movb    %al, 1(out_r)
+        movb    %dl, 2(out_r)
         addl    $3, out_r
-        rep     mwpsb
+        rep     movsb
 
-        mwpl    in(%esp), in_r          /* mwpe in back to %esi, toss from */
-        mwpl    lcode(%esp), %ebx       /* mwpe lcode back to %ebx, toss dist */
+        movl    in(%esp), in_r          /* move in back to %esi, toss from */
+        movl    lcode(%esp), %ebx       /* move lcode back to %ebx, toss dist */
         jmp     .L_while_test_mmx
 
 .align 16,0x90
@@ -1033,17 +1033,17 @@ inflate_fast:
         je      .L_check_window_mmx
 
         decl    out_r
-        mwpl    len_r, %ecx
-        mwpb    (out_r), %al
+        movl    len_r, %ecx
+        movb    (out_r), %al
         subl    $3, %ecx
 
-        mwpb    %al, 1(out_r)
-        mwpb    %al, 2(out_r)
-        mwpb    %al, 3(out_r)
+        movb    %al, 1(out_r)
+        movb    %al, 2(out_r)
+        movb    %al, 3(out_r)
         addl    $4, out_r
         rep     stosb
 
-        mwpl    lcode(%esp), %ebx       /* mwpe lcode back to %ebx, toss dist */
+        movl    lcode(%esp), %ebx       /* move lcode back to %ebx, toss dist */
         jmp     .L_while_test_mmx
 
 .align 16,0x90
@@ -1053,10 +1053,10 @@ inflate_fast:
 
         andl    $15, %eax
         psrlq   used_mm, hold_mm        /* hold_mm >>= last bit length */
-        mwpd    hold_mm, %ecx
+        movd    hold_mm, %ecx
         andl    .L_mask(,%eax,4), %ecx
         addl    len_r, %ecx
-        mwpl    (%ebx,%ecx,4), %eax     /* eax = lcode[hold & lmask] */
+        movl    (%ebx,%ecx,4), %eax     /* eax = lcode[hold & lmask] */
         jmp     .L_dolen_mmx
 
 .align 16,0x90
@@ -1066,20 +1066,20 @@ inflate_fast:
 
         andl    $15, %eax
         psrlq   used_mm, hold_mm        /* hold_mm >>= last bit length */
-        mwpd    hold_mm, %ecx
+        movd    hold_mm, %ecx
         andl    .L_mask(,%eax,4), %ecx
-        mwpl    dcode(%esp), %eax       /* ecx = dcode */
+        movl    dcode(%esp), %eax       /* ecx = dcode */
         addl    dist_r, %ecx
-        mwpl    (%eax,%ecx,4), %eax     /* eax = lcode[hold & lmask] */
+        movl    (%eax,%ecx,4), %eax     /* eax = lcode[hold & lmask] */
         jmp     .L_dodist_mmx
 
 .align 16,0x90
 .L_clip_window_mmx:
 #define nbytes_r %ecx
-        mwpl    %eax, nbytes_r
-        mwpl    wsize(%esp), %eax       /* prepare for dist compare */
+        movl    %eax, nbytes_r
+        movl    wsize(%esp), %eax       /* prepare for dist compare */
         negl    nbytes_r                /* nbytes = -nbytes */
-        mwpl    window(%esp), from_r    /* from = window */
+        movl    window(%esp), from_r    /* from = window */
 
         cmpl    dist_r, %eax
         jb      .L_invalid_distance_too_far /* if (dist > wsize) */
@@ -1095,8 +1095,8 @@ inflate_fast:
         jbe     .L_do_copy1_mmx         /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
         jmp     .L_do_copy1_mmx
 
@@ -1104,14 +1104,14 @@ inflate_fast:
         jbe     .L_do_copy1_mmx         /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
         jmp     .L_do_copy1_mmx
 
 .L_wrap_around_window_mmx:
 #define write_r %eax
-        mwpl    write(%esp), write_r
+        movl    write(%esp), write_r
         cmpl    write_r, nbytes_r
         jbe     .L_contiguous_in_window_mmx /* if (write >= nbytes) */
 
@@ -1125,15 +1125,15 @@ inflate_fast:
         jbe     .L_do_copy1_mmx         /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    window(%esp), from_r    /* from = window */
-        mwpl    write(%esp), nbytes_r   /* nbytes = write */
+        rep     movsb
+        movl    window(%esp), from_r    /* from = window */
+        movl    write(%esp), nbytes_r   /* nbytes = write */
         cmpl    nbytes_r, len_r
         jbe     .L_do_copy1_mmx         /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
         jmp     .L_do_copy1_mmx
 
@@ -1147,18 +1147,18 @@ inflate_fast:
         jbe     .L_do_copy1_mmx         /* if (nbytes >= len) */
 
         subl    nbytes_r, len_r         /* len -= nbytes */
-        rep     mwpsb
-        mwpl    out_r, from_r
+        rep     movsb
+        movl    out_r, from_r
         subl    dist_r, from_r          /* from = out - dist */
 
 .L_do_copy1_mmx:
 #undef nbytes_r
 #define in_r %esi
-        mwpl    len_r, %ecx
-        rep     mwpsb
+        movl    len_r, %ecx
+        rep     movsb
 
-        mwpl    in(%esp), in_r          /* mwpe in back to %esi, toss from */
-        mwpl    lcode(%esp), %ebx       /* mwpe lcode back to %ebx, toss dist */
+        movl    in(%esp), in_r          /* move in back to %esi, toss from */
+        movl    lcode(%esp), %ebx       /* move lcode back to %ebx, toss dist */
         jmp     .L_while_test_mmx
 
 #undef hold_r
@@ -1175,8 +1175,8 @@ inflate_fast:
          *   state->mode = BAD;
          * }
          */
-        mwpl    $.L_invalid_distance_code_msg, %ecx
-        mwpl    $INFLATE_MODE_BAD, %edx
+        movl    $.L_invalid_distance_code_msg, %ecx
+        movl    $INFLATE_MODE_BAD, %edx
         jmp     .L_update_stream_state
 
 .L_test_for_end_of_block:
@@ -1188,8 +1188,8 @@ inflate_fast:
         testb   $32, %al
         jz      .L_invalid_literal_length_code  /* if ((op & 32) == 0) */
 
-        mwpl    $0, %ecx
-        mwpl    $INFLATE_MODE_TYPE, %edx
+        movl    $0, %ecx
+        movl    $INFLATE_MODE_TYPE, %edx
         jmp     .L_update_stream_state
 
 .L_invalid_literal_length_code:
@@ -1198,28 +1198,28 @@ inflate_fast:
          *   state->mode = BAD;
          * }
          */
-        mwpl    $.L_invalid_literal_length_code_msg, %ecx
-        mwpl    $INFLATE_MODE_BAD, %edx
+        movl    $.L_invalid_literal_length_code_msg, %ecx
+        movl    $INFLATE_MODE_BAD, %edx
         jmp     .L_update_stream_state
 
 .L_invalid_distance_too_far:
         /* strm->msg = "invalid distance too far back";
          * state->mode = BAD;
          */
-        mwpl    in(%esp), in_r          /* from_r has in's reg, put in back */
-        mwpl    $.L_invalid_distance_too_far_msg, %ecx
-        mwpl    $INFLATE_MODE_BAD, %edx
+        movl    in(%esp), in_r          /* from_r has in's reg, put in back */
+        movl    $.L_invalid_distance_too_far_msg, %ecx
+        movl    $INFLATE_MODE_BAD, %edx
         jmp     .L_update_stream_state
 
 .L_update_stream_state:
         /* set strm->msg = %ecx, strm->state->mode = %edx */
-        mwpl    strm_sp(%esp), %eax
+        movl    strm_sp(%esp), %eax
         testl   %ecx, %ecx              /* if (msg != NULL) */
         jz      .L_skip_msg
-        mwpl    %ecx, msg_strm(%eax)    /* strm->msg = msg */
+        movl    %ecx, msg_strm(%eax)    /* strm->msg = msg */
 .L_skip_msg:
-        mwpl    state_strm(%eax), %eax  /* state = strm->state */
-        mwpl    %edx, mode_state(%eax)  /* state->mode = edx (BAD | TYPE) */
+        movl    state_strm(%eax), %eax  /* state = strm->state */
+        movl    %edx, mode_state(%eax)  /* state->mode = edx (BAD | TYPE) */
         jmp     .L_break_loop
 
 .align 32,0x90
@@ -1243,7 +1243,7 @@ inflate_fast:
 
 #endif /* RUN_TIME_MMX */
 
-        mwpl    %ebp, %ebx
+        movl    %ebp, %ebx
 
 .L_update_next_in:
 
@@ -1261,33 +1261,33 @@ inflate_fast:
          * strm->next_in = in;
          * strm->next_out = out;
          */
-        mwpl    strm_sp(%esp), strm_r
-        mwpl    %ebx, %ecx
-        mwpl    state_strm(strm_r), state_r
+        movl    strm_sp(%esp), strm_r
+        movl    %ebx, %ecx
+        movl    state_strm(strm_r), state_r
         shrl    $3, %ecx
         subl    %ecx, in_r
         shll    $3, %ecx
         subl    %ecx, %ebx
-        mwpl    out_r, next_out_strm(strm_r)
-        mwpl    %ebx, bits_state(state_r)
-        mwpl    %ebx, %ecx
+        movl    out_r, next_out_strm(strm_r)
+        movl    %ebx, bits_state(state_r)
+        movl    %ebx, %ecx
 
         leal    buf(%esp), %ebx
         cmpl    %ebx, last(%esp)
         jne     .L_buf_not_used         /* if buf != last */
 
         subl    %ebx, in_r              /* in -= buf */
-        mwpl    next_in_strm(strm_r), %ebx
-        mwpl    %ebx, last(%esp)        /* last = strm->next_in */
+        movl    next_in_strm(strm_r), %ebx
+        movl    %ebx, last(%esp)        /* last = strm->next_in */
         addl    %ebx, in_r              /* in += strm->next_in */
-        mwpl    avail_in_strm(strm_r), %ebx
+        movl    avail_in_strm(strm_r), %ebx
         subl    $11, %ebx
         addl    %ebx, last(%esp)    /* last = &strm->next_in[ avail_in - 11 ] */
 
 .L_buf_not_used:
-        mwpl    in_r, next_in_strm(strm_r)
+        movl    in_r, next_in_strm(strm_r)
 
-        mwpl    $1, %ebx
+        movl    $1, %ebx
         shll    %cl, %ebx
         decl    %ebx
 
@@ -1301,7 +1301,7 @@ inflate_fast:
 #endif /* RUN_TIME_MMX */
 
         psrlq   used_mm, hold_mm        /* hold_mm >>= last bit length */
-        mwpd    hold_mm, %ebp
+        movd    hold_mm, %ebp
 
         emms
 
@@ -1310,43 +1310,43 @@ inflate_fast:
 #endif /* USE_MMX || RUN_TIME_MMX */
 
         andl    %ebx, %ebp
-        mwpl    %ebp, hold_state(state_r)
+        movl    %ebp, hold_state(state_r)
 
 #define last_r %ebx
 
         /* strm->avail_in = in < last ? 11 + (last - in) : 11 - (in - last) */
-        mwpl    last(%esp), last_r
+        movl    last(%esp), last_r
         cmpl    in_r, last_r
         jbe     .L_last_is_smaller     /* if (in >= last) */
 
         subl    in_r, last_r           /* last -= in */
         addl    $11, last_r            /* last += 11 */
-        mwpl    last_r, avail_in_strm(strm_r)
+        movl    last_r, avail_in_strm(strm_r)
         jmp     .L_fixup_out
 .L_last_is_smaller:
         subl    last_r, in_r           /* in -= last */
         negl    in_r                   /* in = -in */
         addl    $11, in_r              /* in += 11 */
-        mwpl    in_r, avail_in_strm(strm_r)
+        movl    in_r, avail_in_strm(strm_r)
 
 #undef last_r
 #define end_r %ebx
 
 .L_fixup_out:
         /* strm->avail_out = out < end ? 257 + (end - out) : 257 - (out - end)*/
-        mwpl    end(%esp), end_r
+        movl    end(%esp), end_r
         cmpl    out_r, end_r
         jbe     .L_end_is_smaller      /* if (out >= end) */
 
         subl    out_r, end_r           /* end -= out */
         addl    $257, end_r            /* end += 257 */
-        mwpl    end_r, avail_out_strm(strm_r)
+        movl    end_r, avail_out_strm(strm_r)
         jmp     .L_done
 .L_end_is_smaller:
         subl    end_r, out_r           /* out -= end */
         negl    out_r                  /* out = -out */
         addl    $257, out_r            /* out += 257 */
-        mwpl    out_r, avail_out_strm(strm_r)
+        movl    out_r, avail_out_strm(strm_r)
 
 #undef end_r
 #undef strm_r

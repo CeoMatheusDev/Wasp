@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -26,7 +26,7 @@ namespace WpCore::Rendering
 		PostProcessRenderPass(WpRendering::Core::CompositeRenderer& p_renderer);
 
 	protected:
-		virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride;
+		virtual void Draw(WpRendering::Data::PipelineState p_pso) override;
 
 	private:
 		WpRendering::Data::Material m_blitMaterial;

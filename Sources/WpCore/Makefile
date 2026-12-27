@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -I../../Dependencies/Vulkan-Headers/include -I../../Dependencies/SDL3/include -I../../Dependencies/glslang -I../../premake/glslang/include -I../../Dependencies/ImGui/include -I../../Dependencies/lua/include -I../../Dependencies/sol/include -I../../Dependencies/tinyxml2/include -I../../Dependencies/tracy -I../../Dependencies/PhysX/physx/include -I../../Dependencies/PhysX/physx/source/common/include -I../WpAudio/include -I../WpDebug/include -I../WpMaths/include -I../WpPhysics/include -I../WpRendering/include -I../WpTools/include -I../WpUI/include -I../WpWindowing/include -Iinclude -I../../premake/SDL3/linux
+INCLUDES += -I../../Dependencies/Vulkan-Headers-1.4.372/include -I../../Dependencies/SDL3-3.2.30/include -I../../Dependencies/glslang-16.7.0 -I../../premake/glslang/include -I../../Dependencies/ImGui-1.92.7/include -I../../Dependencies/lua-5.4.7/include -I../../Dependencies/sol-3.5.0/include -I../../Dependencies/tinyxml2-7.0.1/include -I../../Dependencies/tracy-0.11.1 -I../../Dependencies/PhysX-5.9.1/include -I../../Dependencies/PhysX-5.9.1/source/common/include -I../WpAudio/include -I../WpDebug/include -I../WpMaths/include -I../WpPhysics/include -I../WpRendering/include -I../WpTools/include -I../WpUI/include -I../WpWindowing/include -Iinclude -I../../premake/SDL3/linux
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
@@ -146,8 +146,8 @@ GENERATED += $(OBJDIR)/PostProcessStack.o
 GENERATED += $(OBJDIR)/PrefabAsset.o
 GENERATED += $(OBJDIR)/PrefabNode.o
 GENERATED += $(OBJDIR)/PrefabOperations.o
-GENERATED += $(OBJDIR)/PrefabWperride.o
-GENERATED += $(OBJDIR)/PrefabWperrides.o
+GENERATED += $(OBJDIR)/PrefabOverride.o
+GENERATED += $(OBJDIR)/PrefabOverrides.o
 GENERATED += $(OBJDIR)/PrefabPropertyMap.o
 GENERATED += $(OBJDIR)/ReflectionRenderFeature.o
 GENERATED += $(OBJDIR)/ReflectionRenderPass.o
@@ -231,8 +231,8 @@ OBJECTS += $(OBJDIR)/PostProcessStack.o
 OBJECTS += $(OBJDIR)/PrefabAsset.o
 OBJECTS += $(OBJDIR)/PrefabNode.o
 OBJECTS += $(OBJDIR)/PrefabOperations.o
-OBJECTS += $(OBJDIR)/PrefabWperride.o
-OBJECTS += $(OBJDIR)/PrefabWperrides.o
+OBJECTS += $(OBJDIR)/PrefabOverride.o
+OBJECTS += $(OBJDIR)/PrefabOverrides.o
 OBJECTS += $(OBJDIR)/PrefabPropertyMap.o
 OBJECTS += $(OBJDIR)/ReflectionRenderFeature.o
 OBJECTS += $(OBJDIR)/ReflectionRenderPass.o
@@ -267,7 +267,7 @@ $(TARGETDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(TARGETDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR))
+	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR)) 2>nul || if exist $(subst /,\\,$(TARGETDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 $(OBJDIR):
@@ -275,7 +275,7 @@ $(OBJDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(OBJDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(OBJDIR))
+	$(SILENT) mkdir $(subst /,\\,$(OBJDIR)) 2>nul || if exist $(subst /,\\,$(OBJDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 clean:
@@ -286,7 +286,7 @@ ifeq (posix,$(SHELLTYPE))
 	$(SILENT) rm -rf $(OBJDIR)
 else
 	$(SILENT) if exist $(subst /,\\,$(TARGET)) del $(subst /,\\,$(TARGET))
-	$(SILENT) if exist $(subst /,\\,$(GENERATED)) del /s /q $(subst /,\\,$(GENERATED))
+	$(SILENT) $(foreach f,$(subst /,\\,$(GENERATED)),if exist $(f) del /s /q $(f) >nul &)
 	$(SILENT) if exist $(subst /,\\,$(OBJDIR)) rmdir /s /q $(subst /,\\,$(OBJDIR))
 endif
 
@@ -426,7 +426,7 @@ $(OBJDIR)/CTransform.o: src/WpCore/ECS/Components/CTransform.cpp
 $(OBJDIR)/PhysicsWrapper.o: src/WpCore/ECS/PhysicsWrapper.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/PrefabWperride.o: src/WpCore/ECS/PrefabWperride.cpp
+$(OBJDIR)/PrefabOverride.o: src/WpCore/ECS/PrefabOverride.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/ServiceLocator.o: src/WpCore/Global/ServiceLocator.cpp
@@ -522,7 +522,7 @@ $(OBJDIR)/PrefabAsset.o: src/WpCore/SceneSystem/Prefab/PrefabAsset.cpp
 $(OBJDIR)/PrefabNode.o: src/WpCore/SceneSystem/Prefab/PrefabNode.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/PrefabWperrides.o: src/WpCore/SceneSystem/Prefab/PrefabWperrides.cpp
+$(OBJDIR)/PrefabOverrides.o: src/WpCore/SceneSystem/Prefab/PrefabOverrides.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/PrefabPropertyMap.o: src/WpCore/SceneSystem/Prefab/PrefabPropertyMap.cpp

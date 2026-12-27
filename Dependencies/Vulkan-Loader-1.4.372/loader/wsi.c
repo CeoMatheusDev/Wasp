@@ -12,7 +12,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Ian Elliott <ian@lunarg.com>
@@ -437,7 +437,7 @@ VkResult allocate_icd_surface_struct(struct loader_instance* instance, size_t ba
 out:
     if (res != VK_SUCCESS) {
         loader_instance_heap_free(instance, icd_surface);
-        // Give back the slot reserved abwpe, the caller has no surface to release it through
+        // Give back the slot reserved above, the caller has no surface to release it through
         loader_release_object_from_list(&instance->surfaces_list, next_index);
         // cleanup of icd_term->surface_list is done during instance destruction
     }

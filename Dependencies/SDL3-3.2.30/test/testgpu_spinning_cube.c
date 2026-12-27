@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -128,12 +128,12 @@ rotate_matrix(float angle, float x, float y, float z, float *r)
  * Simulates gluPerspectiveMatrix
  */
 static void
-perspective_matrix(float fwpy, float aspect, float znear, float zfar, float *r)
+perspective_matrix(float fovy, float aspect, float znear, float zfar, float *r)
 {
     int i;
     float f;
 
-    f = 1.0f/SDL_tanf((fwpy / 180.0f) * SDL_PI_F  * 0.5f);
+    f = 1.0f/SDL_tanf((fovy / 180.0f) * SDL_PI_F  * 0.5f);
 
     for (i = 0; i < 16; i++) {
         r[i] = 0.0;

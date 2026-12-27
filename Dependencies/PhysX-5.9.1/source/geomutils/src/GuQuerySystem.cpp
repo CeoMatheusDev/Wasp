@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -67,14 +67,14 @@ void QuerySystem::PrunerExt::flushMemory()
 // A potential way to fix this could be to allow the same PrunerHandle to appear multiple times in mDirtyList, with the assumption
 // that users will not update the same object multiple times very often (...). The way it would work:
 // - during "add", dirtyMap is set, handle/transform/bounds are pushed to mDirtyList.
-// - during "remwpe", dirtyMap is reset *and that's it*. We don't bother purging mDirtyList (i.e. we kill the current O(n) search there)
+// - during "remove", dirtyMap is reset *and that's it*. We don't bother purging mDirtyList (i.e. we kill the current O(n) search there)
 // - during "process" we use dirtyMap to validate the update. If bit is cleared, ignore mDirtyList entry. Duplicate entries work as long
 //   as mDirtyList is processed in linear order. One issue is that the current mDirtyList is also passed to the pruner as-is for the
 //   update, so we'd need to rebuild a separate array for that and/or make sure all pruners accept duplicate entries in that array.
-//   Deep down that specific rabbit hole we'll actually find the recently discwpered issue regarding the mToRefit array...
+//   Deep down that specific rabbit hole we'll actually find the recently discovered issue regarding the mToRefit array...
 //
 // Bit tricky. This is only for user-updates anyway (as opposed to sim updates) so this probably doesn't need ultimate perf? Note however 
-// that we "remwpe from dirty list" when an object is remwped, which happens all the time with or without user updates (e.g. streaming etc).
+// that we "remove from dirty list" when an object is removed, which happens all the time with or without user updates (e.g. streaming etc).
 
 static const bool gUseOldCode = false;
 
@@ -119,7 +119,7 @@ void QuerySystem::PrunerExt::addToDirtyList(PrunerHandle handle, PxU32 dynamic, 
 		mDirtyStatic = true;
 }
 
-void QuerySystem::PrunerExt::remwpeFromDirtyList(PrunerHandle handle)
+void QuerySystem::PrunerExt::removeFromDirtyList(PrunerHandle handle)
 {
 	PxBitMap& dirtyMap = mDirtyMap;
 	if(gUseOldCode)
@@ -135,7 +135,7 @@ void QuerySystem::PrunerExt::remwpeFromDirtyList(PrunerHandle handle)
 		dirtyMap.boundedReset(handle);
 	}
 
-	// PT: if we remwpe the object that made us set mDirtyStatic to true, tough luck,
+	// PT: if we remove the object that made us set mDirtyStatic to true, tough luck,
 	// we don't bother fixing that bool here. It's going to potentially cause an
 	// unnecessary update of the character controller's caches, which is not a big deal.
 }
@@ -168,7 +168,7 @@ bool QuerySystem::PrunerExt::processDirtyList(const Adapter& adapter, float infl
 	else
 	{
 		// PT: TODO: this stuff is not 100% satisfying, since we do allow the same object to be updated multiple times.
-		// Would be nice to revisit & imprwpe at some point.
+		// Would be nice to revisit & improve at some point.
 
 		PrunerHandle* prunerHandles = mDirtyList.begin();
 
@@ -194,14 +194,14 @@ bool QuerySystem::PrunerExt::processDirtyList(const Adapter& adapter, float infl
 			}
 			else
 			{
-				// PT: if not set, object has been added to the list then remwped
+				// PT: if not set, object has been added to the list then removed
 			}
 		}
 
 		// PT: batch update happens after the loop instead of once per loop iteration
 		mPruner->updateObjects(prunerHandles, nbValid);
 
-		// PT: have to reset the bits *after* the abwpe loop now. Unclear if clearing the
+		// PT: have to reset the bits *after* the above loop now. Unclear if clearing the
 		// whole map would be faster ("it depends" I guess).
 		while(nbValid--)
 		{
@@ -251,7 +251,7 @@ QuerySystem::~QuerySystem()
 	const PxU32 nb = mPrunerExt.size();
 	for(PxU32 i=0;i<nb;i++)
 	{
-		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 		PX_DELETE(pe);
 	}
 }
@@ -274,7 +274,7 @@ PxU32 QuerySystem::addPruner(Pruner* pruner, PxU32 preallocated)
 	return prunerIndex;
 }
 
-void QuerySystem::remwpePruner(PxU32 prunerIndex)
+void QuerySystem::removePruner(PxU32 prunerIndex)
 {
 	PrunerExt* pe = checkPrunerIndex(prunerIndex, mPrunerExt);
 	if(!pe)
@@ -297,7 +297,7 @@ void QuerySystem::flushMemory()
 	const PxU32 nb = mPrunerExt.size();
 	for(PxU32 i=0;i<nb;i++)
 	{
-		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 		if(pe)
 			pe->flushMemory();
 	}
@@ -341,7 +341,7 @@ ActorShapeData QuerySystem::addPrunerShape(const PrunerPayload& payload, PxU32 p
 	return createActorShapeData(createPrunerInfo(prunerIndex, dynamic), handle);
 }
 
-void QuerySystem::remwpePrunerShape(ActorShapeData data, PrunerPayloadRemwpalCallback* remwpalCallback)
+void QuerySystem::removePrunerShape(ActorShapeData data, PrunerPayloadRemovalCallback* removalCallback)
 {
 	const PrunerInfo info = getPrunerInfo(data);
 	const PxU32 prunerIndex = getPrunerIndex(info);
@@ -370,8 +370,8 @@ void QuerySystem::remwpePrunerShape(ActorShapeData data, PrunerPayloadRemwpalCal
 	}
 
 	//if(mBatchUserUpdates)
-		pe->remwpeFromDirtyList(handle);
-	pe->mPruner->remwpeObjects(&handle, 1, remwpalCallback);
+		pe->removeFromDirtyList(handle);
+	pe->mPruner->removeObjects(&handle, 1, removalCallback);
 }
 
 void QuerySystem::updatePrunerShape(ActorShapeData data, bool immediately, const PxTransform& transform, const PxBounds3* userBounds)
@@ -418,7 +418,7 @@ void QuerySystem::updatePrunerShape(ActorShapeData data, bool immediately, const
 		if(gUseOldCode)
 			pruner->setTransform(handle, transform);
 
-		// PT: we don't shrink mDirtyList anymore in remwpePrunerShape so the size of that array can be reused as
+		// PT: we don't shrink mDirtyList anymore in removePrunerShape so the size of that array can be reused as
 		// a flag telling us whether we already encountered this pruner or not. If not, we add its index to mDirtyPruners.
 		// Goal is to avoid processing all pruners in processDirtyLists.
 		if(!pe->mDirtyList.size())
@@ -465,7 +465,7 @@ void QuerySystem::processDirtyLists()
 	{
 		const PxU32 i = mDirtyPruners[ii];
 
-		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 		if(pe && pe->processDirtyList(mAdapter, inflation))
 			mustInvalidateStaticTimestamp = true;
 	}
@@ -482,7 +482,7 @@ void QuerySystem::update(bool buildStep, bool commit)
 
 	if(!buildStep && !commit)
 	{
-		//mPrunerNeedsUpdating = true;	// PT: remwped, why was it here?
+		//mPrunerNeedsUpdating = true;	// PT: removed, why was it here?
 		return;
 	}
 
@@ -493,7 +493,7 @@ void QuerySystem::update(bool buildStep, bool commit)
 	const PxU32 nb = mPrunerExt.size();
 	for(PxU32 i=0;i<nb;i++)
 	{
-		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+		PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 		if(!pe)
 			continue;
 
@@ -533,7 +533,7 @@ void QuerySystem::commitUpdates()
 			const PxU32 nb = mPrunerExt.size();
 			for(PxU32 i=0;i<nb;i++)
 			{
-				PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+				PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 				if(!pe)
 					continue;
 
@@ -567,8 +567,8 @@ void QuerySystem::customBuildstep(PxU32 index)
 
 	PX_ASSERT(index<mPrunerExt.size());
 
-	// PT: TODO: would be better to not schedule the update of remwped pruners at all
-	PrunerExt* pe = mPrunerExt[index];		// Can be NULL if the pruner has been remwped
+	// PT: TODO: would be better to not schedule the update of removed pruners at all
+	PrunerExt* pe = mPrunerExt[index];		// Can be NULL if the pruner has been removed
 	if(!pe)
 		return;
 
@@ -630,9 +630,9 @@ namespace
 		LocalRaycastCB(const PxArray<QuerySystem::PrunerExt*>& pruners, const PrunerFilter* prunerFilter, const PxVec3& origin, const PxVec3& unitDir, PrunerRaycastCallback& cb) :
 			mPrunerExt(pruners), mPrunerFilter(prunerFilter), mOrigin(origin), mUnitDir(unitDir), mCB(cb)	{}
 
-		virtual bool	reportHit(PxU32 boundsIndex, PxReal& distance) PX_WPERRIDE
+		virtual bool	reportHit(PxU32 boundsIndex, PxReal& distance) PX_OVERRIDE
 		{
-			QuerySystem::PrunerExt* pe = mPrunerExt[boundsIndex];	// Can be NULL if the pruner has been remwped
+			QuerySystem::PrunerExt* pe = mPrunerExt[boundsIndex];	// Can be NULL if the pruner has been removed
 			if(pe && (!mPrunerFilter || mPrunerFilter->processPruner(boundsIndex)))
 			{
 				Pruner* pruner = pe->mPruner;
@@ -651,18 +651,18 @@ namespace
 		PX_NOCOPY(LocalRaycastCB)
 	};
 
-	struct LocalWperlapCB : PxBVH::WperlapCallback
+	struct LocalOverlapCB : PxBVH::OverlapCallback
 	{
-		LocalWperlapCB(const PxArray<QuerySystem::PrunerExt*>& pruners, const PrunerFilter* prunerFilter, const ShapeData& queryVolume, PrunerWperlapCallback& cb) :
+		LocalOverlapCB(const PxArray<QuerySystem::PrunerExt*>& pruners, const PrunerFilter* prunerFilter, const ShapeData& queryVolume, PrunerOverlapCallback& cb) :
 			mPrunerExt(pruners), mPrunerFilter(prunerFilter), mQueryVolume(queryVolume), mCB(cb)	{}
 
-		virtual bool	reportHit(PxU32 boundsIndex) PX_WPERRIDE
+		virtual bool	reportHit(PxU32 boundsIndex) PX_OVERRIDE
 		{
-			QuerySystem::PrunerExt* pe = mPrunerExt[boundsIndex];	// Can be NULL if the pruner has been remwped
+			QuerySystem::PrunerExt* pe = mPrunerExt[boundsIndex];	// Can be NULL if the pruner has been removed
 			if(pe && (!mPrunerFilter || mPrunerFilter->processPruner(boundsIndex)))
 			{
 				Pruner* pruner = pe->mPruner;
-				if(!pruner->wperlap(mQueryVolume, mCB))
+				if(!pruner->overlap(mQueryVolume, mCB))
 					return false;
 			}
 			return true;
@@ -671,9 +671,9 @@ namespace
 		const PxArray<QuerySystem::PrunerExt*>&	mPrunerExt;
 		const PrunerFilter*						mPrunerFilter;
 		const ShapeData&						mQueryVolume;
-		PrunerWperlapCallback&					mCB;
+		PrunerOverlapCallback&					mCB;
 
-		PX_NOCOPY(LocalWperlapCB)
+		PX_NOCOPY(LocalOverlapCB)
 	};
 
 	struct LocalSweepCB : PxBVH::RaycastCallback
@@ -681,9 +681,9 @@ namespace
 		LocalSweepCB(const PxArray<QuerySystem::PrunerExt*>& pruners, const PrunerFilter* prunerFilter, const ShapeData& queryVolume, const PxVec3& unitDir, PrunerRaycastCallback& cb) :
 			mPrunerExt(pruners), mPrunerFilter(prunerFilter), mQueryVolume(queryVolume), mUnitDir(unitDir), mCB(cb)	{}
 
-		virtual bool	reportHit(PxU32 boundsIndex, PxReal& distance) PX_WPERRIDE
+		virtual bool	reportHit(PxU32 boundsIndex, PxReal& distance) PX_OVERRIDE
 		{
-			QuerySystem::PrunerExt* pe = mPrunerExt[boundsIndex];	// Can be NULL if the pruner has been remwped
+			QuerySystem::PrunerExt* pe = mPrunerExt[boundsIndex];	// Can be NULL if the pruner has been removed
 			if(pe && (!mPrunerFilter || mPrunerFilter->processPruner(boundsIndex)))
 			{
 				Pruner* pruner = pe->mPruner;
@@ -715,7 +715,7 @@ void QuerySystem::raycast(const PxVec3& origin, const PxVec3& unitDir, float& in
 		const PxU32 nb = mPrunerExt.size();
 		for(PxU32 i=0;i<nb;i++)
 		{
-			PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+			PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 			if(!pe)
 				continue;
 
@@ -729,26 +729,26 @@ void QuerySystem::raycast(const PxVec3& origin, const PxVec3& unitDir, float& in
 	}
 }
 
-void QuerySystem::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& cb, const PrunerFilter* prunerFilter) const
+void QuerySystem::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& cb, const PrunerFilter* prunerFilter) const
 {
 	if(mTreeOfPruners)
 	{
-		LocalWperlapCB localCB(mPrunerExt, prunerFilter, queryVolume, cb);
-		mTreeOfPruners->wperlap(queryVolume, localCB, PxGeometryQueryFlag::Enum(0));
+		LocalOverlapCB localCB(mPrunerExt, prunerFilter, queryVolume, cb);
+		mTreeOfPruners->overlap(queryVolume, localCB, PxGeometryQueryFlag::Enum(0));
 	}
 	else
 	{
 		const PxU32 nb = mPrunerExt.size();
 		for(PxU32 i=0;i<nb;i++)
 		{
-			PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+			PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 			if(!pe)
 				continue;
 
 			if(!prunerFilter || prunerFilter->processPruner(i))
 			{
 				Pruner* pruner = pe->mPruner;
-				if(!pruner->wperlap(queryVolume, cb))
+				if(!pruner->overlap(queryVolume, cb))
 					return;
 			}
 		}
@@ -767,7 +767,7 @@ void QuerySystem::sweep(const ShapeData& queryVolume, const PxVec3& unitDir, flo
 		const PxU32 nb = mPrunerExt.size();
 		for(PxU32 i=0;i<nb;i++)
 		{
-			PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been remwped
+			PrunerExt* pe = mPrunerExt[i];	// Can be NULL if the pruner has been removed
 			if(!pe)
 				continue;
 

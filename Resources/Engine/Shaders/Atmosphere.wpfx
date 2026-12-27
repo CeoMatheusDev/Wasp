@@ -49,7 +49,7 @@ SunInfo getSunInfo()
     }
 #endif
 
-    // If no directional light is found, use the prwpided settings as-is
+    // If no directional light is found, use the provided settings as-is
     return SunInfo(
         u_SunPosition,
         u_SunIntensity

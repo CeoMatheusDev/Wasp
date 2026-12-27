@@ -24,7 +24,7 @@ public class SDLEntryTestActivity extends Activity {
     public String MODIFY_ARGUMENTS = "@ANDROID_MANIFEST_PACKAGE@.MODIFY_ARGUMENTS";
     boolean isModifyingArguments;
 
-    @Wperride
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.v("SDL", "SDLEntryTestActivity onCreate");
         super.onCreate(savedInstanceState);
@@ -64,37 +64,37 @@ public class SDLEntryTestActivity extends Activity {
         return new_text.split("\n", 0);
     }
 
-    @Wperride
+    @Override
     protected void onStart() {
         Log.v("SDL", "SDLEntryTestActivity onStart");
         super.onStart();
     }
 
-    @Wperride
+    @Override
     protected void onResume() {
         Log.v("SDL", "SDLEntryTestActivity onResume");
         super.onResume();
     }
 
-    @Wperride
+    @Override
     protected void onPause() {
         Log.v("SDL", "SDLEntryTestActivity onPause");
         super.onPause();
     }
 
-    @Wperride
+    @Override
     protected void onStop() {
         Log.v("SDL", "SDLEntryTestActivity onStop");
         super.onStop();
     }
 
-    @Wperride
+    @Override
     protected void onDestroy() {
         Log.v("SDL", "SDLEntryTestActivity onDestroy");
         super.onDestroy();
     }
 
-    @Wperride
+    @Override
     protected void onRestoreInstanceState(Bundle savedInstanceState) {
         Log.v("SDL", "SDLEntryTestActivity onRestoreInstanceState");
         super.onRestoreInstanceState(savedInstanceState);
@@ -102,7 +102,7 @@ public class SDLEntryTestActivity extends Activity {
         editText.setText(savedInstanceState.getCharSequence("args", ""), TextView.BufferType.EDITABLE);
     }
 
-    @Wperride
+    @Override
     protected void onSaveInstanceState(Bundle outState) {
         Log.v("SDL", "SDLEntryTestActivity onSaveInstanceState");
         EditText editText = (EditText)findViewById(R.id.arguments_edit);

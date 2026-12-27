@@ -40,28 +40,28 @@ struct RenderWriter : public RenderSerializer
 			write(val.begin(), amount);
 	}
 
-	virtual void streamify(uint64_t& val) PX_WPERRIDE
+	virtual void streamify(uint64_t& val) PX_OVERRIDE
 	{
 		write(val);
 	}
-	virtual void streamify(uint32_t& val) PX_WPERRIDE
+	virtual void streamify(uint32_t& val) PX_OVERRIDE
 	{
 		write(val);
 	}
-	virtual void streamify(float& val) PX_WPERRIDE
+	virtual void streamify(float& val) PX_OVERRIDE
 	{
 		write(val);
 	}
-	virtual void streamify(uint8_t& val) PX_WPERRIDE
+	virtual void streamify(uint8_t& val) PX_OVERRIDE
 	{
 		write(val);
 	}
-	virtual void streamify(DataRef<uint8_t>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<uint8_t>& val) PX_OVERRIDE
 	{
 		writeRef(val);
 	}
 
-	virtual void streamify(PxDebugText& val) PX_WPERRIDE
+	virtual void streamify(PxDebugText& val) PX_OVERRIDE
 	{
 		write(val.color);
 		write(val.position);
@@ -73,24 +73,24 @@ struct RenderWriter : public RenderSerializer
 			write(val.string, amount);
 	}
 
-	virtual void streamify(DataRef<PxDebugPoint>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugPoint>& val) PX_OVERRIDE
 	{
 		writeRef(val);
 	}
-	virtual void streamify(DataRef<PxDebugLine>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugLine>& val) PX_OVERRIDE
 	{
 		writeRef(val);
 	}
-	virtual void streamify(DataRef<PxDebugTriangle>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugTriangle>& val) PX_OVERRIDE
 	{
 		writeRef(val);
 	}
 
-	virtual uint32_t hasData() PX_WPERRIDE
+	virtual uint32_t hasData() PX_OVERRIDE
 	{
 		return false;
 	}
-	virtual bool isGood() PX_WPERRIDE
+	virtual bool isGood() PX_OVERRIDE
 	{
 		return true;
 	}
@@ -112,7 +112,7 @@ struct UserRenderer : public PvdUserRenderer
 	virtual ~UserRenderer()
 	{
 	}
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		PVD_DELETE(this);
 	}
@@ -129,67 +129,67 @@ struct UserRenderer : public PvdUserRenderer
 		if(mBuffer.size() >= mBufferCapacity)
 			flushRenderEvents();
 	}
-	virtual void setInstanceId(const void* iid) PX_WPERRIDE
+	virtual void setInstanceId(const void* iid) PX_OVERRIDE
 	{
 		handleEvent(SetInstanceIdRenderEvent(PVD_POINTER_TO_U64(iid)));
 	}
 	// Draw these points associated with this instance
-	virtual void drawPoints(const PxDebugPoint* points, uint32_t count) PX_WPERRIDE
+	virtual void drawPoints(const PxDebugPoint* points, uint32_t count) PX_OVERRIDE
 	{
 		handleEvent(PointsRenderEvent(points, count));
 	}
 	// Draw these lines associated with this instance
-	virtual void drawLines(const PxDebugLine* lines, uint32_t count) PX_WPERRIDE
+	virtual void drawLines(const PxDebugLine* lines, uint32_t count) PX_OVERRIDE
 	{
 		handleEvent(LinesRenderEvent(lines, count));
 	}
 	// Draw these triangles associated with this instance
-	virtual void drawTriangles(const PxDebugTriangle* triangles, uint32_t count) PX_WPERRIDE
+	virtual void drawTriangles(const PxDebugTriangle* triangles, uint32_t count) PX_OVERRIDE
 	{
 		handleEvent(TrianglesRenderEvent(triangles, count));
 	}
 
-	virtual void drawText(const PxDebugText& text) PX_WPERRIDE
+	virtual void drawText(const PxDebugText& text) PX_OVERRIDE
 	{
 		handleEvent(TextRenderEvent(text));
 	}
 
 	virtual void drawRenderbuffer(const PxDebugPoint* pointData, uint32_t pointCount, const PxDebugLine* lineData,
-	                              uint32_t lineCount, const PxDebugTriangle* triangleData, uint32_t triangleCount) PX_WPERRIDE
+	                              uint32_t lineCount, const PxDebugTriangle* triangleData, uint32_t triangleCount) PX_OVERRIDE
 	{
 		handleEvent(DebugRenderEvent(pointData, pointCount, lineData, lineCount, triangleData, triangleCount));
 	}
 
 	// Constraint visualization routines
-	virtual void visualizeJointFrames(const PxTransform& parent, const PxTransform& child)	PX_WPERRIDE
+	virtual void visualizeJointFrames(const PxTransform& parent, const PxTransform& child)	PX_OVERRIDE
 	{
 		handleEvent(JointFramesRenderEvent(parent, child));
 	}
-	virtual void visualizeLinearLimit(const PxTransform& t0, const PxTransform& t1, float value)	PX_WPERRIDE
+	virtual void visualizeLinearLimit(const PxTransform& t0, const PxTransform& t1, float value)	PX_OVERRIDE
 	{
 		handleEvent(LinearLimitRenderEvent(t0, t1, value, true));
 	}
-	virtual void visualizeAngularLimit(const PxTransform& t0, float lower, float upper)	PX_WPERRIDE
+	virtual void visualizeAngularLimit(const PxTransform& t0, float lower, float upper)	PX_OVERRIDE
 	{
 		handleEvent(AngularLimitRenderEvent(t0, lower, upper, true));
 	}
-	virtual void visualizeLimitCone(const PxTransform& t, float tanQSwingY, float tanQSwingZ)	PX_WPERRIDE
+	virtual void visualizeLimitCone(const PxTransform& t, float tanQSwingY, float tanQSwingZ)	PX_OVERRIDE
 	{
 		handleEvent(LimitConeRenderEvent(t, tanQSwingY, tanQSwingZ, true));
 	}
-	virtual void visualizeDoubleCone(const PxTransform& t, float angle)	PX_WPERRIDE
+	virtual void visualizeDoubleCone(const PxTransform& t, float angle)	PX_OVERRIDE
 	{
 		handleEvent(DoubleConeRenderEvent(t, angle, true));
 	}
 	// Clear the immedate buffer.
-	virtual void flushRenderEvents() PX_WPERRIDE
+	virtual void flushRenderEvents() PX_OVERRIDE
 	{
 		if(mClient)
 			mClient->handleBufferFlush(mBuffer.begin(), mBuffer.size());
 		mBuffer.clear();
 	}
 
-	virtual void setClient(RendererEventClient* client) PX_WPERRIDE
+	virtual void setClient(RendererEventClient* client) PX_OVERRIDE
 	{
 		mClient = client;
 	}
@@ -211,19 +211,19 @@ struct RenderReader : public RenderSerializer
 	{
 		mStream.setup(const_cast<uint8_t*>(data.begin()), const_cast<uint8_t*>(data.end()));
 	}
-	virtual void streamify(uint32_t& val) PX_WPERRIDE
+	virtual void streamify(uint32_t& val) PX_OVERRIDE
 	{
 		mStream >> val;
 	}
-	virtual void streamify(uint64_t& val) PX_WPERRIDE
+	virtual void streamify(uint64_t& val) PX_OVERRIDE
 	{
 		mStream >> val;
 	}
-	virtual void streamify(float& val) PX_WPERRIDE
+	virtual void streamify(float& val) PX_OVERRIDE
 	{
 		mStream >> val;
 	}
-	virtual void streamify(uint8_t& val) PX_WPERRIDE
+	virtual void streamify(uint8_t& val) PX_OVERRIDE
 	{
 		mStream >> val;
 	}
@@ -239,19 +239,19 @@ struct RenderReader : public RenderSerializer
 		val = DataRef<TDataType>(dataPtr, count);
 	}
 
-	virtual void streamify(DataRef<PxDebugPoint>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugPoint>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual void streamify(DataRef<PxDebugLine>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugLine>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual void streamify(DataRef<PxDebugTriangle>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugTriangle>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual void streamify(PxDebugText& val) PX_WPERRIDE
+	virtual void streamify(PxDebugText& val) PX_OVERRIDE
 	{
 		mStream >> val.color;
 		mStream >> val.position;
@@ -264,15 +264,15 @@ struct RenderReader : public RenderSerializer
 		mStream.read(dataPtr, len);
 		val.string = reinterpret_cast<const char*>(dataPtr);
 	}
-	virtual void streamify(DataRef<uint8_t>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<uint8_t>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual bool isGood() PX_WPERRIDE
+	virtual bool isGood() PX_OVERRIDE
 	{
 		return mStream.isGood();
 	}
-	virtual uint32_t hasData() PX_WPERRIDE
+	virtual uint32_t hasData() PX_OVERRIDE
 	{
 		return uint32_t(mStream.size() > 0);
 	}
@@ -300,19 +300,19 @@ struct RenderReader<true> : public RenderSerializer
 		mStream >> val;
 		swapBytes(val);
 	}
-	virtual void streamify(uint64_t& val) PX_WPERRIDE
+	virtual void streamify(uint64_t& val) PX_OVERRIDE
 	{
 		read(val);
 	}
-	virtual void streamify(uint32_t& val) PX_WPERRIDE
+	virtual void streamify(uint32_t& val) PX_OVERRIDE
 	{
 		read(val);
 	}
-	virtual void streamify(float& val) PX_WPERRIDE
+	virtual void streamify(float& val) PX_OVERRIDE
 	{
 		read(val);
 	}
-	virtual void streamify(uint8_t& val) PX_WPERRIDE
+	virtual void streamify(uint8_t& val) PX_OVERRIDE
 	{
 		read(val);
 	}
@@ -330,19 +330,19 @@ struct RenderReader<true> : public RenderSerializer
 		val = DataRef<TDataType>(dataPtr, count);
 	}
 
-	virtual void streamify(DataRef<PxDebugPoint>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugPoint>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual void streamify(DataRef<PxDebugLine>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugLine>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual void streamify(DataRef<PxDebugTriangle>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<PxDebugTriangle>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual void streamify(PxDebugText& val) PX_WPERRIDE
+	virtual void streamify(PxDebugText& val) PX_OVERRIDE
 	{
 		mStream >> val.color;
 		mStream >> val.position;
@@ -355,15 +355,15 @@ struct RenderReader<true> : public RenderSerializer
 		mStream.read(dataPtr, len);
 		val.string = reinterpret_cast<const char*>(dataPtr);
 	}
-	virtual void streamify(DataRef<uint8_t>& val) PX_WPERRIDE
+	virtual void streamify(DataRef<uint8_t>& val) PX_OVERRIDE
 	{
 		readRef(val);
 	}
-	virtual bool isGood() PX_WPERRIDE
+	virtual bool isGood() PX_OVERRIDE
 	{
 		return mStream.isGood();
 	}
-	virtual uint32_t hasData() PX_WPERRIDE
+	virtual uint32_t hasData() PX_OVERRIDE
 	{
 		return uint32_t(mStream.size() > 0);
 	}

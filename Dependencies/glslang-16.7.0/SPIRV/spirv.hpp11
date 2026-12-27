@@ -154,7 +154,7 @@ enum class ExecutionMode : unsigned {
     NonCoherentDepthAttachmentReadEXT = 4170,
     NonCoherentStencilAttachmentReadEXT = 4171,
     SubgroupUniformControlFlowKHR = 4421,
-    PostDepthCwperage = 4446,
+    PostDepthCoverage = 4446,
     DenormPreserve = 4459,
     DenormFlushToZero = 4460,
     SignedZeroInfNanPreserve = 4461,
@@ -567,7 +567,7 @@ enum class Decoration : unsigned {
     ArrayStrideIdEXT = 5124,
     OffsetIdEXT = 5125,
     UTFEncodedKHR = 5145,
-    WperrideCwperageNV = 5248,
+    OverrideCoverageNV = 5248,
     PassthroughNV = 5250,
     ViewportRelativeNV = 5252,
     SecondaryViewportRelativeNV = 5256,
@@ -790,7 +790,7 @@ enum class BuiltIn : unsigned {
     SecondaryViewportMaskNV = 5258,
     PositionPerViewNV = 5261,
     ViewportMaskPerViewNV = 5262,
-    FullyCwperedEXT = 5264,
+    FullyCoveredEXT = 5264,
     TaskCountNV = 5274,
     PrimitiveCountNV = 5275,
     PrimitiveIndicesNV = 5276,
@@ -1180,7 +1180,7 @@ enum class Capability : unsigned {
     VariablePointersStorageBuffer = 4441,
     VariablePointers = 4442,
     AtomicStorageOps = 4445,
-    SampleMaskPostDepthCwperage = 4447,
+    SampleMaskPostDepthCoverage = 4447,
     StorageBuffer8BitAccess = 4448,
     UniformAndStorageBuffer8BitAccess = 4449,
     StoragePushConstant8 = 4450,
@@ -1189,7 +1189,7 @@ enum class Capability : unsigned {
     SignedZeroInfNanPreserve = 4466,
     RoundingModeRTE = 4467,
     RoundingModeRTZ = 4468,
-    RayQueryPrwpisionalKHR = 4471,
+    RayQueryProvisionalKHR = 4471,
     RayQueryKHR = 4472,
     UntypedPointersKHR = 4473,
     RayTraversalPrimitiveCullingKHR = 4478,
@@ -1224,14 +1224,14 @@ enum class Capability : unsigned {
     WeakLinkageAMD = 5181,
     RayTracingMultiLevelAccelerationStructureAMDX = 5191,
     RayQueryMultiLevelAccelerationStructureAMDX = 5192,
-    SampleMaskWperrideCwperageNV = 5249,
+    SampleMaskOverrideCoverageNV = 5249,
     GeometryShaderPassthroughNV = 5251,
     ShaderViewportIndexLayerEXT = 5254,
     ShaderViewportIndexLayerNV = 5254,
     ShaderViewportMaskNV = 5255,
     ShaderStereoViewNV = 5259,
     PerViewAttributesNV = 5260,
-    FragmentFullyCwperedEXT = 5265,
+    FragmentFullyCoveredEXT = 5265,
     MeshShadingNV = 5266,
     ImageFootprintNV = 5282,
     MeshShadingEXT = 5283,
@@ -1278,7 +1278,7 @@ enum class Capability : unsigned {
     PhysicalStorageBufferAddressesEXT = 5347,
     ComputeDerivativeGroupLinearKHR = 5350,
     ComputeDerivativeGroupLinearNV = 5350,
-    RayTracingPrwpisionalKHR = 5353,
+    RayTracingProvisionalKHR = 5353,
     CooperativeMatrixNV = 5357,
     FragmentShaderSampleInterlockEXT = 5363,
     FragmentShaderShadingRateInterlockEXT = 5372,
@@ -1533,7 +1533,7 @@ enum class QuantizationModes : unsigned {
     Max = 0x7fffffff,
 };
 
-enum class WperflowModes : unsigned {
+enum class OverflowModes : unsigned {
     WRAP = 0,
     SAT = 1,
     SAT_ZERO = 2,
@@ -3750,7 +3750,7 @@ inline const char* ExecutionModeToString(ExecutionMode value) {
     case ExecutionMode::NonCoherentDepthAttachmentReadEXT: return "NonCoherentDepthAttachmentReadEXT";
     case ExecutionMode::NonCoherentStencilAttachmentReadEXT: return "NonCoherentStencilAttachmentReadEXT";
     case ExecutionMode::SubgroupUniformControlFlowKHR: return "SubgroupUniformControlFlowKHR";
-    case ExecutionMode::PostDepthCwperage: return "PostDepthCwperage";
+    case ExecutionMode::PostDepthCoverage: return "PostDepthCoverage";
     case ExecutionMode::DenormPreserve: return "DenormPreserve";
     case ExecutionMode::DenormFlushToZero: return "DenormFlushToZero";
     case ExecutionMode::SignedZeroInfNanPreserve: return "SignedZeroInfNanPreserve";
@@ -4096,7 +4096,7 @@ inline const char* DecorationToString(Decoration value) {
     case Decoration::ArrayStrideIdEXT: return "ArrayStrideIdEXT";
     case Decoration::OffsetIdEXT: return "OffsetIdEXT";
     case Decoration::UTFEncodedKHR: return "UTFEncodedKHR";
-    case Decoration::WperrideCwperageNV: return "WperrideCwperageNV";
+    case Decoration::OverrideCoverageNV: return "OverrideCoverageNV";
     case Decoration::PassthroughNV: return "PassthroughNV";
     case Decoration::ViewportRelativeNV: return "ViewportRelativeNV";
     case Decoration::SecondaryViewportRelativeNV: return "SecondaryViewportRelativeNV";
@@ -4268,7 +4268,7 @@ inline const char* BuiltInToString(BuiltIn value) {
     case BuiltIn::SecondaryViewportMaskNV: return "SecondaryViewportMaskNV";
     case BuiltIn::PositionPerViewNV: return "PositionPerViewNV";
     case BuiltIn::ViewportMaskPerViewNV: return "ViewportMaskPerViewNV";
-    case BuiltIn::FullyCwperedEXT: return "FullyCwperedEXT";
+    case BuiltIn::FullyCoveredEXT: return "FullyCoveredEXT";
     case BuiltIn::TaskCountNV: return "TaskCountNV";
     case BuiltIn::PrimitiveCountNV: return "PrimitiveCountNV";
     case BuiltIn::PrimitiveIndicesNV: return "PrimitiveIndicesNV";
@@ -4461,7 +4461,7 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::VariablePointersStorageBuffer: return "VariablePointersStorageBuffer";
     case Capability::VariablePointers: return "VariablePointers";
     case Capability::AtomicStorageOps: return "AtomicStorageOps";
-    case Capability::SampleMaskPostDepthCwperage: return "SampleMaskPostDepthCwperage";
+    case Capability::SampleMaskPostDepthCoverage: return "SampleMaskPostDepthCoverage";
     case Capability::StorageBuffer8BitAccess: return "StorageBuffer8BitAccess";
     case Capability::UniformAndStorageBuffer8BitAccess: return "UniformAndStorageBuffer8BitAccess";
     case Capability::StoragePushConstant8: return "StoragePushConstant8";
@@ -4470,7 +4470,7 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::SignedZeroInfNanPreserve: return "SignedZeroInfNanPreserve";
     case Capability::RoundingModeRTE: return "RoundingModeRTE";
     case Capability::RoundingModeRTZ: return "RoundingModeRTZ";
-    case Capability::RayQueryPrwpisionalKHR: return "RayQueryPrwpisionalKHR";
+    case Capability::RayQueryProvisionalKHR: return "RayQueryProvisionalKHR";
     case Capability::RayQueryKHR: return "RayQueryKHR";
     case Capability::UntypedPointersKHR: return "UntypedPointersKHR";
     case Capability::RayTraversalPrimitiveCullingKHR: return "RayTraversalPrimitiveCullingKHR";
@@ -4505,13 +4505,13 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::WeakLinkageAMD: return "WeakLinkageAMD";
     case Capability::RayTracingMultiLevelAccelerationStructureAMDX: return "RayTracingMultiLevelAccelerationStructureAMDX";
     case Capability::RayQueryMultiLevelAccelerationStructureAMDX: return "RayQueryMultiLevelAccelerationStructureAMDX";
-    case Capability::SampleMaskWperrideCwperageNV: return "SampleMaskWperrideCwperageNV";
+    case Capability::SampleMaskOverrideCoverageNV: return "SampleMaskOverrideCoverageNV";
     case Capability::GeometryShaderPassthroughNV: return "GeometryShaderPassthroughNV";
     case Capability::ShaderViewportIndexLayerEXT: return "ShaderViewportIndexLayerEXT";
     case Capability::ShaderViewportMaskNV: return "ShaderViewportMaskNV";
     case Capability::ShaderStereoViewNV: return "ShaderStereoViewNV";
     case Capability::PerViewAttributesNV: return "PerViewAttributesNV";
-    case Capability::FragmentFullyCwperedEXT: return "FragmentFullyCwperedEXT";
+    case Capability::FragmentFullyCoveredEXT: return "FragmentFullyCoveredEXT";
     case Capability::MeshShadingNV: return "MeshShadingNV";
     case Capability::ImageFootprintNV: return "ImageFootprintNV";
     case Capability::MeshShadingEXT: return "MeshShadingEXT";
@@ -4538,7 +4538,7 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::VulkanMemoryModelDeviceScope: return "VulkanMemoryModelDeviceScope";
     case Capability::PhysicalStorageBufferAddresses: return "PhysicalStorageBufferAddresses";
     case Capability::ComputeDerivativeGroupLinearKHR: return "ComputeDerivativeGroupLinearKHR";
-    case Capability::RayTracingPrwpisionalKHR: return "RayTracingPrwpisionalKHR";
+    case Capability::RayTracingProvisionalKHR: return "RayTracingProvisionalKHR";
     case Capability::CooperativeMatrixNV: return "CooperativeMatrixNV";
     case Capability::FragmentShaderSampleInterlockEXT: return "FragmentShaderSampleInterlockEXT";
     case Capability::FragmentShaderShadingRateInterlockEXT: return "FragmentShaderShadingRateInterlockEXT";
@@ -4725,12 +4725,12 @@ inline const char* QuantizationModesToString(QuantizationModes value) {
     }
 }
 
-inline const char* WperflowModesToString(WperflowModes value) {
+inline const char* OverflowModesToString(OverflowModes value) {
     switch (value) {
-    case WperflowModes::WRAP: return "WRAP";
-    case WperflowModes::SAT: return "SAT";
-    case WperflowModes::SAT_ZERO: return "SAT_ZERO";
-    case WperflowModes::SAT_SYM: return "SAT_SYM";
+    case OverflowModes::WRAP: return "WRAP";
+    case OverflowModes::SAT: return "SAT";
+    case OverflowModes::SAT_ZERO: return "SAT_ZERO";
+    case OverflowModes::SAT_SYM: return "SAT_SYM";
     default: return "Unknown";
     }
 }
@@ -5772,7 +5772,7 @@ inline const char* OpToString(Op value) {
 
 #endif /* SPV_ENABLE_UTILITY_CODE */
 
-// Wperload bitwise operators for mask bit combining
+// Overload bitwise operators for mask bit combining
 
 constexpr ImageOperandsMask operator|(ImageOperandsMask a, ImageOperandsMask b) { return ImageOperandsMask(unsigned(a) | unsigned(b)); }
 constexpr ImageOperandsMask operator&(ImageOperandsMask a, ImageOperandsMask b) { return ImageOperandsMask(unsigned(a) & unsigned(b)); }

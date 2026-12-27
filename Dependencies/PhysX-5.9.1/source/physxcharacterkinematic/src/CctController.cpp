@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,7 +30,7 @@ Controller::Controller(const PxControllerDesc& desc, PxScene* s) :
 	mProxyDensity			(0.0f),
 	mProxyScaleCoeff		(0.0f),
 	mCollisionFlags			(0),
-	mCachedStandingOnMwping	(false),
+	mCachedStandingOnMoving	(false),
 	mManager				(NULL)
 {
 	mType								= PxControllerShapeType::eFORCE_DWORD;
@@ -57,7 +57,7 @@ Controller::Controller(const PxControllerDesc& desc, PxScene* s) :
 	mRegisterDeletionListener			= desc.registerDeletionListener;
 
 	mDeltaXP							= PxVec3(0);
-	mWperlapRecwper						= PxVec3(0);	
+	mOverlapRecover						= PxVec3(0);	
 
 	mUserParams.mUpDirection = PxVec3(0.0f);
 	setUpDirectionInternal(desc.upDirection);
@@ -137,7 +137,7 @@ void Controller::getInternalState(PxControllerState& state) const
 	state.touchedObstacleHandle	= mCctModule.mTouchedObstacleHandle;
 	state.standOnAnotherCCT		= (mCctModule.mFlags & STF_TOUCH_OTHER_CCT)!=0;
 	state.standOnObstacle		= (mCctModule.mFlags & STF_TOUCH_OBSTACLE)!=0;
-	state.isMwpingUp			= (mCctModule.mFlags & STF_IS_MWPING_UP)!=0;
+	state.isMovingUp			= (mCctModule.mFlags & STF_IS_MOVING_UP)!=0;
 	state.collisionFlags		= mCollisionFlags;
 
 	if(mManager->mLockingEnabled)

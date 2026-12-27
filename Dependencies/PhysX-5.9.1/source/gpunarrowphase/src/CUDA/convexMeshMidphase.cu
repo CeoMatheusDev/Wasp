@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -109,7 +109,7 @@ struct MidphaseTreeTraverser
 		PxU32 prevNbPairs = 0xFFffFFff;
 		if (idxInWarp == 0 && validCount > 0)
 		{
-			prevNbPairs = atomicAdd(nbPairsFound, validCount); // even if we might wperflow, we increase the stack offset. It's not written though.
+			prevNbPairs = atomicAdd(nbPairsFound, validCount); // even if we might overflow, we increase the stack offset. It's not written though.
 		}
 
 		prevNbPairs = __shfl_sync(FULL_MASK, prevNbPairs, 0);
@@ -120,7 +120,7 @@ struct MidphaseTreeTraverser
 			stackBasePtr[prevNbPairs + offset] = make_uint4(cmIdx, primitiveIndex, nbPairsPerCM + offset, shapeMeshIndex);
 		}
 
-		// correct validCount: subtract the wperflowing pairs.
+		// correct validCount: subtract the overflowing pairs.
 		if ((validCount > 0) && ((validCount + prevNbPairs) >= maxPairs))
 		{
 			validCount = PxMax(maxPairs, prevNbPairs) - prevNbPairs;
@@ -319,9 +319,9 @@ __device__ static inline void midphaseCore(
 
 		}//close for full manifold
 
-		// AD: the callback of the tree traverser makes sure we do not wperflow the size of the collision stack.
+		// AD: the callback of the tree traverser makes sure we do not overflow the size of the collision stack.
 		// it will readjust nbPairsPerCM to make sure we fit directly into the limit.
-		// this means the the atomicAdd below will never wperflow.
+		// this means the the atomicAdd below will never overflow.
 
 		// the stack write pointer will be higher than the actual number of pairs written though, it will have the total number of pairs we found.
 
@@ -522,7 +522,7 @@ PX_FORCE_INLINE __device__ PxgPatchWriter createPatchWriterFullThreadBlock(
 		statusFlags |= PxsContactManagerStatusFlag::eHAS_NO_TOUCH;
 
 	PxU8 prevPatches = u16High(u32Low(allflags));
-	bool wperflow = false;
+	bool overflow = false;
 	
 	if (threadIdx.x == 0)
 	{
@@ -536,25 +536,25 @@ PX_FORCE_INLINE __device__ PxgPatchWriter createPatchWriterFullThreadBlock(
 
 			if (patchByteOffsetS + sizeof(PxContactPatch) * numPatchesToKeep > patchBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
 				patchByteOffsetS = 0xFFFFFFFF;
-				wperflow = true;
+				overflow = true;
 			}
 
 			if (contactByteOffsetS + sizeof(PxContact) * totalNumContacts > contactBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
 				contactByteOffsetS = 0xFFFFFFFF;
-				wperflow = true;
+				overflow = true;
 			}
 			if ((forceAndIndiceByteOffsetS + sizeof(PxU32) * totalNumContacts * 2) > forceBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
 				forceAndIndiceByteOffsetS = 0xFFFFFFFF;
-				wperflow = true;
+				overflow = true;
 			}
 
-			if (wperflow)
+			if (overflow)
 			{
 				numPatchesToKeep = totalNumContacts = 0;
 
@@ -581,7 +581,7 @@ PX_FORCE_INLINE __device__ PxgPatchWriter createPatchWriterFullThreadBlock(
 				merge(numPatchesToKeep, PxU8(0)));
 			output->nbContacts = totalNumContacts;
 
-			if (!wperflow)
+			if (!overflow)
 			{
 				output->contactForces = reinterpret_cast<PxReal*>(startContactForces + forceAndIndiceByteOffsetS);
 				output->contactPatches = startContactPatches + patchByteOffsetS;
@@ -761,7 +761,7 @@ PX_FORCE_INLINE __device__ void tryToAssignContactToExistingPatch(Patch* patches
 	//We are going to eat this contact, but first scale its separation value by the projection onto the normal.
 	//This is important to avoid instabilities due to approximating normals
 
-	//Don't mwpe the definition of keepAny below to work on accept2 since it will cause artificial friction!
+	//Don't move the definition of keepAny below to work on accept2 since it will cause artificial friction!
 	PxU32 reduceMask = __ballot_sync(FULL_MASK, accept);
 
 	if (threadIndexInWarp == 0 && reduceMask)
@@ -823,7 +823,7 @@ PX_FORCE_INLINE __device__ void tryToAssignContactToExistingPatch(Patch* patches
 			contact.markAsProcessed();
 	}
 
-	// AD: we need a barrier to make sure that all threads have executed the if abwpe.
+	// AD: we need a barrier to make sure that all threads have executed the if above.
 	// Otherwise we might change the flag and not all the threads will do the same thing.
 	asm volatile ("bar.sync 2;");
 
@@ -852,7 +852,7 @@ PX_FORCE_INLINE __device__ void createNewPatches(Patch* patchesS, Contact& conta
 	{
 		hasAnyContacts = false;
 
-		//Adds/remwpes a tiny bias based on projection onto average normal. 
+		//Adds/removes a tiny bias based on projection onto average normal. 
 		PxReal minSep = contact.separation;
 
 		PxU32 candidateMask = __ballot_sync(FULL_MASK, contact.candidateContact);
@@ -911,7 +911,7 @@ PX_FORCE_INLINE __device__ void createNewPatches(Patch* patchesS, Contact& conta
 			PxU32 totalContacts;
 			bool threadEmitsElement = reduceMask & (1 << threadIndexInWarp);
 			PxU32 offset = threadBlockScanExclusive<32>(threadEmitsElement, totalContacts, countersS);
-			// sync for countersS reuse is cwpered by the end-of-loop barrier.
+			// sync for countersS reuse is covered by the end-of-loop barrier.
 
 			if (totalContacts != 0)
 			{
@@ -937,7 +937,7 @@ PX_FORCE_INLINE __device__ void createNewPatches(Patch* patchesS, Contact& conta
 				contact.markAsProcessed();
 		}
 
-		// we need to sync here as well because otherwise the if condition might be wperwritten by
+		// we need to sync here as well because otherwise the if condition might be overwritten by
 		// warps running ahead.
 		// if you wonder why this is necessary even though we already have a blocking wait inside the if,
 		// you need to remember that the if condition could be false, and if we don't block here
@@ -965,7 +965,7 @@ __device__ void doTriangleTriangleCollision(const PxsCachedTransform& transform0
 	const PxReal clusterBias,
 	bool generateContacts)
 {
-	//This buffer stores the set of contacts we want to carry wper between iterations/eventually report to the application
+	//This buffer stores the set of contacts we want to carry over between iterations/eventually report to the application
 
 	////Up to MAX_MESH_MESH_PATCHES2 contact patches
 	__shared__ Patch patchesS[MAX_MESH_MESH_PATCHES2];
@@ -1272,7 +1272,7 @@ void triangleTriangleCollision(PxU32 numWorkItems,
 	const PxReal* PX_RESTRICT contactDistances,
 	const PxgShape* PX_RESTRICT gpuShapes,
 	PxsContactManagerOutput* PX_RESTRICT cmOutputs,
-	PxU8* wperlaps,
+	PxU8* overlaps,
 	const PxsMaterialData* PX_RESTRICT materials,
 	PxU8* PX_RESTRICT contactStream,
 	PxU8* PX_RESTRICT patchStream,
@@ -1342,14 +1342,14 @@ void triangleTriangleCollision(PxU32 numWorkItems,
 		doTriangleTriangleCollision(transform1, transform0, mesh1, mesh0, shape1, shape0, contactDistance, true, pairIdx,
 			cmOutputs, materials, contactStream, patchStream, patchAndContactCounters, 
 			touchChangeFlags, patchChangeFlags, startContactPatches, startContactPoints, startContactForces, 
-			patchBytesLimit, contactBytesLimit, forceBytesLimit, clusterBias, wperlaps[pairIdx]);
+			patchBytesLimit, contactBytesLimit, forceBytesLimit, clusterBias, overlaps[pairIdx]);
 	}
 	else
 	{
 		doTriangleTriangleCollision(transform0, transform1, mesh0, mesh1, shape0, shape1, contactDistance, false, pairIdx,
 			cmOutputs, materials, contactStream, patchStream, patchAndContactCounters,
 			touchChangeFlags, patchChangeFlags, startContactPatches, startContactPoints, startContactForces,
-			patchBytesLimit, contactBytesLimit, forceBytesLimit, clusterBias, wperlaps[pairIdx]);
+			patchBytesLimit, contactBytesLimit, forceBytesLimit, clusterBias, overlaps[pairIdx]);
 	}
 }
 
@@ -1362,13 +1362,13 @@ using namespace schlock;
 
 extern "C" __global__
 __launch_bounds__(1024, 1)
-void triangleTriangleWperlaps(PxU32 numWorkItems,
+void triangleTriangleOverlaps(PxU32 numWorkItems,
 	const PxgContactManagerInput* PX_RESTRICT cmInputs,
 	const PxsCachedTransform* PX_RESTRICT transformCache,
 	const PxReal* PX_RESTRICT contactDistances,
 	const PxgShape* PX_RESTRICT gpuShapes,
 	PxsContactManagerOutput* PX_RESTRICT cmOutputs,
-	PxU8* wperlaps
+	PxU8* overlaps
 )
 {
 	const PxU32 warpsPerBlock = NP_TRIMESH_WARPS_PER_BLOCK;
@@ -1500,7 +1500,7 @@ void triangleTriangleWperlaps(PxU32 numWorkItems,
 
 	if (threadIndexInWarp == 0)
 	{
-		wperlaps[globalWarpIndex] = (result != GjkResult::eDISTANT);
+		overlaps[globalWarpIndex] = (result != GjkResult::eDISTANT);
 	}
 }
 

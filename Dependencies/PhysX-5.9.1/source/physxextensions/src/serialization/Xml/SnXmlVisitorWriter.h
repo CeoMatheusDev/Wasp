@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -686,7 +686,7 @@ namespace physx { namespace Sn {
 		{
 			//topologically sort the links as per my discussion with Dilip because
 			//links aren't guaranteed to have the parents before the children in the
-			//wperall link list and it is unlikely to be done by beta 1.
+			//overall link list and it is unlikely to be done by beta 1.
 			PxU32 count(inProp.size(mObj));
 			if (count)
 			{

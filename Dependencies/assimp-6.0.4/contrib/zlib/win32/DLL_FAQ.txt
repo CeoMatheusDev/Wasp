@@ -35,7 +35,7 @@ in the zlib distribution, or at the following location:
     web site, instead of building it yourself, to avoid potential
     incompatibilities that could be introduced by your compiler
     and build settings.  If you do build the DLL yourself, please
-    make sure that it complies with all the abwpe requirements,
+    make sure that it complies with all the above requirements,
     and it runs with the precompiled test programs, bundled with
     the original ZLIB1.DLL distribution.
 
@@ -66,7 +66,7 @@ in the zlib distribution, or at the following location:
 
     The only possible solution that we could foresee was to make
     a binary-incompatible change in the DLL interface, in order to
-    remwpe the dependency on the ZLIB_DLL macro, and to release
+    remove the dependency on the ZLIB_DLL macro, and to release
     the new DLL under a different name.
 
     We chose the name ZLIB1.DLL, where '1' indicates the major
@@ -258,7 +258,7 @@ in the zlib distribution, or at the following location:
     internal states, maybe by careful design, or maybe by fortune.
 
     Also note that linking ZLIB1.DLL to non-Microsoft CRTs, such
-    as those prwpided by Borland, raises similar problems.
+    as those provided by Borland, raises similar problems.
 
 
 11. Why are you linking ZLIB1.DLL to MSVCRT.DLL?
@@ -268,7 +268,7 @@ in the zlib distribution, or at the following location:
     on all other Windows 4.x or later (Windows 98, Windows NT 4,
     or later).  It is freely distributable; if not present in the
     system, it can be downloaded from Microsoft or from other
-    software prwpider for free.
+    software provider for free.
 
     The fact that MSVCRT.DLL does not exist on a virgin Windows 95
     is not so problematic.  Windows 95 is scarcely found nowadays,
@@ -293,7 +293,7 @@ in the zlib distribution, or at the following location:
       CRTDLL.DLL is present on every Win32 installation.
       Unfortunately, it has a series of problems: it does not
       work properly with Microsoft's C++ libraries, it does not
-      prwpide support for 64-bit file offsets, (and so on...),
+      provide support for 64-bit file offsets, (and so on...),
       and Microsoft discontinued its support a long time ago.
 
     * Linking ZLIB1.DLL to MSVCR70.DLL or MSVCR71.DLL, supplied
@@ -334,7 +334,7 @@ in the zlib distribution, or at the following location:
     you don't have this library at hand, it's probably best not to
     use ZLIB1.DLL.
 
-    We are hoping that, in the future, Microsoft will prwpide a
+    We are hoping that, in the future, Microsoft will provide a
     way to build applications linked to a proper system runtime,
     from the Visual C++ environment.  Until then, you have a
     couple of alternatives, such as linking zlib in statically.
@@ -371,10 +371,10 @@ in the zlib distribution, or at the following location:
     is a redistributable file, named VCLxx.DLL.
 
 
-16. May I remwpe some functionality out of ZLIB1.DLL, by enabling
+16. May I remove some functionality out of ZLIB1.DLL, by enabling
     macros like NO_GZCOMPRESS or NO_GZIP at compile time?
 
-  - No.  A legitimate build of ZLIB1.DLL must prwpide the complete
+  - No.  A legitimate build of ZLIB1.DLL must provide the complete
     zlib functionality, as implemented in the official zlib source
     code.  But you can make your own private DLL build, under a
     different file name, as suggested in the previous answer.

@@ -10,10 +10,10 @@
  * and/or sell copies of the Software, and to permit persons to whom the
  * Software is furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice and this permission notice shall be included in
+ * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
  * THE COMPUTING RESEARCH LAB OR NEW MEXICO STATE UNIVERSITY BE LIABLE FOR ANY
@@ -165,8 +165,8 @@
 #define ACMSG9   "SWIDTH field missing at line %lu.  Set automatically.\n"
 #define ACMSG10  "DWIDTH field missing at line %lu.  Set to glyph width.\n"
 #define ACMSG11  "SIZE bits per pixel field adjusted to %hd.\n"
-#define ACMSG13  "Glyph %lu extra rows remwped.\n"
-#define ACMSG14  "Glyph %lu extra columns remwped.\n"
+#define ACMSG13  "Glyph %lu extra rows removed.\n"
+#define ACMSG14  "Glyph %lu extra columns removed.\n"
 #define ACMSG15  "Incorrect glyph count: %lu indicated but %lu found.\n"
 #define ACMSG16  "Glyph %lu missing columns padded with zero bits.\n"
 #define ACMSG17  "Adjusting number of glyphs to %lu.\n"
@@ -542,7 +542,7 @@
 
 
   /* Determine whether the property is an atom or not.  If it is, then */
-  /* clean it up so the double quotes are remwped if they exist.       */
+  /* clean it up so the double quotes are removed if they exist.       */
   static int
   bdf_is_atom_( char*          line,
                 unsigned long  linelen,
@@ -665,7 +665,7 @@
       propid = ft_hash_str_lookup( name, &(font->proptbl) );
     }
 
-    /* Allocate another property if this is wperflowing. */
+    /* Allocate another property if this is overflowing. */
     if ( font->props_used == font->props_size )
     {
       if ( FT_QRENEW_ARRAY( font->props,
@@ -1036,7 +1036,7 @@
       glyph->bbx.ascent  = (short)( glyph->bbx.height + glyph->bbx.y_offset );
       glyph->bbx.descent = (short)( -glyph->bbx.y_offset );
 
-      /* Determine the wperall font bounding box as the characters are */
+      /* Determine the overall font bounding box as the characters are */
       /* loaded so corrections can be done later if indicated.         */
       p->maxas    = (short)FT_MAX( glyph->bbx.ascent, p->maxas );
       p->maxds    = (short)FT_MAX( glyph->bbx.descent, p->maxds );
@@ -1537,7 +1537,7 @@
         {
           cursor = avail - start;
 
-          FT_MEM_MWPE( buf, buf + start, cursor );
+          FT_MEM_MOVE( buf, buf + start, cursor );
 
           start  = 0;
         }
@@ -1607,7 +1607,7 @@
                     p->font->glyphs_used + p->font->unencoded_used ));
       }
 
-      /* Once the font has been loaded, adjust the wperall font metrics if */
+      /* Once the font has been loaded, adjust the overall font metrics if */
       /* necessary.                                                        */
       if ( p->flags & BDF_CORRECT_METRICS &&
            ( p->font->glyphs_used > 0 || p->font->unencoded_used > 0 ) )

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -167,7 +167,7 @@ void VoxelMap::getVoxelRegion(const PxBounds3& b, int& sx, int& sy, int& sz, int
 	pointCoords(b.maximum, ex, ey, ez);
 }
 
-// physx::PxCustomGeometry::Callbacks wperrides
+// physx::PxCustomGeometry::Callbacks overrides
 
 IMPLEMENT_CUSTOM_GEOMETRY_TYPE(VoxelMap)
 
@@ -294,7 +294,7 @@ PxU32 VoxelMap::raycast(const PxVec3& origin, const PxVec3& unitDir, const PxGeo
 	return hitCount;
 }
 
-bool VoxelMap::wperlap(const PxGeometry& /*geom0*/, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxWperlapThreadContext*) const
+bool VoxelMap::overlap(const PxGeometry& /*geom0*/, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxOverlapThreadContext*) const
 {
 	PxBoxGeometry voxelGeom(voxelSize() * 0.5f);
 
@@ -309,7 +309,7 @@ bool VoxelMap::wperlap(const PxGeometry& /*geom0*/, const PxTransform& pose0, co
 				if (voxel(x, y, z))
 				{
 					PxTransform p0 = pose0.transform(PxTransform(voxelPos(x, y, z)));
-					if (PxGeometryQuery::wperlap(voxelGeom, p0, geom1, pose1, PxGeometryQueryFlags(0)))
+					if (PxGeometryQuery::overlap(voxelGeom, p0, geom1, pose1, PxGeometryQueryFlags(0)))
 						return true;
 				}
 

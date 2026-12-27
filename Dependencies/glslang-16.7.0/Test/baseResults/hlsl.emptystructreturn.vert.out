@@ -11,11 +11,11 @@ Shader version: 500
 0:10    Function Parameters: 
 0:?     Sequence
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           'i' ( temp structure{})
 0:?           'i' ( in structure{})
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           '@entryPointOutput' ( out structure{})
 0:10          Function Call: @main(struct-vs_in1; ( temp structure{})
 0:?             'i' ( temp structure{})
@@ -37,11 +37,11 @@ Shader version: 500
 0:10    Function Parameters: 
 0:?     Sequence
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           'i' ( temp structure{})
 0:?           'i' ( in structure{})
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           '@entryPointOutput' ( out structure{})
 0:10          Function Call: @main(struct-vs_in1; ( temp structure{})
 0:?             'i' ( temp structure{})

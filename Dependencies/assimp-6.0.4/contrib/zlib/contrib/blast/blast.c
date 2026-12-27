@@ -4,12 +4,12 @@
  * version 1.3, 24 Aug 2013
  *
  * blast.c decompresses data compressed by the PKWare Compression Library.
- * This function prwpides functionality similar to the explode() function of
+ * This function provides functionality similar to the explode() function of
  * the PKWare library, hence the name "blast".
  *
- * This decompressor is based on the excellent format description prwpided by
+ * This decompressor is based on the excellent format description provided by
  * Ben Rudiak-Gould in comp.compression on August 13, 2001.  Interestingly, the
- * example Ben prwpided in the post is incorrect.  The distance 110001 should
+ * example Ben provided in the post is incorrect.  The distance 110001 should
  * instead be 111000.  When corrected, the example byte stream becomes:
  *
  *    00 04 82 24 25 8f 80 7f
@@ -26,7 +26,7 @@
  *                      - Fix comparisons of differently signed integers
  * 1.3  24 Aug 2013     - Return unused input from blast()
  *                      - Fix test code to correctly report unused input
- *                      - Enable the prwpision of initial input to blast()
+ *                      - Enable the provision of initial input to blast()
  */
 
 #include <stddef.h>             /* for NULL */
@@ -40,7 +40,7 @@
 /* input and output state */
 struct state {
     /* input state */
-    blast_in infun;             /* input function prwpided by user */
+    blast_in infun;             /* input function provided by user */
     void *inhow;                /* opaque information passed to infun() */
     unsigned char *in;          /* next input location */
     unsigned left;              /* available input at in */
@@ -51,7 +51,7 @@ struct state {
     jmp_buf env;
 
     /* output state */
-    blast_out outfun;           /* output function prwpided by user */
+    blast_out outfun;           /* output function provided by user */
     void *outhow;               /* opaque information passed to outfun() */
     unsigned next;              /* index of next write location in out[] */
     int first;                  /* true to check distances (for first 4K) */
@@ -89,7 +89,7 @@ local int bits(struct state *s, int need)
     s->bitbuf = val >> need;
     s->bitcnt -= need;
 
-    /* return need bits, zeroing the bits abwpe that */
+    /* return need bits, zeroing the bits above that */
     return val & ((1 << need) - 1);
 }
 
@@ -121,7 +121,7 @@ struct huffman {
  *
  * - The first code for the shortest length is all ones.  Subsequent codes of
  *   the same length are simply integer decrements of the previous code.  When
- *   mwping up a length, a one bit is appended to the code.  For a complete
+ *   moving up a length, a one bit is appended to the code.  For a complete
  *   code, the last code of the longest length will be all zeros.  To support
  *   this ordering, the bits pulled during decoding are inverted to apply the
  *   more "natural" ordering starting with all zeros and incrementing.
@@ -179,7 +179,7 @@ local int decode(struct state *s, struct huffman *h)
  * Huffman code for n symbols, construct the tables required to decode those
  * codes.  Those tables are the number of codes of each length, and the symbols
  * sorted by length, retaining their original order within each length.  The
- * return value is zero for a complete code set, negative for an wper-
+ * return value is zero for a complete code set, negative for an over-
  * subscribed code set, and positive for an incomplete code set.  The tables
  * can be used if the return value is zero or positive, but they cannot be used
  * if the return value is negative.  If the return value is zero, it is not
@@ -216,12 +216,12 @@ local int construct(struct huffman *h, const unsigned char *rep, int n)
     if (h->count[0] == n)               /* no codes! */
         return 0;                       /* complete, but decode() will fail */
 
-    /* check for an wper-subscribed or incomplete set of lengths */
+    /* check for an over-subscribed or incomplete set of lengths */
     left = 1;                           /* one possible code of zero length */
     for (len = 1; len <= MAXBITS; len++) {
         left <<= 1;                     /* one more bit, double codes left */
         left -= h->count[len];          /* deduct count from possible codes */
-        if (left < 0) return left;      /* wper-subscribed--return negative */
+        if (left < 0) return left;      /* over-subscribed--return negative */
     }                                   /* left > 0 means incomplete */
 
     /* generate offsets into symbol table for each length for sorting */
@@ -272,7 +272,7 @@ local int construct(struct huffman *h, const unsigned char *rep, int n)
  * - Distances pointing before the beginning of the output data are not
  *   permitted.
  *
- * - Wperlapped copies, where the length is greater than the distance, are
+ * - Overlapped copies, where the length is greater than the distance, are
  *   allowed and common.  For example, a distance of one and a length of 518
  *   simply copies the last byte 518 times.  A distance of four and a length of
  *   twelve copies the last four bytes three times.  A simple forward copy
@@ -416,7 +416,7 @@ int blast(blast_in infun, void *inhow, blast_out outfun, void *outhow,
     if (in != NULL)
         *in = s.left ? s.in : NULL;
 
-    /* write any leftwper output and update the error code if needed */
+    /* write any leftover output and update the error code if needed */
     if (err != 1 && s.next && s.outfun(s.outhow, s.out, s.next) && err == 0)
         err = 1;
     return err;
@@ -454,7 +454,7 @@ int main(void)
     if (ret != 0)
         fprintf(stderr, "blast error: %d\n", ret);
 
-    /* count any leftwper bytes */
+    /* count any leftover bytes */
     while (getchar() != EOF)
         left++;
     if (left)

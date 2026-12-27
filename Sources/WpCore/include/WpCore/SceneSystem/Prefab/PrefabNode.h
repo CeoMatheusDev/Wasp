@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -16,7 +16,7 @@
 namespace WpCore::SceneSystem
 {
 	/**
-	* Identifies what a prefab wperride targets.
+	* Identifies what a prefab override targets.
 	*/
 	enum class EPrefabTargetKind : int
 	{
@@ -77,7 +77,7 @@ namespace WpCore::SceneSystem
 	};
 
 	/**
-	* Point in time copy of a prefab node, used to compute wperrides between
+	* Point in time copy of a prefab node, used to compute overrides between
 	* the prefab asset and a live instance.
 	*/
 	struct PrefabNodeSnapshot

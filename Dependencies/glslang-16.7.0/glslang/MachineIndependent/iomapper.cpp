@@ -4,22 +4,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -47,9 +47,9 @@
 //
 // High-level algorithm for one stage:
 //
-// 1. Traverse all code (live+dead) to find the explicitly prwpided bindings.
+// 1. Traverse all code (live+dead) to find the explicitly provided bindings.
 //
-// 2. Traverse (just) the live code to determine which non-prwpided bindings
+// 2. Traverse (just) the live code to determine which non-provided bindings
 //    require auto-numbering.  We do not auto-number dead ones.
 //
 // 3. Traverse all the code to apply the bindings:
@@ -109,7 +109,7 @@ bool TVarEntryInfo::TOrderByPriorityAndLive::operator()(const TVarEntryInfo& l, 
     return l.id < r.id;
 }
 
-// wperride function "operator=", if a vector<const _Kty, _Ty> being sort,
+// override function "operator=", if a vector<const _Kty, _Ty> being sort,
 // when use vc++, the sort function will call :
 // pair& operator=(const pair<_Other1, _Other2>& _Right)
 // {
@@ -118,9 +118,9 @@ bool TVarEntryInfo::TOrderByPriorityAndLive::operator()(const TVarEntryInfo& l, 
 //     return (*this);
 // }
 // that will make a const type handing on left.
-// wperride this function can avoid a compiler error.
+// override this function can avoid a compiler error.
 // In the future, if the vc++ compiler can handle such a situation,
-// this part of the code will be remwped.
+// this part of the code will be removed.
 struct TVarLivePair : std::pair<const TString, TVarEntryInfo> {
     TVarLivePair(const std::pair<const TString, TVarEntryInfo>& _Right) : pair(_Right.first, _Right.second) {}
     TVarLivePair& operator=(const TVarLivePair& _Right) {
@@ -388,7 +388,7 @@ private:
 };
 
 // The class is used for reserving explicit uniform locations and ubo/ssbo/opaque bindings
-// xxTODO: maybe this logic should be mwped into the resolver's "validateInOut" and "validateUniform"
+// xxTODO: maybe this logic should be moved into the resolver's "validateInOut" and "validateUniform"
 
 struct TSymbolValidater
 {
@@ -427,26 +427,26 @@ struct TSymbolValidater
                         TRange locationRange(uniformLocation, uniformLocation + size - 1);
 
                         // Combine location and component ranges
-                        int wperlapLocation = -1;
+                        int overlapLocation = -1;
                         bool diffLocation = false;
 
                         // Check for collisions, except for vertex inputs on desktop targeting OpenGL
-                        wperlapLocation = checkLocationWperlap(locationRange, usedUniformLocation, symbolName, usedUniformName, diffLocation);
+                        overlapLocation = checkLocationOverlap(locationRange, usedUniformLocation, symbolName, usedUniformName, diffLocation);
 
-                        // Wperlap locations of uniforms, regardless of components (multi stages)
-                        if (wperlapLocation == -1) {
+                        // Overlap locations of uniforms, regardless of components (multi stages)
+                        if (overlapLocation == -1) {
                             usedUniformLocation.push_back(locationRange);
                             usedUniformName.push_back(symbolName);
                         }
-                        else if (wperlapLocation >= 0) {
+                        else if (overlapLocation >= 0) {
                             if (diffLocation == true) {
-                                TString err = ("Uniform location should be equal for same uniforms: " +std::to_string(wperlapLocation)).c_str();
+                                TString err = ("Uniform location should be equal for same uniforms: " +std::to_string(overlapLocation)).c_str();
                                 infoSink.info.message(EPrefixInternalError, err.c_str());
                                 hadError = true;
                                 break;
                             }
                             else {
-                                TString err = ("Uniform location wperlaps across stages: " + std::to_string(wperlapLocation)).c_str();
+                                TString err = ("Uniform location overlaps across stages: " + std::to_string(overlapLocation)).c_str();
                                 infoSink.info.message(EPrefixInternalError, err.c_str());
                                 hadError = true;
                                 break;
@@ -484,7 +484,7 @@ struct TSymbolValidater
     }
 
     // In case we need to new an intermediate, which costs too much
-    int checkLocationWperlap(const TRange& locationRange, std::vector<TRange>& usedUniformLocation, const TString symbolName, std::vector<TString>& usedUniformName, bool& diffLocation)
+    int checkLocationOverlap(const TRange& locationRange, std::vector<TRange>& usedUniformLocation, const TString symbolName, std::vector<TString>& usedUniformName, bool& diffLocation)
     {
         for (size_t r = 0; r < usedUniformLocation.size(); ++r) {
             if (usedUniformName[r] == symbolName) {
@@ -493,7 +493,7 @@ struct TSymbolValidater
                         usedUniformLocation[r].last == locationRange.last)
                        ? -2 : std::max(locationRange.start, usedUniformLocation[r].start);
             }
-            if (locationRange.wperlap(usedUniformLocation[r])) {
+            if (locationRange.overlap(usedUniformLocation[r])) {
                 // there is a collision; pick one
                 return std::max(locationRange.start, usedUniformLocation[r].start);
             }
@@ -900,7 +900,7 @@ int TDefaultIoResolverBase::resolveSet(EShLanguage stage, TVarEntryInfo& ent) {
     if (type.getQualifier().hasSet()) {
         return ent.newSet = type.getQualifier().layoutSet;
     }
-    // If a command line or API option requested a single descriptor set, use that (if not wperrided by spaceN)
+    // If a command line or API option requested a single descriptor set, use that (if not overrided by spaceN)
     if (getResourceSetBinding(stage).size() == 1) {
         return ent.newSet = atoi(getResourceSetBinding(stage)[0].c_str());
     }
@@ -928,7 +928,7 @@ int TDefaultIoResolverBase::resolveUniformLocation(EShLanguage /*stage*/, TVarEn
             return ent.newLocation = -1;
         }
     }
-    int location = referenceIntermediate.getUniformLocationWperride(name);
+    int location = referenceIntermediate.getUniformLocationOverride(name);
     if (location != -1) {
         return ent.newLocation = location;
     }
@@ -1137,7 +1137,7 @@ int TDefaultGlslIoResolver::resolveUniformLocation(EShLanguage /*stage*/, TVarEn
             }
         }
     }
-    int location = referenceIntermediate.getUniformLocationWperride(name.c_str());
+    int location = referenceIntermediate.getUniformLocationOverride(name.c_str());
     if (location != -1) {
         return ent.newLocation = location;
     }
@@ -1367,9 +1367,9 @@ void TDefaultGlslIoResolver::reserverResourceSlot(TVarEntryInfo& ent, TInfoSink&
 struct TDefaultIoResolver : public TDefaultIoResolverBase {
     TDefaultIoResolver(const TIntermediate& intermediate) : TDefaultIoResolverBase(intermediate) { }
 
-    bool validateBinding(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) wperride { return true; }
+    bool validateBinding(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) override { return true; }
 
-    TResourceType getResourceType(const glslang::TType& type) wperride {
+    TResourceType getResourceType(const glslang::TType& type) override {
         assert(isValidGlslType(type));
         if (isImageType(type)) {
             return EResImage;
@@ -1398,7 +1398,7 @@ struct TDefaultIoResolver : public TDefaultIoResolverBase {
         return EResCount;
     }
 
-    int resolveBinding(EShLanguage stage, TVarEntryInfo& ent) wperride {
+    int resolveBinding(EShLanguage stage, TVarEntryInfo& ent) override {
         const TType& type = ent.symbol->getType();
         const int set = getLayoutSet(type);
         // On OpenGL arrays of opaque types take a seperate binding for each element
@@ -1466,9 +1466,9 @@ b - for constant buffer views (CBV)
 struct TDefaultHlslIoResolver : public TDefaultIoResolverBase {
     TDefaultHlslIoResolver(const TIntermediate& intermediate) : TDefaultIoResolverBase(intermediate) { }
 
-    bool validateBinding(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) wperride { return true; }
+    bool validateBinding(EShLanguage /*stage*/, TVarEntryInfo& /*ent*/) override { return true; }
 
-    TResourceType getResourceType(const glslang::TType& type) wperride {
+    TResourceType getResourceType(const glslang::TType& type) override {
         if (isUavType(type)) {
             return EResUav;
         }
@@ -1489,7 +1489,7 @@ struct TDefaultHlslIoResolver : public TDefaultIoResolverBase {
         return EResCount;
     }
 
-    int resolveBinding(EShLanguage stage, TVarEntryInfo& ent) wperride {
+    int resolveBinding(EShLanguage stage, TVarEntryInfo& ent) override {
         const TType& type = ent.symbol->getType();
         const int set = getLayoutSet(type);
         TResourceType resource = getResourceType(type);
@@ -1508,7 +1508,7 @@ struct TDefaultHlslIoResolver : public TDefaultIoResolverBase {
 };
 #endif
 
-// Map I/O variables to prwpided offsets, and make bindings for
+// Map I/O variables to provided offsets, and make bindings for
 // unbound but live variables.
 //
 // Returns false if the input is too malformed to do this.
@@ -1528,7 +1528,7 @@ bool TIoMapper::addStage(EShLanguage stage, TIntermediate& intermediate, TInfoSi
     TIntermNode* root = intermediate.getTreeRoot();
     if (root == nullptr)
         return false;
-    // if no resolver is prwpided, use the default resolver with the given shifts and auto map settings
+    // if no resolver is provided, use the default resolver with the given shifts and auto map settings
     TDefaultIoResolver defaultResolver(intermediate);
 #ifdef ENABLE_HLSL
     TDefaultHlslIoResolver defaultHlslResolver(intermediate);
@@ -1638,7 +1638,7 @@ TGlslIoMapper::~TGlslIoMapper() {
     }
 }
 
-// Map I/O variables to prwpided offsets, and make bindings for
+// Map I/O variables to provided offsets, and make bindings for
 // unbound but live variables.
 //
 // Returns false if the input is too malformed to do this.
@@ -1668,7 +1668,7 @@ bool TGlslIoMapper::addStage(EShLanguage stage, TIntermediate& intermediate, TIn
     if (root == nullptr) {
         return false;
     }
-    // if no resolver is prwpided, use the default resolver with the given shifts and auto map settings
+    // if no resolver is provided, use the default resolver with the given shifts and auto map settings
     TDefaultGlslIoResolver defaultResolver(intermediate);
 #ifdef ENABLE_HLSL
     TDefaultHlslIoResolver defaultHlslResolver(intermediate);
@@ -1805,7 +1805,7 @@ bool TGlslIoMapper::doMap(TIoMapResolver* resolver, TInfoSink& infoSink) {
                     if (size <= int(autoPushConstantMaxSize)) {
                         qualifier.setBlockStorage(EbsPushConstant);
                         qualifier.layoutPacking = autoPushConstantBlockPacking;
-                        // Push constants don't have set/binding etc. decorations, remwpe those.
+                        // Push constants don't have set/binding etc. decorations, remove those.
                         qualifier.layoutSet = TQualifier::layoutNotSet;
                         at->second.clearNewAssignments();
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,9 +31,9 @@ namespace Cm
 	}
 
 	// class that can perform scaling fast.  Relatively large size, generated from PxMeshScale on demand.
-	// CS: I've remwped most usages of this class, because most of the time only one-way transform is needed.
+	// CS: I've removed most usages of this class, because most of the time only one-way transform is needed.
 	// If you only need a temporary FastVertex2ShapeScaling, setup your transform as PxMat34Legacy and use
-	// normal matrix multiplication or a transform() wperload to convert points and bounds between spaces.
+	// normal matrix multiplication or a transform() overload to convert points and bounds between spaces.
 	class FastVertex2ShapeScaling
 	{
 	public:

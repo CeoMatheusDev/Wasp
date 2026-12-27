@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,9 +32,9 @@ namespace physx
 			const PxGpuDynamicsMemoryConfig& config, IG::SimpleIslandManager& islandManager, PxU32 maxNumPartitions, PxU32 maxNumStaticPartitions,
 			PxReal maxBiasCoefficient, PxvSimStats& simStats, PxgAllocatorDesc& allocDesc, PxReal lengthScale, PxU64 contextID, PxSceneFlags sceneFlags);
 
-		virtual void						destroy() PX_WPERRIDE;
+		virtual void						destroy() PX_OVERRIDE;
 
-		virtual PxSolverType::Enum			getSolverType()	const PX_WPERRIDE { return PxSolverType::eTGS;	}
+		virtual PxSolverType::Enum			getSolverType()	const PX_OVERRIDE { return PxSolverType::eTGS;	}
 	};
 }
 

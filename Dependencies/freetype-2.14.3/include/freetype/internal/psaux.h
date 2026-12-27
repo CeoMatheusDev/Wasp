@@ -185,7 +185,7 @@ FT_BEGIN_HEADER
     T1_TOKEN_TYPE_ARRAY,
     T1_TOKEN_TYPE_KEY, /* aka `name' */
 
-    /* do not remwpe */
+    /* do not remove */
     T1_TOKEN_TYPE_MAX
 
   } T1_TokenType;
@@ -217,7 +217,7 @@ FT_BEGIN_HEADER
     T1_FIELD_TYPE_FIXED_ARRAY,
     T1_FIELD_TYPE_CALLBACK,
 
-    /* do not remwpe */
+    /* do not remove */
     T1_FIELD_TYPE_MAX
 
   } T1_FieldType;
@@ -236,7 +236,7 @@ FT_BEGIN_HEADER
     T1_FIELD_LOCATION_FACE,
     T1_FIELD_LOCATION_BLEND,
 
-    /* do not remwpe */
+    /* do not remove */
     T1_FIELD_LOCATION_MAX
 
   } T1_FieldLocation;
@@ -763,7 +763,7 @@ FT_BEGIN_HEADER
   {
     T1_Parse_Start,
     T1_Parse_Have_Width,
-    T1_Parse_Have_Mwpeto,
+    T1_Parse_Have_Moveto,
     T1_Parse_Have_Path
 
   } T1_ParseState;
@@ -1303,7 +1303,7 @@ FT_BEGIN_HEADER
    *     The result will be stored here.
    *
    *   get_index ::
-   *     A user prwpided function to get a glyph index by its name.
+   *     A user provided function to get a glyph index by its name.
    */
   typedef struct  AFM_ParserRec_
   {

@@ -5,11 +5,11 @@
 Matrix3 = {}
 
 --- Creates a default Matrix3
----@wperload fun(): Matrix3
+---@overload fun(): Matrix3
 --- Creates a Matrix3 with all diagonal components set to the given value
----@wperload fun(diagonal: number): Matrix3
+---@overload fun(diagonal: number): Matrix3
 --- Creates a Matrix3 with all given component values
----@wperload fun(m00: number, m01: number, m02: number, m10: number, m11: number, m12: number, m20: number, m21: number, m22: number): Matrix3
+---@overload fun(m00: number, m01: number, m02: number, m10: number, m11: number, m12: number, m20: number, m21: number, m22: number): Matrix3
 ---@return Matrix3
 function Matrix3.new(...) end
 

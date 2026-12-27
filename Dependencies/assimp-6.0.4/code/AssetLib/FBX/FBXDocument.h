@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -59,8 +59,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 namespace Assimp {
 namespace FBX {
 
-// Use an 'illegal' default FWP value to detect if the FBX camera has set the FWP.
-static const float kFwpUnknown = -1.0f;
+// Use an 'illegal' default FOV value to detect if the FBX camera has set the FOV.
+static const float kFovUnknown = -1.0f;
 
 
 class Parser;
@@ -174,7 +174,7 @@ class NodeAttribute : public Object {
 public:
     NodeAttribute(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~NodeAttribute() wperride = default;
+    ~NodeAttribute() override = default;
 
     const PropertyTable& Props() const {
         ai_assert(props.get());
@@ -190,7 +190,7 @@ class CameraSwitcher final : public NodeAttribute {
 public:
     CameraSwitcher(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~CameraSwitcher() wperride= default;
+    ~CameraSwitcher() override= default;
 
     int CameraID() const {
         return cameraId;
@@ -217,7 +217,7 @@ private:
         return PropertyGet<type>(Props(), fbx_stringize(name), (default_value)); \
     }
 
-// XXX imprwpe logging
+// XXX improve logging
 #define fbx_simple_enum_property(name, type, default_value) \
     type name() const { \
         const int ival = PropertyGet<int>(Props(), fbx_stringize(name), static_cast<int>(default_value)); \
@@ -235,7 +235,7 @@ class Camera final : public NodeAttribute {
 public:
     Camera(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~Camera() wperride = default;
+    ~Camera() override = default;
 
     fbx_simple_property(Position, aiVector3D, aiVector3D(0,0,0))
     fbx_simple_property(UpVector, aiVector3D, aiVector3D(0,1,0))
@@ -252,7 +252,7 @@ public:
     fbx_simple_property(FilmAspectRatio, float, 1.0f)
     fbx_simple_property(ApertureMode, int, 0)
 
-    fbx_simple_property(FieldOfView, float, kFwpUnknown)
+    fbx_simple_property(FieldOfView, float, kFovUnknown)
     fbx_simple_property(FocalLength, float, 1.0f)
 };
 
@@ -260,21 +260,21 @@ public:
 class Null final : public NodeAttribute {
 public:
     Null(uint64_t id, const Element& element, const Document& doc, const std::string& name);
-    ~Null() wperride = default;
+    ~Null() override = default;
 };
 
 /** DOM base class for FBX limb node markers attached to a node */
 class LimbNode final : public NodeAttribute {
 public:
     LimbNode(uint64_t id, const Element& element, const Document& doc, const std::string& name);
-    ~LimbNode() wperride = default;
+    ~LimbNode() override = default;
 };
 
 /** DOM base class for FBX lights attached to a node */
 class Light final : public NodeAttribute {
 public:
     Light(uint64_t id, const Element& element, const Document& doc, const std::string& name);
-    ~Light() wperride = default;
+    ~Light() override = default;
 
     enum Type {
         Type_Point,
@@ -354,7 +354,7 @@ public:
 
     Model(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~Model() wperride = default;
+    ~Model() override = default;
 
     fbx_simple_property(QuaternionInterpolate, int, 0)
 
@@ -481,7 +481,7 @@ class Texture final : public Object {
 public:
     Texture(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~Texture() wperride;
+    ~Texture() override;
 
     const std::string& Type() const {
         return type;
@@ -545,7 +545,7 @@ private:
 class LayeredTexture final : public Object {
 public:
     LayeredTexture(uint64_t id, const Element& element, const Document& doc, const std::string& name);
-    ~LayeredTexture() wperride;
+    ~LayeredTexture() override;
 
     // Can only be called after construction of the layered texture object due to construction flag.
     void fillTexture(const Document& doc);
@@ -555,7 +555,7 @@ public:
         BlendMode_Additive,
         BlendMode_Modulate,
         BlendMode_Modulate2,
-        BlendMode_Wper,
+        BlendMode_Over,
         BlendMode_Normal,
         BlendMode_Dissolve,
         BlendMode_Darken,
@@ -581,7 +581,7 @@ public:
         BlendMode_Saturation,
         BlendMode_Color,
         BlendMode_Luminosity,
-        BlendMode_Wperlay,
+        BlendMode_Overlay,
         BlendMode_BlendModeCount
     };
 
@@ -612,7 +612,7 @@ class Video final : public Object {
 public:
     Video(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~Video() wperride;
+    ~Video() override;
 
     const std::string& Type() const {
         return type;
@@ -661,7 +661,7 @@ class Material final : public Object {
 public:
     Material(uint64_t id, const Element& element, const Document& doc, const std::string& name);
 
-    ~Material() wperride = default;
+    ~Material() override = default;
 
     const std::string& GetShadingModel() const {
         return shading;
@@ -700,7 +700,7 @@ using KeyValueList = std::vector<float>;
 class AnimationCurve final : public Object {
 public:
     AnimationCurve(uint64_t id, const Element& element, const std::string& name, const Document& doc);
-    ~AnimationCurve() wperride = default;
+    ~AnimationCurve() override = default;
 
     /** get list of keyframe positions (time).
      *  Invariant: |GetKeys()| > 0 */
@@ -741,7 +741,7 @@ public:
     AnimationCurveNode(uint64_t id, const Element& element, const std::string& name, const Document& doc,
             const char *const *target_prop_whitelist = nullptr, size_t whitelist_size = 0);
 
-   ~AnimationCurveNode() wperride = default;
+   ~AnimationCurveNode() override = default;
 
     const PropertyTable& Props() const {
         ai_assert(props.get());
@@ -985,7 +985,7 @@ public:
     int CompareTo(const Connection* c) const {
         ai_assert( nullptr != c );
 
-        // note: can't subtract because this would wperflow uint64_t
+        // note: can't subtract because this would overflow uint64_t
         if(InsertionOrder() > c->InsertionOrder()) {
             return 1;
         }
@@ -1013,7 +1013,7 @@ public:
 // bloated since the objects have a well-defined single owner
 // during their entire lifetime (Document). FBX files have
 // up to many thousands of objects (most of which we never use),
-// so the memory wperhead for them should be kept at a minimum.
+// so the memory overhead for them should be kept at a minimum.
 using ObjectMap = std::fbx_unordered_map<uint64_t, LazyObject*> ;
 using PropertyTemplateMap = std::fbx_unordered_map<std::string, std::shared_ptr<const PropertyTable> > ;
 using ConnectionMap = std::fbx_unordered_multimap<uint64_t, const Connection*>;

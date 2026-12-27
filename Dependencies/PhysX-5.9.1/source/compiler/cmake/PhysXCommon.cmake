@@ -141,7 +141,7 @@ SET(PHYSXCOMMON_GU_HEADERS
 	${GU_SOURCE_DIR}/include/GuIntersectionTriangleBoxRef.h
 	${GU_SOURCE_DIR}/include/GuIntersectionTriangleTriangle.h
 	${GU_SOURCE_DIR}/include/GuRaycastTests.h
-	${GU_SOURCE_DIR}/include/GuWperlapTests.h
+	${GU_SOURCE_DIR}/include/GuOverlapTests.h
 	${GU_SOURCE_DIR}/include/GuSweepTests.h
 	${GU_SOURCE_DIR}/include/GuCachedFuncs.h
 	${GU_SOURCE_DIR}/include/GuPruner.h
@@ -179,7 +179,7 @@ SET(PHYSXCOMMON_GU_SOURCE
 	${GU_SOURCE_DIR}/src/GuInternal.cpp
 	${GU_SOURCE_DIR}/src/GuMeshFactory.cpp
 	${GU_SOURCE_DIR}/src/GuMTD.cpp
-	${GU_SOURCE_DIR}/src/GuWperlapTests.cpp
+	${GU_SOURCE_DIR}/src/GuOverlapTests.cpp
 	${GU_SOURCE_DIR}/src/GuRaycastTests.cpp
 	${GU_SOURCE_DIR}/src/GuSweepMTD.cpp
 	${GU_SOURCE_DIR}/src/GuSweepSharedTests.cpp
@@ -329,7 +329,7 @@ SOURCE_GROUP(geomutils\\src\\gjk FILES ${PHYSXCOMMON_GU_GJK_SOURCE})
 SET(PHYSXCOMMON_GU_HF_SOURCE
 	${GU_SOURCE_DIR}/src/hf/GuHeightField.cpp
 	${GU_SOURCE_DIR}/src/hf/GuHeightFieldUtil.cpp
-	${GU_SOURCE_DIR}/src/hf/GuWperlapTestsHF.cpp
+	${GU_SOURCE_DIR}/src/hf/GuOverlapTestsHF.cpp
 	${GU_SOURCE_DIR}/src/hf/GuSweepsHF.cpp
 	${GU_SOURCE_DIR}/src/hf/GuEntityReport.h
 	${GU_SOURCE_DIR}/src/hf/GuHeightField.h
@@ -363,13 +363,13 @@ SOURCE_GROUP(geomutils\\src\\intersection FILES ${PHYSXCOMMON_GU_INTERSECTION_SO
 
 SET(PXCOMMON_BVH4_FILES
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_AABBSweep.cpp
-	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxWperlap.cpp
+	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxOverlap.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_CapsuleSweep.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_CapsuleSweepAA.cpp
-	${GU_SOURCE_DIR}/src/mesh/GuBV4_MeshMeshWperlap.cpp
+	${GU_SOURCE_DIR}/src/mesh/GuBV4_MeshMeshOverlap.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_OBBSweep.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_Raycast.cpp
-	${GU_SOURCE_DIR}/src/mesh/GuBV4_SphereWperlap.cpp
+	${GU_SOURCE_DIR}/src/mesh/GuBV4_SphereOverlap.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_SphereSweep.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuMidphaseBV4.cpp
 )
@@ -382,7 +382,7 @@ SET(PHYSXCOMMON_GU_MESH_SOURCE
 
 	${GU_SOURCE_DIR}/src/mesh/GuMeshQuery.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuMidphaseRTree.cpp
-	${GU_SOURCE_DIR}/src/mesh/GuWperlapTestsMesh.cpp
+	${GU_SOURCE_DIR}/src/mesh/GuOverlapTestsMesh.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuRTree.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuRTreeQueries.cpp
 	${GU_SOURCE_DIR}/src/mesh/GuSweepsMesh.cpp
@@ -399,8 +399,8 @@ SET(PHYSXCOMMON_GU_MESH_SOURCE
 	${GU_SOURCE_DIR}/src/mesh/GuBV4Build.h
 	${GU_SOURCE_DIR}/src/mesh/GuBV4Settings.h
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_AABBAABBSweepTest.h
-	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxBoxWperlapTest.h
-	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxWperlap_Internal.h
+	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxBoxOverlapTest.h
+	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxOverlap_Internal.h
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxSweep_Internal.h
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_BoxSweep_Params.h
 	${GU_SOURCE_DIR}/src/mesh/GuBV4_CapsuleSweep_Internal.h

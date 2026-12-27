@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -21,7 +21,7 @@ namespace WpCore::SceneSystem
 	* A flat representation of a serialized object.
 	*
 	* Every value is addressed by a path, which makes it possible to compare two versions of the same
-	* object, to wperride a single property of a prefab node and to restore it later without knowing
+	* object, to override a single property of a prefab node and to restore it later without knowing
 	* anything about the component that owns it.
 	*
 	* Path syntax:
@@ -50,7 +50,7 @@ namespace WpCore::SceneSystem
 	/**
 	* Rebuilds the content of the given element from a property map.
 	* Children are recreated in path order, which keeps repeated elements in the right order.
-	* Existing children of the given element are remwped first.
+	* Existing children of the given element are removed first.
 	* @param p_properties
 	* @param p_doc
 	* @param p_element

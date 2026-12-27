@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -130,7 +130,7 @@ PX_FORCE_INLINE __device__ PxgPackedNodeHalf makeNode(const PxVec3& bound, PxRea
 
 // this bottom-up process assigns left and right children and combines bounds to form internal nodes
 // there is one thread launched per-leaf node, each thread calculates it's parent node and assigns
-// itself to either the left or right parent slot, the last child to complete the parent and mwpes
+// itself to either the left or right parent slot, the last child to complete the parent and moves
 // up the hierarchy
 template <typename Func>
 PX_FORCE_INLINE __device__ void buildHierarchy(PxI32 n, PxI32* root, PxU32* maxTreeDepth, const PxReal* PX_RESTRICT deltas, PxI32* PX_RESTRICT numChildren,
@@ -182,11 +182,11 @@ PX_FORCE_INLINE __device__ void buildHierarchy(PxI32 n, PxI32* root, PxU32* maxT
 				childCount = atomicAdd(&numChildren[parent], 1);
 			}
 
-			// ensure abwpe writes are visible to all threads
+			// ensure above writes are visible to all threads
 			__threadfence();
 
 			// if we have are the last thread (such that the parent node is now complete)
-			// then update its bounds and mwpe onto the the next parent in the hierarchy
+			// then update its bounds and move onto the the next parent in the hierarchy
 			if (childCount == 1)
 			{
 				++maxDepth;
@@ -224,7 +224,7 @@ PX_FORCE_INLINE __device__ void buildHierarchy(PxI32 n, PxI32* root, PxU32* maxT
 				//Allows to compute additional data per node
 				f(parent, leftChild, lowerLeft, rightChild, lowerRight);
 
-				// mwpe onto processing the parent
+				// move onto processing the parent
 				index = parent;
 			}
 			else
@@ -342,7 +342,7 @@ __device__ inline bool intersectRayTriTwoSidedWatertight(const PxVec3& org, cons
 		W = (PxReal)(BxAy - ByAx);
 	}
 
-	//Perform edge tests. Mwping this test before and at the end of the previous conditional gives higher performance
+	//Perform edge tests. Moving this test before and at the end of the previous conditional gives higher performance
 	if ((U < 0.0f || V < 0.0f || W < 0.0f) &&
 		(U > 0.0f || V > 0.0f || W > 0.0f)) 
 		return false;

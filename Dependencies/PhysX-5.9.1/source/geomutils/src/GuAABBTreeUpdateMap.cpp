@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -69,7 +69,7 @@ void AABBTreeUpdateMap::initMap(PxU32 nbObjects, const AABBTree& tree)
 void AABBTreeUpdateMap::invalidate(PoolIndex prunerIndex0, PoolIndex prunerIndex1, AABBTree& tree)
 {
 	// prunerIndex0 and prunerIndex1 are both indices into the pool, not handles
-	// prunerIndex0 is the index in the pruning pool for the node that was just remwped
+	// prunerIndex0 is the index in the pruning pool for the node that was just removed
 	// prunerIndex1 is the index in the pruning pool for the node
 	const TreeNodeIndex nodeIndex0 = prunerIndex0<mMapping.size() ? mMapping[prunerIndex0] : INVALID_NODE_ID;
 	const TreeNodeIndex nodeIndex1 = prunerIndex1<mMapping.size() ? mMapping[prunerIndex1] : INVALID_NODE_ID;
@@ -160,7 +160,7 @@ void AABBTreeUpdateMap::invalidate(PoolIndex prunerIndex0, PoolIndex prunerIndex
 				if(prunerIndex1 == primitives[i])
 				{
 					foundIt = true;
-					primitives[i] = prunerIndex0;				// point node 1 to the pool object mwped to ID 0
+					primitives[i] = prunerIndex0;				// point node 1 to the pool object moved to ID 0
 					mMapping[prunerIndex0] = nodeIndex1;		// pool 0 is pointed at by node 1 now
 					mMapping[prunerIndex1] = INVALID_NODE_ID;	// pool 1 is no longer stored in the tree
 					break;

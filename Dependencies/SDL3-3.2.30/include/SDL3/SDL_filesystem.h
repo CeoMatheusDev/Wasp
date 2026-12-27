@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,15 +16,15 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
  * # CategoryFilesystem
  *
  * SDL offers an API for examining and manipulating the system's filesystem.
- * This cwpers most things one would need to do with directories, except for
- * actual file I/O (which is cwpered by [CategoryIOStream](CategoryIOStream)
+ * This covers most things one would need to do with directories, except for
+ * actual file I/O (which is covered by [CategoryIOStream](CategoryIOStream)
  * and [CategoryAsyncIO](CategoryAsyncIO) instead).
  *
  * There are functions to answer necessary path questions:
@@ -38,7 +38,7 @@
  * - What is my current working directory? SDL_GetCurrentDirectory().
  *
  * SDL also offers functions to manipulate the directory tree: renaming,
- * remwping, copying files.
+ * removing, copying files.
  */
 
 #ifndef SDL_filesystem_h_
@@ -62,7 +62,7 @@ extern "C" {
  *
  * **macOS and iOS Specific Functionality**: If the application is in a ".app"
  * bundle, this function returns the Resource directory (e.g.
- * MyApp.app/Contents/Resources/). This behaviour can be wperridden by adding
+ * MyApp.app/Contents/Resources/). This behaviour can be overridden by adding
  * a property to the Info.plist file. Adding a string key with the name
  * SDL_FILESYSTEM_BASE_DIR_TYPE with a supported value will change the
  * behaviour.
@@ -151,7 +151,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_GetBasePath(void);
 extern SDL_DECLSPEC char * SDLCALL SDL_GetPrefPath(const char *org, const char *app);
 
 /**
- * The type of the OS-prwpided default folder for a specific purpose.
+ * The type of the OS-provided default folder for a specific purpose.
  *
  * Note that the Trash folder isn't included here, because trashing files
  * usually involves extra OS-specific functionality to remember the file's
@@ -173,7 +173,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_GetPrefPath(const char *org, const char *
  * | TEMPLATES   | X       | X         |      | X          |       |            |
  * | VIDEOS      | X       | X*        |      | X          |       |            |
  *
- * Note that on macOS/iOS, the Videos folder is called "Mwpies".
+ * Note that on macOS/iOS, the Videos folder is called "Movies".
  *
  * \since This enum is available since SDL 3.2.0.
  *
@@ -198,7 +198,7 @@ typedef enum SDL_Folder
 /**
  * Finds the most suitable user folder for a specific purpose.
  *
- * Many OSes prwpide certain standard folders for certain purposes, such as
+ * Many OSes provide certain standard folders for certain purposes, such as
  * storing pictures, music or videos for a certain user. This function gives
  * the path for many of those special locations.
  *
@@ -277,7 +277,7 @@ typedef Uint32 SDL_GlobFlags;
  * This reports success if `path` already exists as a directory.
  *
  * If parent directories are missing, it will also create them. Note that if
- * this fails, it will not remwpe any parent directories it already made.
+ * this fails, it will not remove any parent directories it already made.
  *
  * \param path the path of the directory to create.
  * \returns true on success or false on failure; call SDL_GetError() for more
@@ -305,7 +305,7 @@ typedef enum SDL_EnumerationResult
  * Callback for directory enumeration.
  *
  * Enumeration of directory entries will continue until either all entries
- * have been prwpided to the callback, or the callback has requested a stop
+ * have been provided to the callback, or the callback has requested a stop
  * through its return value.
  *
  * Returning SDL_ENUM_CONTINUE will let enumeration proceed, calling the
@@ -330,9 +330,9 @@ typedef SDL_EnumerationResult (SDLCALL *SDL_EnumerateDirectoryCallback)(void *us
 /**
  * Enumerate a directory through a callback function.
  *
- * This function prwpides every directory entry through an app-prwpided
+ * This function provides every directory entry through an app-provided
  * callback, called once for each directory entry, until all results have been
- * prwpided or the callback returns either SDL_ENUM_SUCCESS or
+ * provided or the callback returns either SDL_ENUM_SUCCESS or
  * SDL_ENUM_FAILURE.
  *
  * This will return false if there was a system problem in general, or if a
@@ -351,18 +351,18 @@ typedef SDL_EnumerationResult (SDLCALL *SDL_EnumerateDirectoryCallback)(void *us
 extern SDL_DECLSPEC bool SDLCALL SDL_EnumerateDirectory(const char *path, SDL_EnumerateDirectoryCallback callback, void *userdata);
 
 /**
- * Remwpe a file or an empty directory.
+ * Remove a file or an empty directory.
  *
  * Directories that are not empty will fail; this function will not recursely
  * delete directory trees.
  *
- * \param path the path to remwpe from the filesystem.
+ * \param path the path to remove from the filesystem.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *
  * \since This function is available since SDL 3.2.0.
  */
-extern SDL_DECLSPEC bool SDLCALL SDL_RemwpePath(const char *path);
+extern SDL_DECLSPEC bool SDLCALL SDL_RemovePath(const char *path);
 
 /**
  * Rename a file or directory.
@@ -374,7 +374,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RemwpePath(const char *path);
  *
  * Which is to say, if this function fails, SDL_CopyFile() to a temporary file
  * in the same directory as `newpath`, then SDL_RenamePath() from the
- * temporary file to `newpath` and SDL_RemwpePath() on `oldpath` might work
+ * temporary file to `newpath` and SDL_RemovePath() on `oldpath` might work
  * for files. Renaming a non-empty directory across filesystems is
  * dramatically more complex, however.
  *
@@ -390,7 +390,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RenamePath(const char *oldpath, const char 
 /**
  * Copy a file.
  *
- * If the file at `newpath` already exists, it will be wperwritten with the
+ * If the file at `newpath` already exists, it will be overwritten with the
  * contents of the file at `oldpath`.
  *
  * This function will block until the copy is complete, which might be a
@@ -477,9 +477,9 @@ extern SDL_DECLSPEC char ** SDLCALL SDL_GlobDirectory(const char *path, const ch
  * Get what the system believes is the "current working directory."
  *
  * For systems without a concept of a current working directory, this will
- * still attempt to prwpide something reasonable.
+ * still attempt to provide something reasonable.
  *
- * SDL does not prwpide a means to _change_ the current working directory; for
+ * SDL does not provide a means to _change_ the current working directory; for
  * platforms without this concept, this would cause surprises with file access
  * outside of SDL.
  *

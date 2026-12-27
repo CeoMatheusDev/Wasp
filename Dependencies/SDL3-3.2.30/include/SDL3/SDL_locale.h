@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -24,7 +24,7 @@
  *
  * SDL locale services.
  *
- * This prwpides a way to get a list of preferred locales (language plus
+ * This provides a way to get a list of preferred locales (language plus
  * country) for the user. There is exactly one function:
  * SDL_GetPreferredLocales(), which handles all the heavy lifting, and offers
  * documentation on all the strange ways humans might have configured their
@@ -46,7 +46,7 @@ extern "C" {
 #endif
 
 /**
- * A struct to prwpide locale data.
+ * A struct to provide locale data.
  *
  * Locale data is split into a spoken language, like English, and an optional
  * country, like Canada. The language will be in ISO-639 format (so English

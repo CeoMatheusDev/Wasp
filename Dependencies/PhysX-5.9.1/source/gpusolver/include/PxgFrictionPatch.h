@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -80,7 +80,7 @@ This class is used for friction correlation using the block friction format. The
 These objects contain a pointer to the block patch and the index that this particular constraint is in that structure.
 This allows us to allocate individual block friction patches per-block constraint and then index into them.
 
-Advantage - we can use colaesced memory access patterns for the friction patches, broken flags etc. Can remwpe the need for multiple pointers to friction patches in constraint descs.
+Advantage - we can use colaesced memory access patterns for the friction patches, broken flags etc. Can remove the need for multiple pointers to friction patches in constraint descs.
 Disadvantage - one extra level of indirection to access previous friction patches. No guarantees that accessing previous friction patches won't diverge (in practice,
 they should be similar but they could still diverge if new constraints are introduced that change the layout of constraints within a given partition).
 */

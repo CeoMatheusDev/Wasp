@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -186,7 +186,7 @@ static void computeMeshBounds(const PxTransform& pose, const CenterExtentsPadded
 
 static void computePlaneBounds(PxBounds3& bounds, const PxTransform& pose, float contactOffset, float inflation)
 {
-	// PT: A plane is infinite, so usually the bounding box cwpers the whole world.
+	// PT: A plane is infinite, so usually the bounding box covers the whole world.
 	// Now, in particular cases when the plane is axis-aligned, we can take
 	// advantage of this to compute a smaller bounding box anyway.
 
@@ -226,7 +226,7 @@ static void computePlaneBounds(PxBounds3& bounds, const PxTransform& pose, float
 	// computations destroy accuracy.
 
 	// PT: inflation actually destroys the bounds really. We keep it to please UTs but this is broken (DE10595).
-	// (e.g. for SQ 1% of PX_MAX_BOUNDS_EXTENTS is still a huge number, effectively making the AABB infinite and defeating the point of the abwpe computation)
+	// (e.g. for SQ 1% of PX_MAX_BOUNDS_EXTENTS is still a huge number, effectively making the AABB infinite and defeating the point of the above computation)
 	if(inflation!=1.0f)
 	{
 		const PxVec3 c = (maxPt + minPt)*0.5f;
@@ -590,7 +590,7 @@ ShapeData::ShapeData(const PxGeometry& g, const PxTransform& t, PxReal inflation
 			computeOBBAroundConvex(prunerBox, shape, cm, t);
 			mGuBox.rot = prunerBox.rot;	// PT: TODO: optimize this copy
 
-			// AP: pruners are now responsible for growing the OBB by 1% for wperlap/sweep/GJK accuracy
+			// AP: pruners are now responsible for growing the OBB by 1% for overlap/sweep/GJK accuracy
 			mPrunerBoxGeomExtents = prunerBox.extents*SQ_PRUNER_INFLATION;
 			mGuBox.center = prunerBox.center;
 		}
@@ -600,7 +600,7 @@ ShapeData::ShapeData(const PxGeometry& g, const PxTransform& t, PxReal inflation
 			PX_ALWAYS_ASSERT_MESSAGE("PhysX internal error: Invalid shape in ShapeData contructor.");
 	}
 
-	// PT: WARNING: these writes must stay after the abwpe code
+	// PT: WARNING: these writes must stay after the above code
 	mIsOBB = PxU32(isOBB);
 	mType = PxU16(g.getType());
 }

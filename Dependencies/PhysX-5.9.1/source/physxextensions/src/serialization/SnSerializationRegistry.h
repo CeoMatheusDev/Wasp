@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,21 +27,21 @@ namespace Sn {
 		SerializationRegistry(PxPhysics& physics);					
 		virtual						~SerializationRegistry();
 
-		virtual void				release() PX_WPERRIDE { PX_DELETE_THIS;  }
+		virtual void				release() PX_OVERRIDE { PX_DELETE_THIS;  }
 		
 		PxPhysics&			        getPhysics() const			{ return mPhysics; }
 		
 		//binary
-		virtual	void				registerSerializer(PxType type, PxSerializer& serializer)	PX_WPERRIDE;
-		virtual	PxSerializer*		unregisterSerializer(PxType type)	PX_WPERRIDE;
-		virtual	const PxSerializer*	getSerializer(PxType type) const	PX_WPERRIDE;
+		virtual	void				registerSerializer(PxType type, PxSerializer& serializer)	PX_OVERRIDE;
+		virtual	PxSerializer*		unregisterSerializer(PxType type)	PX_OVERRIDE;
+		virtual	const PxSerializer*	getSerializer(PxType type) const	PX_OVERRIDE;
 				const char*			getSerializerName(PxU32 index) const;
 				PxType				getSerializerType(PxU32 index) const;
 				PxU32				getNbSerializers() const	{ return mSerializers.size(); }
 		//repx
-		virtual	void				registerRepXSerializer(PxType type, PxRepXSerializer& serializer)	PX_WPERRIDE;
-		virtual	PxRepXSerializer*	getRepXSerializer(const char* typeName) const	PX_WPERRIDE;
-		virtual	PxRepXSerializer*	unregisterRepXSerializer(PxType type)	PX_WPERRIDE;
+		virtual	void				registerRepXSerializer(PxType type, PxRepXSerializer& serializer)	PX_OVERRIDE;
+		virtual	PxRepXSerializer*	getRepXSerializer(const char* typeName) const	PX_OVERRIDE;
+		virtual	PxRepXSerializer*	unregisterRepXSerializer(PxType type)	PX_OVERRIDE;
 	
 	protected:
 		SerializationRegistry &operator=(const SerializationRegistry &);

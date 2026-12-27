@@ -3,5 +3,5 @@
 --- Represents a Prefab asset reference
 ---@class Prefab
 ---@field path string
----@wperload fun(): Prefab
+---@overload fun(): Prefab
 Prefab = {}

@@ -56,7 +56,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                               reinterpret_cast<VkInstance *>( &instance ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::createInstance" );
 
-    return detail::createResultValueType( result_, std::mwpe( instance ) );
+    return detail::createResultValueType( result_, std::move( instance ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -172,7 +172,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       physicalDevices.resize( physicalDeviceCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( physicalDevices ) );
+    return detail::createResultValueType( result_, std::move( physicalDevices ) );
   }
 
   // wrapper function for command vkEnumeratePhysicalDevices, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumeratePhysicalDevices.html
@@ -212,7 +212,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       physicalDevices.resize( physicalDeviceCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( physicalDevices ) );
+    return detail::createResultValueType( result_, std::move( physicalDevices ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -344,7 +344,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                       reinterpret_cast<VkImageFormatProperties *>( &imageFormatProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getImageFormatProperties" );
 
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -620,7 +620,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             reinterpret_cast<VkDevice *>( &device ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::createDevice" );
 
-    return detail::createResultValueType( result_, std::mwpe( device ) );
+    return detail::createResultValueType( result_, std::move( device ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -739,7 +739,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkEnumerateInstanceExtensionProperties, see
@@ -781,7 +781,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -843,7 +843,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkEnumerateDeviceExtensionProperties, see
@@ -888,7 +888,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -945,7 +945,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkEnumerateInstanceLayerProperties, see
@@ -985,7 +985,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -1044,7 +1044,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkEnumerateDeviceLayerProperties, see
@@ -1085,7 +1085,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -1273,7 +1273,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                               reinterpret_cast<VkDeviceMemory *>( &memory ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::allocateMemory" );
 
-    return detail::createResultValueType( result_, std::mwpe( memory ) );
+    return detail::createResultValueType( result_, std::move( memory ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -1415,7 +1415,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                          &pData ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::mapMemory" );
 
-    return detail::createResultValueType( result_, std::mwpe( pData ) );
+    return detail::createResultValueType( result_, std::move( pData ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -2011,7 +2011,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                            reinterpret_cast<VkFence *>( &fence ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createFence" );
 
-    return detail::createResultValueType( result_, std::mwpe( fence ) );
+    return detail::createResultValueType( result_, std::move( fence ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -2257,7 +2257,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                reinterpret_cast<VkSemaphore *>( &semaphore ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSemaphore" );
 
-    return detail::createResultValueType( result_, std::mwpe( semaphore ) );
+    return detail::createResultValueType( result_, std::move( semaphore ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -2398,7 +2398,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                reinterpret_cast<VkQueryPool *>( &queryPool ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createQueryPool" );
 
-    return detail::createResultValueType( result_, std::mwpe( queryPool ) );
+    return detail::createResultValueType( result_, std::move( queryPool ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -2631,7 +2631,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             reinterpret_cast<VkBuffer *>( &buffer ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createBuffer" );
 
-    return detail::createResultValueType( result_, std::mwpe( buffer ) );
+    return detail::createResultValueType( result_, std::move( buffer ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -2766,7 +2766,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                            reinterpret_cast<VkImage *>( &image ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createImage" );
 
-    return detail::createResultValueType( result_, std::mwpe( image ) );
+    return detail::createResultValueType( result_, std::move( image ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -2944,7 +2944,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                reinterpret_cast<VkImageView *>( &view ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createImageView" );
 
-    return detail::createResultValueType( result_, std::mwpe( view ) );
+    return detail::createResultValueType( result_, std::move( view ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -3085,7 +3085,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkCommandPool *>( &commandPool ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createCommandPool" );
 
-    return detail::createResultValueType( result_, std::mwpe( commandPool ) );
+    return detail::createResultValueType( result_, std::move( commandPool ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -3267,7 +3267,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                       reinterpret_cast<VkCommandBuffer *>( commandBuffers.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::allocateCommandBuffers" );
 
-    return detail::createResultValueType( result_, std::mwpe( commandBuffers ) );
+    return detail::createResultValueType( result_, std::move( commandBuffers ) );
   }
 
   // wrapper function for command vkAllocateCommandBuffers, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkAllocateCommandBuffers.html
@@ -3294,7 +3294,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                       reinterpret_cast<VkCommandBuffer *>( commandBuffers.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::allocateCommandBuffers" );
 
-    return detail::createResultValueType( result_, std::mwpe( commandBuffers ) );
+    return detail::createResultValueType( result_, std::move( commandBuffers ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -3328,7 +3328,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueCommandBuffers.push_back( UniqueHandle<CommandBuffer, Dispatch>( commandBuffer, deleter ) );
     }
-    return detail::createResultValueType( result_, std::mwpe( uniqueCommandBuffers ) );
+    return detail::createResultValueType( result_, std::move( uniqueCommandBuffers ) );
   }
 
   // wrapper function for command vkAllocateCommandBuffers, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkAllocateCommandBuffers.html
@@ -3362,7 +3362,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueCommandBuffers.push_back( UniqueHandle<CommandBuffer, Dispatch>( commandBuffer, deleter ) );
     }
-    return detail::createResultValueType( result_, std::mwpe( uniqueCommandBuffers ) );
+    return detail::createResultValueType( result_, std::move( uniqueCommandBuffers ) );
   }
 #  endif /* VULKAN_HPP_NO_SMART_HANDLE */
 #endif   /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
@@ -4025,7 +4025,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                            reinterpret_cast<VkEvent *>( &event ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createEvent" );
 
-    return detail::createResultValueType( result_, std::mwpe( event ) );
+    return detail::createResultValueType( result_, std::move( event ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -4265,7 +4265,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                 reinterpret_cast<VkBufferView *>( &view ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createBufferView" );
 
-    return detail::createResultValueType( result_, std::mwpe( view ) );
+    return detail::createResultValueType( result_, std::move( view ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -4407,7 +4407,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkShaderModule *>( &shaderModule ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createShaderModule" );
 
-    return detail::createResultValueType( result_, std::mwpe( shaderModule ) );
+    return detail::createResultValueType( result_, std::move( shaderModule ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -4551,7 +4551,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkPipelineCache *>( &pipelineCache ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createPipelineCache" );
 
-    return detail::createResultValueType( result_, std::mwpe( pipelineCache ) );
+    return detail::createResultValueType( result_, std::move( pipelineCache ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -4708,7 +4708,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetPipelineCacheData, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPipelineCacheData.html
@@ -4749,7 +4749,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -4967,7 +4967,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateComputePipelines, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateComputePipelines.html
@@ -5013,7 +5013,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateComputePipelines, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateComputePipelines.html
@@ -5157,7 +5157,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     reinterpret_cast<VkPipelineLayout *>( &pipelineLayout ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createPipelineLayout" );
 
-    return detail::createResultValueType( result_, std::mwpe( pipelineLayout ) );
+    return detail::createResultValueType( result_, std::move( pipelineLayout ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -5300,7 +5300,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                              reinterpret_cast<VkSampler *>( &sampler ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSampler" );
 
-    return detail::createResultValueType( result_, std::mwpe( sampler ) );
+    return detail::createResultValueType( result_, std::move( sampler ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -5438,7 +5438,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkDescriptorSetLayout *>( &setLayout ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createDescriptorSetLayout" );
 
-    return detail::createResultValueType( result_, std::mwpe( setLayout ) );
+    return detail::createResultValueType( result_, std::move( setLayout ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -5587,7 +5587,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     reinterpret_cast<VkDescriptorPool *>( &descriptorPool ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createDescriptorPool" );
 
-    return detail::createResultValueType( result_, std::mwpe( descriptorPool ) );
+    return detail::createResultValueType( result_, std::move( descriptorPool ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -5770,7 +5770,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                       reinterpret_cast<VkDescriptorSet *>( descriptorSets.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::allocateDescriptorSets" );
 
-    return detail::createResultValueType( result_, std::mwpe( descriptorSets ) );
+    return detail::createResultValueType( result_, std::move( descriptorSets ) );
   }
 
   // wrapper function for command vkAllocateDescriptorSets, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkAllocateDescriptorSets.html
@@ -5797,7 +5797,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                       reinterpret_cast<VkDescriptorSet *>( descriptorSets.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::allocateDescriptorSets" );
 
-    return detail::createResultValueType( result_, std::mwpe( descriptorSets ) );
+    return detail::createResultValueType( result_, std::move( descriptorSets ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -5831,7 +5831,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueDescriptorSets.push_back( UniqueHandle<DescriptorSet, Dispatch>( descriptorSet, deleter ) );
     }
-    return detail::createResultValueType( result_, std::mwpe( uniqueDescriptorSets ) );
+    return detail::createResultValueType( result_, std::move( uniqueDescriptorSets ) );
   }
 
   // wrapper function for command vkAllocateDescriptorSets, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkAllocateDescriptorSets.html
@@ -5865,7 +5865,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueDescriptorSets.push_back( UniqueHandle<DescriptorSet, Dispatch>( descriptorSet, deleter ) );
     }
-    return detail::createResultValueType( result_, std::mwpe( uniqueDescriptorSets ) );
+    return detail::createResultValueType( result_, std::move( uniqueDescriptorSets ) );
   }
 #  endif /* VULKAN_HPP_NO_SMART_HANDLE */
 #endif   /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
@@ -6459,7 +6459,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateGraphicsPipelines, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateGraphicsPipelines.html
@@ -6505,7 +6505,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateGraphicsPipelines, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateGraphicsPipelines.html
@@ -6580,7 +6580,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkFramebuffer *>( &framebuffer ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createFramebuffer" );
 
-    return detail::createResultValueType( result_, std::mwpe( framebuffer ) );
+    return detail::createResultValueType( result_, std::move( framebuffer ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -6722,7 +6722,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                 reinterpret_cast<VkRenderPass *>( &renderPass ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createRenderPass" );
 
-    return detail::createResultValueType( result_, std::mwpe( renderPass ) );
+    return detail::createResultValueType( result_, std::move( renderPass ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -7467,7 +7467,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Result   result_ = static_cast<Result>( d.vkEnumerateInstanceVersion( &apiVersion ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::enumerateInstanceVersion" );
 
-    return detail::createResultValueType( result_, std::mwpe( apiVersion ) );
+    return detail::createResultValueType( result_, std::move( apiVersion ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -7664,7 +7664,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       physicalDeviceGroupProperties.resize( physicalDeviceGroupCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( physicalDeviceGroupProperties ) );
+    return detail::createResultValueType( result_, std::move( physicalDeviceGroupProperties ) );
   }
 
   // wrapper function for command vkEnumeratePhysicalDeviceGroups, see
@@ -7708,7 +7708,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       physicalDeviceGroupProperties.resize( physicalDeviceGroupCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( physicalDeviceGroupProperties ) );
+    return detail::createResultValueType( result_, std::move( physicalDeviceGroupProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -8185,7 +8185,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkImageFormatProperties2 *>( &imageFormatProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getImageFormatProperties2" );
 
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceImageFormatProperties2, see
@@ -8217,7 +8217,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkImageFormatProperties2 *>( &imageFormatProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getImageFormatProperties2" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -8820,7 +8820,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                               reinterpret_cast<VkDescriptorUpdateTemplate *>( &descriptorUpdateTemplate ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createDescriptorUpdateTemplate" );
 
-    return detail::createResultValueType( result_, std::mwpe( descriptorUpdateTemplate ) );
+    return detail::createResultValueType( result_, std::move( descriptorUpdateTemplate ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -9093,7 +9093,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                             reinterpret_cast<VkSamplerYcbcrConversion *>( &ycbcrConversion ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSamplerYcbcrConversion" );
 
-    return detail::createResultValueType( result_, std::mwpe( ycbcrConversion ) );
+    return detail::createResultValueType( result_, std::move( ycbcrConversion ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -9259,7 +9259,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Result   result_ = static_cast<Result>( d.vkGetSemaphoreCounterValue( static_cast<VkDevice>( m_device ), static_cast<VkSemaphore>( semaphore ), &value ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSemaphoreCounterValue" );
 
-    return detail::createResultValueType( result_, std::mwpe( value ) );
+    return detail::createResultValueType( result_, std::move( value ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -9534,7 +9534,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkRenderPass *>( &renderPass ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createRenderPass2" );
 
-    return detail::createResultValueType( result_, std::mwpe( renderPass ) );
+    return detail::createResultValueType( result_, std::move( renderPass ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -9732,7 +9732,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       toolProperties.resize( toolCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( toolProperties ) );
+    return detail::createResultValueType( result_, std::move( toolProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceToolProperties, see
@@ -9774,7 +9774,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       toolProperties.resize( toolCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( toolProperties ) );
+    return detail::createResultValueType( result_, std::move( toolProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -9819,7 +9819,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                      reinterpret_cast<VkPrivateDataSlot *>( &privateDataSlot ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createPrivateDataSlot" );
 
-    return detail::createResultValueType( result_, std::mwpe( privateDataSlot ) );
+    return detail::createResultValueType( result_, std::move( privateDataSlot ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -11009,7 +11009,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkMapMemory2( static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryMapInfo const *>( &memoryMapInfo ), &pData ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::mapMemory2" );
 
-    return detail::createResultValueType( result_, std::mwpe( pData ) );
+    return detail::createResultValueType( result_, std::move( pData ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -11841,7 +11841,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkPhysicalDevice>( m_physicalDevice ), queueFamilyIndex, static_cast<VkSurfaceKHR>( surface ), reinterpret_cast<VkBool32 *>( &supported ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getSurfaceSupportKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( supported ) );
+    return detail::createResultValueType( result_, std::move( supported ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -11885,7 +11885,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                        reinterpret_cast<VkSurfaceCapabilitiesKHR *>( &surfaceCapabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getSurfaceCapabilitiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surfaceCapabilities ) );
+    return detail::createResultValueType( result_, std::move( surfaceCapabilities ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -11949,7 +11949,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       surfaceFormats.resize( surfaceFormatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( surfaceFormats ) );
+    return detail::createResultValueType( result_, std::move( surfaceFormats ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfaceFormatsKHR, see
@@ -11993,7 +11993,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       surfaceFormats.resize( surfaceFormatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( surfaceFormats ) );
+    return detail::createResultValueType( result_, std::move( surfaceFormats ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12057,7 +12057,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       presentModes.resize( presentModeCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( presentModes ) );
+    return detail::createResultValueType( result_, std::move( presentModes ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfacePresentModesKHR, see
@@ -12101,7 +12101,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       presentModes.resize( presentModeCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( presentModes ) );
+    return detail::createResultValueType( result_, std::move( presentModes ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12148,7 +12148,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkSwapchainKHR *>( &swapchain ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSwapchainKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( swapchain ) );
+    return detail::createResultValueType( result_, std::move( swapchain ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -12306,7 +12306,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       swapchainImages.resize( swapchainImageCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( swapchainImages ) );
+    return detail::createResultValueType( result_, std::move( swapchainImages ) );
   }
 
   // wrapper function for command vkGetSwapchainImagesKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSwapchainImagesKHR.html
@@ -12349,7 +12349,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       swapchainImages.resize( swapchainImageCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( swapchainImages ) );
+    return detail::createResultValueType( result_, std::move( swapchainImages ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12488,7 +12488,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkDeviceGroupPresentCapabilitiesKHR *>( &deviceGroupPresentCapabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getGroupPresentCapabilitiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( deviceGroupPresentCapabilities ) );
+    return detail::createResultValueType( result_, std::move( deviceGroupPresentCapabilities ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12531,7 +12531,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkSurfaceKHR>( surface ), reinterpret_cast<VkDeviceGroupPresentModeFlagsKHR *>( &modes ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getGroupSurfacePresentModesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( modes ) );
+    return detail::createResultValueType( result_, std::move( modes ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12592,7 +12592,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       rects.resize( rectCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( rects ) );
+    return detail::createResultValueType( result_, std::move( rects ) );
   }
 
   // wrapper function for command vkGetPhysicalDevicePresentRectanglesKHR, see
@@ -12635,7 +12635,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       rects.resize( rectCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( rects ) );
+    return detail::createResultValueType( result_, std::move( rects ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12745,7 +12745,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceDisplayPropertiesKHR, see
@@ -12786,7 +12786,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12846,7 +12846,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceDisplayPlanePropertiesKHR, see
@@ -12888,7 +12888,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -12948,7 +12948,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       displays.resize( displayCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( displays ) );
+    return detail::createResultValueType( result_, std::move( displays ) );
   }
 
   // wrapper function for command vkGetDisplayPlaneSupportedDisplaysKHR, see
@@ -12990,7 +12990,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       displays.resize( displayCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( displays ) );
+    return detail::createResultValueType( result_, std::move( displays ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -13054,7 +13054,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetDisplayModePropertiesKHR, see
@@ -13099,7 +13099,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -13146,7 +13146,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     reinterpret_cast<VkDisplayModeKHR *>( &mode ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::createDisplayModeKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( mode ) );
+    return detail::createResultValueType( result_, std::move( mode ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13221,7 +13221,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                               reinterpret_cast<VkDisplayPlaneCapabilitiesKHR *>( &capabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getDisplayPlaneCapabilitiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( capabilities ) );
+    return detail::createResultValueType( result_, std::move( capabilities ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -13268,7 +13268,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                             reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createDisplayPlaneSurfaceKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13351,7 +13351,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkSwapchainKHR *>( swapchains.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSharedSwapchainsKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( swapchains ) );
+    return detail::createResultValueType( result_, std::move( swapchains ) );
   }
 
   // wrapper function for command vkCreateSharedSwapchainsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateSharedSwapchainsKHR.html
@@ -13383,7 +13383,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkSwapchainKHR *>( swapchains.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSharedSwapchainsKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( swapchains ) );
+    return detail::createResultValueType( result_, std::move( swapchains ) );
   }
 
   // wrapper function for command vkCreateSharedSwapchainsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateSharedSwapchainsKHR.html
@@ -13409,7 +13409,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkSwapchainKHR *>( &swapchain ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSharedSwapchainKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( swapchain ) );
+    return detail::createResultValueType( result_, std::move( swapchain ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13446,7 +13446,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueSwapchains.push_back( UniqueHandle<SwapchainKHR, Dispatch>( swapchain, deleter ) );
     }
-    return detail::createResultValueType( result_, std::mwpe( uniqueSwapchains ) );
+    return detail::createResultValueType( result_, std::move( uniqueSwapchains ) );
   }
 
   // wrapper function for command vkCreateSharedSwapchainsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateSharedSwapchainsKHR.html
@@ -13484,7 +13484,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueSwapchains.push_back( UniqueHandle<SwapchainKHR, Dispatch>( swapchain, deleter ) );
     }
-    return detail::createResultValueType( result_, std::mwpe( uniqueSwapchains ) );
+    return detail::createResultValueType( result_, std::move( uniqueSwapchains ) );
   }
 
   // wrapper function for command vkCreateSharedSwapchainsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateSharedSwapchainsKHR.html
@@ -13559,7 +13559,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createXlibSurfaceKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13675,7 +13675,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createXcbSurfaceKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13793,7 +13793,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                        reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createWaylandSurfaceKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13910,7 +13910,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                        reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createAndroidSurfaceKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -13986,7 +13986,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                      reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createWin32SurfaceKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -14078,7 +14078,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                             reinterpret_cast<VkDebugReportCallbackEXT *>( &callback ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createDebugReportCallbackEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( callback ) );
+    return detail::createResultValueType( result_, std::move( callback ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -14451,7 +14451,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                      reinterpret_cast<VkVideoCapabilitiesKHR *>( &capabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getVideoCapabilitiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( capabilities ) );
+    return detail::createResultValueType( result_, std::move( capabilities ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceVideoCapabilitiesKHR, see
@@ -14481,7 +14481,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                      reinterpret_cast<VkVideoCapabilitiesKHR *>( &capabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getVideoCapabilitiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -14552,7 +14552,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       videoFormatProperties.resize( videoFormatPropertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( videoFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( videoFormatProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceVideoFormatPropertiesKHR, see
@@ -14603,7 +14603,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       videoFormatProperties.resize( videoFormatPropertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( videoFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( videoFormatProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceVideoFormatPropertiesKHR, see
@@ -14663,7 +14663,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       structureChains[i].template get<VideoFormatPropertiesKHR>() = videoFormatProperties[i];
     }
-    return detail::createResultValueType( result_, std::mwpe( structureChains ) );
+    return detail::createResultValueType( result_, std::move( structureChains ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceVideoFormatPropertiesKHR, see
@@ -14724,7 +14724,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       structureChains[i].template get<VideoFormatPropertiesKHR>() = videoFormatProperties[i];
     }
-    return detail::createResultValueType( result_, std::mwpe( structureChains ) );
+    return detail::createResultValueType( result_, std::move( structureChains ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -14769,7 +14769,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                      reinterpret_cast<VkVideoSessionKHR *>( &videoSession ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createVideoSessionKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( videoSession ) );
+    return detail::createResultValueType( result_, std::move( videoSession ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -14936,7 +14936,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       memoryRequirements.resize( memoryRequirementsCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( memoryRequirements ) );
+    return detail::createResultValueType( result_, std::move( memoryRequirements ) );
   }
 
   // wrapper function for command vkGetVideoSessionMemoryRequirementsKHR, see
@@ -14984,7 +14984,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       memoryRequirements.resize( memoryRequirementsCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( memoryRequirements ) );
+    return detail::createResultValueType( result_, std::move( memoryRequirements ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -15077,7 +15077,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                reinterpret_cast<VkVideoSessionParametersKHR *>( &videoSessionParameters ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createVideoSessionParametersKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( videoSessionParameters ) );
+    return detail::createResultValueType( result_, std::move( videoSessionParameters ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -15638,7 +15638,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkCuModuleNVX *>( &module ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createCuModuleNVX" );
 
-    return detail::createResultValueType( result_, std::mwpe( module ) );
+    return detail::createResultValueType( result_, std::move( module ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -15711,7 +15711,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkCuFunctionNVX *>( &function ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createCuFunctionNVX" );
 
-    return detail::createResultValueType( result_, std::mwpe( function ) );
+    return detail::createResultValueType( result_, std::move( function ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -16020,7 +16020,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkImageView>( imageView ), reinterpret_cast<VkImageViewAddressPropertiesNVX *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getImageViewAddressNVX" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -16153,7 +16153,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       info.resize( infoSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( info ) );
+    return detail::createResultValueType( result_, std::move( info ) );
   }
 
   // wrapper function for command vkGetShaderInfoAMD, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetShaderInfoAMD.html
@@ -16202,7 +16202,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       info.resize( infoSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( info ) );
+    return detail::createResultValueType( result_, std::move( info ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -16299,7 +16299,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                 reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createStreamDescriptorSurfaceGGP" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -16401,7 +16401,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             reinterpret_cast<VkExternalImageFormatPropertiesNV *>( &externalImageFormatProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getExternalImageFormatPropertiesNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( externalImageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( externalImageFormatProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -16444,7 +16444,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkDeviceMemory>( memory ), static_cast<VkExternalMemoryHandleTypeFlagsNV>( handleType ), &handle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryWin32HandleNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( handle ) );
+    return detail::createResultValueType( result_, std::move( handle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -16686,7 +16686,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                            reinterpret_cast<VkImageFormatProperties2 *>( &imageFormatProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getImageFormatProperties2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceImageFormatProperties2KHR, see
@@ -16718,7 +16718,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                            reinterpret_cast<VkImageFormatProperties2 *>( &imageFormatProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getImageFormatProperties2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -17194,7 +17194,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createViSurfaceNN" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -17303,7 +17303,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       physicalDeviceGroupProperties.resize( physicalDeviceGroupCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( physicalDeviceGroupProperties ) );
+    return detail::createResultValueType( result_, std::move( physicalDeviceGroupProperties ) );
   }
 
   // wrapper function for command vkEnumeratePhysicalDeviceGroupsKHR, see
@@ -17348,7 +17348,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       physicalDeviceGroupProperties.resize( physicalDeviceGroupCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( physicalDeviceGroupProperties ) );
+    return detail::createResultValueType( result_, std::move( physicalDeviceGroupProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -17438,7 +17438,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryGetWin32HandleInfoKHR const *>( &getWin32HandleInfo ), &handle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryWin32HandleKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( handle ) );
+    return detail::createResultValueType( result_, std::move( handle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -17486,7 +17486,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkMemoryWin32HandlePropertiesKHR *>( &memoryWin32HandleProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryWin32HandlePropertiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( memoryWin32HandleProperties ) );
+    return detail::createResultValueType( result_, std::move( memoryWin32HandleProperties ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -17528,7 +17528,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkGetMemoryFdKHR( static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryGetFdInfoKHR const *>( &getFdInfo ), &fd ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryFdKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( fd ) );
+    return detail::createResultValueType( result_, std::move( fd ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -17572,7 +17572,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkMemoryFdPropertiesKHR *>( &memoryFdProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryFdPropertiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( memoryFdProperties ) );
+    return detail::createResultValueType( result_, std::move( memoryFdProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -17703,7 +17703,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkSemaphoreGetWin32HandleInfoKHR const *>( &getWin32HandleInfo ), &handle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSemaphoreWin32HandleKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( handle ) );
+    return detail::createResultValueType( result_, std::move( handle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -17785,7 +17785,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkGetSemaphoreFdKHR( static_cast<VkDevice>( m_device ), reinterpret_cast<VkSemaphoreGetFdInfoKHR const *>( &getFdInfo ), &fd ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSemaphoreFdKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( fd ) );
+    return detail::createResultValueType( result_, std::move( fd ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -17991,7 +17991,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkDescriptorUpdateTemplate *>( &descriptorUpdateTemplate ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createDescriptorUpdateTemplateKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( descriptorUpdateTemplate ) );
+    return detail::createResultValueType( result_, std::move( descriptorUpdateTemplate ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -18302,7 +18302,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetRandROutputDisplayEXT( static_cast<VkPhysicalDevice>( m_physicalDevice ), &dpy, rrOutput, reinterpret_cast<VkDisplayKHR *>( &display ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getRandROutputDisplayEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( display ) );
+    return detail::createResultValueType( result_, std::move( display ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -18376,7 +18376,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkSurfaceCapabilities2EXT *>( &surfaceCapabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getSurfaceCapabilities2EXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( surfaceCapabilities ) );
+    return detail::createResultValueType( result_, std::move( surfaceCapabilities ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -18461,7 +18461,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                       reinterpret_cast<VkFence *>( &fence ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::registerEventEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( fence ) );
+    return detail::createResultValueType( result_, std::move( fence ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -18535,7 +18535,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                        reinterpret_cast<VkFence *>( &fence ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::registerDisplayEventEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( fence ) );
+    return detail::createResultValueType( result_, std::move( fence ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -18614,9 +18614,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 #  endif
 
 #  if defined( VULKAN_HPP_HANDLE_ERROR_OUT_OF_DATE_AS_SUCCESS )
-    return ResultValue<uint64_t>( result_, std::mwpe( counterValue ) );
+    return ResultValue<uint64_t>( result_, std::move( counterValue ) );
 #  else
-    return detail::createResultValueType( result_, std::mwpe( counterValue ) );
+    return detail::createResultValueType( result_, std::move( counterValue ) );
 #  endif
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
@@ -18663,7 +18663,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                              reinterpret_cast<VkRefreshCycleDurationGOOGLE *>( &displayTimingProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRefreshCycleDurationGOOGLE" );
 
-    return detail::createResultValueType( result_, std::mwpe( displayTimingProperties ) );
+    return detail::createResultValueType( result_, std::move( displayTimingProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -18743,9 +18743,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     }
 
 #  if defined( VULKAN_HPP_HANDLE_ERROR_OUT_OF_DATE_AS_SUCCESS )
-    return ResultValue<std::vector<PastPresentationTimingGOOGLE, PastPresentationTimingGOOGLEAllocator>>( result_, std::mwpe( presentationTimings ) );
+    return ResultValue<std::vector<PastPresentationTimingGOOGLE, PastPresentationTimingGOOGLEAllocator>>( result_, std::move( presentationTimings ) );
 #  else
-    return detail::createResultValueType( result_, std::mwpe( presentationTimings ) );
+    return detail::createResultValueType( result_, std::move( presentationTimings ) );
 #  endif
   }
 
@@ -18806,9 +18806,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     }
 
 #  if defined( VULKAN_HPP_HANDLE_ERROR_OUT_OF_DATE_AS_SUCCESS )
-    return ResultValue<std::vector<PastPresentationTimingGOOGLE, PastPresentationTimingGOOGLEAllocator>>( result_, std::mwpe( presentationTimings ) );
+    return ResultValue<std::vector<PastPresentationTimingGOOGLE, PastPresentationTimingGOOGLEAllocator>>( result_, std::move( presentationTimings ) );
 #  else
-    return detail::createResultValueType( result_, std::mwpe( presentationTimings ) );
+    return detail::createResultValueType( result_, std::move( presentationTimings ) );
 #  endif
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
@@ -18974,7 +18974,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     reinterpret_cast<VkRenderPass *>( &renderPass ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createRenderPass2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( renderPass ) );
+    return detail::createResultValueType( result_, std::move( renderPass ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -19282,7 +19282,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetFenceWin32HandleKHR( static_cast<VkDevice>( m_device ), reinterpret_cast<VkFenceGetWin32HandleInfoKHR const *>( &getWin32HandleInfo ), &handle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getFenceWin32HandleKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( handle ) );
+    return detail::createResultValueType( result_, std::move( handle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -19363,7 +19363,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkGetFenceFdKHR( static_cast<VkDevice>( m_device ), reinterpret_cast<VkFenceGetFdInfoKHR const *>( &getFdInfo ), &fd ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getFenceFdKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( fd ) );
+    return detail::createResultValueType( result_, std::move( fd ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -19451,7 +19451,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       counters.resize( counterCount );
       counterDescriptions.resize( counterCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR, see
@@ -19516,7 +19516,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       counters.resize( counterCount );
       counterDescriptions.resize( counterCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -19660,7 +19660,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkSurfaceCapabilities2KHR *>( &surfaceCapabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getSurfaceCapabilities2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( surfaceCapabilities ) );
+    return detail::createResultValueType( result_, std::move( surfaceCapabilities ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfaceCapabilities2KHR, see
@@ -19692,7 +19692,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkSurfaceCapabilities2KHR *>( &surfaceCapabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getSurfaceCapabilities2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -19760,7 +19760,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       surfaceFormats.resize( surfaceFormatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( surfaceFormats ) );
+    return detail::createResultValueType( result_, std::move( surfaceFormats ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfaceFormats2KHR, see
@@ -19808,7 +19808,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       surfaceFormats.resize( surfaceFormatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( surfaceFormats ) );
+    return detail::createResultValueType( result_, std::move( surfaceFormats ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfaceFormats2KHR, see
@@ -19866,7 +19866,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       structureChains[i].template get<SurfaceFormat2KHR>() = surfaceFormats[i];
     }
-    return detail::createResultValueType( result_, std::mwpe( structureChains ) );
+    return detail::createResultValueType( result_, std::move( structureChains ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfaceFormats2KHR, see
@@ -19925,7 +19925,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       structureChains[i].template get<SurfaceFormat2KHR>() = surfaceFormats[i];
     }
-    return detail::createResultValueType( result_, std::mwpe( structureChains ) );
+    return detail::createResultValueType( result_, std::move( structureChains ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -19987,7 +19987,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceDisplayProperties2KHR, see
@@ -20029,7 +20029,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -20090,7 +20090,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceDisplayPlaneProperties2KHR, see
@@ -20133,7 +20133,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -20197,7 +20197,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetDisplayModeProperties2KHR, see
@@ -20242,7 +20242,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetDisplayModeProperties2KHR, see
@@ -20297,7 +20297,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       structureChains[i].template get<DisplayModeProperties2KHR>() = properties[i];
     }
-    return detail::createResultValueType( result_, std::mwpe( structureChains ) );
+    return detail::createResultValueType( result_, std::move( structureChains ) );
   }
 
   // wrapper function for command vkGetDisplayModeProperties2KHR, see
@@ -20352,7 +20352,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       structureChains[i].template get<DisplayModeProperties2KHR>() = properties[i];
     }
-    return detail::createResultValueType( result_, std::mwpe( structureChains ) );
+    return detail::createResultValueType( result_, std::move( structureChains ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -20396,7 +20396,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                reinterpret_cast<VkDisplayPlaneCapabilities2KHR *>( &capabilities ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getDisplayPlaneCapabilities2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( capabilities ) );
+    return detail::createResultValueType( result_, std::move( capabilities ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -20443,7 +20443,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createIOSSurfaceMVK" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -20519,7 +20519,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                      reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createMacOSSurfaceMVK" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -20884,7 +20884,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                             reinterpret_cast<VkDebugUtilsMessengerEXT *>( &messenger ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createDebugUtilsMessengerEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( messenger ) );
+    return detail::createResultValueType( result_, std::move( messenger ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -21084,7 +21084,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), &buffer, reinterpret_cast<VkAndroidHardwareBufferPropertiesANDROID *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getAndroidHardwareBufferPropertiesANDROID" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetAndroidHardwareBufferPropertiesANDROID, see
@@ -21114,7 +21114,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), &buffer, reinterpret_cast<VkAndroidHardwareBufferPropertiesANDROID *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getAndroidHardwareBufferPropertiesANDROID" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -21157,7 +21157,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryGetAndroidHardwareBufferInfoANDROID const *>( &info ), &buffer ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryAndroidHardwareBufferANDROID" );
 
-    return detail::createResultValueType( result_, std::mwpe( buffer ) );
+    return detail::createResultValueType( result_, std::move( buffer ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_ANDROID_KHR*/
@@ -21205,7 +21205,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkGpaSessionAMD *>( &gpaSession ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createGpaSessionAMD" );
 
-    return detail::createResultValueType( result_, std::mwpe( gpaSession ) );
+    return detail::createResultValueType( result_, std::move( gpaSession ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -21341,7 +21341,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkSetGpaDeviceClockModeAMD( static_cast<VkDevice>( m_device ), reinterpret_cast<VkGpaDeviceClockModeInfoAMD *>( &info ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::setGpaClockModeAMD" );
 
-    return detail::createResultValueType( result_, std::mwpe( info ) );
+    return detail::createResultValueType( result_, std::move( info ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -21378,7 +21378,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkGetGpaDeviceClockInfoAMD( static_cast<VkDevice>( m_device ), reinterpret_cast<VkGpaDeviceGetClockInfoAMD *>( &info ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getGpaClockInfoAMD" );
 
-    return detail::createResultValueType( result_, std::mwpe( info ) );
+    return detail::createResultValueType( result_, std::move( info ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -21496,7 +21496,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     &sampleID ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::CommandBuffer::beginGpaSampleAMD" );
 
-    return detail::createResultValueType( result_, std::mwpe( sampleID ) );
+    return detail::createResultValueType( result_, std::move( sampleID ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -21600,7 +21600,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( sizeInBytes );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetGpaSessionResultsAMD, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetGpaSessionResultsAMD.html
@@ -21638,7 +21638,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( sizeInBytes );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -21879,7 +21879,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateExecutionGraphPipelinesAMDX, see
@@ -21927,7 +21927,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateExecutionGraphPipelinesAMDX, see
@@ -22006,7 +22006,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          reinterpret_cast<VkExecutionGraphPipelineScratchSizeAMDX *>( &sizeInfo ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getExecutionGraphPipelineScratchSizeAMDX" );
 
-    return detail::createResultValueType( result_, std::mwpe( sizeInfo ) );
+    return detail::createResultValueType( result_, std::move( sizeInfo ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -22053,7 +22053,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                        &nodeIndex ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getExecutionGraphPipelineNodeIndexAMDX" );
 
-    return detail::createResultValueType( result_, std::mwpe( nodeIndex ) );
+    return detail::createResultValueType( result_, std::move( nodeIndex ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -22452,7 +22452,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                             &index ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::registerCustomBorderColorEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( index ) );
+    return detail::createResultValueType( result_, std::move( index ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -22858,7 +22858,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                               reinterpret_cast<VkAccelerationStructureKHR *>( &accelerationStructure ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createAccelerationStructureKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( accelerationStructure ) );
+    return detail::createResultValueType( result_, std::move( accelerationStructure ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -23364,7 +23364,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          stride ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::writeAccelerationStructuresPropertiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkWriteAccelerationStructuresPropertiesKHR, see
@@ -23395,7 +23395,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                          stride ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::writeAccelerationStructuresPropertyKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -23971,7 +23971,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateRayTracingPipelinesKHR, see
@@ -24020,7 +24020,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateRayTracingPipelinesKHR, see
@@ -24109,7 +24109,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                   reinterpret_cast<void *>( data.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRayTracingShaderGroupHandlesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetRayTracingShaderGroupHandlesKHR, see
@@ -24134,7 +24134,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkPipeline>( pipeline ), firstGroup, groupCount, sizeof( DataType ), reinterpret_cast<void *>( &data ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRayTracingShaderGroupHandleKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -24187,7 +24187,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                                reinterpret_cast<void *>( data.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRayTracingCaptureReplayShaderGroupHandlesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetRayTracingCaptureReplayShaderGroupHandlesKHR, see
@@ -24212,7 +24212,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkPipeline>( pipeline ), firstGroup, groupCount, sizeof( DataType ), reinterpret_cast<void *>( &data ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRayTracingCaptureReplayShaderGroupHandleKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -24345,7 +24345,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                reinterpret_cast<VkSamplerYcbcrConversion *>( &ycbcrConversion ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createSamplerYcbcrConversionKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( ycbcrConversion ) );
+    return detail::createResultValueType( result_, std::move( ycbcrConversion ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -24542,7 +24542,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkImage>( image ), reinterpret_cast<VkImageDrmFormatModifierPropertiesEXT *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getImageDrmFormatModifierPropertiesEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -24589,7 +24589,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkValidationCacheEXT *>( &validationCache ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createValidationCacheEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( validationCache ) );
+    return detail::createResultValueType( result_, std::move( validationCache ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -24792,7 +24792,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetValidationCacheDataEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetValidationCacheDataEXT.html
@@ -24833,7 +24833,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -24981,7 +24981,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                              reinterpret_cast<VkAccelerationStructureNV *>( &accelerationStructure ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createAccelerationStructureNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( accelerationStructure ) );
+    return detail::createResultValueType( result_, std::move( accelerationStructure ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -25514,7 +25514,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateRayTracingPipelinesNV, see
@@ -25561,7 +25561,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateRayTracingPipelinesNV, see
@@ -25644,7 +25644,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                  reinterpret_cast<void *>( data.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRayTracingShaderGroupHandlesNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetRayTracingShaderGroupHandlesNV, see
@@ -25669,7 +25669,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkPipeline>( pipeline ), firstGroup, groupCount, sizeof( DataType ), reinterpret_cast<void *>( &data ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getRayTracingShaderGroupHandleNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -25718,7 +25718,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                 reinterpret_cast<void *>( data.data() ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getAccelerationStructureHandleNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetAccelerationStructureHandleNV, see
@@ -25744,7 +25744,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                 reinterpret_cast<void *>( &data ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getAccelerationStructureHandleNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -26001,7 +26001,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkMemoryHostPointerPropertiesEXT *>( &memoryHostPointerProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryHostPointerPropertiesEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( memoryHostPointerProperties ) );
+    return detail::createResultValueType( result_, std::move( memoryHostPointerProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -26102,7 +26102,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       timeDomains.resize( timeDomainCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( timeDomains ) );
+    return detail::createResultValueType( result_, std::move( timeDomains ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCalibrateableTimeDomainsEXT, see
@@ -26145,7 +26145,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       timeDomains.resize( timeDomainCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( timeDomains ) );
+    return detail::createResultValueType( result_, std::move( timeDomains ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -26199,7 +26199,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                           &maxDeviation ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getCalibratedTimestampsEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetCalibratedTimestampsEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCalibratedTimestampsEXT.html
@@ -26233,7 +26233,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                           &maxDeviation ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getCalibratedTimestampsEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetCalibratedTimestampsEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCalibratedTimestampsEXT.html
@@ -26259,7 +26259,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), 1, reinterpret_cast<VkCalibratedTimestampInfoKHR const *>( &timestampInfo ), &timestamp, &maxDeviation ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getCalibratedTimestampEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -26627,7 +26627,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Result result_ = static_cast<Result>( d.vkGetSemaphoreCounterValueKHR( static_cast<VkDevice>( m_device ), static_cast<VkSemaphore>( semaphore ), &value ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSemaphoreCounterValueKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( value ) );
+    return detail::createResultValueType( result_, std::move( value ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -26976,42 +26976,42 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-  // wrapper function for command vkCmdSetPerformanceWperrideINTEL, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceWperrideINTEL.html
+  // wrapper function for command vkCmdSetPerformanceOverrideINTEL, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceOverrideINTEL.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ) )
+  requires( IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ) )
 #endif
-  VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result CommandBuffer::setPerformanceWperrideINTEL( PerformanceWperrideInfoINTEL const * pWperrideInfo,
+  VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result CommandBuffer::setPerformanceOverrideINTEL( PerformanceOverrideInfoINTEL const * pOverrideInfo,
                                                                                             Dispatch const &                     d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    return static_cast<Result>( d.vkCmdSetPerformanceWperrideINTEL( static_cast<VkCommandBuffer>( m_commandBuffer ),
-                                                                    reinterpret_cast<VkPerformanceWperrideInfoINTEL const *>( pWperrideInfo ) ) );
+    return static_cast<Result>( d.vkCmdSetPerformanceOverrideINTEL( static_cast<VkCommandBuffer>( m_commandBuffer ),
+                                                                    reinterpret_cast<VkPerformanceOverrideInfoINTEL const *>( pOverrideInfo ) ) );
   }
 
 #ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-  // wrapper function for command vkCmdSetPerformanceWperrideINTEL, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceWperrideINTEL.html
+  // wrapper function for command vkCmdSetPerformanceOverrideINTEL, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceOverrideINTEL.html
 #  if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ), bool>::type>
 #  else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ) )
+  requires( IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ) )
 #  endif
-  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE typename ResultValueType<void>::type CommandBuffer::setPerformanceWperrideINTEL(
-    PerformanceWperrideInfoINTEL const & wperrideInfo, Dispatch const & d ) const
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE typename ResultValueType<void>::type CommandBuffer::setPerformanceOverrideINTEL(
+    PerformanceOverrideInfoINTEL const & overrideInfo, Dispatch const & d ) const
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
 #  if ( VULKAN_HPP_DISPATCH_LOADER_DYNAMIC == 1 )
-    VULKAN_HPP_ASSERT( d.vkCmdSetPerformanceWperrideINTEL && "Function <vkCmdSetPerformanceWperrideINTEL> requires <VK_INTEL_performance_query>" );
+    VULKAN_HPP_ASSERT( d.vkCmdSetPerformanceOverrideINTEL && "Function <vkCmdSetPerformanceOverrideINTEL> requires <VK_INTEL_performance_query>" );
 #  endif
 
-    Result result_ = static_cast<Result>( d.vkCmdSetPerformanceWperrideINTEL( static_cast<VkCommandBuffer>( m_commandBuffer ),
-                                                                              reinterpret_cast<VkPerformanceWperrideInfoINTEL const *>( &wperrideInfo ) ) );
-    detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::CommandBuffer::setPerformanceWperrideINTEL" );
+    Result result_ = static_cast<Result>( d.vkCmdSetPerformanceOverrideINTEL( static_cast<VkCommandBuffer>( m_commandBuffer ),
+                                                                              reinterpret_cast<VkPerformanceOverrideInfoINTEL const *>( &overrideInfo ) ) );
+    detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::CommandBuffer::setPerformanceOverrideINTEL" );
 
     return detail::createResultValueType( result_ );
   }
@@ -27059,7 +27059,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                      reinterpret_cast<VkPerformanceConfigurationINTEL *>( &configuration ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::acquirePerformanceConfigurationINTEL" );
 
-    return detail::createResultValueType( result_, std::mwpe( configuration ) );
+    return detail::createResultValueType( result_, std::move( configuration ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -27253,7 +27253,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkPerformanceParameterTypeINTEL>( parameter ), reinterpret_cast<VkPerformanceValueINTEL *>( &value ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getPerformanceParameterINTEL" );
 
-    return detail::createResultValueType( result_, std::mwpe( value ) );
+    return detail::createResultValueType( result_, std::move( value ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -27318,7 +27318,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                              reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createImagePipeSurfaceFUCHSIA" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -27395,7 +27395,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                      reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createMetalSurfaceEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -27494,7 +27494,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       fragmentShadingRates.resize( fragmentShadingRateCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( fragmentShadingRates ) );
+    return detail::createResultValueType( result_, std::move( fragmentShadingRates ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceFragmentShadingRatesKHR, see
@@ -27544,7 +27544,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       fragmentShadingRates.resize( fragmentShadingRateCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( fragmentShadingRates ) );
+    return detail::createResultValueType( result_, std::move( fragmentShadingRates ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -27764,7 +27764,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       toolProperties.resize( toolCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( toolProperties ) );
+    return detail::createResultValueType( result_, std::move( toolProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceToolPropertiesEXT, see
@@ -27806,7 +27806,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       toolProperties.resize( toolCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( toolProperties ) );
+    return detail::createResultValueType( result_, std::move( toolProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -27916,7 +27916,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCooperativeMatrixPropertiesNV, see
@@ -27960,11 +27960,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-  //=== VK_NV_cwperage_reduction_mode ===
+  //=== VK_NV_coverage_reduction_mode ===
 
   // wrapper function for command vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV, see
   // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV.html
@@ -28003,7 +28003,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
 #  if ( VULKAN_HPP_DISPATCH_LOADER_DYNAMIC == 1 )
     VULKAN_HPP_ASSERT( d.vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV &&
-                       "Function <vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV> requires <VK_NV_cwperage_reduction_mode>" );
+                       "Function <vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV> requires <VK_NV_coverage_reduction_mode>" );
 #  endif
 
     std::vector<FramebufferMixedSamplesCombinationNV, FramebufferMixedSamplesCombinationNVAllocator> combinations;
@@ -28028,7 +28028,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       combinations.resize( combinationCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( combinations ) );
+    return detail::createResultValueType( result_, std::move( combinations ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV, see
@@ -28052,7 +28052,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
 #  if ( VULKAN_HPP_DISPATCH_LOADER_DYNAMIC == 1 )
     VULKAN_HPP_ASSERT( d.vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV &&
-                       "Function <vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV> requires <VK_NV_cwperage_reduction_mode>" );
+                       "Function <vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV> requires <VK_NV_coverage_reduction_mode>" );
 #  endif
 
     std::vector<FramebufferMixedSamplesCombinationNV, FramebufferMixedSamplesCombinationNVAllocator> combinations(
@@ -28078,7 +28078,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       combinations.resize( combinationCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( combinations ) );
+    return detail::createResultValueType( result_, std::move( combinations ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -28149,7 +28149,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       presentModes.resize( presentModeCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( presentModes ) );
+    return detail::createResultValueType( result_, std::move( presentModes ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceSurfacePresentModes2EXT, see
@@ -28197,7 +28197,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       presentModes.resize( presentModeCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( presentModes ) );
+    return detail::createResultValueType( result_, std::move( presentModes ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -28322,7 +28322,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                      reinterpret_cast<VkDeviceGroupPresentModeFlagsKHR *>( &modes ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getGroupSurfacePresentModes2EXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( modes ) );
+    return detail::createResultValueType( result_, std::move( modes ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -28370,7 +28370,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createHeadlessSurfaceEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -28858,7 +28858,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                           reinterpret_cast<VkDeferredOperationKHR *>( &deferredOperation ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createDeferredOperationKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( deferredOperation ) );
+    return detail::createResultValueType( result_, std::move( deferredOperation ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -29118,7 +29118,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( executableCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPipelineExecutablePropertiesKHR, see
@@ -29166,7 +29166,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( executableCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -29233,7 +29233,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       statistics.resize( statisticCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( statistics ) );
+    return detail::createResultValueType( result_, std::move( statistics ) );
   }
 
   // wrapper function for command vkGetPipelineExecutableStatisticsKHR, see
@@ -29281,7 +29281,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       statistics.resize( statisticCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( statistics ) );
+    return detail::createResultValueType( result_, std::move( statistics ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -29577,7 +29577,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<Result>( d.vkMapMemory2KHR( static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryMapInfo const *>( &memoryMapInfo ), &pData ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::mapMemory2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( pData ) );
+    return detail::createResultValueType( result_, std::move( pData ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -29875,7 +29875,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                               reinterpret_cast<VkIndirectCommandsLayoutNV *>( &indirectCommandsLayout ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createIndirectCommandsLayoutNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( indirectCommandsLayout ) );
+    return detail::createResultValueType( result_, std::move( indirectCommandsLayout ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -30099,7 +30099,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetDrmDisplayEXT( static_cast<VkPhysicalDevice>( m_physicalDevice ), drmFd, connectorId, reinterpret_cast<VkDisplayKHR *>( &display ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getDrmDisplayEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( display ) );
+    return detail::createResultValueType( result_, std::move( display ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -30171,7 +30171,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkPrivateDataSlot *>( &privateDataSlot ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createPrivateDataSlotEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( privateDataSlot ) );
+    return detail::createResultValueType( result_, std::move( privateDataSlot ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -30364,7 +30364,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkVideoEncodeQualityLevelPropertiesKHR *>( &qualityLevelProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getVideoEncodeQualityLevelPropertiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( qualityLevelProperties ) );
+    return detail::createResultValueType( result_, std::move( qualityLevelProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR, see
@@ -30396,7 +30396,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkVideoEncodeQualityLevelPropertiesKHR *>( &qualityLevelProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getVideoEncodeQualityLevelPropertiesKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -30471,7 +30471,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     } while ( result_ == Result::eIncomplete );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getEncodedVideoSessionParametersKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetEncodedVideoSessionParametersKHR, see
@@ -30522,7 +30522,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     } while ( result_ == Result::eIncomplete );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getEncodedVideoSessionParametersKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetEncodedVideoSessionParametersKHR, see
@@ -30573,7 +30573,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     } while ( result_ == Result::eIncomplete );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getEncodedVideoSessionParametersKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetEncodedVideoSessionParametersKHR, see
@@ -30626,7 +30626,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     } while ( result_ == Result::eIncomplete );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getEncodedVideoSessionParametersKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -30744,7 +30744,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkCudaModuleNV *>( &module ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createCudaModuleNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( module ) );
+    return detail::createResultValueType( result_, std::move( module ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -30829,7 +30829,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       cacheData.resize( cacheSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( cacheData ) );
+    return detail::createResultValueType( result_, std::move( cacheData ) );
   }
 
   // wrapper function for command vkGetCudaModuleCacheNV, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCudaModuleCacheNV.html
@@ -30870,7 +30870,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       cacheData.resize( cacheSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( cacheData ) );
+    return detail::createResultValueType( result_, std::move( cacheData ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -30915,7 +30915,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                     reinterpret_cast<VkCudaFunctionNV *>( &function ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createCudaFunctionNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( function ) );
+    return detail::createResultValueType( result_, std::move( function ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -31884,7 +31884,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkBufferCaptureDescriptorDataInfoEXT const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getBufferOpaqueCaptureDescriptorDataEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -31927,7 +31927,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkImageCaptureDescriptorDataInfoEXT const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getImageOpaqueCaptureDescriptorDataEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -31970,7 +31970,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkImageViewCaptureDescriptorDataInfoEXT const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getImageViewOpaqueCaptureDescriptorDataEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -32013,7 +32013,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkSamplerCaptureDescriptorDataInfoEXT const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSamplerOpaqueCaptureDescriptorDataEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -32058,7 +32058,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkAccelerationStructureCaptureDescriptorDataInfoEXT const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getAccelerationStructureOpaqueCaptureDescriptorDataEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -32905,7 +32905,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                reinterpret_cast<VkAccelerationStructureKHR *>( &accelerationStructure ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createAccelerationStructure2KHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( accelerationStructure ) );
+    return detail::createResultValueType( result_, std::move( accelerationStructure ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -33330,7 +33330,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetWinrtDisplayNV( static_cast<VkPhysicalDevice>( m_physicalDevice ), deviceRelativeId, reinterpret_cast<VkDisplayKHR *>( &display ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getWinrtDisplayNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( display ) );
+    return detail::createResultValueType( result_, std::move( display ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -33404,7 +33404,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createDirectFBSurfaceEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -33566,7 +33566,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryGetZirconHandleInfoFUCHSIA const *>( &getZirconHandleInfo ), &zirconHandle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryZirconHandleFUCHSIA" );
 
-    return detail::createResultValueType( result_, std::mwpe( zirconHandle ) );
+    return detail::createResultValueType( result_, std::move( zirconHandle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -33618,7 +33618,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                   reinterpret_cast<VkMemoryZirconHandlePropertiesFUCHSIA *>( &memoryZirconHandleProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryZirconHandlePropertiesFUCHSIA" );
 
-    return detail::createResultValueType( result_, std::mwpe( memoryZirconHandleProperties ) );
+    return detail::createResultValueType( result_, std::move( memoryZirconHandleProperties ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_FUCHSIA*/
@@ -33705,7 +33705,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkSemaphoreGetZirconHandleInfoFUCHSIA const *>( &getZirconHandleInfo ), &zirconHandle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSemaphoreZirconHandleFUCHSIA" );
 
-    return detail::createResultValueType( result_, std::mwpe( zirconHandle ) );
+    return detail::createResultValueType( result_, std::move( zirconHandle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_FUCHSIA*/
@@ -33756,7 +33756,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                              reinterpret_cast<VkBufferCollectionFUCHSIA *>( &collection ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createBufferCollectionFUCHSIA" );
 
-    return detail::createResultValueType( result_, std::mwpe( collection ) );
+    return detail::createResultValueType( result_, std::move( collection ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -34001,7 +34001,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                     reinterpret_cast<VkBufferCollectionPropertiesFUCHSIA *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getBufferCollectionPropertiesFUCHSIA" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_FUCHSIA*/
@@ -34047,7 +34047,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), static_cast<VkRenderPass>( renderpass ), reinterpret_cast<VkExtent2D *>( &maxWorkgroupSize ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getSubpassShadingMaxWorkgroupSizeHUAWEI" );
 
-    return detail::createResultValueType( result_, std::mwpe( maxWorkgroupSize ) );
+    return detail::createResultValueType( result_, std::move( maxWorkgroupSize ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -34121,7 +34121,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkRemoteAddressNV *>( &address ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryRemoteAddressNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( address ) );
+    return detail::createResultValueType( result_, std::move( address ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -34165,7 +34165,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                         reinterpret_cast<VkBaseOutStructure *>( &pipelineProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getPipelinePropertiesEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( pipelineProperties ) );
+    return detail::createResultValueType( result_, std::move( pipelineProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -34283,7 +34283,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                       reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createScreenSurfaceQNX" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -34551,7 +34551,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkMicromapEXT *>( &micromap ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createMicromapEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( micromap ) );
+    return detail::createResultValueType( result_, std::move( micromap ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -34911,7 +34911,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                            stride ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::writeMicromapsPropertiesEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkWriteMicromapsPropertiesEXT, see
@@ -34940,7 +34940,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                            stride ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::writeMicromapsPropertyEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -35918,7 +35918,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetApplicationDriverStateDataNV, see
@@ -35959,7 +35959,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -36045,7 +36045,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetNativeBufferPropertiesOHOS( static_cast<VkDevice>( m_device ), &buffer, reinterpret_cast<VkNativeBufferPropertiesOHOS *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getNativeBufferPropertiesOHOS" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetNativeBufferPropertiesOHOS, see
@@ -36070,7 +36070,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetNativeBufferPropertiesOHOS( static_cast<VkDevice>( m_device ), &buffer, reinterpret_cast<VkNativeBufferPropertiesOHOS *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getNativeBufferPropertiesOHOS" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -36110,7 +36110,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetMemoryNativeBufferOHOS( static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryGetNativeBufferInfoOHOS const *>( &info ), &buffer ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryNativeBufferOHOS" );
 
-    return detail::createResultValueType( result_, std::mwpe( buffer ) );
+    return detail::createResultValueType( result_, std::move( buffer ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_OHOS*/
@@ -36202,18 +36202,18 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-  // wrapper function for command vkCmdSetAlphaToCwperageEnableEXT, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToCwperageEnableEXT.html
+  // wrapper function for command vkCmdSetAlphaToCoverageEnableEXT, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToCoverageEnableEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetAlphaToCwperageEnableEXT ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetAlphaToCoverageEnableEXT ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetAlphaToCwperageEnableEXT ) )
+  requires( IS_DISPATCHED( vkCmdSetAlphaToCoverageEnableEXT ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setAlphaToCwperageEnableEXT( Bool32 alphaToCwperageEnable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE void CommandBuffer::setAlphaToCoverageEnableEXT( Bool32 alphaToCoverageEnable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetAlphaToCwperageEnableEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( alphaToCwperageEnable ) );
+    d.vkCmdSetAlphaToCoverageEnableEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( alphaToCoverageEnable ) );
   }
 
   // wrapper function for command vkCmdSetAlphaToOneEnableEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToOneEnableEXT.html
@@ -36407,19 +36407,19 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                 static_cast<VkConservativeRasterizationModeEXT>( conservativeRasterizationMode ) );
   }
 
-  // wrapper function for command vkCmdSetExtraPrimitiveWperestimationSizeEXT, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetExtraPrimitiveWperestimationSizeEXT.html
+  // wrapper function for command vkCmdSetExtraPrimitiveOverestimationSizeEXT, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetExtraPrimitiveOverestimationSizeEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetExtraPrimitiveWperestimationSizeEXT ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetExtraPrimitiveOverestimationSizeEXT ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetExtraPrimitiveWperestimationSizeEXT ) )
+  requires( IS_DISPATCHED( vkCmdSetExtraPrimitiveOverestimationSizeEXT ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setExtraPrimitiveWperestimationSizeEXT( float extraPrimitiveWperestimationSize, Dispatch const & d )
+  VULKAN_HPP_INLINE void CommandBuffer::setExtraPrimitiveOverestimationSizeEXT( float extraPrimitiveOverestimationSize, Dispatch const & d )
     const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetExtraPrimitiveWperestimationSizeEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), extraPrimitiveWperestimationSize );
+    d.vkCmdSetExtraPrimitiveOverestimationSizeEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), extraPrimitiveOverestimationSize );
   }
 
   // wrapper function for command vkCmdSetDepthClipEnableEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthClipEnableEXT.html
@@ -36492,18 +36492,18 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-  // wrapper function for command vkCmdSetPrwpokingVertexModeEXT, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPrwpokingVertexModeEXT.html
+  // wrapper function for command vkCmdSetProvokingVertexModeEXT, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetProvokingVertexModeEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetPrwpokingVertexModeEXT ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetProvokingVertexModeEXT ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetPrwpokingVertexModeEXT ) )
+  requires( IS_DISPATCHED( vkCmdSetProvokingVertexModeEXT ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setPrwpokingVertexModeEXT( PrwpokingVertexModeEXT prwpokingVertexMode, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE void CommandBuffer::setProvokingVertexModeEXT( ProvokingVertexModeEXT provokingVertexMode, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetPrwpokingVertexModeEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkPrwpokingVertexModeEXT>( prwpokingVertexMode ) );
+    d.vkCmdSetProvokingVertexModeEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkProvokingVertexModeEXT>( provokingVertexMode ) );
   }
 
   // wrapper function for command vkCmdSetLineRasterizationModeEXT, see
@@ -36601,97 +36601,97 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-  // wrapper function for command vkCmdSetCwperageToColorEnableNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageToColorEnableNV.html
+  // wrapper function for command vkCmdSetCoverageToColorEnableNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageToColorEnableNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageToColorEnableNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageToColorEnableNV ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageToColorEnableNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageToColorEnableNV ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageToColorEnableNV( Bool32 cwperageToColorEnable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageToColorEnableNV( Bool32 coverageToColorEnable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetCwperageToColorEnableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( cwperageToColorEnable ) );
+    d.vkCmdSetCoverageToColorEnableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( coverageToColorEnable ) );
   }
 
-  // wrapper function for command vkCmdSetCwperageToColorLocationNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageToColorLocationNV.html
+  // wrapper function for command vkCmdSetCoverageToColorLocationNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageToColorLocationNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageToColorLocationNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageToColorLocationNV ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageToColorLocationNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageToColorLocationNV ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageToColorLocationNV( uint32_t cwperageToColorLocation, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageToColorLocationNV( uint32_t coverageToColorLocation, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetCwperageToColorLocationNV( static_cast<VkCommandBuffer>( m_commandBuffer ), cwperageToColorLocation );
+    d.vkCmdSetCoverageToColorLocationNV( static_cast<VkCommandBuffer>( m_commandBuffer ), coverageToColorLocation );
   }
 
-  // wrapper function for command vkCmdSetCwperageModulationModeNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationModeNV.html
+  // wrapper function for command vkCmdSetCoverageModulationModeNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationModeNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationModeNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationModeNV ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageModulationModeNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageModulationModeNV ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageModulationModeNV( CwperageModulationModeNV cwperageModulationMode, Dispatch const & d )
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageModulationModeNV( CoverageModulationModeNV coverageModulationMode, Dispatch const & d )
     const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetCwperageModulationModeNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkCwperageModulationModeNV>( cwperageModulationMode ) );
+    d.vkCmdSetCoverageModulationModeNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkCoverageModulationModeNV>( coverageModulationMode ) );
   }
 
-  // wrapper function for command vkCmdSetCwperageModulationTableEnableNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationTableEnableNV.html
+  // wrapper function for command vkCmdSetCoverageModulationTableEnableNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableEnableNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationTableEnableNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationTableEnableNV ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageModulationTableEnableNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageModulationTableEnableNV ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageModulationTableEnableNV( Bool32 cwperageModulationTableEnable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageModulationTableEnableNV( Bool32 coverageModulationTableEnable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetCwperageModulationTableEnableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( cwperageModulationTableEnable ) );
+    d.vkCmdSetCoverageModulationTableEnableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( coverageModulationTableEnable ) );
   }
 
-  // wrapper function for command vkCmdSetCwperageModulationTableNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationTableNV.html
+  // wrapper function for command vkCmdSetCoverageModulationTableNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageModulationTableNV(
-    uint32_t cwperageModulationTableCount, float const * pCwperageModulationTable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageModulationTableNV(
+    uint32_t coverageModulationTableCount, float const * pCoverageModulationTable, Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetCwperageModulationTableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), cwperageModulationTableCount, pCwperageModulationTable );
+    d.vkCmdSetCoverageModulationTableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), coverageModulationTableCount, pCoverageModulationTable );
   }
 
 #ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-  // wrapper function for command vkCmdSetCwperageModulationTableNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationTableNV.html
+  // wrapper function for command vkCmdSetCoverageModulationTableNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableNV.html
 #  if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ), bool>::type>
 #  else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ) )
 #  endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageModulationTableNV( ArrayProxy<float const> const & cwperageModulationTable, Dispatch const & d )
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageModulationTableNV( ArrayProxy<float const> const & coverageModulationTable, Dispatch const & d )
     const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
 #  if ( VULKAN_HPP_DISPATCH_LOADER_DYNAMIC == 1 )
-    VULKAN_HPP_ASSERT( d.vkCmdSetCwperageModulationTableNV &&
-                       "Function <vkCmdSetCwperageModulationTableNV> requires <VK_EXT_extended_dynamic_state3> or <VK_EXT_shader_object>" );
+    VULKAN_HPP_ASSERT( d.vkCmdSetCoverageModulationTableNV &&
+                       "Function <vkCmdSetCoverageModulationTableNV> requires <VK_EXT_extended_dynamic_state3> or <VK_EXT_shader_object>" );
 #  endif
 
-    d.vkCmdSetCwperageModulationTableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), cwperageModulationTable.size(), cwperageModulationTable.data() );
+    d.vkCmdSetCoverageModulationTableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), coverageModulationTable.size(), coverageModulationTable.data() );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -36724,19 +36724,19 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     d.vkCmdSetRepresentativeFragmentTestEnableNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkBool32>( representativeFragmentTestEnable ) );
   }
 
-  // wrapper function for command vkCmdSetCwperageReductionModeNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageReductionModeNV.html
+  // wrapper function for command vkCmdSetCoverageReductionModeNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageReductionModeNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
-  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageReductionModeNV ), bool>::type>
+  template <typename Dispatch, typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageReductionModeNV ), bool>::type>
 #else
   template <typename Dispatch>
-  requires( IS_DISPATCHED( vkCmdSetCwperageReductionModeNV ) )
+  requires( IS_DISPATCHED( vkCmdSetCoverageReductionModeNV ) )
 #endif
-  VULKAN_HPP_INLINE void CommandBuffer::setCwperageReductionModeNV( CwperageReductionModeNV cwperageReductionMode, Dispatch const & d )
+  VULKAN_HPP_INLINE void CommandBuffer::setCoverageReductionModeNV( CoverageReductionModeNV coverageReductionMode, Dispatch const & d )
     const VULKAN_HPP_NOEXCEPT
   {
     VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    d.vkCmdSetCwperageReductionModeNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkCwperageReductionModeNV>( cwperageReductionMode ) );
+    d.vkCmdSetCoverageReductionModeNV( static_cast<VkCommandBuffer>( m_commandBuffer ), static_cast<VkCoverageReductionModeNV>( coverageReductionMode ) );
   }
 
   //=== VK_ARM_tensors ===
@@ -36781,7 +36781,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                reinterpret_cast<VkTensorARM *>( &tensor ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createTensorARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( tensor ) );
+    return detail::createResultValueType( result_, std::move( tensor ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -36922,7 +36922,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkTensorViewARM *>( &view ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createTensorViewARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( view ) );
+    return detail::createResultValueType( result_, std::move( view ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -37319,7 +37319,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkTensorCaptureDescriptorDataInfoARM const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getTensorOpaqueCaptureDescriptorDataARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -37362,7 +37362,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkTensorViewCaptureDescriptorDataInfoARM const *>( &info ), &data ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getTensorViewOpaqueCaptureDescriptorDataARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -37525,7 +37525,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       imageFormatProperties.resize( formatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceOpticalFlowImageFormatsNV, see
@@ -37579,7 +37579,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       imageFormatProperties.resize( formatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -37624,7 +37624,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                           reinterpret_cast<VkOpticalFlowSessionNV *>( &session ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createOpticalFlowSessionNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( session ) );
+    return detail::createResultValueType( result_, std::move( session ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -38248,7 +38248,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueShaders.push_back( UniqueHandle<ShaderEXT, Dispatch>( shader, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<ShaderEXT, Dispatch>, ShaderEXTAllocator>>( result_, std::mwpe( uniqueShaders ) );
+    return ResultValue<std::vector<UniqueHandle<ShaderEXT, Dispatch>, ShaderEXTAllocator>>( result_, std::move( uniqueShaders ) );
   }
 
   // wrapper function for command vkCreateShadersEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateShadersEXT.html
@@ -38286,7 +38286,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniqueShaders.push_back( UniqueHandle<ShaderEXT, Dispatch>( shader, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<ShaderEXT, Dispatch>, ShaderEXTAllocator>>( result_, std::mwpe( uniqueShaders ) );
+    return ResultValue<std::vector<UniqueHandle<ShaderEXT, Dispatch>, ShaderEXTAllocator>>( result_, std::move( uniqueShaders ) );
   }
 
   // wrapper function for command vkCreateShadersEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateShadersEXT.html
@@ -38439,7 +38439,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 
   // wrapper function for command vkGetShaderBinaryDataEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetShaderBinaryDataEXT.html
@@ -38479,7 +38479,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       data.resize( dataSize );
     }
-    return detail::createResultValueType( result_, std::mwpe( data ) );
+    return detail::createResultValueType( result_, std::move( data ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -38771,7 +38771,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelineBinaries.push_back( UniqueHandle<PipelineBinaryKHR, Dispatch>( pipelineBinary, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<PipelineBinaryKHR, Dispatch>, PipelineBinaryKHRAllocator>>( result_, std::mwpe( uniquePipelineBinaries ) );
+    return ResultValue<std::vector<UniqueHandle<PipelineBinaryKHR, Dispatch>, PipelineBinaryKHRAllocator>>( result_, std::move( uniquePipelineBinaries ) );
   }
 
   // wrapper function for command vkCreatePipelineBinariesKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreatePipelineBinariesKHR.html
@@ -38837,7 +38837,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelineBinaries.push_back( UniqueHandle<PipelineBinaryKHR, Dispatch>( pipelineBinary, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<PipelineBinaryKHR, Dispatch>, PipelineBinaryKHRAllocator>>( result_, std::mwpe( uniquePipelineBinaries ) );
+    return ResultValue<std::vector<UniqueHandle<PipelineBinaryKHR, Dispatch>, PipelineBinaryKHRAllocator>>( result_, std::move( uniquePipelineBinaries ) );
   }
 #  endif /* VULKAN_HPP_NO_SMART_HANDLE */
 #endif   /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
@@ -38954,7 +38954,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkPipelineBinaryKeyKHR *>( &pipelineKey ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getPipelineKeyKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( pipelineKey ) );
+    return detail::createResultValueType( result_, std::move( pipelineKey ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -39019,7 +39019,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getPipelineBinaryDataKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetPipelineBinaryDataKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPipelineBinaryDataKHR.html
@@ -39062,7 +39062,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getPipelineBinaryDataKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -39171,7 +39171,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertiesCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetFramebufferTilePropertiesQCOM, see
@@ -39216,7 +39216,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertiesCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -39260,7 +39260,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                      reinterpret_cast<VkTilePropertiesQCOM *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getDynamicRenderingTilePropertiesQCOM" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -39366,7 +39366,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCooperativeVectorPropertiesNV, see
@@ -39411,7 +39411,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -39719,7 +39719,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR, see
@@ -39764,7 +39764,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -39961,7 +39961,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateDataGraphPipelinesARM, see
@@ -40010,7 +40010,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       uniquePipelines.push_back( UniqueHandle<Pipeline, Dispatch>( pipeline, deleter ) );
     }
-    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::mwpe( uniquePipelines ) );
+    return ResultValue<std::vector<UniqueHandle<Pipeline, Dispatch>, PipelineAllocator>>( result_, std::move( uniquePipelines ) );
   }
 
   // wrapper function for command vkCreateDataGraphPipelinesARM, see
@@ -40095,7 +40095,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkDataGraphPipelineSessionARM *>( &session ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createDataGraphPipelineSessionARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( session ) );
+    return detail::createResultValueType( result_, std::move( session ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -40202,7 +40202,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       bindPointRequirements.resize( bindPointRequirementCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( bindPointRequirements ) );
+    return detail::createResultValueType( result_, std::move( bindPointRequirements ) );
   }
 
   // wrapper function for command vkGetDataGraphPipelineSessionBindPointRequirementsARM, see
@@ -40258,7 +40258,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       bindPointRequirements.resize( bindPointRequirementCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( bindPointRequirements ) );
+    return detail::createResultValueType( result_, std::move( bindPointRequirements ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -40556,7 +40556,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertiesCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetDataGraphPipelineAvailablePropertiesARM, see
@@ -40604,7 +40604,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertiesCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -40695,7 +40695,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       queueFamilyDataGraphProperties.resize( queueFamilyDataGraphPropertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( queueFamilyDataGraphProperties ) );
+    return detail::createResultValueType( result_, std::move( queueFamilyDataGraphProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM, see
@@ -40745,7 +40745,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       queueFamilyDataGraphProperties.resize( queueFamilyDataGraphPropertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( queueFamilyDataGraphProperties ) );
+    return detail::createResultValueType( result_, std::move( queueFamilyDataGraphProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -40846,7 +40846,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       reinterpret_cast<VkBaseOutStructure *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::PhysicalDevice::getQueueFamilyDataGraphEngineOperationPropertiesARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -40907,7 +40907,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetScreenBufferPropertiesQNX( static_cast<VkDevice>( m_device ), &buffer, reinterpret_cast<VkScreenBufferPropertiesQNX *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getScreenBufferPropertiesQNX" );
 
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetScreenBufferPropertiesQNX, see
@@ -40932,7 +40932,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       d.vkGetScreenBufferPropertiesQNX( static_cast<VkDevice>( m_device ), &buffer, reinterpret_cast<VkScreenBufferPropertiesQNX *>( &properties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getScreenBufferPropertiesQNX" );
 
-    return detail::createResultValueType( result_, std::mwpe( structureChain ) );
+    return detail::createResultValueType( result_, std::move( structureChain ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_SCREEN_QNX*/
@@ -41012,7 +41012,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       timeDomains.resize( timeDomainCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( timeDomains ) );
+    return detail::createResultValueType( result_, std::move( timeDomains ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCalibrateableTimeDomainsKHR, see
@@ -41055,7 +41055,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       timeDomains.resize( timeDomainCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( timeDomains ) );
+    return detail::createResultValueType( result_, std::move( timeDomains ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -41109,7 +41109,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                           &maxDeviation ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getCalibratedTimestampsKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetCalibratedTimestampsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCalibratedTimestampsKHR.html
@@ -41143,7 +41143,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                           &maxDeviation ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getCalibratedTimestampsKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkGetCalibratedTimestampsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCalibratedTimestampsKHR.html
@@ -41169,7 +41169,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), 1, reinterpret_cast<VkCalibratedTimestampInfoKHR const *>( &timestampInfo ), &timestamp, &maxDeviation ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getCalibratedTimestampKHR" );
 
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -41616,7 +41616,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                             reinterpret_cast<VkExternalComputeQueueNV *>( &externalQueue ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createExternalComputeQueueNV" );
 
-    return detail::createResultValueType( result_, std::mwpe( externalQueue ) );
+    return detail::createResultValueType( result_, std::move( externalQueue ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -42144,7 +42144,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                                reinterpret_cast<VkIndirectCommandsLayoutEXT *>( &indirectCommandsLayout ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createIndirectCommandsLayoutEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( indirectCommandsLayout ) );
+    return detail::createResultValueType( result_, std::move( indirectCommandsLayout ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -42302,7 +42302,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                              reinterpret_cast<VkIndirectExecutionSetEXT *>( &indirectExecutionSet ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createIndirectExecutionSetEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( indirectExecutionSet ) );
+    return detail::createResultValueType( result_, std::move( indirectExecutionSet ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -42665,7 +42665,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                  reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createSurfaceOHOS" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -42764,7 +42764,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV, see
@@ -42814,7 +42814,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -42857,7 +42857,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       static_cast<VkDevice>( m_device ), reinterpret_cast<VkMemoryGetMetalHandleInfoEXT const *>( &getMetalHandleInfo ), &handle ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryMetalHandleEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( handle ) );
+    return detail::createResultValueType( result_, std::move( handle ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -42905,7 +42905,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                   reinterpret_cast<VkMemoryMetalHandlePropertiesEXT *>( &memoryMetalHandleProperties ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::getMemoryMetalHandlePropertiesEXT" );
 
-    return detail::createResultValueType( result_, std::mwpe( memoryMetalHandleProperties ) );
+    return detail::createResultValueType( result_, std::move( memoryMetalHandleProperties ) );
   }
 #  endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 #endif   /*VK_USE_PLATFORM_METAL_EXT*/
@@ -42994,7 +42994,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       counters.resize( counterCount );
       counterDescriptions.resize( counterCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 
   // wrapper function for command vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM, see
@@ -43059,7 +43059,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       counters.resize( counterCount );
       counterDescriptions.resize( counterCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( data_ ) );
+    return detail::createResultValueType( result_, std::move( data_ ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -43129,7 +43129,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       descriptions.resize( descriptionCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( descriptions ) );
+    return detail::createResultValueType( result_, std::move( descriptions ) );
   }
 
   // wrapper function for command vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM, see
@@ -43179,7 +43179,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       descriptions.resize( descriptionCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( descriptions ) );
+    return detail::createResultValueType( result_, std::move( descriptions ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -43227,7 +43227,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                               reinterpret_cast<VkShaderInstrumentationARM *>( &instrumentation ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Device::createShaderInstrumentationARM" );
 
-    return detail::createResultValueType( result_, std::mwpe( instrumentation ) );
+    return detail::createResultValueType( result_, std::move( instrumentation ) );
   }
 
 #  ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -43596,7 +43596,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       imageFormatProperties.resize( formatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM, see
@@ -43658,7 +43658,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       imageFormatProperties.resize( formatCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( imageFormatProperties ) );
+    return detail::createResultValueType( result_, std::move( imageFormatProperties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -43774,7 +43774,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCooperativeMatrixProperties2EXT, see
@@ -43826,7 +43826,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -43873,7 +43873,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                                    reinterpret_cast<VkSurfaceKHR *>( &surface ) ) );
     detail::resultCheck( result_, VULKAN_HPP_NAMESPACE_STRING "::Instance::createUbmSurfaceSEC" );
 
-    return detail::createResultValueType( result_, std::mwpe( surface ) );
+    return detail::createResultValueType( result_, std::move( surface ) );
   }
 
 #    ifndef VULKAN_HPP_NO_SMART_HANDLE
@@ -44168,7 +44168,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 
   // wrapper function for command vkGetPhysicalDeviceCooperativeVectorPropertiesEXT, see
@@ -44213,7 +44213,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     {
       properties.resize( propertyCount );
     }
-    return detail::createResultValueType( result_, std::mwpe( properties ) );
+    return detail::createResultValueType( result_, std::move( properties ) );
   }
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 

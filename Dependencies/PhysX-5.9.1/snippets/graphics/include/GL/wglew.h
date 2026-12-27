@@ -3,21 +3,21 @@
 ** Copyright (C) 2008-2015, Nigel Stewart <nigels[]users sourceforge net>
 ** Copyright (C) 2002-2008, Milan Ikits <milan ikits[]ieee org>
 ** Copyright (C) 2002-2008, Marcelo E. Magallon <mmagallo[]debian org>
-** Copyright (C) 2002, Lev Pwpalahev
+** Copyright (C) 2002, Lev Povalahev
 ** All rights reserved.
 ** 
 ** Redistribution and use in source and binary forms, with or without 
-** modification, are permitted prwpided that the following conditions are met:
+** modification, are permitted provided that the following conditions are met:
 ** 
-** * Redistributions of source code must retain the abwpe copyright notice, 
+** * Redistributions of source code must retain the above copyright notice, 
 **   this list of conditions and the following disclaimer.
-** * Redistributions in binary form must reproduce the abwpe copyright notice, 
+** * Redistributions in binary form must reproduce the above copyright notice, 
 **   this list of conditions and the following disclaimer in the documentation 
-**   and/or other materials prwpided with the distribution.
+**   and/or other materials provided with the distribution.
 ** * The name of the author may be used to endorse or promote products 
 **   derived from this software without specific prior written permission.
 **
-** THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
 ** AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
 ** IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
 ** ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE 
@@ -41,10 +41,10 @@
 ** permit persons to whom the Materials are furnished to do so, subject to
 ** the following conditions:
 ** 
-** The abwpe copyright notice and this permission notice shall be included
+** The above copyright notice and this permission notice shall be included
 ** in all copies or substantial portions of the Materials.
 ** 
-** THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 ** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 ** MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
@@ -344,7 +344,7 @@ typedef int (WINAPI * PFNWGLRELEASEPBUFFERDCARBPROC) (HPBUFFERARB hPbuffer, HDC 
 #define WGL_NEED_SYSTEM_PALETTE_ARB 0x2005
 #define WGL_SWAP_LAYER_BUFFERS_ARB 0x2006
 #define WGL_SWAP_METHOD_ARB 0x2007
-#define WGL_NUMBER_WPERLAYS_ARB 0x2008
+#define WGL_NUMBER_OVERLAYS_ARB 0x2008
 #define WGL_NUMBER_UNDERLAYS_ARB 0x2009
 #define WGL_TRANSPARENT_ARB 0x200A
 #define WGL_SHARE_DEPTH_ARB 0x200C
@@ -657,7 +657,7 @@ typedef int (WINAPI * PFNWGLRELEASEPBUFFERDCEXTPROC) (HPBUFFEREXT hPbuffer, HDC 
 #define WGL_NEED_SYSTEM_PALETTE_EXT 0x2005
 #define WGL_SWAP_LAYER_BUFFERS_EXT 0x2006
 #define WGL_SWAP_METHOD_EXT 0x2007
-#define WGL_NUMBER_WPERLAYS_EXT 0x2008
+#define WGL_NUMBER_OVERLAYS_EXT 0x2008
 #define WGL_NUMBER_UNDERLAYS_EXT 0x2009
 #define WGL_TRANSPARENT_EXT 0x200A
 #define WGL_TRANSPARENT_VALUE_EXT 0x200B
@@ -1007,17 +1007,17 @@ typedef BOOL (WINAPI * PFNWGLENUMGPUSNVPROC) (UINT iGpuIndex, HGPUNV *phGpu);
 
 #endif /* WGL_NV_gpu_affinity */
 
-/* ---------------------- WGL_NV_multisample_cwperage ---------------------- */
+/* ---------------------- WGL_NV_multisample_coverage ---------------------- */
 
-#ifndef WGL_NV_multisample_cwperage
-#define WGL_NV_multisample_cwperage 1
+#ifndef WGL_NV_multisample_coverage
+#define WGL_NV_multisample_coverage 1
 
-#define WGL_CWPERAGE_SAMPLES_NV 0x2042
+#define WGL_COVERAGE_SAMPLES_NV 0x2042
 #define WGL_COLOR_SAMPLES_NV 0x20B9
 
-#define WGLEW_NV_multisample_cwperage WGLEW_GET_VAR(__WGLEW_NV_multisample_cwperage)
+#define WGLEW_NV_multisample_coverage WGLEW_GET_VAR(__WGLEW_NV_multisample_coverage)
 
-#endif /* WGL_NV_multisample_cwperage */
+#endif /* WGL_NV_multisample_coverage */
 
 /* -------------------------- WGL_NV_present_video ------------------------- */
 
@@ -1159,7 +1159,7 @@ typedef BOOL (WINAPI * PFNWGLGETVIDEODEVICENVPROC) (HDC hDC, int numDevices, HPV
 typedef BOOL (WINAPI * PFNWGLGETVIDEOINFONVPROC) (HPVIDEODEV hpVideoDevice, unsigned long* pulCounterOutputPbuffer, unsigned long *pulCounterOutputVideo);
 typedef BOOL (WINAPI * PFNWGLRELEASEVIDEODEVICENVPROC) (HPVIDEODEV hVideoDevice);
 typedef BOOL (WINAPI * PFNWGLRELEASEVIDEOIMAGENVPROC) (HPBUFFERARB hPbuffer, int iVideoBuffer);
-typedef BOOL (WINAPI * PFNWGLSENDPBUFFERTWPIDEONVPROC) (HPBUFFERARB hPbuffer, int iBufferType, unsigned long* pulCounterPbuffer, BOOL bBlock);
+typedef BOOL (WINAPI * PFNWGLSENDPBUFFERTOVIDEONVPROC) (HPBUFFERARB hPbuffer, int iBufferType, unsigned long* pulCounterPbuffer, BOOL bBlock);
 
 #define wglBindVideoImageNV WGLEW_GET_FUN(__wglewBindVideoImageNV)
 #define wglGetVideoDeviceNV WGLEW_GET_FUN(__wglewGetVideoDeviceNV)
@@ -1351,7 +1351,7 @@ WGLEW_FUN_EXPORT PFNWGLGETVIDEODEVICENVPROC __wglewGetVideoDeviceNV;
 WGLEW_FUN_EXPORT PFNWGLGETVIDEOINFONVPROC __wglewGetVideoInfoNV;
 WGLEW_FUN_EXPORT PFNWGLRELEASEVIDEODEVICENVPROC __wglewReleaseVideoDeviceNV;
 WGLEW_FUN_EXPORT PFNWGLRELEASEVIDEOIMAGENVPROC __wglewReleaseVideoImageNV;
-WGLEW_FUN_EXPORT PFNWGLSENDPBUFFERTWPIDEONVPROC __wglewSendPbufferToVideoNV;
+WGLEW_FUN_EXPORT PFNWGLSENDPBUFFERTOVIDEONVPROC __wglewSendPbufferToVideoNV;
 
 WGLEW_FUN_EXPORT PFNWGLGETMSCRATEOMLPROC __wglewGetMscRateOML;
 WGLEW_FUN_EXPORT PFNWGLGETSYNCVALUESOMLPROC __wglewGetSyncValuesOML;
@@ -1404,7 +1404,7 @@ WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_copy_image;
 WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_delay_before_swap;
 WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_float_buffer;
 WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_gpu_affinity;
-WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_multisample_cwperage;
+WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_multisample_coverage;
 WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_present_video;
 WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_render_depth_texture;
 WGLEW_VAR_EXPORT GLboolean __WGLEW_NV_render_texture_rectangle;

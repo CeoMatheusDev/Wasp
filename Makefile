@@ -10,84 +10,84 @@ endif
 
 ifeq ($(config),debug_x64)
   ImGui_config = debug_x64
-  tinyxml2_config = debug_x64
-  tracy_config = debug_x64
-  lua_config = debug_x64
-  freetype_config = debug_x64
-  soloud_config = debug_x64
-  assimp_config = debug_x64
+  PhysX_config = debug_x64
+  Resources_config = debug_x64
   SDL3_config = debug_x64
   VulkanLoader_config = debug_x64
-  glslang_config = debug_x64
-  PhysX_config = debug_x64
-  stb_image_config = debug_x64
-  sol_config = debug_x64
   WpAudio_config = debug_x64
   WpCore_config = debug_x64
   WpDebug_config = debug_x64
+  WpEditor_config = debug_x64
+  WpGame_config = debug_x64
   WpMaths_config = debug_x64
   WpPhysics_config = debug_x64
   WpRendering_config = debug_x64
   WpTools_config = debug_x64
   WpUI_config = debug_x64
   WpWindowing_config = debug_x64
-  WpEditor_config = debug_x64
-  WpGame_config = debug_x64
-  Resources_config = debug_x64
-
-else ifeq ($(config),release_x64)
-  ImGui_config = release_x64
-  tinyxml2_config = release_x64
-  tracy_config = release_x64
-  lua_config = release_x64
-  freetype_config = release_x64
-  soloud_config = release_x64
-  assimp_config = release_x64
-  SDL3_config = release_x64
-  VulkanLoader_config = release_x64
-  glslang_config = release_x64
-  PhysX_config = release_x64
-  stb_image_config = release_x64
-  sol_config = release_x64
-  WpAudio_config = release_x64
-  WpCore_config = release_x64
-  WpDebug_config = release_x64
-  WpMaths_config = release_x64
-  WpPhysics_config = release_x64
-  WpRendering_config = release_x64
-  WpTools_config = release_x64
-  WpUI_config = release_x64
-  WpWindowing_config = release_x64
-  WpEditor_config = release_x64
-  WpGame_config = release_x64
-  Resources_config = release_x64
+  assimp_config = debug_x64
+  freetype_config = debug_x64
+  glslang_config = debug_x64
+  lua_config = debug_x64
+  sol_config = debug_x64
+  soloud_config = debug_x64
+  stb_image_config = debug_x64
+  tinyxml2_config = debug_x64
+  tracy_config = debug_x64
 
 else ifeq ($(config),publish_x64)
   ImGui_config = publish_x64
-  tinyxml2_config = publish_x64
-  tracy_config = publish_x64
-  lua_config = publish_x64
-  freetype_config = publish_x64
-  soloud_config = publish_x64
-  assimp_config = publish_x64
+  PhysX_config = publish_x64
+  Resources_config = publish_x64
   SDL3_config = publish_x64
   VulkanLoader_config = publish_x64
-  glslang_config = publish_x64
-  PhysX_config = publish_x64
-  stb_image_config = publish_x64
-  sol_config = publish_x64
   WpAudio_config = publish_x64
   WpCore_config = publish_x64
   WpDebug_config = publish_x64
+  WpEditor_config = publish_x64
+  WpGame_config = publish_x64
   WpMaths_config = publish_x64
   WpPhysics_config = publish_x64
   WpRendering_config = publish_x64
   WpTools_config = publish_x64
   WpUI_config = publish_x64
   WpWindowing_config = publish_x64
-  WpEditor_config = publish_x64
-  WpGame_config = publish_x64
-  Resources_config = publish_x64
+  assimp_config = publish_x64
+  freetype_config = publish_x64
+  glslang_config = publish_x64
+  lua_config = publish_x64
+  sol_config = publish_x64
+  soloud_config = publish_x64
+  stb_image_config = publish_x64
+  tinyxml2_config = publish_x64
+  tracy_config = publish_x64
+
+else ifeq ($(config),release_x64)
+  ImGui_config = release_x64
+  PhysX_config = release_x64
+  Resources_config = release_x64
+  SDL3_config = release_x64
+  VulkanLoader_config = release_x64
+  WpAudio_config = release_x64
+  WpCore_config = release_x64
+  WpDebug_config = release_x64
+  WpEditor_config = release_x64
+  WpGame_config = release_x64
+  WpMaths_config = release_x64
+  WpPhysics_config = release_x64
+  WpRendering_config = release_x64
+  WpTools_config = release_x64
+  WpUI_config = release_x64
+  WpWindowing_config = release_x64
+  assimp_config = release_x64
+  freetype_config = release_x64
+  glslang_config = release_x64
+  lua_config = release_x64
+  sol_config = release_x64
+  soloud_config = release_x64
+  stb_image_config = release_x64
+  tinyxml2_config = release_x64
+  tracy_config = release_x64
 
 else
   $(error "invalid configuration $(config)")
@@ -110,43 +110,19 @@ WaspEngine\ SDK: WpAudio WpCore WpDebug WpMaths WpPhysics WpRendering WpTools Wp
 ImGui:
 ifneq (,$(ImGui_config))
 	@echo "==== Building ImGui ($(ImGui_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/ImGui -f Makefile config=$(ImGui_config)
+	@${MAKE} --no-print-directory -C Dependencies/ImGui-1.92.7 -f Makefile config=$(ImGui_config)
 endif
 
-tinyxml2:
-ifneq (,$(tinyxml2_config))
-	@echo "==== Building tinyxml2 ($(tinyxml2_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/tinyxml2 -f Makefile config=$(tinyxml2_config)
+PhysX:
+ifneq (,$(PhysX_config))
+	@echo "==== Building PhysX ($(PhysX_config)) ===="
+	@${MAKE} --no-print-directory -C premake/PhysX -f Makefile config=$(PhysX_config)
 endif
 
-tracy:
-ifneq (,$(tracy_config))
-	@echo "==== Building tracy ($(tracy_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/tracy -f Makefile config=$(tracy_config)
-endif
-
-lua:
-ifneq (,$(lua_config))
-	@echo "==== Building lua ($(lua_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/lua -f Makefile config=$(lua_config)
-endif
-
-freetype:
-ifneq (,$(freetype_config))
-	@echo "==== Building freetype ($(freetype_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/freetype -f Makefile config=$(freetype_config)
-endif
-
-soloud:
-ifneq (,$(soloud_config))
-	@echo "==== Building soloud ($(soloud_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/soloud -f Makefile config=$(soloud_config)
-endif
-
-assimp:
-ifneq (,$(assimp_config))
-	@echo "==== Building assimp ($(assimp_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/assimp -f Makefile config=$(assimp_config)
+Resources:
+ifneq (,$(Resources_config))
+	@echo "==== Building Resources ($(Resources_config)) ===="
+	@${MAKE} --no-print-directory -C Resources -f Makefile config=$(Resources_config)
 endif
 
 SDL3:
@@ -159,30 +135,6 @@ VulkanLoader:
 ifneq (,$(VulkanLoader_config))
 	@echo "==== Building VulkanLoader ($(VulkanLoader_config)) ===="
 	@${MAKE} --no-print-directory -C premake/VulkanLoader -f Makefile config=$(VulkanLoader_config)
-endif
-
-glslang:
-ifneq (,$(glslang_config))
-	@echo "==== Building glslang ($(glslang_config)) ===="
-	@${MAKE} --no-print-directory -C premake/glslang -f Makefile config=$(glslang_config)
-endif
-
-PhysX:
-ifneq (,$(PhysX_config))
-	@echo "==== Building PhysX ($(PhysX_config)) ===="
-	@${MAKE} --no-print-directory -C premake/PhysX -f Makefile config=$(PhysX_config)
-endif
-
-stb_image:
-ifneq (,$(stb_image_config))
-	@echo "==== Building stb_image ($(stb_image_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/stb_image -f Makefile config=$(stb_image_config)
-endif
-
-sol:
-ifneq (,$(sol_config))
-	@echo "==== Building sol ($(sol_config)) ===="
-	@${MAKE} --no-print-directory -C Dependencies/sol -f Makefile config=$(sol_config)
 endif
 
 WpAudio:
@@ -201,6 +153,18 @@ WpDebug:
 ifneq (,$(WpDebug_config))
 	@echo "==== Building WpDebug ($(WpDebug_config)) ===="
 	@${MAKE} --no-print-directory -C Sources/WpDebug -f Makefile config=$(WpDebug_config)
+endif
+
+WpEditor: PhysX freetype ImGui lua soloud tinyxml2 tracy WpAudio WpCore WpDebug WpGame WpMaths WpPhysics WpRendering WpTools WpUI WpWindowing assimp SDL3 VulkanLoader glslang
+ifneq (,$(WpEditor_config))
+	@echo "==== Building WpEditor ($(WpEditor_config)) ===="
+	@${MAKE} --no-print-directory -C Sources/WpEditor -f Makefile config=$(WpEditor_config)
+endif
+
+WpGame: assimp PhysX freetype SDL3 VulkanLoader glslang ImGui lua soloud tinyxml2 tracy WpAudio WpCore WpDebug WpMaths WpPhysics WpRendering WpTools WpUI WpWindowing
+ifneq (,$(WpGame_config))
+	@echo "==== Building WpGame ($(WpGame_config)) ===="
+	@${MAKE} --no-print-directory -C Sources/WpGame -f Makefile config=$(WpGame_config)
 endif
 
 WpMaths:
@@ -239,86 +203,122 @@ ifneq (,$(WpWindowing_config))
 	@${MAKE} --no-print-directory -C Sources/WpWindowing -f Makefile config=$(WpWindowing_config)
 endif
 
-WpEditor: PhysX freetype ImGui lua soloud tinyxml2 tracy WpAudio WpCore WpDebug WpGame WpMaths WpPhysics WpRendering WpTools WpUI WpWindowing assimp SDL3 VulkanLoader glslang
-ifneq (,$(WpEditor_config))
-	@echo "==== Building WpEditor ($(WpEditor_config)) ===="
-	@${MAKE} --no-print-directory -C Sources/WpEditor -f Makefile config=$(WpEditor_config)
+assimp:
+ifneq (,$(assimp_config))
+	@echo "==== Building assimp ($(assimp_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/assimp-6.0.4 -f Makefile config=$(assimp_config)
 endif
 
-WpGame: assimp PhysX freetype SDL3 VulkanLoader glslang ImGui lua soloud tinyxml2 tracy WpAudio WpCore WpDebug WpMaths WpPhysics WpRendering WpTools WpUI WpWindowing
-ifneq (,$(WpGame_config))
-	@echo "==== Building WpGame ($(WpGame_config)) ===="
-	@${MAKE} --no-print-directory -C Sources/WpGame -f Makefile config=$(WpGame_config)
+freetype:
+ifneq (,$(freetype_config))
+	@echo "==== Building freetype ($(freetype_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/freetype-2.14.3 -f Makefile config=$(freetype_config)
 endif
 
-Resources:
-ifneq (,$(Resources_config))
-	@echo "==== Building Resources ($(Resources_config)) ===="
-	@${MAKE} --no-print-directory -C Resources -f Makefile config=$(Resources_config)
+glslang:
+ifneq (,$(glslang_config))
+	@echo "==== Building glslang ($(glslang_config)) ===="
+	@${MAKE} --no-print-directory -C premake/glslang -f Makefile config=$(glslang_config)
+endif
+
+lua:
+ifneq (,$(lua_config))
+	@echo "==== Building lua ($(lua_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/lua-5.4.7 -f Makefile config=$(lua_config)
+endif
+
+sol:
+ifneq (,$(sol_config))
+	@echo "==== Building sol ($(sol_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/sol-3.5.0 -f Makefile config=$(sol_config)
+endif
+
+soloud:
+ifneq (,$(soloud_config))
+	@echo "==== Building soloud ($(soloud_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/soloud-2020.02 -f Makefile config=$(soloud_config)
+endif
+
+stb_image:
+ifneq (,$(stb_image_config))
+	@echo "==== Building stb_image ($(stb_image_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/stb_image-2.26 -f Makefile config=$(stb_image_config)
+endif
+
+tinyxml2:
+ifneq (,$(tinyxml2_config))
+	@echo "==== Building tinyxml2 ($(tinyxml2_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/tinyxml2-7.0.1 -f Makefile config=$(tinyxml2_config)
+endif
+
+tracy:
+ifneq (,$(tracy_config))
+	@echo "==== Building tracy ($(tracy_config)) ===="
+	@${MAKE} --no-print-directory -C Dependencies/tracy-0.11.1 -f Makefile config=$(tracy_config)
 endif
 
 clean:
-	@${MAKE} --no-print-directory -C Dependencies/ImGui -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/tinyxml2 -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/tracy -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/lua -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/freetype -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/soloud -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/assimp -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/ImGui-1.92.7 -f Makefile clean
+	@${MAKE} --no-print-directory -C premake/PhysX -f Makefile clean
+	@${MAKE} --no-print-directory -C Resources -f Makefile clean
 	@${MAKE} --no-print-directory -C premake/SDL3 -f Makefile clean
 	@${MAKE} --no-print-directory -C premake/VulkanLoader -f Makefile clean
-	@${MAKE} --no-print-directory -C premake/glslang -f Makefile clean
-	@${MAKE} --no-print-directory -C premake/PhysX -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/stb_image -f Makefile clean
-	@${MAKE} --no-print-directory -C Dependencies/sol -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpAudio -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpCore -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpDebug -f Makefile clean
+	@${MAKE} --no-print-directory -C Sources/WpEditor -f Makefile clean
+	@${MAKE} --no-print-directory -C Sources/WpGame -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpMaths -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpPhysics -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpRendering -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpTools -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpUI -f Makefile clean
 	@${MAKE} --no-print-directory -C Sources/WpWindowing -f Makefile clean
-	@${MAKE} --no-print-directory -C Sources/WpEditor -f Makefile clean
-	@${MAKE} --no-print-directory -C Sources/WpGame -f Makefile clean
-	@${MAKE} --no-print-directory -C Resources -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/assimp-6.0.4 -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/freetype-2.14.3 -f Makefile clean
+	@${MAKE} --no-print-directory -C premake/glslang -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/lua-5.4.7 -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/sol-3.5.0 -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/soloud-2020.02 -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/stb_image-2.26 -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/tinyxml2-7.0.1 -f Makefile clean
+	@${MAKE} --no-print-directory -C Dependencies/tracy-0.11.1 -f Makefile clean
 
 help:
 	@echo "Usage: make [config=name] [target]"
 	@echo ""
 	@echo "CONFIGURATIONS:"
 	@echo "  debug_x64"
-	@echo "  release_x64"
 	@echo "  publish_x64"
+	@echo "  release_x64"
 	@echo ""
 	@echo "TARGETS:"
 	@echo "   all (default)"
 	@echo "   clean"
 	@echo "   ImGui"
-	@echo "   tinyxml2"
-	@echo "   tracy"
-	@echo "   lua"
-	@echo "   freetype"
-	@echo "   soloud"
-	@echo "   assimp"
+	@echo "   PhysX"
+	@echo "   Resources"
 	@echo "   SDL3"
 	@echo "   VulkanLoader"
-	@echo "   glslang"
-	@echo "   PhysX"
-	@echo "   stb_image"
-	@echo "   sol"
 	@echo "   WpAudio"
 	@echo "   WpCore"
 	@echo "   WpDebug"
+	@echo "   WpEditor"
+	@echo "   WpGame"
 	@echo "   WpMaths"
 	@echo "   WpPhysics"
 	@echo "   WpRendering"
 	@echo "   WpTools"
 	@echo "   WpUI"
 	@echo "   WpWindowing"
-	@echo "   WpEditor"
-	@echo "   WpGame"
-	@echo "   Resources"
+	@echo "   assimp"
+	@echo "   freetype"
+	@echo "   glslang"
+	@echo "   lua"
+	@echo "   sol"
+	@echo "   soloud"
+	@echo "   stb_image"
+	@echo "   tinyxml2"
+	@echo "   tracy"
 	@echo ""
 	@echo "For more information, see https://github.com/premake/premake-core/wiki"

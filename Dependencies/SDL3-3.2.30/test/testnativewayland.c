@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -101,14 +101,14 @@ static void registry_global(void *data, struct wl_registry *wl_registry, uint32_
     }
 }
 
-static void registry_global_remwpe(void *data, struct wl_registry *wl_registry, uint32_t name)
+static void registry_global_remove(void *data, struct wl_registry *wl_registry, uint32_t name)
 {
     /* NOP */
 }
 
 static const struct wl_registry_listener wl_registry_listener = {
     .global = registry_global,
-    .global_remwpe = registry_global_remwpe,
+    .global_remove = registry_global_remove,
 };
 
 static void *CreateWindowWayland(int w, int h)

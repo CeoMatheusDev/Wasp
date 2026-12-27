@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@
 #include "PxContact.h"
 #include "geometry/PxGeometry.h"
 
-#include "SparseRemwpe.cuh"
+#include "SparseRemove.cuh"
 
 #include "sphereCollision.cuh"
 #include "contactPatchUtils.cuh"
@@ -524,14 +524,14 @@ __device__ PxU32 doBoxBoxGenerateContacts(const PxVec3& box0Extent, const PxVec3
 	__syncwarp(groupMask);
 
 	PxReal sign = 0.f;
-	PxReal minWperlap = PX_MAX_F32;
+	PxReal minOverlap = PX_MAX_F32;
 
 	PxReal ra, rb;
 	PxReal radiusSum = PX_MAX_F32;
 
 
 
-	PxReal s, wperlap = 1.f;
+	PxReal s, overlap = 1.f;
 
 	if (threadIndexInGroup < 3)
 	{
@@ -539,16 +539,16 @@ __device__ PxU32 doBoxBoxGenerateContacts(const PxVec3& box0Extent, const PxVec3
 
 		radiusSum = ea + rb;
 		s = t;
-		wperlap = radiusSum - PxAbs(s) + contactDist;
+		overlap = radiusSum - PxAbs(s) + contactDist;
 
-		//printf("%i: wperlap = %f\n", threadIdx.x, wperlap);
+		//printf("%i: overlap = %f\n", threadIdx.x, overlap);
 	}
 
-	if (__any_sync(groupMask, 0.f > wperlap))
+	if (__any_sync(groupMask, 0.f > overlap))
 		return false;
 
 	sign = s;
-	minWperlap = wperlap;
+	minOverlap = overlap;
 	PxU32 feature = threadIndexInGroup;
 
 	PxVec3 abs1To0Col = col.abs() + uEps;
@@ -561,17 +561,17 @@ __device__ PxU32 doBoxBoxGenerateContacts(const PxVec3& box0Extent, const PxVec3
 		ra = abs1To0Col.dot(box0Extent);
 
 		radiusSum = ra + eb;
-		wperlap = radiusSum - PxAbs(s) + contactDist;
-		//printf("%i: wperlap2 = %f, ra = %f, eb = %f, s = %f, contactDist = %f\n", threadIdx.x, wperlap,
+		overlap = radiusSum - PxAbs(s) + contactDist;
+		//printf("%i: overlap2 = %f, ra = %f, eb = %f, s = %f, contactDist = %f\n", threadIdx.x, overlap,
 		//	ra, eb, s, contactDist);
 	}
 
-	if (__any_sync(groupMask, 0.f > wperlap))
+	if (__any_sync(groupMask, 0.f > overlap))
 		return false;
 
-	if (minWperlap > wperlap)
+	if (minOverlap > overlap)
 	{
-		minWperlap = wperlap;
+		minOverlap = overlap;
 		sign = s;
 		feature += 3;
 	}
@@ -682,9 +682,9 @@ __device__ PxU32 doBoxBoxGenerateContacts(const PxVec3& box0Extent, const PxVec3
 
 
 
-	PxReal min0 = __shfl_sync(groupMask, minWperlap, groupStartIndex);
-	PxReal min1 = __shfl_sync(groupMask, minWperlap, groupStartIndex + 1);
-	PxReal min2 = __shfl_sync(groupMask, minWperlap, groupStartIndex + 2);
+	PxReal min0 = __shfl_sync(groupMask, minOverlap, groupStartIndex);
+	PxReal min1 = __shfl_sync(groupMask, minOverlap, groupStartIndex + 1);
+	PxReal min2 = __shfl_sync(groupMask, minOverlap, groupStartIndex + 2);
 
 	if (min0 <= min1 && min0 <= min2)
 	{
@@ -897,7 +897,7 @@ __device__ PxU32 doBoxBoxGenerateContacts(const PxVec3& box0Extent, const PxVec3
 
 #if BOXBOX_EDGE_EDGE_FIX
 	// Fallback: if face-face clipping produced 0 contacts across the whole
-	// group, but SAT already confirmed the pair is wperlapping, emit one
+	// group, but SAT already confirmed the pair is overlapping, emit one
 	// edge-edge contact at the closest points of the winning edge pair.
 	// This handles the case where the minimum separating axis is an edge
 	// pair and the incident polygon projects outside the reference face.
@@ -910,7 +910,7 @@ __device__ PxU32 doBoxBoxGenerateContacts(const PxVec3& box0Extent, const PxVec3
 		{
 			// Resolve the winning edge pair now that we know we need it.
 			// ubIdx = which thread holds the min edge margin; uaIdx was recorded
-			// per-thread in bestEdgeUaIdxT during the edge-SAT blocks abwpe.
+			// per-thread in bestEdgeUaIdxT during the edge-SAT blocks above.
 			const PxReal em0 = __shfl_sync(groupMask, bestEdgeMarginT, groupStartIndex);
 			const PxReal em1 = __shfl_sync(groupMask, bestEdgeMarginT, groupStartIndex + 1);
 			const PxReal em2 = __shfl_sync(groupMask, bestEdgeMarginT, groupStartIndex + 2);
@@ -1101,7 +1101,7 @@ extern "C" __global__ void boxBoxNphase_Kernel(
 	const PxU32 globalThreadIndex = blockIdx.x * blockDim.x + threadIdx.x;
 	const PxU32 workIndex = globalThreadIndex / 4; //4 threads per pair
 
-	assert((blockDim.x * gridDim.x) / 4 >= numTests); // ensure we're cwpering all tests
+	assert((blockDim.x * gridDim.x) / 4 >= numTests); // ensure we're covering all tests
 
 	if (workIndex >= numTests)
 		return;

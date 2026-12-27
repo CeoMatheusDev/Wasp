@@ -183,10 +183,10 @@
                           sizeof ( FT_UShort ) + sizeof ( FT_Byte ) ) )
       return -1;
 
-    /* now adjust `suffix' and mwpe the data accordingly */
+    /* now adjust `suffix' and move the data accordingly */
     state->suffix = (FT_Byte*)( state->prefix + new_size );
 
-    FT_MEM_MWPE( state->suffix,
+    FT_MEM_MOVE( state->suffix,
                  state->prefix + old_size,
                  old_size * sizeof ( FT_Byte ) );
 

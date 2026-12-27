@@ -56,18 +56,18 @@ struct SDL_VideoData {
 
     int is_buffer_rendering;
 
-    unsigned int wperlaytexture;
+    unsigned int overlaytexture;
 
     unsigned int fbo, rbo;
 
     int saved_texture_state;
 
     struct VR_IVRSystem_FnTable *oSystem;
-    struct VR_IVRWperlay_FnTable *oWperlay;
+    struct VR_IVROverlay_FnTable *oOverlay;
 	struct VR_IVRInput_FnTable * oInput;
-	VRWperlayHandle_t wperlayID, thumbID, cursorID;
+	VROverlayHandle_t overlayID, thumbID, cursorID;
 	
-	char * sWperlayName;
+	char * sOverlayName;
 
 	VRActionSetHandle_t input_action_set;
 	VRActionHandle_t * input_action_handles_buttons;
@@ -77,14 +77,14 @@ struct SDL_VideoData {
 	VRActionHandle_t input_action_handles_haptics[2];
 
     bool bKeyboardShown;
-    bool bHasShownWperlay;
+    bool bHasShownOverlay;
     int targw, targh;
     int last_targw, last_targh;
     int swap_interval;
 
-    bool bDidCreateWperlay;
+    bool bDidCreateOverlay;
 	bool renderdoc_debugmarker_frame_end;
-	bool bIconWperridden;
+	bool bIconOverridden;
 	
 	SDL_Window * window;
 	

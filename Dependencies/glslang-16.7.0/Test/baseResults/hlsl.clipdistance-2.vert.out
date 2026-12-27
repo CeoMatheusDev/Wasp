@@ -7,14 +7,14 @@ Shader version: 500
 0:4      'clip' ( out 2-element array of 2-component vector of float)
 0:4      'cull' ( out 2-element array of 2-component vector of float)
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:5        'pos' ( out 4-component vector of float)
 0:5        Constant:
 0:5          1.000000
 0:5          1.000000
 0:5          1.000000
 0:5          1.000000
-0:6      mwpe second child to first child ( temp float)
+0:6      move second child to first child ( temp float)
 0:6        direct index ( temp float)
 0:6          direct index ( temp 2-component vector of float)
 0:6            'clip' ( out 2-element array of 2-component vector of float)
@@ -24,7 +24,7 @@ Shader version: 500
 0:6            0 (const int)
 0:6        Constant:
 0:6          0.500000
-0:7      mwpe second child to first child ( temp float)
+0:7      move second child to first child ( temp float)
 0:7        direct index ( temp float)
 0:7          direct index ( temp 2-component vector of float)
 0:7            'clip' ( out 2-element array of 2-component vector of float)
@@ -34,7 +34,7 @@ Shader version: 500
 0:7            1 (const int)
 0:7        Constant:
 0:7          0.600000
-0:8      mwpe second child to first child ( temp float)
+0:8      move second child to first child ( temp float)
 0:8        direct index ( temp float)
 0:8          direct index ( temp 2-component vector of float)
 0:8            'clip' ( out 2-element array of 2-component vector of float)
@@ -44,7 +44,7 @@ Shader version: 500
 0:8            0 (const int)
 0:8        Constant:
 0:8          0.700000
-0:9      mwpe second child to first child ( temp float)
+0:9      move second child to first child ( temp float)
 0:9        direct index ( temp float)
 0:9          direct index ( temp 2-component vector of float)
 0:9            'clip' ( out 2-element array of 2-component vector of float)
@@ -54,7 +54,7 @@ Shader version: 500
 0:9            1 (const int)
 0:9        Constant:
 0:9          0.800000
-0:11      mwpe second child to first child ( temp float)
+0:11      move second child to first child ( temp float)
 0:11        direct index ( temp float)
 0:11          direct index ( temp 2-component vector of float)
 0:11            'cull' ( out 2-element array of 2-component vector of float)
@@ -64,7 +64,7 @@ Shader version: 500
 0:11            0 (const int)
 0:11        Constant:
 0:11          0.525000
-0:12      mwpe second child to first child ( temp float)
+0:12      move second child to first child ( temp float)
 0:12        direct index ( temp float)
 0:12          direct index ( temp 2-component vector of float)
 0:12            'cull' ( out 2-element array of 2-component vector of float)
@@ -74,7 +74,7 @@ Shader version: 500
 0:12            1 (const int)
 0:12        Constant:
 0:12          0.625000
-0:13      mwpe second child to first child ( temp float)
+0:13      move second child to first child ( temp float)
 0:13        direct index ( temp float)
 0:13          direct index ( temp 2-component vector of float)
 0:13            'cull' ( out 2-element array of 2-component vector of float)
@@ -84,7 +84,7 @@ Shader version: 500
 0:13            0 (const int)
 0:13        Constant:
 0:13          0.725000
-0:14      mwpe second child to first child ( temp float)
+0:14      move second child to first child ( temp float)
 0:14        direct index ( temp float)
 0:14          direct index ( temp 2-component vector of float)
 0:14            'cull' ( out 2-element array of 2-component vector of float)
@@ -101,11 +101,11 @@ Shader version: 500
 0:?         'pos' ( temp 4-component vector of float)
 0:?         'clip' ( temp 2-element array of 2-component vector of float)
 0:?         'cull' ( temp 2-element array of 2-component vector of float)
-0:4      mwpe second child to first child ( temp 4-component vector of float)
+0:4      move second child to first child ( temp 4-component vector of float)
 0:?         'pos' ( out 4-component vector of float Position)
 0:?         'pos' ( temp 4-component vector of float)
 0:?       Sequence
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -117,7 +117,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -129,7 +129,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              1 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -141,7 +141,7 @@ Shader version: 500
 0:4                1 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -154,7 +154,7 @@ Shader version: 500
 0:4            Constant:
 0:4              1 (const int)
 0:?       Sequence
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -166,7 +166,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -178,7 +178,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              1 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -190,7 +190,7 @@ Shader version: 500
 0:4                1 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -219,14 +219,14 @@ Shader version: 500
 0:4      'clip' ( out 2-element array of 2-component vector of float)
 0:4      'cull' ( out 2-element array of 2-component vector of float)
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:5        'pos' ( out 4-component vector of float)
 0:5        Constant:
 0:5          1.000000
 0:5          1.000000
 0:5          1.000000
 0:5          1.000000
-0:6      mwpe second child to first child ( temp float)
+0:6      move second child to first child ( temp float)
 0:6        direct index ( temp float)
 0:6          direct index ( temp 2-component vector of float)
 0:6            'clip' ( out 2-element array of 2-component vector of float)
@@ -236,7 +236,7 @@ Shader version: 500
 0:6            0 (const int)
 0:6        Constant:
 0:6          0.500000
-0:7      mwpe second child to first child ( temp float)
+0:7      move second child to first child ( temp float)
 0:7        direct index ( temp float)
 0:7          direct index ( temp 2-component vector of float)
 0:7            'clip' ( out 2-element array of 2-component vector of float)
@@ -246,7 +246,7 @@ Shader version: 500
 0:7            1 (const int)
 0:7        Constant:
 0:7          0.600000
-0:8      mwpe second child to first child ( temp float)
+0:8      move second child to first child ( temp float)
 0:8        direct index ( temp float)
 0:8          direct index ( temp 2-component vector of float)
 0:8            'clip' ( out 2-element array of 2-component vector of float)
@@ -256,7 +256,7 @@ Shader version: 500
 0:8            0 (const int)
 0:8        Constant:
 0:8          0.700000
-0:9      mwpe second child to first child ( temp float)
+0:9      move second child to first child ( temp float)
 0:9        direct index ( temp float)
 0:9          direct index ( temp 2-component vector of float)
 0:9            'clip' ( out 2-element array of 2-component vector of float)
@@ -266,7 +266,7 @@ Shader version: 500
 0:9            1 (const int)
 0:9        Constant:
 0:9          0.800000
-0:11      mwpe second child to first child ( temp float)
+0:11      move second child to first child ( temp float)
 0:11        direct index ( temp float)
 0:11          direct index ( temp 2-component vector of float)
 0:11            'cull' ( out 2-element array of 2-component vector of float)
@@ -276,7 +276,7 @@ Shader version: 500
 0:11            0 (const int)
 0:11        Constant:
 0:11          0.525000
-0:12      mwpe second child to first child ( temp float)
+0:12      move second child to first child ( temp float)
 0:12        direct index ( temp float)
 0:12          direct index ( temp 2-component vector of float)
 0:12            'cull' ( out 2-element array of 2-component vector of float)
@@ -286,7 +286,7 @@ Shader version: 500
 0:12            1 (const int)
 0:12        Constant:
 0:12          0.625000
-0:13      mwpe second child to first child ( temp float)
+0:13      move second child to first child ( temp float)
 0:13        direct index ( temp float)
 0:13          direct index ( temp 2-component vector of float)
 0:13            'cull' ( out 2-element array of 2-component vector of float)
@@ -296,7 +296,7 @@ Shader version: 500
 0:13            0 (const int)
 0:13        Constant:
 0:13          0.725000
-0:14      mwpe second child to first child ( temp float)
+0:14      move second child to first child ( temp float)
 0:14        direct index ( temp float)
 0:14          direct index ( temp 2-component vector of float)
 0:14            'cull' ( out 2-element array of 2-component vector of float)
@@ -313,11 +313,11 @@ Shader version: 500
 0:?         'pos' ( temp 4-component vector of float)
 0:?         'clip' ( temp 2-element array of 2-component vector of float)
 0:?         'cull' ( temp 2-element array of 2-component vector of float)
-0:4      mwpe second child to first child ( temp 4-component vector of float)
+0:4      move second child to first child ( temp 4-component vector of float)
 0:?         'pos' ( out 4-component vector of float Position)
 0:?         'pos' ( temp 4-component vector of float)
 0:?       Sequence
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -329,7 +329,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -341,7 +341,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              1 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -353,7 +353,7 @@ Shader version: 500
 0:4                1 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float ClipDistance)
 0:?             'clip' ( out 4-element array of float ClipDistance)
 0:4            Constant:
@@ -366,7 +366,7 @@ Shader version: 500
 0:4            Constant:
 0:4              1 (const int)
 0:?       Sequence
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -378,7 +378,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -390,7 +390,7 @@ Shader version: 500
 0:4                0 (const int)
 0:4            Constant:
 0:4              1 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:
@@ -402,7 +402,7 @@ Shader version: 500
 0:4                1 (const int)
 0:4            Constant:
 0:4              0 (const int)
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          direct index ( out float CullDistance)
 0:?             'cull' ( out 4-element array of float CullDistance)
 0:4            Constant:

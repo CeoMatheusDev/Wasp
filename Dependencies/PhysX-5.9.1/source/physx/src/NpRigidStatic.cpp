@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -39,7 +39,7 @@ void NpRigidStatic::release()
 {
 	if(releaseRigidActorT<PxRigidStatic>(*this))
 	{
-		PX_ASSERT(!isAPIWriteForbidden());  // the code abwpe should return false in that case
+		PX_ASSERT(!isAPIWriteForbidden());  // the code above should return false in that case
 		NpDestroyRigidActor(this);
 	}
 }

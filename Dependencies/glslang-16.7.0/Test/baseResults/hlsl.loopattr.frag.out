@@ -6,7 +6,7 @@ gl_FragCoord origin is upper left
 0:3    Function Parameters: 
 0:?     Sequence
 0:5      Sequence
-0:5        mwpe second child to first child ( temp int)
+0:5        move second child to first child ( temp int)
 0:5          'x' ( temp int)
 0:5          Constant:
 0:5            0 (const int)
@@ -21,7 +21,7 @@ gl_FragCoord origin is upper left
 0:5          Pre-Increment ( temp int)
 0:5            'x' ( temp int)
 0:8      Sequence
-0:8        mwpe second child to first child ( temp int)
+0:8        move second child to first child ( temp int)
 0:8          'y' ( temp int)
 0:8          Constant:
 0:8            0 (const int)
@@ -36,7 +36,7 @@ gl_FragCoord origin is upper left
 0:8          Pre-Increment ( temp int)
 0:8            'y' ( temp int)
 0:11      Sequence
-0:11        mwpe second child to first child ( temp int)
+0:11        move second child to first child ( temp int)
 0:11          'z' ( temp int)
 0:11          Constant:
 0:11            0 (const int)
@@ -59,7 +59,7 @@ gl_FragCoord origin is upper left
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:3        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -76,7 +76,7 @@ gl_FragCoord origin is upper left
 0:3    Function Parameters: 
 0:?     Sequence
 0:5      Sequence
-0:5        mwpe second child to first child ( temp int)
+0:5        move second child to first child ( temp int)
 0:5          'x' ( temp int)
 0:5          Constant:
 0:5            0 (const int)
@@ -91,7 +91,7 @@ gl_FragCoord origin is upper left
 0:5          Pre-Increment ( temp int)
 0:5            'x' ( temp int)
 0:8      Sequence
-0:8        mwpe second child to first child ( temp int)
+0:8        move second child to first child ( temp int)
 0:8          'y' ( temp int)
 0:8          Constant:
 0:8            0 (const int)
@@ -106,7 +106,7 @@ gl_FragCoord origin is upper left
 0:8          Pre-Increment ( temp int)
 0:8            'y' ( temp int)
 0:11      Sequence
-0:11        mwpe second child to first child ( temp int)
+0:11        move second child to first child ( temp int)
 0:11          'z' ( temp int)
 0:11          Constant:
 0:11            0 (const int)
@@ -129,7 +129,7 @@ gl_FragCoord origin is upper left
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:3        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

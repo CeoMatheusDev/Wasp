@@ -3,21 +3,21 @@
 ** Copyright (C) 2008-2015, Nigel Stewart <nigels[]users sourceforge net>
 ** Copyright (C) 2002-2008, Milan Ikits <milan ikits[]ieee org>
 ** Copyright (C) 2002-2008, Marcelo E. Magallon <mmagallo[]debian org>
-** Copyright (C) 2002, Lev Pwpalahev
+** Copyright (C) 2002, Lev Povalahev
 ** All rights reserved.
 ** 
 ** Redistribution and use in source and binary forms, with or without 
-** modification, are permitted prwpided that the following conditions are met:
+** modification, are permitted provided that the following conditions are met:
 ** 
-** * Redistributions of source code must retain the abwpe copyright notice, 
+** * Redistributions of source code must retain the above copyright notice, 
 **   this list of conditions and the following disclaimer.
-** * Redistributions in binary form must reproduce the abwpe copyright notice, 
+** * Redistributions in binary form must reproduce the above copyright notice, 
 **   this list of conditions and the following disclaimer in the documentation 
-**   and/or other materials prwpided with the distribution.
+**   and/or other materials provided with the distribution.
 ** * The name of the author may be used to endorse or promote products 
 **   derived from this software without specific prior written permission.
 **
-** THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
 ** AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
 ** IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
 ** ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE 
@@ -43,10 +43,10 @@
  * and/or sell copies of the Software, and to permit persons to whom the
  * Software is furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice and this permission notice shall be included
+ * The above copyright notice and this permission notice shall be included
  * in all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
  * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
  * BRIAN PAUL BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
@@ -65,10 +65,10 @@
 ** permit persons to whom the Materials are furnished to do so, subject to
 ** the following conditions:
 ** 
-** The abwpe copyright notice and this permission notice shall be included
+** The above copyright notice and this permission notice shall be included
 ** in all copies or substantial portions of the Materials.
 ** 
-** THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 ** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 ** MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
@@ -986,17 +986,17 @@ typedef Bool ( * PFNGLXDELAYBEFORESWAPNVPROC) (Display* dpy, GLXDrawable drawabl
 
 #endif /* GLX_NV_float_buffer */
 
-/* ---------------------- GLX_NV_multisample_cwperage ---------------------- */
+/* ---------------------- GLX_NV_multisample_coverage ---------------------- */
 
-#ifndef GLX_NV_multisample_cwperage
-#define GLX_NV_multisample_cwperage 1
+#ifndef GLX_NV_multisample_coverage
+#define GLX_NV_multisample_coverage 1
 
 #define GLX_COLOR_SAMPLES_NV 0x20B3
-#define GLX_CWPERAGE_SAMPLES_NV 100001
+#define GLX_COVERAGE_SAMPLES_NV 100001
 
-#define GLXEW_NV_multisample_cwperage GLXEW_GET_VAR(__GLXEW_NV_multisample_cwperage)
+#define GLXEW_NV_multisample_coverage GLXEW_GET_VAR(__GLXEW_NV_multisample_coverage)
 
-#endif /* GLX_NV_multisample_cwperage */
+#endif /* GLX_NV_multisample_coverage */
 
 /* -------------------------- GLX_NV_present_video ------------------------- */
 
@@ -1101,7 +1101,7 @@ typedef int ( * PFNGLXGETVIDEODEVICENVPROC) (Display* dpy, int screen, int numVi
 typedef int ( * PFNGLXGETVIDEOINFONVPROC) (Display* dpy, int screen, GLXVideoDeviceNV VideoDevice, unsigned long *pulCounterOutputPbuffer, unsigned long *pulCounterOutputVideo);
 typedef int ( * PFNGLXRELEASEVIDEODEVICENVPROC) (Display* dpy, int screen, GLXVideoDeviceNV VideoDevice);
 typedef int ( * PFNGLXRELEASEVIDEOIMAGENVPROC) (Display* dpy, GLXPbuffer pbuf);
-typedef int ( * PFNGLXSENDPBUFFERTWPIDEONVPROC) (Display* dpy, GLXPbuffer pbuf, int iBufferType, unsigned long *pulCounterPbuffer, GLboolean bBlock);
+typedef int ( * PFNGLXSENDPBUFFERTOVIDEONVPROC) (Display* dpy, GLXPbuffer pbuf, int iBufferType, unsigned long *pulCounterPbuffer, GLboolean bBlock);
 
 #define glXBindVideoImageNV GLXEW_GET_FUN(__glewXBindVideoImageNV)
 #define glXGetVideoDeviceNV GLXEW_GET_FUN(__glewXGetVideoDeviceNV)
@@ -1149,16 +1149,16 @@ typedef Bool ( * PFNGLXWAITFORSBCOMLPROC) (Display* dpy, GLXDrawable drawable, i
 
 #endif /* GLX_OML_sync_control */
 
-/* ------------------------ GLX_SGIS_blended_wperlay ----------------------- */
+/* ------------------------ GLX_SGIS_blended_overlay ----------------------- */
 
-#ifndef GLX_SGIS_blended_wperlay
-#define GLX_SGIS_blended_wperlay 1
+#ifndef GLX_SGIS_blended_overlay
+#define GLX_SGIS_blended_overlay 1
 
 #define GLX_BLENDED_RGBA_SGIS 0x8025
 
-#define GLXEW_SGIS_blended_wperlay GLXEW_GET_VAR(__GLXEW_SGIS_blended_wperlay)
+#define GLXEW_SGIS_blended_overlay GLXEW_GET_VAR(__GLXEW_SGIS_blended_overlay)
 
-#endif /* GLX_SGIS_blended_wperlay */
+#endif /* GLX_SGIS_blended_overlay */
 
 /* -------------------------- GLX_SGIS_color_range ------------------------- */
 
@@ -1472,7 +1472,7 @@ typedef int ( * PFNGLXWAITVIDEOSYNCSGIPROC) (int divisor, int remainder, unsigne
 #ifndef GLX_SUN_get_transparent_index
 #define GLX_SUN_get_transparent_index 1
 
-typedef Status ( * PFNGLXGETTRANSPARENTINDEXSUNPROC) (Display* dpy, Window wperlay, Window underlay, unsigned long *pTransparentIndex);
+typedef Status ( * PFNGLXGETTRANSPARENTINDEXSUNPROC) (Display* dpy, Window overlay, Window underlay, unsigned long *pTransparentIndex);
 
 #define glXGetTransparentIndexSUN GLXEW_GET_FUN(__glewXGetTransparentIndexSUN)
 
@@ -1603,7 +1603,7 @@ GLXEW_FUN_EXPORT PFNGLXGETVIDEODEVICENVPROC __glewXGetVideoDeviceNV;
 GLXEW_FUN_EXPORT PFNGLXGETVIDEOINFONVPROC __glewXGetVideoInfoNV;
 GLXEW_FUN_EXPORT PFNGLXRELEASEVIDEODEVICENVPROC __glewXReleaseVideoDeviceNV;
 GLXEW_FUN_EXPORT PFNGLXRELEASEVIDEOIMAGENVPROC __glewXReleaseVideoImageNV;
-GLXEW_FUN_EXPORT PFNGLXSENDPBUFFERTWPIDEONVPROC __glewXSendPbufferToVideoNV;
+GLXEW_FUN_EXPORT PFNGLXSENDPBUFFERTOVIDEONVPROC __glewXSendPbufferToVideoNV;
 
 GLXEW_FUN_EXPORT PFNGLXGETMSCRATEOMLPROC __glewXGetMscRateOML;
 GLXEW_FUN_EXPORT PFNGLXGETSYNCVALUESOMLPROC __glewXGetSyncValuesOML;
@@ -1709,7 +1709,7 @@ GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_copy_buffer;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_copy_image;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_delay_before_swap;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_float_buffer;
-GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_multisample_cwperage;
+GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_multisample_coverage;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_present_video;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_swap_group;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_vertex_array_range;
@@ -1717,7 +1717,7 @@ GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_video_capture;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_NV_video_out;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_OML_swap_method;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_OML_sync_control;
-GLXEW_VAR_EXPORT GLboolean __GLXEW_SGIS_blended_wperlay;
+GLXEW_VAR_EXPORT GLboolean __GLXEW_SGIS_blended_overlay;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_SGIS_color_range;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_SGIS_multisample;
 GLXEW_VAR_EXPORT GLboolean __GLXEW_SGIS_shared_multisample;

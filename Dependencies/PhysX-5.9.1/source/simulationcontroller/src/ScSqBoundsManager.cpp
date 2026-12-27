@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ void SqBoundsManager0::addSyncShape(ShapeSimBase& shape)
 	// PT: mShapes / mRefs / mBoundsIndices are "parallel arrays". These arrays are persistent.
 	// mRefless is temporary/transient data to help populate mRefs each frame.
 	// mRefs / mBoundsIndices will be ultimately passed to updateObjects, whose API dictates the layout here.
-	// mShapes is not actually used for the sync, it's only here to be able to call setSqBoundsId in remwpeShape.
+	// mShapes is not actually used for the sync, it's only here to be able to call setSqBoundsId in removeShape.
 
 	mShapes.pushBack(static_cast<Sc::ShapeSim*>(&shape));
 	mRefs.pushBack(INVALID_REF);
@@ -46,7 +46,7 @@ void SqBoundsManager0::addSyncShape(ShapeSimBase& shape)
 	mRefless.pushBack(static_cast<Sc::ShapeSim*>(&shape));
 }
 
-void SqBoundsManager0::remwpeSyncShape(ShapeSimBase& shape)
+void SqBoundsManager0::removeSyncShape(ShapeSimBase& shape)
 {
 	const PxU32 id = shape.getSqBoundsId();
 	PX_ASSERT(id!=PX_INVALID_U32);
@@ -86,14 +86,14 @@ void SqBoundsManager0::syncBounds(SqBoundsSync& sync, SqRefFinder& finder, const
 		const PxU32 id = shapes[i]->getSqBoundsId();
 		// PT:
 		//
-		// If id == PX_INVALID_U32, the shape has been remwped and not re-added. Nothing to do in this case, we just ignore it.
-		// This case didn't previously exist since mRefless only contained valid (added) shapes. But now we left remwped shapes in the
+		// If id == PX_INVALID_U32, the shape has been removed and not re-added. Nothing to do in this case, we just ignore it.
+		// This case didn't previously exist since mRefless only contained valid (added) shapes. But now we left removed shapes in the
 		// structure, and these have an id == PX_INVALID_U32.
 		//
 		// Now if the id is valid but mRefs[id] == PX_INVALID_U32, this is a regular shape that has been added and not processed yet.
 		// So we process it.
 		//
-		// Finally, if both id and mRefs[id] are not PX_INVALID_U32, this is a shape that has been added, remwped, and re-added. The
+		// Finally, if both id and mRefs[id] are not PX_INVALID_U32, this is a shape that has been added, removed, and re-added. The
 		// array contains the same shape twice and we only need to process it once.
 		if(id!=PX_INVALID_U32)
 		{
@@ -131,7 +131,7 @@ void SqBoundsManager0::syncBounds(SqBoundsSync& sync, SqRefFinder& finder, const
 // - adding the shape to the proper array is delayed until syncBounds. That way the prunerIndex will be available. Also we could
 //   then take advantage of batching, since all shapes are processed/added at the same time.
 // - the only catch is that we need to ensure the previous edge-cases are still properly handled, i.e. when a shape is added then
-//   remwped before sync is called, etc.
+//   removed before sync is called, etc.
 //
 
 SqBoundsManagerEx::SqBoundsManagerEx() :
@@ -183,7 +183,7 @@ void SqBoundsManagerEx::addSyncShape(ShapeSimBase& shape)
 	shape.setSqPrunerIndex(PX_INVALID_U32);
 }
 
-void SqBoundsManagerEx::remwpeSyncShape(ShapeSimBase& shape)
+void SqBoundsManagerEx::removeSyncShape(ShapeSimBase& shape)
 {
 	const PxU32 id = shape.getSqBoundsId();
 	const PxU32 prunerIndex = shape.getSqPrunerIndex();
@@ -283,7 +283,7 @@ void SqBoundsManagerEx::syncBounds(SqBoundsSync& sync, SqRefFinder& finder, cons
 			// PT: mShapes / mRefs / mBoundsIndices are "parallel arrays". These arrays are persistent.
 			// mRefless is temporary/transient data to help populate mRefs each frame.
 			// mRefs / mBoundsIndices will be ultimately passed to updateObjects, whose API dictates the layout here.
-			// mShapes is not actually used for the sync, it's only here to be able to call setSqBoundsId in remwpeShape.
+			// mShapes is not actually used for the sync, it's only here to be able to call setSqBoundsId in removeShape.
 
 			shapes.pushBack(sim);
 			refs.pushBack(prunerHandle);

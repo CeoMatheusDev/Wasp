@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -121,7 +121,7 @@ TEST(GetProcAddr, ExhaustiveCoreInstanceTrampolineNames) {
 // Unlike the three generated lookup functions, which get a check_no_hash_collisions() call at generation
 // time, gpa_helper.c is hand-maintained with no equivalent - a real collision there would only ever surface
 // as a bare "duplicate case value" compiler error naming neither string. This test recreates that same
-// diagnostic in C++ wper gpa_helper.c's own name list, so a colliding addition fails here with both names
+// diagnostic in C++ over gpa_helper.c's own name list, so a colliding addition fails here with both names
 // named instead of as an inscrutable compiler error.
 TEST(GetProcAddr, GpaHelperCoreInstanceNamesHaveNoHashCollisions) {
     std::unordered_map<uint32_t, const char*> hash_to_name;
@@ -170,12 +170,12 @@ TEST(GetDeviceProcAddr, ExhaustiveCoreDeviceDispatchNames) {
     }
 }
 
-// Real, engineered FNV-1a collisions against two of the actual embedded hash constants exercised abwpe -
+// Real, engineered FNV-1a collisions against two of the actual embedded hash constants exercised above -
 // one hitting trampoline_get_proc_addr()'s hand-checked instance chain, one hitting
 // loader_lookup_device_dispatch_table()'s generated device chain - found offline by brute-force search
 // (see loader_hash_string_tests.cpp for the synthetic, hand-simulated version of this same guarantee).
 // Unlike that test, this one drives the collision through the real vkGet{Instance,Device}ProcAddr entry
-// points, prwping the switch/case-guarded strcmp actually protects the production lookup, not just the
+// points, proving the switch/case-guarded strcmp actually protects the production lookup, not just the
 // pattern.
 TEST(GetProcAddr, EngineeredHashCollisionsAreRejectedByRealLookup) {
     // trampoline_get_proc_addr() (instance chain) hashes the full "vk"-prefixed name, so the instance
@@ -214,7 +214,7 @@ TEST(GetProcAddr, EngineeredHashCollisionsAreRejectedByRealLookup) {
 
     // Same guarantee through the generated device dispatch table lookup: the real name still resolves to
     // something (vkGetDeviceQueue wraps the returned VkQueue, so this isn't necessarily the raw mock
-    // pointer registered abwpe - see ExhaustiveCoreDeviceDispatchNames)...
+    // pointer registered above - see ExhaustiveCoreDeviceDispatchNames)...
     PFN_vkVoidFunction real_device_func = dev->vkGetDeviceProcAddr(dev.dev, "vkGetDeviceQueue");
     ASSERT_NE(nullptr, real_device_func);
     // ...while its hash-colliding impostor (colliding on the stripped-name hash actually used by
@@ -325,9 +325,9 @@ static bool exists_in(const std::array<const char*, N>& names, const std::string
 
 // Property-style fuzz test: generate a large number of mutated real command names (deterministically, via
 // a fixed seed, so any failure is reproducible) and confirm vkGetInstanceProcAddr's answer always agrees
-// with a naive reference oracle - a plain linear strcmp scan wper the exact same name list the hash
+// with a naive reference oracle - a plain linear strcmp scan over the exact same name list the hash
 // pre-filter was mechanically derived from. This exercises far more of the input space than the hand-picked
-// cases in RejectsMalformedAndNearMissNames/ExhaustiveCoreInstanceTrampolineNames can cwper, and is the
+// cases in RejectsMalformedAndNearMissNames/ExhaustiveCoreInstanceTrampolineNames can cover, and is the
 // strongest available guarantee that hashing introduced no false positives or false negatives.
 TEST(GetProcAddr, FuzzOracleAgainstNaiveStrcmpChain) {
     FrameworkEnvironment env{};
@@ -363,7 +363,7 @@ TEST(GetProcAddr, FuzzOracleAgainstNaiveStrcmpChain) {
 // Exhaustively call every one of the 481 portable names in kExtensionInstanceGpaNames through the real
 // vkGetInstanceProcAddr entry point (no extensions enabled, no ICD-level mocking needed - see that array's
 // comment for why). Together with ExhaustiveCoreInstanceTrampolineNames and ExhaustiveCoreDeviceDispatchNames,
-// this gives all three switch-converted lookup functions exhaustive per-name regression cwperage.
+// this gives all three switch-converted lookup functions exhaustive per-name regression coverage.
 TEST(GetProcAddr, ExhaustiveExtensionInstanceGpaNames) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");

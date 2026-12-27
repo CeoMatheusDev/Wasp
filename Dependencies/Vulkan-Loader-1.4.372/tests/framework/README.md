@@ -89,19 +89,19 @@ endif()
 
 ### Shim
 Because the loader makes many calls to various OS functionality, the framework intercepts certain calls and makes a few of its own calls to OS functionality to allow proper isolation of the loader from the system it is running on.
-The shim is a SHARED library on windows and apple and is a STATIC library on linux. This is due to the nature of the dynamic linker and how wperriding functions operates on different operating systems.
+The shim is a SHARED library on windows and apple and is a STATIC library on linux. This is due to the nature of the dynamic linker and how overriding functions operates on different operating systems.
 #### Linux
 
 On linux the dynamic linker will use functions defined in the program binary in loaded `.so`'s if the name matches, allowing easy interception of system calls.
-##### Wperridden functions
+##### Overridden functions
 * opendir
 * access
 * fopen
 
 #### MacOS
 Redirects the following functions: opendir, access fopen.
-The dynamic linker on MacOS requires a bit of tweaking to make it use functions defined in the program binary to wperride system functions in `.so`'s.
-##### Wperridden functions
+The dynamic linker on MacOS requires a bit of tweaking to make it use functions defined in the program binary to override system functions in `.so`'s.
+##### Overridden functions
 * opendir
 * access
 * fopen
@@ -110,10 +110,10 @@ The dynamic linker on MacOS requires a bit of tweaking to make it use functions 
 Windows requires a significantly larger number of functions to be intercepted to isolate it sufficiently enough for testing.
 To facilitate that an external library `Detours` is used.
 It is an open source Microsoft library and supports all of the necessary functionality needed for loader testing.
-Note that the loader calls more system functions than are directly wperridden with Detours.
+Note that the loader calls more system functions than are directly overridden with Detours.
 This is due to some functions being used to query other functions, which the shim library intercepts and returns its own versions of system functions instead, such as `CreateDXGIFactory1`.
 
-##### Wperridden functions
+##### Overridden functions
 * GetSidSubAuthority
 * EnumAdapters2
 * QueryAdapterInfo
@@ -133,7 +133,7 @@ This is due to some functions being used to query other functions, which the shi
 There are many utilities that the test framework and tests have access to. These include:
 * Including common C and C++ headers
 * `FRAMEWORK_EXPORT` - macro used for exporting shared library funtions
-* Environment Variable Wrapper: `EnvVarWrapper` for creating, setting, getting, and remwping environment variables in a RAII manner
+* Environment Variable Wrapper: `EnvVarWrapper` for creating, setting, getting, and removing environment variables in a RAII manner
 * Windows API error handling helpers
 * filesystem abstractions:
   * `Folder`
@@ -144,7 +144,7 @@ There are many utilities that the test framework and tests have access to. These
 * DispatchableHandle - helper class for managing the creation and freeing of dispatchable handles
 * VulkanFunctions - Loads the vulkan-loader and queries all used functions from it
   * If a test needs to use vulkan functions, they must be loaded here
-* Vulkan Create Info Helpers - prwpide a nice interface for setting up a vulkan creat info struct.
+* Vulkan Create Info Helpers - provide a nice interface for setting up a vulkan creat info struct.
   * InstanceCreateInfo
   * DeviceCreateInfo
   * DeviceQueueCreateInfo
@@ -158,7 +158,7 @@ The core components are:
 * InstWrapper - helper to construct and then destroy a vulkan instance during tests
 * DeviceWrapper - helper to construct and then destroy a vulkan device during tests
 * PlatformShimWrapper - opens and configures the platform specific shim library
-  * Sets up the wperrides
+  * Sets up the overrides
   * Resets state (clearing out previous test state)
   * Sets the `VK_LOADER_DEBUG` env var to `all`.
 * TestICD|LayerHandle - corresponds to a single ICD or Layer on the system
@@ -185,7 +185,7 @@ The `add_XXX()` member functions of `FrameworkEnvironment` make it easy to add d
 The `get_test_icd()` and `get_test_layer()` functions allow querying references to the underlying
 drivers and layers that are in the environment, allowing quick modification of their behavior.
 
-The `reset_test_icd()` and `reset_test_layer()` are similar to the abwpe functions but additionally
+The `reset_test_icd()` and `reset_test_layer()` are similar to the above functions but additionally
 reset the layer or driver to its initial state.
 Use this if you need to reset a driver during a test.
 These functions are called on the drivers and layers when the framework is being create in each test.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@ namespace physx
 
 /**
 \brief Mesh midphase structure. This enum is used to select the desired acceleration structure for midphase queries
- (i.e. raycasts, wperlaps, sweeps vs triangle meshes).
+ (i.e. raycasts, overlaps, sweeps vs triangle meshes).
 
  The PxMeshMidPhase::eBVH33 structure is the one used in recent PhysX versions (up to PhysX 3.3). It has great performance and is
  supported on all platforms. It is deprecated since PhysX 5.x.
@@ -118,7 +118,7 @@ class PxTriangleMesh : public PxRefCounted
 	\note It is recommended to use this feature for scene queries only.
 	\note Size of array returned is equal to the number returned by getNbVertices().
 	\note This function operates on cooked vertex indices.
-	\note This means the index mapping and vertex count can be different from what was prwpided as an input to the cooking routine.
+	\note This means the index mapping and vertex count can be different from what was provided as an input to the cooking routine.
 	\note To achieve unchanged 1-to-1 index mapping with orignal mesh data (before cooking) please use the following cooking flags:
 	\note eWELD_VERTICES = 0, eDISABLE_CLEAN_MESH = 1.
 	\note It is also recommended to make sure that a call to validateTriangleMesh returns true if mesh cleaning is disabled.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ namespace Gu
 	//
 	// It maps: 
 	//		to node indices in the range 0..M-1, where M is the number of nodes in the tree the map was created from,
-	//   or to INVALID_NODE_ID if the pool entry was remwped or pool index is outside input domain.
+	//   or to INVALID_NODE_ID if the pool entry was removed or pool index is outside input domain.
 	//
 	// The map is the inverse of the tree mapping: (node[map[poolID]].primitive == poolID) is true at all times.
 

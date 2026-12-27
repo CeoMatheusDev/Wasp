@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -76,13 +76,13 @@ bool Gu::contactPlaneMesh(GU_CONTACT_METHOD_ARGS)
 	const PxBoxGeometry planeBoxMesh(params.mContactDistance, radius, radius);
 	
 	const PxU32 MAX_INTERSECTIONS = 1024 * 32;
-	PxArray<PxU32> wperlappingTriangles;
-	wperlappingTriangles.resize(MAX_INTERSECTIONS); //TODO: Not ideal, dynamic allocation for every function call
-	//PxU32 wperlappingTriangles[MAX_INTERSECTIONS]; //TODO: Is this too much memory to allocate on the stack?
+	PxArray<PxU32> overlappingTriangles;
+	overlappingTriangles.resize(MAX_INTERSECTIONS); //TODO: Not ideal, dynamic allocation for every function call
+	//PxU32 overlappingTriangles[MAX_INTERSECTIONS]; //TODO: Is this too much memory to allocate on the stack?
 
-	bool wperflow = false;
-	const PxU32 wperlapCount = PxMeshQuery::findWperlapTriangleMesh(planeBoxMesh, PxTransform(transformedBoundsCenter), shapeMesh, meshToPlane0Trafo, wperlappingTriangles.begin(), MAX_INTERSECTIONS, 0, wperflow);
-	PX_ASSERT(!wperflow);
+	bool overflow = false;
+	const PxU32 overlapCount = PxMeshQuery::findOverlapTriangleMesh(planeBoxMesh, PxTransform(transformedBoundsCenter), shapeMesh, meshToPlane0Trafo, overlappingTriangles.begin(), MAX_INTERSECTIONS, 0, overflow);
+	PX_ASSERT(!overflow);
 
 	const bool has16BitIndices = shapeMesh.triangleMesh->getTriangleMeshFlags() & physx::PxTriangleMeshFlag::e16_BIT_INDICES;
 	const void* PX_RESTRICT tris = shapeMesh.triangleMesh->getTriangles();
@@ -92,9 +92,9 @@ bool Gu::contactPlaneMesh(GU_CONTACT_METHOD_ARGS)
 
 	// FIXME: Make use of bvh to reduce number of checks here
 	bool contact = false;
-	for (PxU32 i = 0; i < wperlapCount; ++i)
+	for (PxU32 i = 0; i < overlapCount; ++i)
 	{
-		const PxU32 triIdx = wperlappingTriangles[i];
+		const PxU32 triIdx = overlappingTriangles[i];
 		Gu::IndexedTriangle32 triIndices;		
 		getVertexRefs(triIdx, triIndices.mRef[0], triIndices.mRef[1], triIndices.mRef[2], tris, has16BitIndices);
 

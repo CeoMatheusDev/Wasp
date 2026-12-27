@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -124,7 +124,7 @@ PrunerHandle ExtPrunerManager::addPrunerShape(const PrunerPayload& payload, PxU3
 	return handle;
 }
 
-void ExtPrunerManager::remwpePrunerShape(PxU32 prunerIndex, bool dynamic, PrunerCompoundId compoundId, PrunerHandle shapeHandle, PrunerPayloadRemwpalCallback* remwpalCallback)
+void ExtPrunerManager::removePrunerShape(PxU32 prunerIndex, bool dynamic, PrunerCompoundId compoundId, PrunerHandle shapeHandle, PrunerPayloadRemovalCallback* removalCallback)
 {
 	if(compoundId==INVALID_COMPOUND_ID && prunerIndex>=mPrunerExt.size())
 	{
@@ -142,13 +142,13 @@ void ExtPrunerManager::remwpePrunerShape(PxU32 prunerIndex, bool dynamic, Pruner
 		PX_ASSERT(prunerIndex<mPrunerExt.size());
 		PX_ASSERT(mPrunerExt[prunerIndex]->pruner());
 
-		mPrunerExt[prunerIndex]->remwpeFromDirtyList(shapeHandle);
-		mPrunerExt[prunerIndex]->pruner()->remwpeObjects(&shapeHandle, 1, remwpalCallback);
+		mPrunerExt[prunerIndex]->removeFromDirtyList(shapeHandle);
+		mPrunerExt[prunerIndex]->pruner()->removeObjects(&shapeHandle, 1, removalCallback);
 	}
 	else
 	{
-		mCompoundPrunerExt.remwpeFromDirtyList(compoundId, shapeHandle);
-		mCompoundPrunerExt.pruner()->remwpeObject(compoundId, shapeHandle, remwpalCallback);
+		mCompoundPrunerExt.removeFromDirtyList(compoundId, shapeHandle);
+		mCompoundPrunerExt.pruner()->removeObject(compoundId, shapeHandle, removalCallback);
 	}
 }
 
@@ -349,7 +349,7 @@ void ExtPrunerManager::sceneQueryBuildStep(void* handle)
 void ExtPrunerManager::visualize(PxU32 prunerIndex, PxRenderOutput& out) const
 {
 	// PT: beware here when called from the PxScene, the prunerIndex may not match
-	// This is quite awkward and should be imprwped.
+	// This is quite awkward and should be improved.
 
 	// PT: problem here is that this function will be called by the regular PhysX scene when plugged to its PxSceneDesc,
 	// and the calling code only understands the regular PhysX pruners.
@@ -422,10 +422,10 @@ void ExtPrunerManager::updateCompoundActor(PrunerCompoundId compoundId, const Px
 		invalidateStaticTimestamp();
 }
 
-void ExtPrunerManager::remwpeCompoundActor(PrunerCompoundId compoundId, PrunerPayloadRemwpalCallback* remwpalCallback)
+void ExtPrunerManager::removeCompoundActor(PrunerCompoundId compoundId, PrunerPayloadRemovalCallback* removalCallback)
 {
 	PX_ASSERT(mCompoundPrunerExt.mPruner);
-	const bool isDynamic = mCompoundPrunerExt.mPruner->remwpeCompound(compoundId, remwpalCallback);
+	const bool isDynamic = mCompoundPrunerExt.mPruner->removeCompound(compoundId, removalCallback);
 	if(!isDynamic)
 		invalidateStaticTimestamp();
 }

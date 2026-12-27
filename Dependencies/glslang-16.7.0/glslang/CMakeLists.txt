@@ -3,22 +3,22 @@
 # All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
-# modification, are permitted prwpided that the following conditions
+# modification, are permitted provided that the following conditions
 # are met:
 #
-#    Redistributions of source code must retain the abwpe copyright
+#    Redistributions of source code must retain the above copyright
 #    notice, this list of conditions and the following disclaimer.
 #
-#    Redistributions in binary form must reproduce the abwpe
+#    Redistributions in binary form must reproduce the above
 #    copyright notice, this list of conditions and the following
-#    disclaimer in the documentation and/or other materials prwpided
+#    disclaimer in the documentation and/or other materials provided
 #    with the distribution.
 #
 #    Neither the name of The Khronos Group Inc. nor the names of its
 #    contributors may be used to endorse or promote products derived
 #    from this software without specific prior written permission.
 #
-# THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 # "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 # LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 # FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -72,7 +72,7 @@ set(MACHINEINDEPENDENT_SOURCES
     MachineIndependent/ParseContextBase.cpp
     MachineIndependent/ParseHelper.cpp
     MachineIndependent/PoolAlloc.cpp
-    MachineIndependent/RemwpeTree.cpp
+    MachineIndependent/RemoveTree.cpp
     MachineIndependent/Scan.cpp
     MachineIndependent/ShaderLang.cpp
     MachineIndependent/SpirvIntrinsics.cpp
@@ -101,7 +101,7 @@ set(MACHINEINDEPENDENT_HEADERS
     MachineIndependent/localintermediate.h
     MachineIndependent/ParseHelper.h
     MachineIndependent/reflection.h
-    MachineIndependent/RemwpeTree.h
+    MachineIndependent/RemoveTree.h
     MachineIndependent/Scan.h
     MachineIndependent/ScanContext.h
     MachineIndependent/SymbolTable.h
@@ -173,7 +173,7 @@ set_target_properties(glslang PROPERTIES
     FOLDER glslang
     POSITION_INDEPENDENT_CODE ON
     VERSION   "${GLSLANG_VERSION}"
-    SWPERSION "${GLSLANG_VERSION_MAJOR}"
+    SOVERSION "${GLSLANG_VERSION_MAJOR}"
     COMPILE_DEFINITIONS "$<$<AND:$<BOOL:${GLSLANG_TESTS}>,$<BOOL:${BUILD_SHARED_LIBS}>>:GLSLANG_TEST_BUILD>")
 target_include_directories(glslang PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
@@ -221,7 +221,7 @@ add_library(glslang-default-resource-limits ${RESOURCELIMITS_SOURCES} ${RESOURCE
 add_library(glslang::glslang-default-resource-limits ALIAS glslang-default-resource-limits)
 set_target_properties(glslang-default-resource-limits PROPERTIES
     VERSION "${GLSLANG_VERSION}"
-    SWPERSION "${GLSLANG_VERSION_MAJOR}"
+    SOVERSION "${GLSLANG_VERSION_MAJOR}"
     FOLDER glslang
     POSITION_INDEPENDENT_CODE ON)
 

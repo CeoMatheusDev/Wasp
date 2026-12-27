@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,8 +14,8 @@ using namespace Gu;
 
 // ptchernev: 
 // The Magic Software code uses a relative error test for parallel case.
-// The Nwpodex code does not presumably as an optimization. 
-// Since the Nwpodex code is working in the trunk I see no reason 
+// The Novodex code does not presumably as an optimization. 
+// Since the Novodex code is working in the trunk I see no reason 
 // to reintroduce the relative error test here.
 
 // PT: this might just be because the relative error test has been added

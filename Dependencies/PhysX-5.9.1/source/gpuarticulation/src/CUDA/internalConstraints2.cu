@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -65,7 +65,7 @@ static __device__ void getImpulseSelfResponseDofAligned(
 
 	const Cm::UnAlignedSpatialVector deltaV0W = (parentSpatialResponse * impulseDifW);
 
-	deltaV1 = propagateAccelerationW_child2ParentPreLoaded<ReadFromPrwpidedQstZ>(childToParent, dofData, deltaV0W, dofCount, threadIndexInWarp, qstZ, NULL);
+	deltaV1 = propagateAccelerationW_child2ParentPreLoaded<ReadFromProvidedQstZ>(childToParent, dofData, deltaV0W, dofCount, threadIndexInWarp, qstZ, NULL);
 
 	deltaV0 = deltaV0W;
 }
@@ -85,13 +85,13 @@ static __device__ void getImpulseSelfResponse(
 
 	PxReal qstZ[3] = { 0.f, 0.f, 0.f };
 
-	Cm::UnAlignedSpatialVector Z0W = propagateImpulseW<WriteToPrwpidedQstZ>(childToParent, const_cast<PxgArticulationBlockDofData*>(dofData), Z1W, dofCount, threadIndexInWarp, NULL, 0.0f, qstZ);
+	Cm::UnAlignedSpatialVector Z0W = propagateImpulseW<WriteToProvidedQstZ>(childToParent, const_cast<PxgArticulationBlockDofData*>(dofData), Z1W, dofCount, threadIndexInWarp, NULL, 0.0f, qstZ);
 
 	const Cm::UnAlignedSpatialVector impulseDifW = impulse0 - Z0W;
 
 	const Cm::UnAlignedSpatialVector deltaV0W = (parentSpatialResponse * impulseDifW);
 
-	deltaV1 = propagateAccelerationW_child2ParentPreLoaded<ReadFromPrwpidedQstZ>(childToParent, dofData, deltaV0W, dofCount, threadIndexInWarp, qstZ, NULL);
+	deltaV1 = propagateAccelerationW_child2ParentPreLoaded<ReadFromProvidedQstZ>(childToParent, dofData, deltaV0W, dofCount, threadIndexInWarp, qstZ, NULL);
 
 	deltaV0 = deltaV0W;
 }
@@ -1498,7 +1498,7 @@ void __device__ accumulateLinkImpulsesAndLinkVelocities
 	parentV += pDelta;
 	childV += cDelta;
 
-	//KS - TODO - remwpe msImpulses and msDeltaV from here!
+	//KS - TODO - remove msImpulses and msDeltaV from here!
 	parentImp += row0 * deltaF;
 	impulse -= row1 * deltaF;
 }
@@ -1585,7 +1585,7 @@ static __device__ void artiSolveInternalConstraints1T(PxgArticulationCoreDesc* P
 		PxU32 stackCount = numChildren;
 
 		PxU32 linkID = ((stackCount != 0) ? stack[stackCount - 1].indices[threadIdx.x] : 0xffffffff);
-		ArticulationImplicitDriveDesc implicitDriveDesc(PxZero);	// PT: mwped outside of loop because we don't have an empty ctor
+		ArticulationImplicitDriveDesc implicitDriveDesc(PxZero);	// PT: moved outside of loop because we don't have an empty ctor
 
 		while (stackCount != 0)
 		{
@@ -1622,7 +1622,7 @@ static __device__ void artiSolveInternalConstraints1T(PxgArticulationCoreDesc* P
 				//Accumulate the solver impulse applied to this link.
 				storeSpatialVector(linkData.mSolverSpatialImpulse, solverSpatialImpulse + impulse - ZInternalConstraint, threadIdx.x);
 
-				//We're finished with this link so we can mwpe to the next one.
+				//We're finished with this link so we can move to the next one.
 				linkID = stackCount > 0 ? stack[stackCount - 1].indices[threadIdx.x] : 0xffffffff;
 
 				const Cm::UnAlignedSpatialVector propagateImp = propagateImpulseW<WriteToDeferredQstZ>(PxVec3(c2px, c2py, c2pz), dofData + jointOffset, impulse, dofCount, threadIdx.x);
@@ -1827,7 +1827,7 @@ static __device__ void artiSolveInternalConstraints1T(PxgArticulationCoreDesc* P
 					//child inwards to the parent and then compute the deltaVel arising at the parent. We can add that deltaV to the 
 					//last known parent link velocity computed immediately before static contact/constraint.
 					const PxVec3 r(c2px, c2py, c2pz);
-					const Cm::UnAlignedSpatialVector propagatedImpulseAtParentW = propagateImpulseW<WriteToPrwpidedQstZ>(
+					const Cm::UnAlignedSpatialVector propagatedImpulseAtParentW = propagateImpulseW<WriteToProvidedQstZ>(
 						r, dofData, childImpulseFromStaticContactAnd1dConstraints, dofCount, threadIdx.x, NULL, 0.0f, NULL);
 					PxSpatialMatrix mat;
 					loadSpatialMatrix(data[parent].mSpatialResponseMatrix, threadIdx.x, mat);
@@ -3045,7 +3045,7 @@ static __device__ void artiSumInternalContactAndJointBatches2(
 		//contactUniqueIndexOffset : articulation static contact start offset
 		//sContactUniqueIndicesAccum :: accumulation from the previous iterations
 		PxU32 contactOffset = contactUniqueIndexOffset + contactWarpOffset + sContactUniqueIndicesBlockHistogram[blockIdx.x] + sContactUniqueIndicesAccum;
-		//Where the joint unique Ids should go. See abwpe for explanation
+		//Where the joint unique Ids should go. See above for explanation
 		PxU32 jointOffset = jointUniqueIndexOffset + jointWarpOffset + sJointUniqueIndicesBlockHistogram[blockIdx.x] + sJointUniqueIndicesAccum;
 		//Where the blocks should go. Shared between all threads in a block
 		PxU32 contactBlockOffset = contactBlockWarpOffset + sContactHeaderBlockHistogram[blockIdx.x] + sContactHeaderAccum ;
@@ -3054,7 +3054,7 @@ static __device__ void artiSumInternalContactAndJointBatches2(
 		PxU32 blockOffset = contactBlockOffset + jointBlockOffset + articulationBatchOffset;
 		
 		//we have to sync in here so all the threads in a warp has finished reading sContactUniqueIndicesAccum, sJointUniqueIndicesAccum,
-		//sContactHeaderAccum, sJointHeaderAccum before we wperwrite those values for another iterations
+		//sContactHeaderAccum, sJointHeaderAccum before we overwrite those values for another iterations
 		__syncthreads();
 
 		if (threadIdx.x == (warpPerBlock - 1))
@@ -3442,7 +3442,7 @@ void artiSumSelfContactAndJointBatches(
 		//contactUniqueIndexOffset : articulation static contact start offset
 		//sContactUniqueIndicesAccum :: accumulation from the previous iterations
 		PxU32 contactOffset = contactUniqueIndexOffset + contactWarpOffset + sContactUniqueIndicesBlockHistogram[blockIdx.x] + sContactUniqueIndicesAccum;
-		//Where the joint unique Ids should go. See abwpe for explanation
+		//Where the joint unique Ids should go. See above for explanation
 		PxU32 jointOffset = jointUniqueIndexOffset + jointWarpOffset + sJointUniqueIndicesBlockHistogram[blockIdx.x] + sJointUniqueIndicesAccum;
 		//Where the blocks should go. Shared between all threads in a block
 		PxU32 contactBlockOffset = contactBlockWarpOffset + sContactHeaderBlockHistogram[blockIdx.x] + sContactHeaderAccum;
@@ -3457,7 +3457,7 @@ void artiSumSelfContactAndJointBatches(
 		const PxU32 numArtiJointBatches = constraintPrepDesc->numArti1dConstraintBatches;
 
 		//we have to sync in here so all the threads in a warp has finished reading sContactUniqueIndicesAccum, sJointUniqueIndicesAccum,
-		//sContactHeaderAccum, sJointHeaderAccum before we wperwrite those values for another iterations
+		//sContactHeaderAccum, sJointHeaderAccum before we overwrite those values for another iterations
 		__syncthreads();
 
 		if (threadIdx.x == (warpPerBlock - 1))
@@ -3747,7 +3747,7 @@ static __device__ void artiPropagateRigidImpulsesAndSolveSelfConstraints1T(PxgAr
 						{
 							const PxU32 index = articulationLowestSetBit(word) + wordOffset;
 
-							assert(index != 0); //root should be lowered when we remwpe the common path abwpe.
+							assert(index != 0); //root should be lowered when we remove the common path above.
 
 							const PxgArticulationBlockLinkData& link = artiLinks[index];
 
@@ -3766,7 +3766,7 @@ static __device__ void artiPropagateRigidImpulsesAndSolveSelfConstraints1T(PxgAr
 						{
 							const PxU32 index = articulationLowestSetBit(word) + wordOffset;
 
-							assert(index != 0); //root should be lowered when we remwpe the common path abwpe.
+							assert(index != 0); //root should be lowered when we remove the common path above.
 
 							const PxgArticulationBlockLinkData& link = artiLinks[index];
 
@@ -3803,7 +3803,7 @@ static __device__ void artiPropagateRigidImpulsesAndSolveSelfConstraints1T(PxgAr
 							//clear the highest bit
 							word &= (~(1ull << index));
 
-							assert((index + wordOffset) != 0); //root should be lowered when we remwpe the common path abwpe.
+							assert((index + wordOffset) != 0); //root should be lowered when we remove the common path above.
 						
 							const PxgArticulationBlockLinkData& link = artiLinks[index + wordOffset];
 
@@ -3829,7 +3829,7 @@ static __device__ void artiPropagateRigidImpulsesAndSolveSelfConstraints1T(PxgAr
 							//clear the highest bit
 							word &= (~(1ull << index));
 
-							assert((index + wordOffset) != 0); //root should be lowered when we remwpe the common path abwpe.
+							assert((index + wordOffset) != 0); //root should be lowered when we remove the common path above.
 
 							const PxgArticulationBlockLinkData& link = artiLinks[index + wordOffset];
 

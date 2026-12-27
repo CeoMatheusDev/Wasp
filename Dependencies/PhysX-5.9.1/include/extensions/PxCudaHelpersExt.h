@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -284,7 +284,7 @@ private:
 /**
 * \brief Reports a failed CUDA operation without assuming that PxFoundation is still alive.
 *
-* The helpers abwpe are also used during teardown, when the foundation may already have been
+* The helpers above are also used during teardown, when the foundation may already have been
 * released. PxGetFoundation() only asserts in that case and returns a null reference, so the
 * report is routed through PxIsFoundationValid() and dropped if there is no foundation left.
 *

@@ -23,7 +23,7 @@ namespace physx { namespace profile {
 	};
 
 	/**
-	\brief Sends the full events where the caller must prwpide the context and thread id.
+	\brief Sends the full events where the caller must provide the context and thread id.
 	 */
 	class PxProfileEventSender
 	{

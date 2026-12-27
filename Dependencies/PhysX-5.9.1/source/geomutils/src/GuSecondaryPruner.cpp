@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,57 +22,57 @@ class CompanionPrunerBucket : public CompanionPruner
 					CompanionPrunerBucket() : mPrunerCore(false)	{}
 	virtual			~CompanionPrunerBucket()						{}
 
-	virtual bool	addObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp, PoolIndex poolIndex) PX_WPERRIDE
+	virtual bool	addObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp, PoolIndex poolIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(poolIndex);
 						PX_UNUSED(handle);
 						return mPrunerCore.addObject(object, worldAABB, transform, timeStamp);
 					}
-	virtual	bool	updateObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PoolIndex poolIndex) PX_WPERRIDE
+	virtual	bool	updateObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PoolIndex poolIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(poolIndex);
 						PX_UNUSED(handle);
 						return mPrunerCore.updateObject(worldAABB, object, transform);
 					}
-	virtual	bool	remwpeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex) PX_WPERRIDE
+	virtual	bool	removeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(objectIndex);
 						PX_UNUSED(swapObjectIndex);
 						PX_UNUSED(handle);
 						PxU32 timeStamp;
-						return mPrunerCore.remwpeObject(object, timeStamp);
+						return mPrunerCore.removeObject(object, timeStamp);
 					}
-	virtual	void	swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex) PX_WPERRIDE
+	virtual	void	swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(objectIndex);
 						PX_UNUSED(swapObjectIndex);
 					}
-	virtual	PxU32	remwpeMarkedObjects(PxU32 timeStamp)				PX_WPERRIDE { return mPrunerCore.remwpeMarkedObjects(timeStamp);	}
-	virtual	void	shiftOrigin(const PxVec3& shift)					PX_WPERRIDE { mPrunerCore.shiftOrigin(shift);						}
-	virtual	void	timeStampChange()									PX_WPERRIDE {														}
-	virtual	void	build()												PX_WPERRIDE { mPrunerCore.build();									}
-	virtual	PxU32	getNbObjects()								const	PX_WPERRIDE { return mPrunerCore.getNbObjects();					}
-	virtual	void	release()											PX_WPERRIDE { mPrunerCore.release();								}
-	virtual	void	visualize(PxRenderOutput& out, PxU32 color)	const	PX_WPERRIDE { mPrunerCore.visualize(out, color);					}
-	virtual	bool	raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_WPERRIDE
+	virtual	PxU32	removeMarkedObjects(PxU32 timeStamp)				PX_OVERRIDE { return mPrunerCore.removeMarkedObjects(timeStamp);	}
+	virtual	void	shiftOrigin(const PxVec3& shift)					PX_OVERRIDE { mPrunerCore.shiftOrigin(shift);						}
+	virtual	void	timeStampChange()									PX_OVERRIDE {														}
+	virtual	void	build()												PX_OVERRIDE { mPrunerCore.build();									}
+	virtual	PxU32	getNbObjects()								const	PX_OVERRIDE { return mPrunerCore.getNbObjects();					}
+	virtual	void	release()											PX_OVERRIDE { mPrunerCore.release();								}
+	virtual	void	visualize(PxRenderOutput& out, PxU32 color)	const	PX_OVERRIDE { mPrunerCore.visualize(out, color);					}
+	virtual	bool	raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_OVERRIDE
 					{
 						if(mPrunerCore.getNbObjects())
 							return mPrunerCore.raycast(origin, unitDir, inOutDistance, prunerCallback);
 						return true;
 					}
-	virtual	bool	wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& prunerCallback)	const PX_WPERRIDE
+	virtual	bool	overlap(const ShapeData& queryVolume, PrunerOverlapCallback& prunerCallback)	const PX_OVERRIDE
 					{
 						if(mPrunerCore.getNbObjects())
-							return mPrunerCore.wperlap(queryVolume, prunerCallback);
+							return mPrunerCore.overlap(queryVolume, prunerCallback);
 						return true;
 					}
-	virtual	bool	sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_WPERRIDE
+	virtual	bool	sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_OVERRIDE
 					{
 						if(mPrunerCore.getNbObjects())
 							return mPrunerCore.sweep(queryVolume, unitDir, inOutDistance, prunerCallback);
 						return true;
 					}
-	virtual	void	getGlobalBounds(PxBounds3& bounds)	const PX_WPERRIDE
+	virtual	void	getGlobalBounds(PxBounds3& bounds)	const PX_OVERRIDE
 					{
 						mPrunerCore.getGlobalBounds(bounds);
 					}
@@ -86,7 +86,7 @@ class CompanionPrunerIncremental : public CompanionPruner
 					CompanionPrunerIncremental(const PruningPool* pool) : mPrunerCore(pool)	{}
 	virtual			~CompanionPrunerIncremental()											{}
 
-	virtual bool	addObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp, PoolIndex poolIndex) PX_WPERRIDE
+	virtual bool	addObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp, PoolIndex poolIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(worldAABB);
 						PX_UNUSED(transform);
@@ -94,7 +94,7 @@ class CompanionPrunerIncremental : public CompanionPruner
 						PX_UNUSED(handle);
 						return mPrunerCore.addObject(poolIndex, timeStamp);
 					}
-	virtual	bool	updateObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PoolIndex poolIndex) PX_WPERRIDE
+	virtual	bool	updateObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PoolIndex poolIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(worldAABB);
 						PX_UNUSED(transform);
@@ -102,43 +102,43 @@ class CompanionPrunerIncremental : public CompanionPruner
 						PX_UNUSED(handle);
 						return mPrunerCore.updateObject(poolIndex);
 					}
-	virtual	bool	remwpeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex) PX_WPERRIDE
+	virtual	bool	removeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex) PX_OVERRIDE
 					{
 						PX_UNUSED(object);
 						PX_UNUSED(handle);
 						PxU32 timeStamp;
-						return mPrunerCore.remwpeObject(objectIndex, swapObjectIndex, timeStamp);
+						return mPrunerCore.removeObject(objectIndex, swapObjectIndex, timeStamp);
 					}
-	virtual	void	swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex) PX_WPERRIDE
+	virtual	void	swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex) PX_OVERRIDE
 					{
 						mPrunerCore.swapIndex(objectIndex, swapObjectIndex);
 					}
-	virtual	PxU32	remwpeMarkedObjects(PxU32 timeStamp)				PX_WPERRIDE { return mPrunerCore.remwpeMarkedObjects(timeStamp);	}
-	virtual	void	shiftOrigin(const PxVec3& shift)					PX_WPERRIDE { mPrunerCore.shiftOrigin(shift);						}
-	virtual	void	timeStampChange()									PX_WPERRIDE { mPrunerCore.timeStampChange();						}
-	virtual	void	build()												PX_WPERRIDE { mPrunerCore.build();									}
-	virtual	PxU32	getNbObjects()								const	PX_WPERRIDE { return mPrunerCore.getNbObjects();					}
-	virtual	void	release()											PX_WPERRIDE { mPrunerCore.release();								}
-	virtual	void	visualize(PxRenderOutput& out, PxU32 color)	const	PX_WPERRIDE { mPrunerCore.visualize(out, color);					}
-	virtual	bool	raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_WPERRIDE
+	virtual	PxU32	removeMarkedObjects(PxU32 timeStamp)				PX_OVERRIDE { return mPrunerCore.removeMarkedObjects(timeStamp);	}
+	virtual	void	shiftOrigin(const PxVec3& shift)					PX_OVERRIDE { mPrunerCore.shiftOrigin(shift);						}
+	virtual	void	timeStampChange()									PX_OVERRIDE { mPrunerCore.timeStampChange();						}
+	virtual	void	build()												PX_OVERRIDE { mPrunerCore.build();									}
+	virtual	PxU32	getNbObjects()								const	PX_OVERRIDE { return mPrunerCore.getNbObjects();					}
+	virtual	void	release()											PX_OVERRIDE { mPrunerCore.release();								}
+	virtual	void	visualize(PxRenderOutput& out, PxU32 color)	const	PX_OVERRIDE { mPrunerCore.visualize(out, color);					}
+	virtual	bool	raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_OVERRIDE
 					{
 						if(mPrunerCore.getNbObjects())
 							return mPrunerCore.raycast(origin, unitDir, inOutDistance, prunerCallback);
 						return true;
 					}
-	virtual	bool	wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& prunerCallback)	const PX_WPERRIDE
+	virtual	bool	overlap(const ShapeData& queryVolume, PrunerOverlapCallback& prunerCallback)	const PX_OVERRIDE
 					{
 						if(mPrunerCore.getNbObjects())
-							return mPrunerCore.wperlap(queryVolume, prunerCallback);
+							return mPrunerCore.overlap(queryVolume, prunerCallback);
 						return true;
 					}
-	virtual	bool	sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_WPERRIDE
+	virtual	bool	sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_OVERRIDE
 					{
 						if(mPrunerCore.getNbObjects())
 							return mPrunerCore.sweep(queryVolume, unitDir, inOutDistance, prunerCallback);
 						return true;
 					}
-	virtual	void	getGlobalBounds(PxBounds3& bounds)	const PX_WPERRIDE
+	virtual	void	getGlobalBounds(PxBounds3& bounds)	const PX_OVERRIDE
 					{
 						mPrunerCore.getGlobalBounds(bounds);
 					}
@@ -160,8 +160,8 @@ class CompanionPrunerIncremental : public CompanionPruner
 	#include "GuMaverickNode.h"
 #endif
 
-static const bool gUpdateTreeWhenRemwpingObject = false;
-static const bool gUpdateObjectBoundsWhenRemwpingObject = true;
+static const bool gUpdateTreeWhenRemovingObject = false;
+static const bool gUpdateObjectBoundsWhenRemovingObject = true;
 
 class CompanionPrunerAABBTree : public CompanionPruner
 {
@@ -175,21 +175,21 @@ class CompanionPrunerAABBTree : public CompanionPruner
 											CompanionPrunerAABBTree(PxU64 contextID, const PruningPool* pool);
 	virtual									~CompanionPrunerAABBTree();
 
-	virtual			bool					addObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp, PoolIndex poolIndex) PX_WPERRIDE;
-	virtual			bool					updateObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PoolIndex poolIndex) PX_WPERRIDE;
-	virtual			bool					remwpeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex) PX_WPERRIDE;
-	virtual			void					swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex) PX_WPERRIDE;
-	virtual			PxU32					remwpeMarkedObjects(PxU32 timeStamp) PX_WPERRIDE;
-	virtual			void					shiftOrigin(const PxVec3& shift) PX_WPERRIDE;
-	virtual			void					timeStampChange() PX_WPERRIDE;
-	virtual			void					build() PX_WPERRIDE;
-	virtual			PxU32					getNbObjects()	const PX_WPERRIDE;
-	virtual			void					release() PX_WPERRIDE;
-	virtual			void					visualize(PxRenderOutput& out, PxU32 color)	const PX_WPERRIDE;
-	virtual			bool					raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_WPERRIDE;
-	virtual			bool					wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& prunerCallback)	const PX_WPERRIDE;
-	virtual			bool					sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_WPERRIDE;
-	virtual			void					getGlobalBounds(PxBounds3& bounds)	const PX_WPERRIDE;
+	virtual			bool					addObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp, PoolIndex poolIndex) PX_OVERRIDE;
+	virtual			bool					updateObject(const PrunerPayload& object, PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform, PoolIndex poolIndex) PX_OVERRIDE;
+	virtual			bool					removeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex) PX_OVERRIDE;
+	virtual			void					swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex) PX_OVERRIDE;
+	virtual			PxU32					removeMarkedObjects(PxU32 timeStamp) PX_OVERRIDE;
+	virtual			void					shiftOrigin(const PxVec3& shift) PX_OVERRIDE;
+	virtual			void					timeStampChange() PX_OVERRIDE;
+	virtual			void					build() PX_OVERRIDE;
+	virtual			PxU32					getNbObjects()	const PX_OVERRIDE;
+	virtual			void					release() PX_OVERRIDE;
+	virtual			void					visualize(PxRenderOutput& out, PxU32 color)	const PX_OVERRIDE;
+	virtual			bool					raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_OVERRIDE;
+	virtual			bool					overlap(const ShapeData& queryVolume, PrunerOverlapCallback& prunerCallback)	const PX_OVERRIDE;
+	virtual			bool					sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& prunerCallback)	const PX_OVERRIDE;
+	virtual			void					getGlobalBounds(PxBounds3& bounds)	const PX_OVERRIDE;
 
 	// PT: we have multiple options here, not sure which one is best:
 	// - use a Gu:BVH
@@ -215,7 +215,7 @@ class CompanionPrunerAABBTree : public CompanionPruner
 						PxU32			mTimestamp;
 						PrunerHandle	mHandle;
 
-						PX_FORCE_INLINE	void	setRemwped()
+						PX_FORCE_INLINE	void	setRemoved()
 						{
 							mTimestamp = 0xffffffff;
 							mHandle = 0xffffffff;
@@ -352,7 +352,7 @@ bool CompanionPrunerAABBTree::updateObject(const PrunerPayload& object, PrunerHa
 	return true;
 }
 
-bool CompanionPrunerAABBTree::remwpeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex)
+bool CompanionPrunerAABBTree::removeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, PxU32 swapObjectIndex)
 {
 	PX_UNUSED(object);
 	PX_UNUSED(objectIndex);
@@ -361,7 +361,7 @@ bool CompanionPrunerAABBTree::remwpeObject(const PrunerPayload& object, PrunerHa
 
 #ifdef USE_MAVERICK_NODE
 	PxU32 unused;
-	if(mMaverick.remwpeObject(handle, unused))
+	if(mMaverick.removeObject(handle, unused))
 		return true;
 #endif
 
@@ -371,17 +371,17 @@ bool CompanionPrunerAABBTree::remwpeObject(const PrunerPayload& object, PrunerHa
 	PX_ASSERT(localIndex!=0xffffffff);
 	PX_ASSERT(mLocalData[localIndex].mHandle==handle);
 
-	// PT: technically this is all we need to mark the object as remwped. We can then test the handle against 0xffffffff during
-	// queries and skip the object. This is optimal in terms of remwpe performance, but not optimal in terms of query performance.
+	// PT: technically this is all we need to mark the object as removed. We can then test the handle against 0xffffffff during
+	// queries and skip the object. This is optimal in terms of remove performance, but not optimal in terms of query performance.
 	// There are a number of extra steps we could do here:
 	//
 	// - invalidate the *object* bounds. This means the tree structure itself doesn't change, it's only the object bounds used in
-	//   leaf nodes that do. Empty bounds for remwped objects mean we discard the object before reaching the previously mentioned
+	//   leaf nodes that do. Empty bounds for removed objects mean we discard the object before reaching the previously mentioned
 	//   handle test. This does not need an "update map".
 	//
 	// - update the number of primitives in the node. In this case we update the contents of a leaf node, which means decreasing
 	//   the number of primitives there and reordering them so that there is no hole in the list. This requires an update map so
-	//   it uses more memory and more CPU time during the remwpe call. It also has a really, really, really vile side-effect of
+	//   it uses more memory and more CPU time during the remove call. It also has a really, really, really vile side-effect of
 	//   invalidating the optimization that skips the object bounds test in the traversal code when the number of primitives is 1. (*)
 	//
 	// - the next step would be to recompute the *node* bounds, to take into account the fact that one of the bounds involved in
@@ -400,15 +400,15 @@ bool CompanionPrunerAABBTree::remwpeObject(const PrunerPayload& object, PrunerHa
 	//
 	// (*) the optimization relies on the fact that the narrow-phase test is roughly as expensive as the AABB test within the
 	// tree, so it skips it if there is only one primitive in the node. (With multiple primitives it's worth doing the test
-	// anyway since one AABB test can skip N narrow-phase tests). The annoying bit is that remwping an object can suddenly mean
+	// anyway since one AABB test can skip N narrow-phase tests). The annoying bit is that removing an object can suddenly mean
 	// the AABB test isn't done anymore, and while it isn't a big deal in practice it's enough to break unit tests that don't
 	// expect that.
 
 #ifdef USE_DEBUG_PRINTF
-	printf("remwpe %d %d from %d\n", handle, mLocalData[localIndex].mTimestamp, localIndex);
+	printf("remove %d %d from %d\n", handle, mLocalData[localIndex].mTimestamp, localIndex);
 #endif
 	mRemap[handle] = 0xffffffff;
-	mLocalData[localIndex].setRemwped();
+	mLocalData[localIndex].setRemoved();
 
 	if(mBVH)
 	{
@@ -419,7 +419,7 @@ bool CompanionPrunerAABBTree::remwpeObject(const PrunerPayload& object, PrunerHa
 		PxU32* indices = data.mIndices;
 		PxBounds3* bounds = data.mBounds.getBounds();
 
-		if(gUpdateObjectBoundsWhenRemwpingObject)
+		if(gUpdateObjectBoundsWhenRemovingObject)
 		{
 			// Invalidates the object bounds, not always needed
 			// The node bounds would need recomputing, and the branch refit
@@ -428,11 +428,11 @@ bool CompanionPrunerAABBTree::remwpeObject(const PrunerPayload& object, PrunerHa
 		}
 
 		PxU32* mMapping = data.getUpdateMap();
-		if(gUpdateTreeWhenRemwpingObject && mMapping)
+		if(gUpdateTreeWhenRemovingObject && mMapping)
 		{
 			// PT: note: the following codepath has only one part (as opposed to the equivalent code in AABBTreeUpdateMap)
 			// because it operates on our local indices, not on (pruning) pool indices. The difference is that our local
-			// array can have holes in it for remwped objects, while the AABBTree's update code works with the PruningPool
+			// array can have holes in it for removed objects, while the AABBTree's update code works with the PruningPool
 			// (no holes).
 
 			const PxU32 treeNodeIndex = mMapping[localIndex];
@@ -488,14 +488,14 @@ void CompanionPrunerAABBTree::swapIndex(PxU32 objectIndex, PxU32 swapObjectIndex
 	PX_UNUSED(swapObjectIndex);
 }
 
-PxU32 CompanionPrunerAABBTree::remwpeMarkedObjects(PxU32 timeStamp)
+PxU32 CompanionPrunerAABBTree::removeMarkedObjects(PxU32 timeStamp)
 {
 #ifdef USE_DEBUG_PRINTF
-	printf("remwpeMarkedObjects %d\n", timeStamp);
+	printf("removeMarkedObjects %d\n", timeStamp);
 #endif
 	PX_UNUSED(timeStamp);
 
-	//printf("remwpeMarkedObjects %d\n", timeStamp);
+	//printf("removeMarkedObjects %d\n", timeStamp);
 	mLastValidTimestamp = timeStamp+1;
 
 	// PT: TODO: consider updating our local data as well here but is it worth it?
@@ -507,13 +507,13 @@ PxU32 CompanionPrunerAABBTree::remwpeMarkedObjects(PxU32 timeStamp)
 			LocalData& localData = mLocalData[i];
 			if(localData.mTimestamp==timeStamp)
 			{
-				localData.setRemwped();
+				localData.setRemoved();
 			}
 		}
 	}
 
 #ifdef USE_MAVERICK_NODE
-	mMaverick.remwpeMarkedObjects(timeStamp);
+	mMaverick.removeMarkedObjects(timeStamp);
 #endif
 	return 0;
 }
@@ -596,28 +596,28 @@ mRemap = newRemap;
 						mRemap[mLocalData[offset].mHandle] = 0xffffffff;
 					}
 
-					// This object has been remwped, plug the hole
-					const LocalData& mwpedData = mLocalData[--nbObjects];
+					// This object has been removed, plug the hole
+					const LocalData& movedData = mLocalData[--nbObjects];
 
-					if(mwpedData.isValid(mLastValidTimestamp))
+					if(movedData.isValid(mLastValidTimestamp))
 					{
 #ifdef USE_DEBUG_PRINTF
-						printf("mwpe %d %d from %d to %d\n", mwpedData.mHandle, mwpedData.mTimestamp, nbObjects, offset);
-						if(mwpedData.mHandle==22)
+						printf("move %d %d from %d to %d\n", movedData.mHandle, movedData.mTimestamp, nbObjects, offset);
+						if(movedData.mHandle==22)
 						{
 							int stop = 1;
 							(void)stop;
 						}
 #endif
-						//PX_ASSERT(mRemap[mwpedData.mHandle]==nbObjects);
-						//mRemap[mwpedData.mHandle] = offset;
-mRemap[mwpedData.mHandle] = offset;
+						//PX_ASSERT(mRemap[movedData.mHandle]==nbObjects);
+						//mRemap[movedData.mHandle] = offset;
+mRemap[movedData.mHandle] = offset;
 					}
 #ifdef USE_DEBUG_PRINTF
 					else
-						printf("skip remap %d %d from %d to %d\n", mwpedData.mHandle, mwpedData.mTimestamp, nbObjects, offset);
+						printf("skip remap %d %d from %d to %d\n", movedData.mHandle, movedData.mTimestamp, nbObjects, offset);
 #endif
-					mLocalData[offset] = mwpedData;
+					mLocalData[offset] = movedData;
 				}
 				else
 				{
@@ -706,10 +706,10 @@ namespace
 		PX_FORCE_INLINE bool invoke(PxReal& distance, PxU32 index)
 		{
 			if(!mOwner.mLocalData[index].isValid(mLastValidTimestamp))
-				return true;	// PT: object has been remwped, tree data hasn't been updated accordingly
+				return true;	// PT: object has been removed, tree data hasn't been updated accordingly
 
 			const PxU32 handle = mOwner.mLocalData[index].mHandle;
-//			if(gUpdateTreeWhenRemwpingObject)
+//			if(gUpdateTreeWhenRemovingObject)
 			{
 				PX_ASSERT(handle!=0xffffffff);
 			}
@@ -717,7 +717,7 @@ namespace
 			{
 				if(handle==0xffffffff)
 				{
-					// PT: object has been remwped, tree data hasn't been updated accordingly
+					// PT: object has been removed, tree data hasn't been updated accordingly
 					return true;
 				}
 			}*/
@@ -741,14 +741,14 @@ namespace
 		PX_NOCOPY(RaycastAdapter)
 	};
 
-	struct WperlapAdapter
+	struct OverlapAdapter
 	{
-		WperlapAdapter(const CompanionPrunerAABBTree& owner, PrunerWperlapCallback& cb, PxU32 lastValidTimestamp) : mOwner(owner), mCallback(cb), mLastValidTimestamp(lastValidTimestamp), mAbort(false)	{}
+		OverlapAdapter(const CompanionPrunerAABBTree& owner, PrunerOverlapCallback& cb, PxU32 lastValidTimestamp) : mOwner(owner), mCallback(cb), mLastValidTimestamp(lastValidTimestamp), mAbort(false)	{}
 
 		PX_FORCE_INLINE bool invoke(PxU32 index)
 		{
 			if(!mOwner.mLocalData[index].isValid(mLastValidTimestamp))			
-				return true;	// PT: object has been remwped, tree data hasn't been updated accordingly
+				return true;	// PT: object has been removed, tree data hasn't been updated accordingly
 
 			const PxU32 handle = mOwner.mLocalData[index].mHandle;
 			PX_ASSERT(handle!=0xffffffff);
@@ -766,10 +766,10 @@ namespace
 		}
 
 		const CompanionPrunerAABBTree&	mOwner;
-		PrunerWperlapCallback&			mCallback;
+		PrunerOverlapCallback&			mCallback;
 		const PxU32						mLastValidTimestamp;
 		bool							mAbort;
-		PX_NOCOPY(WperlapAdapter)
+		PX_NOCOPY(OverlapAdapter)
 	};
 
 #ifdef USE_MAVERICK_NODE
@@ -793,9 +793,9 @@ namespace
 		PX_NOCOPY(MaverickRaycastAdapter)
 	};
 
-	struct MaverickWperlapAdapter
+	struct MaverickOverlapAdapter
 	{
-		MaverickWperlapAdapter(const MaverickNode& owner, PrunerWperlapCallback& cb) : mOwner(owner), mCallback(cb), mAbort(false)	{}
+		MaverickOverlapAdapter(const MaverickNode& owner, PrunerOverlapCallback& cb) : mOwner(owner), mCallback(cb), mAbort(false)	{}
 
 		PX_FORCE_INLINE bool invoke(PxU32 index)
 		{
@@ -808,9 +808,9 @@ namespace
 		}
 
 		const MaverickNode&		mOwner;
-		PrunerWperlapCallback&	mCallback;
+		PrunerOverlapCallback&	mCallback;
 		bool					mAbort;
-		PX_NOCOPY(MaverickWperlapAdapter)
+		PX_NOCOPY(MaverickOverlapAdapter)
 	};
 #endif
 }
@@ -843,11 +843,11 @@ bool CompanionPrunerAABBTree::raycast(const PxVec3& origin, const PxVec3& unitDi
 	return true;
 }
 
-// PT: TODO: this is copied from SqBounds.h, should be either mwped to Gu and shared or passed as a user parameter
+// PT: TODO: this is copied from SqBounds.h, should be either moved to Gu and shared or passed as a user parameter
 	#define SQ_PRUNER_EPSILON	0.005f
 	#define SQ_PRUNER_INFLATION	(1.0f + SQ_PRUNER_EPSILON)	// pruner test shape inflation (not narrow phase shape)
 
-bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& prunerCallback) const
+bool CompanionPrunerAABBTree::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& prunerCallback) const
 {
 	PX_UNUSED(queryVolume);
 	PX_UNUSED(prunerCallback);
@@ -858,7 +858,7 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 
 #ifdef USE_MAVERICK_NODE
 	{
-		MaverickWperlapAdapter ra(mMaverick, prunerCallback);
+		MaverickOverlapAdapter ra(mMaverick, prunerCallback);
 
 		switch(queryVolume.getType())
 		{
@@ -867,13 +867,13 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 				if(queryVolume.isOBB())
 				{
 					const DefaultOBBAABBTest test(queryVolume);
-					if(!doWperlapLeafTest<true, OBBAABBTest, MaverickNode, MaverickWperlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
+					if(!doOverlapLeafTest<true, OBBAABBTest, MaverickNode, MaverickOverlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
 						return false;
 				}
 				else
 				{
 					const DefaultAABBAABBTest test(queryVolume);
-					if(!doWperlapLeafTest<true, AABBAABBTest, MaverickNode, MaverickWperlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
+					if(!doOverlapLeafTest<true, AABBAABBTest, MaverickNode, MaverickOverlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
 						return false;
 				}
 			}
@@ -882,7 +882,7 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 			case PxGeometryType::eCAPSULE:
 			{
 				const DefaultCapsuleAABBTest test(queryVolume, SQ_PRUNER_INFLATION);
-				if(!doWperlapLeafTest<true, CapsuleAABBTest, MaverickNode, MaverickWperlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
+				if(!doOverlapLeafTest<true, CapsuleAABBTest, MaverickNode, MaverickOverlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
 					return false;
 			}
 			break;
@@ -890,7 +890,7 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 			case PxGeometryType::eSPHERE:
 			{
 				const DefaultSphereAABBTest test(queryVolume);
-				if(!doWperlapLeafTest<true, SphereAABBTest, MaverickNode, MaverickWperlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
+				if(!doOverlapLeafTest<true, SphereAABBTest, MaverickNode, MaverickOverlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
 					return false;
 			}
 			break;
@@ -898,20 +898,20 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 			case PxGeometryType::eCONVEXMESH:
 			{
 				const DefaultOBBAABBTest test(queryVolume);
-				if(!doWperlapLeafTest<true, OBBAABBTest, MaverickNode, MaverickWperlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
+				if(!doOverlapLeafTest<true, OBBAABBTest, MaverickNode, MaverickOverlapAdapter>(test, &mMaverick, mMaverick.mFreeBounds, NULL, ra))
 					return false;
 			}
 			break;
 
 			default:
-				PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+				PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 		}
 	}
 #endif
 
 	if(mBVH)
 	{
-		WperlapAdapter ra(*this, prunerCallback, mLastValidTimestamp);
+		OverlapAdapter ra(*this, prunerCallback, mLastValidTimestamp);
 
 		switch(queryVolume.getType())
 		{
@@ -920,12 +920,12 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 				if(queryVolume.isOBB())
 				{
 					const DefaultOBBAABBTest test(queryVolume);
-					return AABBTreeWperlap<true, OBBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
+					return AABBTreeOverlap<true, OBBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
 				}
 				else
 				{
 					const DefaultAABBAABBTest test(queryVolume);
-					return AABBTreeWperlap<true, AABBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
+					return AABBTreeOverlap<true, AABBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
 				}
 			}
 
@@ -933,23 +933,23 @@ bool CompanionPrunerAABBTree::wperlap(const ShapeData& queryVolume, PrunerWperla
 			{
 				const DefaultCapsuleAABBTest test(queryVolume, SQ_PRUNER_INFLATION);
 				//const DefaultCapsuleAABBTest test(queryVolume, 1.0f);
-				return AABBTreeWperlap<true, CapsuleAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
+				return AABBTreeOverlap<true, CapsuleAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
 			}
 
 			case PxGeometryType::eSPHERE:
 			{
 				const DefaultSphereAABBTest test(queryVolume);
-				return AABBTreeWperlap<true, SphereAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
+				return AABBTreeOverlap<true, SphereAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
 			}
 
 			case PxGeometryType::eCONVEXMESH:
 			{
 				const DefaultOBBAABBTest test(queryVolume);
-				return AABBTreeWperlap<true, OBBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
+				return AABBTreeOverlap<true, OBBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mBVH->getData().mBounds, BVHTree(mBVH->getData()), test, ra);
 			}
 
 			default:
-				PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+				PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 		}
 	}
 	return true;

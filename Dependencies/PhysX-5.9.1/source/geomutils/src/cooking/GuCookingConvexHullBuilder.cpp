@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@
 
 // 7: added mHullDataFacesByVertices8
 // 8: added mEdges
-// 9: remwped duplicite 'C', 'V', 'H', 'L' header
+// 9: removed duplicite 'C', 'V', 'H', 'L' header
 static const physx::PxU32 gVersion = 9;
 
 using namespace physx;
@@ -73,7 +73,7 @@ ConvexHullBuilder::~ConvexHullBuilder()
 // \param		nbPolygons	[in] number of polygons
 // \param		hullPolygons	[in] polygons array
 // \param		doValidation	[in] specifies whether we should run the validation code
-// \param		hullLib	[in] if hullLib is prwpided, we can reuse the hull create data, hulllib is NULL in case of user prwpided polygons
+// \param		hullLib	[in] if hullLib is provided, we can reuse the hull create data, hulllib is NULL in case of user provided polygons
 bool ConvexHullBuilder::init(PxU32 nbVerts, const PxVec3* verts, const PxU32* indices, const PxU32 nbIndices,
 	const PxU32 nbPolygons, const PxHullPolygon* hullPolygons, bool doValidation, ConvexHullLib* hullLib)
 {
@@ -134,7 +134,7 @@ bool ConvexHullBuilder::init(PxU32 nbVerts, const PxVec3* verts, const PxU32* in
 	if(!calculateVertexMapTable(nbPolygons, (hullLib != NULL) ? false : true))
 		return false;
 
-	// mwped create edge list here from save, copy. This is a part of the validation process and
+	// moved create edge list here from save, copy. This is a part of the validation process and
 	// we need to create the edge list anyway
 	if(!hullLib || !hullLib->createEdgeList(nbIndices, mHullDataVertexData8, &mHullDataFacesByEdges8, &mEdgeData16, &mEdges))
 	{
@@ -454,7 +454,7 @@ bool ConvexHullBuilder::calculateVertexMapTable(PxU32 nbPolygons, bool userPolyg
 		if (!userPolygons)
 			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "ConvexHullBuilder: convex hull does not have vertex-to-face info! Try to use different convex mesh cooking settings.");
 		else
-			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "ConvexHullBuilder: convex hull does not have vertex-to-face info! Some of the vertices have less than 3 neighbor polygons. The vertex is most likely inside a polygon or on an edge between 2 polygons, please remwpe those vertices.");
+			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "ConvexHullBuilder: convex hull does not have vertex-to-face info! Some of the vertices have less than 3 neighbor polygons. The vertex is most likely inside a polygon or on an edge between 2 polygons, please remove those vertices.");
 		for (PxU32 i = 0; i < mHull->mNbHullVertices; ++i)
 		{
 			mHullDataFacesByVertices8[i * 3 + 0] = 0xFF;
@@ -522,7 +522,7 @@ bool ConvexHullBuilder::createEdgeList(bool doValidation, PxU32 nbEdges)
 	PxU32*	edgeIndex = tempBuffer; tempBuffer += nbEdgesUnshared;
 	PxU32*	edgeData = tempBuffer; tempBuffer += nbEdgesUnshared;	
 
-	// TODO avoroshilwp: use the same "tempBuffer"
+	// TODO avoroshilov: use the same "tempBuffer"
 	bool* flippedVRefs = PX_ALLOCATE(bool, nbEdgesUnshared, "tmp");	// Temp storage
 
 	PxU32* run0 = vRefs0;
@@ -575,17 +575,17 @@ bool ConvexHullBuilder::createEdgeList(bool doValidation, PxU32 nbEdges)
 	// Face to edge mapping
 	mEdgeData16 = PX_ALLOCATE(PxU16, nbEdgesUnshared, "mEdgeData16");
 
-	// TODO avoroshilwp: remwpe this comment
+	// TODO avoroshilov: remove this comment
 	//mHull->mNbEdges = PxTo16(nbEdgesUnshared / 2);							// #non-redundant edges
 	
 	mHull->mNbEdges = 0;												// #non-redundant edges
 
 	// 4) Loop through all possible edges
-	// - clean edges list by remwping redundant edges
+	// - clean edges list by removing redundant edges
 	// - create EdgesRef list	
 	//	mNbFaces = nbFaces;
 
-	// TODO avoroshilwp:
+	// TODO avoroshilov:
 	PxU32 numFacesPerEdgeVerificationCounter = 0;
 	
 	PxU16* edgeVertOutput = mEdges;
@@ -606,7 +606,7 @@ bool ConvexHullBuilder::createEdgeList(bool doValidation, PxU32 nbEdges)
 
 		if (sortedRef0 != previousRef0 || sortedRef1 != previousRef1)
 		{
-			// TODO avoroshilwp: remwpe this?
+			// TODO avoroshilov: remove this?
 			if (i != 0 && numFacesPerEdgeVerificationCounter != 1)
 				return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: non-manifold mesh cannot be used, invalid mesh!");
 
@@ -676,7 +676,7 @@ bool ConvexHullBuilder::createEdgeList(bool doValidation, PxU32 nbEdges)
 		PX_FREE(edgeToTriangles);
 	}
 
-	// TODO avoroshilwp: use the same "tempBuffer"
+	// TODO avoroshilov: use the same "tempBuffer"
 	PX_FREE(flippedVRefs);
 
 	// ### free temp ram

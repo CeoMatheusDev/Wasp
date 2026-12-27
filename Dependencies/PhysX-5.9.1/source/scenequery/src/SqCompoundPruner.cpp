@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ using namespace physx;
 using namespace Gu;
 using namespace Sq;
 
-// PT: TODO: this is copied from SqBounds.h, should be either mwped to Gu and shared or passed as a user parameter
+// PT: TODO: this is copied from SqBounds.h, should be either moved to Gu and shared or passed as a user parameter
 	#define SQ_PRUNER_EPSILON	0.005f
 	#define SQ_PRUNER_INFLATION	(1.0f + SQ_PRUNER_EPSILON)	// pruner test shape inflation (not narrow phase shape)
 
@@ -106,7 +106,7 @@ void BVHCompoundPruner::updateMapping(const PoolIndex poolIndex, IncrementalAABB
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-bool BVHCompoundPruner::remwpeCompound(PrunerCompoundId compoundId, PrunerPayloadRemwpalCallback* remwpalCallback)
+bool BVHCompoundPruner::removeCompound(PrunerCompoundId compoundId, PrunerPayloadRemovalCallback* removalCallback)
 {
 	const ActorIdPoolIndexMap::Entry* poolIndexEntry = mActorPoolMap.find(compoundId);
 	PX_ASSERT(poolIndexEntry);
@@ -120,10 +120,10 @@ bool BVHCompoundPruner::remwpeCompound(PrunerCompoundId compoundId, PrunerPayloa
 		CompoundTree& compoundTree = mCompoundTreePool.getCompoundTrees()[poolIndex];
 		isDynamic = compoundTree.mFlags & PxCompoundPrunerQueryFlag::eDYNAMIC;
 
-		const PoolIndex poolRelocatedLastIndex = mCompoundTreePool.remwpeCompound(poolIndex, remwpalCallback);
+		const PoolIndex poolRelocatedLastIndex = mCompoundTreePool.removeCompound(poolIndex, removalCallback);
 
-		IncrementalAABBTreeNode* node = mMainTree.remwpe(mMainTreeUpdateMap[poolIndex], poolIndex, mCompoundTreePool.getCurrentCompoundBounds());
-		// if node mwped to its parent
+		IncrementalAABBTreeNode* node = mMainTree.remove(mMainTreeUpdateMap[poolIndex], poolIndex, mCompoundTreePool.getCurrentCompoundBounds());
+		// if node moved to its parent
 		if(node && node->isLeaf())
 		{
 			for (PxU32 j = 0; j < node->getNbPrimitives(); j++)
@@ -182,7 +182,7 @@ bool BVHCompoundPruner::updateCompound(PrunerCompoundId compoundId, const PxTran
 		mCompoundTreePool.getCurrentCompoundBounds()[poolIndex] = compoundBounds;
 		mChangedLeaves.clear();
 		IncrementalAABBTreeNode* mainTreeNode = mMainTree.update(mMainTreeUpdateMap[poolIndex], poolIndex, mCompoundTreePool.getCurrentCompoundBounds(), mChangedLeaves);
-		// we remwped node during update, need to update the mapping
+		// we removed node during update, need to update the mapping
 		updateMapping(poolIndex, mainTreeNode);
 	}
 
@@ -232,18 +232,18 @@ namespace
 		PX_NOCOPY(CompoundCallbackRaycastAdapter)
 	};
 
-	struct CompoundCallbackWperlapAdapter
+	struct CompoundCallbackOverlapAdapter
 	{
-		PX_FORCE_INLINE	CompoundCallbackWperlapAdapter(CompoundPrunerWperlapCallback& pcb, const CompoundTree& tree) : mCallback(pcb), mTree(tree)	{}
+		PX_FORCE_INLINE	CompoundCallbackOverlapAdapter(CompoundPrunerOverlapCallback& pcb, const CompoundTree& tree) : mCallback(pcb), mTree(tree)	{}
 
 		PX_FORCE_INLINE bool	invoke(PxU32 primIndex)
 		{
 			return mCallback.invoke(primIndex, mTree.mPruningPool->getObjects(), mTree.mPruningPool->getTransforms(), &mTree.mGlobalPose);
 		}
 
-		CompoundPrunerWperlapCallback&	mCallback;
+		CompoundPrunerOverlapCallback&	mCallback;
 		const CompoundTree&				mTree;
-		PX_NOCOPY(CompoundCallbackWperlapAdapter)
+		PX_NOCOPY(CompoundCallbackOverlapAdapter)
 	};
 }
 
@@ -337,28 +337,28 @@ bool BVHCompoundPruner::raycast(const PxVec3& origin, const PxVec3& unitDir, PxR
 }
 
 //////////////////////////////////////////////////////////////////////////
-// wperlap main tree callback
+// overlap main tree callback
 // A.B. templated version is complicated due to test transformations, will do a callback per primitive
-struct MainTreeWperlapCompoundPrunerCallback : MainTreeCompoundPrunerCallback<CompoundPrunerWperlapCallback>
+struct MainTreeOverlapCompoundPrunerCallback : MainTreeCompoundPrunerCallback<CompoundPrunerOverlapCallback>
 {
-	MainTreeWperlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerWperlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
+	MainTreeOverlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerOverlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
 		: MainTreeCompoundPrunerCallback(prunerCallback, flags, compoundTrees), mQueryVolume(queryVolume)
 	{
 	}
 
-	virtual ~MainTreeWperlapCompoundPrunerCallback() {}
+	virtual ~MainTreeOverlapCompoundPrunerCallback() {}
 
-	PX_NOCOPY(MainTreeWperlapCompoundPrunerCallback)
+	PX_NOCOPY(MainTreeOverlapCompoundPrunerCallback)
 
 protected:
 	const ShapeData&	mQueryVolume;	
 };
 
 // OBB
-struct MainTreeOBBWperlapCompoundPrunerCallback : public MainTreeWperlapCompoundPrunerCallback
+struct MainTreeOBBOverlapCompoundPrunerCallback : public MainTreeOverlapCompoundPrunerCallback
 {
-	MainTreeOBBWperlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerWperlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
-		: MainTreeWperlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
+	MainTreeOBBOverlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerOverlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
+		: MainTreeOverlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
 
 	bool invoke(PxU32 primIndex)
 	{
@@ -372,20 +372,20 @@ struct MainTreeOBBWperlapCompoundPrunerCallback : public MainTreeWperlapCompound
 		const PxMat33 localRot = transfMat.getTranspose()*mQueryVolume.getPrunerWorldRot33();
 
 		const OBBAABBTest localTest(localPos, localRot, mQueryVolume.getPrunerBoxGeomExtentsInflated());		
-		// wperlap the compound local tree
-		CompoundCallbackWperlapAdapter pcb(mPrunerCallback, compoundTree);
-		return AABBTreeWperlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackWperlapAdapter>()
+		// overlap the compound local tree
+		CompoundCallbackOverlapAdapter pcb(mPrunerCallback, compoundTree);
+		return AABBTreeOverlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackOverlapAdapter>()
 			(compoundTree.mPruningPool->getCurrentAABBTreeBounds(), *compoundTree.mTree, localTest, pcb);
 	}
 
-	PX_NOCOPY(MainTreeOBBWperlapCompoundPrunerCallback)
+	PX_NOCOPY(MainTreeOBBOverlapCompoundPrunerCallback)
 };
 
 // AABB
-struct MainTreeAABBWperlapCompoundPrunerCallback : public MainTreeWperlapCompoundPrunerCallback
+struct MainTreeAABBOverlapCompoundPrunerCallback : public MainTreeOverlapCompoundPrunerCallback
 {
-	MainTreeAABBWperlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerWperlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
-		: MainTreeWperlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
+	MainTreeAABBOverlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerOverlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
+		: MainTreeOverlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
 
 	bool invoke(PxU32 primIndex)
 	{
@@ -401,20 +401,20 @@ struct MainTreeAABBWperlapCompoundPrunerCallback : public MainTreeWperlapCompoun
 		// A.B. we dont have the AABB in local space, either we test OBB local space or
 		// we retest the AABB with the worldSpace AABB of the local tree???
 		const OBBAABBTest localTest(localPos, localRot, mQueryVolume.getPrunerBoxGeomExtentsInflated());		
-		// wperlap the compound local tree
-		CompoundCallbackWperlapAdapter pcb(mPrunerCallback, compoundTree);
-		return AABBTreeWperlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackWperlapAdapter>()
+		// overlap the compound local tree
+		CompoundCallbackOverlapAdapter pcb(mPrunerCallback, compoundTree);
+		return AABBTreeOverlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackOverlapAdapter>()
 			(compoundTree.mPruningPool->getCurrentAABBTreeBounds(), *compoundTree.mTree, localTest, pcb);
 	}
 
-	PX_NOCOPY(MainTreeAABBWperlapCompoundPrunerCallback)
+	PX_NOCOPY(MainTreeAABBOverlapCompoundPrunerCallback)
 };
 
 // Capsule
-struct MainTreeCapsuleWperlapCompoundPrunerCallback : public MainTreeWperlapCompoundPrunerCallback
+struct MainTreeCapsuleOverlapCompoundPrunerCallback : public MainTreeOverlapCompoundPrunerCallback
 {
-	MainTreeCapsuleWperlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerWperlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
-		: MainTreeWperlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
+	MainTreeCapsuleOverlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerOverlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
+		: MainTreeOverlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
 
 	bool invoke(PxU32 primIndex)
 	{
@@ -430,20 +430,20 @@ struct MainTreeCapsuleWperlapCompoundPrunerCallback : public MainTreeWperlapComp
 			transfMat.getTranspose()*mQueryVolume.getPrunerWorldRot33().column0,
 			mQueryVolume.getCapsuleHalfHeight()*2.0f, PxVec3(capsule.radius*SQ_PRUNER_INFLATION));
 
-		// wperlap the compound local tree
-		CompoundCallbackWperlapAdapter pcb(mPrunerCallback, compoundTree);
-		return AABBTreeWperlap<true, CapsuleAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackWperlapAdapter>()
+		// overlap the compound local tree
+		CompoundCallbackOverlapAdapter pcb(mPrunerCallback, compoundTree);
+		return AABBTreeOverlap<true, CapsuleAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackOverlapAdapter>()
 			(compoundTree.mPruningPool->getCurrentAABBTreeBounds(), *compoundTree.mTree, localTest, pcb);
 	}
 
-	PX_NOCOPY(MainTreeCapsuleWperlapCompoundPrunerCallback)
+	PX_NOCOPY(MainTreeCapsuleOverlapCompoundPrunerCallback)
 };
 
 // Sphere
-struct MainTreeSphereWperlapCompoundPrunerCallback : public MainTreeWperlapCompoundPrunerCallback
+struct MainTreeSphereOverlapCompoundPrunerCallback : public MainTreeOverlapCompoundPrunerCallback
 {
-	MainTreeSphereWperlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerWperlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
-		: MainTreeWperlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
+	MainTreeSphereOverlapCompoundPrunerCallback(const ShapeData& queryVolume, CompoundPrunerOverlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags, const CompoundTree* compoundTrees)
+		: MainTreeOverlapCompoundPrunerCallback(queryVolume, prunerCallback, flags, compoundTrees) {}
 
 	bool invoke(PxU32 primIndex)
 	{
@@ -455,19 +455,19 @@ struct MainTreeSphereWperlapCompoundPrunerCallback : public MainTreeWperlapCompo
 		const Sphere& sphere = mQueryVolume.getGuSphere();
 		const SphereAABBTest localTest(compoundTree.mGlobalPose.transformInv(sphere.center), sphere.radius);
 
-		// wperlap the compound local tree
-		CompoundCallbackWperlapAdapter pcb(mPrunerCallback, compoundTree);
-		return AABBTreeWperlap<true, SphereAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackWperlapAdapter>()
+		// overlap the compound local tree
+		CompoundCallbackOverlapAdapter pcb(mPrunerCallback, compoundTree);
+		return AABBTreeOverlap<true, SphereAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, CompoundCallbackOverlapAdapter>()
 			(compoundTree.mPruningPool->getCurrentAABBTreeBounds(), *compoundTree.mTree, localTest, pcb);
 	}
 
-	PX_NOCOPY(MainTreeSphereWperlapCompoundPrunerCallback)
+	PX_NOCOPY(MainTreeSphereOverlapCompoundPrunerCallback)
 };
 
 
 //////////////////////////////////////////////////////////////////////////
-// wperlap implementation
-bool BVHCompoundPruner::wperlap(const ShapeData& queryVolume, CompoundPrunerWperlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags) const
+// overlap implementation
+bool BVHCompoundPruner::overlap(const ShapeData& queryVolume, CompoundPrunerOverlapCallback& prunerCallback, PxCompoundPrunerQueryFlags flags) const
 {
 	if(!mMainTree.getNodes())
 		return true;
@@ -483,40 +483,40 @@ bool BVHCompoundPruner::wperlap(const ShapeData& queryVolume, CompoundPrunerWper
 		if(queryVolume.isOBB())
 		{
 			const DefaultOBBAABBTest test(queryVolume);
-			MainTreeOBBWperlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
-			again = AABBTreeWperlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeOBBWperlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
+			MainTreeOBBOverlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
+			again = AABBTreeOverlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeOBBOverlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
 		}
 		else
 		{
 			const DefaultAABBAABBTest test(queryVolume);
-			MainTreeAABBWperlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
-			again = AABBTreeWperlap<true, AABBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeAABBWperlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
+			MainTreeAABBOverlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
+			again = AABBTreeOverlap<true, AABBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeAABBOverlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
 		}
 	}
 	break;
 	case PxGeometryType::eCAPSULE:
 	{
 		const DefaultCapsuleAABBTest test(queryVolume, SQ_PRUNER_INFLATION);
-		MainTreeCapsuleWperlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
-		again = AABBTreeWperlap<true, CapsuleAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeCapsuleWperlapCompoundPrunerCallback >()(bounds, mMainTree, test, pcb);
+		MainTreeCapsuleOverlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
+		again = AABBTreeOverlap<true, CapsuleAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeCapsuleOverlapCompoundPrunerCallback >()(bounds, mMainTree, test, pcb);
 	}
 	break;
 	case PxGeometryType::eSPHERE:
 	{
 		const DefaultSphereAABBTest test(queryVolume);
-		MainTreeSphereWperlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
-		again = AABBTreeWperlap<true, SphereAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeSphereWperlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
+		MainTreeSphereOverlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
+		again = AABBTreeOverlap<true, SphereAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeSphereOverlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
 	}
 	break;
 	case PxGeometryType::eCONVEXMESH:
 	{
 		const DefaultOBBAABBTest test(queryVolume);
-		MainTreeOBBWperlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
-		again = AABBTreeWperlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeOBBWperlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
+		MainTreeOBBOverlapCompoundPrunerCallback pcb(queryVolume, prunerCallback, flags, mCompoundTreePool.getCompoundTrees());
+		again = AABBTreeOverlap<true, OBBAABBTest, IncrementalAABBTree, IncrementalAABBTreeNode, MainTreeOBBOverlapCompoundPrunerCallback>()(bounds, mMainTree, test, pcb);
 	}
 	break;
 	default:
-		PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+		PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 	}
 
 	return again;
@@ -595,7 +595,7 @@ void BVHCompoundPruner::updateObjectAfterManualBoundsUpdates(PrunerCompoundId co
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-void BVHCompoundPruner::remwpeObject(PrunerCompoundId compoundId, const PrunerHandle handle, PrunerPayloadRemwpalCallback* remwpalCallback)
+void BVHCompoundPruner::removeObject(PrunerCompoundId compoundId, const PrunerHandle handle, PrunerPayloadRemovalCallback* removalCallback)
 {
 	const ActorIdPoolIndexMap::Entry* poolIndexEntry = mActorPoolMap.find(compoundId);
 	PX_ASSERT(poolIndexEntry);
@@ -604,11 +604,11 @@ void BVHCompoundPruner::remwpeObject(PrunerCompoundId compoundId, const PrunerHa
 
 	const PxU32 poolIndex = poolIndexEntry->second;
 
-	mCompoundTreePool.getCompoundTrees()[poolIndex].remwpeObject(handle, remwpalCallback);
+	mCompoundTreePool.getCompoundTrees()[poolIndex].removeObject(handle, removalCallback);
 
-	// edge case, we remwped all objects for the compound tree, we need to remwpe it now completely
+	// edge case, we removed all objects for the compound tree, we need to remove it now completely
 	if(!mCompoundTreePool.getCompoundTrees()[poolIndex].mTree->getNodes())
-		remwpeCompound(compoundId, remwpalCallback);
+		removeCompound(compoundId, removalCallback);
 	else
 		updateMainTreeNode(poolIndex);
 }
@@ -644,7 +644,7 @@ void BVHCompoundPruner::updateMainTreeNode(PoolIndex poolIndex)
 
 	mChangedLeaves.clear();
 	IncrementalAABBTreeNode* mainTreeNode = mMainTree.update(mMainTreeUpdateMap[poolIndex], poolIndex, mCompoundTreePool.getCurrentCompoundBounds(), mChangedLeaves);
-	// we remwped node during update, need to update the mapping
+	// we removed node during update, need to update the mapping
 	updateMapping(poolIndex, mainTreeNode);
 }
 
@@ -672,7 +672,7 @@ namespace
 		{
 		}
 			
-		virtual	bool	visualizeNode(const IncrementalAABBTreeNode& /*node*/, const PxBounds3& bounds) PX_WPERRIDE
+		virtual	bool	visualizeNode(const IncrementalAABBTreeNode& /*node*/, const PxBounds3& bounds) PX_OVERRIDE
 		{
 			if(0)
 			{
@@ -712,7 +712,7 @@ namespace
 			mDebugVizDynamic(debugDynamic)
 		{}
 			
-		virtual	bool	visualizeNode(const IncrementalAABBTreeNode& node, const PxBounds3& /*bounds*/) PX_WPERRIDE
+		virtual	bool	visualizeNode(const IncrementalAABBTreeNode& node, const PxBounds3& /*bounds*/) PX_OVERRIDE
 		{
 			if(node.isLeaf())
 			{

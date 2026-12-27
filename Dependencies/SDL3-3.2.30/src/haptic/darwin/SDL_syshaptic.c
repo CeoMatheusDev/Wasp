@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -288,7 +288,7 @@ bool MacHaptic_MaybeAddDevice(io_object_t device)
     return true;
 }
 
-bool MacHaptic_MaybeRemwpeDevice(io_object_t device)
+bool MacHaptic_MaybeRemoveDevice(io_object_t device)
 {
     SDL_hapticlist_item *item;
     SDL_hapticlist_item *prev = NULL;
@@ -298,7 +298,7 @@ bool MacHaptic_MaybeRemwpeDevice(io_object_t device)
     }
 
     for (item = SDL_hapticlist; item; item = item->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (IOObjectIsEqualTo((io_object_t)item->dev, device)) {
             bool result = item->haptic ? true : false;
 
@@ -314,7 +314,7 @@ bool MacHaptic_MaybeRemwpeDevice(io_object_t device)
 
             // Need to decrement the haptic count
             --numhaptics;
-            // !!! TODO: Send a haptic remwpe event?
+            // !!! TODO: Send a haptic remove event?
 
             IOObjectRelease(item->dev);
             SDL_free(item);
@@ -1187,7 +1187,7 @@ bool SDL_SYS_HapticUpdateEffect(SDL_Haptic *haptic,
         goto err_update;
     }
 
-    // Copy it wper.
+    // Copy it over.
     SDL_SYS_HapticFreeFFEFFECT(&effect->hweffect->effect, data->type);
     SDL_memcpy(&effect->hweffect->effect, &temp, sizeof(FFEFFECT));
 
@@ -1249,7 +1249,7 @@ void SDL_SYS_HapticDestroyEffect(SDL_Haptic *haptic, struct haptic_effect *effec
 
     ret = FFDeviceReleaseEffect(haptic->hwdata->device, effect->hweffect->ref);
     if (ret != FF_OK) {
-        SDL_SetError("Haptic: Error remwping the effect from the device: %s.",
+        SDL_SetError("Haptic: Error removing the effect from the device: %s.",
                      FFStrError(ret));
     }
     SDL_SYS_HapticFreeFFEFFECT(&effect->hweffect->effect,

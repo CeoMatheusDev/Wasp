@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ struct ProfileZoneClient : public profile::PxProfileZoneClient, public PxUserAll
 
 	~ProfileZoneClient()
 	{
-		mZone.remwpeClient(*this);
+		mZone.removeClient(*this);
 	}
 
 	virtual void createInstance()
@@ -37,17 +37,17 @@ struct ProfileZoneClient : public profile::PxProfileZoneClient, public PxUserAll
 		}
 	}
 
-	virtual void handleEventAdded(const profile::PxProfileEventName& inName) PX_WPERRIDE
+	virtual void handleEventAdded(const profile::PxProfileEventName& inName) PX_OVERRIDE
 	{
 		mStream.addProfileZoneEvent(&mZone, inName.name, inName.eventId.eventId, inName.eventId.compileTimeEnabled);
 	}
 
-	virtual void handleBufferFlush(const uint8_t* inData, uint32_t inLength) PX_WPERRIDE
+	virtual void handleBufferFlush(const uint8_t* inData, uint32_t inLength) PX_OVERRIDE
 	{
 		mStream.setPropertyValue(&mZone, "events", inData, inLength);
 	}
 
-	virtual void handleClientRemwped() PX_WPERRIDE
+	virtual void handleClientRemoved() PX_OVERRIDE
 	{
 		mStream.destroyInstance(&mZone);
 	}
@@ -67,8 +67,8 @@ PvdProfileZoneClient::PvdProfileZoneClient(PvdImpl& pvd) : mSDKPvd(pvd), mPvdDat
 
 PvdProfileZoneClient::~PvdProfileZoneClient()
 {
-	mSDKPvd.remwpeClient(this);
-	// all zones should remwped
+	mSDKPvd.removeClient(this);
+	// all zones should removed
 	PX_ASSERT(mProfileZoneClients.size() == 0);
 }
 
@@ -120,7 +120,7 @@ void PvdProfileZoneClient::onZoneAdded(profile::PxProfileZone& zone)
 	mMutex.unlock();
 }
 
-void PvdProfileZoneClient::onZoneRemwped(profile::PxProfileZone& zone)
+void PvdProfileZoneClient::onZoneRemoved(profile::PxProfileZone& zone)
 {
 	for(uint32_t i = 0; i < mProfileZoneClients.size(); i++)
 	{

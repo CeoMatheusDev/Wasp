@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -44,7 +44,7 @@ namespace WpEditor::Panels
 		/**
 		* Custom implementation of the draw method
 		*/
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 		/**
 		* Prepare the renderer for rendering
@@ -57,7 +57,7 @@ namespace WpEditor::Panels
 		void Render();
 
 		/**
-		* Draw the frame (m_renderer->Draw() if not wperriden)
+		* Draw the frame (m_renderer->Draw() if not overriden)
 		* @note You don't need to begin/end frame inside of this method, as this is called after begin, and after end
 		*/
 		virtual void DrawFrame();

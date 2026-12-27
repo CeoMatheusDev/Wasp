@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -97,7 +97,7 @@ FT_BEGIN_HEADER
 
   /*
    * A HintMap object stores a piecewise linear function for mapping
-   * y-coordinates from character space to device space, prwpiding
+   * y-coordinates from character space to device space, providing
    * appropriate pixel alignment to stem edges.
    *
    * The map is implemented as an array of `CF2_Hint' elements, each
@@ -108,11 +108,11 @@ FT_BEGIN_HEADER
    * parameters to `cf2_blues_capture'.
    *
    * The `cf2_hintmap_build' method must be called before any drawing
-   * operation (beginning with a Mwpe operator) and at each hint
+   * operation (beginning with a Move operator) and at each hint
    * substitution (HintMask operator).
    *
    * The `cf2_hintmap_map' method is called to transform y-coordinates at
-   * each drawing operation (mwpe, line, curve).
+   * each drawing operation (move, line, curve).
    *
    */
 
@@ -131,7 +131,7 @@ FT_BEGIN_HEADER
     struct CF2_HintMapRec_*  initialHintMap;
 
     /* working storage for 2nd pass adjustHints */
-    CF2_ArrStack  hintMwpes;
+    CF2_ArrStack  hintMoves;
 
     FT_Bool  isValid;
     FT_Bool  hinted;
@@ -161,7 +161,7 @@ FT_BEGIN_HEADER
   cf2_hintmap_init( CF2_HintMap   hintmap,
                     CF2_Font      font,
                     CF2_HintMap   initialMap,
-                    CF2_ArrStack  hintMwpes,
+                    CF2_ArrStack  hintMoves,
                     CF2_Fixed     scale );
   FT_LOCAL( void )
   cf2_hintmap_build( CF2_HintMap   hintmap,
@@ -175,7 +175,7 @@ FT_BEGIN_HEADER
   /*
    * GlyphPath is a wrapper for drawing operations that scales the
    * coordinates according to the render matrix and HintMap.  It also tracks
-   * open paths to control ClosePath and to insert MwpeTo for broken fonts.
+   * open paths to control ClosePath and to insert MoveTo for broken fonts.
    *
    */
   typedef struct  CF2_GlyphPathRec_
@@ -190,7 +190,7 @@ FT_BEGIN_HEADER
     CF2_HintMapRec  firstHintMap;   /* saved copy                  */
     CF2_HintMapRec  initialHintMap; /* based on all captured hints */
 
-    CF2_ArrStackRec  hintMwpes;  /* list of hint mwpes for 2nd pass */
+    CF2_ArrStackRec  hintMoves;  /* list of hint moves for 2nd pass */
 
     CF2_Fixed  scaleX;         /* matrix a */
     CF2_Fixed  scaleC;         /* matrix c */
@@ -202,10 +202,10 @@ FT_BEGIN_HEADER
                           /* (for fauxing)                    */
 #endif
 
-    FT_Bool  pathIsOpen;     /* true after MwpeTo                     */
+    FT_Bool  pathIsOpen;     /* true after MoveTo                     */
     FT_Bool  pathIsClosing;  /* true when synthesizing closepath line */
     FT_Bool  darken;         /* true if stem darkening                */
-    FT_Bool  mwpeIsPending;  /* true between MwpeTo and offset MwpeTo */
+    FT_Bool  moveIsPending;  /* true between MoveTo and offset MoveTo */
 
     /* references used to call `cf2_hintmap_build', if necessary */
     CF2_ArrStack         hStemHintArray;
@@ -260,7 +260,7 @@ FT_BEGIN_HEADER
   cf2_glyphpath_finalize( CF2_GlyphPath  glyphpath );
 
   FT_LOCAL( void )
-  cf2_glyphpath_mwpeTo( CF2_GlyphPath  glyphpath,
+  cf2_glyphpath_moveTo( CF2_GlyphPath  glyphpath,
                         CF2_Fixed      x,
                         CF2_Fixed      y );
   FT_LOCAL( void )

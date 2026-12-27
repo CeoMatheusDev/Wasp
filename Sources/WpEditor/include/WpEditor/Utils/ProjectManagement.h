@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -18,7 +18,7 @@ namespace WpEditor::Utils::ProjectManagement
 	std::unordered_set<std::filesystem::path> GetRegisteredProjects();
 
 	/**
-	* Remwpe all invalid projects from the registry
+	* Remove all invalid projects from the registry
 	*/
 	void SanitizeProjectRegistry();
 
@@ -36,7 +36,7 @@ namespace WpEditor::Utils::ProjectManagement
 	void RegisterProject(const std::filesystem::path& p_path);
 
 	/**
-	* Remwpe the given project from the registry
+	* Remove the given project from the registry
 	* @param p_path
 	*/
 	void UnregisterProject(const std::filesystem::path& p_path);

@@ -31,7 +31,7 @@ void copyToSolverBodyData(const PxVec3& linearVelocity, const PxVec3& angularVel
 
 // PT: TODO: using PxsBodyCore in the interface makes us write less data to the stack for passing arguments, and we can take advantage of the class layout
 // (we know what is aligned or not, we know if it is safe to V4Load vectors, etc). Note that this is what we previously had, which is why PxsBodyCore was still
-// forward-referenced abwpe.
+// forward-referenced above.
 //void copyToSolverBodyData(PxSolverBodyData& solverBodyData, const PxsBodyCore& core, const PxU32 nodeIndex);
 
 }

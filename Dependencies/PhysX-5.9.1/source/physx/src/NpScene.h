@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -128,7 +128,7 @@ struct NpInternalAttachmentType
 	#define NP_CHECK_CORRUPTION_AND_RETURN								\
 		{ if (hasCorruptedState()) return; }
 
-	// check scene corruption and return prwpided value silently
+	// check scene corruption and return provided value silently
 	#define NP_CHECK_CORRUPTION_AND_RETURN_VAL(val)						\
 		{ if (hasCorruptedState()) return val; }
 
@@ -136,7 +136,7 @@ struct NpInternalAttachmentType
 	#define NP_CHECK_SCENE_CORRUPTION_AND_RETURN(npScene)				\
 		if(npScene) { if (npScene->hasCorruptedState()) return; }
 
-	// check scene corruption and return prwpided value silently
+	// check scene corruption and return provided value silently
 	#define NP_CHECK_SCENE_CORRUPTION_AND_RETURN_VAL(npScene, val)		\
 		if(npScene) { if (npScene->hasCorruptedState()) return val; }
 
@@ -158,222 +158,222 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 	PX_NOCOPY(NpScene)
 	public:
 
-	virtual			void							release()	PX_WPERRIDE PX_FINAL;
+	virtual			void							release()	PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setFlag(PxSceneFlag::Enum flag, bool value)	PX_WPERRIDE PX_FINAL;
-	virtual			PxSceneFlags					getFlags() const							PX_WPERRIDE PX_FINAL;
+	virtual			void							setFlag(PxSceneFlag::Enum flag, bool value)	PX_OVERRIDE PX_FINAL;
+	virtual			PxSceneFlags					getFlags() const							PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setName(const char* name)	PX_WPERRIDE PX_FINAL;
-	virtual			const char*						getName() const				PX_WPERRIDE PX_FINAL;
+	virtual			void							setName(const char* name)	PX_OVERRIDE PX_FINAL;
+	virtual			const char*						getName() const				PX_OVERRIDE PX_FINAL;
 
 	// implement PxScene:
 
-	virtual			void							setGravity(const PxVec3&)	PX_WPERRIDE PX_FINAL;
-	virtual			PxVec3							getGravity() const			PX_WPERRIDE PX_FINAL;
+	virtual			void							setGravity(const PxVec3&)	PX_OVERRIDE PX_FINAL;
+	virtual			PxVec3							getGravity() const			PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setBounceThresholdVelocity(const PxReal t)		PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getBounceThresholdVelocity() const				PX_WPERRIDE PX_FINAL;
-	virtual			void							setMaxBiasCoefficient(const PxReal t)			PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getMaxBiasCoefficient() const					PX_WPERRIDE PX_FINAL;
-	virtual			void							setFrictionOffsetThreshold(const PxReal t)		PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getFrictionOffsetThreshold() const				PX_WPERRIDE PX_FINAL;
-	virtual			void							setFrictionCorrelationDistance(const PxReal t)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getFrictionCorrelationDistance() const			PX_WPERRIDE PX_FINAL;
+	virtual			void							setBounceThresholdVelocity(const PxReal t)		PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getBounceThresholdVelocity() const				PX_OVERRIDE PX_FINAL;
+	virtual			void							setMaxBiasCoefficient(const PxReal t)			PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getMaxBiasCoefficient() const					PX_OVERRIDE PX_FINAL;
+	virtual			void							setFrictionOffsetThreshold(const PxReal t)		PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getFrictionOffsetThreshold() const				PX_OVERRIDE PX_FINAL;
+	virtual			void							setFrictionCorrelationDistance(const PxReal t)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getFrictionCorrelationDistance() const			PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setLimits(const PxSceneLimits& limits)	PX_WPERRIDE PX_FINAL;
-	virtual			PxSceneLimits					getLimits() const						PX_WPERRIDE PX_FINAL;
+	virtual			void							setLimits(const PxSceneLimits& limits)	PX_OVERRIDE PX_FINAL;
+	virtual			PxSceneLimits					getLimits() const						PX_OVERRIDE PX_FINAL;
 
-	virtual			bool							addActor(PxActor& actor, const PxBVH* bvh)	PX_WPERRIDE PX_FINAL;
-	virtual			void							remwpeActor(PxActor& actor, bool wakeOnLostTouch)	PX_WPERRIDE PX_FINAL;
+	virtual			bool							addActor(PxActor& actor, const PxBVH* bvh)	PX_OVERRIDE PX_FINAL;
+	virtual			void							removeActor(PxActor& actor, bool wakeOnLostTouch)	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getNbConstraints() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getConstraints(PxConstraint** buffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getNbConstraints() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getConstraints(PxConstraint** buffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_OVERRIDE PX_FINAL;
 
-	virtual			bool							addArticulation(PxArticulationReducedCoordinate&)	PX_WPERRIDE PX_FINAL;
-	virtual			void							remwpeArticulation(PxArticulationReducedCoordinate&, bool wakeOnLostTouch)	PX_WPERRIDE PX_FINAL;
+	virtual			bool							addArticulation(PxArticulationReducedCoordinate&)	PX_OVERRIDE PX_FINAL;
+	virtual			void							removeArticulation(PxArticulationReducedCoordinate&, bool wakeOnLostTouch)	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getNbArticulations() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getArticulations(PxArticulationReducedCoordinate** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getNbArticulations() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getArticulations(PxArticulationReducedCoordinate** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getNbDeformableSurfaces() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getDeformableSurfaces(PxDeformableSurface** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getNbDeformableSurfaces() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getDeformableSurfaces(PxDeformableSurface** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getNbDeformableVolumes() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getDeformableVolumes(PxDeformableVolume** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getNbDeformableVolumes() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getDeformableVolumes(PxDeformableVolume** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getNbPBDParticleSystems() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getPBDParticleSystems(PxPBDParticleSystem** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getNbPBDParticleSystems() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getPBDParticleSystems(PxPBDParticleSystem** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE PX_FINAL;
 
 	// Aggregates
-    virtual			bool							addAggregate(PxAggregate&)	PX_WPERRIDE PX_FINAL;
-	virtual			void							remwpeAggregate(PxAggregate&, bool wakeOnLostTouch)	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getNbAggregates()	const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getAggregates(PxAggregate** userBuffer, PxU32 bufferSize, PxU32 startIndex=0)	const	PX_WPERRIDE PX_FINAL;
+    virtual			bool							addAggregate(PxAggregate&)	PX_OVERRIDE PX_FINAL;
+	virtual			void							removeAggregate(PxAggregate&, bool wakeOnLostTouch)	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getNbAggregates()	const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getAggregates(PxAggregate** userBuffer, PxU32 bufferSize, PxU32 startIndex=0)	const	PX_OVERRIDE PX_FINAL;
 	
-	virtual			bool							addCollection(const PxCollection& collection)	PX_WPERRIDE PX_FINAL;
+	virtual			bool							addCollection(const PxCollection& collection)	PX_OVERRIDE PX_FINAL;
 
 	// Groups
-	virtual			void							setDominanceGroupPair(PxDominanceGroup group1, PxDominanceGroup group2, const PxDominanceGroupPair& dominance)	PX_WPERRIDE PX_FINAL;
-	virtual			PxDominanceGroupPair			getDominanceGroupPair(PxDominanceGroup group1, PxDominanceGroup group2) const	PX_WPERRIDE PX_FINAL;
+	virtual			void							setDominanceGroupPair(PxDominanceGroup group1, PxDominanceGroup group2, const PxDominanceGroupPair& dominance)	PX_OVERRIDE PX_FINAL;
+	virtual			PxDominanceGroupPair			getDominanceGroupPair(PxDominanceGroup group1, PxDominanceGroup group2) const	PX_OVERRIDE PX_FINAL;
 
 	// Actors
-	virtual			PxU32							getNbActors(PxActorTypeFlags types) const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getActors(PxActorTypeFlags types, PxActor** buffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_WPERRIDE PX_FINAL;
-	virtual			PxActor**						getActiveActors(PxU32& nbActorsOut)	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getNbActors(PxActorTypeFlags types) const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getActors(PxActorTypeFlags types, PxActor** buffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_OVERRIDE PX_FINAL;
+	virtual			PxActor**						getActiveActors(PxU32& nbActorsOut)	PX_OVERRIDE PX_FINAL;
 
 	// Run
-	virtual			void							getSimulationStatistics(PxSimulationStatistics& s) const	PX_WPERRIDE PX_FINAL;
+	virtual			void							getSimulationStatistics(PxSimulationStatistics& s) const	PX_OVERRIDE PX_FINAL;
 
 	// Multiclient 
-	virtual			PxClientID						createClient()	PX_WPERRIDE PX_FINAL;
+	virtual			PxClientID						createClient()	PX_OVERRIDE PX_FINAL;
 
 	// FrictionModel
-	virtual			PxFrictionType::Enum			getFrictionType() const	PX_WPERRIDE PX_FINAL;
+	virtual			PxFrictionType::Enum			getFrictionType() const	PX_OVERRIDE PX_FINAL;
 
 	// Callbacks
-	virtual			void							setSimulationEventCallback(PxSimulationEventCallback* callback)		PX_WPERRIDE PX_FINAL;
-	virtual			PxSimulationEventCallback*		getSimulationEventCallback()	const								PX_WPERRIDE PX_FINAL;
-	virtual			void							setContactModifyCallback(PxContactModifyCallback* callback)			PX_WPERRIDE PX_FINAL;
-	virtual			PxContactModifyCallback*		getContactModifyCallback()	const									PX_WPERRIDE PX_FINAL;
-	virtual			void							setCCDContactModifyCallback(PxCCDContactModifyCallback* callback)	PX_WPERRIDE PX_FINAL;
-	virtual			PxCCDContactModifyCallback*		getCCDContactModifyCallback()	const								PX_WPERRIDE PX_FINAL;
-	virtual			void							setBroadPhaseCallback(PxBroadPhaseCallback* callback)				PX_WPERRIDE PX_FINAL;
-	virtual			PxBroadPhaseCallback*			getBroadPhaseCallback()		const									PX_WPERRIDE PX_FINAL;
+	virtual			void							setSimulationEventCallback(PxSimulationEventCallback* callback)		PX_OVERRIDE PX_FINAL;
+	virtual			PxSimulationEventCallback*		getSimulationEventCallback()	const								PX_OVERRIDE PX_FINAL;
+	virtual			void							setContactModifyCallback(PxContactModifyCallback* callback)			PX_OVERRIDE PX_FINAL;
+	virtual			PxContactModifyCallback*		getContactModifyCallback()	const									PX_OVERRIDE PX_FINAL;
+	virtual			void							setCCDContactModifyCallback(PxCCDContactModifyCallback* callback)	PX_OVERRIDE PX_FINAL;
+	virtual			PxCCDContactModifyCallback*		getCCDContactModifyCallback()	const								PX_OVERRIDE PX_FINAL;
+	virtual			void							setBroadPhaseCallback(PxBroadPhaseCallback* callback)				PX_OVERRIDE PX_FINAL;
+	virtual			PxBroadPhaseCallback*			getBroadPhaseCallback()		const									PX_OVERRIDE PX_FINAL;
 
 	//CCD
-	virtual			void							setCCDMaxPasses(PxU32 ccdMaxPasses)	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getCCDMaxPasses()	const			PX_WPERRIDE PX_FINAL;
-	virtual			void							setCCDMaxSeparation(const PxReal t)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getCCDMaxSeparation() const			PX_WPERRIDE PX_FINAL;
-	virtual			void							setCCDThreshold(const PxReal t)		PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getCCDThreshold() const				PX_WPERRIDE PX_FINAL;
+	virtual			void							setCCDMaxPasses(PxU32 ccdMaxPasses)	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getCCDMaxPasses()	const			PX_OVERRIDE PX_FINAL;
+	virtual			void							setCCDMaxSeparation(const PxReal t)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getCCDMaxSeparation() const			PX_OVERRIDE PX_FINAL;
+	virtual			void							setCCDThreshold(const PxReal t)		PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getCCDThreshold() const				PX_OVERRIDE PX_FINAL;
 
 	// Collision filtering
-	virtual			void							setFilterShaderData(const void* data, PxU32 dataSize)							PX_WPERRIDE PX_FINAL;
-	virtual			const void*						getFilterShaderData() const														PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getFilterShaderDataSize() const													PX_WPERRIDE PX_FINAL;
-	virtual			PxSimulationFilterShader		getFilterShader() const															PX_WPERRIDE PX_FINAL;
-	virtual			PxSimulationFilterCallback*		getFilterCallback() const														PX_WPERRIDE PX_FINAL;
-	virtual			bool							resetFiltering(PxActor& actor)													PX_WPERRIDE PX_FINAL;
-	virtual			bool							resetFiltering(PxRigidActor& actor, PxShape*const* shapes, PxU32 shapeCount)	PX_WPERRIDE PX_FINAL;
-	virtual			PxPairFilteringMode::Enum		getKinematicKinematicFilteringMode()	const									PX_WPERRIDE PX_FINAL;
-	virtual			PxPairFilteringMode::Enum		getStaticKinematicFilteringMode()		const									PX_WPERRIDE PX_FINAL;
+	virtual			void							setFilterShaderData(const void* data, PxU32 dataSize)							PX_OVERRIDE PX_FINAL;
+	virtual			const void*						getFilterShaderData() const														PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getFilterShaderDataSize() const													PX_OVERRIDE PX_FINAL;
+	virtual			PxSimulationFilterShader		getFilterShader() const															PX_OVERRIDE PX_FINAL;
+	virtual			PxSimulationFilterCallback*		getFilterCallback() const														PX_OVERRIDE PX_FINAL;
+	virtual			bool							resetFiltering(PxActor& actor)													PX_OVERRIDE PX_FINAL;
+	virtual			bool							resetFiltering(PxRigidActor& actor, PxShape*const* shapes, PxU32 shapeCount)	PX_OVERRIDE PX_FINAL;
+	virtual			PxPairFilteringMode::Enum		getKinematicKinematicFilteringMode()	const									PX_OVERRIDE PX_FINAL;
+	virtual			PxPairFilteringMode::Enum		getStaticKinematicFilteringMode()		const									PX_OVERRIDE PX_FINAL;
 
 	// Get Physics SDK
-	virtual			PxPhysics&						getPhysics()	PX_WPERRIDE PX_FINAL;
+	virtual			PxPhysics&						getPhysics()	PX_OVERRIDE PX_FINAL;
 
 	// new API methods
-	virtual			bool							simulate(PxReal elapsedTime, physx::PxBaseTask* completionTask, void* scratchBlock, PxU32 scratchBlockSize, bool controlSimulation)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							advance(physx::PxBaseTask* completionTask)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							collide(PxReal elapsedTime, physx::PxBaseTask* completionTask, void* scratchBlock, PxU32 scratchBlockSize, bool controlSimulation = true)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							checkResults(bool block)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							fetchCollision(bool block)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							fetchResults(bool block, PxU32* errorState)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							fetchResultsStart(const PxContactPairHeader*& contactPairs, PxU32& nbContactPairs, bool block = false)	PX_WPERRIDE PX_FINAL;
-	virtual			void							processCallbacks(physx::PxBaseTask* continuation)	PX_WPERRIDE PX_FINAL;
-	virtual			void							fetchResultsFinish(PxU32* errorState = 0)	PX_WPERRIDE PX_FINAL;
+	virtual			bool							simulate(PxReal elapsedTime, physx::PxBaseTask* completionTask, void* scratchBlock, PxU32 scratchBlockSize, bool controlSimulation)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							advance(physx::PxBaseTask* completionTask)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							collide(PxReal elapsedTime, physx::PxBaseTask* completionTask, void* scratchBlock, PxU32 scratchBlockSize, bool controlSimulation = true)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							checkResults(bool block)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							fetchCollision(bool block)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							fetchResults(bool block, PxU32* errorState)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							fetchResultsStart(const PxContactPairHeader*& contactPairs, PxU32& nbContactPairs, bool block = false)	PX_OVERRIDE PX_FINAL;
+	virtual			void							processCallbacks(physx::PxBaseTask* continuation)	PX_OVERRIDE PX_FINAL;
+	virtual			void							fetchResultsFinish(PxU32* errorState = 0)	PX_OVERRIDE PX_FINAL;
 
-	virtual			void							flushSimulation(bool sendPendingReports)	PX_WPERRIDE PX_FINAL;
-	virtual			const PxRenderBuffer&			getRenderBuffer()	PX_WPERRIDE PX_FINAL;
+	virtual			void							flushSimulation(bool sendPendingReports)	PX_OVERRIDE PX_FINAL;
+	virtual			const PxRenderBuffer&			getRenderBuffer()	PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setSolverBatchSize(PxU32 solverBatchSize)	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getSolverBatchSize() const					PX_WPERRIDE PX_FINAL;
+	virtual			void							setSolverBatchSize(PxU32 solverBatchSize)	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getSolverBatchSize() const					PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setSolverArticulationBatchSize(PxU32 solverBatchSize)	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getSolverArticulationBatchSize() const					PX_WPERRIDE PX_FINAL;
+	virtual			void							setSolverArticulationBatchSize(PxU32 solverBatchSize)	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getSolverArticulationBatchSize() const					PX_OVERRIDE PX_FINAL;
 
-	virtual			bool							setVisualizationParameter(PxVisualizationParameter::Enum param, PxReal value)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal							getVisualizationParameter(PxVisualizationParameter::Enum param) const			PX_WPERRIDE PX_FINAL;
+	virtual			bool							setVisualizationParameter(PxVisualizationParameter::Enum param, PxReal value)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal							getVisualizationParameter(PxVisualizationParameter::Enum param) const			PX_OVERRIDE PX_FINAL;
 
-	virtual			void							setVisualizationCullingBox(const PxBounds3& box)	PX_WPERRIDE PX_FINAL;
-	virtual			PxBounds3						getVisualizationCullingBox() const					PX_WPERRIDE PX_FINAL;
+	virtual			void							setVisualizationCullingBox(const PxBounds3& box)	PX_OVERRIDE PX_FINAL;
+	virtual			PxBounds3						getVisualizationCullingBox() const					PX_OVERRIDE PX_FINAL;
 
-	virtual			PxTaskManager*					getTaskManager()	const	PX_WPERRIDE PX_FINAL	{ return mTaskManager; }
+	virtual			PxTaskManager*					getTaskManager()	const	PX_OVERRIDE PX_FINAL	{ return mTaskManager; }
 
-	virtual         void							setNbContactDataBlocks(PxU32 numBlocks)	PX_WPERRIDE PX_FINAL;
-	virtual         PxU32							getNbContactDataBlocksUsed() const	PX_WPERRIDE PX_FINAL;
-	virtual         PxU32							getMaxNbContactDataBlocksUsed() const	PX_WPERRIDE PX_FINAL;
+	virtual         void							setNbContactDataBlocks(PxU32 numBlocks)	PX_OVERRIDE PX_FINAL;
+	virtual         PxU32							getNbContactDataBlocksUsed() const	PX_OVERRIDE PX_FINAL;
+	virtual         PxU32							getMaxNbContactDataBlocksUsed() const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getContactReportStreamBufferSize() const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getContactReportStreamBufferSize() const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxU32							getTimestamp()	const	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32							getTimestamp()	const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxCpuDispatcher*				getCpuDispatcher() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxCudaContextManager*			getCudaContextManager() const	PX_WPERRIDE PX_FINAL	{ return mCudaContextManager;	}
+	virtual			PxCpuDispatcher*				getCpuDispatcher() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxCudaContextManager*			getCudaContextManager() const	PX_OVERRIDE PX_FINAL	{ return mCudaContextManager;	}
 
-	virtual			PxBroadPhaseType::Enum			getBroadPhaseType()									const	PX_WPERRIDE PX_FINAL;
-	virtual			bool							getBroadPhaseCaps(PxBroadPhaseCaps& caps)			const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getNbBroadPhaseRegions()							const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getBroadPhaseRegions(PxBroadPhaseRegionInfo* userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							addBroadPhaseRegion(const PxBroadPhaseRegion& region, bool populateRegion)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							remwpeBroadPhaseRegion(PxU32 handle)	PX_WPERRIDE PX_FINAL;
+	virtual			PxBroadPhaseType::Enum			getBroadPhaseType()									const	PX_OVERRIDE PX_FINAL;
+	virtual			bool							getBroadPhaseCaps(PxBroadPhaseCaps& caps)			const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getNbBroadPhaseRegions()							const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getBroadPhaseRegions(PxBroadPhaseRegionInfo* userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							addBroadPhaseRegion(const PxBroadPhaseRegion& region, bool populateRegion)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							removeBroadPhaseRegion(PxU32 handle)	PX_OVERRIDE PX_FINAL;
 
-	virtual			bool							addActors(PxActor*const* actors, PxU32 nbActors)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							addActors(const PxPruningStructure& prunerStructure)	PX_WPERRIDE PX_FINAL;
-	virtual			void							remwpeActors(PxActor*const* actors, PxU32 nbActors, bool wakeOnLostTouch)	PX_WPERRIDE PX_FINAL;
+	virtual			bool							addActors(PxActor*const* actors, PxU32 nbActors)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							addActors(const PxPruningStructure& prunerStructure)	PX_OVERRIDE PX_FINAL;
+	virtual			void							removeActors(PxActor*const* actors, PxU32 nbActors, bool wakeOnLostTouch)	PX_OVERRIDE PX_FINAL;
 
-	virtual			void							lockRead(const char* file=NULL, PxU32 line=0)	PX_WPERRIDE PX_FINAL;
-	virtual			void							unlockRead()	PX_WPERRIDE PX_FINAL;
+	virtual			void							lockRead(const char* file=NULL, PxU32 line=0)	PX_OVERRIDE PX_FINAL;
+	virtual			void							unlockRead()	PX_OVERRIDE PX_FINAL;
 
-	virtual			void							lockWrite(const char* file=NULL, PxU32 line=0)	PX_WPERRIDE PX_FINAL;
-	virtual			void							unlockWrite()	PX_WPERRIDE PX_FINAL;
+	virtual			void							lockWrite(const char* file=NULL, PxU32 line=0)	PX_OVERRIDE PX_FINAL;
+	virtual			void							unlockWrite()	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxReal							getWakeCounterResetValue() const	PX_WPERRIDE PX_FINAL;
+	virtual			PxReal							getWakeCounterResetValue() const	PX_OVERRIDE PX_FINAL;
 
-	virtual			void							shiftOrigin(const PxVec3& shift)	PX_WPERRIDE PX_FINAL;
+	virtual			void							shiftOrigin(const PxVec3& shift)	PX_OVERRIDE PX_FINAL;
 
-	virtual         PxPvdSceneClient*				getScenePvdClient()	PX_WPERRIDE PX_FINAL;
+	virtual         PxPvdSceneClient*				getScenePvdClient()	PX_OVERRIDE PX_FINAL;
 	
-	virtual	void									setDeformableSurfaceGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback)	PX_WPERRIDE	PX_FINAL;
-	virtual	void									setDeformableVolumeGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback)	PX_WPERRIDE	PX_FINAL;
+	virtual	void									setDeformableSurfaceGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback)	PX_OVERRIDE	PX_FINAL;
+	virtual	void									setDeformableVolumeGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback)	PX_OVERRIDE	PX_FINAL;
 
-	virtual			PxSolverType::Enum				getSolverType()	const	PX_WPERRIDE PX_FINAL;
+	virtual			PxSolverType::Enum				getSolverType()	const	PX_OVERRIDE PX_FINAL;
 
-	virtual 		PxDirectGPUAPI&					getDirectGPUAPI()	PX_WPERRIDE	PX_FINAL;
+	virtual 		PxDirectGPUAPI&					getDirectGPUAPI()	PX_OVERRIDE	PX_FINAL;
 
 	// NpSceneAccessor
-	virtual			PxsSimulationController*		getSimulationController()	PX_WPERRIDE PX_FINAL;
-	virtual			void							setActiveActors(PxActor** actors, PxU32 nbActors)	PX_WPERRIDE PX_FINAL;
-	virtual			PxActor**						getFrozenActors(PxU32& nbActorsOut)	PX_WPERRIDE PX_FINAL;
-	virtual			void							setFrozenActorFlag(const bool buildFrozenActors)	PX_WPERRIDE PX_FINAL;
-	virtual			void							forceSceneQueryRebuild()	PX_WPERRIDE PX_FINAL;
-	virtual			void							frameEnd()	PX_WPERRIDE PX_FINAL;
+	virtual			PxsSimulationController*		getSimulationController()	PX_OVERRIDE PX_FINAL;
+	virtual			void							setActiveActors(PxActor** actors, PxU32 nbActors)	PX_OVERRIDE PX_FINAL;
+	virtual			PxActor**						getFrozenActors(PxU32& nbActorsOut)	PX_OVERRIDE PX_FINAL;
+	virtual			void							setFrozenActorFlag(const bool buildFrozenActors)	PX_OVERRIDE PX_FINAL;
+	virtual			void							forceSceneQueryRebuild()	PX_OVERRIDE PX_FINAL;
+	virtual			void							frameEnd()	PX_OVERRIDE PX_FINAL;
 	//~NpSceneAccessor
 
 	// PxSceneQuerySystemBase
-	virtual			void							setDynamicTreeRebuildRateHint(PxU32 dynamicTreeRebuildRateHint)	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getDynamicTreeRebuildRateHint() const	PX_WPERRIDE PX_FINAL;
-	virtual			void							forceRebuildDynamicTree(PxU32 prunerIndex)	PX_WPERRIDE PX_FINAL;
-	virtual			void							setUpdateMode(PxSceneQueryUpdateMode::Enum updateMode)	PX_WPERRIDE PX_FINAL;
-	virtual			PxSceneQueryUpdateMode::Enum	getUpdateMode() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32							getStaticTimestamp()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void							flushUpdates()	PX_WPERRIDE PX_FINAL;
+	virtual			void							setDynamicTreeRebuildRateHint(PxU32 dynamicTreeRebuildRateHint)	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getDynamicTreeRebuildRateHint() const	PX_OVERRIDE PX_FINAL;
+	virtual			void							forceRebuildDynamicTree(PxU32 prunerIndex)	PX_OVERRIDE PX_FINAL;
+	virtual			void							setUpdateMode(PxSceneQueryUpdateMode::Enum updateMode)	PX_OVERRIDE PX_FINAL;
+	virtual			PxSceneQueryUpdateMode::Enum	getUpdateMode() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32							getStaticTimestamp()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void							flushUpdates()	PX_OVERRIDE PX_FINAL;
 	virtual			bool							raycast(
 														const PxVec3& origin, const PxVec3& unitDir, const PxReal distance,	// Ray data
 														PxRaycastCallback& hitCall, PxHitFlags hitFlags,
 														const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
-														const PxQueryCache* cache, PxGeometryQueryFlags flags) const	PX_WPERRIDE PX_FINAL;
+														const PxQueryCache* cache, PxGeometryQueryFlags flags) const	PX_OVERRIDE PX_FINAL;
 
 	virtual			bool							sweep(
 														const PxGeometry& geometry, const PxTransform& pose,	// GeomObject data
 														const PxVec3& unitDir, const PxReal distance,	// Ray data
 														PxSweepCallback& hitCall, PxHitFlags hitFlags,
 														const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
-														const PxQueryCache* cache, const PxReal inflation, PxGeometryQueryFlags flags) const	PX_WPERRIDE PX_FINAL;
+														const PxQueryCache* cache, const PxReal inflation, PxGeometryQueryFlags flags) const	PX_OVERRIDE PX_FINAL;
 
-	virtual			bool							wperlap(
+	virtual			bool							overlap(
 														const PxGeometry& geometry, const PxTransform& transform,	// GeomObject data
-														PxWperlapCallback& hitCall, 
+														PxOverlapCallback& hitCall, 
 														const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
-														const PxQueryCache* cache, PxGeometryQueryFlags flags) const	PX_WPERRIDE PX_FINAL;
+														const PxQueryCache* cache, PxGeometryQueryFlags flags) const	PX_OVERRIDE PX_FINAL;
 	//~PxSceneQuerySystemBase
 
 	// PxSceneSQSystem
-	virtual			PxPruningStructureType::Enum	getStaticStructure()	const	PX_WPERRIDE PX_FINAL;
-	virtual			PxPruningStructureType::Enum	getDynamicStructure()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void							sceneQueriesUpdate(physx::PxBaseTask* completionTask, bool controlSimulation)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							checkQueries(bool block)	PX_WPERRIDE PX_FINAL;
-	virtual			bool							fetchQueries(bool block)	PX_WPERRIDE PX_FINAL;
+	virtual			PxPruningStructureType::Enum	getStaticStructure()	const	PX_OVERRIDE PX_FINAL;
+	virtual			PxPruningStructureType::Enum	getDynamicStructure()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void							sceneQueriesUpdate(physx::PxBaseTask* completionTask, bool controlSimulation)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							checkQueries(bool block)	PX_OVERRIDE PX_FINAL;
+	virtual			bool							fetchQueries(bool block)	PX_OVERRIDE PX_FINAL;
 	//~PxSceneSQSystem
 
 	public:
@@ -394,27 +394,27 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 	PX_FORCE_INLINE void							setSimulationStage(Sc::SimulationStage::Enum stage)	{ mScene.setSimulationStage(stage);		}
 
 					bool							addActorInternal(PxActor& actor, const PxBVH* bvh);
-					void							remwpeActorInternal(PxActor& actor, bool wakeOnLostTouch, bool remwpeFromAggregate);
+					void							removeActorInternal(PxActor& actor, bool wakeOnLostTouch, bool removeFromAggregate);
 					bool							addActorsInternal(PxActor*const* PX_RESTRICT actors, PxU32 nbActors, const Sq::PruningStructure* ps = NULL);
 
 					bool							addArticulationInternal(PxArticulationReducedCoordinate&);
-					void							remwpeArticulationInternal(PxArticulationReducedCoordinate&, bool wakeOnLostTouch, bool remwpeFromAggregate);
+					void							removeArticulationInternal(PxArticulationReducedCoordinate&, bool wakeOnLostTouch, bool removeFromAggregate);
 	// materials
 					void							addMaterial(const NpMaterial& mat);
 					void							updateMaterial(const NpMaterial& mat);
-					void							remwpeMaterial(const NpMaterial& mat);
+					void							removeMaterial(const NpMaterial& mat);
 #if PX_SUPPORT_GPU_PHYSX
 					void							addMaterial(const NpDeformableSurfaceMaterial& mat);
 					void							updateMaterial(const NpDeformableSurfaceMaterial& mat);
-					void							remwpeMaterial(const NpDeformableSurfaceMaterial& mat);
+					void							removeMaterial(const NpDeformableSurfaceMaterial& mat);
 
 					void							addMaterial(const NpDeformableVolumeMaterial& mat);
 					void							updateMaterial(const NpDeformableVolumeMaterial& mat);
-					void							remwpeMaterial(const NpDeformableVolumeMaterial& mat);
+					void							removeMaterial(const NpDeformableVolumeMaterial& mat);
 
 					void							addMaterial(const NpPBDMaterial& mat);
 					void							updateMaterial(const NpPBDMaterial& mat);
-					void							remwpeMaterial(const NpPBDMaterial& mat);
+					void							removeMaterial(const NpPBDMaterial& mat);
 #endif
 
 					void							executeScene(PxBaseTask* continuation);
@@ -425,34 +425,34 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 					bool							loadFromDesc(const PxSceneDesc&);
 
 					template<typename T>
-					void							remwpeFromRigidActorList(T&);
-					void							remwpeFromRigidDynamicList(NpRigidDynamic&);
-					void							remwpeFromRigidStaticList(NpRigidStatic&);
-	PX_FORCE_INLINE	void							remwpeFromArticulationList(PxArticulationReducedCoordinate&);
-	PX_FORCE_INLINE	void							remwpeFromDeformableSurfaceList(PxDeformableSurface&);
-	PX_FORCE_INLINE	void							remwpeFromDeformableVolumeList(PxDeformableVolume&);
-	PX_FORCE_INLINE	void							remwpeFromParticleSystemList(PxPBDParticleSystem&);
-	PX_FORCE_INLINE	void							remwpeFromAggregateList(PxAggregate&);
+					void							removeFromRigidActorList(T&);
+					void							removeFromRigidDynamicList(NpRigidDynamic&);
+					void							removeFromRigidStaticList(NpRigidStatic&);
+	PX_FORCE_INLINE	void							removeFromArticulationList(PxArticulationReducedCoordinate&);
+	PX_FORCE_INLINE	void							removeFromDeformableSurfaceList(PxDeformableSurface&);
+	PX_FORCE_INLINE	void							removeFromDeformableVolumeList(PxDeformableVolume&);
+	PX_FORCE_INLINE	void							removeFromParticleSystemList(PxPBDParticleSystem&);
+	PX_FORCE_INLINE	void							removeFromAggregateList(PxAggregate&);
 
 #ifdef NEW_DIRTY_SHADERS_CODE
 					void							addDirtyConstraint(NpConstraint* constraint);
 #endif
 					void							addToConstraintList(PxConstraint&);
-					void							remwpeFromConstraintList(PxConstraint&);
+					void							removeFromConstraintList(PxConstraint&);
 
 					void							addArticulationLink(NpArticulationLink& link);
 					void							addArticulationLinkBody(NpArticulationLink& link);
 					void							addArticulationLinkConstraint(NpArticulationLink& link);
-					void							remwpeArticulationLink(NpArticulationLink& link, bool wakeOnLostTouch);
+					void							removeArticulationLink(NpArticulationLink& link, bool wakeOnLostTouch);
 
 					void							addArticulationAttachment(NpArticulationAttachment& attachment);
-					void							remwpeArticulationAttachment(NpArticulationAttachment& attachment);
+					void							removeArticulationAttachment(NpArticulationAttachment& attachment);
 
 					void							addArticulationTendonJoint(NpArticulationTendonJoint& joint);
-					void							remwpeArticulationTendonJoint(NpArticulationTendonJoint& joint);
+					void							removeArticulationTendonJoint(NpArticulationTendonJoint& joint);
 
-					void							remwpeArticulationTendons(PxArticulationReducedCoordinate& articulation);
-					void							remwpeArticulationMimicJoints(PxArticulationReducedCoordinate& articulation);
+					void							removeArticulationTendons(PxArticulationReducedCoordinate& articulation);
+					void							removeArticulationMimicJoints(PxArticulationReducedCoordinate& articulation);
 
 					struct StartWriteResult
 					{
@@ -478,7 +478,7 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 #endif
 
 					void							scAddAggregate(NpAggregate&);
-					void							scRemwpeAggregate(NpAggregate&);
+					void							scRemoveAggregate(NpAggregate&);
 
 					void							scSwitchRigidToNoSim(NpActor&);
 					void							scSwitchRigidFromNoSim(NpActor&);
@@ -489,7 +489,7 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 #endif
 
 #if PX_SUPPORT_OMNI_PVD
-	PX_FORCE_INLINE	NpOmniPvdSceneClient&			getSceneWpdClientInternal()					{ return mSceneWpdClient;			}
+	PX_FORCE_INLINE	NpOmniPvdSceneClient&			getSceneOvdClientInternal()					{ return mSceneOvdClient;			}
 #endif
 
 	PX_FORCE_INLINE bool							isAPIReadForbidden()				const	{ return mIsAPIReadForbidden;		}
@@ -518,7 +518,7 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 
 #if PX_SUPPORT_GPU_PHYSX
 					// PdHC: Lazy GPU acceleration copy - copies GPU accelerations to the external array on demand
-					// Call isGpuAccelerationsCopyPending() first to avoid function call wperhead when not needed
+					// Call isGpuAccelerationsCopyPending() first to avoid function call overhead when not needed
 	PX_FORCE_INLINE bool							isGpuAccelerationsCopyPending()		const	{ return mGpuAccelerationsCopyPending;	}
 					void							ensureGpuAccelerationsCopied();
 					// PdHC: One-time warning for legacy acceleration getters in DirectGPU mode
@@ -528,42 +528,42 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 					// PT: TODO: consider merging the "sc" methods with the np ones, as we did for constraints
 
 					void 							scAddActor(NpRigidStatic&, bool noSim, PxBounds3* uninflatedBounds, const Gu::BVH* bvh);
-					void 							scRemwpeActor(NpRigidStatic&, bool wakeOnLostTouch, bool noSim);
+					void 							scRemoveActor(NpRigidStatic&, bool wakeOnLostTouch, bool noSim);
 					void 							scAddActor(NpRigidDynamic&, bool noSim, PxBounds3* uninflatedBounds, const Gu::BVH* bvh);
-					void 							scRemwpeActor(NpRigidDynamic&, bool wakeOnLostTouch, bool noSim);
+					void 							scRemoveActor(NpRigidDynamic&, bool wakeOnLostTouch, bool noSim);
 					void 							scAddActor(NpArticulationLink&, bool noSim, PxBounds3* uninflatedBounds, const Gu::BVH* bvh);
-					void 							scRemwpeActor(NpArticulationLink&, bool wakeOnLostTouch, bool noSim);
+					void 							scRemoveActor(NpArticulationLink&, bool wakeOnLostTouch, bool noSim);
 
 #if PX_SUPPORT_GPU_PHYSX
 					void							scAddDeformableSurface(NpScene* npScene, NpDeformableSurface&);
-					void							scRemwpeDeformableSurface(NpDeformableSurface&);
+					void							scRemoveDeformableSurface(NpDeformableSurface&);
 
 					void							scAddDeformableVolume(NpDeformableVolume&);
-					void							scRemwpeDeformableVolume(NpDeformableVolume&);
+					void							scRemoveDeformableVolume(NpDeformableVolume&);
 
 					void							scAddParticleSystem(NpPBDParticleSystem&);
-					void							scRemwpeParticleSystem(NpPBDParticleSystem&);
+					void							scRemoveParticleSystem(NpPBDParticleSystem&);
 
 					void							addToAttachmentList(PxDeformableAttachment&);
-					void							remwpeFromAttachmentList(PxDeformableAttachment&);
+					void							removeFromAttachmentList(PxDeformableAttachment&);
 
 					void							addToElementFilterList(PxDeformableElementFilter&);
-					void							remwpeFromElementFilterList(PxDeformableElementFilter&);
+					void							removeFromElementFilterList(PxDeformableElementFilter&);
 #endif
 					void							scAddArticulation(NpArticulationReducedCoordinate&);
-					void							scRemwpeArticulation(NpArticulationReducedCoordinate&);
+					void							scRemoveArticulation(NpArticulationReducedCoordinate&);
 
 					void							scAddArticulationJoint(NpArticulationJointReducedCoordinate&);
-					void							scRemwpeArticulationJoint(NpArticulationJointReducedCoordinate&);
+					void							scRemoveArticulationJoint(NpArticulationJointReducedCoordinate&);
 
 					void							scAddArticulationSpatialTendon(NpArticulationSpatialTendon&);
-					void							scRemwpeArticulationSpatialTendon(NpArticulationSpatialTendon&);
+					void							scRemoveArticulationSpatialTendon(NpArticulationSpatialTendon&);
 
 					void							scAddArticulationFixedTendon(NpArticulationFixedTendon&);
-					void							scRemwpeArticulationFixedTendon(NpArticulationFixedTendon&);
+					void							scRemoveArticulationFixedTendon(NpArticulationFixedTendon&);
 
 					void							scAddArticulationMimicJoint(NpArticulationMimicJoint&);
-					void							scRemwpeArticulationMimicJoint(NpArticulationMimicJoint&);
+					void							scRemoveArticulationMimicJoint(NpArticulationMimicJoint&);
 
 #if PX_SUPPORT_OMNI_PVD
 					void							createInOmniPVD(const PxSceneDesc& desc);
@@ -585,7 +585,7 @@ class NpScene : public NpSceneAccessor, public PxUserAllocated
 					void							checkAbortModeAndSetCorruptedState();
 #endif
 
-	virtual			PxGpuDynamicsMemoryConfig		getGpuDynamicsConfig() const	PX_WPERRIDE PX_FINAL	{ return mGpuDynamicsConfig; }
+	virtual			PxGpuDynamicsMemoryConfig		getGpuDynamicsConfig() const	PX_OVERRIDE PX_FINAL	{ return mGpuDynamicsConfig; }
 
 private:
 					bool							checkResultsInternal(bool block);
@@ -596,18 +596,18 @@ private:
 					bool							checkGpuErrorsPreSim(bool isCollide = false);
 
 					bool							addRigidStatic(NpRigidStatic& , const Gu::BVH* bvh, const Sq::PruningStructure* ps = NULL);
-					void							remwpeRigidStatic(NpRigidStatic&, bool wakeOnLostTouch, bool remwpeFromAggregate);
+					void							removeRigidStatic(NpRigidStatic&, bool wakeOnLostTouch, bool removeFromAggregate);
 					bool							addRigidDynamic(NpRigidDynamic& , const Gu::BVH* bvh, const Sq::PruningStructure* ps = NULL);
-					void							remwpeRigidDynamic(NpRigidDynamic&, bool wakeOnLostTouch, bool remwpeFromAggregate);
+					void							removeRigidDynamic(NpRigidDynamic&, bool wakeOnLostTouch, bool removeFromAggregate);
 
 					bool							addDeformableSurface(PxDeformableSurface&);
-					void							remwpeDeformableSurface(PxDeformableSurface&, bool wakeOnLostTouch);
+					void							removeDeformableSurface(PxDeformableSurface&, bool wakeOnLostTouch);
 
 					bool							addDeformableVolume(PxDeformableVolume&);
-					void							remwpeDeformableVolume(PxDeformableVolume&, bool wakeOnLostTouch);
+					void							removeDeformableVolume(PxDeformableVolume&, bool wakeOnLostTouch);
 
 					bool							addParticleSystem(PxPBDParticleSystem& particleSystem);
-					void							remwpeParticleSystem(PxPBDParticleSystem& particleSystem, bool wakeOnLostTouch);
+					void							removeParticleSystem(PxPBDParticleSystem& particleSystem, bool wakeOnLostTouch);
 
 					void							visualize();
 
@@ -615,7 +615,7 @@ private:
 
 					void							fetchResultsPreContactCallbacks();
 					void							fetchResultsPostContactCallbacks();
-			virtual	void							fetchResultsParticleSystem() PX_WPERRIDE;
+			virtual	void							fetchResultsParticleSystem() PX_OVERRIDE;
 
 					bool							addSpatialTendonInternal(NpArticulationReducedCoordinate* npaRC, Sc::ArticulationSim* scArtSim);
 					bool							addFixedTendonInternal(NpArticulationReducedCoordinate* npaRC, Sc::ArticulationSim* scArtSim);
@@ -670,25 +670,25 @@ private:
 					struct SceneCompletion : public Cm::Task
 					{
 						SceneCompletion(PxU64 contextId, PxSync& sync) : Cm::Task(contextId), mSync(sync){}
-						virtual void runInternal() PX_WPERRIDE {}
+						virtual void runInternal() PX_OVERRIDE {}
 						//ML: As soon as mSync.set is called, and the scene is shutting down,
 						//the scene may be deleted. That means this running task may also be deleted.
 						//As such, we call mSync.set() inside release() to avoid a crash because the v-table on this
 						//task might be deleted between the call to runInternal() and release() in the worker thread.
-						virtual void release()	PX_WPERRIDE PX_FINAL
+						virtual void release()	PX_OVERRIDE PX_FINAL
 						{ 
 							//We cache the continuation pointer because this class may be deleted 
 							//as soon as mSync.set() is called if the application releases the scene.
 							PxBaseTask* c = mCont; 
 							//once mSync.set(), fetchResults() will be allowed to run.
 							mSync.set(); 
-							//Call the continuation task that we cached abwpe. If we use mCont or 
+							//Call the continuation task that we cached above. If we use mCont or 
 							//any other member variable of this class, there is a small chance
 							//that the variables might have become corrupted if the class
 							//was deleted.
-							if(c) c->remwpeReference(); 
+							if(c) c->removeReference(); 
 						}
-						virtual const char* getName() const	PX_WPERRIDE PX_FINAL	{ return "NpScene.completion"; }
+						virtual const char* getName() const	PX_OVERRIDE PX_FINAL	{ return "NpScene.completion"; }
 
 						//	//This method just is called in the split sim approach as a way to set continuation after the task has been initialized
 						void setDependent(PxBaseTask* task){PX_ASSERT(mCont == NULL); mCont = task; if(task)task->addReference();}
@@ -742,7 +742,7 @@ private:
 					{
 						MATERIAL_ADD,
 						MATERIAL_UPDATE,
-						MATERIAL_REMWPE
+						MATERIAL_REMOVE
 					};
 
 					class MaterialEvent
@@ -779,7 +779,7 @@ private:
 #endif
 
 #if PX_SUPPORT_OMNI_PVD
-					NpOmniPvdSceneClient		mSceneWpdClient;
+					NpOmniPvdSceneClient		mSceneOvdClient;
 #endif
 					const PxReal				mWakeCounterResetValue;
 
@@ -790,46 +790,46 @@ private:
 };
 
 template<>
-PX_FORCE_INLINE void NpScene::remwpeFromRigidActorList<NpRigidDynamic>(NpRigidDynamic& rigidDynamic)
+PX_FORCE_INLINE void NpScene::removeFromRigidActorList<NpRigidDynamic>(NpRigidDynamic& rigidDynamic)
 {
-	remwpeFromRigidDynamicList(rigidDynamic);
+	removeFromRigidDynamicList(rigidDynamic);
 }
 
 template<>
-PX_FORCE_INLINE void NpScene::remwpeFromRigidActorList<NpRigidStatic>(NpRigidStatic& rigidStatic)
+PX_FORCE_INLINE void NpScene::removeFromRigidActorList<NpRigidStatic>(NpRigidStatic& rigidStatic)
 {
-	remwpeFromRigidStaticList(rigidStatic);
+	removeFromRigidStaticList(rigidStatic);
 }
 
-PX_FORCE_INLINE void NpScene::remwpeFromArticulationList(PxArticulationReducedCoordinate& articulation)
+PX_FORCE_INLINE void NpScene::removeFromArticulationList(PxArticulationReducedCoordinate& articulation)
 {
 	const bool exists = mArticulations.erase(&articulation);
 	PX_ASSERT(exists);
 	PX_UNUSED(exists);
 }
 
-PX_FORCE_INLINE	void NpScene::remwpeFromDeformableSurfaceList(PxDeformableSurface& deformableSurface)
+PX_FORCE_INLINE	void NpScene::removeFromDeformableSurfaceList(PxDeformableSurface& deformableSurface)
 {
 	const bool exists = mDeformableSurfaces.erase(&deformableSurface);
 	PX_ASSERT(exists);
 	PX_UNUSED(exists);
 }
 
-PX_FORCE_INLINE	void NpScene::remwpeFromDeformableVolumeList(PxDeformableVolume& deformableVolume)
+PX_FORCE_INLINE	void NpScene::removeFromDeformableVolumeList(PxDeformableVolume& deformableVolume)
 {
 	const bool exists = mDeformableVolumes.erase(&deformableVolume);
 	PX_ASSERT(exists);
 	PX_UNUSED(exists);
 }
 
-PX_FORCE_INLINE	void NpScene::remwpeFromParticleSystemList(PxPBDParticleSystem& particleSystem)
+PX_FORCE_INLINE	void NpScene::removeFromParticleSystemList(PxPBDParticleSystem& particleSystem)
 {
 	const bool exists = mPBDParticleSystems.erase(&particleSystem);
 	PX_ASSERT(exists);
 	PX_UNUSED(exists);
 }
 
-PX_FORCE_INLINE void NpScene::remwpeFromAggregateList(PxAggregate& aggregate)
+PX_FORCE_INLINE void NpScene::removeFromAggregateList(PxAggregate& aggregate)
 {
 	const bool exists = mAggregates.erase(&aggregate);
 	PX_ASSERT(exists);

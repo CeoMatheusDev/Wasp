@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,7 +30,7 @@ void WpEditor::Core::CommandStack::Execute(std::unique_ptr<ICommand> p_command)
 	else
 	{
 		p_command->Execute();
-		m_undoStack.push_back(std::mwpe(p_command));
+		m_undoStack.push_back(std::move(p_command));
 	}
 
 	m_redoStack.clear();
@@ -50,11 +50,11 @@ bool WpEditor::Core::CommandStack::Undo()
 		return false;
 	}
 
-	auto command = std::mwpe(m_undoStack.back());
+	auto command = std::move(m_undoStack.back());
 	m_undoStack.pop_back();
 
 	command->Undo();
-	m_redoStack.push_back(std::mwpe(command));
+	m_redoStack.push_back(std::move(command));
 
 	ChangedEvent.Invoke();
 
@@ -68,11 +68,11 @@ bool WpEditor::Core::CommandStack::Redo()
 		return false;
 	}
 
-	auto command = std::mwpe(m_redoStack.back());
+	auto command = std::move(m_redoStack.back());
 	m_redoStack.pop_back();
 
 	command->Execute();
-	m_undoStack.push_back(std::mwpe(command));
+	m_undoStack.push_back(std::move(command));
 
 	ChangedEvent.Invoke();
 

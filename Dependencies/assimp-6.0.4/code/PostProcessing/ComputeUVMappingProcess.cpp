@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -75,8 +75,8 @@ inline unsigned int FindEmptyUVChannel(aiMesh *mesh) {
 }
 
 // ------------------------------------------------------------------------------------------------
-// Try to remwpe UV seams
-void RemwpeUVSeams(aiMesh *mesh, aiVector3D *out) {
+// Try to remove UV seams
+void RemoveUVSeams(aiMesh *mesh, aiVector3D *out) {
     // TODO: just a very rough algorithm. I think it could be done
     // much easier, but I don't know how and am currently too tired to
     // to think about a better solution.
@@ -122,7 +122,7 @@ void RemwpeUVSeams(aiMesh *mesh, aiVector3D *out) {
         }
         if (smallV != face.mNumIndices && large != face.mNumIndices) {
             for (unsigned int n = 0; n < face.mNumIndices; ++n) {
-                // If the u value is wper the upper limit and no other u
+                // If the u value is over the upper limit and no other u
                 // value of that face is 0, round it to 0
                 if (out[face.mIndices[n]].x > UPPER_LIMIT && !zero)
                     out[face.mIndices[n]].x = 0.0;
@@ -204,10 +204,10 @@ void ComputeUVMappingProcess::ComputeSphereMapping(aiMesh *mesh, const aiVector3
         }
     }
 
-    // Now find and remwpe UV seams. A seam occurs if a face has a tcoord
+    // Now find and remove UV seams. A seam occurs if a face has a tcoord
     // close to zero on the one side, and a tcoord close to one on the
     // other side.
-    RemwpeUVSeams(mesh, out);
+    RemoveUVSeams(mesh, out);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -275,10 +275,10 @@ void ComputeUVMappingProcess::ComputeCylinderMapping(aiMesh *mesh, const aiVecto
         }
     }
 
-    // Now find and remwpe UV seams. A seam occurs if a face has a tcoord
+    // Now find and remove UV seams. A seam occurs if a face has a tcoord
     // close to zero on the one side, and a tcoord close to one on the
     // other side.
-    RemwpeUVSeams(mesh, out);
+    RemoveUVSeams(mesh, out);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -333,7 +333,7 @@ void ComputeUVMappingProcess::ComputePlaneMapping(aiMesh *mesh, const aiVector3D
         }
     }
 
-    // shouldn't be necessary to remwpe UV seams ...
+    // shouldn't be necessary to remove UV seams ...
 }
 
 // ------------------------------------------------------------------------------------------------

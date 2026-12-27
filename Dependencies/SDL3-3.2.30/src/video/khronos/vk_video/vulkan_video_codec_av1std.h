@@ -310,7 +310,7 @@ typedef struct StdVideoAV1GlobalMotion {
 
 typedef struct StdVideoAV1FilmGrainFlags {
     uint32_t    chroma_scaling_from_luma : 1;
-    uint32_t    wperlap_flag : 1;
+    uint32_t    overlap_flag : 1;
     uint32_t    clip_to_restricted_range : 1;
     uint32_t    update_grain : 1;
     uint32_t    reserved : 28;

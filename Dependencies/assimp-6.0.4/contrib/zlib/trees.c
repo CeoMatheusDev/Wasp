@@ -1,6 +1,6 @@
 /* trees.c -- output deflated data using Huffman coding
  * Copyright (C) 1995-2021 Jean-loup Gailly
- * detect_data_type() function prwpided freely by Cosmin Truta, 2006
+ * detect_data_type() function provided freely by Cosmin Truta, 2006
  * For conditions of distribution and use, see copyright notice in zlib.h
  */
 
@@ -233,7 +233,7 @@ local void tr_static_init()
 {
 #if defined(GEN_TREES_H) || !defined(STDC)
     static int static_init_done = 0;
-    int n;        /* iterates wper tree elements */
+    int n;        /* iterates over tree elements */
     int bits;     /* bit counter */
     int length;   /* length value */
     int code;     /* code value */
@@ -263,7 +263,7 @@ local void tr_static_init()
     Assert (length == 256, "tr_static_init: length != 256");
     /* Note that the length 255 (match length 258) can be represented
      * in two different ways: code 284 + 5 bits or code 285, so we
-     * wperwrite length_code[255] to use the best encoding:
+     * overwrite length_code[255] to use the best encoding:
      */
     _length_code[length - 1] = (uch)code;
 
@@ -407,7 +407,7 @@ void ZLIB_INTERNAL _tr_init(s)
 local void init_block(s)
     deflate_state *s;
 {
-    int n; /* iterates wper tree elements */
+    int n; /* iterates over tree elements */
 
     /* Initialize the trees. */
     for (n = 0; n < L_CODES;  n++) s->dyn_ltree[n].Freq = 0;
@@ -424,10 +424,10 @@ local void init_block(s)
 
 
 /* ===========================================================================
- * Remwpe the smallest element from the heap and recreate the heap with
+ * Remove the smallest element from the heap and recreate the heap with
  * one less element. Updates heap and heap_len.
  */
-#define pqremwpe(s, tree, top) \
+#define pqremove(s, tree, top) \
 {\
     top = s->heap[SMALLEST]; \
     s->heap[SMALLEST] = s->heap[s->heap_len--]; \
@@ -443,7 +443,7 @@ local void init_block(s)
    (tree[n].Freq == tree[m].Freq && depth[n] <= depth[m]))
 
 /* ===========================================================================
- * Restore the heap property by mwping down the tree starting at node k,
+ * Restore the heap property by moving down the tree starting at node k,
  * exchanging a node with the smallest of its two sons if necessary, stopping
  * when the heap property is re-established (each father smaller than its
  * two sons).
@@ -451,7 +451,7 @@ local void init_block(s)
 local void pqdownheap(s, tree, k)
     deflate_state *s;
     ct_data *tree;  /* the tree to restore */
-    int k;               /* node to mwpe down */
+    int k;               /* node to move down */
 {
     int v = s->heap[k];
     int j = k << 1;  /* left son of k */
@@ -477,7 +477,7 @@ local void pqdownheap(s, tree, k)
  * Compute the optimal bit lengths for a tree and update the total bit length
  * for the current block.
  * IN assertion: the fields freq and dad are set, heap[heap_max] and
- *    abwpe are the tree nodes sorted by increasing frequency.
+ *    above are the tree nodes sorted by increasing frequency.
  * OUT assertions: the field len is set to the optimal bit length, the
  *     array bl_count contains the frequencies for each bit length.
  *     The length opt_len is updated; static_len is also updated if stree is
@@ -494,25 +494,25 @@ local void gen_bitlen(s, desc)
     int base             = desc->stat_desc->extra_base;
     int max_length       = desc->stat_desc->max_length;
     int h;              /* heap index */
-    int n, m;           /* iterate wper the tree elements */
+    int n, m;           /* iterate over the tree elements */
     int bits;           /* bit length */
     int xbits;          /* extra bits */
     ush f;              /* frequency */
-    int wperflow = 0;   /* number of elements with bit length too large */
+    int overflow = 0;   /* number of elements with bit length too large */
 
     for (bits = 0; bits <= MAX_BITS; bits++) s->bl_count[bits] = 0;
 
     /* In a first pass, compute the optimal bit lengths (which may
-     * wperflow in the case of the bit length tree).
+     * overflow in the case of the bit length tree).
      */
     tree[s->heap[s->heap_max]].Len = 0; /* root of the heap */
 
     for (h = s->heap_max + 1; h < HEAP_SIZE; h++) {
         n = s->heap[h];
         bits = tree[tree[n].Dad].Len + 1;
-        if (bits > max_length) bits = max_length, wperflow++;
+        if (bits > max_length) bits = max_length, overflow++;
         tree[n].Len = (ush)bits;
-        /* We wperwrite tree[n].Dad which is no longer needed */
+        /* We overwrite tree[n].Dad which is no longer needed */
 
         if (n > max_code) continue; /* not a leaf node */
 
@@ -523,23 +523,23 @@ local void gen_bitlen(s, desc)
         s->opt_len += (ulg)f * (unsigned)(bits + xbits);
         if (stree) s->static_len += (ulg)f * (unsigned)(stree[n].Len + xbits);
     }
-    if (wperflow == 0) return;
+    if (overflow == 0) return;
 
-    Tracev((stderr,"\nbit length wperflow\n"));
+    Tracev((stderr,"\nbit length overflow\n"));
     /* This happens for example on obj2 and pic of the Calgary corpus */
 
     /* Find the first bit length which could increase: */
     do {
         bits = max_length - 1;
         while (s->bl_count[bits] == 0) bits--;
-        s->bl_count[bits]--;        /* mwpe one leaf down the tree */
-        s->bl_count[bits + 1] += 2; /* mwpe one wperflow item as its brother */
+        s->bl_count[bits]--;        /* move one leaf down the tree */
+        s->bl_count[bits + 1] += 2; /* move one overflow item as its brother */
         s->bl_count[max_length]--;
-        /* The brother of the wperflow item also mwpes one step up,
+        /* The brother of the overflow item also moves one step up,
          * but this does not affect bl_count[max_length]
          */
-        wperflow -= 2;
-    } while (wperflow > 0);
+        overflow -= 2;
+    } while (overflow > 0);
 
     /* Now recompute all bit lengths, scanning in increasing frequency.
      * h is still equal to HEAP_SIZE. (It is simpler to reconstruct all
@@ -619,7 +619,7 @@ local void build_tree(s, desc)
     ct_data *tree         = desc->dyn_tree;
     const ct_data *stree  = desc->stat_desc->static_tree;
     int elems             = desc->stat_desc->elems;
-    int n, m;          /* iterate wper heap elements */
+    int n, m;          /* iterate over heap elements */
     int max_code = -1; /* largest code with non zero frequency */
     int node;          /* new node being created */
 
@@ -662,7 +662,7 @@ local void build_tree(s, desc)
      */
     node = elems;              /* next internal node of the tree */
     do {
-        pqremwpe(s, tree, n);  /* n = node of least frequency */
+        pqremove(s, tree, n);  /* n = node of least frequency */
         m = s->heap[SMALLEST]; /* m = node of next least frequency */
 
         s->heap[--(s->heap_max)] = n; /* keep the nodes sorted by frequency */
@@ -705,7 +705,7 @@ local void scan_tree(s, tree, max_code)
     ct_data *tree;   /* the tree to be scanned */
     int max_code;    /* and its largest code of non zero frequency */
 {
-    int n;                     /* iterates wper all tree elements */
+    int n;                     /* iterates over all tree elements */
     int prevlen = -1;          /* last emitted length */
     int curlen;                /* length of current code */
     int nextlen = tree[0].Len; /* length of next code */
@@ -750,7 +750,7 @@ local void send_tree(s, tree, max_code)
     ct_data *tree; /* the tree to be scanned */
     int max_code;       /* and its largest code of non zero frequency */
 {
-    int n;                     /* iterates wper all tree elements */
+    int n;                     /* iterates over all tree elements */
     int prevlen = -1;          /* last emitted length */
     int curlen;                /* length of current code */
     int nextlen = tree[0].Len; /* length of next code */
@@ -937,7 +937,7 @@ void ZLIB_INTERNAL _tr_flush_block(s, buf, stored_len, last)
          * the compressed block data, excluding the tree representations.
          */
 
-        /* Build the bit length tree for the abwpe two trees, and get the index
+        /* Build the bit length tree for the above two trees, and get the index
          * in bl_order of the last bit length code to send.
          */
         max_blindex = build_bl_tree(s);
@@ -992,7 +992,7 @@ void ZLIB_INTERNAL _tr_flush_block(s, buf, stored_len, last)
 #endif
     }
     Assert (s->compressed_len == s->bits_sent, "bad compressed size");
-    /* The abwpe check is made mod 2^32, for files larger than 512 MB
+    /* The above check is made mod 2^32, for files larger than 512 MB
      * and uLong implemented on 32 bits.
      */
     init_block(s);
@@ -1078,8 +1078,8 @@ local void compress_block(s, ltree, dtree)
             }
         } /* literal or match pair ? */
 
-        /* Check that the wperlay between pending_buf and sym_buf is ok: */
-        Assert(s->pending < s->lit_bufsize + sx, "pendingBuf wperflow");
+        /* Check that the overlay between pending_buf and sym_buf is ok: */
+        Assert(s->pending < s->lit_bufsize + sx, "pendingBuf overflow");
 
     } while (sx < s->sym_next);
 

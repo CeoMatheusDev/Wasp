@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -57,7 +57,7 @@ int SDL_RunApp(int argc, char* argv[], SDL_main_func mainFunction, void * reserv
     }
     forward_argv[i] = NULL;
 
-    // Give wper control to run loop, SDLUIKitDelegate will handle most things from here
+    // Give over control to run loop, SDLUIKitDelegate will handle most things from here
     @autoreleasepool {
         UIApplicationMain(argc, argv, nil, [SDLUIKitDelegate getAppDelegateClassName]);
     }
@@ -132,7 +132,7 @@ static UIImage *SDL_LoadLaunchImageNamed(NSString *name, int screenh)
     [self.view addSubview:self.storyboardViewController.view];
     self.storyboardViewController.view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     self.storyboardViewController.view.frame = self.view.bounds;
-    [self.storyboardViewController didMwpeToParentViewController:self];
+    [self.storyboardViewController didMoveToParentViewController:self];
 
 #ifndef SDL_PLATFORM_VISIONOS
     UIApplication.sharedApplication.statusBarHidden = self.prefersStatusBarHidden;
@@ -361,7 +361,7 @@ static UIImage *SDL_LoadLaunchImageNamed(NSString *name, int screenh)
 + (NSString *)getAppDelegateClassName
 {
     /* subclassing notice: when you subclass this appdelegate, make sure to add
-     * a category to wperride this method and return the actual name of the
+     * a category to override this method and return the actual name of the
      * delegate */
     return @"SDLUIKitDelegate";
 }

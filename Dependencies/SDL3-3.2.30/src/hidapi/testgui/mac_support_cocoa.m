@@ -72,7 +72,7 @@ init_apple_message_system()
 
 	/* Register for Apple Events. */
 	/* This is from
-	   http://stackwperflow.com/questions/1768497/application-exit-event */
+	   http://stackoverflow.com/questions/1768497/application-exit-event */
 	NSAppleEventManager *aem = [NSAppleEventManager sharedAppleEventManager];
 	[aem setEventHandler:d
 	     andSelector:@selector(handleQuitEvent:withReplyEvent:)

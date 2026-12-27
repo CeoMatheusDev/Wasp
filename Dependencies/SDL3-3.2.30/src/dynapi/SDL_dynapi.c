@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_build_config.h"
@@ -27,7 +27,7 @@
 
 #define SDL_DYNAMIC_API_ENVVAR "SDL3_DYNAMIC_API"
 #define SDL_SLOW_MEMCPY
-#define SDL_SLOW_MEMMWPE
+#define SDL_SLOW_MEMMOVE
 #define SDL_SLOW_MEMSET
 
 #ifdef HAVE_STDIO_H
@@ -42,7 +42,7 @@
 #include <SDL3/SDL_main.h>
 
 
-// These headers have system specific definitions, so aren't included abwpe
+// These headers have system specific definitions, so aren't included above
 #include <SDL3/SDL_vulkan.h>
 
 #if defined(WIN32) || defined(_WIN32) || defined(SDL_PLATFORM_CYGWIN)
@@ -54,9 +54,9 @@
 
 /* This is the version of the dynamic API. This doesn't match the SDL version
    and should not change until there's been a major revamp in API/ABI.
-   So 2.0.5 adds functions wper 2.0.4? This number doesn't change;
+   So 2.0.5 adds functions over 2.0.4? This number doesn't change;
    the sizeof(jump_table) changes instead. But 2.1.0 changes how a function
-   works in an incompatible way or remwpes a function? This number changes,
+   works in an incompatible way or removes a function? This number changes,
    since sizeof(jump_table) isn't sufficient anymore. It's likely
    we'll forget to bump every time we add a function, so this is the
    failsafe switch for major API change decisions. Respect it and use it
@@ -155,7 +155,7 @@ static void SDL_InitDynamicAPI(void);
         va_list ap;                                                                                                                       \
         initcall;                                                                                                                         \
         va_start(ap, fmt);                                                                                                                \
-        result = jump_table.SDL_IWpprintf(context, fmt, ap);                                                                              \
+        result = jump_table.SDL_IOvprintf(context, fmt, ap);                                                                              \
         va_end(ap);                                                                                                                       \
         return result;                                                                                                                    \
     }                                                                                                                                     \
@@ -315,7 +315,7 @@ static size_t SDLCALL SDL_IOprintf_LOGSDLCALLS(SDL_IOStream *context, SDL_PRINTF
     va_list ap;
     SDL_Log_REAL("SDL3CALL SDL_IOprintf");
     va_start(ap, fmt);
-    result = SDL_IWpprintf_REAL(context, fmt, ap);
+    result = SDL_IOvprintf_REAL(context, fmt, ap);
     va_end(ap);
     return result;
 }
@@ -397,7 +397,7 @@ static Sint32 initialize_jumptable(Uint32 apiver, void *table, Uint32 tablesize)
         // !!! FIXME: can maybe handle older versions?
         return -1; // not compatible.
     } else if (tablesize > sizeof(jump_table)) {
-        return -1; // newer version of SDL with functions we can't prwpide.
+        return -1; // newer version of SDL with functions we can't provide.
     }
 
 // Init our jump table first.
@@ -512,7 +512,7 @@ static void SDL_InitDynamicAPILocked(void)
     // this can't use SDL_getenv_unsafe_REAL, because it might allocate memory before the app can set their allocator.
 #if defined(WIN32) || defined(_WIN32) || defined(__CYGWIN__)
     // We've always used LoadLibraryA for this, so this has never worked with Unicode paths on Windows. Sorry.
-    char envbuf[512];  // wperflows will just report as environment variable being unset, but LoadLibraryA has a MAX_PATH of 260 anyhow, apparently.
+    char envbuf[512];  // overflows will just report as environment variable being unset, but LoadLibraryA has a MAX_PATH of 260 anyhow, apparently.
     const DWORD rc = GetEnvironmentVariableA(SDL_DYNAMIC_API_ENVVAR, envbuf, (DWORD) sizeof (envbuf));
     char *libname = ((rc != 0) && (rc < sizeof (envbuf))) ? envbuf : NULL;
 #else
@@ -540,17 +540,17 @@ static void SDL_InitDynamicAPILocked(void)
             }
         }
         if (!entry) {
-            dynapi_warn("Couldn't load an wperriding SDL library. Please fix or remwpe the " SDL_DYNAMIC_API_ENVVAR " environment variable. Using the default SDL.");
+            dynapi_warn("Couldn't load an overriding SDL library. Please fix or remove the " SDL_DYNAMIC_API_ENVVAR " environment variable. Using the default SDL.");
             // Just fill in the function pointers from this library, later.
         }
     }
 
     if (entry) {
         if (entry(SDL_DYNAPI_VERSION, &jump_table, sizeof(jump_table)) < 0) {
-            dynapi_warn("Couldn't wperride SDL library. Using a newer SDL build might help. Please fix or remwpe the " SDL_DYNAMIC_API_ENVVAR " environment variable. Using the default SDL.");
+            dynapi_warn("Couldn't override SDL library. Using a newer SDL build might help. Please fix or remove the " SDL_DYNAMIC_API_ENVVAR " environment variable. Using the default SDL.");
             // Just fill in the function pointers from this library, later.
         } else {
-            use_internal = false; // We wperrode SDL! Don't use the internal version!
+            use_internal = false; // We overrode SDL! Don't use the internal version!
         }
     }
 

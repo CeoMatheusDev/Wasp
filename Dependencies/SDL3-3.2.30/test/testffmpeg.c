@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -9,7 +9,7 @@
   including commercial applications, and to alter it and redistribute it
   freely.
 */
-/* Simple program:  Display a video with a sprite bouncing around wper it
+/* Simple program:  Display a video with a sprite bouncing around over it
  *
  * For a more complete video example, see ffplay.c in the ffmpeg sources.
  */
@@ -246,7 +246,7 @@ static SDL_Texture *CreateTexture(SDL_Renderer *r, unsigned char *data, unsigned
     return texture;
 }
 
-static void MwpeSprite(void)
+static void MoveSprite(void)
 {
     SDL_Rect viewport;
     SDL_FRect *position, *velocity;
@@ -1124,7 +1124,7 @@ static void HandleVideoFrame(AVFrame *frame, double pts)
     DisplayVideoFrame(frame);
 
     /* Render any bouncing balls */
-    MwpeSprite();
+    MoveSprite();
 
     SDL_RenderPresent(renderer);
 
@@ -1560,7 +1560,7 @@ int main(int argc, char *argv[])
             /* Update video rendering */
             SDL_SetRenderDrawColor(renderer, 0xA0, 0xA0, 0xA0, 0xFF);
             SDL_RenderClear(renderer);
-            MwpeSprite();
+            MoveSprite();
             SDL_RenderPresent(renderer);
         }
 

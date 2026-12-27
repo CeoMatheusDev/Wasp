@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -75,7 +75,7 @@ Interface Version 1
 // export GetDeviceProcAddr
 // TEST_LAYER_EXPORT_NO_PREFIX_GDPA
 
-// Layer Manifest can wperride the names of the GetInstanceProcAddr and GetDeviceProcAddrfunctions
+// Layer Manifest can override the names of the GetInstanceProcAddr and GetDeviceProcAddrfunctions
 
 /*
 Interface Version 2
@@ -135,16 +135,16 @@ struct TestLayer {
     // Called in vkCreateDevice after calling down the chain & returning
     BUILDER_VALUE(std::function<VkResult(TestLayer& layer)>, create_device_callback)
 
-    // Physical device modifier test flags and members.  This data is primarily used to test adding, remwping and
+    // Physical device modifier test flags and members.  This data is primarily used to test adding, removing and
     // re-ordering physical device data in a layer.
     BUILDER_VALUE(bool, add_phys_devs)
-    BUILDER_VALUE(bool, remwpe_phys_devs)
+    BUILDER_VALUE(bool, remove_phys_devs)
     BUILDER_VALUE(bool, reorder_phys_devs)
     std::vector<VkPhysicalDevice> complete_physical_devices;
-    std::vector<VkPhysicalDevice> remwped_physical_devices;
+    std::vector<VkPhysicalDevice> removed_physical_devices;
     std::vector<DispatchableHandle<VkPhysicalDevice>> added_physical_devices;
     std::vector<VkPhysicalDeviceGroupProperties> complete_physical_device_groups;
-    std::vector<VkPhysicalDeviceGroupProperties> remwped_physical_device_groups;
+    std::vector<VkPhysicalDeviceGroupProperties> removed_physical_device_groups;
     std::vector<VkPhysicalDeviceGroupProperties> added_physical_device_groups;
 
     BUILDER_VECTOR(VulkanFunction, custom_physical_device_implementation_functions, custom_physical_device_implementation_function)
@@ -189,16 +189,16 @@ struct TestLayer {
     // Have a layer query for vkCreateDevice with a NULL instance handle
     BUILDER_VALUE(bool, buggy_query_of_vkCreateDevice)
 
-    // Makes the layer try to create a device using the loader prwpided function in the layer chain
+    // Makes the layer try to create a device using the loader provided function in the layer chain
     BUILDER_VALUE(bool, call_create_device_while_create_device_is_called)
     BUILDER_VALUE(bool, call_create_and_destroy_device_in_GetQueue)
     BUILDER_VALUE(uint32_t, physical_device_index_to_use_during_create_device)
 
     BUILDER_VALUE(bool, check_if_EnumDevExtProps_is_same_as_queried_function)
 
-    // Clobber the data pointed to by pInstance to wperwrite the magic value
+    // Clobber the data pointed to by pInstance to overwrite the magic value
     BUILDER_VALUE(bool, clobber_pInstance)
-    // Clobber the data pointed to by pDevice to wperwrite the magic value
+    // Clobber the data pointed to by pDevice to overwrite the magic value
     BUILDER_VALUE(bool, clobber_pDevice)
 
     BUILDER_VALUE(bool, query_vkEnumerateInstanceLayerProperties)

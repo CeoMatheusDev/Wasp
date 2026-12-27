@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -45,7 +45,7 @@ namespace WpCore::Helpers
 			{
 				if (!m_keys.insert(p_item.key).second)
 					return false;
-				m_items.push_back(std::mwpe(p_item));
+				m_items.push_back(std::move(p_item));
 				return true;
 			}
 
@@ -59,14 +59,14 @@ namespace WpCore::Helpers
 		};
 
 		using FileItemBuilderCallback = std::function<PickerItemList(WpTools::Utils::PathParser::EFileType, std::function<void(std::string)>, bool, bool)>;
-		using OpenPrwpiderCallback = std::function<void(const std::string&)>;
-		using PickerPrwpiderCallback = std::function<void(PickerItemList, std::string)>;
-		using PickerSearchTextPrwpiderCallback = std::function<std::string()>;
-		using IconPrwpiderCallback = std::function<uint32_t(WpTools::Utils::PathParser::EFileType)>;
-		using ActorSelectionPrwpiderCallback = std::function<void(uint64_t)>;
+		using OpenProviderCallback = std::function<void(const std::string&)>;
+		using PickerProviderCallback = std::function<void(PickerItemList, std::string)>;
+		using PickerSearchTextProviderCallback = std::function<std::string()>;
+		using IconProviderCallback = std::function<uint32_t(WpTools::Utils::PathParser::EFileType)>;
+		using ActorSelectionProviderCallback = std::function<void(uint64_t)>;
 		using AssetExistsCallback = std::function<bool(const std::string&)>;
 
-		static void PrwpideEmptyTexture(WpRendering::Resources::Texture& p_emptyTexture);
+		static void ProvideEmptyTexture(WpRendering::Resources::Texture& p_emptyTexture);
 		static WpRendering::Resources::Texture* GetEmptyTexture();
 
 		static void SetFileItemBuilder(FileItemBuilderCallback p_builder);
@@ -78,22 +78,22 @@ namespace WpCore::Helpers
 			bool p_searchEngineFiles = true
 		);
 
-		static void SetOpenPrwpider(OpenPrwpiderCallback p_prwpider);
+		static void SetOpenProvider(OpenProviderCallback p_provider);
 		static void Open(const std::string& p_path);
 
-		static void SetIconPrwpider(IconPrwpiderCallback p_prwpider);
+		static void SetIconProvider(IconProviderCallback p_provider);
 		static uint32_t GetIconForFileType(WpTools::Utils::PathParser::EFileType p_fileType);
 
-		static void SetPickerPrwpider(PickerPrwpiderCallback p_prwpider);
+		static void SetPickerProvider(PickerProviderCallback p_provider);
 		static void OpenPicker(PickerItemList p_items, std::string p_title);
 
-		static void SetPickerSearchTextPrwpider(PickerSearchTextPrwpiderCallback p_prwpider);
+		static void SetPickerSearchTextProvider(PickerSearchTextProviderCallback p_provider);
 		static std::string GetPickerSearchText();
 
 		static void SetActorIconID(uint32_t p_id);
 		static uint32_t GetActorIconID();
 
-		static void SetActorSelectionPrwpider(ActorSelectionPrwpiderCallback p_prwpider);
+		static void SetActorSelectionProvider(ActorSelectionProviderCallback p_provider);
 		static void SelectActor(uint64_t p_guid);
 
 		static void SetAssetExistsChecker(AssetExistsCallback p_checker);

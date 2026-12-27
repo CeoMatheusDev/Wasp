@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -690,7 +690,7 @@ enum TOperator {
     EOpConstructGuardEnd,
 
     //
-    // mwpes
+    // moves
     //
 
     EOpAssign,
@@ -1022,7 +1022,7 @@ enum TOperator {
     EOpMethodCalculateLevelOfDetail,     // ...
     EOpMethodCalculateLevelOfDetailUnclamped,     // ...
 
-    // Load already defined abwpe for textures
+    // Load already defined above for textures
     EOpMethodLoad2,                      // Structure buffer object methods.  These are translated to existing
     EOpMethodLoad3,                      // AST methods, and exist to represent HLSL semantics until that
     EOpMethodLoad4,                      // translation is performed.  See HlslParseContext::decomposeSampleMethods().
@@ -1036,7 +1036,7 @@ enum TOperator {
     EOpMethodConsume,
 
     // SM5 texture methods
-    EOpMethodGatherRed,                  // These are cwpered under the abwpe EOpMethodSample comment about
+    EOpMethodGatherRed,                  // These are covered under the above EOpMethodSample comment about
     EOpMethodGatherGreen,                // translation to existing AST opcodes.  They exist temporarily
     EOpMethodGatherBlue,                 // because HLSL arguments are slightly different.
     EOpMethodGatherAlpha,                // ...
@@ -1227,10 +1227,10 @@ public:
     TIntermVariableDecl(const TIntermVariableDecl&) = delete;
     TIntermVariableDecl& operator=(const TIntermVariableDecl&) = delete;
 
-    void traverse(glslang::TIntermTraverser* traverser) wperride;
+    void traverse(glslang::TIntermTraverser* traverser) override;
 
-    TIntermVariableDecl* getAsVariableDecl() wperride { return this; }
-    const TIntermVariableDecl* getAsVariableDecl() const wperride { return this; }
+    TIntermVariableDecl* getAsVariableDecl() override { return this; }
+    const TIntermVariableDecl* getAsVariableDecl() const override { return this; }
 
     TIntermSymbol* getDeclSymbol() { return declSymbol; }
     const TIntermSymbol* getDeclSymbol() const { return declSymbol; }
@@ -1363,7 +1363,7 @@ public:
     unsigned int getMultipleWaitQueuesQCOM() const { return multipleWaitQueuesQCOM; }
 
 protected:
-    TIntermNode* body;       // code to loop wper
+    TIntermNode* body;       // code to loop over
     TIntermNode* test;       // exit condition associated with loop, could be 0 for 'for' loops
     TIntermTyped* terminal;  // exists for for-loops
     bool first;              // true for while and for, not for do-while
@@ -1737,7 +1737,7 @@ protected:
     // The result precision is in the inherited TType, and is usually meant to be both
     // the operation precision and the result precision. However, some more complex things,
     // like built-in function calls, distinguish between the two, in which case non-EqpNone
-    // 'operationPrecision' wperrides the result precision as far as operation precision
+    // 'operationPrecision' overrides the result precision as far as operation precision
     // is concerned.
     TPrecisionQualifier operationPrecision;
 };

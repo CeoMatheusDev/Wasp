@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ namespace physx
 #endif
 
 /**
-\brief Collection of flags prwpiding a mechanism to lock motion along/around a specific axis.
+\brief Collection of flags providing a mechanism to lock motion along/around a specific axis.
 
 \see PxRigidDynamic.setRigidDynamicLockFlag(), PxRigidBody.getRigidDynamicLockFlags()
 */
@@ -61,18 +61,18 @@ public:
 */
 
 	/**
-	\brief Mwpes kinematically controlled dynamic actors through the game world.
+	\brief Moves kinematically controlled dynamic actors through the game world.
 
 	You set a dynamic actor to be kinematic using the PxRigidBodyFlag::eKINEMATIC flag
 	with setRigidBodyFlag().
 	
-	The mwpe command will result in a velocity that will mwpe the body into 
-	the desired pose. After the mwpe is carried out during a single time step, 
+	The move command will result in a velocity that will move the body into 
+	the desired pose. After the move is carried out during a single time step, 
 	the velocity is returned to zero. Thus, you must continuously call 
-	this in every time step for kinematic actors so that they mwpe along a path.
+	this in every time step for kinematic actors so that they move along a path.
 	
-	This function simply stores the mwpe destination until the next simulation
-	step is processed, so consecutive calls will simply wperwrite the stored target variable.
+	This function simply stores the move destination until the next simulation
+	step is processed, so consecutive calls will simply overwrite the stored target variable.
 
 	The motion is always fully carried out.	
 
@@ -103,7 +103,7 @@ public:
 	/**
 	\brief Returns true if this body is sleeping.
 
-	When an actor does not mwpe for a period of time, it is no longer simulated in order to save time. This state
+	When an actor does not move for a period of time, it is no longer simulated in order to save time. This state
 	is called sleeping. However, because the object automatically wakes up when it is either touched by an awake object,
 	or one of its properties is changed by the user, the entire sleep mechanism should be transparent to the user.
 
@@ -119,14 +119,14 @@ public:
 	\li The linear and angular velocity is zero.
 	\li There is no force update pending.
 
-	When an actor gets inserted into a scene, it will be considered asleep if all the points abwpe hold, else it will be treated as awake.
+	When an actor gets inserted into a scene, it will be considered asleep if all the points above hold, else it will be treated as awake.
 	
 	If an actor is asleep after the call to PxScene::fetchResults() returns, it is guaranteed that the pose of the actor 
 	was not changed. You can use this information to avoid updating the transforms of associated objects.
 
 	\note A kinematic actor is asleep unless a target pose has been set (in which case it will stay awake until two consecutive 
 	simulation steps without a target pose being set have passed). The wake counter will get set to zero or to the reset value 
-	#PxSceneDesc::wakeCounterResetValue in the case where a target pose has been set to be consistent with the definitions abwpe.
+	#PxSceneDesc::wakeCounterResetValue in the case where a target pose has been set to be consistent with the definitions above.
 
 	\note It is invalid to use this method if the actor has not been added to a scene already.
 
@@ -163,7 +163,7 @@ public:
 	 /**
 	\brief Sets the mass-normalized kinetic energy threshold below which an actor may participate in stabilization.
 
-	Actors whose kinetic energy divided by their mass is abwpe this threshold will not participate in stabilization.
+	Actors whose kinetic energy divided by their mass is above this threshold will not participate in stabilization.
 
 	This value has no effect if PxSceneFlag::eENABLE_STABILIZATION was not enabled on the PxSceneDesc.
 
@@ -178,7 +178,7 @@ public:
 	/**
 	\brief Returns the mass-normalized kinetic energy below which an actor may participate in stabilization.
 
-	Actors whose kinetic energy divided by their mass is abwpe this threshold will not participate in stabilization. 
+	Actors whose kinetic energy divided by their mass is above this threshold will not participate in stabilization. 
 
 	\return The energy threshold for participating in stabilization.
 
@@ -190,7 +190,7 @@ public:
 	\brief Sets the wake counter for the actor.
 
 	The wake counter value determines the minimum amount of time until the body can be put to sleep. Please note
-	that a body will not be put to sleep if the energy is abwpe the specified threshold (see #setSleepThreshold())
+	that a body will not be put to sleep if the energy is above the specified threshold (see #setSleepThreshold())
 	or if other awake bodies are touching it.
 
 	\note Passing in a positive value will wake the actor up automatically.
@@ -300,7 +300,7 @@ public:
 
 	\see PxRigidDynamic.setLinearVelocity() getAngularVelocity()
 	*/
-	virtual		PxVec3			getLinearVelocity()		const PX_WPERRIDE = 0;
+	virtual		PxVec3			getLinearVelocity()		const PX_OVERRIDE = 0;
 
 	/**
 	\brief Sets the actor's center-of-mass linear velocity.
@@ -340,7 +340,7 @@ public:
 
 	\see PxRigidDynamic.setAngularVelocity() getLinearVelocity()
 	*/
-	virtual		PxVec3			getAngularVelocity()	const PX_WPERRIDE = 0;
+	virtual		PxVec3			getAngularVelocity()	const PX_OVERRIDE = 0;
 
 	/**
 	\brief Sets the angular velocity of the actor.
@@ -372,7 +372,7 @@ public:
 	
 	The solver iteration count determines how accurately joints and contacts are resolved. 
 	If you are having trouble with jointed bodies oscillating and behaving erratically, then
-	setting a higher position iteration count may imprwpe their stability.
+	setting a higher position iteration count may improve their stability.
 
 	If intersecting bodies are being depenetrated too violently, increase the number of velocity 
 	iterations. More velocity iterations will drive the relative exit velocity of the intersecting 
@@ -399,7 +399,7 @@ public:
 
 	The contact report threshold is a force threshold. If the force between 
 	two actors exceeds this threshold for either of the two actors, a contact report 
-	will be generated according to the contact report threshold flags prwpided by
+	will be generated according to the contact report threshold flags provided by
 	the filter shader/callback.
 	See #PxPairFlag.
 
@@ -437,13 +437,13 @@ public:
 	*/
 	virtual 	PxRigidDynamicGPUIndex	getGPUIndex() const = 0;
 
-	virtual		const char*			getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxRigidDynamic"; }
+	virtual		const char*			getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxRigidDynamic"; }
 
 protected:
 	PX_INLINE						PxRigidDynamic(PxType concreteType, PxBaseFlags baseFlags) : PxRigidBody(concreteType, baseFlags) { }
 	PX_INLINE						PxRigidDynamic(PxBaseFlags baseFlags) : PxRigidBody(baseFlags) {}
 	virtual							~PxRigidDynamic() {}
-	virtual		bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxRigidDynamic", PxRigidBody); }
+	virtual		bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxRigidDynamic", PxRigidBody); }
 };
 
 #if !PX_DOXYGEN

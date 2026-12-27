@@ -823,7 +823,7 @@ static int process_testBatBadButVulnerability(void *arg)
     SDLTest_AssertPass("The BatBadBut vulnerability only applied to Windows");
     return TEST_SKIPPED;
 #endif
-    /* FIXME: remwpe child.bat at end of loop and/or create in temporary directory */
+    /* FIXME: remove child.bat at end of loop and/or create in temporary directory */
     child_bat = SDL_IOFromFile("child_batbadbut.bat", "w");
     SDL_IOprintf(child_bat, "@echo off\necho Hello from child_batbadbut.bat\necho \"|bat1=%%1|\"\n");
     SDL_CloseIO(child_bat);

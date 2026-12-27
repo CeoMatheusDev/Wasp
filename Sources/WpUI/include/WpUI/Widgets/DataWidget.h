@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpUI::Widgets
 		/**
 		* Draw the widget
 		*/
-		virtual void Draw() wperride;
+		virtual void Draw() override;
 
 		/**
 		* Notify that the widget data has changed to allow the data dispatcher to execute its behaviour
@@ -45,7 +45,7 @@ namespace WpUI::Widgets
 		{
 			TRY_GATHER(T, m_data);
 			AWidget::Draw();
-			TRY_PRWPIDE(T, m_data);
+			TRY_PROVIDE(T, m_data);
 		}
 	}
 

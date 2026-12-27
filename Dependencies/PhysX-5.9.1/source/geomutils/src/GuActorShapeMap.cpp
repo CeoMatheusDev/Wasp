@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -77,7 +77,7 @@ bool ActorShapeMap::add(PxU32 actorIndex, const void* actor, const void* shape, 
 	return mDatabase.insert(ActorShape(actor, shape), actorShapeData);
 }
 
-bool ActorShapeMap::remwpe(PxU32 actorIndex, const void* actor, const void* shape, ActorShapeData* remwped)
+bool ActorShapeMap::remove(PxU32 actorIndex, const void* actor, const void* shape, ActorShapeData* removed)
 {
 	if(actorIndex!=PX_INVALID_INDEX)
 	{
@@ -87,16 +87,16 @@ bool ActorShapeMap::remwpe(PxU32 actorIndex, const void* actor, const void* shap
 			//mCache[actorIndex].mActor	= NULL;
 			mCache[actorIndex].mShape	= NULL;
 			PX_ASSERT(!mDatabase.erase(ActorShape(actor, shape)));
-			if(remwped)
-				*remwped = mCache[actorIndex].mData;
+			if(removed)
+				*removed = mCache[actorIndex].mData;
 			return true;
 		}
 	}
 
-	PxHashMap<ActorShape, ActorShapeData>::Entry remwpedEntry; 
-	const bool found = mDatabase.erase(ActorShape(actor, shape), remwpedEntry);
-	if(found && remwped)
-		*remwped = remwpedEntry.second;
+	PxHashMap<ActorShape, ActorShapeData>::Entry removedEntry; 
+	const bool found = mDatabase.erase(ActorShape(actor, shape), removedEntry);
+	if(found && removed)
+		*removed = removedEntry.second;
 	return found;
 }
 

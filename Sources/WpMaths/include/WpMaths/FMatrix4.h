@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -363,12 +363,12 @@ namespace WpMaths
 
 		/**
 		* Return perspective matrix
-		* @param p_fwp
+		* @param p_fov
 		* @param p_aspectRatio
 		* @param p_zNear
 		* @param p_zFar
 		*/
-		static FMatrix4 CreatePerspective(const float p_fwp, const float p_aspectRatio, const float p_zNear, const float p_zFar);
+		static FMatrix4 CreatePerspective(const float p_fov, const float p_aspectRatio, const float p_zNear, const float p_zFar);
 
         /**
         * Returns an orthographic matrix

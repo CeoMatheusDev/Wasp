@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -46,7 +46,7 @@ namespace physx
 		PxDeformableMaterialTableIndex	index = *(PxDeformableMaterialTableIndex *)(((PxU8*)materialIndices) + materialIndexStride * i);
 
 		If the contact point falls on a vertex or an edge, a tetrahedron adjacent to the vertex or edge is selected, and its index
-		used to look up a material. The selection is arbitrary but consistent wper time.
+		used to look up a material. The selection is arbitrary but consistent over time.
 
 		<b>Default:</b> NULL
 
@@ -106,7 +106,7 @@ namespace physx
 		}
 
 		/**
-		\brief Constructor to build a tetmeshdescription that links to the vertices and indices prwpided
+		\brief Constructor to build a tetmeshdescription that links to the vertices and indices provided
 		*/
 		PxTetrahedronMeshDesc(physx::PxArray<physx::PxVec3>& meshVertices, physx::PxArray<physx::PxU32>& meshTetIndices, 
 			const PxTetrahedronMeshDesc::PxMeshFormat meshFormat = eTET_MESH, PxU16 numberOfTetsPerHexElement = 5)

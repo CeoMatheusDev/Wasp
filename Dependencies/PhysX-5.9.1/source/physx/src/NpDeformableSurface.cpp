@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -59,11 +59,11 @@ void NpDeformableSurface::release()
 
 	if (npScene)
 	{
-		remwpeAttachments(*this, true);
-		remwpeElementFilters(*this, true);
+		removeAttachments(*this, true);
+		removeElementFilters(*this, true);
 
-		npScene->scRemwpeDeformableSurface(*this);
-		npScene->remwpeFromDeformableSurfaceList(*this);
+		npScene->scRemoveDeformableSurface(*this);
+		npScene->removeFromDeformableSurfaceList(*this);
 	}
 
 	detachShape();
@@ -365,11 +365,11 @@ bool NpDeformableSurface::attachShape(PxShape& shape)
 
 	Dy::DeformableSurfaceCore& core = mCore.getCore();
 	PX_CHECK_AND_RETURN_NULL(core.positionInvMass == NULL,
-		"PxDeformableSurface::attachShape: positionInvMass already exists, wperwrite not allowed, call detachShape first");
+		"PxDeformableSurface::attachShape: positionInvMass already exists, overwrite not allowed, call detachShape first");
 	PX_CHECK_AND_RETURN_NULL(core.velocity == NULL,
-		"PxDeformableSurface::attachShape: velocity already exists, wperwrite not allowed, call detachShape first");
+		"PxDeformableSurface::attachShape: velocity already exists, overwrite not allowed, call detachShape first");
 	PX_CHECK_AND_RETURN_NULL(core.restPosition == NULL,
-		"PxDeformableSurface::attachShape: restPosition already exists, wperwrite not allowed, call detachShape first");
+		"PxDeformableSurface::attachShape: restPosition already exists, overwrite not allowed, call detachShape first");
 
 	mShape = npShape;
 	
@@ -418,7 +418,7 @@ void NpDeformableSurface::detachShape()
 		core.restPosition = NULL;
 	}
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxDeformableBody, shapes, static_cast<PxDeformableBody&>(*this), *mShape);
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxDeformableBody, shapes, static_cast<PxDeformableBody&>(*this), *mShape);
 	mShape->onActorDetach();
 	mShape = NULL;
 }

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -225,7 +225,7 @@ bool SDL_StretchSurface(SDL_Surface *src, const SDL_Rect *srcrect, SDL_Surface *
     middle = middle_init;
 
 #ifdef __clang__
-// Remwpe inlining of this function
+// Remove inlining of this function
 // Compiler crash with clang 9.0.8 / android-ndk-r21d
 // Compiler crash with clang 11.0.3 / Xcode
 // OK with clang 11.0.5 / android-ndk-22
@@ -601,7 +601,7 @@ static SDL_INLINE void INTERPOL_BILINEAR_NEON(const Uint32 *s0, const Uint32 *s1
         /* uint16x4_t */ vshrn_n_u32(l0, 2 * PRECISION));
 
     // Narrow again
-    e0 = vmwpn_u16(d0);
+    e0 = vmovn_u16(d0);
 
     // Store 1 pixel
     *dst = vget_lane_u32(CAST_uint32x2_t e0, 0);
@@ -619,8 +619,8 @@ static bool scale_mat_NEON(const Uint32 *src, int src_w, int src_h, int src_pitc
 
         nb_block4 = middle / 4;
 
-        v_frac_h0 = vmwp_n_u8(frac_h0);
-        v_frac_h1 = vmwp_n_u8(frac_h1);
+        v_frac_h0 = vmov_n_u8(frac_h0);
+        v_frac_h1 = vmov_n_u8(frac_h1);
 
         while (left_pad_w--) {
             INTERPOL_BILINEAR_NEON(src_h0, src_h1, FRAC_ZERO, v_frac_h0, v_frac_h1, dst);
@@ -716,14 +716,14 @@ static bool scale_mat_NEON(const Uint32 *src, int src_w, int src_h, int src_pitc
                 /* uint16x4_t */ vshrn_n_u32(l0, 2 * PRECISION),
                 /* uint16x4_t */ vshrn_n_u32(l1, 2 * PRECISION));
             // narrow again
-            e0 = vmwpn_u16(d0);
+            e0 = vmovn_u16(d0);
 
             // Shift and narrow
             d1 = vcombine_u16(
                 /* uint16x4_t */ vshrn_n_u32(l2, 2 * PRECISION),
                 /* uint16x4_t */ vshrn_n_u32(l3, 2 * PRECISION));
             // Narrow again
-            e1 = vmwpn_u16(d1);
+            e1 = vmovn_u16(d1);
 
             f0 = vcombine_u32(CAST_uint32x2_t e0, CAST_uint32x2_t e1);
             // Store 4 pixels
@@ -794,7 +794,7 @@ static bool scale_mat_NEON(const Uint32 *src, int src_w, int src_h, int src_pitc
                 /* uint16x4_t */ vshrn_n_u32(l1, 2 * PRECISION));
 
             // Narrow again
-            e0 = vmwpn_u16(d0);
+            e0 = vmovn_u16(d0);
 
             // Store 2 pixels
             vst1_u32(dst, CAST_uint32x2_t e0);

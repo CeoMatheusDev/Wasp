@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -363,18 +363,28 @@ void WpRendering::Context::Driver::CreateLogicalDevice()
 	features.wideLines = supportedFeatures.wideLines;
 	m_wideLinesEnabled = features.wideLines == VK_TRUE;
 
-	/* VK_KHR_maintenance1 enables negative viewport heights */
-	const char* deviceExtensions[] = {
-		VK_KHR_SWAPCHAIN_EXTENSION_NAME,
-		VK_KHR_MAINTENANCE_1_EXTENSION_NAME
-	};
+	/* VK_KHR_maintenance1 enables negative viewport heights. It is not
+	 * exposed by every Vulkan 1.2 implementation, so only enable it when
+	 * the selected physical device actually reports it. */
+	std::vector<const char*> deviceExtensions{ VK_KHR_SWAPCHAIN_EXTENSION_NAME };
+	uint32_t deviceExtensionCount = 0;
+	vkEnumerateDeviceExtensionProperties(m_physicalDevice, nullptr, &deviceExtensionCount, nullptr);
+	std::vector<VkExtensionProperties> deviceExtensionsAvailable(deviceExtensionCount);
+	if (deviceExtensionCount > 0)
+		vkEnumerateDeviceExtensionProperties(m_physicalDevice, nullptr, &deviceExtensionCount, deviceExtensionsAvailable.data());
+	const bool hasMaintenance1 = std::any_of(deviceExtensionsAvailable.begin(), deviceExtensionsAvailable.end(),
+		[](const VkExtensionProperties& p_extension) {
+			return std::string(p_extension.extensionName) == VK_KHR_MAINTENANCE_1_EXTENSION_NAME;
+		});
+	if (hasMaintenance1)
+		deviceExtensions.push_back(VK_KHR_MAINTENANCE_1_EXTENSION_NAME);
 
 	VkDeviceCreateInfo deviceInfo{};
 	deviceInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
 	deviceInfo.queueCreateInfoCount = 1;
 	deviceInfo.pQueueCreateInfos = &queueInfo;
-	deviceInfo.enabledExtensionCount = 2;
-	deviceInfo.ppEnabledExtensionNames = deviceExtensions;
+	deviceInfo.enabledExtensionCount = static_cast<uint32_t>(deviceExtensions.size());
+	deviceInfo.ppEnabledExtensionNames = deviceExtensions.data();
 	deviceInfo.pEnabledFeatures = &features;
 
 	const VkResult result = vkCreateDevice(m_physicalDevice, &deviceInfo, nullptr, &m_device);
@@ -547,7 +557,7 @@ void WpRendering::Context::Driver::CreateSwapchain()
 			"Failed to create backbuffer framebuffer");
 	}
 
-	m_swapchainLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	m_swapchainLayouts.assign(m_swapchainImages.size(), VK_IMAGE_LAYOUT_UNDEFINED);
 }
 
 void WpRendering::Context::Driver::DestroySwapchain()
@@ -557,17 +567,20 @@ void WpRendering::Context::Driver::DestroySwapchain()
 
 	DestroyPipelines();
 
-	if (m_backbufferRenderPass != VK_NULL_HANDLE)
-	{
-		vkDestroyRenderPass(m_device, m_backbufferRenderPass, nullptr);
-		m_backbufferRenderPass = VK_NULL_HANDLE;
-	}
+	/* Framebuffers must not outlive the render pass that references them.
+	 * Keep this order identical during resize and final shutdown. */
 	for (auto fb : m_backbufferFramebuffers)
 	{
 		if (fb != VK_NULL_HANDLE)
 			vkDestroyFramebuffer(m_device, fb, nullptr);
 	}
 	m_backbufferFramebuffers.clear();
+
+	if (m_backbufferRenderPass != VK_NULL_HANDLE)
+	{
+		vkDestroyRenderPass(m_device, m_backbufferRenderPass, nullptr);
+		m_backbufferRenderPass = VK_NULL_HANDLE;
+	}
 	for (auto view : m_swapchainImageViews)
 	{
 		if (view != VK_NULL_HANDLE)
@@ -575,6 +588,9 @@ void WpRendering::Context::Driver::DestroySwapchain()
 	}
 	m_swapchainImageViews.clear();
 	m_swapchainImages.clear();
+	m_swapchainLayouts.clear();
+	m_swapchainImageIndex = 0;
+	m_swapchainExtent = { 0, 0 };
 	if (m_swapchain != VK_NULL_HANDLE)
 	{
 		vkDestroySwapchainKHR(m_device, m_swapchain, nullptr);
@@ -713,7 +729,7 @@ VkImageView WpRendering::Context::Driver::GetCurrentBackbufferView()
 
 void WpRendering::Context::Driver::RecreateSwapchainIfNeeded()
 {
-	if (!m_window)
+	if (!m_window || m_device == VK_NULL_HANDLE)
 		return;
 
 	const auto [fbWidth, fbHeight] = m_window->GetFramebufferSize();
@@ -742,16 +758,33 @@ bool WpRendering::Context::Driver::BeginFrameIfNeeded()
 	if (m_swapchainExtent.width == 0 || m_swapchainExtent.height == 0)
 		return false;
 
+	/* Minimized window: the framebuffer has no size, so there is nothing
+	 * to present into. Skip the frame instead of blocking forever in
+	 * vkAcquireNextImageKHR waiting for an image that cannot appear
+	 * until the window gets a size again (the caller keeps pumping
+	 * events, so the next non-empty size resumes rendering). */
+	const auto [fbWidth, fbHeight] = m_window ? m_window->GetFramebufferSize() : std::pair<uint16_t, uint16_t>{ 1, 1 };
+	if (fbWidth == 0 || fbHeight == 0)
+		return false;
+
 	auto& slot = m_frames[m_currentFrame];
 
 	if (vkWaitForFences(m_device, 1, &slot.fence, VK_TRUE, UINT64_MAX) != VK_SUCCESS)
+	{
 		WPLOG_WARNING("Failed to wait for frame fence");
+		return false;
+	}
 
 	VkResult result = vkAcquireNextImageKHR(
 		m_device, m_swapchain, UINT64_MAX, slot.imageAvailable, VK_NULL_HANDLE, &m_swapchainImageIndex);
 
 	if (result == VK_ERROR_OUT_OF_DATE_KHR)
 	{
+		/* The extent may be unchanged (e.g. the window moved to another
+		 * display): force the recreation instead of relying on the size
+		 * comparison in RecreateSwapchainIfNeeded, which would keep the
+		 * out-of-date swapchain and fail every subsequent acquire. */
+		m_swapchainExtent = { 0, 0 };
 		RecreateSwapchainIfNeeded();
 		if (m_swapchainExtent.width == 0 || m_swapchainExtent.height == 0)
 			return false;
@@ -779,9 +812,9 @@ bool WpRendering::Context::Driver::BeginFrameIfNeeded()
 	m_boundPipeline = VK_NULL_HANDLE;
 	m_currentRenderPass = VK_NULL_HANDLE;
 
-	/* New frame: global ring buffers start wper, and resources retired
+	/* New frame: global ring buffers start over, and resources retired
 	 * several frames ago can be destroyed now that the slot fences
-	 * cwpering them have been waited on */
+	 * covering them have been waited on */
 	for (auto& [bindingId, globalBinding] : m_globalBindings)
 	{
 		(void)bindingId;
@@ -1124,7 +1157,7 @@ void WpRendering::Context::Driver::EndCurrentRenderPass()
 		}
 		else
 		{
-			m_swapchainLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+			SetSwapchainTrackedLayout(VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
 		}
 		vkCmdEndRenderPass(m_frames[m_currentFrame].commandBuffer);
 	}
@@ -1235,12 +1268,17 @@ void WpRendering::Context::Driver::ApplyViewportAndScissor(VkCommandBuffer p_cmd
 
 VkImageLayout WpRendering::Context::Driver::GetSwapchainTrackedLayout() const
 {
-	return m_swapchainLayout;
+	/* Layout tracked for the currently acquired swapchain image; images
+	 * that were never presented yet are still UNDEFINED */
+	if (m_swapchainImageIndex >= m_swapchainLayouts.size())
+		return VK_IMAGE_LAYOUT_UNDEFINED;
+	return m_swapchainLayouts[m_swapchainImageIndex];
 }
 
 void WpRendering::Context::Driver::SetSwapchainTrackedLayout(VkImageLayout p_layout)
 {
-	m_swapchainLayout = p_layout;
+	if (m_swapchainImageIndex < m_swapchainLayouts.size())
+		m_swapchainLayouts[m_swapchainImageIndex] = p_layout;
 }
 
 void WpRendering::Context::Driver::TransitionImage(
@@ -1596,7 +1634,7 @@ void WpRendering::Context::Driver::UploadGlobalBuffer(
 	 * lands in its own aligned region of the slot ring buffer and
 	 * BindDescriptorSets selects the region of the most recent upload.
 	 * Multiple uploads within one frame (e.g. one per drawable) no
-	 * longer wperwrite each other, and the descriptor set is written
+	 * longer overwrite each other, and the descriptor set is written
 	 * only when a slot buffer is (re)created below (this slot's fence
 	 * was waited on in BeginFrameIfNeeded, so rewriting its set here,
 	 * before it is bound again, is safe). */
@@ -1723,7 +1761,7 @@ WpRendering::Graphics::Texture* WpRendering::Context::Driver::GetTextureByID(uin
 
 void WpRendering::Context::Driver::RetireResource(std::function<void()> p_destroy)
 {
-	m_pendingDestroys.push_back({ std::mwpe(p_destroy), kFramesInFlight + 1 });
+	m_pendingDestroys.push_back({ std::move(p_destroy), kFramesInFlight + 1 });
 }
 
 void WpRendering::Context::Driver::ProcessPendingDestroys()
@@ -1737,7 +1775,7 @@ void WpRendering::Context::Driver::ProcessPendingDestroys()
 
 		if (pending.framesLeft == 0)
 		{
-			std::function<void()> destroy = std::mwpe(pending.destroy);
+			std::function<void()> destroy = std::move(pending.destroy);
 			m_pendingDestroys.erase(m_pendingDestroys.begin() + static_cast<std::ptrdiff_t>(i));
 
 			if (destroy)
@@ -1935,7 +1973,7 @@ VkPipeline WpRendering::Context::Driver::GetOrCreatePipeline(
 	WPASSERT(result == VK_SUCCESS,
 		std::format("Failed to create Vulkan graphics pipeline ({})", static_cast<int>(result)));
 
-	m_pipelines.emplace(std::mwpe(key), pipeline);
+	m_pipelines.emplace(std::move(key), pipeline);
 	return pipeline;
 }
 

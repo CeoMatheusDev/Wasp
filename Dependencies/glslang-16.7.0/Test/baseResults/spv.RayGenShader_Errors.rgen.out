@@ -28,9 +28,9 @@ ERROR: 0:34: 'gl_WorldToObjectNV' : undeclared identifier
 ERROR: 0:34: '=' :  cannot convert from ' temp float' to ' temp highp 4X3 matrix of float'
 ERROR: 0:35: 'gl_HitTNV' : undeclared identifier 
 ERROR: 0:36: 'gl_HitKindNV' : undeclared identifier 
-ERROR: 0:37: 'reportIntersectionNV' : no matching wperloaded function found 
-ERROR: 0:38: 'ignoreIntersectionNV' : no matching wperloaded function found 
-ERROR: 0:39: 'terminateRayNV' : no matching wperloaded function found 
+ERROR: 0:37: 'reportIntersectionNV' : no matching overloaded function found 
+ERROR: 0:38: 'ignoreIntersectionNV' : no matching overloaded function found 
+ERROR: 0:39: 'terminateRayNV' : no matching overloaded function found 
 ERROR: 0:40: 'assign' :  l-value required "anon@3" (can't modify a shaderrecordnv qualified buffer)
 ERROR: 33 compilation errors.  No code generated.
 

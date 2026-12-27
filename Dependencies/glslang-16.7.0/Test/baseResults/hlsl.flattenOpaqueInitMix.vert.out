@@ -30,7 +30,7 @@ Shader version: 500
 0:10    Function Parameters: 
 0:?     Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
+0:11        move second child to first child ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
 0:11          'tex' ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
 0:11          Construct structure ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
 0:11            'g_tInputTexture_sampler' ( uniform sampler)
@@ -43,7 +43,7 @@ Shader version: 500
 0:10  Function Definition: main( ( temp void)
 0:10    Function Parameters: 
 0:?     Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:10        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -85,7 +85,7 @@ Shader version: 500
 0:10    Function Parameters: 
 0:?     Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
+0:11        move second child to first child ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
 0:11          'tex' ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
 0:11          Construct structure ( temp structure{ temp sampler smpl,  temp texture2D tex,  temp float f})
 0:11            'g_tInputTexture_sampler' ( uniform sampler)
@@ -98,7 +98,7 @@ Shader version: 500
 0:10  Function Definition: main( ( temp void)
 0:10    Function Parameters: 
 0:?     Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:10        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

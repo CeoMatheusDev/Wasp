@@ -199,7 +199,7 @@ void interp()
 
 layout(blend_support_multiply) out;
 layout(blend_support_screen) out;
-layout(blend_support_wperlay) out;
+layout(blend_support_overlay) out;
 layout(blend_support_darken, blend_support_lighten) out;
 layout(blend_support_colordodge) layout(blend_support_colorburn) out;
 layout(blend_support_hardlight) out;

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,7 +33,7 @@ namespace WpUI::Widgets::Layout
 		}
 
 	protected:
-		virtual void _Draw_Impl() wperride
+		virtual void _Draw_Impl() override
 		{
 			CollectGarbages();
 

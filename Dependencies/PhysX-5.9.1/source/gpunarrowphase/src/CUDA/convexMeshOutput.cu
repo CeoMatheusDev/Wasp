@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -159,7 +159,7 @@ void convexTrimeshFinishContacts(
 
 	PxU8 prevPatches = u16High(u32Low(allflags)); //Get out the current number of patches to store as the previous frame's number of patches
 	
-	bool wperflow = false;
+	bool overflow = false;
 
 
 	if (threadIndexInWarp == 0 )
@@ -175,24 +175,24 @@ void convexTrimeshFinishContacts(
 
 			if ((patchByteOffset + sizeof(PxContactPatch) * nbManifolds) > patchBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
 				patchByteOffset = 0xFFFFFFFF;
-				wperflow = true;
+				overflow = true;
 			}
 			else if ((contactByteOffset + sizeof(PxContact) * totalNumContacts) > contactBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
 				contactByteOffset = 0xFFFFFFFF;
-				wperflow = true;
+				overflow = true;
 			}
 			else if ((forceAndIndiceByteOffset + sizeof(PxU32) * totalNumContacts * 2) > forceBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
 				forceAndIndiceByteOffset = 0xFFFFFFFF;
-				wperflow = true;
+				overflow = true;
 			}
 
-			if (wperflow)
+			if (overflow)
 			{
 				nbManifolds = totalNumContacts =  0;
 
@@ -217,7 +217,7 @@ void convexTrimeshFinishContacts(
 													merge(nbManifolds, PxU8(0)));  
 		output->nbContacts = totalNumContacts;
 
-		if (!wperflow)
+		if (!overflow)
 		{
 			output->contactForces = reinterpret_cast<PxReal*>(startContactForces + forceAndIndiceByteOffset);
 			output->contactPatches = startContactPatches + patchByteOffset;
@@ -231,7 +231,7 @@ void convexTrimeshFinishContacts(
 		}
 	}
 
-	if(__any_sync(FULL_MASK, wperflow) || nbManifolds == 0)
+	if(__any_sync(FULL_MASK, overflow) || nbManifolds == 0)
 		return;
 
 

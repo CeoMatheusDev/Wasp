@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,54 +33,54 @@ namespace physx
 		, mName(NULL)
 		{}
 
-		virtual ~NpParticleBufferBase() PX_WPERRIDE { NpFactory::getInstance().onParticleBufferRelease(this); }
+		virtual ~NpParticleBufferBase() PX_OVERRIDE { NpFactory::getInstance().onParticleBufferRelease(this); }
 
-		virtual PxVec4* getPositionInvMasses() const PX_WPERRIDE PX_FINAL
+		virtual PxVec4* getPositionInvMasses() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getPositionInvMassesD();
 		}
 
-		virtual PxVec4* getVelocities() const PX_WPERRIDE PX_FINAL
+		virtual PxVec4* getVelocities() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getVelocitiesD();
 		}
 
-		virtual PxU32* getPhases() const PX_WPERRIDE PX_FINAL
+		virtual PxU32* getPhases() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getPhasesD();
 		}
 
-		virtual void setNbActiveParticles(PxU32 numActiveParticles) PX_WPERRIDE PX_FINAL
+		virtual void setNbActiveParticles(PxU32 numActiveParticles) PX_OVERRIDE PX_FINAL
 		{
 			mGpuBuffer->setNbActiveParticles(numActiveParticles);
 		}
 
-		virtual PxU32 getNbActiveParticles() const PX_WPERRIDE PX_FINAL
+		virtual PxU32 getNbActiveParticles() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getNbActiveParticles();
 		}
 
-		virtual PxU32 getMaxParticles() const PX_WPERRIDE PX_FINAL
+		virtual PxU32 getMaxParticles() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getMaxParticles();
 		}
 
-		virtual PxU32 getFlatListStartIndex() const PX_WPERRIDE PX_FINAL
+		virtual PxU32 getFlatListStartIndex() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getFlatListStartIndex();
 		}
 
-		virtual void raiseFlags(PxParticleBufferFlag::Enum flags) PX_WPERRIDE PX_FINAL
+		virtual void raiseFlags(PxParticleBufferFlag::Enum flags) PX_OVERRIDE PX_FINAL
 		{
 			mGpuBuffer->raiseFlags(flags);
 		}
 
-		virtual PxU32	getUniqueId() const PX_WPERRIDE PX_FINAL
+		virtual PxU32	getUniqueId() const PX_OVERRIDE PX_FINAL
 		{
 			return mGpuBuffer->getUniqueId();
 		}
 
-		virtual void setName(const char* name) PX_WPERRIDE PX_FINAL
+		virtual void setName(const char* name) PX_OVERRIDE PX_FINAL
 		{
 			mName = name;
 #if PX_SUPPORT_OMNI_PVD
@@ -88,7 +88,7 @@ namespace physx
 #endif
 		}
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return mName;
 		}
@@ -113,14 +113,14 @@ namespace physx
 	{
 	public:
 		NpParticleBuffer(PxU32 maxNumParticles, PxCudaContextManager& cudaContextManager);
-		virtual void release() PX_WPERRIDE PX_FINAL;
+		virtual void release() PX_OVERRIDE PX_FINAL;
 
-		virtual	bool isKindOf(const char* name) const PX_WPERRIDE PX_FINAL
+		virtual	bool isKindOf(const char* name) const PX_OVERRIDE PX_FINAL
 		{
 			PX_IS_KIND_OF(name, "PxParticleBuffer", PxBase);
 		}
 
-		virtual	const char* getConcreteTypeName() const PX_WPERRIDE PX_FINAL
+		virtual	const char* getConcreteTypeName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxParticleBuffer";
 		}
@@ -130,34 +130,34 @@ namespace physx
 	{
 	public:
 		NpParticleAndDiffuseBuffer(PxU32 maxNumParticles, PxU32 maxNumDiffuseParticles, PxCudaContextManager& cudaContextManager);
-		virtual void release() PX_WPERRIDE PX_FINAL;
+		virtual void release() PX_OVERRIDE PX_FINAL;
 
-		virtual PxVec4* getDiffusePositionLifeTime() const PX_WPERRIDE PX_FINAL
+		virtual PxVec4* getDiffusePositionLifeTime() const PX_OVERRIDE PX_FINAL
 		{
 			return static_cast<PxsParticleAndDiffuseBuffer*>(mGpuBuffer)->getDiffusePositionLifeTimeD();
 		}
 
-		virtual PxVec4* getDiffuseVelocities() const PX_WPERRIDE PX_FINAL
+		virtual PxVec4* getDiffuseVelocities() const PX_OVERRIDE PX_FINAL
 		{
 			return static_cast<PxsParticleAndDiffuseBuffer*>(mGpuBuffer)->getDiffuseVelocitiesD();
 		}
 
-		virtual PxU32 getNbActiveDiffuseParticles() const PX_WPERRIDE PX_FINAL
+		virtual PxU32 getNbActiveDiffuseParticles() const PX_OVERRIDE PX_FINAL
 		{
 			return static_cast<PxsParticleAndDiffuseBuffer*>(mGpuBuffer)->getNbActiveDiffuseParticles();
 		}
 
-		virtual void setMaxActiveDiffuseParticles(PxU32 maxActiveDiffuseParticles) PX_WPERRIDE PX_FINAL
+		virtual void setMaxActiveDiffuseParticles(PxU32 maxActiveDiffuseParticles) PX_OVERRIDE PX_FINAL
 		{
 			static_cast<PxsParticleAndDiffuseBuffer*>(mGpuBuffer)->setMaxActiveDiffuseParticles(maxActiveDiffuseParticles);
 		}
 
-		virtual PxU32 getMaxDiffuseParticles() const PX_WPERRIDE PX_FINAL
+		virtual PxU32 getMaxDiffuseParticles() const PX_OVERRIDE PX_FINAL
 		{
 			return static_cast<PxsParticleAndDiffuseBuffer*>(mGpuBuffer)->getMaxDiffuseParticles();
 		}
 
-		virtual void setDiffuseParticleParams(const PxDiffuseParticleParams& params) PX_WPERRIDE PX_FINAL
+		virtual void setDiffuseParticleParams(const PxDiffuseParticleParams& params) PX_OVERRIDE PX_FINAL
 		{
 			static_cast<PxsParticleAndDiffuseBuffer*>(mGpuBuffer)->setDiffuseParticleParams(params);
 #if PX_SUPPORT_OMNI_PVD
@@ -165,17 +165,17 @@ namespace physx
 #endif
 		}
 
-		virtual PxDiffuseParticleParams getDiffuseParticleParams() const PX_WPERRIDE PX_FINAL
+		virtual PxDiffuseParticleParams getDiffuseParticleParams() const PX_OVERRIDE PX_FINAL
 		{
 			return getDiffuseParticleParamsRef();
 		}
 
-		virtual	bool isKindOf(const char* name) const PX_WPERRIDE PX_FINAL
+		virtual	bool isKindOf(const char* name) const PX_OVERRIDE PX_FINAL
 		{
 			PX_IS_KIND_OF(name, "PxParticleAndDiffuseBuffer", PxParticleBuffer);
 		}
 
-		virtual	const char* getConcreteTypeName() const PX_WPERRIDE PX_FINAL
+		virtual	const char* getConcreteTypeName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxParticleAndDiffuseBuffer";
 		}

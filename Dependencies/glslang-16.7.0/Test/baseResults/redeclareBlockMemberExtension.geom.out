@@ -12,7 +12,7 @@ ERROR: node is still EOpNull!
 0:13  Function Definition: main( ( global void)
 0:13    Function Parameters: 
 0:15    Sequence
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:15        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:15          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance, layout( stream=0) out unsized 1-element array of float CullDistance gl_CullDistance})
 0:15          Constant:
@@ -50,7 +50,7 @@ ERROR: node is still EOpNull!
 0:13  Function Definition: main( ( global void)
 0:13    Function Parameters: 
 0:15    Sequence
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:15        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:15          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance, layout( stream=0) out 1-element array of float CullDistance gl_CullDistance})
 0:15          Constant:

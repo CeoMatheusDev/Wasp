@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -104,7 +104,7 @@ class PxOutputStream;
 
 \brief Default implementation of PxProfilerCallback to record profiling events.
 
-The profiling events are stored in a memory buffer which gets flushed to a user prwpided stream when the 
+The profiling events are stored in a memory buffer which gets flushed to a user provided stream when the 
 buffer is full, or when flush or release is called.
 
 \see PxDefaultProfilerCreate()

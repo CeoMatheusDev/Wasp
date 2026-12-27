@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,7 +57,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE T PxMax(T a, T b)
 	return a < b ? b : a;
 }
 
-//! wperload for float to use fsel on xbox
+//! overload for float to use fsel on xbox
 template <>
 PX_CUDA_CALLABLE PX_FORCE_INLINE float PxMax(float a, float b)
 {
@@ -74,7 +74,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE T PxMin(T a, T b)
 }
 
 template <>
-//! wperload for float to use fsel on xbox
+//! overload for float to use fsel on xbox
 PX_CUDA_CALLABLE PX_FORCE_INLINE float PxMin(float a, float b)
 {
 	return intrinsics::selectMin(a, b);

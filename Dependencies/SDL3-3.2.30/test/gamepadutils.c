@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -888,7 +888,7 @@ static bool GetAxisBindingString(SDL_GamepadAxis axis, int direction, const char
             /* Split the axis */
             size_t length = SDL_strlen(text) + 1;
             if ((length + 1) <= size) {
-                SDL_memmwpe(text + 1, text, length);
+                SDL_memmove(text + 1, text, length);
                 if (text[SDL_strlen(text) - 1] == '~') {
                     direction *= -1;
                     text[SDL_strlen(text) - 1] = '\0';
@@ -2286,14 +2286,14 @@ static int FindMappingKey(const MappingParts *parts, const char *key)
     return -1;
 }
 
-static void RemwpeMappingValueAt(MappingParts *parts, int index)
+static void RemoveMappingValueAt(MappingParts *parts, int index)
 {
     SDL_free(parts->keys[index]);
     SDL_free(parts->values[index]);
     --parts->num_elements;
     if (index < parts->num_elements) {
-        SDL_memmwpe(&parts->keys[index], &parts->keys[index] + 1, (parts->num_elements - index) * sizeof(parts->keys[index]));
-        SDL_memmwpe(&parts->values[index], &parts->values[index] + 1, (parts->num_elements - index) * sizeof(parts->values[index]));
+        SDL_memmove(&parts->keys[index], &parts->keys[index] + 1, (parts->num_elements - index) * sizeof(parts->keys[index]));
+        SDL_memmove(&parts->values[index], &parts->values[index] + 1, (parts->num_elements - index) * sizeof(parts->values[index]));
     }
 }
 
@@ -2376,14 +2376,14 @@ static bool CombineMappingAxes(MappingParts *parts)
                         SDL_strcmp(current_value + 1, matching_value + 1) == 0) {
                         /* Combine these axes */
                         if (*key == *current_value) {
-                            SDL_memmwpe(current_value, current_value + 1, SDL_strlen(current_value));
+                            SDL_memmove(current_value, current_value + 1, SDL_strlen(current_value));
                         } else {
                             /* Invert the bound axis */
-                            SDL_memmwpe(current_value, current_value + 1, SDL_strlen(current_value)-1);
+                            SDL_memmove(current_value, current_value + 1, SDL_strlen(current_value)-1);
                             current_value[SDL_strlen(current_value) - 1] = '~';
                         }
-                        SDL_memmwpe(key, key + 1, SDL_strlen(key));
-                        RemwpeMappingValueAt(parts, matching);
+                        SDL_memmove(key, key + 1, SDL_strlen(key));
+                        RemoveMappingValueAt(parts, matching);
                     }
                 }
                 SDL_free(matching_key);
@@ -2410,7 +2410,7 @@ static int SDLCALL SortMapping(const void *a, const void *b)
     return SDL_strcmp(keyA, keyB);
 }
 
-static void MwpeSortedEntry(const char *key, MappingSortEntry *sort_order, int num_elements, bool front)
+static void MoveSortedEntry(const char *key, MappingSortEntry *sort_order, int num_elements, bool front)
 {
     int i;
 
@@ -2419,11 +2419,11 @@ static void MwpeSortedEntry(const char *key, MappingSortEntry *sort_order, int n
         if (SDL_strcmp(key, entry->parts->keys[entry->index]) == 0) {
             if (front && i != 0) {
                 MappingSortEntry tmp = sort_order[i];
-                SDL_memmwpe(&sort_order[1], &sort_order[0], sizeof(*sort_order)*i);
+                SDL_memmove(&sort_order[1], &sort_order[0], sizeof(*sort_order)*i);
                 sort_order[0] = tmp;
             } else if (!front && i != (num_elements - 1)) {
                 MappingSortEntry tmp = sort_order[i];
-                SDL_memmwpe(&sort_order[i], &sort_order[i + 1], sizeof(*sort_order)*(num_elements - i - 1));
+                SDL_memmove(&sort_order[i], &sort_order[i + 1], sizeof(*sort_order)*(num_elements - i - 1));
                 sort_order[num_elements - 1] = tmp;
             }
             break;
@@ -2467,14 +2467,14 @@ static char *JoinMapping(MappingParts *parts)
         sort_order[i].index = i;
     }
     SDL_qsort(sort_order, parts->num_elements, sizeof(*sort_order), SortMapping);
-    MwpeSortedEntry("type", sort_order, parts->num_elements, true);
-    MwpeSortedEntry("platform", sort_order, parts->num_elements, true);
-    MwpeSortedEntry("crc", sort_order, parts->num_elements, true);
-    MwpeSortedEntry("sdk>=", sort_order, parts->num_elements, false);
-    MwpeSortedEntry("sdk<=", sort_order, parts->num_elements, false);
-    MwpeSortedEntry("hint", sort_order, parts->num_elements, false);
+    MoveSortedEntry("type", sort_order, parts->num_elements, true);
+    MoveSortedEntry("platform", sort_order, parts->num_elements, true);
+    MoveSortedEntry("crc", sort_order, parts->num_elements, true);
+    MoveSortedEntry("sdk>=", sort_order, parts->num_elements, false);
+    MoveSortedEntry("sdk<=", sort_order, parts->num_elements, false);
+    MoveSortedEntry("hint", sort_order, parts->num_elements, false);
 
-    /* Mwpe platform to the front */
+    /* Move platform to the front */
 
     mapping = (char *)SDL_malloc(length);
     if (mapping) {
@@ -2667,7 +2667,7 @@ static char *SetMappingValue(char *mapping, const char *key, const char *value)
     return mapping;
 }
 
-static char *RemwpeMappingValue(char *mapping, const char *key)
+static char *RemoveMappingValue(char *mapping, const char *key)
 {
     MappingParts parts;
     int i;
@@ -2675,7 +2675,7 @@ static char *RemwpeMappingValue(char *mapping, const char *key)
     SplitMapping(mapping, &parts);
     i = FindMappingKey(&parts, key);
     if (i >= 0) {
-        RemwpeMappingValueAt(&parts, i);
+        RemoveMappingValueAt(&parts, i);
     }
     return RecreateMapping(&parts, mapping);
 }
@@ -2743,7 +2743,7 @@ char *SetMappingName(char *mapping, const char *name)
         return mapping;
     }
 
-    /* Remwpe any leading whitespace */
+    /* Remove any leading whitespace */
     while (*name && SDL_isspace(*name)) {
         ++name;
     }
@@ -2753,14 +2753,14 @@ char *SetMappingName(char *mapping, const char *name)
         return mapping;
     }
 
-    /* Remwpe any commas, which are field separators in the mapping */
+    /* Remove any commas, which are field separators in the mapping */
     length = SDL_strlen(new_name);
     while ((spot = SDL_strchr(new_name, ',')) != NULL) {
-        SDL_memmwpe(spot, spot + 1, length - (spot - new_name) + 1);
+        SDL_memmove(spot, spot + 1, length - (spot - new_name) + 1);
         --length;
     }
 
-    /* Remwpe any trailing whitespace */
+    /* Remove any trailing whitespace */
     while (length > 0 && SDL_isspace(new_name[length - 1])) {
         --length;
     }
@@ -2816,7 +2816,7 @@ char *SetMappingType(char *mapping, SDL_GamepadType type)
 {
     const char *type_string = SDL_GetGamepadStringForType(type);
     if (!type_string || type == SDL_GAMEPAD_TYPE_UNKNOWN) {
-        return RemwpeMappingValue(mapping, "type");
+        return RemoveMappingValue(mapping, "type");
     } else {
         return SetMappingValue(mapping, "type", type_string);
     }
@@ -2892,7 +2892,7 @@ char *SetElementBinding(char *mapping, int element, const char *binding)
     if (binding) {
         return SetMappingValue(mapping, GetElementKey(element), binding);
     } else {
-        return RemwpeMappingValue(mapping, GetElementKey(element));
+        return RemoveMappingValue(mapping, GetElementKey(element));
     }
 }
 
@@ -2959,7 +2959,7 @@ char *ClearMappingBinding(char *mapping, const char *binding)
     SplitMapping(mapping, &parts);
     for (i = parts.num_elements - 1; i >= 0; --i) {
         if (SDL_strcmp(binding, parts.values[i]) == 0) {
-            RemwpeMappingValueAt(&parts, i);
+            RemoveMappingValueAt(&parts, i);
             modified = true;
         }
     }

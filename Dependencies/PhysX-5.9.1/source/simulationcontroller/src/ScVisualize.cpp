@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -13,7 +13,7 @@
 using namespace physx;
 using namespace Sc;
 
-// PT: Sc-level visualization code has been mwped to this dedicated file (like we did in NpDebugViz.cpp)
+// PT: Sc-level visualization code has been moved to this dedicated file (like we did in NpDebugViz.cpp)
 
 static void visualize(const ConstraintSim& sim, Cm::ConstraintImmediateVisualizer& viz, PxU32 flags, const PxTransform& idt)
 {
@@ -230,8 +230,8 @@ void Sc::Scene::visualizeContacts()
 		{
 			PxsContactManagerOutputIterator outputs = mLLContext->getNphaseImplementationContext()->getContactManagerOutputs();
 
-			ElementSimInteraction** interactions = getActiveInteractions(InteractionType::eWPERLAP);
-			PxU32 nbActiveInteractions = getNbActiveInteractions(InteractionType::eWPERLAP);
+			ElementSimInteraction** interactions = getActiveInteractions(InteractionType::eOVERLAP);
+			PxU32 nbActiveInteractions = getNbActiveInteractions(InteractionType::eOVERLAP);
 			while(nbActiveInteractions--)
 				static_cast<ShapeInteraction*>(*interactions++)->visualize(	out, outputs,
 																			scale, contactImpulse, contactNormal, contactError, contactPoint,

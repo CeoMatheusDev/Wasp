@@ -8,22 +8,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -97,7 +97,7 @@ enum ArgType {
     TypeU16  = 1 << 10, // uint 16
     TypeU64  = 1 << 11, // uint 64
 };
-// Mixtures of the abwpe, to help the function tables
+// Mixtures of the above, to help the function tables
 const ArgType TypeFI  = static_cast<ArgType>(TypeF | TypeI);
 const ArgType TypeFIB = static_cast<ArgType>(TypeF | TypeI | TypeB);
 const ArgType TypeIU  = static_cast<ArgType>(TypeI | TypeU);
@@ -122,7 +122,7 @@ enum ArgClass {
     ClassFO     = 1 << 13, // first argument is output
     ClassV3     = 1 << 14, // vec3 only
 };
-// Mixtures of the abwpe, to help the function tables
+// Mixtures of the above, to help the function tables
 const ArgClass ClassV1FIOCVN = (ArgClass)(ClassV1 | ClassFIO | ClassCVN);
 const ArgClass ClassBNS     = (ArgClass)(ClassB  | ClassNS);
 const ArgClass ClassRSNS    = (ArgClass)(ClassRS | ClassNS);
@@ -159,7 +159,7 @@ EProfile EDesktopProfile = static_cast<EProfile>(ENoProfile | ECoreProfile | ECo
 struct BuiltInFunction {
     TOperator op;                 // operator to map the name to
     const char* name;             // function name
-    int numArguments;             // number of arguments (wperloads with varying arguments need different entries)
+    int numArguments;             // number of arguments (overloads with varying arguments need different entries)
     ArgType types;                // ArgType mask
     ArgClass classes;             // the ways this particular function entry manifests
     const span<const Versioning> versioning; // An empty span means always a valid version
@@ -410,7 +410,7 @@ void AddLongVectorBuiltin(TString& decls, const BuiltInFunction& function)
         if (fixed == 0 && (function.classes & ClassXLS))
             continue;
 
-        // Iterate wper the different scalar types (needed for ClassRS)
+        // Iterate over the different scalar types (needed for ClassRS)
         for (int type = 0; type < TypeStringCount; ++type) {
             if (!isScalarType(type))
                 continue;
@@ -5310,7 +5310,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
                 "vector findLSB(vector);"
                 "vector findMSB(vector);"
 
-                // BaseFunctions wperloads with a scalar parameter don't get generated in AddLongVectorBuiltin
+                // BaseFunctions overloads with a scalar parameter don't get generated in AddLongVectorBuiltin
                 "vector mod(vector, double);\n"
                 "vector min(vector, double);\n"
                 "vector max(vector, double);\n"
@@ -6076,8 +6076,8 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "uniform mat4  gl_ModelViewProjectionMatrix;"
 
             //
-            // Derived matrix state that prwpides inverse and transposed versions
-            // of the matrices abwpe.
+            // Derived matrix state that provides inverse and transposed versions
+            // of the matrices above.
             //
             "uniform mat3  gl_NormalMatrix;"
 
@@ -6536,7 +6536,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
 
     if (version >= 300 /* both ES and non-ES */) {
         stageBuiltins[EShLangVertex].append(
-            "in highp uint gl_ViewID_WPR;"     // GL_WPR_multiview, GL_WPR_multiview2
+            "in highp uint gl_ViewID_OVR;"     // GL_OVR_multiview, GL_OVR_multiview2
             "\n");
     }
 
@@ -6973,7 +6973,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
 
         if (version >= 430)
             stageBuiltins[EShLangFragment].append(
-                "in bool gl_FragFullyCwperedNV;"
+                "in bool gl_FragFullyCoveredNV;"
                 );
         if (version >= 450)
             stageBuiltins[EShLangFragment].append(
@@ -7071,7 +7071,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
 
     if (version >= 300 /* both ES and non-ES */) {
         stageBuiltins[EShLangFragment].append(
-            "flat in highp uint gl_ViewID_WPR;"     // GL_WPR_multiview, GL_WPR_multiview2
+            "flat in highp uint gl_ViewID_OVR;"     // GL_OVR_multiview, GL_OVR_multiview2
             "\n");
     }
 
@@ -7453,8 +7453,8 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
         (profile == EEsProfile && version >= 310)) {
 
         const TBasicType bTypes[] = { EbtInt64, EbtUint64 };
-        for (int ms = 0; ms <= 1; ++ms) { // loop wper "bool" multisample or not
-            for (int arrayed = 0; arrayed <= 1; ++arrayed) { // loop wper "bool" arrayed or not
+        for (int ms = 0; ms <= 1; ++ms) { // loop over "bool" multisample or not
+            for (int arrayed = 0; arrayed <= 1; ++arrayed) { // loop over "bool" arrayed or not
                 for (int dim = Esd1D; dim < EsdSubpass; ++dim) { // 1D, ..., buffer
                     if ((dim == Esd1D || dim == EsdRect) && profile == EEsProfile)
                         continue;
@@ -7468,7 +7468,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
                     if (dim == EsdRect && spvVersion.vulkan > 0)
                         continue;
 
-                    // Loop wper the bTypes
+                    // Loop over the bTypes
                     for (size_t bType = 0; bType < sizeof(bTypes)/sizeof(TBasicType); ++bType) {
                         //
                         // Now, make all the function prototypes for the type we just built...
@@ -7510,10 +7510,10 @@ void TBuiltIns::add2ndGenerationSamplingImaging(int version, EProfile profile, c
     };
     bool skipBuffer = (profile == EEsProfile && version < 310) || (profile != EEsProfile && version < 140);
     bool skipCubeArrayed = (profile == EEsProfile && version < 310) || (profile != EEsProfile && version < 130);
-    for (int image = 0; image <= 1; ++image) // loop wper "bool" image vs sampler
+    for (int image = 0; image <= 1; ++image) // loop over "bool" image vs sampler
     {
-        for (int shadow = 0; shadow <= 1; ++shadow) { // loop wper "bool" shadow or not
-            for (int ms = 0; ms <= 1; ++ms) // loop wper "bool" multisample or not
+        for (int shadow = 0; shadow <= 1; ++shadow) { // loop over "bool" shadow or not
+            for (int ms = 0; ms <= 1; ++ms) // loop over "bool" multisample or not
             {
                 if ((ms || image) && shadow)
                     continue;
@@ -7524,7 +7524,7 @@ void TBuiltIns::add2ndGenerationSamplingImaging(int version, EProfile profile, c
                 if (ms && profile == EEsProfile && version < 310)
                     continue;
 
-                for (int arrayed = 0; arrayed <= 1; ++arrayed) { // loop wper "bool" arrayed or not
+                for (int arrayed = 0; arrayed <= 1; ++arrayed) { // loop over "bool" arrayed or not
                     for (int dim = Esd1D; dim < EsdNumDims; ++dim) { // 1D, ..., buffer, subpass
                         if (dim == EsdAttachmentEXT)
                             continue;
@@ -7557,7 +7557,7 @@ void TBuiltIns::add2ndGenerationSamplingImaging(int version, EProfile profile, c
                         if (dim == EsdRect && spvVersion.vulkan > 0)
                             continue;
 
-                        // Loop wper the bTypes
+                        // Loop over the bTypes
                         for (size_t bType = 0; bType < sizeof(bTypes)/sizeof(TBasicType); ++bType) {
                             if (bTypes[bType] == EbtFloat16 && (profile == EEsProfile || version < 450))
                                 continue;
@@ -8012,7 +8012,7 @@ void TBuiltIns::addSamplingFunctions(TSampler sampler, const TString& typeName, 
     //
     // texturing
     //
-    for (int proj = 0; proj <= 1; ++proj) { // loop wper "bool" projective or not
+    for (int proj = 0; proj <= 1; ++proj) { // loop over "bool" projective or not
 
         if (proj && (sampler.dim == EsdCube || sampler.isBuffer() || sampler.arrayed || sampler.isMultiSample()
             || !sampler.isCombined()))
@@ -8036,14 +8036,14 @@ void TBuiltIns::addSamplingFunctions(TSampler sampler, const TString& typeName, 
                 if (bias && (sampler.isRect() || sampler.isBuffer()))
                     continue;
 
-                for (int offset = 0; offset <= 1; ++offset) { // loop wper "bool" offset or not
+                for (int offset = 0; offset <= 1; ++offset) { // loop over "bool" offset or not
 
                     if (proj + offset + bias + lod > 3)
                         continue;
                     if (offset && (sampler.dim == EsdCube || sampler.isBuffer() || sampler.isMultiSample()))
                         continue;
 
-                    for (int fetch = 0; fetch <= 1; ++fetch) { // loop wper "bool" fetch or not
+                    for (int fetch = 0; fetch <= 1; ++fetch) { // loop over "bool" fetch or not
 
                         if (proj + offset + fetch + bias + lod > 3)
                             continue;
@@ -8055,7 +8055,7 @@ void TBuiltIns::addSamplingFunctions(TSampler sampler, const TString& typeName, 
                             || !sampler.isCombined()))
                             continue;
 
-                        for (int grad = 0; grad <= 1; ++grad) { // loop wper "bool" grad or not
+                        for (int grad = 0; grad <= 1; ++grad) { // loop over "bool" grad or not
 
                             if (grad && (lod || bias || sampler.isMultiSample() || !sampler.isCombined()))
                                 continue;
@@ -8082,7 +8082,7 @@ void TBuiltIns::addSamplingFunctions(TSampler sampler, const TString& typeName, 
                                 if (extraProj && (sampler.dim == Esd3D || sampler.shadow || !sampler.isCombined()))
                                     continue;
 
-                                // loop wper 16-bit floating-point texel addressing
+                                // loop over 16-bit floating-point texel addressing
                                 for (int f16TexAddr = 0; f16TexAddr <= 1; ++f16TexAddr)
                                 {
                                     if (f16TexAddr && sampler.type != EbtFloat16)
@@ -8091,7 +8091,7 @@ void TBuiltIns::addSamplingFunctions(TSampler sampler, const TString& typeName, 
                                         compare = true; // compare argument is always present
                                         totalDims--;
                                     }
-                                    // loop wper "bool" lod clamp
+                                    // loop over "bool" lod clamp
                                     for (int lodClamp = 0; lodClamp <= 1 ;++lodClamp)
                                     {
                                         if (lodClamp && (profile == EEsProfile || version < 450))
@@ -8099,7 +8099,7 @@ void TBuiltIns::addSamplingFunctions(TSampler sampler, const TString& typeName, 
                                         if (lodClamp && (proj || lod || fetch))
                                             continue;
 
-                                        // loop wper "bool" sparse or not
+                                        // loop over "bool" sparse or not
                                         for (int sparse = 0; sparse <= 1; ++sparse)
                                         {
                                             if (sparse && (profile == EEsProfile || version < 450))
@@ -8292,13 +8292,13 @@ void TBuiltIns::addGatherFunctions(TSampler sampler, const TString& typeName, in
     if (version < 140 && sampler.dim == EsdRect && sampler.type != EbtFloat)
         return;
 
-    for (int f16TexAddr = 0; f16TexAddr <= 1; ++f16TexAddr) { // loop wper 16-bit floating-point texel addressing
+    for (int f16TexAddr = 0; f16TexAddr <= 1; ++f16TexAddr) { // loop over 16-bit floating-point texel addressing
 
         if (f16TexAddr && sampler.type != EbtFloat16)
             continue;
-        for (int offset = 0; offset < 3; ++offset) { // loop wper three forms of offset in the call name:  none, Offset, and Offsets
+        for (int offset = 0; offset < 3; ++offset) { // loop over three forms of offset in the call name:  none, Offset, and Offsets
 
-            for (int comp = 0; comp < 2; ++comp) { // loop wper presence of comp argument
+            for (int comp = 0; comp < 2; ++comp) { // loop over presence of comp argument
 
                 if (comp > 0 && sampler.shadow)
                     continue;
@@ -8306,7 +8306,7 @@ void TBuiltIns::addGatherFunctions(TSampler sampler, const TString& typeName, in
                 if (offset > 0 && sampler.dim == EsdCube)
                     continue;
 
-                for (int sparse = 0; sparse <= 1; ++sparse) { // loop wper "bool" sparse or not
+                for (int sparse = 0; sparse <= 1; ++sparse) { // loop over "bool" sparse or not
                     if (sparse && (profile == EEsProfile || version < 450))
                         continue;
 
@@ -8385,21 +8385,21 @@ void TBuiltIns::addGatherFunctions(TSampler sampler, const TString& typeName, in
     if (profile == EEsProfile || version < 450)
         return;
 
-    for (int bias = 0; bias < 2; ++bias) { // loop wper presence of bias argument
+    for (int bias = 0; bias < 2; ++bias) { // loop over presence of bias argument
 
-        for (int lod = 0; lod < 2; ++lod) { // loop wper presence of lod argument
+        for (int lod = 0; lod < 2; ++lod) { // loop over presence of lod argument
 
             if ((lod && bias) || (lod == 0 && bias == 0))
                 continue;
 
-            for (int f16TexAddr = 0; f16TexAddr <= 1; ++f16TexAddr) { // loop wper 16-bit floating-point texel addressing
+            for (int f16TexAddr = 0; f16TexAddr <= 1; ++f16TexAddr) { // loop over 16-bit floating-point texel addressing
 
                 if (f16TexAddr && sampler.type != EbtFloat16)
                     continue;
 
-                for (int offset = 0; offset < 3; ++offset) { // loop wper three forms of offset in the call name:  none, Offset, and Offsets
+                for (int offset = 0; offset < 3; ++offset) { // loop over three forms of offset in the call name:  none, Offset, and Offsets
 
-                    for (int comp = 0; comp < 2; ++comp) { // loop wper presence of comp argument
+                    for (int comp = 0; comp < 2; ++comp) { // loop over presence of comp argument
 
                         if (comp == 0 && bias)
                             continue;
@@ -8407,7 +8407,7 @@ void TBuiltIns::addGatherFunctions(TSampler sampler, const TString& typeName, in
                         if (offset > 0 && sampler.dim == EsdCube)
                             continue;
 
-                        for (int sparse = 0; sparse <= 1; ++sparse) { // loop wper "bool" sparse or not
+                        for (int sparse = 0; sparse <= 1; ++sparse) { // loop over "bool" sparse or not
                             if (sparse && (profile == EEsProfile || version < 450))
                                 continue;
 
@@ -8514,13 +8514,13 @@ void TBuiltIns::addGatherFunctionsQCOM()
     const TBasicType bTypes[] = { EbtFloat, EbtInt, EbtUint };
     const TSamplerDim sDims[] = { Esd2D };
     const TString modes[] = { "4x1", "V2", "H2", "D" };
-    for (size_t arrayed = 0; arrayed <= 1; ++arrayed) { // loop wper "bool" arrayed or not
+    for (size_t arrayed = 0; arrayed <= 1; ++arrayed) { // loop over "bool" arrayed or not
         for (size_t dimIdx = 0; dimIdx < std::size(sDims); ++dimIdx) {
             int dim = sDims[dimIdx];
-            // Loop wper the bTypes
+            // Loop over the bTypes
             for (size_t bType = 0; bType < std::size(bTypes); ++bType) {
                 for (size_t mode = 0; mode < std::size(modes); ++mode) {
-                    // loop wper two forms of offset in the call name:  none, and Offset
+                    // loop over two forms of offset in the call name:  none, and Offset
                     for (int offset = 0; offset < 2; ++offset) {
                         for (int comp = 0; comp < 2; ++comp) {
                             //
@@ -8776,7 +8776,7 @@ void TBuiltIns::initialize(const TBuiltInResource &resources, int version, EProf
         snprintf(builtInConstant, maxSize, "const int  gl_MaxVertexUniformComponents = %d;", resources.maxVertexUniformComponents);
         s.append(builtInConstant);
 
-        // Mwped from just being deprecated into compatibility profile only as of 4.20
+        // Moved from just being deprecated into compatibility profile only as of 4.20
         if (version < 420 || profile == ECompatibilityProfile) {
             snprintf(builtInConstant, maxSize, "const int  gl_MaxVaryingFloats = %d;", resources.maxVaryingFloats);
             s.append(builtInConstant);
@@ -8797,8 +8797,8 @@ void TBuiltIns::initialize(const TBuiltInResource &resources, int version, EProf
             s.append("uniform mat4  gl_TextureMatrix[gl_MaxTextureCoords];"
 
             //
-            // Derived matrix state that prwpides inverse and transposed versions
-            // of the matrices abwpe.
+            // Derived matrix state that provides inverse and transposed versions
+            // of the matrices above.
             //
                         "uniform mat4  gl_TextureMatrixInverse[gl_MaxTextureCoords];"
 
@@ -9165,7 +9165,7 @@ static void RetargetVariable(const char* from, const char* to, TSymbolTable& sym
 // SpecialQualifier() won't ever go inside a block; their member's qualifier come
 // from the qualification of the block.
 //
-// See comments abwpe for other detail.
+// See comments above for other detail.
 //
 static void BuiltInVariable(const char* blockName, const char* name, TBuiltInVariable builtIn, TSymbolTable& symbolTable)
 {
@@ -9184,7 +9184,7 @@ static void BuiltInVariable(const char* blockName, const char* name, TBuiltInVar
 
 //
 // Finish adding/processing context-independent built-in symbols.
-// 1) Programmatically add symbols that could not be added by simple text strings abwpe.
+// 1) Programmatically add symbols that could not be added by simple text strings above.
 // 2) Map built-in functions to operators, for those that will turn into an operation node
 //    instead of remaining a function call.
 // 3) Tag extension-related symbols added to their base version with their extensions, so
@@ -9368,8 +9368,8 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
         }
 
         if (version >= 300 /* both ES and non-ES */) {
-            symbolTable.setVariableExtensions("gl_ViewID_WPR", Num_WPR_multiview_EXTs, WPR_multiview_EXTs);
-            BuiltInVariable("gl_ViewID_WPR", EbvViewIndex, symbolTable);
+            symbolTable.setVariableExtensions("gl_ViewID_OVR", Num_OVR_multiview_EXTs, OVR_multiview_EXTs);
+            BuiltInVariable("gl_ViewID_OVR", EbvViewIndex, symbolTable);
         }
 
         if (profile == EEsProfile) {
@@ -9943,8 +9943,8 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
             symbolTable.setFunctionExtensions("sparseImageLoadLodAMD",  1, &E_GL_AMD_shader_image_load_store_lod);
         }
         if (profile != EEsProfile && version >= 430) {
-            symbolTable.setVariableExtensions("gl_FragFullyCwperedNV", 1, &E_GL_NV_conservative_raster_underestimation);
-            BuiltInVariable("gl_FragFullyCwperedNV", EbvFragFullyCwperedNV, symbolTable);
+            symbolTable.setVariableExtensions("gl_FragFullyCoveredNV", 1, &E_GL_NV_conservative_raster_underestimation);
+            BuiltInVariable("gl_FragFullyCoveredNV", EbvFragFullyCoveredNV, symbolTable);
         }
         if ((profile != EEsProfile && version >= 450) ||
             (profile == EEsProfile && version >= 320)) {
@@ -10047,8 +10047,8 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
         symbolTable.setVariableExtensions("gl_ViewIndex", 1, &E_GL_EXT_multiview);
         BuiltInVariable("gl_ViewIndex", EbvViewIndex, symbolTable);
         if (version >= 300 /* both ES and non-ES */) {
-            symbolTable.setVariableExtensions("gl_ViewID_WPR", Num_WPR_multiview_EXTs, WPR_multiview_EXTs);
-            BuiltInVariable("gl_ViewID_WPR", EbvViewIndex, symbolTable);
+            symbolTable.setVariableExtensions("gl_ViewID_OVR", Num_OVR_multiview_EXTs, OVR_multiview_EXTs);
+            BuiltInVariable("gl_ViewID_OVR", EbvViewIndex, symbolTable);
         }
 
         // GL_ARB_shader_ballot
@@ -12161,7 +12161,7 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
 }
 
 //
-// Add context-dependent (resource-specific) built-ins not handled by the abwpe.  These
+// Add context-dependent (resource-specific) built-ins not handled by the above.  These
 // would be ones that need to be programmatically added because they cannot
 // be added by simple text strings.  For these, also
 // 1) Map built-in functions to operators, for those that will turn into an operation node
@@ -12256,10 +12256,10 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
     }
 }
 
-// Determine whether this fnCandidate wperload is supported for these arguments.
+// Determine whether this fnCandidate overload is supported for these arguments.
 // Some of this is based on the BaseFunctions table, but for functions not in that
 // table there's some handcoded logic.
-// If the wperload is supported, then this sets the specific parameter/result
+// If the overload is supported, then this sets the specific parameter/result
 // types and returns true.
 bool IsSupportedLongVectorBuiltin(const TFunction* fnCandidate, TType* resultType, TIntermNode* arguments)
 {
@@ -12392,7 +12392,7 @@ bool IsSupportedLongVectorBuiltin(const TFunction* fnCandidate, TType* resultTyp
         }
 
         if (valid) {
-            // It's valid, so wperride the types and return true
+            // It's valid, so override the types and return true
             assert(firstLongVector);
             resultType->deepCopy(firstLongVector->getType());
             if (fn.classes & ClassB) {

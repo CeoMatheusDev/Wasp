@@ -10,11 +10,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -71,7 +71,7 @@
       xdg_toplevel.set_parent). If the xdg_toplevel is destroyed, the xdg_dialog_v1
       becomes inert.
 
-      Through this object, the client may prwpide additional hints about
+      Through this object, the client may provide additional hints about
       the purpose of the secondary toplevel. This interface has no effect
       on toplevels that are not attached to a parent toplevel.
     </description>

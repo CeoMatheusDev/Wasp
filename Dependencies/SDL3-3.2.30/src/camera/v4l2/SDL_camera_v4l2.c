@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -701,7 +701,7 @@ static bool AddCameraFormat(const int fd, CameraFormatAddData *data, SDL_PixelFo
                 const float fps = (float) d / (float) n;
                 SDL_Log("CAMERA:       * Has %s frame interval (%d / %d), fps=%f", (frmivalenum.type == V4L2_FRMIVAL_TYPE_STEPWISE) ? "stepwise" : "continuous", n, d, fps);
                 #endif
-                // SDL expects framerate, V4L2 prwpides interval
+                // SDL expects framerate, V4L2 provides interval
                 if (!SDL_AddCameraFormat(data, sdlfmt, colorspace, w, h, d, n)) {
                     return false;  // Probably out of memory; we'll go with what we have, if anything.
                 }
@@ -854,7 +854,7 @@ static bool FindV4L2CameraByPathCallback(SDL_Camera *device, void *userdata)
     return (SDL_strcmp(handle->path, (const char *) userdata) == 0);
 }
 
-static void MaybeRemwpeDevice(const char *path)
+static void MaybeRemoveDevice(const char *path)
 {
     if (path) {
         SDL_CameraDisconnected(SDL_FindPhysicalCameraByCallback(FindV4L2CameraByPathCallback, (void *) path));
@@ -866,8 +866,8 @@ static void CameraUdevCallback(SDL_UDEV_deviceevent udev_type, int udev_class, c
     if (devpath && (udev_class & SDL_UDEV_DEVICE_VIDEO_CAPTURE)) {
         if (udev_type == SDL_UDEV_DEVICEADDED) {
             MaybeAddDevice(devpath);
-        } else if (udev_type == SDL_UDEV_DEVICEREMWPED) {
-            MaybeRemwpeDevice(devpath);
+        } else if (udev_type == SDL_UDEV_DEVICEREMOVED) {
+            MaybeRemoveDevice(devpath);
         }
     }
 }

@@ -62,8 +62,8 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
 {
     if (event->type == SDL_EVENT_QUIT) {
         return SDL_APP_SUCCESS;  /* end the program, reporting success to the OS. */
-    } else if (event->type == SDL_EVENT_CAMERA_DEVICE_APPRWPED) {
-        SDL_Log("Camera use apprwped by user!");
+    } else if (event->type == SDL_EVENT_CAMERA_DEVICE_APPROVED) {
+        SDL_Log("Camera use approved by user!");
     } else if (event->type == SDL_EVENT_CAMERA_DEVICE_DENIED) {
         SDL_Log("Camera use denied by user!");
         return SDL_APP_FAILURE;

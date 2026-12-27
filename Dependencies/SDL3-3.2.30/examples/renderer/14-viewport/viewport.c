@@ -42,7 +42,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
        times) with data from a bitmap file. */
 
     /* SDL_Surface is pixel data the CPU can access. SDL_Texture is pixel data the GPU can access.
-       Load a .bmp into a surface, mwpe it to a texture from there. */
+       Load a .bmp into a surface, move it to a texture from there. */
     SDL_asprintf(&bmp_path, "%ssample.bmp", SDL_GetBasePath());  /* allocate a string of the full file path */
     surface = SDL_LoadBMP(bmp_path);
     if (!surface) {
@@ -85,7 +85,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
        can happen, and making coordinate (0, 0) live somewhere else in the
        window. It does _not_ scale rendering to fit the viewport. */
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);  /* black, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
 
@@ -113,7 +113,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     SDL_SetRenderViewport(renderer, &viewport);
     SDL_RenderTexture(renderer, texture, NULL, &dst_rect);
 
-    /* what happens if you try to draw abwpe the viewport? It should clip! */
+    /* what happens if you try to draw above the viewport? It should clip! */
     viewport.x = 100;
     viewport.y = 200;
     viewport.w = WINDOW_WIDTH;

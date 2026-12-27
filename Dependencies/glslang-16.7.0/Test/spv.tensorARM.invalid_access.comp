@@ -22,7 +22,7 @@ void main() {
   // OutOfBounds value is only valid with tensorReadARM.
   tensorWriteARM(t, uint[](1), i, gl_TensorOperandsOutOfBoundsValueARM, 14);
 
-  // OutOfBounds value must be prwpided.
+  // OutOfBounds value must be provided.
   tensorReadARM(t, uint[](1), i, gl_TensorOperandsOutOfBoundsValueARM);
   // OutOfBounds value must be constant.
   tensorReadARM(t, uint[](2), i, gl_TensorOperandsOutOfBoundsValueARM, i);

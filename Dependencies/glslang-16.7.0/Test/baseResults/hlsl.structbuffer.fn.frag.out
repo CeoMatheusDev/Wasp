@@ -21,7 +21,7 @@ gl_FragCoord origin is upper left
 0:10      'bufferOffset' ( in uint)
 0:10      'data' ( in 4-component vector of uint)
 0:?     Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of uint)
+0:11      move second child to first child ( temp 4-component vector of uint)
 0:11        indirect index ( buffer 4-component vector of uint)
 0:11          @data: direct index for structure ( buffer unsized 1-element array of 4-component vector of uint)
 0:11            'sb' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of 4-component vector of uint @data})
@@ -51,10 +51,10 @@ gl_FragCoord origin is upper left
 0:20  Function Definition: main( ( temp void)
 0:20    Function Parameters: 
 0:?     Sequence
-0:20      mwpe second child to first child ( temp uint)
+0:20      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:20      mwpe second child to first child ( temp 4-component vector of float)
+0:20      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:20        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)
@@ -92,7 +92,7 @@ gl_FragCoord origin is upper left
 0:10      'bufferOffset' ( in uint)
 0:10      'data' ( in 4-component vector of uint)
 0:?     Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of uint)
+0:11      move second child to first child ( temp 4-component vector of uint)
 0:11        indirect index ( buffer 4-component vector of uint)
 0:11          @data: direct index for structure ( buffer unsized 1-element array of 4-component vector of uint)
 0:11            'sb' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of 4-component vector of uint @data})
@@ -122,10 +122,10 @@ gl_FragCoord origin is upper left
 0:20  Function Definition: main( ( temp void)
 0:20    Function Parameters: 
 0:?     Sequence
-0:20      mwpe second child to first child ( temp uint)
+0:20      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:20      mwpe second child to first child ( temp 4-component vector of float)
+0:20      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:20        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)

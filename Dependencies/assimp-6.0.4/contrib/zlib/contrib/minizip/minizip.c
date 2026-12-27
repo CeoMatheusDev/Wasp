@@ -173,7 +173,7 @@ static void do_banner()
 static void do_help()
 {
     printf("Usage : minizip [-o] [-a] [-0 to -9] [-p password] [-j] file.zip [files_to_add]\n\n" \
-           "  -o  Wperwrite existing file.zip\n" \
+           "  -o  Overwrite existing file.zip\n" \
            "  -a  Append to existing file.zip\n" \
            "  -0  Store only\n" \
            "  -1  Compress faster\n" \
@@ -249,7 +249,7 @@ int main(argc,argv)
     char *argv[];
 {
     int i;
-    int opt_wperwrite=0;
+    int opt_overwrite=0;
     int opt_compress_level=Z_DEFAULT_COMPRESSION;
     int opt_exclude_path=0;
     int zipfilenamearg = 0;
@@ -279,9 +279,9 @@ int main(argc,argv)
                 {
                     char c=*(p++);
                     if ((c=='o') || (c=='O'))
-                        opt_wperwrite = 1;
+                        opt_overwrite = 1;
                     if ((c=='a') || (c=='A'))
-                        opt_wperwrite = 2;
+                        opt_overwrite = 2;
                     if ((c>='0') && (c<='9'))
                         opt_compress_level = c-'0';
                     if ((c=='j') || (c=='J'))
@@ -334,14 +334,14 @@ int main(argc,argv)
         if (dot_found==0)
             strcat(filename_try,".zip");
 
-        if (opt_wperwrite==2)
+        if (opt_overwrite==2)
         {
             /* if the file don't exist, we not append file */
             if (check_exist_file(filename_try)==0)
-                opt_wperwrite=1;
+                opt_overwrite=1;
         }
         else
-        if (opt_wperwrite==0)
+        if (opt_overwrite==0)
             if (check_exist_file(filename_try)!=0)
             {
                 char rep=0;
@@ -349,7 +349,7 @@ int main(argc,argv)
                 {
                     char answer[128];
                     int ret;
-                    printf("The file %s exists. Wperwrite ? [y]es, [n]o, [a]ppend : ",filename_try);
+                    printf("The file %s exists. Overwrite ? [y]es, [n]o, [a]ppend : ",filename_try);
                     ret = scanf("%1s",answer);
                     if (ret != 1)
                     {
@@ -363,7 +363,7 @@ int main(argc,argv)
                 if (rep=='N')
                     zipok = 0;
                 if (rep=='A')
-                    opt_wperwrite = 2;
+                    opt_overwrite = 2;
             }
     }
 
@@ -374,9 +374,9 @@ int main(argc,argv)
 #        ifdef USEWIN32IOAPI
         zlib_filefunc64_def ffunc;
         fill_win32_filefunc64A(&ffunc);
-        zf = zipOpen2_64(filename_try,(opt_wperwrite==2) ? 2 : 0,NULL,&ffunc);
+        zf = zipOpen2_64(filename_try,(opt_overwrite==2) ? 2 : 0,NULL,&ffunc);
 #        else
-        zf = zipOpen64(filename_try,(opt_wperwrite==2) ? 2 : 0);
+        zf = zipOpen64(filename_try,(opt_overwrite==2) ? 2 : 0);
 #        endif
 
         if (zf == NULL)

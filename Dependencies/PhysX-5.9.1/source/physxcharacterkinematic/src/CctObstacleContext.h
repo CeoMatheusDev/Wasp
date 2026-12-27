@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,7 +29,7 @@ namespace Cct
 									~HandleManager();
 
 						Handle		Add(void* object);
-						void		Remwpe(Handle handle);
+						void		Remove(Handle handle);
 						void*		GetObject(Handle handle)	const;	// Returns object according to handle.
 						bool		UpdateObject(Handle handle, void* object);
 
@@ -64,14 +64,14 @@ namespace Cct
 		virtual									~ObstacleContext();
 
 		// PxObstacleContext
-		virtual	void							release()	PX_WPERRIDE	PX_FINAL;
-		virtual PxControllerManager&			getControllerManager() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxObstacleHandle				addObstacle(const PxObstacle& obstacle)	PX_WPERRIDE	PX_FINAL;
-		virtual	bool							remwpeObstacle(PxObstacleHandle handle)	PX_WPERRIDE	PX_FINAL;
-		virtual	bool							updateObstacle(PxObstacleHandle handle, const PxObstacle& obstacle)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32							getNbObstacles()		const	PX_WPERRIDE	PX_FINAL;
-		virtual	const PxObstacle*				getObstacle(PxU32 i)	const	PX_WPERRIDE	PX_FINAL;
-		virtual	const PxObstacle*				getObstacleByHandle(PxObstacleHandle handle)	const	PX_WPERRIDE	PX_FINAL;
+		virtual	void							release()	PX_OVERRIDE	PX_FINAL;
+		virtual PxControllerManager&			getControllerManager() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxObstacleHandle				addObstacle(const PxObstacle& obstacle)	PX_OVERRIDE	PX_FINAL;
+		virtual	bool							removeObstacle(PxObstacleHandle handle)	PX_OVERRIDE	PX_FINAL;
+		virtual	bool							updateObstacle(PxObstacleHandle handle, const PxObstacle& obstacle)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32							getNbObstacles()		const	PX_OVERRIDE	PX_FINAL;
+		virtual	const PxObstacle*				getObstacle(PxU32 i)	const	PX_OVERRIDE	PX_FINAL;
+		virtual	const PxObstacle*				getObstacleByHandle(PxObstacleHandle handle)	const	PX_OVERRIDE	PX_FINAL;
 		//~PxObstacleContext
 
 				const PxObstacle*				raycastSingle(PxGeomRaycastHit& hit, const PxVec3& origin, const PxVec3& unitDir, PxReal distance, PxObstacleHandle& obstacleHandle)	const;

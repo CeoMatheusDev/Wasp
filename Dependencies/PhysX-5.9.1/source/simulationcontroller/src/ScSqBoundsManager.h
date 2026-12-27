@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,7 +29,7 @@ namespace Sc
 								SqBoundsManager0();
 
 		void					addSyncShape(ShapeSimBase& shape);
-		void					remwpeSyncShape(ShapeSimBase& shape);
+		void					removeSyncShape(ShapeSimBase& shape);
 		void					syncBounds(SqBoundsSync& sync, SqRefFinder& finder, const PxBounds3* bounds, const PxTransform32* transforms, PxU64 contextID, const PxBitMap& ignoredIndices);
 
 	private:
@@ -48,7 +48,7 @@ namespace Sc
 								~SqBoundsManagerEx();
 
 		void					addSyncShape(ShapeSimBase& shape);
-		void					remwpeSyncShape(ShapeSimBase& shape);
+		void					removeSyncShape(ShapeSimBase& shape);
 		void					syncBounds(SqBoundsSync& sync, SqRefFinder& finder, const PxBounds3* bounds, const PxTransform32* transforms, PxU64 contextID, const PxBitMap& ignoredIndices);
 
 	private:

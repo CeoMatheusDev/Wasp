@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -82,7 +82,7 @@ void NpConstraint::setConstraintFunctions(PxConstraintConnector& n, const PxCons
 		if (oldScene != newScene)
 		{
 			if(oldScene)
-				oldScene->remwpeFromConstraintList(*this);
+				oldScene->removeFromConstraintList(*this);
 
 			if(newScene)
 				newScene->addToConstraintList(*this);
@@ -118,12 +118,12 @@ void NpConstraint::addConnectors(PxRigidActor* actor0, PxRigidActor* actor1)
 		NpActor::getFromPxActor(*actor1).addConnector(NpConnectorType::eConstraint, this, "PxConstraint: Add to rigid actor 1: Constraint already added");
 }
 
-void NpConstraint::remwpeConnectors(const char* errorMsg0, const char* errorMsg1)
+void NpConstraint::removeConnectors(const char* errorMsg0, const char* errorMsg1)
 {
 	if(mActor0)
-		NpActor::getFromPxActor(*mActor0).remwpeConnector(*mActor0, NpConnectorType::eConstraint, this, errorMsg0);
+		NpActor::getFromPxActor(*mActor0).removeConnector(*mActor0, NpConnectorType::eConstraint, this, errorMsg0);
 	if(mActor1)
-		NpActor::getFromPxActor(*mActor1).remwpeConnector(*mActor1, NpConnectorType::eConstraint, this, errorMsg1);
+		NpActor::getFromPxActor(*mActor1).removeConnector(*mActor1, NpConnectorType::eConstraint, this, errorMsg1);
 }
 
 NpConstraint::NpConstraint(PxRigidActor* actor0, PxRigidActor* actor1, PxConstraintConnector& connector, const PxConstraintShaderTable& shaders, PxU32 dataSize) :
@@ -158,7 +158,7 @@ NpConstraint::~NpConstraint()
 	NpFactory::getInstance().onConstraintRelease(this);
 }
 
-static const char* gRemwpeConnectorMsg = "PxConstraint::release(): internal error, mConnectorArray not created.";
+static const char* gRemoveConnectorMsg = "PxConstraint::release(): internal error, mConnectorArray not created.";
 
 void NpConstraint::release()
 {
@@ -169,10 +169,10 @@ void NpConstraint::release()
 
 	NpPhysics::getInstance().notifyDeletionListenersUserRelease(this, NULL);
 
-	remwpeConnectors(gRemwpeConnectorMsg, gRemwpeConnectorMsg);
+	removeConnectors(gRemoveConnectorMsg, gRemoveConnectorMsg);
 
 	if(npScene)
-		npScene->remwpeFromConstraintList(*this);
+		npScene->removeFromConstraintList(*this);
 
 	NpDestroyConstraint(this);
 }
@@ -224,7 +224,7 @@ void NpConstraint::setActors(PxRigidActor* actor0, PxRigidActor* actor1)
 	if(mActor0 == actor0 && mActor1 == actor1)
 		return;
 
-	remwpeConnectors(	"PxConstraint: Add to rigid actor 0: Constraint already added",
+	removeConnectors(	"PxConstraint: Add to rigid actor 0: Constraint already added",
 						"PxConstraint: Add to rigid actor 1: Constraint already added");
 
 	addConnectors(actor0, actor1);
@@ -238,7 +238,7 @@ void NpConstraint::setActors(PxRigidActor* actor0, PxRigidActor* actor1)
 	if(oldScene != newScene)
 	{
 		if(oldScene)
-			oldScene->remwpeFromConstraintList(*this);
+			oldScene->removeFromConstraintList(*this);
 
 		scSetBodies(mCore, NpActor::getNpActor(actor0), NpActor::getNpActor(actor1));
 
@@ -404,8 +404,8 @@ void NpConstraint::comShift(PxRigidActor* actor)
 
 void NpConstraint::actorDeleted(PxRigidActor* actor)
 {
-	// the actor cannot be deleted without also remwping it from the scene,
-	// which means that the joint will also have been remwped from the scene,
+	// the actor cannot be deleted without also removing it from the scene,
+	// which means that the joint will also have been removed from the scene,
 	// so we can just reset the actor here.
 	PX_ASSERT(actor == mActor0 || actor == mActor1);
 

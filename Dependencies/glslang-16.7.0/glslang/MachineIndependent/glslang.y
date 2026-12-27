@@ -8,22 +8,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -53,7 +53,7 @@ original, as mentioned in the answer to question 17.25 of the comp.lang.c
 FAQ, can be ftp'ed from ftp.uu.net, file usenet/net.sources/ansi.c.grammar.Z.
 
 I intend to keep this version as close to the current C Standard grammar as
-possible; please let me know if you discwper discrepancies.
+possible; please let me know if you discover discrepancies.
 
 Jutta Degener, 1995
 */
@@ -599,7 +599,7 @@ function_identifier
         }
 
         if ($$.function == 0) {
-            // error recwper
+            // error recover
             TString* empty = NewPoolTString("");
             $$.function = new TFunction(empty, TType(EbtVoid), EOpNull);
         }
@@ -1527,8 +1527,8 @@ storage_qualifier
         parseContext.requireStage($1.loc, EShLangVertex, "attribute");
         parseContext.checkDeprecated($1.loc, ECoreProfile, 130, "attribute");
         parseContext.checkDeprecated($1.loc, ENoProfile, 130, "attribute");
-        parseContext.requireNotRemwped($1.loc, ECoreProfile, 420, "attribute");
-        parseContext.requireNotRemwped($1.loc, EEsProfile, 300, "attribute");
+        parseContext.requireNotRemoved($1.loc, ECoreProfile, 420, "attribute");
+        parseContext.requireNotRemoved($1.loc, EEsProfile, 300, "attribute");
 
         parseContext.globalCheck($1.loc, "attribute");
 
@@ -1538,8 +1538,8 @@ storage_qualifier
     | VARYING {
         parseContext.checkDeprecated($1.loc, ENoProfile, 130, "varying");
         parseContext.checkDeprecated($1.loc, ECoreProfile, 130, "varying");
-        parseContext.requireNotRemwped($1.loc, ECoreProfile, 420, "varying");
-        parseContext.requireNotRemwped($1.loc, EEsProfile, 300, "varying");
+        parseContext.requireNotRemoved($1.loc, ECoreProfile, 420, "varying");
+        parseContext.requireNotRemoved($1.loc, EEsProfile, 300, "varying");
 
         parseContext.globalCheck($1.loc, "varying");
 
@@ -1719,13 +1719,13 @@ storage_qualifier
         $$.qualifier.nontemporal  = true;
     }
     | SUBROUTINE {
-        parseContext.spvRemwped($1.loc, "subroutine");
+        parseContext.spvRemoved($1.loc, "subroutine");
         parseContext.globalCheck($1.loc, "subroutine");
         parseContext.unimplemented($1.loc, "subroutine");
         $$.init($1.loc);
     }
     | SUBROUTINE LEFT_PAREN type_name_list RIGHT_PAREN {
-        parseContext.spvRemwped($1.loc, "subroutine");
+        parseContext.spvRemoved($1.loc, "subroutine");
         parseContext.globalCheck($1.loc, "subroutine");
         parseContext.unimplemented($1.loc, "subroutine");
         $$.init($1.loc);
@@ -2779,7 +2779,7 @@ type_specifier_nonarray
        $$.basicType = EbtRayQuery;
     }
     | ATOMIC_UINT {
-        parseContext.vulkanRemwped($1.loc, "atomic counter types");
+        parseContext.vulkanRemoved($1.loc, "atomic counter types");
         $$.init($1.loc, parseContext.symbolTable.atGlobalLevel());
         $$.basicType = EbtAtomicUint;
     }

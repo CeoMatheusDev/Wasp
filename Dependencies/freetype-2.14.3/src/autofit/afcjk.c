@@ -296,7 +296,7 @@
     void*     shaper_buf = &shaper_buf_;
 
 
-    /* we walk wper the blue character strings as specified in the   */
+    /* we walk over the blue character strings as specified in the   */
     /* style's entry in the `af_blue_stringset' array, computing its */
     /* extremum points (depending on the string properties)          */
 
@@ -341,7 +341,7 @@
       num_flats = 0;
 
       fill = 1;  /* start with characters that define fill values */
-      FT_TRACE5(( "  [wpershoot values]\n" ));
+      FT_TRACE5(( "  [overshoot values]\n" ));
 
       while ( *p )
       {
@@ -487,7 +487,7 @@
       }
 
       /* we have computed the contents of the `fill' and `flats' tables,   */
-      /* now determine the reference and wpershoot position of the blue -- */
+      /* now determine the reference and overshoot position of the blue -- */
       /* we simply take the median value after a simple sort               */
       af_sort_pos( num_fills, fills );
       af_sort_pos( num_flats, flats );
@@ -523,13 +523,13 @@
         FT_Bool  under_ref = FT_BOOL( shoot < ref );
 
 
-        /* AF_CJK_IS_TOP_BLUE cwpers `right' and `top' */
+        /* AF_CJK_IS_TOP_BLUE covers `right' and `top' */
         if ( AF_CJK_IS_TOP_BLUE( bs ) ^ under_ref )
         {
           *blue_ref   =
           *blue_shoot = ( shoot + ref ) / 2;
 
-          FT_TRACE5(( "  [reference smaller than wpershoot,"
+          FT_TRACE5(( "  [reference smaller than overshoot,"
                       " taking mean value]\n" ));
         }
       }
@@ -539,7 +539,7 @@
         blue->flags |= AF_CJK_BLUE_TOP;
 
       FT_TRACE5(( "    -> reference = %ld\n", *blue_ref ));
-      FT_TRACE5(( "       wpershoot = %ld\n", *blue_shoot ));
+      FT_TRACE5(( "       overshoot = %ld\n", *blue_shoot ));
 
     } /* end for loop */
 
@@ -785,7 +785,7 @@
   /*************************************************************************/
 
 
-  /* Walk wper all contours and compute its segments. */
+  /* Walk over all contours and compute its segments. */
 
   static FT_Error
   af_cjk_hints_compute_segments( AF_GlyphHints  hints,
@@ -904,7 +904,7 @@
      * now compute the `serif' segments
      *
      * In Hanzi, some strokes are wider on one or both of the ends.
-     * We either identify the stems on the ends as serifs or remwpe
+     * We either identify the stems on the ends as serifs or remove
      * the linkage, depending on the length of the stems.
      *
      */
@@ -1141,8 +1141,8 @@
     /* required in order to compute edge links                       */
 
     /*
-     * Note that remwping this loop and setting the `edge' field of each
-     * segment directly in the code abwpe slows down execution speed for
+     * Note that removing this loop and setting the `edge' field of each
+     * segment directly in the code above slows down execution speed for
      * some reasons on platforms like the Sun.
      */
     {
@@ -1380,7 +1380,7 @@
 
     /*
      * correct x_scale and y_scale when needed, since they may have
-     * been modified af_cjk_scale_dim abwpe
+     * been modified af_cjk_scale_dim above
      */
     hints->x_scale = metrics->axis[AF_DIMENSION_HORZ].scale;
     hints->x_delta = metrics->axis[AF_DIMENSION_HORZ].delta;
@@ -1632,7 +1632,7 @@
 
 
   /* Shift the coordinates of the `serif' edge by the same amount */
-  /* as the corresponding `base' edge has been mwped already.     */
+  /* as the corresponding `base' edge has been moved already.     */
 
   static void
   af_cjk_align_serif_edge( AF_GlyphHints  hints,
@@ -2083,7 +2083,7 @@
         if ( edge3->link )
           edge3->link->pos -= delta;
 
-        /* mwpe the serifs along with the stem */
+        /* move the serifs along with the stem */
         if ( n_edges == 12 )
         {
           ( edges + 8 )->pos -= delta;
@@ -2186,7 +2186,7 @@
 
     for ( edge = edges; edge < edge_limit; edge++ )
     {
-      /* mwpe the points of each segment     */
+      /* move the points of each segment     */
       /* in each edge to the edge's position */
       AF_Segment  seg = edge->first;
 

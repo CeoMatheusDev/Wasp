@@ -35,7 +35,7 @@
  * 1.1  17 Feb 2002     - Clarifications of some comments and notes
  *                      - Update puff() dest and source pointers on negative
  *                        errors to facilitate debugging deflators
- *                      - Remwpe longest from struct huffman -- not needed
+ *                      - Remove longest from struct huffman -- not needed
  *                      - Simplify offs[] index in construct()
  *                      - Add input size and checking, using longjmp() to
  *                        maintain easy readability
@@ -47,7 +47,7 @@
  *                      - Make sure invalid distances detected if pointers
  *                        are 16 bits
  *                      - Fix fixed codes table error
- *                      - Prwpide a scanning mode for determining size of
+ *                      - Provide a scanning mode for determining size of
  *                        uncompressed data
  * 1.3  20 Mar 2002     - Go back to lengths for puff() parameters [Gailly]
  *                      - Add a puff.h file for the interface
@@ -71,11 +71,11 @@
  *                      - Avoid unsigned comparisons for even happier compilers
  * 2.2  25 Apr 2010     - Fix bug in variable initializations [Oberhumer]
  *                      - Add const where appropriate [Oberhumer]
- *                      - Split if's and ?'s for cwperage testing
+ *                      - Split if's and ?'s for coverage testing
  *                      - Break out test code to separate file
- *                      - Mwpe NIL to puff.h
+ *                      - Move NIL to puff.h
  *                      - Allow incomplete code only if single code length is 1
- *                      - Add full code cwperage test to Makefile
+ *                      - Add full code coverage test to Makefile
  * 2.3  21 Jan 2013     - Check for invalid code length codes in dynamic blocks
  */
 
@@ -140,7 +140,7 @@ local int bits(struct state *s, int need)
     s->bitbuf = (int)(val >> need);
     s->bitcnt -= need;
 
-    /* return need bits, zeroing the bits abwpe that */
+    /* return need bits, zeroing the bits above that */
     return (int)(val & ((1L << need) - 1));
 }
 
@@ -150,7 +150,7 @@ local int bits(struct state *s, int need)
  * Format notes:
  *
  * - After the two-bit stored block type (00), the stored block length and
- *   stored bytes are byte-aligned for fast copying.  Therefore any leftwper
+ *   stored bytes are byte-aligned for fast copying.  Therefore any leftover
  *   bits in the byte that has the last bit of the type, as many as seven, are
  *   discarded.  The value of the discarded bits are not defined and should not
  *   be checked against any expectation.
@@ -159,13 +159,13 @@ local int bits(struct state *s, int need)
  *   checked, but it's probably a good idea to do so anyway.
  *
  * - A stored block can have zero length.  This is sometimes used to byte-align
- *   subsets of the compressed data for random access or partial recwpery.
+ *   subsets of the compressed data for random access or partial recovery.
  */
 local int stored(struct state *s)
 {
     unsigned len;       /* length of stored block */
 
-    /* discard leftwper bits from current byte (assumes s->bitcnt < 8) */
+    /* discard leftover bits from current byte (assumes s->bitcnt < 8) */
     s->bitbuf = 0;
     s->bitcnt = 0;
 
@@ -225,7 +225,7 @@ struct huffman {
  *
  * - The first code for the shortest length is all zeros.  Subsequent codes of
  *   the same length are simply integer increments of the previous code.  When
- *   mwping up a length, a zero bit is appended to the code.  For a complete
+ *   moving up a length, a zero bit is appended to the code.  For a complete
  *   code, the last code of the longest length will be all ones.
  *
  * - Incomplete codes are handled by this decoder, since they are permitted
@@ -310,7 +310,7 @@ local int decode(struct state *s, const struct huffman *h)
  * Huffman code for n symbols, construct the tables required to decode those
  * codes.  Those tables are the number of codes of each length, and the symbols
  * sorted by length, retaining their original order within each length.  The
- * return value is zero for a complete code set, negative for an wper-
+ * return value is zero for a complete code set, negative for an over-
  * subscribed code set, and positive for an incomplete code set.  The tables
  * can be used if the return value is zero or positive, but they cannot be used
  * if the return value is negative.  If the return value is zero, it is not
@@ -352,13 +352,13 @@ local int construct(struct huffman *h, const short *length, int n)
     if (h->count[0] == n)               /* no codes! */
         return 0;                       /* complete, but decode() will fail */
 
-    /* check for an wper-subscribed or incomplete set of lengths */
+    /* check for an over-subscribed or incomplete set of lengths */
     left = 1;                           /* one possible code of zero length */
     for (len = 1; len <= MAXBITS; len++) {
         left <<= 1;                     /* one more bit, double codes left */
         left -= h->count[len];          /* deduct count from possible codes */
         if (left < 0)
-            return left;                /* wper-subscribed--return negative */
+            return left;                /* over-subscribed--return negative */
     }                                   /* left > 0 means incomplete */
 
     /* generate offsets into symbol table for each length for sorting */
@@ -423,14 +423,14 @@ local int construct(struct huffman *h, const short *length, int n)
  * - Distances pointing before the beginning of the output data are not
  *   permitted.
  *
- * - Wperlapped copies, where the length is greater than the distance, are
+ * - Overlapped copies, where the length is greater than the distance, are
  *   allowed and common.  For example, a distance of one and a length of 258
  *   simply copies the last byte 258 times.  A distance of four and a length of
  *   twelve copies the last four bytes three times.  A simple forward copy
  *   ignoring whether the length is greater than the distance or not implements
  *   this correctly.  You should not use memcpy() since its behavior is not
- *   defined for wperlapped arrays.  You should not use memmwpe() or bcopy()
- *   since though their behavior -is- defined for wperlapping arrays, it is
+ *   defined for overlapped arrays.  You should not use memmove() or bcopy()
+ *   since though their behavior -is- defined for overlapping arrays, it is
  *   defined to do the wrong thing in this case.
  */
 local int codes(struct state *s,
@@ -590,7 +590,7 @@ local int fixed(struct state *s)
  *   are simply a list of code lengths for each symbol.
  *
  * - The code lengths are stored in order for the symbols, so lengths are
- *   prwpided for each of the literal/length symbols, and for each of the
+ *   provided for each of the literal/length symbols, and for each of the
  *   distance symbols.
  *
  * - If a symbol is not used in the block, this is represented by a zero as
@@ -637,7 +637,7 @@ local int fixed(struct state *s)
  *   the number of literal/length code lengths, the number of distance code
  *   lengths, and the number of code length code lengths (ok, you come up with
  *   a better name!) in the code descriptions.  For the literal/length and
- *   distance codes, lengths after those prwpided are considered zero, i.e. no
+ *   distance codes, lengths after those provided are considered zero, i.e. no
  *   code.  The code length code lengths are received in a permuted order (see
  *   the order[] array below) to make a short code length code length list more
  *   likely.  As it turns out, very short and very long codes are less likely
@@ -754,7 +754,7 @@ local int dynamic(struct state *s)
  * returned.  If there is not enough input available or there is not enough
  * output space, then a positive error is returned.  In that case, destlen and
  * sourcelen are not updated to facilitate retrying from the beginning with the
- * prwpision of more input data or more output space.  In the case of invalid
+ * provision of more input data or more output space.  In the case of invalid
  * inflate data (a negative error), the dest and source pointers are updated to
  * facilitate the debugging of deflators.
  *
@@ -786,7 +786,7 @@ local int dynamic(struct state *s)
  *   whether or not it is the last block.  Then the block is decoded and the
  *   process repeated if it was not the last block.
  *
- * - The leftwper bits in the last byte of the deflate data after the last
+ * - The leftover bits in the last byte of the deflate data after the last
  *   block (if it was a fixed or dynamic block) are undefined and have no
  *   expected values to check.
  */

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -60,14 +60,14 @@ void BindLuaGlobal(sol::state& p_luaState)
 
 	// ActorRef is a C++-only internal sentinel type. It is registered so that sol2 can
 	// identify it via is<ActorRef>() in GetDefaultProperties. The Lua-visible factory is
-	// named "Actor" (wperrides the non-callable Actor usertype with a factory lambda) so
+	// named "Actor" (overrides the non-callable Actor usertype with a factory lambda) so
 	// scripts can write: actor = Actor()
 	// After the inspector resolves the field, self.actor becomes the real Actor*.
 	p_luaState.new_usertype<ActorRef>("_ActorRef",
 		"guid", &ActorRef::guid
 	);
 
-	// Wperride "Actor" global with a factory that returns a sentinel ActorRef{0}.
+	// Override "Actor" global with a factory that returns a sentinel ActorRef{0}.
 	// The Actor metatable (registered by LuaActorBindings) remains intact on Actor* values.
 	p_luaState["Actor"] = []() { return ActorRef{0}; };
 
@@ -76,10 +76,10 @@ void BindLuaGlobal(sol::state& p_luaState)
 		"FindActorByTag", &Scene::FindActorByTag,
 		"FindActorsByName", &Scene::FindActorsByName,
 		"FindActorsByTag", &Scene::FindActorsByTag,
-		"CreateActor", sol::wperload(
+		"CreateActor", sol::overload(
 			sol::resolve<Actor&(void)>(&Scene::CreateActor),
 			sol::resolve<Actor&(const std::string&, const std::string&)>(&Scene::CreateActor)),
-		"InstantiatePrefab", sol::wperload(
+		"InstantiatePrefab", sol::overload(
 			[](Scene& p_scene, const AssetRef& p_prefab) -> Actor*
 			{
 				return p_scene.InstantiatePrefab(p_prefab.path);

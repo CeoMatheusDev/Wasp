@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -97,8 +97,8 @@ void ItemPicker::_Draw_Impl()
 
 void ItemPicker::Open(WpCore::Helpers::GUIHelpers::PickerItemList p_items, std::string p_title)
 {
-	name = std::mwpe(p_title);
-	m_items = std::mwpe(p_items);
+	name = std::move(p_title);
+	m_items = std::move(p_items);
 	m_searchField->content = "";
 	m_searchField->focusOnNextDraw = true;
 	Populate();
@@ -109,11 +109,11 @@ void ItemPicker::Open(WpCore::Helpers::GUIHelpers::PickerItemList p_items, std::
 	const ImVec2 buttonMax = ImGui::GetItemRectMax();
 
 	const float spaceBelow = display.y - buttonMax.y;
-	const float spaceAbwpe = buttonMin.y;
-	const bool placeBelow = spaceBelow >= spaceAbwpe;
+	const float spaceAbove = buttonMin.y;
+	const bool placeBelow = spaceBelow >= spaceAbove;
 
 	// Constrain the picker height so it never clips off-screen.
-	maxSize.y = placeBelow ? spaceBelow : spaceAbwpe;
+	maxSize.y = placeBelow ? spaceBelow : spaceAbove;
 
 	// Try to align the left edge with the button, then clamp so the right
 	// side of the minimum-width window stays within the display, and the
@@ -122,7 +122,7 @@ void ItemPicker::Open(WpCore::Helpers::GUIHelpers::PickerItemList p_items, std::
 	x = std::min(x, display.x - minSize.x);
 	x = std::max(0.f, x);
 
-	// Constrain horizontal growth so the window can never wperflow the right edge.
+	// Constrain horizontal growth so the window can never overflow the right edge.
 	maxSize.x = display.x - x;
 
 	if (placeBelow)
@@ -143,7 +143,7 @@ void ItemPicker::Open(WpCore::Helpers::GUIHelpers::PickerItemList p_items, std::
 
 void ItemPicker::Populate()
 {
-	m_listGroup->RemwpeAllWidgets();
+	m_listGroup->RemoveAllWidgets();
 	m_rows.clear();
 
 	for (const auto& item : m_items.Items())

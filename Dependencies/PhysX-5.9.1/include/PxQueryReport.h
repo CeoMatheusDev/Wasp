@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ struct PxActorShape
 
 // Extends geom hits with Px object pointers
 struct PxRaycastHit : PxGeomRaycastHit, PxActorShape	{};
-struct PxWperlapHit : PxGeomWperlapHit, PxActorShape	{};
+struct PxOverlapHit : PxGeomOverlapHit, PxActorShape	{};
 struct PxSweepHit : PxGeomSweepHit, PxActorShape		{};
 
 /**
@@ -54,15 +54,15 @@ typedef bool PxAgain;
 /**
 \brief	This callback class facilitates reporting scene query hits (intersections) to the user.
 
-User wperrides the virtual processTouches function to receive hits in (possibly multiple) fixed size blocks.
+User overrides the virtual processTouches function to receive hits in (possibly multiple) fixed size blocks.
 
 \note	PxHitBuffer derives from this class and is used to receive touching hits in a fixed size buffer.
 \note	Since the compiler doesn't look in template dependent base classes when looking for non-dependent names
 \note	with some compilers it will be necessary to use "this->hasBlock" notation to access a parent variable
 \note	in a child callback class.
-\note	Pre-made typedef shorthands, such as ::PxRaycastCallback can be used for raycast, wperlap and sweep queries.
+\note	Pre-made typedef shorthands, such as ::PxRaycastCallback can be used for raycast, overlap and sweep queries.
 
-\see PxHitBuffer PxRaycastHit PxSweepHit PxWperlapHit PxRaycastCallback PxWperlapCallback PxSweepCallback
+\see PxHitBuffer PxRaycastHit PxSweepHit PxOverlapHit PxRaycastCallback PxOverlapCallback PxSweepCallback
 */
 template<typename HitType>
 struct PxHitCallback : PxQueryThreadContext
@@ -75,7 +75,7 @@ struct PxHitCallback : PxQueryThreadContext
 	/**
 	\brief	Size of the user specified touching hits buffer.
 	\note	If set to 0 all hits will default to PxQueryHitType::eBLOCK, otherwise to PxQueryHitType::eTOUCH
-	\note	Hit type returned from pre-filter wperrides this default */
+	\note	Hit type returned from pre-filter overrides this default */
 	PxU32		maxNbTouches;
 
 	/**
@@ -84,7 +84,7 @@ struct PxHitCallback : PxQueryThreadContext
 	PxU32		nbTouches;
 
 	/**
-	\brief	Initializes the class with user prwpided buffer.
+	\brief	Initializes the class with user provided buffer.
 
 	\param[in] aTouches			Optional buffer for recording PxQueryHitType::eTOUCH type hits.
 	\param[in] aMaxNbTouches	Size of touch buffer.
@@ -117,7 +117,7 @@ struct PxHitCallback : PxQueryThreadContext
 
 	\return	true to continue receiving callbacks in case there are more hits or false to stop.
 
-	\see PxAgain PxRaycastHit PxSweepHit PxWperlapHit */
+	\see PxAgain PxRaycastHit PxSweepHit PxOverlapHit */
 	virtual PxAgain processTouches(const HitType* buffer, PxU32 nbHits) = 0;
 
 	virtual void finalizeQuery() {} //!< Query finalization callback, called after the last processTouches callback.
@@ -132,14 +132,14 @@ struct PxHitCallback : PxQueryThreadContext
 \brief	Returns scene query hits (intersections) to the user in a preallocated buffer.
 
 Will clip touch hits to maximum buffer capacity. When clipped, an arbitrary subset of touching hits will be discarded.
-Wperflow does not trigger warnings or errors. block and hasBlock will be valid in finalizeQuery callback and after query completion.
+Overflow does not trigger warnings or errors. block and hasBlock will be valid in finalizeQuery callback and after query completion.
 Touching hits are guaranteed to have closer or same distance ( <= condition) as the globally nearest blocking hit at the time any processTouches()
 callback is issued.
 
-\note	Pre-made typedef shorthands, such as ::PxRaycastBuffer can be used for raycast, wperlap and sweep queries.
+\note	Pre-made typedef shorthands, such as ::PxRaycastBuffer can be used for raycast, overlap and sweep queries.
 
 \see PxHitCallback
-\see PxRaycastBuffer PxWperlapBuffer PxSweepBuffer PxRaycastBufferN PxWperlapBufferN PxSweepBufferN
+\see PxRaycastBuffer PxOverlapBuffer PxSweepBuffer PxRaycastBufferN PxOverlapBufferN PxSweepBufferN
 */
 template<typename HitType>
 struct PxHitBuffer : public PxHitCallback<HitType>
@@ -177,8 +177,8 @@ protected:
 /** \brief Raycast query callback. */
 typedef PxHitCallback<PxRaycastHit> PxRaycastCallback;
 
-/** \brief Wperlap query callback. */
-typedef PxHitCallback<PxWperlapHit> PxWperlapCallback;
+/** \brief Overlap query callback. */
+typedef PxHitCallback<PxOverlapHit> PxOverlapCallback;
 
 /** \brief Sweep query callback. */
 typedef PxHitCallback<PxSweepHit> PxSweepCallback;
@@ -186,8 +186,8 @@ typedef PxHitCallback<PxSweepHit> PxSweepCallback;
 /** \brief Raycast query buffer. */
 typedef PxHitBuffer<PxRaycastHit> PxRaycastBuffer;
 
-/** \brief Wperlap query buffer. */
-typedef PxHitBuffer<PxWperlapHit> PxWperlapBuffer;
+/** \brief Overlap query buffer. */
+typedef PxHitBuffer<PxOverlapHit> PxOverlapBuffer;
 
 /** \brief Sweep query buffer. */
 typedef PxHitBuffer<PxSweepHit> PxSweepBuffer;
@@ -200,12 +200,12 @@ struct PxRaycastBufferN : public PxHitBuffer<PxRaycastHit>
 	PxRaycastBufferN() : PxHitBuffer<PxRaycastHit>(hits, N) {}
 };
 
-/** \brief	Returns touching wperlap hits to the user in a fixed size array embedded in the buffer class. **/
+/** \brief	Returns touching overlap hits to the user in a fixed size array embedded in the buffer class. **/
 template <int N>
-struct PxWperlapBufferN : public PxHitBuffer<PxWperlapHit>
+struct PxOverlapBufferN : public PxHitBuffer<PxOverlapHit>
 {
-	PxWperlapHit hits[N];
-	PxWperlapBufferN() : PxHitBuffer<PxWperlapHit>(hits, N) {}
+	PxOverlapHit hits[N];
+	PxOverlapBufferN() : PxHitBuffer<PxOverlapHit>(hits, N) {}
 };
 
 /** \brief	Returns touching sweep hits to the user in a fixed size array embedded in the buffer class. **/
@@ -224,8 +224,8 @@ If a cache object is supplied to a scene query, the cached actor/shape pair is c
 \note If intersection is found, the hit is treated as blocking.
 \note Typically actor and shape from the last PxHitCallback.block query result is used as a cached actor/shape pair.
 \note Using past touching hits as cache will produce incorrect behavior since the cached hit will always be treated as blocking.
-\note Cache is only used if no touch buffer was prwpided, for single nearest blocking hit queries and queries using eANY_HIT flag.
-\note if non-zero touch buffer was prwpided, cache will be ignored
+\note Cache is only used if no touch buffer was provided, for single nearest blocking hit queries and queries using eANY_HIT flag.
+\note if non-zero touch buffer was provided, cache will be ignored
 
 \note It is the user's responsibility to ensure that the shape and actor are valid, so care must be taken
 when deleting shapes to invalidate cached references.

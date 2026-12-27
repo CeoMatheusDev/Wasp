@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,7 +25,7 @@ namespace physx
 	class PxsIslandIndices;
 	struct PxsIndexedInteraction;
 	struct PxsIndexedContactManager;
-	struct PxsExternalAccelerationPrwpider;
+	struct PxsExternalAccelerationProvider;
 
 	namespace Dy
 	{
@@ -52,7 +52,7 @@ namespace physx
 			PxsBodyCore**				bodyCoreArray;
 
 			PxU32						solverBodyOffset;
-			PxsExternalAccelerationPrwpider* externalAccelerations;
+			PxsExternalAccelerationProvider* externalAccelerations;
 
 			SolverIslandObjectsStep() : bodies(NULL), articulations(NULL), articulationOwners(NULL),
 				contactManagers(NULL), islandIds(NULL), numIslands(0), nodeIndexArray(NULL), constraintDescs(NULL), motionVelocities(NULL), bodyCoreArray(NULL),
@@ -127,13 +127,13 @@ public:
 	virtual								~DynamicsTGSContext();
 
 	// Context
-	virtual	void						destroy()	PX_WPERRIDE;
+	virtual	void						destroy()	PX_OVERRIDE;
 	virtual void						update(	Cm::FlushPool& flushPool, PxBaseTask* continuation, PxBaseTask* postPartitioningTask, PxBaseTask* lostTouchTask,
 												PxvNphaseImplementationContext* nphase, PxU32 maxPatchesPerCM, PxU32 maxArticulationLinks,
-												PxReal dt, const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_WPERRIDE;
-	virtual void						mergeResults()	PX_WPERRIDE;
-	virtual void						setSimulationController(PxsSimulationController* simulationController)	PX_WPERRIDE	{ mSimulationController = simulationController; }
-	virtual PxSolverType::Enum			getSolverType()	const	PX_WPERRIDE	{ return PxSolverType::eTGS;	}
+												PxReal dt, const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_OVERRIDE;
+	virtual void						mergeResults()	PX_OVERRIDE;
+	virtual void						setSimulationController(PxsSimulationController* simulationController)	PX_OVERRIDE	{ mSimulationController = simulationController; }
+	virtual PxSolverType::Enum			getSolverType()	const	PX_OVERRIDE	{ return PxSolverType::eTGS;	}
 		
 	//~Context
 
@@ -188,7 +188,7 @@ protected:
 
 			void parallelWritebackConstraintsIteration(const PxSolverConstraintDesc* const contactDescPtr, const PxConstraintBatchHeader* const batchHeaders, PxU32 nbHeaders, SolverContext& cache);
 
-			void applySubstepGravity(PxsRigidBody** bodies, PxsExternalAccelerationPrwpider& externalAccelerations,
+			void applySubstepGravity(PxsRigidBody** bodies, PxsExternalAccelerationProvider& externalAccelerations,
 				PxU32 count, PxTGSSolverBodyVel* vels, PxReal dt, PxTGSSolverBodyTxInertia* PX_RESTRICT txInertias, PxU32* nodeIndexArray);
 
 			void applySubstepGravityParallel(const SolverIslandObjectsStep& objects, PxTGSSolverBodyVel* solverVels, const PxU32 bodyOffset, PxReal stepDt,

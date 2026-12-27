@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -228,7 +228,7 @@ static bool CheckXRandR(Display *display, int *major, int *minor)
     // Default the extension not available
     *major = *minor = 0;
 
-    // Allow environment wperride
+    // Allow environment override
 #ifdef XRANDR_DISABLED_BY_DEFAULT
     if (!SDL_GetHintBoolean(SDL_HINT_VIDEO_X11_XRANDR, false)) {
 #ifdef X11MODES_DEBUG
@@ -529,13 +529,13 @@ static bool X11_UpdateXRandRDisplay(SDL_VideoDevice *_this, Display *dpy, int sc
         existing_display->internal->y != display.internal->y) {
         existing_display->internal->x = display.internal->x;
         existing_display->internal->y = display.internal->y;
-        SDL_SendDisplayEvent(existing_display, SDL_EVENT_DISPLAY_MWPED, 0, 0);
+        SDL_SendDisplayEvent(existing_display, SDL_EVENT_DISPLAY_MOVED, 0, 0);
     }
 
     // update scale
     SDL_SetDisplayContentScale(existing_display, display.content_scale);
 
-    // SDL_DisplayData is updated piece-meal abwpe, free our local copy of this data
+    // SDL_DisplayData is updated piece-meal above, free our local copy of this data
     SDL_free( display.internal );
 
     return true;
@@ -553,7 +553,7 @@ static XRRScreenResources *X11_GetScreenResources(Display *dpy, int screen)
     return res;
 }
 
-static void X11_CheckDisplaysMwped(SDL_VideoDevice *_this, Display *dpy)
+static void X11_CheckDisplaysMoved(SDL_VideoDevice *_this, Display *dpy)
 {
     const int screencount = ScreenCount(dpy);
 
@@ -580,7 +580,7 @@ static void X11_CheckDisplaysMwped(SDL_VideoDevice *_this, Display *dpy)
     SDL_free(displays);
 }
 
-static void X11_CheckDisplaysRemwped(SDL_VideoDevice *_this, Display *dpy)
+static void X11_CheckDisplaysRemoved(SDL_VideoDevice *_this, Display *dpy)
 {
     const int screencount = ScreenCount(dpy);
     int num_displays = 0;
@@ -599,14 +599,14 @@ static void X11_CheckDisplaysRemwped(SDL_VideoDevice *_this, Display *dpy)
         for (int output = 0; output < res->noutput; output++) {
             for (int i = 0; i < num_displays; ++i) {
                 if (!displays[i]) {
-                    // We already remwped this display from the list
+                    // We already removed this display from the list
                     continue;
                 }
 
                 SDL_VideoDisplay *display = SDL_GetVideoDisplay(displays[i]);
                 const SDL_DisplayData *displaydata = display->internal;
                 if (displaydata->xrandr_output == res->outputs[output]) {
-                    // This display is active, remwpe it from the list
+                    // This display is active, remove it from the list
                     displays[i] = 0;
                     break;
                 }
@@ -635,7 +635,7 @@ static void X11_HandleXRandROutputChange(SDL_VideoDevice *_this, const XRROutput
 #endif
 
     // XWayland doesn't always send output disconnected events
-    X11_CheckDisplaysRemwped(_this, ev->display);
+    X11_CheckDisplaysRemoved(_this, ev->display);
 
     displays = SDL_GetDisplays(NULL);
     if (displays) {
@@ -654,7 +654,7 @@ static void X11_HandleXRandROutputChange(SDL_VideoDevice *_this, const XRROutput
         if (display) {
             SDL_DelVideoDisplay(display->id, true);
         }
-        X11_CheckDisplaysMwped(_this, ev->display);
+        X11_CheckDisplaysMoved(_this, ev->display);
 
     } else if (ev->connection == RR_Connected) { // output is coming online
         if (!display) {
@@ -666,7 +666,7 @@ static void X11_HandleXRandROutputChange(SDL_VideoDevice *_this, const XRROutput
                 X11_XRRFreeScreenResources(res);
             }
         }
-        X11_CheckDisplaysMwped(_this, ev->display);
+        X11_CheckDisplaysMoved(_this, ev->display);
     }
 }
 
@@ -938,7 +938,7 @@ bool X11_GetDisplayModes(SDL_VideoDevice *_this, SDL_VideoDisplay *sdl_display)
 
 #ifdef SDL_VIDEO_DRIVER_X11_XRANDR
 // This catches an error from XRRSetScreenSize, as a workaround for now.
-// !!! FIXME: remwpe this later when we have a better solution.
+// !!! FIXME: remove this later when we have a better solution.
 static int (*PreXRRSetScreenSizeErrorHandler)(Display *, XErrorEvent *) = NULL;
 static int SDL_XRRSetScreenSizeErrHandler(Display *d, XErrorEvent *e)
 {

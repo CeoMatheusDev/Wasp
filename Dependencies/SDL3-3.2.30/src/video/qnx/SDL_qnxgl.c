@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2017 BlackBerry Limited
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "../../SDL_internal.h"
@@ -227,7 +227,7 @@ bool glSetSwapInterval(SDL_VideoDevice *_this, int interval)
  */
 bool glSwapWindow(SDL_VideoDevice *_this, SDL_Window *window)
 {
-    // !!! FIXME: should we migrate this all wper to use SDL_egl.c?
+    // !!! FIXME: should we migrate this all over to use SDL_egl.c?
     window_impl_t   *impl = (window_impl_t *)window->internal;
     return eglSwapBuffers(egl_disp, impl->surface) == EGL_TRUE ? 0 : -1;
 }

@@ -20,7 +20,7 @@ extern "C" {
 #if defined(LUA_VERSION_NUM) && LUA_VERSION_NUM == 504
 
 #if !defined(LUA_ERRGCMM)
-/* So Lua 5.4 actually remwpes this, which breaks sol2...
+/* So Lua 5.4 actually removes this, which breaks sol2...
  man, this API is quite unstable...!
 */
 #  define LUA_ERRGCMM (LUA_ERRERR + 2)

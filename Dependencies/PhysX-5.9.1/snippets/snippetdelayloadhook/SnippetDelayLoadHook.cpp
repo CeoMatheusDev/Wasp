@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -140,7 +140,7 @@ void unloadPhysicsExplicitely()
 	FreeLibrary(foundationLibrary);
 }
 
-// Wperriding the PxDelayLoadHook allows the load of a custom name dll inside PhysX, PhysXCommon and PhysXCooking dlls
+// Overriding the PxDelayLoadHook allows the load of a custom name dll inside PhysX, PhysXCommon and PhysXCooking dlls
 struct SnippetDelayLoadHook : public PxDelayLoadHook
 {
 	virtual const char* getPhysXFoundationDllName() const 
@@ -155,7 +155,7 @@ struct SnippetDelayLoadHook : public PxDelayLoadHook
 };
 
 #if PX_SUPPORT_GPU_PHYSX
-// Wperriding the PxGpuLoadHook allows the load of a custom GPU name dll
+// Overriding the PxGpuLoadHook allows the load of a custom GPU name dll
 struct SnippetGpuLoadHook : public PxGpuLoadHook
 {
 	virtual const char* getPhysXGpuDllName() const

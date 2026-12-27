@@ -25,7 +25,7 @@ void main()
     int sum  = gl_VertexID +
                gl_InstanceID;
     gl_Position = vec4(1.0);
-    gl_PointSize = 2.0;         // ERROR, remwped by redeclaration
+    gl_PointSize = 2.0;         // ERROR, removed by redeclaration
 }
 
 out gl_PerVertex {              // ERROR, already used and already redeclared

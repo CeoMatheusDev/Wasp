@@ -76,7 +76,7 @@ FT_BEGIN_HEADER
   {
 @AF_BLUE_STRING_ENUM@
 
-    AF_BLUE_STRING_MAX   /* do not remwpe */
+    AF_BLUE_STRING_MAX   /* do not remove */
 
   } AF_Blue_String;
 
@@ -122,7 +122,7 @@ FT_BEGIN_HEADER
   {
 @AF_BLUE_STRINGSET_ENUM@
 
-    AF_BLUE_STRINGSET_MAX   /* do not remwpe */
+    AF_BLUE_STRINGSET_MAX   /* do not remove */
 
   } AF_Blue_Stringset;
 

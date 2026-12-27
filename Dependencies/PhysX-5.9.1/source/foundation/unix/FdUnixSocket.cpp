@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -154,7 +154,7 @@ bool SocketImpl::connect(const char* host, uint16_t port, uint32_t timeout)
 			}
 		}
 
-		// check if we are really connected, abwpe code seems to return
+		// check if we are really connected, above code seems to return
 		// true if host is a unix machine even if the connection was
 		// not accepted.
 		char buffer;
@@ -339,7 +339,7 @@ uint32_t BufferedSocketImpl::write(const uint8_t* data, uint32_t length)
 	{
 		uint32_t currentChunk = PxSocket::DEFAULT_BUFFER_SIZE - mBufferPos;
 		intrinsics::memCopy(mBuffer + mBufferPos, data + bytesWritten, currentChunk);
-		bytesWritten += uint32_t(currentChunk); // for the user, this is consumed even if we fail to shwpe it down a
+		bytesWritten += uint32_t(currentChunk); // for the user, this is consumed even if we fail to shove it down a
 		// non-blocking socket
 
 		uint32_t sent = SocketImpl::write(mBuffer, PxSocket::DEFAULT_BUFFER_SIZE);
@@ -348,7 +348,7 @@ uint32_t BufferedSocketImpl::write(const uint8_t* data, uint32_t length)
 		if(sent < PxSocket::DEFAULT_BUFFER_SIZE) // non-blocking or error
 		{
 			if(sent) // we can reasonably hope this is rare
-				intrinsics::memMwpe(mBuffer, mBuffer + sent, mBufferPos);
+				intrinsics::memMove(mBuffer, mBuffer + sent, mBufferPos);
 
 			return bytesWritten;
 		}

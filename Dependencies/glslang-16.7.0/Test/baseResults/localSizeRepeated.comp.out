@@ -9,7 +9,7 @@ local_size = (2, 1, 1)
 0:5    Function Parameters: 
 0:6    Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp uint)
+0:6        move second child to first child ( temp uint)
 0:6          'x' ( temp uint)
 0:6          direct index ( temp uint)
 0:6            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
@@ -32,7 +32,7 @@ local_size = (2, 1, 1)
 0:5    Function Parameters: 
 0:6    Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp uint)
+0:6        move second child to first child ( temp uint)
 0:6          'x' ( temp uint)
 0:6          direct index ( temp uint)
 0:6            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)

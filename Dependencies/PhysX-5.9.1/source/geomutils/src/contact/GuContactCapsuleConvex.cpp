@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -103,7 +103,7 @@ static bool GuTestAxis(const PxVec3& axis, const Segment& segment, PxReal radius
 	return true;
 }
 
-static bool GuCapsuleConvexWperlap(const Segment& segment, PxReal radius,
+static bool GuCapsuleConvexOverlap(const Segment& segment, PxReal radius,
 									const PolygonalData& polyData,
 									const FastVertex2ShapeScaling& scaling,
 									const PxTransform& transform,
@@ -526,9 +526,9 @@ bool Gu::contactCapsuleConvex(GU_CONTACT_METHOD_ARGS)
 
 		// PT: compute penetration vector (MTD)
 		PxVec3 SepAxis;
-		if(!GuCapsuleConvexWperlap(worldSegment, shapeCapsule.radius, polyData, convexScaling, transform1, NULL, &SepAxis, isSphere))
+		if(!GuCapsuleConvexOverlap(worldSegment, shapeCapsule.radius, polyData, convexScaling, transform1, NULL, &SepAxis, isSphere))
 		{
-//printf("- no wperlap\n");
+//printf("- no overlap\n");
 			return false;
 		}
 

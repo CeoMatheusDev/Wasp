@@ -90,7 +90,7 @@
     FT_Bytes  p = table;
     FT_UInt   i, cnt, table_size;
 
-    OTV_OPTIONAL_TABLE( Cwperage );
+    OTV_OPTIONAL_TABLE( Coverage );
     OTV_OPTIONAL_TABLE( DeviceTableOffset );
 
     FT_UNUSED( isItalic );  /* only used if tracing is active */
@@ -101,14 +101,14 @@
 
     OTV_LIMIT_CHECK( 4 );
 
-    OTV_OPTIONAL_OFFSET( Cwperage );
+    OTV_OPTIONAL_OFFSET( Coverage );
     cnt = FT_NEXT_USHORT( p );
 
     OTV_LIMIT_CHECK( 4 * cnt );
     table_size = 4 + 4 * cnt;
 
-    OTV_SIZE_CHECK( Cwperage );
-    otv_Cwperage_validate( table + Cwperage, otvalid, (FT_Int)cnt );
+    OTV_SIZE_CHECK( Coverage );
+    otv_Coverage_validate( table + Coverage, otvalid, (FT_Int)cnt );
 
     for ( i = 0; i < cnt; i++ )
     {
@@ -181,7 +181,7 @@
     FT_Bytes  p = table;
     FT_UInt   i, j, cnt, table_size;
 
-    OTV_OPTIONAL_TABLE( Cwperage );
+    OTV_OPTIONAL_TABLE( Coverage );
     OTV_OPTIONAL_TABLE( MKRecordOffset );
 
 
@@ -189,14 +189,14 @@
 
     OTV_LIMIT_CHECK( 4 );
 
-    OTV_OPTIONAL_OFFSET( Cwperage );
+    OTV_OPTIONAL_OFFSET( Coverage );
     cnt = FT_NEXT_USHORT( p );
 
     OTV_LIMIT_CHECK( 8 * cnt );
     table_size = 4 + 8 * cnt;
 
-    OTV_SIZE_CHECK( Cwperage );
-    otv_Cwperage_validate( table + Cwperage, otvalid, (FT_Int)cnt );
+    OTV_SIZE_CHECK( Coverage );
+    otv_Coverage_validate( table + Coverage, otvalid, (FT_Int)cnt );
 
     for ( i = 0; i < cnt; i++ )
     {
@@ -227,7 +227,7 @@
   {
     FT_Bytes  p = table;
     FT_UInt   MathItalicsCorrectionInfo, MathTopAccentAttachment;
-    FT_UInt   ExtendedShapeCwperage, MathKernInfo;
+    FT_UInt   ExtendedShapeCoverage, MathKernInfo;
 
 
     OTV_NAME_ENTER( "MathGlyphInfo" );
@@ -236,7 +236,7 @@
 
     MathItalicsCorrectionInfo = FT_NEXT_USHORT( p );
     MathTopAccentAttachment   = FT_NEXT_USHORT( p );
-    ExtendedShapeCwperage     = FT_NEXT_USHORT( p );
+    ExtendedShapeCoverage     = FT_NEXT_USHORT( p );
     MathKernInfo              = FT_NEXT_USHORT( p );
 
     if ( MathItalicsCorrectionInfo )
@@ -248,10 +248,10 @@
       otv_MathItalicsCorrectionInfo_validate(
         table + MathTopAccentAttachment, otvalid, FALSE );
 
-    if ( ExtendedShapeCwperage )
+    if ( ExtendedShapeCoverage )
     {
-      OTV_NAME_ENTER( "ExtendedShapeCwperage" );
-      otv_Cwperage_validate( table + ExtendedShapeCwperage, otvalid, -1 );
+      OTV_NAME_ENTER( "ExtendedShapeCoverage" );
+      otv_Coverage_validate( table + ExtendedShapeCoverage, otvalid, -1 );
       OTV_EXIT;
     }
 
@@ -358,8 +358,8 @@
     FT_Bytes  p = table;
     FT_UInt   vcnt, hcnt, i, table_size;
 
-    OTV_OPTIONAL_TABLE( VCwperage );
-    OTV_OPTIONAL_TABLE( HCwperage );
+    OTV_OPTIONAL_TABLE( VCoverage );
+    OTV_OPTIONAL_TABLE( HCoverage );
     OTV_OPTIONAL_TABLE( Offset );
 
 
@@ -367,22 +367,22 @@
 
     OTV_LIMIT_CHECK( 10 );
 
-    p += 2;                       /* Skip the MinConnectorWperlap constant */
-    OTV_OPTIONAL_OFFSET( VCwperage );
-    OTV_OPTIONAL_OFFSET( HCwperage );
+    p += 2;                       /* Skip the MinConnectorOverlap constant */
+    OTV_OPTIONAL_OFFSET( VCoverage );
+    OTV_OPTIONAL_OFFSET( HCoverage );
     vcnt = FT_NEXT_USHORT( p );
     hcnt = FT_NEXT_USHORT( p );
 
     OTV_LIMIT_CHECK( 2 * vcnt + 2 * hcnt );
     table_size = 10 + 2 * vcnt + 2 * hcnt;
 
-    OTV_SIZE_CHECK( VCwperage );
-    if ( VCwperage )
-      otv_Cwperage_validate( table + VCwperage, otvalid, (FT_Int)vcnt );
+    OTV_SIZE_CHECK( VCoverage );
+    if ( VCoverage )
+      otv_Coverage_validate( table + VCoverage, otvalid, (FT_Int)vcnt );
 
-    OTV_SIZE_CHECK( HCwperage );
-    if ( HCwperage )
-      otv_Cwperage_validate( table + HCwperage, otvalid, (FT_Int)hcnt );
+    OTV_SIZE_CHECK( HCoverage );
+    if ( HCoverage )
+      otv_Coverage_validate( table + HCoverage, otvalid, (FT_Int)hcnt );
 
     for ( i = 0; i < vcnt; i++ )
     {

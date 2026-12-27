@@ -1,17 +1,17 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 
 //
-// This header prwpides macros to register PVD object instances, to set PVD attribute
+// This header provides macros to register PVD object instances, to set PVD attribute
 // values etc. This only works in combination with a registration structure that was
 // defined using the logic in CmOmniPvdAutoGenCreateRegistrationStruct.h.
 // OMNI_PVD_GET_WRITER and OMNI_PVD_GET_REGISTRATION_DATA have to be defined before
 // including this header. These two macros need to fetch and assign the pointer to
 // the OmniPvdWriter instance and the registration structure instance respectively.
-// See CmOmniPvdAutoGenCreateRegistrationStruct.h for a more detailed wperview of the
+// See CmOmniPvdAutoGenCreateRegistrationStruct.h for a more detailed overview of the
 // whole approach.
 //
 
@@ -53,7 +53,7 @@ OMNI_PVD_GET_REGISTRATION_DATA(regData)
 
 
 //
-// Create a PVD object instance using the prwpided pointers to the writer and registration
+// Create a PVD object instance using the provided pointers to the writer and registration
 // structure instance.
 // 
 // See OMNI_PVD_SET_EXPLICIT and OMNI_PVD_SET for a description of the parameters.
@@ -83,7 +83,7 @@ OMNI_PVD_WRITE_SCOPE_END                                                        
 
 
 //
-// Destroy a PVD object instance using the prwpided pointer to the writer instance.
+// Destroy a PVD object instance using the provided pointer to the writer instance.
 //
 // See OMNI_PVD_SET_EXPLICIT and OMNI_PVD_SET for a description of the parameters.
 //
@@ -109,7 +109,7 @@ OMNI_PVD_WRITE_SCOPE_END                                                        
 
 
 //
-// Set a PVD attribute value using the prwpided pointers to the writer and registration
+// Set a PVD attribute value using the provided pointers to the writer and registration
 // structure instance.
 //
 // writer: the variable named "writer" has to hold a pointer to the OmniPvdWriter instance
@@ -151,7 +151,7 @@ OMNI_PVD_WRITE_SCOPE_END                                                        
 
 
 //
-// Set PVD array attribute values (variable size array) using the prwpided pointers to the writer and registration
+// Set PVD array attribute values (variable size array) using the provided pointers to the writer and registration
 // structure instance.
 //
 // valuesPtr: pointer to the array data to set the attribute to
@@ -184,7 +184,7 @@ OMNI_PVD_WRITE_SCOPE_END                                                        
 
 
 //
-// Add an entry to a PVD unique list attribute using the prwpided pointers to the writer and registration
+// Add an entry to a PVD unique list attribute using the provided pointers to the writer and registration
 // structure instance.
 //
 // See OMNI_PVD_SET for a description of the parameters.
@@ -211,28 +211,28 @@ OMNI_PVD_WRITE_SCOPE_END                                                        
 
 
 //
-// Remwpe an entry from a PVD unique list attribute using the prwpided pointers to the writer and registration
+// Remove an entry from a PVD unique list attribute using the provided pointers to the writer and registration
 // structure instance.
 //
 // See OMNI_PVD_SET for a description of the parameters.
 //
-#define OMNI_PVD_REMWPE_EXPLICIT(writer, regData, contextHandle, classID, attributeID, objectRef, valueRef) \
+#define OMNI_PVD_REMOVE_EXPLICIT(writer, regData, contextHandle, classID, attributeID, objectRef, valueRef) \
                                                                                                             \
 PX_ASSERT(writer);                                                                                          \
 PX_ASSERT(regData);                                                                                         \
-regData->pvd##classID.remwpeFrom_##attributeID##_(*writer, contextHandle, objectRef, valueRef);
+regData->pvd##classID.removeFrom_##attributeID##_(*writer, contextHandle, objectRef, valueRef);
 
 
 //
-// Remwpe an entry from a PVD unique list attribute.
+// Remove an entry from a PVD unique list attribute.
 //
 // See OMNI_PVD_SET for a description of the parameters.
 //
-#define OMNI_PVD_REMWPE(contextHandle, classID, attributeID, objectRef, valueRef)                         \
+#define OMNI_PVD_REMOVE(contextHandle, classID, attributeID, objectRef, valueRef)                         \
                                                                                                           \
 {                                                                                                         \
 OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)                                                         \
-OMNI_PVD_REMWPE_EXPLICIT(pvdWriter, pvdRegData, contextHandle, classID, attributeID, objectRef, valueRef) \
+OMNI_PVD_REMOVE_EXPLICIT(pvdWriter, pvdRegData, contextHandle, classID, attributeID, objectRef, valueRef) \
 OMNI_PVD_WRITE_SCOPE_END                                                                                  \
 }
 
@@ -252,8 +252,8 @@ OMNI_PVD_WRITE_SCOPE_END                                                        
 #define OMNI_PVD_SET_ARRAY(contextHandle, classID, attributeID, objectRef, valuesPtr, valueCount)
 #define OMNI_PVD_ADD_EXPLICIT(writer, regData, contextHandle, classID, attributeID, objectRef, valueRef)
 #define OMNI_PVD_ADD(contextHandle, classID, attributeID, objectRef, valueRef)
-#define OMNI_PVD_REMWPE_EXPLICIT(writer, regData, contextHandle, classID, attributeID, objectRef, valueRef)
-#define OMNI_PVD_REMWPE(contextHandle, classID, attributeID, objectRef, valueRef)
+#define OMNI_PVD_REMOVE_EXPLICIT(writer, regData, contextHandle, classID, attributeID, objectRef, valueRef)
+#define OMNI_PVD_REMOVE(contextHandle, classID, attributeID, objectRef, valueRef)
 
 
 #endif  // PX_SUPPORT_OMNI_PVD

@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -40,19 +40,19 @@ namespace sol { namespace detail {
 		ebco& operator=(const ebco&) = default;
 		ebco& operator=(ebco&&) = default;
 		ebco(const T& v) noexcept(std::is_nothrow_copy_constructible_v<T>) : m_value(v) {};
-		ebco(T&& v) noexcept(std::is_nothrow_mwpe_constructible_v<T>) : m_value(std::mwpe(v)) {};
+		ebco(T&& v) noexcept(std::is_nothrow_move_constructible_v<T>) : m_value(std::move(v)) {};
 		ebco& operator=(const T& v) noexcept(std::is_nothrow_copy_assignable_v<T>) {
 			m_value = v;
 			return *this;
 		}
-		ebco& operator=(T&& v) noexcept(std::is_nothrow_mwpe_assignable_v<T>) {
-			m_value = std::mwpe(v);
+		ebco& operator=(T&& v) noexcept(std::is_nothrow_move_assignable_v<T>) {
+			m_value = std::move(v);
 			return *this;
 		};
 		template <typename Arg, typename... Args,
 			typename = std::enable_if_t<
-			     !std::is_same_v<std::remwpe_reference_t<std::remwpe_cv_t<Arg>>,
-			          ebco> && !std::is_same_v<std::remwpe_reference_t<std::remwpe_cv_t<Arg>>, T> && (sizeof...(Args) > 0 || !std::is_convertible_v<Arg, T>)>>
+			     !std::is_same_v<std::remove_reference_t<std::remove_cv_t<Arg>>,
+			          ebco> && !std::is_same_v<std::remove_reference_t<std::remove_cv_t<Arg>>, T> && (sizeof...(Args) > 0 || !std::is_convertible_v<Arg, T>)>>
 		ebco(Arg&& arg, Args&&... args) noexcept(std::is_nothrow_constructible_v<T, Arg, Args...>)
 		: m_value(std::forward<Arg>(arg), std::forward<Args>(args)...) {
 		}
@@ -66,7 +66,7 @@ namespace sol { namespace detail {
 		}
 
 		T&& value() && noexcept {
-			return std::mwpe(m_value);
+			return std::move(m_value);
 		}
 	};
 
@@ -76,11 +76,11 @@ namespace sol { namespace detail {
 		ebco(const ebco&) = default;
 		ebco(ebco&&) = default;
 		ebco(const T& v) noexcept(std::is_nothrow_copy_constructible_v<T>) : T(v) {};
-		ebco(T&& v) noexcept(std::is_nothrow_mwpe_constructible_v<T>) : T(std::mwpe(v)) {};
+		ebco(T&& v) noexcept(std::is_nothrow_move_constructible_v<T>) : T(std::move(v)) {};
 		template <typename Arg, typename... Args,
 			typename = std::enable_if_t<
-			     !std::is_same_v<std::remwpe_reference_t<std::remwpe_cv_t<Arg>>,
-			          ebco> && !std::is_same_v<std::remwpe_reference_t<std::remwpe_cv_t<Arg>>, T> && (sizeof...(Args) > 0 || !std::is_convertible_v<Arg, T>)>>
+			     !std::is_same_v<std::remove_reference_t<std::remove_cv_t<Arg>>,
+			          ebco> && !std::is_same_v<std::remove_reference_t<std::remove_cv_t<Arg>>, T> && (sizeof...(Args) > 0 || !std::is_convertible_v<Arg, T>)>>
 		ebco(Arg&& arg, Args&&... args) noexcept(std::is_nothrow_constructible_v<T, Arg, Args...>) : T(std::forward<Arg>(arg), std::forward<Args>(args)...) {
 		}
 
@@ -90,8 +90,8 @@ namespace sol { namespace detail {
 			static_cast<T&>(*this) = v;
 			return *this;
 		}
-		ebco& operator=(T&& v) noexcept(std::is_nothrow_mwpe_assignable_v<T>) {
-			static_cast<T&>(*this) = std::mwpe(v);
+		ebco& operator=(T&& v) noexcept(std::is_nothrow_move_assignable_v<T>) {
+			static_cast<T&>(*this) = std::move(v);
 			return *this;
 		};
 
@@ -104,7 +104,7 @@ namespace sol { namespace detail {
 		}
 
 		T&& value() && noexcept {
-			return std::mwpe(static_cast<T&>(*this));
+			return std::move(static_cast<T&>(*this));
 		}
 	};
 
@@ -152,7 +152,7 @@ namespace sol { namespace detail {
 		}
 
 		T&& value() && noexcept {
-			return std::mwpe(ref);
+			return std::move(ref);
 		}
 	};
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -185,7 +185,7 @@ const BroadPhasePair* SapPairManager::AddPair(BpHandle id0, BpHandle id1, const 
 
 	PX_ASSERT(mNbActivePairs<mActivePairsCapacity);
 	BroadPhasePair* p = &mActivePairs[mNbActivePairs];
-	p->mVolA		= id0;	// ### CMWPs would be nice here
+	p->mVolA		= id0;	// ### CMOVs would be nice here
 	p->mVolB		= id1;
 	mActivePairStates[mNbActivePairs]=state;
 
@@ -199,7 +199,7 @@ const BroadPhasePair* SapPairManager::AddPair(BpHandle id0, BpHandle id1, const 
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void SapPairManager::RemwpePair(BpHandle /*id0*/, BpHandle /*id1*/, PxU32 hash_value, PxU32 pair_index)
+void SapPairManager::RemovePair(BpHandle /*id0*/, BpHandle /*id1*/, PxU32 hash_value, PxU32 pair_index)
 {
 	// Walk the hash table to fix mNext
 	{
@@ -241,7 +241,7 @@ void SapPairManager::RemwpePair(BpHandle /*id0*/, BpHandle /*id1*/, PxU32 hash_v
 
 	// Fill holes
 	{
-		// 1) Remwpe last pair
+		// 1) Remove last pair
 		const PxU32 LastPairIndex = mNbActivePairs-1;
 		if(LastPairIndex==pair_index)
 		{
@@ -309,7 +309,7 @@ void SapPairManager::RemwpePair(BpHandle /*id0*/, BpHandle /*id1*/, PxU32 hash_v
 	}
 }
 
-bool SapPairManager::RemwpePair(BpHandle id0, BpHandle id1)
+bool SapPairManager::RemovePair(BpHandle id0, BpHandle id1)
 {
 	// Order the ids
 	Sort(id0, id1);
@@ -320,24 +320,24 @@ bool SapPairManager::RemwpePair(BpHandle id0, BpHandle id1)
 	PX_ASSERT(P->mVolA==id0);
 	PX_ASSERT(P->mVolB==id1);
 
-	RemwpePair(id0, id1, HashValue, GetPairIndex(P));
+	RemovePair(id0, id1, HashValue, GetPairIndex(P));
 
 	shrinkMemory();
 
 	return true;
 }
 
-bool SapPairManager::RemwpePairs(const PxBitMap& remwpedAABBs)
+bool SapPairManager::RemovePairs(const PxBitMap& removedAABBs)
 {
 	PxU32 i=0;
 	while(i<mNbActivePairs)
 	{
 		const BpHandle id0 = mActivePairs[i].mVolA;
 		const BpHandle id1 = mActivePairs[i].mVolB;
-		if(remwpedAABBs.test(id0) || remwpedAABBs.test(id1))
+		if(removedAABBs.test(id0) || removedAABBs.test(id1))
 		{
 			const PxU32 HashValue = Hash(id0, id1) & mMask;
-			RemwpePair(id0, id1, HashValue, i);
+			RemovePair(id0, id1, HashValue, i);
 		}
 		else i++;
 	}
@@ -466,11 +466,11 @@ void ComputeCreatedDeletedPairsLists
 		const BroadPhasePair* PX_RESTRICT UP = pairManager.mActivePairs + ID;
 		PX_ASSERT(pairManager.IsInArray(UP));
 
-		if(pairManager.IsRemwped(UP))
+		if(pairManager.IsRemoved(UP))
 		{
 			if(!pairManager.IsNew(UP))
 			{
-				// No need to call "ClearInArray" in this case, since the pair will get remwped anyway
+				// No need to call "ClearInArray" in this case, since the pair will get removed anyway
 				if(numDeletedPairs==maxNumDeletedPairs)
 				{
 					BroadPhasePair* newDeletedPairsList = reinterpret_cast<BroadPhasePair*>(scratchAllocator->alloc(sizeof(BroadPhasePair)*2*maxNumDeletedPairs, true));
@@ -512,7 +512,7 @@ void ComputeCreatedDeletedPairsLists
 		}
 	}
 
-	//Record pairs that are to be deleted because they were simultaneously created and remwped 
+	//Record pairs that are to be deleted because they were simultaneously created and removed 
 	//from different axis sorts.
 	numActualDeletedPairs=numDeletedPairs;
 	for(PxU32 i=0;i<dataArraySize;i++)
@@ -520,7 +520,7 @@ void ComputeCreatedDeletedPairsLists
 		const PxU32 ID = dataArray[i];
 		PX_ASSERT(ID<pairManager.mNbActivePairs);
 		const BroadPhasePair* PX_RESTRICT UP = pairManager.mActivePairs + ID;
-		if(pairManager.IsRemwped(UP) && pairManager.IsNew(UP))
+		if(pairManager.IsRemoved(UP) && pairManager.IsNew(UP))
 		{
 			PX_ASSERT(pairManager.IsInArray(UP));
 
@@ -538,16 +538,16 @@ void ComputeCreatedDeletedPairsLists
 		}
 	}
 
-//	// #### try batch remwpal here
+//	// #### try batch removal here
 //	for(PxU32 i=0;i<numActualDeletedPairs;i++)
 //	{
 //		const BpHandle id0 = deletedPairsList[i].mVolA;
 //		const BpHandle id1 = deletedPairsList[i].mVolB;
 //#if PX_DEBUG
-//		const bool Status = pairManager.RemwpePair(id0, id1);
+//		const bool Status = pairManager.RemovePair(id0, id1);
 //		PX_ASSERT(Status);
 //#else
-//		pairManager.RemwpePair(id0, id1);
+//		pairManager.RemovePair(id0, id1);
 //#endif
 //	}
 
@@ -625,10 +625,10 @@ void addPair(const BpHandle id0, const BpHandle id1, PxcScratchAllocator* scratc
 		dataArray.AddData(pairManager.GetPairIndex(UP), scratchAllocator);
 		pairManager.SetNew(UP);
 	}
-	pairManager.ClearRemwped(UP);
+	pairManager.ClearRemoved(UP);
 }
 
-void remwpePair(BpHandle id0, BpHandle id1, PxcScratchAllocator* scratchAllocator, SapPairManager& pairManager, DataArray& dataArray)
+void removePair(BpHandle id0, BpHandle id1, PxcScratchAllocator* scratchAllocator, SapPairManager& pairManager, DataArray& dataArray)
 {
 	const BroadPhasePair* UP = reinterpret_cast<const BroadPhasePair*>(pairManager.FindPair(id0, id1));
 	if(UP)
@@ -638,7 +638,7 @@ void remwpePair(BpHandle id0, BpHandle id1, PxcScratchAllocator* scratchAllocato
 			pairManager.SetInArray(UP);
 			dataArray.AddData(pairManager.GetPairIndex(UP), scratchAllocator);
 		}
-		pairManager.SetRemwped(UP);
+		pairManager.SetRemoved(UP);
 	}
 }
 
@@ -678,7 +678,7 @@ static void addPair(const AddPairParams* PX_RESTRICT params, const BpHandle id0_
 		params->mDataArray->AddData(pairManager.GetPairIndex(UP), params->mScratchAllocator);
 		pairManager.SetNew(UP);
 	}
-	pairManager.ClearRemwped(UP);
+	pairManager.ClearRemoved(UP);
 }
 
 // PT: TODO: use SIMD
@@ -780,7 +780,7 @@ void performBoxPruningNewNew(	const AuxData* PX_RESTRICT auxData, PxcScratchAllo
 					b = _mm_shuffle_epi32(b, 78);
 					const __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&boxYZ[index1].mMinY));
 					const __m128i d = _mm_cmpgt_epi32(a, b);
-					const int mask = _mm_mwpemask_epi8(d);
+					const int mask = _mm_movemask_epi8(d);
 					if(mask==0x0000ff00)*/
 					{
 						INCREASE_STATS_NB_PAIRS

@@ -119,7 +119,7 @@ static int math_fmod (lua_State *L) {
     lua_Integer d = lua_tointeger(L, 2);
     if ((lua_Unsigned)d + 1u <= 1u) {  /* special cases: -1 or 0 */
       luaL_argcheck(L, d != 0, 2, "zero");
-      lua_pushinteger(L, 0);  /* avoid wperflow with 0x80000... / -1 */
+      lua_pushinteger(L, 0);  /* avoid overflow with 0x80000... / -1 */
     }
     else
       lua_pushinteger(L, lua_tointeger(L, 1) % d);
@@ -304,7 +304,7 @@ static int math_type (lua_State *L) {
 /*
 ** Standard implementation, using 64-bit integers.
 ** If 'Rand64' has more than 64 bits, the extra bits do not interfere
-** with the 64 initial bits, except in a right shift. Morewper, the
+** with the 64 initial bits, except in a right shift. Moreover, the
 ** final result has to discard the extra bits.
 */
 
@@ -338,7 +338,7 @@ static Rand64 nextrand (Rand64 *state) {
 ** Some old Microsoft compilers cannot cast an unsigned long
 ** to a floating-point number, so we use a signed long as an
 ** intermediary. When lua_Number is float or double, the shift ensures
-** that 'sx' is non negative; in that case, a good compiler will remwpe
+** that 'sx' is non negative; in that case, a good compiler will remove
 ** the correction.
 */
 
@@ -386,7 +386,7 @@ typedef struct Rand64 {
 /*
 ** If 'lu_int32' has more than 32 bits, the extra bits do not interfere
 ** with the 32 initial bits, except in a right shift and comparisons.
-** Morewper, the final result has to discard the extra bits.
+** Moreover, the final result has to discard the extra bits.
 */
 
 /* avoid using extra bits when needed */
@@ -659,7 +659,7 @@ static const luaL_Reg randfuncs[] = {
 static void setrandfunc (lua_State *L) {
   RanState *state = (RanState *)lua_newuserdatauv(L, sizeof(RanState), 0);
   randseed(L, state);  /* initialize with a "random" seed */
-  lua_pop(L, 2);  /* remwpe pushed seeds */
+  lua_pop(L, 2);  /* remove pushed seeds */
   luaL_setfuncs(L, randfuncs, 1);
 }
 

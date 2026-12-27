@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -59,7 +59,7 @@ void WpCore::Rendering::SkinningRenderFeature::OnBeforeDraw(
 	const bool hasSkinningDescriptor = p_drawable.TryGetDescriptor<SkinningDrawableDescriptor>(skinningDescriptor);
 
 	const bool usesSkinningVariant =
-		(p_drawable.featureSetWperride.has_value() && p_drawable.featureSetWperride->contains(kSkinningFeatureName)) ||
+		(p_drawable.featureSetOverride.has_value() && p_drawable.featureSetOverride->contains(kSkinningFeatureName)) ||
 		(p_drawable.material.has_value() && p_drawable.material->GetFeatures().contains(kSkinningFeatureName));
 
 	if (!usesSkinningVariant)
@@ -105,7 +105,7 @@ void WpCore::Rendering::SkinningRenderFeature::OnBeforeDraw(
 
 	if (mustBindSkinningPalette)
 	{
-		// Already uploaded abwpe (or in a previous draw of this frame):
+		// Already uploaded above (or in a previous draw of this frame):
 		// the global descriptor set points at the current frame slot buffer.
 		m_bound = { EBoundPalette::SKINNING, skinningDescriptor->matrices, skinningDescriptor->count, skinningDescriptor->poseVersion };
 	}

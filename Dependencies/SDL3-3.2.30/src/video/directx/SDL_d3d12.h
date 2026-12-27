@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -82,7 +82,7 @@
 #define D3D12_HEAP_TYPE_GPU_UPLOAD ((D3D12_HEAP_TYPE) 5)
 #endif
 
-// DXGI_PRESENT flags are remwped on Xbox
+// DXGI_PRESENT flags are removed on Xbox
 #define DXGI_PRESENT_ALLOW_TEARING 0
 
 // Xbox D3D12 does not define the COBJMACROS, so we need to define them ourselves
@@ -94,7 +94,7 @@
 #define ID3D10Blob_Release(blob) blob->Release()
 
 /* Xbox's D3D12 ABI actually varies from Windows, if a function does not exist
- * in the abwpe header then you need to use this instead :(
+ * in the above header then you need to use this instead :(
  */
 #define D3D_CALL_RET(THIS, FUNC, RETVAL, ...) *(RETVAL) = (THIS)->FUNC(__VA_ARGS__)
 

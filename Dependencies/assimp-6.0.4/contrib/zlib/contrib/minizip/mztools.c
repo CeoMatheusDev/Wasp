@@ -27,12 +27,12 @@
   WRITE_16((unsigned char*)(buff) + 2, (n) >> 16); \
 } while(0)
 
-extern int ZEXPORT unzRepair(file, fileOut, fileOutTmp, nRecwpered, bytesRecwpered)
+extern int ZEXPORT unzRepair(file, fileOut, fileOutTmp, nRecovered, bytesRecovered)
 const char* file;
 const char* fileOut;
 const char* fileOutTmp;
-uLong* nRecwpered;
-uLong* bytesRecwpered;
+uLong* nRecovered;
+uLong* bytesRecovered;
 {
   int err = Z_OK;
   FILE* fpZip = fopen(file, "rb");
@@ -222,7 +222,7 @@ uLong* bytesRecwpered;
     {
       int entriesZip = entries;
       char header[22];
-      char* comment = ""; // "ZIP File recwpered by zlib/minizip/mztools";
+      char* comment = ""; // "ZIP File recovered by zlib/minizip/mztools";
       int comsize = (int) strlen(comment);
       if (entriesZip > 0xffff) {
         entriesZip = 0xffff;
@@ -273,15 +273,15 @@ uLong* bytesRecwpered;
     fclose(fpOut);
 
     /* Wipe temporary file */
-    (void)remwpe(fileOutTmp);
+    (void)remove(fileOutTmp);
 
-    /* Number of recwpered entries */
+    /* Number of recovered entries */
     if (err == Z_OK) {
-      if (nRecwpered != NULL) {
-        *nRecwpered = entries;
+      if (nRecovered != NULL) {
+        *nRecovered = entries;
       }
-      if (bytesRecwpered != NULL) {
-        *bytesRecwpered = totalBytes;
+      if (bytesRecovered != NULL) {
+        *bytesRecovered = totalBytes;
       }
     }
   } else {

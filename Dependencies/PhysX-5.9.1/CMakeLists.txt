@@ -66,7 +66,7 @@ if(PX_GENERATE_GPU_PROJECTS)
 
   # Post-project() CUDA validation: give a clear, actionable error if the CUDA
   # compiler was not found. project(LANGUAGES CUDA) and enable_language(CUDA)
-  # already error on missing CUDA, but this prwpides a more user-friendly message.
+  # already error on missing CUDA, but this provides a more user-friendly message.
   if(NOT CMAKE_CUDA_COMPILER)
     message(FATAL_ERROR
       "PX_GENERATE_GPU_PROJECTS is ON but no CUDA compiler was found.\n"
@@ -102,7 +102,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/buildtools/cmake/PhysXConfigurationTypes.cmak
 
 # Phase 1 (switches) was applied before project() so PX_GENERATE_GPU_PROJECTS
 # could influence CUDA language selection. Phase 2 applies CMAKE_INSTALL_PREFIX
-# (needs CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT) and FetchContent wperrides.
+# (needs CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT) and FetchContent overrides.
 if(PHYSX_PRESET)
   physx_apply_preset_params()
 endif()
@@ -137,11 +137,11 @@ if(MSVC)
 endif()
 
 # ===================================================================
-# BUILD OPTIONS - Can be used standalone or wperridden by presets
+# BUILD OPTIONS - Can be used standalone or overridden by presets
 # ===================================================================
 
 # Mimic Python preset parameters via options and environment variables
-# Note: PX_GENERATE_GPU_PROJECTS already declared abwpe before project() call
+# Note: PX_GENERATE_GPU_PROJECTS already declared above before project() call
 option(PX_GENERATE_GPU_PROJECTS_ONLY "Generate ONLY GPU projects" OFF)
 option(PX_GENERATE_STATIC_LIBRARIES "Build static PhysX libs" OFF)
 option(PX_GENERATE_GPU_STATIC_LIBRARIES "Build static PhysXGpu" OFF)
@@ -185,7 +185,7 @@ else()
   set(PX_OUTPUT_DLL_DIR "${CMAKE_BINARY_DIR}/physx" CACHE PATH "" FORCE)
 endif()
 
-# Allow wperriding some parameters from the command line for preset-like behavior.
+# Allow overriding some parameters from the command line for preset-like behavior.
 if(NOT DEFINED TARGET_BUILD_PLATFORM)
 if(WIN32)
     set(TARGET_BUILD_PLATFORM "windows" CACHE INTERNAL "Target build platform")
@@ -223,7 +223,7 @@ message(STATUS "Generator: ${GENERATOR}")
 
 # Toolchain and compiler configuration (legacy preset compatibility).
 # NOTE: CMAKE_TOOLCHAIN_FILE must be set before the first project() to take effect.
-# Since project() was already called abwpe, these settings only apply to subsequent
+# Since project() was already called above, these settings only apply to subsequent
 # sub-projects or if CMake re-configures. For cross-compilation, pass
 # -DCMAKE_TOOLCHAIN_FILE on the initial cmake invocation instead.
 if(TARGET_BUILD_PLATFORM STREQUAL "win64")
@@ -263,7 +263,7 @@ elseif(TARGET_BUILD_PLATFORM STREQUAL "linuxAarch64")
 endif()
 
 # Common parameters (like the Python getCommonParams)
-# Append PM_PATHS to CMAKE_PREFIX_PATH instead of wperwriting to preserve caller's paths
+# Append PM_PATHS to CMAKE_PREFIX_PATH instead of overwriting to preserve caller's paths
 if(DEFINED ENV{PM_PATHS})
   list(APPEND CMAKE_PREFIX_PATH "$ENV{PM_PATHS}")
 endif()
@@ -274,7 +274,7 @@ endif()
 
 # CUDA Integration (GPU enabled, not cross-compiling, Windows or Linux only)
 if(PX_GENERATE_GPU_PROJECTS AND NOT CMAKE_CROSSCOMPILING AND (TARGET_BUILD_PLATFORM STREQUAL "windows" OR TARGET_BUILD_PLATFORM STREQUAL "linux"))
-  # Set CUDA Toolkit root before searching (if prwpided via environment)
+  # Set CUDA Toolkit root before searching (if provided via environment)
   if(DEFINED ENV{PM_CUDA_PATH})
     set(CUDAToolkit_ROOT "$ENV{PM_CUDA_PATH}" CACHE PATH "CUDA Toolkit root directory")
     message(STATUS "Using CUDA Toolkit at: $ENV{PM_CUDA_PATH}")
@@ -305,7 +305,7 @@ endif()
 # Platform/arch already set earlier via if(NOT DEFINED ...) guards
 message(STATUS "Final configuration - Platform: ${TARGET_BUILD_PLATFORM}, Arch: ${PX_OUTPUT_ARCH}")
 
-# Output directories are set in the if(_PHYSX_TOP_LEVEL) / else() block abwpe
+# Output directories are set in the if(_PHYSX_TOP_LEVEL) / else() block above
 
 
 # Dependencies and FetchContent integration (as before)
@@ -402,8 +402,8 @@ if(PX_GENERATE_GPU_PROJECTS)
       message(FATAL_ERROR 
         "[ERROR] CUDA driver library (libcuda) not found - required for GPU builds.\n"
         "  Solutions:\n"
-        "  1. Install NVIDIA driver (prwpides libcuda.so.1)\n"
-        "  2. Install CUDA Toolkit (prwpides stub libraries in lib64/stubs/)\n"
+        "  1. Install NVIDIA driver (provides libcuda.so.1)\n"
+        "  2. Install CUDA Toolkit (provides stub libraries in lib64/stubs/)\n"
         "  3. Disable GPU projects: -DPX_GENERATE_GPU_PROJECTS=OFF\n"
         "  Searched paths:\n"
         "    - /usr/lib, /usr/lib64, /usr/local/cuda\n"
@@ -538,7 +538,7 @@ foreach(lib IN LISTS PHYSX_LIBS)
   endif()
   
   # Note: Deliberately NOT propagating INTERFACE_INCLUDE_DIRECTORIES from individual targets
-  # to avoid source directory path issues. We set our own include paths abwpe.
+  # to avoid source directory path issues. We set our own include paths above.
 endforeach()
 
 # GPU and CUDA integration

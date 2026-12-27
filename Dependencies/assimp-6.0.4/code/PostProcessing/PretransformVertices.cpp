@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -446,7 +446,7 @@ void PretransformVertices::Execute(aiScene *pScene) {
 	ComputeAbsoluteTransform(pScene->mRootNode);
 
 	// Delete aiMesh::mBones for all meshes. The bones are
-	// remwped during this step and we need the pointer as
+	// removed during this step and we need the pointer as
 	// temporary storage
 	for (unsigned int i = 0; i < pScene->mNumMeshes; ++i) {
 		aiMesh *mesh = pScene->mMeshes[i];
@@ -553,7 +553,7 @@ void PretransformVertices::Execute(aiScene *pScene) {
 
 				// Invalidate the contents of the old mesh array. We will most
 				// likely have less output meshes now, so the last entries of
-				// the mesh array are not wperridden. We set them to nullptr to
+				// the mesh array are not overridden. We set them to nullptr to
 				// make sure the developer gets notified when his application
 				// attempts to access these fields ...
                 mesh = nullptr;
@@ -568,7 +568,7 @@ void PretransformVertices::Execute(aiScene *pScene) {
 		}
 	}
 
-	// remwpe all animations from the scene
+	// remove all animations from the scene
 	for (unsigned int i = 0; i < pScene->mNumAnimations; ++i)
 		delete pScene->mAnimations[i];
 	delete[] pScene->mAnimations;
@@ -682,9 +682,9 @@ void PretransformVertices::Execute(aiScene *pScene) {
 	if (!DefaultLogger::isNullLogger()) {
 		ASSIMP_LOG_DEBUG("PretransformVerticesProcess finished");
 
-		ASSIMP_LOG_INFO("Remwped ", oldNodes, " nodes and ", oldAnimationChannels, " animation channels (",
+		ASSIMP_LOG_INFO("Removed ", oldNodes, " nodes and ", oldAnimationChannels, " animation channels (",
 				CountNodes(pScene->mRootNode), " output nodes)");
 		ASSIMP_LOG_INFO("Kept ", pScene->mNumLights, " lights and ", pScene->mNumCameras, " cameras.");
-		ASSIMP_LOG_INFO("Mwped ", oldMeshes, " meshes to WCS (number of output meshes: ", pScene->mNumMeshes, ")");
+		ASSIMP_LOG_INFO("Moved ", oldMeshes, " meshes to WCS (number of output meshes: ", pScene->mNumMeshes, ")");
 	}
 }

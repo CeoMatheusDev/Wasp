@@ -7,7 +7,7 @@ Shader version: 500
 0:10      'pos' ( in 4-component vector of float)
 0:?     Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp texture2D)
+0:13        move second child to first child ( temp texture2D)
 0:13          direct index ( temp texture2D)
 0:13            membTex: direct index for structure ( temp 2-element array of texture2D)
 0:13              'packed' ( temp structure{ temp int a,  temp 2-element array of texture2D membTex,  temp int b})
@@ -16,7 +16,7 @@ Shader version: 500
 0:13            Constant:
 0:13              0 (const int)
 0:?           'tex[0]' ( uniform texture2D)
-0:13        mwpe second child to first child ( temp texture2D)
+0:13        move second child to first child ( temp texture2D)
 0:13          direct index ( temp texture2D)
 0:13            membTex: direct index for structure ( temp 2-element array of texture2D)
 0:13              'packed' ( temp structure{ temp int a,  temp 2-element array of texture2D membTex,  temp int b})
@@ -30,10 +30,10 @@ Shader version: 500
 0:10  Function Definition: main( ( temp void)
 0:10    Function Parameters: 
 0:?     Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:?         'pos' ( temp 4-component vector of float)
 0:?         'pos' (layout( location=0) in 4-component vector of float)
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:10        Function Call: @main(vf4; ( temp 4-component vector of float)
 0:?           'pos' ( temp 4-component vector of float)
@@ -54,7 +54,7 @@ Shader version: 500
 0:10      'pos' ( in 4-component vector of float)
 0:?     Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp texture2D)
+0:13        move second child to first child ( temp texture2D)
 0:13          direct index ( temp texture2D)
 0:13            membTex: direct index for structure ( temp 2-element array of texture2D)
 0:13              'packed' ( temp structure{ temp int a,  temp 2-element array of texture2D membTex,  temp int b})
@@ -63,7 +63,7 @@ Shader version: 500
 0:13            Constant:
 0:13              0 (const int)
 0:?           'tex[0]' ( uniform texture2D)
-0:13        mwpe second child to first child ( temp texture2D)
+0:13        move second child to first child ( temp texture2D)
 0:13          direct index ( temp texture2D)
 0:13            membTex: direct index for structure ( temp 2-element array of texture2D)
 0:13              'packed' ( temp structure{ temp int a,  temp 2-element array of texture2D membTex,  temp int b})
@@ -77,10 +77,10 @@ Shader version: 500
 0:10  Function Definition: main( ( temp void)
 0:10    Function Parameters: 
 0:?     Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:?         'pos' ( temp 4-component vector of float)
 0:?         'pos' (layout( location=0) in 4-component vector of float)
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:10        Function Call: @main(vf4; ( temp 4-component vector of float)
 0:?           'pos' ( temp 4-component vector of float)

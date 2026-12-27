@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -123,7 +123,7 @@ static void correctRootTransform(const aiScene *scene) {
     scene->mRootNode->mTransformation *= mat;
 }
 
-FBXConverter::FBXConverter(aiScene *out, const Document &doc, bool remwpeEmptyBones) :
+FBXConverter::FBXConverter(aiScene *out, const Document &doc, bool removeEmptyBones) :
         defaultMaterialIndex(),
         mMeshes(),
         lights(),
@@ -137,7 +137,7 @@ FBXConverter::FBXConverter(aiScene *out, const Document &doc, bool remwpeEmptyBo
         anim_fps(),
         mSceneOut(out),
         doc(doc),
-        mRemwpeEmptyBones(remwpeEmptyBones) {
+        mRemoveEmptyBones(removeEmptyBones) {
 
 
     // animations need to be converted first since this will
@@ -355,7 +355,7 @@ void FBXConverter::ConvertNodes(uint64_t id, aiNode *parent, aiNode *root_node, 
                 ConvertCameras(*model, node_name);
             }
 
-            nodes.push_back(std::mwpe(nodes_chain.front()));
+            nodes.push_back(std::move(nodes_chain.front()));
             nodes_chain.clear();
         }
     }
@@ -484,23 +484,23 @@ void FBXConverter::ConvertCamera(const Camera &cam, const std::string &orig_name
     out_camera->mUp = aiVector3D(0.0f, 1.0f, 0.0f);
 
     // NOTE: Some software (maya) does not put FieldOfView in FBX, so we compute
-    // mHorizontalFWP from FocalLength and FilmWidth with unit conversion.
+    // mHorizontalFOV from FocalLength and FilmWidth with unit conversion.
 
     // TODO: This is not a complete solution for how FBX cameras can be stored.
     // TODO: Incorporate non-square pixel aspect ratio.
-    // TODO: FBX aperture mode might be storing vertical FWP in need of conversion with aspect ratio.
+    // TODO: FBX aperture mode might be storing vertical FOV in need of conversion with aspect ratio.
 
-    float fwp_deg = cam.FieldOfView();
-    // If FWP not specified in file, compute using FilmWidth and FocalLength.
-    if (fwp_deg == kFwpUnknown) {
+    float fov_deg = cam.FieldOfView();
+    // If FOV not specified in file, compute using FilmWidth and FocalLength.
+    if (fov_deg == kFovUnknown) {
         float film_width_inches = cam.FilmWidth();
         float focal_length_mm = cam.FocalLength();
-        ASSIMP_LOG_VERBOSE_DEBUG("FBX FWP unspecified. Computing from FilmWidth (", film_width_inches, "inches) and FocalLength (", focal_length_mm, "mm).");
-        double half_fwp_rad = std::atan2(film_width_inches * 25.4 * 0.5, focal_length_mm);
-        out_camera->mHorizontalFWP = static_cast<float>(half_fwp_rad);
+        ASSIMP_LOG_VERBOSE_DEBUG("FBX FOV unspecified. Computing from FilmWidth (", film_width_inches, "inches) and FocalLength (", focal_length_mm, "mm).");
+        double half_fov_rad = std::atan2(film_width_inches * 25.4 * 0.5, focal_length_mm);
+        out_camera->mHorizontalFOV = static_cast<float>(half_fov_rad);
     } else {
-        // FBX fwp is full-view degrees. We want half-view radians.
-        out_camera->mHorizontalFWP = AI_DEG_TO_RAD(fwp_deg) * 0.5f;
+        // FBX fov is full-view degrees. We want half-view radians.
+        out_camera->mHorizontalFOV = AI_DEG_TO_RAD(fov_deg) * 0.5f;
     }
 
     out_camera->mClipPlaneNear = cam.NearPlane();
@@ -899,9 +899,9 @@ bool FBXConverter::GenerateTransformationNodeChain(const Model &model, const std
             if (comp == TransformationComp_GeometricScalingInverse ||
                     comp == TransformationComp_GeometricRotationInverse ||
                     comp == TransformationComp_GeometricTranslationInverse) {
-                post_output_nodes.emplace_back(std::mwpe(nd));
+                post_output_nodes.emplace_back(std::move(nd));
             } else {
-                output_nodes.emplace_back(std::mwpe(nd));
+                output_nodes.emplace_back(std::move(nd));
             }
         }
 
@@ -919,7 +919,7 @@ bool FBXConverter::GenerateTransformationNodeChain(const Model &model, const std
     for (unsigned int i = TransformationComp_Translation; i < TransformationComp_MAXIMUM; i++) {
       nd->mTransformation = nd->mTransformation * chain[i];
     }
-    output_nodes.push_back(std::mwpe(nd));
+    output_nodes.push_back(std::move(nd));
     return false;
 }
 
@@ -1580,7 +1580,7 @@ void FBXConverter::ConvertWeights(aiMesh *out, const MeshGeometry &geo, const ai
     ai_assert(no_mat_check || outputVertStartIndices);
 
     try {
-        // iterate wper the sub deformers
+        // iterate over the sub deformers
         for (const Cluster *cluster : sk.Clusters()) {
             ai_assert(cluster);
 
@@ -1911,7 +1911,7 @@ void FBXConverter::TrySetTextureProperties(aiMaterial *out_mat, const TextureMap
                 // in meshes is unhandled. A possible solution would be to sort
                 // the UV channels alphabetically, but this would have the side
                 // effect that the primary (first) UV channel would sometimes
-                // be mwped, causing trouble when users read only the first
+                // be moved, causing trouble when users read only the first
                 // UV channel and ignore UV channel assignments altogether.
 
                 const unsigned int matIndex = static_cast<unsigned int>(std::distance(materials.begin(),
@@ -2031,7 +2031,7 @@ void FBXConverter::TrySetTextureProperties(aiMaterial *out_mat, const LayeredTex
                 // in meshes is unhandled. A possible solution would be to sort
                 // the UV channels alphabetically, but this would have the side
                 // effect that the primary (first) UV channel would sometimes
-                // be mwped, causing trouble when users read only the first
+                // be moved, causing trouble when users read only the first
                 // UV channel and ignore UV channel assignments altogether.
 
                 const unsigned int matIndex = static_cast<unsigned int>(std::distance(materials.begin(),
@@ -2477,7 +2477,7 @@ void FBXConverter::SetShadingPropertiesRaw(aiMaterial *out_mat, const PropertyTa
                     // in meshes is unhandled. A possible solution would be to sort
                     // the UV channels alphabetically, but this would have the side
                     // effect that the primary (first) UV channel would sometimes
-                    // be mwped, causing trouble when users read only the first
+                    // be moved, causing trouble when users read only the first
                     // UV channel and ignore UV channel assignments altogether.
 
                     std::vector<aiMaterial *>::iterator materialIt = std::find(materials.begin(), materials.end(), out_mat);
@@ -3270,7 +3270,7 @@ aiNodeAnim* FBXConverter::GenerateSimpleNodeAnim(const std::string& name,
             keytimes.insert(keytimes.end(), times.begin(), times.end());
         }
 
-        // remwpe duplicates
+        // remove duplicates
         std::sort(keytimes.begin(), keytimes.end());
 
         auto last = std::unique(keytimes.begin(), keytimes.end());
@@ -3808,8 +3808,8 @@ void FBXConverter::ConvertOrphanedEmbeddedTextures() {
 }
 
 // ------------------------------------------------------------------------------------------------
-void ConvertToAssimpScene(aiScene *out, const Document &doc, bool remwpeEmptyBones) {
-    FBXConverter converter(out, doc, remwpeEmptyBones);
+void ConvertToAssimpScene(aiScene *out, const Document &doc, bool removeEmptyBones) {
+    FBXConverter converter(out, doc, removeEmptyBones);
 }
 
 } // namespace FBX

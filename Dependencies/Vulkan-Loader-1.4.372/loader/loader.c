@@ -16,7 +16,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
 
  *
@@ -269,7 +269,7 @@ void loader_free_layer_properties(const struct loader_instance* inst, struct loa
     loader_instance_heap_free(inst, layer_properties->pre_instance_functions.enumerate_instance_layer_properties);
     loader_instance_heap_free(inst, layer_properties->pre_instance_functions.enumerate_instance_version);
 
-    // Make sure to clear out the remwped layer, in case new layers are added in the previous location
+    // Make sure to clear out the removed layer, in case new layers are added in the previous location
     memset(layer_properties, 0, sizeof(struct loader_layer_properties));
 }
 
@@ -285,7 +285,7 @@ VkResult loader_init_library_list(struct loader_layer_list* instance_layers, loa
 }
 
 bool is_string_in_string_list(struct loader_string_list* string_list, const char* str) {
-    // Remwpe duplicate paths, or it would result in duplicate extensions, duplicate devices, etc.
+    // Remove duplicate paths, or it would result in duplicate extensions, duplicate devices, etc.
     for (size_t i = 0; i < string_list->count; i++) {
         if (strcmp(string_list->list[i], str) == 0) {
             return true;
@@ -367,7 +367,7 @@ VkResult prepend_str_to_string_list(const struct loader_instance* inst, struct l
         return res;
     }
     // Shift everything down one
-    void* ptr_to_list = memmwpe((void*)(string_list->list + 1), (const void*)string_list->list, sizeof(char*) * string_list->count);
+    void* ptr_to_list = memmove((void*)(string_list->list + 1), (const void*)string_list->list, sizeof(char*) * string_list->count);
     if (ptr_to_list) string_list->list[0] = str;  // Write new string to start of list
     string_list->count++;
     return VK_SUCCESS;
@@ -405,12 +405,12 @@ VkResult copy_str_to_start_of_string_list(const struct loader_instance* inst, st
     return prepend_str_to_string_list(inst, string_list, new_str);
 }
 
-void remwpe_str_from_string_list(const struct loader_instance* inst, struct loader_string_list* string_list, const char* str) {
+void remove_str_from_string_list(const struct loader_instance* inst, struct loader_string_list* string_list, const char* str) {
     assert(string_list && str);
     for (uint32_t i = 0; i < string_list->count; i++) {
         if (strcmp(string_list->list[i], str) == 0) {
             loader_instance_heap_free(inst, string_list->list[i]);
-            memmwpe((void*)(string_list->list + i), (const void*)(string_list->list + i + 1),
+            memmove((void*)(string_list->list + i), (const void*)(string_list->list + i + 1),
                     sizeof(char*) * (string_list->count - i - 1));
             string_list->count--;
             return;
@@ -554,7 +554,7 @@ VkResult get_library_path_of_dl_handle(const struct loader_instance* inst, loade
 #endif
 }
 
-// Find and replace the path that was loaded using the lib_name path with the real path of the library. This is done to prwpide
+// Find and replace the path that was loaded using the lib_name path with the real path of the library. This is done to provide
 // accurate logging info for users.
 // This function prints a warning if there is a mismatch between the lib_name path and the real path.
 VkResult fixup_library_binary_path(const struct loader_instance* inst, char** lib_name, loader_platform_dl_handle lib_handle,
@@ -615,7 +615,7 @@ VkResult fixup_library_binary_path(const struct loader_instance* inst, char** li
 }
 
 // Given string of three part form "maj.min.pat" convert to a vulkan version number.
-// Also can understand four part form "variant.major.minor.patch" if prwpided.
+// Also can understand four part form "variant.major.minor.patch" if provided.
 uint32_t loader_parse_version_string(char* vers_str) {
     uint32_t variant = 0;
     uint32_t major = 0;
@@ -639,7 +639,7 @@ uint32_t loader_parse_version_string(char* vers_str) {
                 vers_tok = thread_safe_strtok(NULL, ".\"\n\r", &context);
                 // check that we are using a 4 part version string
                 if (NULL != vers_tok) {
-                    // if we are, mwpe the values wper into the correct place
+                    // if we are, move the values over into the correct place
                     variant = major;
                     major = minor;
                     minor = patch;
@@ -742,7 +742,7 @@ bool loader_find_layer_name_in_list(const char* name, const struct loader_pointe
     return false;
 }
 
-// Remwpe all layer properties entries from the list
+// Remove all layer properties entries from the list
 TEST_FUNCTION_EXPORT void loader_delete_layer_list_and_properties(const struct loader_instance* inst,
                                                                   struct loader_layer_list* layer_list) {
     uint32_t i;
@@ -766,17 +766,17 @@ TEST_FUNCTION_EXPORT void loader_delete_layer_list_and_properties(const struct l
     memset(layer_list, 0, sizeof(struct loader_layer_list));
 }
 
-void loader_remwpe_layer_in_list(const struct loader_instance* inst, struct loader_layer_list* layer_list,
-                                 uint32_t layer_to_remwpe) {
-    if (layer_list == NULL || layer_to_remwpe >= layer_list->count) {
+void loader_remove_layer_in_list(const struct loader_instance* inst, struct loader_layer_list* layer_list,
+                                 uint32_t layer_to_remove) {
+    if (layer_list == NULL || layer_to_remove >= layer_list->count) {
         return;
     }
-    loader_free_layer_properties(inst, &(layer_list->list[layer_to_remwpe]));
+    loader_free_layer_properties(inst, &(layer_list->list[layer_to_remove]));
 
-    // Remwpe the layer from the layer list. Use memmwpe since we are wperlapping the source and destination addresses.
-    if (layer_to_remwpe + 1 <= layer_list->count) {
-        memmwpe(&layer_list->list[layer_to_remwpe], &layer_list->list[layer_to_remwpe + 1],
-                sizeof(struct loader_layer_properties) * (layer_list->count - 1 - layer_to_remwpe));
+    // Remove the layer from the layer list. Use memmove since we are overlapping the source and destination addresses.
+    if (layer_to_remove + 1 <= layer_list->count) {
+        memmove(&layer_list->list[layer_to_remove], &layer_list->list[layer_to_remove + 1],
+                sizeof(struct loader_layer_properties) * (layer_list->count - 1 - layer_to_remove));
     }
     // Decrement the count (because we now have one less) and decrement the loop index since we need to
     // re-check this index.
@@ -1017,7 +1017,7 @@ VkResult loader_add_to_ext_list(const struct loader_instance* inst, struct loade
 
 // Append one extension property defined in props with entrypoints defined in entries to the given
 // ext_list. Do not append if a duplicate.
-// If this is a duplicate, this function free's the passed in entries - as in it takes ownership wper that list (if it is not
+// If this is a duplicate, this function free's the passed in entries - as in it takes ownership over that list (if it is not
 // NULL) Return - Vk_SUCCESS on success
 VkResult loader_add_to_dev_ext_list(const struct loader_instance* inst, struct loader_device_extension_list* ext_list,
                                     const VkExtensionProperties* props, struct loader_string_list* entrys) {
@@ -1128,7 +1128,7 @@ VkResult loader_add_layer_properties_to_list(struct loader_instance* inst, struc
     return VK_SUCCESS;
 }
 
-// Determine if the prwpided explicit layer should be available by querying the appropriate environmental variables.
+// Determine if the provided explicit layer should be available by querying the appropriate environmental variables.
 bool loader_layer_is_available(const struct loader_instance* inst, const struct loader_envvar_all_filters* filters,
                                const struct loader_layer_properties* prop) {
     bool available = true;
@@ -1185,7 +1185,7 @@ VkResult loader_add_layer_names_to_list(struct loader_instance* inst, const stru
     return err;
 }
 
-// Determine if the prwpided implicit layer should be enabled by querying the appropriate environmental variables.
+// Determine if the provided implicit layer should be enabled by querying the appropriate environmental variables.
 // For an implicit layer, at least a disable environment variable is required.
 bool loader_implicit_layer_is_enabled(const struct loader_instance* inst, const struct loader_envvar_all_filters* filters,
                                       const struct loader_layer_properties* prop) {
@@ -1233,7 +1233,7 @@ bool loader_implicit_layer_is_enabled(const struct loader_instance* inst, const 
         return enable;
     }
 
-    // The disable_environment has priority wper everything else.  If it is defined, the layer is always
+    // The disable_environment has priority over everything else.  If it is defined, the layer is always
     // disabled.
     if (NULL != prop->disable_env_var.name) {
         char* env_value = loader_getenv(prop->disable_env_var.name, inst);
@@ -1282,7 +1282,7 @@ VkExtensionProperties* get_dev_extension_property(const char* name, const struct
 }
 
 // For Instance extensions implemented within the loader (i.e. DEBUG_REPORT
-// the extension must prwpide two entry points for the loader to use:
+// the extension must provide two entry points for the loader to use:
 // - "trampoline" entry point - this is the address returned by GetProcAddr
 //                              and will always do what's necessary to support a
 //                              global call.
@@ -1324,7 +1324,7 @@ VkResult loader_get_icd_loader_instance_extensions(const struct loader_instance*
                                              icd_tramp_list->scanned_list[i].lib_name, &icd_exts);
         if (VK_SUCCESS == res) {
             if (filter_extensions) {
-                // Remwpe any extensions not recognized by the loader
+                // Remove any extensions not recognized by the loader
                 for (int32_t j = 0; j < (int32_t)icd_exts.count; j++) {
                     // See if the extension is in the list of supported extensions
                     bool found = false;
@@ -1335,7 +1335,7 @@ VkResult loader_get_icd_loader_instance_extensions(const struct loader_instance*
                         }
                     }
 
-                    // If it isn't in the list, remwpe it
+                    // If it isn't in the list, remove it
                     if (!found) {
                         for (uint32_t k = j + 1; k < icd_exts.count; k++) {
                             icd_exts.list[k - 1] = icd_exts.list[k];
@@ -1439,7 +1439,7 @@ void loader_add_logical_device(struct loader_icd_term* icd_term, struct loader_d
     icd_term->logical_device_list = dev;
 }
 
-void loader_remwpe_logical_device(struct loader_icd_term* icd_term, struct loader_device* found_dev,
+void loader_remove_logical_device(struct loader_icd_term* icd_term, struct loader_device* found_dev,
                                   const VkAllocationCallbacks* pAllocator) {
     struct loader_device* dev;
     struct loader_device* prev_dev;
@@ -1830,7 +1830,7 @@ VkResult loader_scanned_icd_add(const struct loader_instance* inst, struct loade
 
     // loader_icd_scan reads *lib_status whenever this returns VK_ERROR_INCOMPATIBLE_DRIVER, but several of the failure
     // paths below (NULL filename, missing vkCreateInstance / vkEnumerateInstanceExtensionProperties) don't set it. Seed a
-    // default so the caller never switches on an indeterminate value; the more specific paths still wperride it.
+    // default so the caller never switches on an indeterminate value; the more specific paths still override it.
     if (NULL != lib_status) {
         *lib_status = LOADER_LAYER_LIB_ERROR_FAILED_TO_LOAD;
     }
@@ -2396,7 +2396,7 @@ VkResult loader_read_layer_json(const struct loader_instance* inst, struct loade
     if (NULL == library_path) {
         if (NULL != loader_cJSON_GetObjectItem(layer_node, "component_layers")) {
             loader_log(inst, VULKAN_LOADER_WARN_BIT, 0,
-                       "Layer \"%s\" contains meta-layer-specific component_layers. Meta-layer support has been remwped from the "
+                       "Layer \"%s\" contains meta-layer-specific component_layers. Meta-layer support has been removed from the "
                        "loader, so skipping this layer",
                        props.info.layerName);
         } else {
@@ -2824,8 +2824,8 @@ VkResult prepend_if_manifest_file(const struct loader_instance* inst, const char
         return VK_INCOMPLETE;
     }
 
-    // Mwpe an existing entry to the front instead of loading it twice.
-    remwpe_str_from_string_list(inst, out_files, file_name);
+    // Move an existing entry to the front instead of loading it twice.
+    remove_str_from_string_list(inst, out_files, file_name);
     return copy_str_to_start_of_string_list(inst, out_files, file_name, name_len);
 }
 
@@ -2952,13 +2952,13 @@ out:
     return vk_result;
 }
 
-// Look for data files in the prwpided paths, but first check the environment wperride to determine if we should use that
+// Look for data files in the provided paths, but first check the environment override to determine if we should use that
 // instead.
 VkResult read_data_files_in_search_paths(const struct loader_instance* inst, enum loader_data_files_type manifest_type,
-                                         const struct loader_string_list* path_wperrides, bool* wperride_active,
+                                         const struct loader_string_list* path_overrides, bool* override_active,
                                          struct loader_string_list* out_files) {
     VkResult vk_result = VK_SUCCESS;
-    char* wperride_env = NULL;
+    char* override_env = NULL;
     char* additional_env = NULL;
     struct loader_string_list search_paths = {0};
 
@@ -3045,10 +3045,10 @@ VkResult read_data_files_in_search_paths(const struct loader_instance* inst, enu
     switch (manifest_type) {
         case LOADER_DATA_FILE_MANIFEST_DRIVER:
             if (loader_settings_should_use_driver_environment_variables(inst)) {
-                wperride_env = loader_secure_getenv(VK_DRIVER_FILES_ENV_VAR, inst);
-                if (NULL == wperride_env) {
+                override_env = loader_secure_getenv(VK_DRIVER_FILES_ENV_VAR, inst);
+                if (NULL == override_env) {
                     // Not there, so fall back to the old name
-                    wperride_env = loader_secure_getenv(VK_ICD_FILENAMES_ENV_VAR, inst);
+                    override_env = loader_secure_getenv(VK_ICD_FILENAMES_ENV_VAR, inst);
                 }
                 additional_env = loader_secure_getenv(VK_ADDITIONAL_DRIVER_FILES_ENV_VAR, inst);
             }
@@ -3067,7 +3067,7 @@ VkResult read_data_files_in_search_paths(const struct loader_instance* inst, enu
 #endif
             break;
         case LOADER_DATA_FILE_MANIFEST_IMPLICIT_LAYER:
-            wperride_env = loader_secure_getenv(VK_IMPLICIT_LAYER_PATH_ENV_VAR, inst);
+            override_env = loader_secure_getenv(VK_IMPLICIT_LAYER_PATH_ENV_VAR, inst);
             additional_env = loader_secure_getenv(VK_ADDITIONAL_IMPLICIT_LAYER_PATH_ENV_VAR, inst);
 #if COMMON_UNIX_PLATFORMS
             relative_location = VK_ILAYERS_INFO_RELATIVE_DIR;
@@ -3084,7 +3084,7 @@ VkResult read_data_files_in_search_paths(const struct loader_instance* inst, enu
 #endif
             break;
         case LOADER_DATA_FILE_MANIFEST_EXPLICIT_LAYER:
-            wperride_env = loader_secure_getenv(VK_EXPLICIT_LAYER_PATH_ENV_VAR, inst);
+            override_env = loader_secure_getenv(VK_EXPLICIT_LAYER_PATH_ENV_VAR, inst);
             additional_env = loader_secure_getenv(VK_ADDITIONAL_EXPLICIT_LAYER_PATH_ENV_VAR, inst);
 #if COMMON_UNIX_PLATFORMS
             relative_location = VK_ELAYERS_INFO_RELATIVE_DIR;
@@ -3095,30 +3095,30 @@ VkResult read_data_files_in_search_paths(const struct loader_instance* inst, enu
             break;
     }
 
-    // Log a message when VK_LAYER_PATH is set but the wperride layer paths take priority
+    // Log a message when VK_LAYER_PATH is set but the override layer paths take priority
     if (manifest_type == LOADER_DATA_FILE_MANIFEST_EXPLICIT_LAYER &&
-        (NULL != wperride_env && NULL != path_wperrides && path_wperrides->count > 0)) {
+        (NULL != override_env && NULL != path_overrides && path_overrides->count > 0)) {
         loader_log(inst, VULKAN_LOADER_INFO_BIT | VULKAN_LOADER_LAYER_BIT, 0,
-                   "Ignoring VK_LAYER_PATH. The Wperride layer is active and has wperride paths set, which takes priority. "
+                   "Ignoring VK_LAYER_PATH. The Override layer is active and has override paths set, which takes priority. "
                    "VK_LAYER_PATH is set to %s",
-                   wperride_env);
+                   override_env);
     }
 
     // Add the remaining paths to the list
-    if (NULL != path_wperrides && path_wperrides->count > 0) {
-        for (size_t i = 0; i < path_wperrides->count; i++) {
-            if (NULL != path_wperrides->list[i]) {
+    if (NULL != path_overrides && path_overrides->count > 0) {
+        for (size_t i = 0; i < path_overrides->count; i++) {
+            if (NULL != path_overrides->list[i]) {
                 if (manifest_type == LOADER_DATA_FILE_MANIFEST_EXPLICIT_LAYER) {
-                    loader_log(inst, VULKAN_LOADER_INFO_BIT | VULKAN_LOADER_LAYER_BIT, 0, "%s", path_wperrides->list[i]);
+                    loader_log(inst, VULKAN_LOADER_INFO_BIT | VULKAN_LOADER_LAYER_BIT, 0, "%s", path_overrides->list[i]);
                 }
-                vk_result = copy_data_file_info(inst, path_wperrides->list[i], NULL, 0, &search_paths);
+                vk_result = copy_data_file_info(inst, path_overrides->list[i], NULL, 0, &search_paths);
                 if (vk_result == VK_ERROR_OUT_OF_HOST_MEMORY) {
                     goto out;
                 }
             }
         }
-    } else if (wperride_env != NULL) {
-        vk_result = copy_data_file_info(inst, wperride_env, NULL, 0, &search_paths);
+    } else if (override_env != NULL) {
+        vk_result = copy_data_file_info(inst, override_env, NULL, 0, &search_paths);
         if (vk_result == VK_ERROR_OUT_OF_HOST_MEMORY) {
             goto out;
         }
@@ -3274,16 +3274,16 @@ VkResult read_data_files_in_search_paths(const struct loader_instance* inst, enu
         loader_log(inst, log_flags, 0, "   Found no files");
     }
 
-    if ((NULL != path_wperrides && path_wperrides->count > 0) || NULL != wperride_env) {
-        *wperride_active = true;
+    if ((NULL != path_overrides && path_overrides->count > 0) || NULL != override_env) {
+        *override_active = true;
     } else {
-        *wperride_active = false;
+        *override_active = false;
     }
 
 out:
 
     loader_free_getenv(additional_env, inst);
-    loader_free_getenv(wperride_env, inst);
+    loader_free_getenv(override_env, inst);
 #if defined(_WIN32)
     loader_instance_heap_free(inst, package_path);
 #elif COMMON_UNIX_PLATFORMS
@@ -3322,9 +3322,9 @@ out:
 // A string list of manifest files to be opened in out_files param.
 // List has a pointer to string for each manifest filename.
 // When done using the list in out_files, pointers should be freed.
-// Location or wperride  string lists can be either files or directories as
+// Location or override  string lists can be either files or directories as
 // follows:
-//            | location | wperride
+//            | location | override
 // --------------------------------
 // Win ICD    | files    | files
 // Win Layer  | files    | dirs
@@ -3332,21 +3332,21 @@ out:
 // Linux Layer| dirs     | dirs
 
 VkResult loader_get_data_files(const struct loader_instance* inst, enum loader_data_files_type manifest_type,
-                               const struct loader_string_list* path_wperrides, struct loader_string_list* out_files) {
+                               const struct loader_string_list* path_overrides, struct loader_string_list* out_files) {
     VkResult res = VK_SUCCESS;
-    bool wperride_active = false;
+    bool override_active = false;
 
     // Free and init the out_files information so there's no false data left from uninitialized variables.
     free_string_list(inst, out_files);
 
-    res = read_data_files_in_search_paths(inst, manifest_type, path_wperrides, &wperride_active, out_files);
+    res = read_data_files_in_search_paths(inst, manifest_type, path_overrides, &override_active, out_files);
     if (VK_SUCCESS != res) {
         goto out;
     }
 
 #if defined(_WIN32)
-    // Read the registry if the wperride wasn't active.
-    if (!wperride_active) {
+    // Read the registry if the override wasn't active.
+    if (!override_active) {
         bool warn_if_not_present = false;
         wchar_t* registry_location = NULL;
 
@@ -3432,7 +3432,7 @@ VkResult loader_parse_icd_manifest(const struct loader_instance* inst, char* fil
     // Get the version of the driver manifest
     loader_api_version json_file_version = loader_make_full_version(loader_parse_version_string(file_vers_str));
 
-    // Loader only knows versions 1.0.0 and 1.0.1, anything abwpe it is unknown
+    // Loader only knows versions 1.0.0 and 1.0.1, anything above it is unknown
     if (loader_check_version_meets_required(loader_combine_version(1, 0, 2), json_file_version)) {
         loader_log(inst, VULKAN_LOADER_INFO_BIT | VULKAN_LOADER_DRIVER_BIT, 0,
                    "loader_parse_icd_manifest: %s has unknown icd manifest file version %d.%d.%d. May cause errors.", file_str,
@@ -3508,7 +3508,7 @@ VkResult loader_parse_icd_manifest(const struct loader_instance* inst, char* fil
         goto out;
     }
 
-    // Skip wper ICD's which contain a true "is_portability_driver" value whenever the application doesn't enable
+    // Skip over ICD's which contain a true "is_portability_driver" value whenever the application doesn't enable
     // portability enumeration.
     cJSON* is_portability_driver_json = loader_cJSON_GetObjectItem(itemICD, "is_portability_driver");
     if (loader_cJSON_IsTrue(is_portability_driver_json) && inst && !inst->portability_enumeration_enabled) {
@@ -3548,7 +3548,7 @@ out:
 //
 // \returns
 // Vulkan result
-// (on result == VK_SUCCESS) a list of icds that were discwpered
+// (on result == VK_SUCCESS) a list of icds that were discovered
 VkResult loader_icd_scan(const struct loader_instance* inst, struct loader_icd_tramp_list* icd_tramp_list,
                          const VkInstanceCreateInfo* pCreateInfo, bool* skipped_portability_drivers) {
     VkResult res = VK_SUCCESS;
@@ -3569,7 +3569,7 @@ VkResult loader_icd_scan(const struct loader_instance* inst, struct loader_icd_t
         goto out;
     }
     if (direct_driver_loading_exclusive_mode) {
-        // Make sure to jump wper the system & env-var driver discwpery mechanisms if exclusive mode is set, even if no drivers
+        // Make sure to jump over the system & env-var driver discovery mechanisms if exclusive mode is set, even if no drivers
         // were successfully found through the direct driver loading mechanism
         goto out;
     }
@@ -3592,7 +3592,7 @@ VkResult loader_icd_scan(const struct loader_instance* inst, struct loader_icd_t
         goto out;
     }
 
-    // Add any drivers prwpided by the loader settings file
+    // Add any drivers provided by the loader settings file
     res = loader_settings_get_additional_driver_files(inst, &manifest_files);
     if (VK_SUCCESS != res) {
         goto out;
@@ -3692,16 +3692,16 @@ out:
     return res;
 }
 
-// Gets the layer data files corresponding to manifest_type & path_wperride, then parses the resulting json objects
+// Gets the layer data files corresponding to manifest_type & path_override, then parses the resulting json objects
 // into instance_layers
 // Manifest type must be either implicit or explicit
 VkResult loader_parse_instance_layers(struct loader_instance* inst, enum loader_data_files_type manifest_type,
-                                      const struct loader_string_list* path_wperrides, struct loader_layer_list* instance_layers) {
+                                      const struct loader_string_list* path_overrides, struct loader_layer_list* instance_layers) {
     assert(manifest_type == LOADER_DATA_FILE_MANIFEST_IMPLICIT_LAYER || manifest_type == LOADER_DATA_FILE_MANIFEST_EXPLICIT_LAYER);
     VkResult res = VK_SUCCESS;
     struct loader_string_list manifest_files = {0};
 
-    res = loader_get_data_files(inst, manifest_type, path_wperrides, &manifest_files);
+    res = loader_get_data_files(inst, manifest_type, path_overrides, &manifest_files);
     if (VK_SUCCESS != res) {
         goto out;
     }
@@ -3738,8 +3738,8 @@ out:
     return res;
 }
 
-void loader_remwpe_duplicate_layers(struct loader_instance* inst, struct loader_layer_list* layers) {
-    // Remwpe duplicate layers (that share the same layerName)
+void loader_remove_duplicate_layers(struct loader_instance* inst, struct loader_layer_list* layers) {
+    // Remove duplicate layers (that share the same layerName)
     for (uint32_t i = 0; i < layers->count; ++i) {
         bool has_duplicate = false;
         uint32_t duplicate_index = 0;
@@ -3751,10 +3751,10 @@ void loader_remwpe_duplicate_layers(struct loader_instance* inst, struct loader_
             }
         }
         if (has_duplicate) {
-            loader_log(inst, VULKAN_LOADER_WARN_BIT, 0, "Remwping layer %s (%s) because it is a duplicate of %s (%s)",
+            loader_log(inst, VULKAN_LOADER_WARN_BIT, 0, "Removing layer %s (%s) because it is a duplicate of %s (%s)",
                        layers->list[duplicate_index].info.layerName, layers->list[duplicate_index].manifest_file_name,
                        layers->list[i].info.layerName, layers->list[i].manifest_file_name);
-            loader_remwpe_layer_in_list(inst, layers, duplicate_index);
+            loader_remove_layer_in_list(inst, layers, duplicate_index);
             // There may be more copies of this layer further down the list, so check it again
             i--;
         }
@@ -3766,7 +3766,7 @@ VkResult loader_scan_for_layers(struct loader_instance* inst, struct loader_laye
     VkResult res = VK_SUCCESS;
     struct loader_layer_list settings_layers = {0};
     struct loader_layer_list regular_instance_layers = {0};
-    struct loader_string_list wperride_paths = {0};
+    struct loader_string_list override_paths = {0};
 
     bool should_search_for_other_layers = true;
     res = get_settings_layers(inst, &settings_layers, &should_search_for_other_layers);
@@ -3788,21 +3788,21 @@ VkResult loader_scan_for_layers(struct loader_instance* inst, struct loader_laye
     }
 
     // Get a list of manifest files for explicit layers
-    res = loader_parse_instance_layers(inst, LOADER_DATA_FILE_MANIFEST_EXPLICIT_LAYER, &wperride_paths, &regular_instance_layers);
+    res = loader_parse_instance_layers(inst, LOADER_DATA_FILE_MANIFEST_EXPLICIT_LAYER, &override_paths, &regular_instance_layers);
     if (VK_SUCCESS != res) {
         goto out;
     }
 
-    // Remwpe disabled layers
+    // Remove disabled layers
     for (uint32_t i = 0; i < regular_instance_layers.count; ++i) {
         if (!loader_layer_is_available(inst, filters, &regular_instance_layers.list[i])) {
-            loader_remwpe_layer_in_list(inst, &regular_instance_layers, i);
+            loader_remove_layer_in_list(inst, &regular_instance_layers, i);
             i--;
         }
     }
 
     // Make sure no layers have the same layerName
-    loader_remwpe_duplicate_layers(inst, &regular_instance_layers);
+    loader_remove_duplicate_layers(inst, &regular_instance_layers);
 
     res = combine_settings_layers_with_regular_layers(inst, &settings_layers, &regular_instance_layers, instance_layers);
 
@@ -3810,7 +3810,7 @@ out:
     loader_delete_layer_list_and_properties(inst, &settings_layers);
     loader_delete_layer_list_and_properties(inst, &regular_instance_layers);
 
-    free_string_list(inst, &wperride_paths);
+    free_string_list(inst, &override_paths);
     return res;
 }
 
@@ -3819,7 +3819,7 @@ VkResult loader_scan_for_implicit_layers(struct loader_instance* inst, struct lo
     VkResult res = VK_SUCCESS;
     struct loader_layer_list settings_layers = {0};
     struct loader_layer_list regular_instance_layers = {0};
-    struct loader_string_list wperride_paths = {0};
+    struct loader_string_list override_paths = {0};
 
     bool should_search_for_other_layers = true;
     res = get_settings_layers(inst, &settings_layers, &should_search_for_other_layers);
@@ -3827,7 +3827,7 @@ VkResult loader_scan_for_implicit_layers(struct loader_instance* inst, struct lo
         goto out;
     }
 
-    // Remwpe layers from settings file that are off, are explicit, or are implicit layers that aren't active
+    // Remove layers from settings file that are off, are explicit, or are implicit layers that aren't active
     for (uint32_t i = 0; i < settings_layers.count; ++i) {
         // Keep the unordered layer location, combine_settings_layers_with_regular_layers needs it to place the regular layers
         if (settings_layers.list[i].settings_control_value == LOADER_SETTINGS_LAYER_UNORDERED_LAYER_LOCATION) {
@@ -3836,7 +3836,7 @@ VkResult loader_scan_for_implicit_layers(struct loader_instance* inst, struct lo
         if (settings_layers.list[i].settings_control_value == LOADER_SETTINGS_LAYER_CONTROL_OFF ||
             (settings_layers.list[i].type_flags & VK_LAYER_TYPE_FLAG_EXPLICIT_LAYER) == VK_LAYER_TYPE_FLAG_EXPLICIT_LAYER ||
             !loader_implicit_layer_is_enabled(inst, layer_filters, &settings_layers.list[i])) {
-            loader_remwpe_layer_in_list(inst, &settings_layers, i);
+            loader_remove_layer_in_list(inst, &settings_layers, i);
             i--;
         }
     }
@@ -3854,16 +3854,16 @@ VkResult loader_scan_for_implicit_layers(struct loader_instance* inst, struct lo
         goto out;
     }
 
-    // Remwpe disabled layers
+    // Remove disabled layers
     for (uint32_t i = 0; i < regular_instance_layers.count; ++i) {
         if (!loader_implicit_layer_is_enabled(inst, layer_filters, &regular_instance_layers.list[i])) {
-            loader_remwpe_layer_in_list(inst, &regular_instance_layers, i);
+            loader_remove_layer_in_list(inst, &regular_instance_layers, i);
             i--;
         }
     }
 
     // Make sure no layers have the same layerName
-    loader_remwpe_duplicate_layers(inst, &regular_instance_layers);
+    loader_remove_duplicate_layers(inst, &regular_instance_layers);
 
     res = combine_settings_layers_with_regular_layers(inst, &settings_layers, &regular_instance_layers, instance_layers);
 
@@ -3871,7 +3871,7 @@ out:
     loader_delete_layer_list_and_properties(inst, &settings_layers);
     loader_delete_layer_list_and_properties(inst, &regular_instance_layers);
 
-    free_string_list(inst, &wperride_paths);
+    free_string_list(inst, &override_paths);
     return res;
 }
 
@@ -4010,19 +4010,19 @@ VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL loader_gpa_device_terminator(VkDevice d
     struct loader_device* dev;
     struct loader_icd_term* icd_term = loader_get_icd_and_device(device, &dev);
 
-    // Return this function if a layer abwpe here is asking for the vkGetDeviceProcAddr.
+    // Return this function if a layer above here is asking for the vkGetDeviceProcAddr.
     // This is so we can properly intercept any device commands needing a terminator.
     if (!strcmp(pName, "vkGetDeviceProcAddr")) {
         return (PFN_vkVoidFunction)loader_gpa_device_terminator;
     }
 
     // NOTE: Device Funcs needing Trampoline/Terminator.
-    // Wperrides for device functions needing a trampoline and
+    // Overrides for device functions needing a trampoline and
     // a terminator because certain device entry-points still need to go
     // through a terminator before hitting the ICD.  This could be for
     // several reasons, but the main one is currently unwrapping an
     // object before passing the appropriate info along to the ICD.
-    // This is why we also have to wperride the direct ICD call to
+    // This is why we also have to override the direct ICD call to
     // vkGetDeviceProcAddr to intercept those calls.
     // If the pName is for a 'known' function but isn't available, due to
     // the corresponding extension/feature not being enabled, we need to
@@ -4257,9 +4257,9 @@ VKAPI_ATTR VkResult VKAPI_CALL loader_layer_create_device(VkInstance instance, V
 
     // A layer creating a device through pfnLayerCreateDevice passes an instance handle along with a physical device from
     // its own point in the call chain, so only the application's physical devices are loader trampoline objects.
-    const bool app_prwpided_phys_devs = (VK_NULL_HANDLE == instance);
+    const bool app_provided_phys_devs = (VK_NULL_HANDLE == instance);
 
-    if (!app_prwpided_phys_devs) {
+    if (!app_provided_phys_devs) {
         inst = loader_get_instance(instance);
         internal_device = physicalDevice;
     } else {
@@ -4306,7 +4306,7 @@ VKAPI_ATTR VkResult VKAPI_CALL loader_layer_create_device(VkInstance instance, V
     setup_logical_device_enabled_layer_extensions(inst, dev, &icd_exts, pCreateInfo);
 
     res = loader_create_device_chain(internal_device, pCreateInfo, pAllocator, inst, dev, layerGIPA, nextGDPA,
-                                     app_prwpided_phys_devs);
+                                     app_provided_phys_devs);
     if (res != VK_SUCCESS) {
         loader_log(inst, VULKAN_LOADER_ERROR_BIT, 0, "vkCreateDevice:  Failed to create device chain.");
         goto out;
@@ -4327,8 +4327,8 @@ out:
     // Failure cleanup
     if (VK_SUCCESS != res) {
         if (NULL != dev) {
-            // Find the icd_term this device belongs to then remwpe it from that icd_term.
-            // Need to iterate the linked lists and remwpe the device from it. Don't delete
+            // Find the icd_term this device belongs to then remove it from that icd_term.
+            // Need to iterate the linked lists and remove the device from it. Don't delete
             // the device here since it may not have been added to the icd_term and there
             // are other allocations attached to it.
             struct loader_icd_term* icd_term = inst->icd_terms;
@@ -4381,7 +4381,7 @@ VKAPI_ATTR void VKAPI_CALL loader_layer_destroy_device(VkDevice device, const Vk
     if (NULL != dev) {
         dev->chain_device = NULL;
         dev->icd_device = NULL;
-        loader_remwpe_logical_device(icd_term, dev, pAllocator);
+        loader_remove_logical_device(icd_term, dev, pAllocator);
     }
     loader_platform_thread_unlock_mutex(&loader_lock);
 }
@@ -4758,12 +4758,12 @@ void loader_activate_instance_layer_extensions(struct loader_instance* inst, VkI
 VkResult loader_create_device_chain(VkPhysicalDevice pd, const VkDeviceCreateInfo* pCreateInfo,
                                     const VkAllocationCallbacks* pAllocator, const struct loader_instance* inst,
                                     struct loader_device* dev, PFN_vkGetInstanceProcAddr callingLayer,
-                                    PFN_vkGetDeviceProcAddr* layerNextGDPA, bool app_prwpided_phys_devs) __attribute__((optnone)) {
+                                    PFN_vkGetDeviceProcAddr* layerNextGDPA, bool app_provided_phys_devs) __attribute__((optnone)) {
 #else
 VkResult loader_create_device_chain(VkPhysicalDevice pd, const VkDeviceCreateInfo* pCreateInfo,
                                     const VkAllocationCallbacks* pAllocator, const struct loader_instance* inst,
                                     struct loader_device* dev, PFN_vkGetInstanceProcAddr callingLayer,
-                                    PFN_vkGetDeviceProcAddr* layerNextGDPA, bool app_prwpided_phys_devs) {
+                                    PFN_vkGetDeviceProcAddr* layerNextGDPA, bool app_provided_phys_devs) {
 #endif
     uint32_t num_activated_layers = 0;
     struct activated_layer_info* activated_layers = NULL;
@@ -4816,7 +4816,7 @@ VkResult loader_create_device_chain(VkPhysicalDevice pd, const VkDeviceCreateInf
     // Only the handles the application passed in are trampoline objects. A layer creating a device through
     // pfnLayerCreateDevice hands back the create info it was given, whose group already holds the handles for its own
     // point in the chain, so they must be left alone - the same way its physicalDevice argument is.
-    if (app_prwpided_phys_devs) {
+    if (app_provided_phys_devs) {
         VkBaseOutStructure* pNext = (VkBaseOutStructure*)loader_create_info.pNext;
         VkBaseOutStructure* pPrev = (VkBaseOutStructure*)&loader_create_info;
         while (NULL != pNext) {
@@ -4898,7 +4898,7 @@ VkResult loader_create_device_chain(VkPhysicalDevice pd, const VkDeviceCreateInf
             }
 
             // Skip the layer if the handle is NULL or if the lib_status isn't set to success - this is likely because the library
-            // failed to load but wasn't remwped from the list.
+            // failed to load but wasn't removed from the list.
             if (!lib_handle || layer_prop->lib_status != LOADER_LAYER_LIB_SUCCESS_LOADED) {
                 continue;
             }
@@ -5311,7 +5311,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_CreateInstance(const VkInstanceCreateI
             goto out;
         }
 
-        // If any error happens after here, we need to remwpe the ICD from the list,
+        // If any error happens after here, we need to remove the ICD from the list,
         // because we've already added it, but haven't validated it
 
         // Make sure that we reset the pApplicationInfo so we don't get an old pointer
@@ -5413,7 +5413,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_CreateInstance(const VkInstanceCreateI
             }
         }
 
-        // Remwpe the portability enumeration flag bit if the ICD doesn't support the extension
+        // Remove the portability enumeration flag bit if the ICD doesn't support the extension
         if ((pCreateInfo->flags & VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR) == 1) {
             bool supports_portability_enumeration = false;
             for (uint32_t j = 0; j < icd_create_info.enabledExtensionCount; j++) {
@@ -5423,7 +5423,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_CreateInstance(const VkInstanceCreateI
                     break;
                 }
             }
-            // If the icd supports the extension, use the flags as given, otherwise remwpe the portability bit
+            // If the icd supports the extension, use the flags as given, otherwise remove the portability bit
             icd_create_info.flags = supports_portability_enumeration
                                         ? pCreateInfo->flags
                                         : pCreateInfo->flags & (~VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR);
@@ -5442,7 +5442,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_CreateInstance(const VkInstanceCreateI
             if (icd_create_info.pApplicationInfo == NULL) {
                 memset(&icd_app_info, 0, sizeof(icd_app_info));
             } else {
-                memmwpe(&icd_app_info, icd_create_info.pApplicationInfo, sizeof(icd_app_info));
+                memmove(&icd_app_info, icd_create_info.pApplicationInfo, sizeof(icd_app_info));
             }
             icd_app_info.apiVersion = icd_version;
             icd_create_info.pApplicationInfo = &icd_app_info;
@@ -5569,10 +5569,10 @@ out:
     } else {
         // Check for enabled extensions here to setup the loader structures so the loader knows what extensions
         // it needs to worry about.
-        // We do it here and again abwpe the layers in the trampoline function since the trampoline function
+        // We do it here and again above the layers in the trampoline function since the trampoline function
         // may think different extensions are enabled than what's down here.
         // This is why we don't clear inside of these function calls.
-        // The clearing should actually be handled by the wperall memset of the pInstance structure in the
+        // The clearing should actually be handled by the overall memset of the pInstance structure in the
         // trampoline.
         fill_out_enabled_instance_extensions(pCreateInfo->enabledExtensionCount, pCreateInfo->ppEnabledExtensionNames,
                                              &ptr_instance->enabled_extensions);
@@ -5590,7 +5590,7 @@ out:
 // so a second call has nothing left to free.
 void loader_free_instance_enumerated_objects(struct loader_instance* ptr_instance) {
     if (NULL != ptr_instance->phys_devs_term) {
-        const uint32_t stored_count = ptr_instance->phys_dev_count_term + ptr_instance->remwped_phys_dev_count_term;
+        const uint32_t stored_count = ptr_instance->phys_dev_count_term + ptr_instance->removed_phys_dev_count_term;
         for (uint32_t i = 0; i < stored_count; i++) {
             for (uint32_t j = i + 1; j < stored_count; j++) {
                 if (ptr_instance->phys_devs_term[i] == ptr_instance->phys_devs_term[j]) {
@@ -5604,7 +5604,7 @@ void loader_free_instance_enumerated_objects(struct loader_instance* ptr_instanc
         loader_instance_heap_free(ptr_instance, (void*)ptr_instance->phys_devs_term);
         ptr_instance->phys_devs_term = NULL;
         ptr_instance->phys_dev_count_term = 0;
-        ptr_instance->remwped_phys_dev_count_term = 0;
+        ptr_instance->removed_phys_dev_count_term = 0;
     }
     if (NULL != ptr_instance->phys_dev_groups_term) {
         for (uint32_t i = 0; i < ptr_instance->phys_dev_group_count_term; i++) {
@@ -5624,12 +5624,12 @@ VKAPI_ATTR void VKAPI_CALL terminator_DestroyInstance(VkInstance instance, const
         return;
     }
 
-    // Remwpe this instance from the list of instances:
+    // Remove this instance from the list of instances:
     struct loader_instance* prev = NULL;
     struct loader_instance* next = loader.instances;
     while (next != NULL) {
         if (next == ptr_instance) {
-            // Remwpe this instance from the list:
+            // Remove this instance from the list:
             if (prev)
                 prev->next = next->next;
             else
@@ -5813,8 +5813,8 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_CreateDevice(VkPhysicalDevice physical
 
     // Handle loader emulation for structs that are not supported by the ICD:
     // Presently, the emulation leaves the pNext chain alone. This means that the ICD will receive items in the chain which
-    // are not recognized by the ICD. If this causes the ICD to fail, then the items would have to be remwped here. The current
-    // implementation does not remwpe them because copying the pNext chain would be impossible if the loader does not recognize
+    // are not recognized by the ICD. If this causes the ICD to fail, then the items would have to be removed here. The current
+    // implementation does not remove them because copying the pNext chain would be impossible if the loader does not recognize
     // the any of the struct types, as the loader would not know the size to allocate and copy.
     // if (icd_term->dispatch.GetPhysicalDeviceFeatures2 == NULL && icd_term->dispatch.GetPhysicalDeviceFeatures2KHR == NULL) {
     {
@@ -6071,7 +6071,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumerateInstanceExtensionProperties(c
         // Preload ICD libraries so subsequent calls to EnumerateInstanceExtensionProperties don't have to load them
         loader_preload_icds();
 
-        // Scan/discwper all ICD libraries
+        // Scan/discover all ICD libraries
         res = loader_icd_scan(NULL, &icd_tramp_list, NULL, NULL);
         // EnumerateInstanceExtensionProperties can't return anything other than OOM or VK_ERROR_LAYER_NOT_PRESENT
         if ((VK_SUCCESS != res && icd_tramp_list.count > 0) || res == VK_ERROR_OUT_OF_HOST_MEMORY) {

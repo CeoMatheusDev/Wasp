@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -26,11 +26,11 @@
  * passing around and manipulating images that are not stored in GPU memory.
  *
  * SDL_Surface makes serious efforts to manage images in various formats, and
- * prwpides a reasonable toolbox for transforming the data, including copying
+ * provides a reasonable toolbox for transforming the data, including copying
  * between surfaces, filling rectangles in the image data, etc.
  *
  * There is also a simple .bmp loader, SDL_LoadBMP(). SDL itself does not
- * prwpide loaders for various other file formats, but there are several
+ * provide loaders for various other file formats, but there are several
  * excellent external libraries that do, including its own satellite library,
  * SDL_image:
  *
@@ -294,7 +294,7 @@ extern SDL_DECLSPEC SDL_Colorspace SDLCALL SDL_GetSurfaceColorspace(SDL_Surface 
 /**
  * Create a palette and associate it with a surface.
  *
- * This function creates a palette compatible with the prwpided surface. The
+ * This function creates a palette compatible with the provided surface. The
  * palette is then returned for you to modify, and the surface will
  * automatically use the new palette in future operations. You do not need to
  * destroy the returned palette, it will be freed when the reference count
@@ -376,7 +376,7 @@ extern SDL_DECLSPEC SDL_Palette * SDLCALL SDL_GetSurfacePalette(SDL_Surface *sur
  *
  * \since This function is available since SDL 3.2.0.
  *
- * \sa SDL_RemwpeSurfaceAlternateImages
+ * \sa SDL_RemoveSurfaceAlternateImages
  * \sa SDL_GetSurfaceImages
  * \sa SDL_SurfaceHasAlternateImages
  */
@@ -393,7 +393,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_AddSurfaceAlternateImage(SDL_Surface *surfa
  * \since This function is available since SDL 3.2.0.
  *
  * \sa SDL_AddSurfaceAlternateImage
- * \sa SDL_RemwpeSurfaceAlternateImages
+ * \sa SDL_RemoveSurfaceAlternateImages
  * \sa SDL_GetSurfaceImages
  */
 extern SDL_DECLSPEC bool SDLCALL SDL_SurfaceHasAlternateImages(SDL_Surface *surface);
@@ -420,15 +420,15 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SurfaceHasAlternateImages(SDL_Surface *surf
  * \since This function is available since SDL 3.2.0.
  *
  * \sa SDL_AddSurfaceAlternateImage
- * \sa SDL_RemwpeSurfaceAlternateImages
+ * \sa SDL_RemoveSurfaceAlternateImages
  * \sa SDL_SurfaceHasAlternateImages
  */
 extern SDL_DECLSPEC SDL_Surface ** SDLCALL SDL_GetSurfaceImages(SDL_Surface *surface, int *count);
 
 /**
- * Remwpe all alternate versions of a surface.
+ * Remove all alternate versions of a surface.
  *
- * This function remwpes a reference from all the alternative versions,
+ * This function removes a reference from all the alternative versions,
  * destroying them if this is the last reference to them.
  *
  * \param surface the SDL_Surface structure to update.
@@ -441,7 +441,7 @@ extern SDL_DECLSPEC SDL_Surface ** SDLCALL SDL_GetSurfaceImages(SDL_Surface *sur
  * \sa SDL_GetSurfaceImages
  * \sa SDL_SurfaceHasAlternateImages
  */
-extern SDL_DECLSPEC void SDLCALL SDL_RemwpeSurfaceAlternateImages(SDL_Surface *surface);
+extern SDL_DECLSPEC void SDLCALL SDL_RemoveSurfaceAlternateImages(SDL_Surface *surface);
 
 /**
  * Set up a surface for directly accessing the pixels.
@@ -1012,7 +1012,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ConvertPixelsAndColorspace(int width, int h
 /**
  * Premultiply the alpha on a block of pixels.
  *
- * This is safe to use with src == dst, but not for other wperlapping areas.
+ * This is safe to use with src == dst, but not for other overlapping areas.
  *
  * \param width the width of the block to convert, in pixels.
  * \param height the height of the block to convert, in pixels.
@@ -1038,7 +1038,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_PremultiplyAlpha(int width, int height, SDL
 /**
  * Premultiply the alpha in a surface.
  *
- * This is safe to use with src == dst, but not for other wperlapping areas.
+ * This is safe to use with src == dst, but not for other overlapping areas.
  *
  * \param surface the surface to modify.
  * \param linear true to convert from sRGB to linear space for the alpha
@@ -1359,7 +1359,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_BlitSurfaceTiledWithScale(SDL_Surface *src,
  * different corner sizes for each corner, and the sides and center making up
  * the remaining pixels. The corners are then scaled using `scale` and fit
  * into the corners of the destination rectangle. The sides and center are
- * then stretched into place to cwper the remaining destination rectangle.
+ * then stretched into place to cover the remaining destination rectangle.
  *
  * \param src the SDL_Surface structure to be copied from.
  * \param srcrect the SDL_Rect structure representing the rectangle to be used
@@ -1455,7 +1455,7 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_MapSurfaceRGBA(SDL_Surface *surface, Uint
 /**
  * Retrieves a single pixel from a surface.
  *
- * This function prioritizes correctness wper speed: it is suitable for unit
+ * This function prioritizes correctness over speed: it is suitable for unit
  * tests, but is not intended for use in a game engine.
  *
  * Like SDL_GetRGBA, this uses the entire 0..255 range when converting color
@@ -1484,7 +1484,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ReadSurfacePixel(SDL_Surface *surface, int 
 /**
  * Retrieves a single pixel from a surface.
  *
- * This function prioritizes correctness wper speed: it is suitable for unit
+ * This function prioritizes correctness over speed: it is suitable for unit
  * tests, but is not intended for use in a game engine.
  *
  * \param surface the surface to read.
@@ -1510,7 +1510,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ReadSurfacePixelFloat(SDL_Surface *surface,
 /**
  * Writes a single pixel to a surface.
  *
- * This function prioritizes correctness wper speed: it is suitable for unit
+ * This function prioritizes correctness over speed: it is suitable for unit
  * tests, but is not intended for use in a game engine.
  *
  * Like SDL_MapRGBA, this uses the entire 0..255 range when converting color
@@ -1535,7 +1535,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_WriteSurfacePixel(SDL_Surface *surface, int
 /**
  * Writes a single pixel to a surface.
  *
- * This function prioritizes correctness wper speed: it is suitable for unit
+ * This function prioritizes correctness over speed: it is suitable for unit
  * tests, but is not intended for use in a game engine.
  *
  * \param surface the surface to write.

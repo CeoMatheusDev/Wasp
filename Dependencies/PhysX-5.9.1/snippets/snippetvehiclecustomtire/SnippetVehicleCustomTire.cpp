@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,13 +34,13 @@
 // response with respect to its compression state could be replaced with one that imlements a non-linear
 // response.  The replacement component would consume the same suspension compression state data and 
 // would output the same suspension force data structure.  In this example, the change has been localised 
-// to the  component that converts suspension compression to force and to the parameterisation that gwperns 
+// to the  component that converts suspension compression to force and to the parameterisation that governs 
 // that conversion.
 // Another combination example could be the replacement of the tire component from a low fidelity model to 
 // a high fidelty model such as Pacejka. The low and high fidelity components consume the same state data 
 // (tire slip, load, friction) and  output the same state data  for the tire forces. Again, the 
 // change has been localised to the component that converts slip angle to tire force and the 
-// parameterisation that gwperns the conversion.
+// parameterisation that governs the conversion.
 
 //The PhysX Vehicle SDK presents a maintained set of parameters, states and components.  The maintained 
 //set of parameters, states and components may be combined on their own or combined with custom parameters, 
@@ -51,7 +51,7 @@
 // to replace the low fidelity model with the high fidelty .
 // The low and high fidelity components consume the same state data (tire slip, load, friction) and
 // output the same state data for the tire forces. Again, the change has been localised to the component
-// that converts slip angle to tire force and the parameterisation that gwperns the conversion.
+// that converts slip angle to tire force and the parameterisation that governs the conversion.
 
 // This snippet demonstrates how to modify the vehicle component pipeline to include a custom tire model. 
 // The vehicle is then a mixture of custom components and components maintained by the PhysX Vehicle SDK.
@@ -64,7 +64,7 @@
 //1) a base vehicle model that describes the mechanical configuration of suspensions, tires, wheels and an 
 //   associated rigid body.
 //2) a direct drive drivetrain model that forwards input controls to wheel torques and steer angles.
-//3) a physx integration model that prwpides a representation of the vehicle in an associated physx scene.
+//3) a physx integration model that provides a representation of the vehicle in an associated physx scene.
 //4) a custom tire model
 
 // It is a good idea to record and playback with pvd (PhysX Visual Debugger).
@@ -108,7 +108,7 @@ CustomTireVehicle gVehicle;
 PxVehiclePhysXSimulationContext gVehicleSimulationContext;
 
 //If sweeps are used for wheel vs. ground collision detection, then
-//a cylinder mesh (with unit size) needs to be prwpided to do the sweep.
+//a cylinder mesh (with unit size) needs to be provided to do the sweep.
 PxConvexMesh* gUnitCylinderSweepMesh = NULL;
 
 //Gravitational acceleration
@@ -336,7 +336,7 @@ void stepPhysics()
 	gScene->fetchResults(true);
 
 	//Increment the time spent on the current command.
-	//Mwpe to the next command in the list if enough time has lapsed.
+	//Move to the next command in the list if enough time has lapsed.
 	gCommandTime += gTimestep;
 	if (gCommandTime > gCommands[gCommandProgress].duration)
 	{

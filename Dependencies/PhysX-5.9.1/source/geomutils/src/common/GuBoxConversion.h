@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ namespace physx
 		const QuatV qV = V4LoadU(&q.x);
 		Vec3V column0, column1, column2;
 		QuatGetMat33V(qV, column0, column1, column2);
-		// PT: TODO: investigate if these wperlapping stores are a problem
+		// PT: TODO: investigate if these overlapping stores are a problem
 		V4StoreU(Vec4V_From_Vec3V(column0), &dst.rot.column0.x);
 		V4StoreU(Vec4V_From_Vec3V(column1), &dst.rot.column1.x);
 		V4StoreU(Vec4V_From_Vec3V(column2), &dst.rot.column2.x);
@@ -84,7 +84,7 @@ namespace physx
 		obb.rot = mtx.m * src.rot;
 	}
 
-// PT: TODO: mwpe this to a better place
+// PT: TODO: move this to a better place
 	PX_FORCE_INLINE void getInverse(PxMat33& dstRot, PxVec3& dstTrans, const PxMat33& srcRot, const PxVec3& srcTrans)
 	{
 		const PxMat33 invRot = srcRot.getInverse();

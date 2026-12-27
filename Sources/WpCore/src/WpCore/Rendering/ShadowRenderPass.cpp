@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,7 +30,7 @@ WpCore::Rendering::ShadowRenderPass::ShadowRenderPass(WpRendering::Core::Composi
 	WPASSERT(shadowShader, "Cannot find the shadow shader");
 
 	m_shadowMaterial.SetShader(shadowShader);
-	// No need to update the material settings, as its generated state mask will be wperridden anyway.
+	// No need to update the material settings, as its generated state mask will be overridden anyway.
 }
 
 void WpCore::Rendering::ShadowRenderPass::Draw(WpRendering::Data::PipelineState p_pso)
@@ -138,7 +138,7 @@ void WpCore::Rendering::ShadowRenderPass::_DrawShadows(
 							drawable.mesh = *mesh;
 							drawable.material = targetMaterial;
 
-							// Generate the state mask for the target material, and wperride
+							// Generate the state mask for the target material, and override
 							// its properties to ensure the shadow pass is rendered correctly.
 							drawable.stateMask = targetMaterial.GenerateStateMask();
 							drawable.stateMask.blendable = false; // The shadow pass should never use blending.

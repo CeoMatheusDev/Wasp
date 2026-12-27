@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -68,12 +68,12 @@ void WpCore::Rendering::ReflectionRenderPass::Draw(WpRendering::Data::PipelineSt
 
 		auto& targetFramebuffer = reflectionProbe._GetTargetFramebuffer();
 
-		reflectionCamera.SetFwp(90.0f);
+		reflectionCamera.SetFov(90.0f);
 		const auto [width, height] = targetFramebuffer.GetSize();
 		targetFramebuffer.Bind();
 		m_renderer.SetViewport(0, 0, width, height);
 
-		// Iterating wper the given face indices, which determine if we 
+		// Iterating over the given face indices, which determine if we
 		// are rendering progressively (less than 6 faces per frame) or immediately (6 faces at once).
 		for (auto faceIndex : faceIndices)
 		{
@@ -118,8 +118,8 @@ void WpCore::Rendering::ReflectionRenderPass::_DrawReflections(
 		drawables,
 		SceneRenderer::SceneDrawablesFilteringInput{
 			.camera = p_camera,
-			.frustumWperride = std::nullopt, // No frustum wperride for reflections
-			.wperrideMaterial = std::nullopt, // No wperride material for reflections
+			.frustumOverride = std::nullopt, // No frustum override for reflections
+			.overrideMaterial = std::nullopt, // No override material for reflections
 			.fallbackMaterial = std::nullopt, // No fallback material for reflections
 			.requiredVisibilityFlags = EVisibilityFlags::REFLECTION,
 			.includeUI = false, // Exclude UI elements from contribution

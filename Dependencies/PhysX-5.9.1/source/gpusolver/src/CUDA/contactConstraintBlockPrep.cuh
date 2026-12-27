@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -464,7 +464,7 @@ static __device__ void setupFinalizeSolverConstraintsBlock(PxgBlockContactData& 
 			}
 			else
 			{
-				// To recwper full scaledBias, unbiasedErr, and biasedErr, velMultiplier needs to be multiplied by velMultiplier.
+				// To recover full scaledBias, unbiasedErr, and biasedErr, velMultiplier needs to be multiplied by velMultiplier.
 				// See also "computeContactCoefficients".
 				float scaledBias = isSeparated ? penetrationInvDt : penetrationInvDtWithBiasCoefficient;
 				if (ccdSeparationCondition && isGreater2)

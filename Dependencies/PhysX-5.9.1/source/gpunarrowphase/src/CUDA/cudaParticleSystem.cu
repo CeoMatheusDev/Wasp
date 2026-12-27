@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -60,15 +60,15 @@ extern "C" __host__ void initNarrowphaseKernels10() {}
 
 PX_FORCE_INLINE __device__ PxBounds3 combine(const PxBounds3& bound0, const PxBounds3& bound1)
 {
-	PxBounds3 wperlapBound;
-	wperlapBound.minimum.x = PxMax(bound0.minimum.x, bound1.minimum.x);
-	wperlapBound.minimum.y = PxMax(bound0.minimum.y, bound1.minimum.y);
-	wperlapBound.minimum.z = PxMax(bound0.minimum.z, bound1.minimum.z);
+	PxBounds3 overlapBound;
+	overlapBound.minimum.x = PxMax(bound0.minimum.x, bound1.minimum.x);
+	overlapBound.minimum.y = PxMax(bound0.minimum.y, bound1.minimum.y);
+	overlapBound.minimum.z = PxMax(bound0.minimum.z, bound1.minimum.z);
 
-	wperlapBound.maximum.x = PxMin(bound0.maximum.x, bound1.maximum.x);
-	wperlapBound.maximum.y = PxMin(bound0.maximum.y, bound1.maximum.y);
-	wperlapBound.maximum.z = PxMin(bound0.maximum.z, bound1.maximum.z);
-	return wperlapBound;
+	overlapBound.maximum.x = PxMin(bound0.maximum.x, bound1.maximum.x);
+	overlapBound.maximum.y = PxMin(bound0.maximum.y, bound1.maximum.y);
+	overlapBound.maximum.z = PxMin(bound0.maximum.z, bound1.maximum.z);
+	return overlapBound;
 }
 
 PX_FORCE_INLINE __device__ PxU32 calcGridHashInBounds(const PxBounds3& bounds, PxReal cellWidth, PxU32 cellOffset, uint3 wrappedGridSize)
@@ -142,13 +142,13 @@ extern "C" __global__ void __launch_bounds__(PxgParticleSystemKernelBlockDim::BO
 			PxBounds3 bound0 = bounds[rigidCacheRef];
 			PxBounds3 bound1 = bounds[particleCacheRef];
 
-			PxBounds3 wperlapBound = combine(bound0, bound1);
-			if (wperlapBound.isValid())
+			PxBounds3 overlapBound = combine(bound0, bound1);
+			if (overlapBound.isValid())
 			{
-				wperlapBound.fattenFast(cDistance);
+				overlapBound.fattenFast(cDistance);
 
 				int3 gridPosMin, gridPosMax;
-				calcGridRange(gridPosMin, gridPosMax, wperlapBound, cellWidth);
+				calcGridRange(gridPosMin, gridPosMax, overlapBound, cellWidth);
 
 				uint3 rangeSize = calcWrappedGridRangeSize(gridPosMin, gridPosMax, wrappedGridSize);
 				cellNumCount = rangeSize.x * rangeSize.y * rangeSize.z;
@@ -705,7 +705,7 @@ bool particleConvexCollision(
 		if (aToB_p.magnitudeSquared() > 0)
 			initialDir = aToB_p; // GJK's initial start dir is usually from the warm cache => lazy normalize inside GJK
 
-		//make sure to cwper the larger volume that includes both the current and the whole cVolume
+		//make sure to cover the larger volume that includes both the current and the whole cVolume
 		minSep = ss_scratch.contactDistance + cVolumeRadius*2.0f;
 		gjkResult = squawk::gjk(
 			ss_scratch.vA, ss_scratch.nbVertices0,
@@ -1136,8 +1136,8 @@ struct PxgCellData
 		cDistance = contactDistance[particleCacheRef] + contactDistance[rigidCacheRef];
 		restDistance = restDistances[pos];
 
-		PxBounds3 wperlapBound = combine(bounds[particleCacheRef], bounds[rigidCacheRef]);
-		wperlapBound.fattenFast(cDistance);
+		PxBounds3 overlapBound = combine(bounds[particleCacheRef], bounds[rigidCacheRef]);
+		overlapBound.fattenFast(cDistance);
 
 		const PxReal cellWidth = particleSystem->mCommonData.mGridCellWidth;
 		const PxU32 offset = workIndex - startIndex;
@@ -1145,7 +1145,7 @@ struct PxgCellData
 										   particleSystem->mCommonData.mGridSizeY,
 										   particleSystem->mCommonData.mGridSizeZ);
 
-		gridHash = calcGridHashInBounds(wperlapBound, cellWidth, offset, wrappedGridSize);
+		gridHash = calcGridHashInBounds(overlapBound, cellWidth, offset, wrappedGridSize);
 	}
 };
 
@@ -1229,7 +1229,7 @@ extern "C" __global__ void ps_primitivesCollisionLaunch(
 
 		blockRunSum = __shfl_sync(FULL_MASK, blockRunSum, threadIdx.x / 32);
 
-		PxU32 wperflowIndex = 0xFFFFFFFF;
+		PxU32 overflowIndex = 0xFFFFFFFF;
 		if (range)
 		{
 			PxU32 outIndex = blockRunSum + warpScanExclusive(rangeMask, threadIndexInWarp);
@@ -1239,7 +1239,7 @@ extern "C" __global__ void ps_primitivesCollisionLaunch(
 				shWorkIndices[outIndex] = workIndex;
 			}
 			else
-				wperflowIndex = outIndex - PxgParticleSystemKernelBlockDim::PS_COLLISION;
+				overflowIndex = outIndex - PxgParticleSystemKernelBlockDim::PS_COLLISION;
 		}
 
 		__syncthreads();
@@ -1259,9 +1259,9 @@ extern "C" __global__ void ps_primitivesCollisionLaunch(
 
 			workCount -= PxgParticleSystemKernelBlockDim::PS_COLLISION;
 
-			if (wperflowIndex != 0xFFFFFFFF)
+			if (overflowIndex != 0xFFFFFFFF)
 			{
-				shWorkIndices[wperflowIndex] = thisWorkIndex;
+				shWorkIndices[overflowIndex] = thisWorkIndex;
 			}
 		}
 	}
@@ -1371,7 +1371,7 @@ extern "C" __global__ void ps_primitivesDiffuseCollisionLaunch(
 
 		blockRunSum = __shfl_sync(FULL_MASK, blockRunSum, threadIdx.x / 32);
 
-		PxU32 wperflowIndex = 0xFFFFFFFF;
+		PxU32 overflowIndex = 0xFFFFFFFF;
 		if (range)
 		{
 			PxU32 outIndex = blockRunSum + warpScanExclusive(rangeMask, threadIndexInWarp);
@@ -1381,7 +1381,7 @@ extern "C" __global__ void ps_primitivesDiffuseCollisionLaunch(
 				shWorkIndices[outIndex] = workIndex;
 			}
 			else
-				wperflowIndex = outIndex - PxgParticleSystemKernelBlockDim::PS_COLLISION;
+				overflowIndex = outIndex - PxgParticleSystemKernelBlockDim::PS_COLLISION;
 		}
 
 		__syncthreads();
@@ -1401,9 +1401,9 @@ extern "C" __global__ void ps_primitivesDiffuseCollisionLaunch(
 
 			workCount -= PxgParticleSystemKernelBlockDim::PS_COLLISION;
 
-			if (wperflowIndex != 0xFFFFFFFF)
+			if (overflowIndex != 0xFFFFFFFF)
 			{
-				shWorkIndices[wperflowIndex] = thisWorkIndex;
+				shWorkIndices[overflowIndex] = thisWorkIndex;
 			}
 		}
 
@@ -1514,8 +1514,8 @@ extern "C" __global__ void ps_convexCollisionLaunch(
 			PxBounds3 bound1;
 			PxBounds3_ReadWarp(bound1, bounds + rigidCacheRef);
 
-			PxBounds3 wperlapBound = combine(bound0, bound1);
-			wperlapBound.fattenFast(cDistance);
+			PxBounds3 overlapBound = combine(bound0, bound1);
+			overlapBound.fattenFast(cDistance);
 
 			const PxReal cellWidth = ss_particleSystem.mCommonData.mGridCellWidth;
 			uint3 wrappedGridSize = make_uint3(ss_particleSystem.mCommonData.mGridSizeX,
@@ -1523,7 +1523,7 @@ extern "C" __global__ void ps_convexCollisionLaunch(
 											   ss_particleSystem.mCommonData.mGridSizeZ);
 
 			const PxU32 offset = workIndex - startIndex;
-			const PxU32 gridHash = calcGridHashInBounds(wperlapBound, cellWidth, offset, wrappedGridSize);
+			const PxU32 gridHash = calcGridHashInBounds(overlapBound, cellWidth, offset, wrappedGridSize);
 
 			psConvexCollision(isTGS, gridHash, rigidShape, particleShape, rigidCacheRef, particleCacheRef, transformCache,
 				particleSystemId, cDistance, restDistance,
@@ -1627,8 +1627,8 @@ extern "C" __global__ void ps_convexDiffuseCollisionLaunch(
 			PxBounds3 bound1;
 			PxBounds3_ReadWarp(bound1, bounds + rigidCacheRef);
 
-			PxBounds3 wperlapBound = combine(bound0, bound1);
-			wperlapBound.fattenFast(cDistance);
+			PxBounds3 overlapBound = combine(bound0, bound1);
+			overlapBound.fattenFast(cDistance);
 
 			const PxReal cellWidth = ss_particleSystem.mCommonData.mGridCellWidth;
 			const uint3 wrappedGridSize = make_uint3(ss_particleSystem.mCommonData.mGridSizeX,
@@ -1636,7 +1636,7 @@ extern "C" __global__ void ps_convexDiffuseCollisionLaunch(
 													 ss_particleSystem.mCommonData.mGridSizeZ);
 
 			const PxU32 offset = workIndex - startIndex;
-			const PxU32 gridHash = calcGridHashInBounds(wperlapBound, cellWidth, offset, wrappedGridSize);
+			const PxU32 gridHash = calcGridHashInBounds(overlapBound, cellWidth, offset, wrappedGridSize);
 
 			psConvexDiffuseCollision(isTGS, gridHash, rigidShape, particleShape, rigidCacheRef, particleCacheRef, transformCache,
 				particleSystemId, cDistance, restDistance,

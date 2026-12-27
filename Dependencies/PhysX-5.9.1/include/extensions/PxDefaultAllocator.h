@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ namespace physx
 #endif
 
 #if PX_WINDOWS_FAMILY
-// on win32 we only have 8-byte alignment guaranteed, but the CRT prwpides special aligned allocation fns
+// on win32 we only have 8-byte alignment guaranteed, but the CRT provides special aligned allocation fns
 PX_FORCE_INLINE void* platformAlignedAlloc(size_t size)
 {
 	return _aligned_malloc(size, 16);

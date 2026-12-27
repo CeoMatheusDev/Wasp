@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 
 #include "GuRaycastTests.h"
 #include "GuSweepTests.h"
-#include "GuWperlapTests.h"
+#include "GuOverlapTests.h"
 
 namespace physx
 {
@@ -19,13 +19,13 @@ namespace Gu
 		CachedFuncs() :
 			mCachedRaycastFuncs	(Gu::getRaycastFuncTable()),
 			mCachedSweepFuncs	(Gu::getSweepFuncTable()),
-			mCachedWperlapFuncs	(Gu::getWperlapFuncTable())
+			mCachedOverlapFuncs	(Gu::getOverlapFuncTable())
 		{
 		}
 
 		const Gu::GeomRaycastTable&	mCachedRaycastFuncs;
 		const Gu::GeomSweepFuncs&	mCachedSweepFuncs;
-		const Gu::GeomWperlapTable*	mCachedWperlapFuncs;
+		const Gu::GeomOverlapTable*	mCachedOverlapFuncs;
 
 		PX_NOCOPY(CachedFuncs)
 	};

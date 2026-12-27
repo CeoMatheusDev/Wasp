@@ -13,7 +13,7 @@
 /* ORDER OP */
 
 static const char *const opnames[] = {
-  "MWPE",
+  "MOVE",
   "LOADI",
   "LOADF",
   "LOADK",

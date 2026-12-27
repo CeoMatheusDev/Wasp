@@ -58,7 +58,7 @@
 #include "PxgAABBManager.h"
 #include "PxgSimulationCoreKernelIndices.h"
 
-// TODO: Consider refactoring indentation for imprwped code readability
+// TODO: Consider refactoring indentation for improved code readability
 
 namespace physx
 {
@@ -185,10 +185,10 @@ namespace physx
 		mMaxParticleContacts(maxParticleContacts),
 		mCollisionStackSizeBytes(collisionStackSizeBytes),
 		mRecomputeArticulationBlockFormat(false),
-		mEnableWPDReadback(false),
-		mEnableWPDCollisionReadback(false)
+		mEnableOVDReadback(false),
+		mEnableOVDCollisionReadback(false)
 #if PX_SUPPORT_OMNI_PVD
-		,mWpdCallbacks(NULL)
+		,mOvdCallbacks(NULL)
 #endif
 	{
 		// OMPE-70739: Hold a reference so the context manager is not destroyed while GPU simulation tasks may still run (use-after-free fix).
@@ -241,9 +241,9 @@ namespace physx
 		mSimulationCore->mPxgShapeSimManager.setPxgShapeBodyNodeIndex(nodeIndex, index);
 	}
 
-	void PxgSimulationController::remwpePxgShape(PxU32 index)
+	void PxgSimulationController::removePxgShape(PxU32 index)
 	{
-		mSimulationCore->mPxgShapeSimManager.remwpePxgShape(index);
+		mSimulationCore->mPxgShapeSimManager.removePxgShape(index);
 	}
 
 	void PxgSimulationController::addDynamic(PxsRigidBody* rigidBody, const PxNodeIndex& nodeIndex)
@@ -262,7 +262,7 @@ namespace physx
 	void PxgSimulationController::addArticulation(Dy::FeatherstoneArticulation* artBase, const PxNodeIndex& nodeIndex)
 	{
 		Dy::FeatherstoneArticulation* articulation = static_cast<Dy::FeatherstoneArticulation*>(artBase);
-		mBodySimManager.addArticulation(articulation, nodeIndex.index(), getEnableWPDReadback());
+		mBodySimManager.addArticulation(articulation, nodeIndex.index(), getEnableOVDReadback());
 	}
 
 	void PxgSimulationController::releaseArticulation(Dy::FeatherstoneArticulation* artBase, const PxNodeIndex& nodeIndex)
@@ -399,7 +399,7 @@ namespace physx
 		mBodySimManager.releaseFEMCloth(deformableSurface);
 
 		if (mFEMClothCore)
-			mFEMClothCore->onClothRemwped();
+			mFEMClothCore->onClothRemoved();
 	}
 
 	void PxgSimulationController::releaseDeferredFEMClothIds()
@@ -524,7 +524,7 @@ namespace physx
 	}
 
 	void PxgSimulationController::updateBodies(PxsRigidBody** rigidBodies, PxU32* nodeIndices, const PxU32 nbBodies, 
-		PxsExternalAccelerationPrwpider* externalAccelerations)
+		PxsExternalAccelerationProvider* externalAccelerations)
 	{
 		mBodySimManager.updateBodies(rigidBodies, nodeIndices, nbBodies, externalAccelerations);
 	}
@@ -616,9 +616,9 @@ namespace physx
 		return maxCounts;
 	}
 
-	bool PxgSimulationController::getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneWperDt, CUevent startEvent, CUevent finishEvent) const
+	bool PxgSimulationController::getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneOverDt, CUevent startEvent, CUevent finishEvent) const
 	{
-		return mSimulationCore->getD6JointData(data, gpuIndices, dataType, nbElements, oneWperDt, mJointManager.getGpuConstraintIdMapHost().size(),
+		return mSimulationCore->getD6JointData(data, gpuIndices, dataType, nbElements, oneOverDt, mJointManager.getGpuConstraintIdMapHost().size(),
 			startEvent, finishEvent);
 	}
 
@@ -646,7 +646,7 @@ namespace physx
 
 		if (contactCountNeeded > mMaxParticleContacts)
 		{
-			PxGetFoundation().error(::physx::PxErrorCode::eINTERNAL_ERROR, PX_FL, "Particle system contact buffer wperflow detected, please increase PxGpuDynamicsMemoryConfig::maxParticleContacts to at least %u\n", contactCountNeeded);
+			PxGetFoundation().error(::physx::PxErrorCode::eINTERNAL_ERROR, PX_FL, "Particle system contact buffer overflow detected, please increase PxGpuDynamicsMemoryConfig::maxParticleContacts to at least %u\n", contactCountNeeded);
 		}
 
 		// add to sim stats
@@ -769,7 +769,7 @@ namespace physx
 			
 		mNpContext->updateNarrowPhaseShape();
 
-		// AD TODO: remwpe this if again once we have the warm-start implemented, or find a way to avoid doing this alltogether.
+		// AD TODO: remove this if again once we have the warm-start implemented, or find a way to avoid doing this alltogether.
 		// this needs to run even if direct-GPU API is not initialized, because it is part of the initialization.
 		if (mDynamicContext->mEnableDirectGPUAPI && hasShapeInstanceChanged)
 		{
@@ -784,7 +784,7 @@ namespace physx
 			npCore->synchronizedStreams(artiCore->getStream());
 
 			// will run on articulation stream.
-			// do not zero the sim state here as it will be wperwritten afterwards anyway.
+			// do not zero the sim state here as it will be overwritten afterwards anyway.
 			artiCore->updateArticulationsKinematic(false);
 
 			//broad phase and narrowphase need to wait for kinematic update to finish.
@@ -796,8 +796,8 @@ namespace physx
 		}
 
 		// schedule particle material uploads on BP stream, because they are already needed by 
-		// pre integration. We can probably remwpe that dependency in the future
-		// when mwping gravityScale and damping to the actor.
+		// pre integration. We can probably remove that dependency in the future
+		// when moving gravityScale and damping to the actor.
 		npCore->uploadDataChunksToGpuBp();
 	}
 
@@ -1071,7 +1071,7 @@ namespace physx
 					bodySimOffset, i, PxMin(maxElementsPerTask, nbNewBodies - i));
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 
 		const PxU32 maxArticulationPerTask = 128;
@@ -1095,7 +1095,7 @@ namespace physx
 					&mSharedMimicJointIndex, &mSharedPathToRootIndex);
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 
 		mBodySimManager.mUpdatedMap.clear();
@@ -1108,7 +1108,7 @@ namespace physx
 					&mSharedSpatialAttachmentIndex, &mSharedFixedTendonIndex, &mSharedFixedTendonJointIndex, &mSharedMimicJointIndex);
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -1141,7 +1141,7 @@ namespace physx
 					i, PxMin(maxParticleSystemPerTask, nbNewPBDParticleSystems - i));
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -1182,7 +1182,7 @@ namespace physx
 					i, PxMin(maxSoftBodyPerTask, nbNewSoftBodies - i));
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -1223,7 +1223,7 @@ namespace physx
 					i, PxMin(maxFEMClothsPerTask, nbNewFEMCloths - i));
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -2030,7 +2030,7 @@ namespace physx
 						Dy::ArticulationJointCore* joint = cpuLink.inboundJoint;
 						Dy::ArticulationJointCoreData& jointDatum = data.getJointData(a);
 
-						// AD hack/remwpe again: if we have dirty joints, we always raise the frame flag because we might have to recompute motionMatrix and RelativeQuats. 
+						// AD hack/remove again: if we have dirty joints, we always raise the frame flag because we might have to recompute motionMatrix and RelativeQuats. 
 						// this could have been lowered again already though because we might have done jcalc on CPU.
 						joint->jCalcUpdateFrames = true;
 
@@ -2044,7 +2044,7 @@ namespace physx
 				linkBegin += linkCount;
 			}
 
-			//KS - if we didn't update links abwpe, we need to check to see if root transforms or joint positions changed, in which case
+			//KS - if we didn't update links above, we need to check to see if root transforms or joint positions changed, in which case
 			//link states still need updating...
 			if (!(dirtyFlags & (Dy::ArticulationDirtyFlag::eDIRTY_LINKS)))
 			{
@@ -2392,7 +2392,7 @@ namespace physx
 			bodySim.lockFlags = bcLL.lockFlags;
 			bodySim.internalFlags = rbLL.mInternalFlags;
 			//Note: it might be tempting to copy the pattern for new articulations and use this opportunity to raise bodySim.internalFlags with eFIRST_BODY_COPY_GPU.
-			//This is possible for new articulations because we process new articulations in a single function that iterates wper mBodySimManager.mNewArticulationSims.
+			//This is possible for new articulations because we process new articulations in a single function that iterates over mBodySimManager.mNewArticulationSims.
 			//It is not possible for rigid bodies because we bundle new and updated bodies here so we cannot tell which bodies are new and which are updated.
 			//The way we distinguish new and updated bodies is that we raise eFIRST_BODY_COPY_GPU when the add the body through the cpu api.
 			rbLL.mInternalFlags &= ~PxsRigidBody::eFIRST_BODY_COPY_GPU;
@@ -2626,7 +2626,7 @@ namespace physx
 			mSimulationCore->mPxgShapeSimManager.copyToGpuShapeSim(mNpContext->getGpuNarrowphaseCore(), &mPostCopyShapeSimTask, mDynamicContext->getFlushPool());
 		}
 
-		mPostCopyShapeSimTask.remwpeReference();
+		mPostCopyShapeSimTask.removeReference();
 	}
 
 	//this is called before updateDynamic
@@ -2653,7 +2653,7 @@ namespace physx
 
 		//mDynamicContext->getGpuSolverCore()->releaseContext();
 
-		mPostCopyBodySimTask.remwpeReference();
+		mPostCopyBodySimTask.removeReference();
 	}
 
 	void PxgSimulationController::preIntegrateAndUpdateBound(PxBaseTask* continuation, const PxVec3 gravity, const PxReal dt)
@@ -2674,7 +2674,7 @@ namespace physx
 		//this fills the host mirrors for FEM-cloth
 		copyToGpuFEMCloth(&mPostUpdateParticleSystemTask);
 
-		mPostUpdateParticleSystemTask.remwpeReference();
+		mPostUpdateParticleSystemTask.removeReference();
 	}
 
 	//This is called after integrateAndUpdateBoundParticleSystem
@@ -2729,7 +2729,7 @@ namespace physx
 		{
 			PX_PROFILE_ZONE("GpuSimulationController.sortParticleContacts", 0);
 			mPBDParticleSystemCore->sortContacts(nbActivePBDParticleSystems);
-			//KS - technically, we want this call to be in the kernel abwpe but it currently blocks NP results gathering. Need to figure
+			//KS - technically, we want this call to be in the kernel above but it currently blocks NP results gathering. Need to figure
 			//out how to handle that better, e.g. by avoiding multiple syncs, using a NP stream etc.
 			//mParticleSystemCore->selfCollision();
 		}
@@ -2751,7 +2751,7 @@ namespace physx
 		mCudaContextManager->releaseContext();
 	}
 
-	//this is called after updateIncrementalIslands because island sim will add/remwpe joints based on the body activation
+	//this is called after updateIncrementalIslands because island sim will add/remove joints based on the body activation
 	void PxgSimulationController::updateJointsAndSyncData()
 	{
 		PX_PROFILE_ZONE("PxgSimulationController.updateGPUJoints", 0);
@@ -2878,16 +2878,16 @@ namespace physx
 			mSoftBodyCore->syncSoftBodies();
 
 		if (mFEMClothCore)
-			mFEMClothCore->checkBufferWperflows();
+			mFEMClothCore->checkBufferOverflows();
 		if (mSoftBodyCore)
-			mSoftBodyCore->checkBufferWperflows();
+			mSoftBodyCore->checkBufferOverflows();
 
 		if (mHasBeenSimulated)
 		{
 #if PXG_SC_DEBUG
 			mSimulationCore->mPxgShapeSimManager.validateCacheAndBounds(boundArray.getBounds(), cache.getTransforms());
 #endif
-			if ( (!mDynamicContext->getEnableDirectGPUAPI()) || mEnableWPDReadback)
+			if ( (!mDynamicContext->getEnableDirectGPUAPI()) || mEnableOVDReadback)
 			{
 				mCallback->updateScBodyAndShapeSim(continuation);
 				//Now update sleep state for FEM cloth...
@@ -3096,7 +3096,7 @@ namespace physx
 		{
 			if (references[left] == refCount)
 			{
-				//Found so we remwpe...
+				//Found so we remove...
 				for (PxI32 j = left, size = PxI32(filterPairs.size() - 1); j < size; ++j)
 				{
 					filterPairs[j] = filterPairs[j + 1];
@@ -3145,7 +3145,7 @@ namespace physx
 		addFilterPairInternal(pair, mSoftBodyRigidFilterPairs, mSoftBodyRigidFilterRefs, mSoftBodyRigidFilterPairsDirty);
 	}
 
-	void PxgSimulationController::remwpeTetRigidFilter(Dy::DeformableVolume* deformableVolume, const PxNodeIndex& rigidNodeIndex,
+	void PxgSimulationController::removeTetRigidFilter(Dy::DeformableVolume* deformableVolume, const PxNodeIndex& rigidNodeIndex,
 		PxU32 tetId)
 	{
 		if (tetId == PX_MAX_NB_DEFORMABLE_VOLUME_TET)
@@ -3269,7 +3269,7 @@ namespace physx
 		}
 	}
 
-	void PxgSimulationController::remwpeSoftBodyFilter(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32 tetId0, PxU32 tetId1)
+	void PxgSimulationController::removeSoftBodyFilter(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32 tetId0, PxU32 tetId1)
 	{
 		PX_COMPILE_TIME_ASSERT(sizeof(Dy::VolumeVolumeFilter) == sizeof(PxgNonRigidFilterPair));
 		PxU32 softBodyId0 = deformableVolume0->getGpuRemapId();
@@ -3481,7 +3481,7 @@ namespace physx
 		}
 	}
 
-	void PxgSimulationController::remwpeSoftBodyFiltersInternal(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices, PxU32 size)
+	void PxgSimulationController::removeSoftBodyFiltersInternal(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices, PxU32 size)
 	{
 		PX_COMPILE_TIME_ASSERT(sizeof(Dy::VolumeVolumeFilter) == sizeof(PxgNonRigidFilterPair));
 		const PxU32 softBodyId0 = deformableVolume0->getGpuRemapId();
@@ -3526,16 +3526,16 @@ namespace physx
 			PxSort(sortList.begin(), sortList.size(), predicate);
 		}
 
-		PxArray<PxgNonRigidFilterPair> remwpeList;
+		PxArray<PxgNonRigidFilterPair> removeList;
 		PxArray<PxU32> refCountList;
 
-		remwpeList.reserve(softBody0FilterPairs->capacity());
+		removeList.reserve(softBody0FilterPairs->capacity());
 		refCountList.reserve(softBody0FilterPairs->capacity());
 
 		for (PxU32 i = 0; i < sortList.size(); ++i)
 		{
 			PxU32 refCount = 1;
-			remwpeList.pushBack(sortList[i]);
+			removeList.pushBack(sortList[i]);
 
 			while (i < (sortList.size() - 1) && sortList[i].compare(sortList[i + 1]) == 0)
 			{
@@ -3545,9 +3545,9 @@ namespace physx
 			refCountList.pushBack(refCount);
 		}
 
-		for (PxI32 i = remwpeList.size() - 1; i >= 0; --i)
+		for (PxI32 i = removeList.size() - 1; i >= 0; --i)
 		{
-			releaseFilterPairInternal(remwpeList[i], *softBody0FilterPairs, deformableVolume0->mVolumeVolumeAttachmentIdReferences, deformableVolume0->mFilterDirty, refCountList[i]);
+			releaseFilterPairInternal(removeList[i], *softBody0FilterPairs, deformableVolume0->mVolumeVolumeAttachmentIdReferences, deformableVolume0->mFilterDirty, refCountList[i]);
 		}
 
 		if (deformableVolume0->mFilterDirty && (!deformableVolume0->mFilterInDirtyList))
@@ -3557,7 +3557,7 @@ namespace physx
 		}
 	}
 
-	void PxgSimulationController::remwpeSoftBodyFilters(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
+	void PxgSimulationController::removeSoftBodyFilters(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
 	{
 		PxArray<unsigned int> tetraFilter0Ids;
 		PxArray<unsigned int> tetraFilter1Ids;
@@ -3579,18 +3579,18 @@ namespace physx
 			}
 			else
 			{
-				remwpeSoftBodyFilter(deformableVolume0, deformableVolume1, tetId0, tetId1);
+				removeSoftBodyFilter(deformableVolume0, deformableVolume1, tetId0, tetId1);
 			}
 		}
 
 		if (!tetraFilter0Ids.empty())
 		{
-			remwpeSoftBodyFiltersInternal(deformableVolume0, deformableVolume1, &tetraFilter0Ids[0], tetraFilter0Ids.size());
+			removeSoftBodyFiltersInternal(deformableVolume0, deformableVolume1, &tetraFilter0Ids[0], tetraFilter0Ids.size());
 		}
 
 		if (!tetraFilter1Ids.empty())
 		{
-			remwpeSoftBodyFiltersInternal(deformableVolume1, deformableVolume0, &tetraFilter1Ids[0], tetraFilter1Ids.size());
+			removeSoftBodyFiltersInternal(deformableVolume1, deformableVolume0, &tetraFilter1Ids[0], tetraFilter1Ids.size());
 		}
 	}
 
@@ -3651,9 +3651,9 @@ namespace physx
 		return handle;
 	}
 
-	void PxgSimulationController::remwpeSoftBodyAttachment(Dy::DeformableVolume* deformableVolume0, PxU32 handle)
+	void PxgSimulationController::removeSoftBodyAttachment(Dy::DeformableVolume* deformableVolume0, PxU32 handle)
 	{
-		if (mSoftBodySoftBodyAttachments.remwpeAttachment(handle))
+		if (mSoftBodySoftBodyAttachments.removeAttachment(handle))
 			deformableVolume0->mVolumeVolumeAttachments.findAndReplaceWithLast(handle);
 	}
 
@@ -3701,7 +3701,7 @@ namespace physx
 		}
 	}
 
-	void PxgSimulationController::remwpeClothFilter(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triId, PxU32 tetId)
+	void PxgSimulationController::removeClothFilter(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triId, PxU32 tetId)
 	{
 		if (triId == PX_MAX_NB_DEFORMABLE_SURFACE_TRI && tetId == PX_MAX_NB_DEFORMABLE_VOLUME_TET)
 		{
@@ -3793,9 +3793,9 @@ namespace physx
 		return handle;
 	}
 
-	void PxgSimulationController::remwpeClothAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)
+	void PxgSimulationController::removeClothAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)
 	{
-		if(mSoftBodyClothAttachments.remwpeAttachment(handle))
+		if(mSoftBodyClothAttachments.removeAttachment(handle))
 			deformableVolume->mSurfaceVolumeAttachments.findAndReplaceWithLast(handle);
 	}
 
@@ -3831,9 +3831,9 @@ namespace physx
 		return handle;
 	}
 
-	void PxgSimulationController::remwpeRigidAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)
+	void PxgSimulationController::removeRigidAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)
 	{
-		if(mRigidSoftBodyAttachments.remwpeAttachment(handle))
+		if(mRigidSoftBodyAttachments.removeAttachment(handle))
 			deformableVolume->mRigidVolumeAttachments.findAndReplaceWithLast(handle);
 	}
 
@@ -3852,10 +3852,10 @@ namespace physx
 		return handle;
 	}
 
-	void PxgSimulationController::remwpeRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)
+	void PxgSimulationController::removeRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)
 	{
-		if(mClothRigidAttachments.remwpeAttachment(handle))
-			deformableSurface->remwpeAttachmentHandle(handle);
+		if(mClothRigidAttachments.removeAttachment(handle))
+			deformableSurface->removeAttachmentHandle(handle);
 	}
 
 	void PxgSimulationController::addTriRigidFilter(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& rigidNodeIndex, PxU32 triIdx)
@@ -3888,7 +3888,7 @@ namespace physx
 		}
 	}
 
-	void PxgSimulationController::remwpeTriRigidFilter(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& rigidNodeIndex, PxU32 triIdx)
+	void PxgSimulationController::removeTriRigidFilter(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& rigidNodeIndex, PxU32 triIdx)
 	{
 		if (triIdx == PX_MAX_NB_DEFORMABLE_SURFACE_TRI)
 		{
@@ -3934,10 +3934,10 @@ namespace physx
 		return handle;
 	}
 
-	void PxgSimulationController::remwpeTriRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)
+	void PxgSimulationController::removeTriRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)
 	{
-		if(mClothRigidAttachments.remwpeAttachment(handle))
-			deformableSurface->remwpeAttachmentHandle(handle);
+		if(mClothRigidAttachments.removeAttachment(handle))
+			deformableSurface->removeAttachmentHandle(handle);
 	 }
 
 	void PxgSimulationController::addClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triIdx1)
@@ -4017,7 +4017,7 @@ namespace physx
 		}
 	}
 
-	void PxgSimulationController::remwpeClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triIdx1)
+	void PxgSimulationController::removeClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triIdx1)
 	{
 		PxsShapeCore& shapeCore0 = deformableSurface0->getShapeCore();
 		const Gu::TriangleMesh* triangleMesh0 = _getMeshData(shapeCore0.mGeometry.get<PxTriangleMeshGeometry>());
@@ -4130,11 +4130,11 @@ namespace physx
 		return handle;
 	}
 
-	void PxgSimulationController::remwpeTriClothAttachment(Dy::DeformableSurface* deformableSurface0, PxU32 handle)
+	void PxgSimulationController::removeTriClothAttachment(Dy::DeformableSurface* deformableSurface0, PxU32 handle)
 	{
-		if (mClothClothAttachments.remwpeAttachment(handle))
+		if (mClothClothAttachments.removeAttachment(handle))
 		{
-			//because we just add the handle to cloth0's attachment, so we can just remwpe the handle from cloth0's list
+			//because we just add the handle to cloth0's attachment, so we can just remove the handle from cloth0's list
 			deformableSurface0->mSurfaceSurfaceAttachments.findAndReplaceWithLast(handle);
 		}
 	}
@@ -4182,29 +4182,29 @@ namespace physx
 	{ 
 		return mSimulationCore->getActiveSBWakeCountsCPU();
 	}
-	void PxgSimulationController::setEnableWPDReadback(bool enableWPDReadback)
+	void PxgSimulationController::setEnableOVDReadback(bool enableOVDReadback)
 	{
-		mEnableWPDReadback = enableWPDReadback;
+		mEnableOVDReadback = enableOVDReadback;
 	}
 
-	bool PxgSimulationController::getEnableWPDReadback() const
+	bool PxgSimulationController::getEnableOVDReadback() const
 	{
-		return mEnableWPDReadback;
+		return mEnableOVDReadback;
 	}
 
-	void PxgSimulationController::setEnableWPDCollisionReadback(bool enableWPDCollisionsReadback)
+	void PxgSimulationController::setEnableOVDCollisionReadback(bool enableOVDCollisionsReadback)
 	{
-		mEnableWPDCollisionReadback = enableWPDCollisionsReadback;
+		mEnableOVDCollisionReadback = enableOVDCollisionsReadback;
 	}
 
-	bool PxgSimulationController::getEnableWPDCollisionReadback() const
+	bool PxgSimulationController::getEnableOVDCollisionReadback() const
 	{
-		return mEnableWPDCollisionReadback;
+		return mEnableOVDCollisionReadback;
 	}
 #if PX_SUPPORT_OMNI_PVD
-	void PxgSimulationController::setWPDCallbacks(PxsSimulationControllerWPDCallbacks& wpdCallbacks)
+	void PxgSimulationController::setOVDCallbacks(PxsSimulationControllerOVDCallbacks& ovdCallbacks)
 	{
-		mWpdCallbacks = &wpdCallbacks;
+		mOvdCallbacks = &ovdCallbacks;
 	}
 #endif
 }

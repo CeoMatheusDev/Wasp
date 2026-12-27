@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ namespace Gu
 // SDF wrapper for collision computations
 // may be shared by CPU/GPU code in the future
 //
-// \detailed CollisionSDF wraps an `SDF` object, prwpiding useful methods for SDF collision.
+// \detailed CollisionSDF wraps an `SDF` object, providing useful methods for SDF collision.
 //
 // Conventions
 // * The coarse or background SDF is always referred to as _coarse_. Its associated coordinates are called `cPos` and
@@ -264,7 +264,7 @@ struct CollisionSDF
 
 	// evaluate & interpolate `sdf` (in `sdf`'s "vertex" space) at `sPos`
 	// when outside the sdf grid, this should be considered an upper bound
-	// TODO(CA): add more clamps or prwpe they're unnecessary
+	// TODO(CA): add more clamps or prove they're unnecessary
 	inline PxReal dist(const PxVec3& sPos, PxVec3* gradient = NULL) const
 	{
 		// clamped to SDF support

@@ -173,7 +173,7 @@ static int SDLCALL rect_testIntersectRectAndLine(void *arg)
     intersected = SDL_GetRectAndLineIntersection(&rect, &x1, &y1, &x2, &y2);
     validateIntersectRectAndLineResults(intersected, true, &rect, &refRect, x1, y1, x2, y2, 31, 0, 0, 31);
 
-    /* Test some wperflow cases */
+    /* Test some overflow cases */
     refRect.x = INT_MAX - 4;
     refRect.y = INT_MAX - 4;
     x1 = INT_MAX;
@@ -1521,7 +1521,7 @@ static int SDLCALL rect_testUnionRectOutside(void *arg)
         }
     }
 
-    /* Union outside wperlap */
+    /* Union outside overlap */
     for (dx = -1; dx < 2; dx++) {
         for (dy = -1; dy < 2; dy++) {
             if ((dx != 0) || (dy != 0)) {
@@ -2098,7 +2098,7 @@ static const SDLTest_TestCaseReference rectTestFRectEqualsParam = {
 };
 
 /**
- * Sequence of Rect test cases; functions that handle simple rectangles including wperlaps and merges.
+ * Sequence of Rect test cases; functions that handle simple rectangles including overlaps and merges.
  */
 static const SDLTest_TestCaseReference *rectTests[] = {
     &rectTestIntersectRectAndLineFloat,

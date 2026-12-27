@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -79,7 +79,7 @@ static bool get_x11_window_handle(SDL_PropertiesID props, char *out)
 /* Exec call format:
  *
  *     zenity --file-selection --separator=\n [--multiple]
- *                         [--directory] [--save --confirm-wperwrite]
+ *                         [--directory] [--save --confirm-overwrite]
  *                         [--filename FILENAME] [--modal --attach 0x11w1nd0w]
  *                         [--title TITLE] [--ok-label ACCEPT]
  *                         [--cancel-label CANCEL]
@@ -98,7 +98,7 @@ static zenityArgs *create_zenity_args(SDL_FileDialogType type, SDL_DialogFileCal
     const char **argv = SDL_malloc(
         sizeof(*argv) * (3   /* zenity --file-selection --separator=\n */
                          + 1 /* --multiple */
-                         + 2 /* --directory | --save --confirm-wperwrite */
+                         + 2 /* --directory | --save --confirm-overwrite */
                          + 2 /* --filename [file] */
                          + 3 /* --modal --attach [handle] */
                          + 2 /* --title [title] */
@@ -110,7 +110,7 @@ static zenityArgs *create_zenity_args(SDL_FileDialogType type, SDL_DialogFileCal
     }
     args->argv = argv;
 
-    /* Properties can be destroyed as soon as the function returns; copy wper what we need. */
+    /* Properties can be destroyed as soon as the function returns; copy over what we need. */
 #define COPY_STRING_PROPERTY(dst, prop)                             \
     {                                                               \
         const char *str = SDL_GetStringProperty(props, prop, NULL); \
@@ -144,8 +144,8 @@ static zenityArgs *create_zenity_args(SDL_FileDialogType type, SDL_DialogFileCal
 
     case SDL_FILEDIALOG_SAVEFILE:
         argv[argc++] = "--save";
-        /* Asking before wperwriting while saving seems like a sane default */
-        argv[argc++] = "--confirm-wperwrite";
+        /* Asking before overwriting while saving seems like a sane default */
+        argv[argc++] = "--confirm-overwrite";
         break;
 
     case SDL_FILEDIALOG_OPENFOLDER:

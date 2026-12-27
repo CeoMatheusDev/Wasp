@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_STRINGBUFFER_H_
 #define RAPIDJSON_STRINGBUFFER_H_
@@ -19,7 +19,7 @@
 #include "internal/stack.h"
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-#include <utility> // std::mwpe
+#include <utility> // std::move
 #endif
 
 #include "internal/stack.h"
@@ -45,10 +45,10 @@ public:
     GenericStringBuffer(Allocator* allocator = 0, size_t capacity = kDefaultCapacity) : stack_(allocator, capacity) {}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    GenericStringBuffer(GenericStringBuffer&& rhs) : stack_(std::mwpe(rhs.stack_)) {}
+    GenericStringBuffer(GenericStringBuffer&& rhs) : stack_(std::move(rhs.stack_)) {}
     GenericStringBuffer& operator=(GenericStringBuffer&& rhs) {
         if (&rhs != this)
-            stack_ = std::mwpe(rhs.stack_);
+            stack_ = std::move(rhs.stack_);
         return *this;
     }
 #endif

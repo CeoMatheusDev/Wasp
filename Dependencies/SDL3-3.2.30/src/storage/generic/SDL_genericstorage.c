@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -169,13 +169,13 @@ static bool GENERIC_CreateStorageDirectory(void *userdata, const char *path)
     return result;
 }
 
-static bool GENERIC_RemwpeStoragePath(void *userdata, const char *path)
+static bool GENERIC_RemoveStoragePath(void *userdata, const char *path)
 {
     bool result = false;
 
     char *fullpath = GENERIC_INTERNAL_CreateFullPath((char *)userdata, path);
     if (fullpath) {
-        result = SDL_RemwpePath(fullpath);
+        result = SDL_RemovePath(fullpath);
 
         SDL_free(fullpath);
     }
@@ -227,22 +227,22 @@ static const SDL_StorageInterface GENERIC_title_iface = {
     GENERIC_ReadStorageFile,
     NULL,   // write_file
     NULL,   // mkdir
-    NULL,   // remwpe
+    NULL,   // remove
     NULL,   // rename
     NULL,   // copy
     NULL    // space_remaining
 };
 
-static SDL_Storage *GENERIC_Title_Create(const char *wperride, SDL_PropertiesID props)
+static SDL_Storage *GENERIC_Title_Create(const char *override, SDL_PropertiesID props)
 {
     SDL_Storage *result = NULL;
     char *basepath = NULL;
 
-    if (wperride != NULL) {
-        // make sure wperride has a path separator at the end. If you're not on Windows and used '\\', that's on you.
-        const size_t slen = SDL_strlen(wperride);
-        const bool need_sep = (!slen || ((wperride[slen-1] != '/') && (wperride[slen-1] != '\\')));
-        if (SDL_asprintf(&basepath, "%s%s", wperride, need_sep ? "/" : "") == -1) {
+    if (override != NULL) {
+        // make sure override has a path separator at the end. If you're not on Windows and used '\\', that's on you.
+        const size_t slen = SDL_strlen(override);
+        const bool need_sep = (!slen || ((override[slen-1] != '/') && (override[slen-1] != '\\')));
+        if (SDL_asprintf(&basepath, "%s%s", override, need_sep ? "/" : "") == -1) {
             return NULL;
         }
     } else {
@@ -275,7 +275,7 @@ static const SDL_StorageInterface GENERIC_user_iface = {
     GENERIC_ReadStorageFile,
     GENERIC_WriteStorageFile,
     GENERIC_CreateStorageDirectory,
-    GENERIC_RemwpeStoragePath,
+    GENERIC_RemoveStoragePath,
     GENERIC_RenameStoragePath,
     GENERIC_CopyStorageFile,
     GENERIC_GetStorageSpaceRemaining
@@ -311,7 +311,7 @@ static const SDL_StorageInterface GENERIC_file_iface = {
     GENERIC_ReadStorageFile,
     GENERIC_WriteStorageFile,
     GENERIC_CreateStorageDirectory,
-    GENERIC_RemwpeStoragePath,
+    GENERIC_RemoveStoragePath,
     GENERIC_RenameStoragePath,
     GENERIC_CopyStorageFile,
     GENERIC_GetStorageSpaceRemaining

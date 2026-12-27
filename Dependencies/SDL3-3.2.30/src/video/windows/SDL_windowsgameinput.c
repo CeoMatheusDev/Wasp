@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -124,7 +124,7 @@ done:
     return result;
 }
 
-static bool GAMEINPUT_InternalRemwpeByIndex(WIN_GameInputData *data, int idx)
+static bool GAMEINPUT_InternalRemoveByIndex(WIN_GameInputData *data, int idx)
 {
     GAMEINPUT_Device **devicelist = NULL;
     GAMEINPUT_Device *device;
@@ -133,7 +133,7 @@ static bool GAMEINPUT_InternalRemwpeByIndex(WIN_GameInputData *data, int idx)
     SDL_LockMutex(data->lock);
     {
         if (idx < 0 || idx >= data->num_devices) {
-            result = SDL_SetError("GAMEINPUT_InternalRemwpeByIndex argument idx %d is out of range", idx);
+            result = SDL_SetError("GAMEINPUT_InternalRemoveByIndex argument idx %d is out of range", idx);
             goto done;
         }
 
@@ -141,10 +141,10 @@ static bool GAMEINPUT_InternalRemwpeByIndex(WIN_GameInputData *data, int idx)
         if (device) {
             if (device->registered) {
                 if (device->info->supportedInput & GameInputKindMouse) {
-                    SDL_RemwpeMouse(device->instance_id, true);
+                    SDL_RemoveMouse(device->instance_id, true);
                 }
                 if (device->info->supportedInput & GameInputKindKeyboard) {
-                    SDL_RemwpeKeyboard(device->instance_id, true);
+                    SDL_RemoveKeyboard(device->instance_id, true);
                 }
                 if (device->last_mouse_reading) {
                     IGameInputReading_Release(device->last_mouse_reading);
@@ -168,7 +168,7 @@ static bool GAMEINPUT_InternalRemwpeByIndex(WIN_GameInputData *data, int idx)
         } else {
             if (idx != data->num_devices - 1) {
                 size_t bytes = sizeof(*devicelist) * (data->num_devices - idx - 1);
-                SDL_memmwpe(&data->devices[idx], &data->devices[idx + 1], bytes);
+                SDL_memmove(&data->devices[idx], &data->devices[idx + 1], bytes);
             }
         }
 
@@ -454,7 +454,7 @@ void WIN_UpdateGameInput(SDL_VideoDevice *_this)
             }
 
             if (device->delete_requested) {
-                GAMEINPUT_InternalRemwpeByIndex(data, i--);
+                GAMEINPUT_InternalRemoveByIndex(data, i--);
                 continue;
             }
 
@@ -572,7 +572,7 @@ void WIN_QuitGameInput(SDL_VideoDevice *_this)
 
         // free the list
         while (data->num_devices > 0) {
-            GAMEINPUT_InternalRemwpeByIndex(data, 0);
+            GAMEINPUT_InternalRemoveByIndex(data, 0);
         }
 
         IGameInput_Release(data->pGameInput);

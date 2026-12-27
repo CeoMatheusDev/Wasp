@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -76,16 +76,16 @@ void NpArticulationLink::releaseInternal()
 	NpPhysics::getInstance().notifyDeletionListenersUserRelease(this, userData);
 
 	NpArticulationReducedCoordinate* npArticulation = static_cast<NpArticulationReducedCoordinate*>(mRoot);
-	npArticulation->remwpeLinkFromList(*this);
+	npArticulation->removeLinkFromList(*this);
 
 	if (mParent)
-		mParent->remwpeFromChildList(*this);
+		mParent->removeFromChildList(*this);
 
 	if (mInboundJoint)
 		mInboundJoint->release();
 
-	//Remwpe constraints, aggregates, scene, shapes. 
-	remwpeRigidActorT<PxArticulationLink>(*this);
+	//Remove constraints, aggregates, scene, shapes. 
+	removeRigidActorT<PxArticulationLink>(*this);
 
 	PX_ASSERT(!isAPIWriteForbidden());
 	NpDestroyArticulationLink(this);

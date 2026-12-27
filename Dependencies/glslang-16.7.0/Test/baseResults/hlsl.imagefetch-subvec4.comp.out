@@ -7,7 +7,7 @@ local_size = (8, 8, 8)
 0:21      'tid' ( in 3-component vector of uint)
 0:?     Sequence
 0:22      Sequence
-0:22        mwpe second child to first child ( temp float)
+0:22        move second child to first child ( temp float)
 0:22          'f' ( temp float)
 0:22          Constant:
 0:22            0.000000
@@ -86,7 +86,7 @@ local_size = (8, 8, 8)
 0:29            Constant:
 0:29              3 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp int)
+0:31        move second child to first child ( temp int)
 0:31          'i' ( temp int)
 0:31          Constant:
 0:31            0 (const int)
@@ -165,7 +165,7 @@ local_size = (8, 8, 8)
 0:38            Constant:
 0:38              3 (const int)
 0:40      Sequence
-0:40        mwpe second child to first child ( temp float)
+0:40        move second child to first child ( temp float)
 0:40          'storeTemp' ( temp float)
 0:40          add ( temp float)
 0:40            'f' ( temp float)
@@ -179,7 +179,7 @@ local_size = (8, 8, 8)
 0:21  Function Definition: main( ( temp void)
 0:21    Function Parameters: 
 0:?     Sequence
-0:21      mwpe second child to first child ( temp 3-component vector of uint)
+0:21      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:21      Function Call: @main(vu3; ( temp void)
@@ -214,7 +214,7 @@ local_size = (8, 8, 8)
 0:21      'tid' ( in 3-component vector of uint)
 0:?     Sequence
 0:22      Sequence
-0:22        mwpe second child to first child ( temp float)
+0:22        move second child to first child ( temp float)
 0:22          'f' ( temp float)
 0:22          Constant:
 0:22            0.000000
@@ -293,7 +293,7 @@ local_size = (8, 8, 8)
 0:29            Constant:
 0:29              3 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp int)
+0:31        move second child to first child ( temp int)
 0:31          'i' ( temp int)
 0:31          Constant:
 0:31            0 (const int)
@@ -372,7 +372,7 @@ local_size = (8, 8, 8)
 0:38            Constant:
 0:38              3 (const int)
 0:40      Sequence
-0:40        mwpe second child to first child ( temp float)
+0:40        move second child to first child ( temp float)
 0:40          'storeTemp' ( temp float)
 0:40          add ( temp float)
 0:40            'f' ( temp float)
@@ -386,7 +386,7 @@ local_size = (8, 8, 8)
 0:21  Function Definition: main( ( temp void)
 0:21    Function Parameters: 
 0:?     Sequence
-0:21      mwpe second child to first child ( temp 3-component vector of uint)
+0:21      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:21      Function Call: @main(vu3; ( temp void)

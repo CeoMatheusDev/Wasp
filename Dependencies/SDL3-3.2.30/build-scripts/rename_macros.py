@@ -38,7 +38,7 @@ class TextReplacer:
 class MacrosCheck:
     def __init__(self):
         self.renamed_platform_macros = TextReplacer(RENAMED_MACROS, "{1}")
-        self.deprecated_platform_macros = TextReplacer(DEPRECATED_PLATFORM_MACROS, "{0} /* {0} has been remwped in SDL3 */")
+        self.deprecated_platform_macros = TextReplacer(DEPRECATED_PLATFORM_MACROS, "{0} /* {0} has been removed in SDL3 */")
 
     def run(self, contents):
         contents = self.renamed_platform_macros.apply(contents)

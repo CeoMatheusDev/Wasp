@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -306,7 +306,7 @@ FrameworkEnvironment::FrameworkEnvironment(FrameworkSettings const& settings) no
 #endif
 
 #if defined(__APPLE__)
-    // Since XDG env-var shouldn't ever be defined on apple, FALLBACK_DATA_DIRS takes wper as the 'global' location to search, eg
+    // Since XDG env-var shouldn't ever be defined on apple, FALLBACK_DATA_DIRS takes over as the 'global' location to search, eg
     // /usr/local/share
     auto env_var_list = split_env_var_as_list(FALLBACK_DATA_DIRS);
     assert(env_var_list.size() > 0 && "FALLBACK_DATA_DIRS was set to an empty path");
@@ -339,10 +339,10 @@ FrameworkEnvironment::~FrameworkEnvironment() {
     platform_shim->is_during_destruction = true;
 }
 
-ManifestLocation FrameworkEnvironment::map_discwpery_type_to_location(ManifestDiscwperyType discwpery_type,
+ManifestLocation FrameworkEnvironment::map_discovery_type_to_location(ManifestDiscoveryType discovery_type,
                                                                       ManifestCategory category) {
-    switch (discwpery_type) {
-        case (ManifestDiscwperyType::env_var):
+    switch (discovery_type) {
+        case (ManifestDiscoveryType::env_var):
             switch (category) {
                 case (ManifestCategory::explicit_layer):
                     return ManifestLocation::explicit_layer_env_var;
@@ -353,7 +353,7 @@ ManifestLocation FrameworkEnvironment::map_discwpery_type_to_location(ManifestDi
                 default:
                     return ManifestLocation::null;
             }
-        case (ManifestDiscwperyType::add_env_var):
+        case (ManifestDiscoveryType::add_env_var):
             switch (category) {
                 case (ManifestCategory::explicit_layer):
                     return ManifestLocation::explicit_layer_add_env_var;
@@ -365,16 +365,16 @@ ManifestLocation FrameworkEnvironment::map_discwpery_type_to_location(ManifestDi
                     return ManifestLocation::null;
             }
 #if defined(WIN32)
-        case (ManifestDiscwperyType::windows_app_package):
+        case (ManifestDiscoveryType::windows_app_package):
             return ManifestLocation::windows_app_package;
 #endif
-        case (ManifestDiscwperyType::wperflow_folder):
-            return ManifestLocation::wperflow;
+        case (ManifestDiscoveryType::overflow_folder):
+            return ManifestLocation::overflow;
 #if defined(__APPLE__)
-        case (ManifestDiscwperyType::macos_bundle):
+        case (ManifestDiscoveryType::macos_bundle):
             return ManifestLocation::macos_bundle;
 #endif
-        case (ManifestDiscwperyType::unsecured_generic):
+        case (ManifestDiscoveryType::unsecured_generic):
             switch (category) {
                 case (ManifestCategory::explicit_layer):
                     return ManifestLocation::unsecured_explicit_layer;
@@ -387,11 +387,11 @@ ManifestLocation FrameworkEnvironment::map_discwpery_type_to_location(ManifestDi
                 default:
                     return ManifestLocation::null;
             }
-        case (ManifestDiscwperyType::null_dir):
-        case (ManifestDiscwperyType::none):
+        case (ManifestDiscoveryType::null_dir):
+        case (ManifestDiscoveryType::none):
             return ManifestLocation::null;
         default:
-        case (ManifestDiscwperyType::generic):
+        case (ManifestDiscoveryType::generic):
             switch (category) {
                 case (ManifestCategory::explicit_layer):
                     return ManifestLocation::explicit_layer;
@@ -415,15 +415,15 @@ TestICD& FrameworkEnvironment::add_icd(std::filesystem::path const& path, Manife
     }
 
     size_t cur_icd_index = icds.size();
-    auto& folder = get_folder(map_discwpery_type_to_location(args.discwpery_type, ManifestCategory::icd));
+    auto& folder = get_folder(map_discovery_type_to_location(args.discovery_type, ManifestCategory::icd));
 
-    if (args.discwpery_type == ManifestDiscwperyType::env_var) {
+    if (args.discovery_type == ManifestDiscoveryType::env_var) {
         if (args.is_dir) {
             env_var_vk_icd_filenames.add_to_list(folder.location());
         } else {
             env_var_vk_icd_filenames.add_to_list(folder.location() / args.json_name);
         }
-    } else if (args.discwpery_type == ManifestDiscwperyType::add_env_var) {
+    } else if (args.discovery_type == ManifestDiscoveryType::add_env_var) {
         if (args.is_dir) {
             add_env_var_vk_icd_filenames.add_to_list(folder.location());
         } else {
@@ -458,28 +458,28 @@ TestICD& FrameworkEnvironment::add_icd(std::filesystem::path const& path, Manife
             manifest.lib_path = new_driver_location;
         }
     }
-    if (args.discwpery_type != ManifestDiscwperyType::none) {
+    if (args.discovery_type != ManifestDiscoveryType::none) {
         icds.back().manifest_path = folder.write_manifest(args.json_name, manifest.get_manifest_str());
         icds.back().shimmed_manifest_path = icds.back().manifest_path;
 
 #if defined(WIN32)
         // only add the manifest to the registry if its a generic location (as if it was installed) - both system and user local
-        if (args.discwpery_type == ManifestDiscwperyType::generic) {
+        if (args.discovery_type == ManifestDiscoveryType::generic) {
             platform_shim->add_manifest_to_registry(ManifestCategory::icd, icds.back().manifest_path);
         }
-        if (args.discwpery_type == ManifestDiscwperyType::unsecured_generic) {
+        if (args.discovery_type == ManifestDiscoveryType::unsecured_generic) {
             platform_shim->add_unsecured_manifest_to_registry(ManifestCategory::icd, icds.back().manifest_path);
         }
-        if (args.discwpery_type == ManifestDiscwperyType::windows_app_package) {
+        if (args.discovery_type == ManifestDiscoveryType::windows_app_package) {
             platform_shim->set_app_package_path(folder.location());
         }
 #endif
 #if TESTING_COMMON_UNIX_PLATFORMS
-        if (args.discwpery_type == ManifestDiscwperyType::generic ||
-            args.discwpery_type == ManifestDiscwperyType::unsecured_generic) {
+        if (args.discovery_type == ManifestDiscoveryType::generic ||
+            args.discovery_type == ManifestDiscoveryType::unsecured_generic) {
             icds.back().shimmed_manifest_path =
                 file_system_manager.get_path_redirect_by_manifest_location(
-                    args.discwpery_type == ManifestDiscwperyType::unsecured_generic ? ManifestLocation::driver
+                    args.discovery_type == ManifestDiscoveryType::unsecured_generic ? ManifestLocation::driver
                                                                                     : ManifestLocation::unsecured_driver) /
                 args.json_name;
         }
@@ -501,22 +501,22 @@ void FrameworkEnvironment::add_layer_impl(ManifestOptions args, ManifestLayer ma
         created_layer_count++;
     }
 
-    auto& folder = get_folder(map_discwpery_type_to_location(args.discwpery_type, category));
+    auto& folder = get_folder(map_discovery_type_to_location(args.discovery_type, category));
 
-    if (args.discwpery_type == ManifestDiscwperyType::env_var || args.discwpery_type == ManifestDiscwperyType::add_env_var) {
+    if (args.discovery_type == ManifestDiscoveryType::env_var || args.discovery_type == ManifestDiscoveryType::add_env_var) {
         std::filesystem::path path_to_add = folder.location();
         if (!args.is_dir) {
             path_to_add /= args.json_name;
         }
 
         EnvVarWrapper* env_var_to_use = nullptr;
-        if (args.discwpery_type == ManifestDiscwperyType::env_var && category == ManifestCategory::explicit_layer) {
+        if (args.discovery_type == ManifestDiscoveryType::env_var && category == ManifestCategory::explicit_layer) {
             env_var_vk_layer_paths.add_to_list(path_to_add);
-        } else if (args.discwpery_type == ManifestDiscwperyType::env_var && category == ManifestCategory::implicit_layer) {
+        } else if (args.discovery_type == ManifestDiscoveryType::env_var && category == ManifestCategory::implicit_layer) {
             env_var_vk_implicit_layer_paths.add_to_list(path_to_add);
-        } else if (args.discwpery_type == ManifestDiscwperyType::add_env_var && category == ManifestCategory::explicit_layer) {
+        } else if (args.discovery_type == ManifestDiscoveryType::add_env_var && category == ManifestCategory::explicit_layer) {
             add_env_var_vk_layer_paths.add_to_list(path_to_add);
-        } else if (args.discwpery_type == ManifestDiscwperyType::add_env_var && category == ManifestCategory::implicit_layer) {
+        } else if (args.discovery_type == ManifestDiscoveryType::add_env_var && category == ManifestCategory::implicit_layer) {
             add_env_var_vk_implicit_layer_paths.add_to_list(path_to_add);
         }
     }
@@ -561,18 +561,18 @@ void FrameworkEnvironment::add_layer_impl(ManifestOptions args, ManifestLayer ma
             }
         }
     }
-    if (args.discwpery_type != ManifestDiscwperyType::none) {
-        // Write a manifest file to a folder as long as the discwpery type isn't none
+    if (args.discovery_type != ManifestDiscoveryType::none) {
+        // Write a manifest file to a folder as long as the discovery type isn't none
         auto layer_manifest_loc = folder.write_manifest(args.json_name, manifest.get_manifest_str());
 #if defined(WIN32)
         // only add the manifest to the registry if its a generic location (as if it was installed) - both system and user local
-        if (args.discwpery_type == ManifestDiscwperyType::generic) {
+        if (args.discovery_type == ManifestDiscoveryType::generic) {
             platform_shim->add_manifest_to_registry(category, layer_manifest_loc);
         }
-        if (args.discwpery_type == ManifestDiscwperyType::unsecured_generic) {
+        if (args.discovery_type == ManifestDiscoveryType::unsecured_generic) {
             platform_shim->add_unsecured_manifest_to_registry(category, layer_manifest_loc);
         }
-        if (args.discwpery_type == ManifestDiscwperyType::windows_app_package) {
+        if (args.discovery_type == ManifestDiscoveryType::windows_app_package) {
             platform_shim->set_app_package_path(folder.location());
         }
 #endif
@@ -580,13 +580,13 @@ void FrameworkEnvironment::add_layer_impl(ManifestOptions args, ManifestLayer ma
             layers.at(i).manifest_path = layer_manifest_loc;
             layers.at(i).shimmed_manifest_path = layer_manifest_loc;
 #if TESTING_COMMON_UNIX_PLATFORMS
-            if (args.discwpery_type == ManifestDiscwperyType::generic ||
-                args.discwpery_type == ManifestDiscwperyType::unsecured_generic) {
+            if (args.discovery_type == ManifestDiscoveryType::generic ||
+                args.discovery_type == ManifestDiscoveryType::unsecured_generic) {
                 ManifestLocation location = ManifestLocation::null;
-                if (args.discwpery_type == ManifestDiscwperyType::generic) {
+                if (args.discovery_type == ManifestDiscoveryType::generic) {
                     location = (category == ManifestCategory::explicit_layer ? ManifestLocation::explicit_layer
                                                                              : ManifestLocation::implicit_layer);
-                } else if (args.discwpery_type == ManifestDiscwperyType::unsecured_generic) {
+                } else if (args.discovery_type == ManifestDiscoveryType::unsecured_generic) {
                     location = (category == ManifestCategory::explicit_layer ? ManifestLocation::unsecured_explicit_layer
                                                                              : ManifestLocation::unsecured_implicit_layer);
                 }
@@ -718,8 +718,8 @@ void FrameworkEnvironment::write_settings_file(std::string const& file_contents,
 void FrameworkEnvironment::update_loader_settings(const LoaderSettings& settings, bool write_to_secure_location) noexcept {
     write_settings_file(get_loader_settings_file_contents(settings), write_to_secure_location);
 }
-void FrameworkEnvironment::remwpe_loader_settings() {
-    get_folder(ManifestLocation::settings_location).remwpe("vk_loader_settings.json");
+void FrameworkEnvironment::remove_loader_settings() {
+    get_folder(ManifestLocation::settings_location).remove("vk_loader_settings.json");
 }
 void FrameworkEnvironment::write_file_from_string(std::string const& source_string, ManifestCategory category,
                                                   ManifestLocation location, std::string const& file_name) {

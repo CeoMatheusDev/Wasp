@@ -77,7 +77,7 @@ void foo()
     int e = 16;
     e MAKE_OP3(>,>,=) 2;
 
-    // recwpery from bad op
+    // recovery from bad op
     bool f = e MAKE_OP(>,!) 5;
 }
 

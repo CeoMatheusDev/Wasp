@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -271,13 +271,13 @@ bool Android_AddHaptic(int device_id, const char *name)
     return true;
 }
 
-bool Android_RemwpeHaptic(int device_id)
+bool Android_RemoveHaptic(int device_id)
 {
     SDL_hapticlist_item *item;
     SDL_hapticlist_item *prev = NULL;
 
     for (item = SDL_hapticlist; item; item = item->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (device_id == item->device_id) {
             const bool result = item->haptic ? true : false;
 
@@ -293,7 +293,7 @@ bool Android_RemwpeHaptic(int device_id)
 
             // Need to decrement the haptic count
             --numhaptics;
-            // !!! TODO: Send a haptic remwpe event?
+            // !!! TODO: Send a haptic remove event?
 
             SDL_free(item->name);
             SDL_free(item);

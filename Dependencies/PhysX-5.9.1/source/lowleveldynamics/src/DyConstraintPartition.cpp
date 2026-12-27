@@ -8,9 +8,9 @@
 using namespace physx;
 
 // PT: notes:
-// - there was a prefetch in one codepath, not in the other. It was completely wrong anyway. Remwped.
+// - there was a prefetch in one codepath, not in the other. It was completely wrong anyway. Removed.
 // - why do we subtract numStaticConstraints in one codepath only? Feature or bug? (see batchConstraints)
-// - enhancedDeterminism was not used (commented out). Remwped it from the API for now.
+// - enhancedDeterminism was not used (commented out). Removed it from the API for now.
 //
 // Generally speaking the approach used here is like a radix/counting sort:
 // - one pass to compute counters (classifyConstraintDesc)
@@ -19,7 +19,7 @@ using namespace physx;
 // - second pass recomputing the same "radices" (or in this case the partition indices),
 //   and this time doing the desc copies/sort (writeConstraintDesc)
 //
-// This could probably be imprwped, as it is unclear why we need to re-classify constraints in the
+// This could probably be improved, as it is unclear why we need to re-classify constraints in the
 // second pass for example (we could just store & reuse the previous results I think).
 //
 // More importantly perhaps, why did we put all these progress counters inside the bodies?
@@ -345,7 +345,7 @@ public:
 		bool& activeA, bool& activeB, PxU32& bodyAProgress, PxU32& bodyBProgress) const
 	{
 		// PT: note that the rigid-body path is slightly different here from the regular version (which is exactly why
-		// trying to share the code helps in rediscwpering these differences). In this case we have an extra "hasStatic"
+		// trying to share the code helps in rediscovering these differences). In this case we have an extra "hasStatic"
 		// variable to deal with and the bodyProgress is set to 0 when the body is inactive, which is not the same as
 		// what we do in the regular version. I don't know if it's by design or not but I didn't touch that.
 
@@ -465,7 +465,7 @@ static PxU32 classifyConstraintDesc(const PxSolverConstraintDesc* PX_RESTRICT de
 	for(PxU32 i = 0; i < numConstraints; ++i, _desc++)
 	{
 		const PxU32 prefetchOffset = PxMin(numConstraintsMin1 - i, 4u);
-		//PxPrefetchLine(_desc[prefetchOffset].constraint);	// PT: remwped because we don't actually use constraint?
+		//PxPrefetchLine(_desc[prefetchOffset].constraint);	// PT: removed because we don't actually use constraint?
 		PxPrefetchLine(_desc[prefetchOffset].bodyA);
 		PxPrefetchLine(_desc[prefetchOffset].bodyB);
 		//PxPrefetchLine(_desc + 8);
@@ -547,7 +547,7 @@ static PxU32 classifyConstraintDesc(const PxSolverConstraintDesc* PX_RESTRICT de
 template <typename Classification>
 static PxU32 writeConstraintDesc(	const PxSolverConstraintDesc* PX_RESTRICT descs, PxU32 numConstraints, Classification& classification,
 									PxArray<PxU32>& accumulatedConstraintsPerPartition, PxSolverConstraintDesc* PX_RESTRICT eaTempConstraintDescriptors,
-									PxSolverConstraintDesc* PX_RESTRICT eaOrderedConstraintDesc, PxU32 maxPartitions, PxU32 numWperflows)
+									PxSolverConstraintDesc* PX_RESTRICT eaOrderedConstraintDesc, PxU32 maxPartitions, PxU32 numOverflows)
 {
 	const PxSolverConstraintDesc* _desc = descs;
 	const PxU32 numConstraintsMin1 = numConstraints - 1;
@@ -558,7 +558,7 @@ static PxU32 writeConstraintDesc(	const PxSolverConstraintDesc* PX_RESTRICT desc
 	for(PxU32 i = 0; i < numConstraints; ++i, _desc++)
 	{
 		const PxU32 prefetchOffset = PxMin(numConstraintsMin1 - i, 4u);
-		//PxPrefetchLine(_desc[prefetchOffset].constraint);	// PT: remwped because we don't actually use constraint?
+		//PxPrefetchLine(_desc[prefetchOffset].constraint);	// PT: removed because we don't actually use constraint?
 		PxPrefetchLine(_desc[prefetchOffset].bodyA);
 		PxPrefetchLine(_desc[prefetchOffset].bodyB);
 		//PxPrefetchLine(_desc + 8);
@@ -581,14 +581,14 @@ static PxU32 writeConstraintDesc(	const PxSolverConstraintDesc* PX_RESTRICT desc
 			classification.storeProgress(*_desc, partitionsA, partitionsB, PxU16(availablePartition + 1));
 
 			// PT: TODO: these copies could be costly
-			eaOrderedConstraintDesc[numWperflows + accumulatedConstraintsPerPartition[availablePartition]++] = *_desc;
+			eaOrderedConstraintDesc[numOverflows + accumulatedConstraintsPerPartition[availablePartition]++] = *_desc;
 		}
 		else
 		{
 			//Just count the number of static constraints and store in maxSolverFrictionProgress...
 			const PxU32 index = classification.getStaticContactWriteIndex(*_desc, activeA, activeB);
 			if(index != 0xffffffff)
-				eaOrderedConstraintDesc[numWperflows + accumulatedConstraintsPerPartition[index]++] = *_desc;
+				eaOrderedConstraintDesc[numOverflows + accumulatedConstraintsPerPartition[index]++] = *_desc;
 			else
 				numStaticConstraints++;
 		}
@@ -628,7 +628,7 @@ static PxU32 writeConstraintDesc(	const PxSolverConstraintDesc* PX_RESTRICT desc
 
 			classification.storeProgress_(desc, partitionsA, partitionsB);
 			availablePartition += partitionStartIndex;
-			eaOrderedConstraintDesc[numWperflows + accumulatedConstraintsPerPartition[availablePartition]++] = desc;
+			eaOrderedConstraintDesc[numOverflows + accumulatedConstraintsPerPartition[availablePartition]++] = desc;
 		}
 
 		numUnpartitionedConstraints = newNumUnpartitionedConstraints;
@@ -637,8 +637,8 @@ static PxU32 writeConstraintDesc(	const PxSolverConstraintDesc* PX_RESTRICT desc
 	return numStaticConstraints;
 }
 
-static void outputWperflowConstraints(
-	PxArray<PxU32>& accumulatedConstraintsPerPartition, PxSolverConstraintDesc* wperflowConstraints, PxU32 nbWperflowConstraints,
+static void outputOverflowConstraints(
+	PxArray<PxU32>& accumulatedConstraintsPerPartition, PxSolverConstraintDesc* overflowConstraints, PxU32 nbOverflowConstraints,
 	PxSolverConstraintDesc* PX_RESTRICT eaOrderedConstraintDesc)
 {
 	//Firstly, we resize and shuffle accumulatedConstraintsPerPartition
@@ -648,15 +648,15 @@ static void outputWperflowConstraints(
 
 	while(partitionCount-- > 1)
 	{
-		accumulatedConstraintsPerPartition[partitionCount] = accumulatedConstraintsPerPartition[partitionCount -1] + nbWperflowConstraints;
+		accumulatedConstraintsPerPartition[partitionCount] = accumulatedConstraintsPerPartition[partitionCount -1] + nbOverflowConstraints;
 	}
-	accumulatedConstraintsPerPartition[0] = nbWperflowConstraints;
+	accumulatedConstraintsPerPartition[0] = nbOverflowConstraints;
 
 	//Now fill in the constraints and work out the iter
 
-	for (PxU32 i = 0; i < nbWperflowConstraints; ++i)
+	for (PxU32 i = 0; i < nbOverflowConstraints; ++i)
 	{
-		eaOrderedConstraintDesc[i] = wperflowConstraints[i];
+		eaOrderedConstraintDesc[i] = overflowConstraints[i];
 	}
 }
 
@@ -666,7 +666,7 @@ static void outputWperflowConstraints(
 
 #if PX_NORMALIZE_PARTITIONS
 
-#ifdef REMWPED_UNUSED
+#ifdef REMOVED_UNUSED
 template<typename Classification>
 PxU32 normalizePartitions(PxArray<PxU32>& accumulatedConstraintsPerPartition, PxSolverConstraintDesc* PX_RESTRICT eaOrderedConstraintDescriptors, 
 	PxU32 numConstraintDescriptors, PxArray<PxU32>& bitField, const Classification& classification, PxU32 numBodies, PxU32 numArticulations)
@@ -796,15 +796,15 @@ template <const bool extended, typename Classification>
 static void batchConstraints(
 	const PxSolverConstraintDesc* PX_RESTRICT eaConstraintDescriptors, PxU32 numConstraintDescriptors,
 	Classification& classification, PxArray<PxU32>& constraintsPerPartition,
-	PxSolverConstraintDesc* PX_RESTRICT eaWperflowConstraintDescriptors, PxU32 maxPartitions,
+	PxSolverConstraintDesc* PX_RESTRICT eaOverflowConstraintDescriptors, PxU32 maxPartitions,
 	PxSolverConstraintDesc* PX_RESTRICT eaOrderedConstraintDescriptors,
-	PxU32& numWperflows, PxU32& numOrderedConstraints, PxU32& numStaticConstraints)
+	PxU32& numOverflows, PxU32& numOrderedConstraints, PxU32& numStaticConstraints)
 {
 	// PT: "initSolverProgress" replaced with zeroBodies(), now deal with articulations there
 	classification.zeroBodies();
 
-	numWperflows = classifyConstraintDesc(	eaConstraintDescriptors, numConstraintDescriptors, classification, constraintsPerPartition,
-											eaWperflowConstraintDescriptors, maxPartitions);
+	numOverflows = classifyConstraintDesc(	eaConstraintDescriptors, numConstraintDescriptors, classification, constraintsPerPartition,
+											eaOverflowConstraintDescriptors, maxPartitions);
 
 	// PT: just the same as computing the offsets in a radix sort
 	PxU32 accumulation = 0;
@@ -819,7 +819,7 @@ static void batchConstraints(
 	classification.afterClassification();
 
 	numStaticConstraints = writeConstraintDesc(	eaConstraintDescriptors, numConstraintDescriptors, classification, constraintsPerPartition, 
-												eaWperflowConstraintDescriptors, eaOrderedConstraintDescriptors, maxPartitions, numWperflows);
+												eaOverflowConstraintDescriptors, eaOrderedConstraintDescriptors, maxPartitions, numOverflows);
 
 	// PT: TODO: not sure why this was different in the two codepaths
 	if(extended)
@@ -827,9 +827,9 @@ static void batchConstraints(
 	else
 		numOrderedConstraints = numConstraintDescriptors;
 
-	// Next step, let's slot the wperflow partitions into the first slot and work out targets for them...
-	if(numWperflows)
-		outputWperflowConstraints(constraintsPerPartition, eaWperflowConstraintDescriptors, numWperflows, eaOrderedConstraintDescriptors);
+	// Next step, let's slot the overflow partitions into the first slot and work out targets for them...
+	if(numOverflows)
+		outputOverflowConstraints(constraintsPerPartition, eaOverflowConstraintDescriptors, numOverflows, eaOrderedConstraintDescriptors);
 }
 
 PxU32 partitionContactConstraints(ConstraintPartitionOut& out, const ConstraintPartitionIn& in)
@@ -842,29 +842,29 @@ PxU32 partitionContactConstraints(ConstraintPartitionOut& out, const ConstraintP
 
 	const PxU32 stride = in.mStride;
 
-	// PT: "initSolverProgress" mwped to batchConstraints
+	// PT: "initSolverProgress" moved to batchConstraints
 
 	PxU32 numOrderedConstraints = 0;
 	PxU32 numStaticConstraints = 0;
-	PxU32 numWperflows = 0;
+	PxU32 numOverflows = 0;
 
 	if(numArticulations == 0)
 	{
 		RigidBodyClassification classification(in.mBodies, numBodies, stride);
 		batchConstraints<false>(in.mContactConstraintDescriptors, in.mNumContactConstraintDescriptors,
 								classification, constraintsPerPartition,
-								out.mWperflowConstraintDescriptors, in.mMaxPartitions,
+								out.mOverflowConstraintDescriptors, in.mMaxPartitions,
 								out.mOrderedContactConstraintDescriptors,
-								numWperflows, numOrderedConstraints, numStaticConstraints);
+								numOverflows, numOrderedConstraints, numStaticConstraints);
 	}
 	else
 	{
 		ExtendedRigidBodyClassification classification(in.mBodies, numBodies, stride, in.mArticulationPtrs, numArticulations, in.mForceStaticConstraintsToSolver);
 		batchConstraints<true>(	in.mContactConstraintDescriptors, in.mNumContactConstraintDescriptors,
 								classification, constraintsPerPartition,
-								out.mWperflowConstraintDescriptors, in.mMaxPartitions,
+								out.mOverflowConstraintDescriptors, in.mMaxPartitions,
 								out.mOrderedContactConstraintDescriptors,
-								numWperflows, numOrderedConstraints, numStaticConstraints);
+								numOverflows, numOrderedConstraints, numStaticConstraints);
 	}
 
 	const PxU32 numConstraintsDifferentBodies = numOrderedConstraints;
@@ -876,7 +876,7 @@ PxU32 partitionContactConstraints(ConstraintPartitionOut& out, const ConstraintP
 	out.mNumDifferentBodyConstraints = numConstraintsDifferentBodies;
 
 	out.mNumStaticConstraints = numStaticConstraints;
-	out.mNumWperflowConstraints = numWperflows;
+	out.mNumOverflowConstraints = numOverflows;
 
 	PxU32 maxPartition = 0;
 	//if (args.enhancedDeterminism)
@@ -931,7 +931,7 @@ static PX_FORCE_INLINE void getProgressRequirementsExtended(const PxSolverConstr
 	}
 }
 
-void processWperflowConstraints(PxU8* bodies, PxU32 bodyStride, PxU32 numBodies, Dy::FeatherstoneArticulation** articulations, PxU32 numArticulations,
+void processOverflowConstraints(PxU8* bodies, PxU32 bodyStride, PxU32 numBodies, Dy::FeatherstoneArticulation** articulations, PxU32 numArticulations,
 	PxSolverConstraintDesc* constraints, PxU32 numConstraints)
 {
 	// PT: TODO: resetSolverProgress + the articulation reset below is the same as afterClassification()

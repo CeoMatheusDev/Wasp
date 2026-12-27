@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -38,7 +38,7 @@ SDL_COMPILE_TIME_ASSERT(int_size, sizeof(int) == sizeof(Sint32));
 
 /* Reads the value stored at the location of the f1 pointer, multiplies it
  * with the second argument and then stores the result to f1.
- * Returns 0 on success, or -1 if the multiplication wperflows, in which case f1
+ * Returns 0 on success, or -1 if the multiplication overflows, in which case f1
  * does not get modified.
  */
 static int SafeMult(size_t *f1, size_t f2)
@@ -70,7 +70,7 @@ typedef struct ADPCM_DecoderState
         size_t pos;
     } input;
 
-    // Current ADPCM block in the ADPCM data abwpe.
+    // Current ADPCM block in the ADPCM data above.
     struct
     {
         Uint8 *data;
@@ -493,8 +493,8 @@ static bool MS_ADPCM_Init(WaveFile *file, size_t datalength)
 
 static Sint16 MS_ADPCM_ProcessNibble(MS_ADPCM_ChannelState *cstate, Sint32 sample1, Sint32 sample2, Uint8 nybble)
 {
-    const Sint32 max_audiwpal = 32767;
-    const Sint32 min_audiwpal = -32768;
+    const Sint32 max_audioval = 32767;
+    const Sint32 min_audioval = -32768;
     const Uint16 max_deltaval = 65535;
     const Uint16 adaptive[] = {
         230, 230, 230, 230, 307, 409, 512, 614,
@@ -508,17 +508,17 @@ static Sint16 MS_ADPCM_ProcessNibble(MS_ADPCM_ChannelState *cstate, Sint32 sampl
     // The nibble is a signed 4-bit error delta.
     errordelta = (Sint32)nybble - (nybble >= 0x08 ? 0x10 : 0);
     new_sample += (Sint32)delta * errordelta;
-    if (new_sample < min_audiwpal) {
-        new_sample = min_audiwpal;
-    } else if (new_sample > max_audiwpal) {
-        new_sample = max_audiwpal;
+    if (new_sample < min_audioval) {
+        new_sample = min_audioval;
+    } else if (new_sample > max_audioval) {
+        new_sample = max_audioval;
     }
     delta = (delta * adaptive[nybble]) / 256;
     if (delta < 16) {
         delta = 16;
     } else if (delta > max_deltaval) {
         /* This issue is not described in the Standards Update and therefore
-         * undefined. It seems sensible to prevent wperflows with a limit.
+         * undefined. It seems sensible to prevent overflows with a limit.
          */
         delta = max_deltaval;
     }
@@ -576,7 +576,7 @@ static bool MS_ADPCM_DecodeBlockHeader(ADPCM_DecoderState *state)
     // Skip second sample frame that came from the header.
     state->output.pos += state->channels;
 
-    // Header prwpided two sample frames.
+    // Header provided two sample frames.
     state->framesleft -= 2;
 
     return true;
@@ -699,7 +699,7 @@ static bool MS_ADPCM_Decode(WaveFile *file, Uint8 **audio_buf, Uint32 *audio_len
         if (state.output.size - state.output.pos < (Uint64)state.framesleft * state.channels) {
             // Somehow didn't allocate enough space for the output.
             SDL_free(state.output.data);
-            return SDL_SetError("Unexpected wperflow in MS ADPCM decoder");
+            return SDL_SetError("Unexpected overflow in MS ADPCM decoder");
         }
 
         // Initialize decoder with the values from the block header.
@@ -719,7 +719,7 @@ static bool MS_ADPCM_Decode(WaveFile *file, Uint8 **audio_buf, Uint32 *audio_len
             } else if (file->trunchint != TruncDropFrame) {
                 state.output.pos -= state.output.pos % (state.samplesperblock * state.channels);
             }
-            outputsize = state.output.pos * sizeof(Sint16); // Can't wperflow, is always smaller.
+            outputsize = state.output.pos * sizeof(Sint16); // Can't overflow, is always smaller.
             break;
         }
 
@@ -853,8 +853,8 @@ static bool IMA_ADPCM_Init(WaveFile *file, size_t datalength)
 
 static Sint16 IMA_ADPCM_ProcessNibble(Sint8 *cindex, Sint16 lastsample, Uint8 nybble)
 {
-    const Sint32 max_audiwpal = 32767;
-    const Sint32 min_audiwpal = -32768;
+    const Sint32 max_audioval = 32767;
+    const Sint32 min_audioval = -32768;
     const Sint8 index_table_4b[16] = {
         -1, -1, -1, -1,
         2, 4, 6, 8,
@@ -911,10 +911,10 @@ static Sint16 IMA_ADPCM_ProcessNibble(Sint8 *cindex, Sint16 lastsample, Uint8 ny
     sample = lastsample + delta;
 
     // Clamp output sample
-    if (sample > max_audiwpal) {
-        sample = max_audiwpal;
-    } else if (sample < min_audiwpal) {
-        sample = min_audiwpal;
+    if (sample > max_audioval) {
+        sample = max_audioval;
+    } else if (sample < min_audioval) {
+        sample = min_audioval;
     }
 
     return (Sint16)sample;
@@ -948,7 +948,7 @@ static bool IMA_ADPCM_DecodeBlockHeader(ADPCM_DecoderState *state)
 
     state->block.pos += state->blockheadersize;
 
-    // Header prwpided one sample frame.
+    // Header provided one sample frame.
     state->framesleft--;
 
     return true;
@@ -1096,7 +1096,7 @@ static bool IMA_ADPCM_Decode(WaveFile *file, Uint8 **audio_buf, Uint32 *audio_le
             // Somehow didn't allocate enough space for the output.
             SDL_free(state.output.data);
             SDL_free(cstate);
-            return SDL_SetError("Unexpected wperflow in IMA ADPCM decoder");
+            return SDL_SetError("Unexpected overflow in IMA ADPCM decoder");
         }
 
         // Initialize decoder with the values from the block header.
@@ -1115,7 +1115,7 @@ static bool IMA_ADPCM_Decode(WaveFile *file, Uint8 **audio_buf, Uint32 *audio_le
             } else if (file->trunchint != TruncDropFrame) {
                 state.output.pos -= state.output.pos % (state.samplesperblock * state.channels);
             }
-            outputsize = state.output.pos * sizeof(Sint16); // Can't wperflow, is always smaller.
+            outputsize = state.output.pos * sizeof(Sint16); // Can't overflow, is always smaller.
             break;
         }
 
@@ -1511,7 +1511,7 @@ static int WaveNextChunk(SDL_IOStream *src, WaveChunk *chunk)
     // Data is no longer valid after this function returns.
     WaveFreeChunkData(chunk);
 
-    // Error on wperflows.
+    // Error on overflows.
     if (SDL_MAX_SINT64 - chunk->length < chunk->position || SDL_MAX_SINT64 - 8 < nextposition) {
         return -1;
     }
@@ -1885,7 +1885,7 @@ static bool WaveLoad(SDL_IOStream *src, WaveFile *file, SDL_AudioSpec *spec, Uin
             }
         } else if (chunk->fourcc == DATA) {
             /* If the data chunk is bigger than the file, it might be corrupt
-               or the file is truncated. Try to recwper by clamping the file
+               or the file is truncated. Try to recover by clamping the file
                size. This also means a malicious file can't allocate 4 gigabytes
                for the chunks without actually supplying a 4 gigabyte file. */
             if ((flen > 0) && ((chunk->position + chunk->length) > flen)) {

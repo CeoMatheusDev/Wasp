@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,7 +30,7 @@ namespace WpEditor::Panels
 		/**
 		* Custom implementation of the draw method
 		*/
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	private:
 		WpUI::Widgets::Buttons::ButtonImage* m_playButton;

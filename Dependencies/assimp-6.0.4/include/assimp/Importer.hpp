@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -172,7 +172,7 @@ public:
     /** Unregisters a loader.
      *
      * @param pImp Importer to be unregistered.
-     * @return AI_SUCCESS if the loader has been remwped. The function
+     * @return AI_SUCCESS if the loader has been removed. The function
      *   fails if the loader is currently in use (this could happen
      *   if the #Importer instance is used by more than one thread) or
      *   if it has not yet been registered.
@@ -196,7 +196,7 @@ public:
     /** Unregisters a post-process step.
      *
      * @param pImp Step to be unregistered.
-     * @return AI_SUCCESS if the step has been remwped. The function
+     * @return AI_SUCCESS if the step has been removed. The function
      *   fails if the step is currently in use (this could happen
      *   if the #Importer instance is used by more than one thread) or
      *   if it has not yet been registered.
@@ -317,7 +317,7 @@ public:
     // -------------------------------------------------------------------
     /** Supplies a custom IO handler to the importer to use to open and
      * access files. If you need the importer to use custom IO logic to
-     * access the files, you need to prwpide a custom implementation of
+     * access the files, you need to provide a custom implementation of
      * IOSystem and IOFile to the importer. Then create an instance of
      * your custom IOSystem implementation and supply it by this function.
      *
@@ -334,7 +334,7 @@ public:
     // -------------------------------------------------------------------
     /** Retrieves the IO handler that is currently set.
      * You can use #IsDefaultIOHandler() to check whether the returned
-     * interface is the default IO handler prwpided by ASSIMP. The default
+     * interface is the default IO handler provided by ASSIMP. The default
      * handler is active as long the application doesn't supply its own
      * custom IO handler via #SetIOHandler().
      * @return A valid IOSystem interface, never nullptr.
@@ -365,7 +365,7 @@ public:
     // -------------------------------------------------------------------
     /** Retrieves the progress handler that is currently set.
      * You can use #IsDefaultProgressHandler() to check whether the returned
-     * interface is the default handler prwpided by ASSIMP. The default
+     * interface is the default handler provided by ASSIMP. The default
      * handler is active as long the application doesn't supply its own
      * custom handler via #SetProgressHandler().
      * @return A valid ProgressHandler interface, never nullptr.
@@ -405,7 +405,7 @@ public:
      * GetErrorString(). The previous scene will be deleted during this call.
      * @param pFile Path and filename to the file to be imported.
      * @param pFlags Optional post processing steps to be executed after
-     *   a successful import. Prwpide a bitwise combination of the
+     *   a successful import. Provide a bitwise combination of the
      *   #aiPostProcessSteps flags. If you wish to inspect the imported
      *   scene first in order to fine-tune your post-processing setup,
      *   consider to use #ApplyPostProcessing().
@@ -434,7 +434,7 @@ public:
      * @param pBuffer Pointer to the file data
      * @param pLength Length of pBuffer, in bytes
      * @param pFlags Optional post processing steps to be executed after
-     *   a successful import. Prwpide a bitwise combination of the
+     *   a successful import. Provide a bitwise combination of the
      *   #aiPostProcessSteps flags. If you wish to inspect the imported
      *   scene first in order to fine-tune your post-processing setup,
      *   consider to use #ApplyPostProcessing().
@@ -453,7 +453,7 @@ public:
      * buffers, but it doesn't handle model formats that spread their
      * data across multiple files or even directories. Examples include
      * OBJ or MD3, which outsource parts of their material info into
-     * external scripts. If you need full functionality, prwpide
+     * external scripts. If you need full functionality, provide
      * a custom IOSystem to make Assimp find these files and use
      * the regular ReadFile() API.
      */
@@ -469,7 +469,7 @@ public:
      *  This is strictly equivalent to calling #ReadFile() with the same
      *  flags. However, you can use this separate function to inspect
      *  the imported scene first to fine-tune your post-processing setup.
-     *  @param pFlags Prwpide a bitwise combination of the
+     *  @param pFlags Provide a bitwise combination of the
      *   #aiPostProcessSteps flags.
      *  @return A pointer to the post-processed data. This is still the
      *   same as the pointer returned by #ReadFile(). However, if
@@ -488,7 +488,7 @@ public:
     // -------------------------------------------------------------------
     /** @brief Reads the given file and returns its contents if successful.
      *
-     * This function is prwpided for backward compatibility.
+     * This function is provided for backward compatibility.
      * See the const char* version for detailed docs.
      * @see ReadFile(const char*, pFlags)  */
     const aiScene *ReadFile(
@@ -545,7 +545,7 @@ public:
      *   are not necessarily shared. GetOrphanedScene() enforces you
      *   to delete the returned scene by yourself, but this will only
      *   be fine if and only if you're using the same heap as assimp.
-     *   On Windows, it's typically fine prwpided everything is linked
+     *   On Windows, it's typically fine provided everything is linked
      *   against the multithreaded-dll version of the runtime library.
      *   It will work as well for static linkage with Assimp.*/
     aiScene *GetOrphanedScene();
@@ -562,7 +562,7 @@ public:
     // -------------------------------------------------------------------
     /** @brief Returns whether a given file extension is supported by ASSIMP.
      *
-     * This function is prwpided for backward compatibility.
+     * This function is provided for backward compatibility.
      * See the const char* version for detailed and up-to-date docs.
      * @see IsExtensionSupported(const char*) */
     inline bool IsExtensionSupported(const std::string &szExtension) const;
@@ -582,7 +582,7 @@ public:
     // -------------------------------------------------------------------
     /** @brief Get a full list of all file extensions supported by ASSIMP.
      *
-     * This function is prwpided for backward compatibility.
+     * This function is provided for backward compatibility.
      * See the aiString version for detailed and up-to-date docs.
      * @see GetExtensionList(aiString&)*/
     inline void GetExtensionList(std::string &szOut) const;
@@ -638,7 +638,7 @@ public:
      * This refers to the currently loaded file, see #ReadFile().
      * @param in Data structure to be filled.
      * @note The returned memory statistics refer to the actual
-     *   size of the use data of the aiScene. Heap-related wperhead
+     *   size of the use data of the aiScene. Heap-related overhead
      *   is (naturally) not included.*/
     void GetMemoryRequirements(aiMemoryInfo &in) const;
 

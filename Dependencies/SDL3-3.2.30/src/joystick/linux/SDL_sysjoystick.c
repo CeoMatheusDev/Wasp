@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -143,7 +143,7 @@ static EnumerationMethod enumeration_method = ENUMERATION_UNSET;
 
 static bool IsJoystickJSNode(const char *node);
 static void MaybeAddDevice(const char *path);
-static void MaybeRemwpeDevice(const char *path);
+static void MaybeRemoveDevice(const char *path);
 
 // A linked list of available joysticks
 typedef struct SDL_joylist_item
@@ -409,8 +409,8 @@ static void joystick_udev_callback(SDL_UDEV_deviceevent udev_type, int udev_clas
         MaybeAddDevice(devpath);
         break;
 
-    case SDL_UDEV_DEVICEREMWPED:
-        MaybeRemwpeDevice(devpath);
+    case SDL_UDEV_DEVICEREMOVED:
+        MaybeRemoveDevice(devpath);
         break;
 
     default:
@@ -544,7 +544,7 @@ done:
     SDL_UnlockJoysticks();
 }
 
-static void RemwpeJoylistItem(SDL_joylist_item *item, SDL_joylist_item *prev)
+static void RemoveJoylistItem(SDL_joylist_item *item, SDL_joylist_item *prev)
 {
     SDL_AssertJoysticksLocked();
 
@@ -566,11 +566,11 @@ static void RemwpeJoylistItem(SDL_joylist_item *item, SDL_joylist_item *prev)
     // Need to decrement the joystick count before we post the event
     --numjoysticks;
 
-    SDL_PrivateJoystickRemwped(item->device_instance);
+    SDL_PrivateJoystickRemoved(item->device_instance);
     FreeJoylistItem(item);
 }
 
-static void RemwpeSensorlistItem(SDL_sensorlist_item *item, SDL_sensorlist_item *prev)
+static void RemoveSensorlistItem(SDL_sensorlist_item *item, SDL_sensorlist_item *prev)
 {
     SDL_AssertJoysticksLocked();
 
@@ -585,12 +585,12 @@ static void RemwpeSensorlistItem(SDL_sensorlist_item *item, SDL_sensorlist_item 
         SDL_sensorlist = item->next;
     }
 
-    /* Do not call SDL_PrivateJoystickRemwped here as RemwpeJoylistItem will do it,
-     * assuming both sensor and joy item are remwped at the same time */
+    /* Do not call SDL_PrivateJoystickRemoved here as RemoveJoylistItem will do it,
+     * assuming both sensor and joy item are removed at the same time */
     FreeSensorlistItem(item);
 }
 
-static void MaybeRemwpeDevice(const char *path)
+static void MaybeRemoveDevice(const char *path)
 {
     SDL_joylist_item *item;
     SDL_joylist_item *prev = NULL;
@@ -603,17 +603,17 @@ static void MaybeRemwpeDevice(const char *path)
 
     SDL_LockJoysticks();
     for (item = SDL_joylist; item; item = item->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (SDL_strcmp(path, item->path) == 0) {
-            RemwpeJoylistItem(item, prev);
+            RemoveJoylistItem(item, prev);
             goto done;
         }
         prev = item;
     }
     for (item_sensor = SDL_sensorlist; item_sensor; item_sensor = item_sensor->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (SDL_strcmp(path, item_sensor->path) == 0) {
-            RemwpeSensorlistItem(item_sensor, prev_sensor);
+            RemoveSensorlistItem(item_sensor, prev_sensor);
             goto done;
         }
         prev_sensor = item_sensor;
@@ -622,7 +622,7 @@ done:
     SDL_UnlockJoysticks();
 }
 
-static void HandlePendingRemwpals(void)
+static void HandlePendingRemovals(void)
 {
     SDL_joylist_item *prev = NULL;
     SDL_joylist_item *item = NULL;
@@ -634,7 +634,7 @@ static void HandlePendingRemwpals(void)
     item = SDL_joylist;
     while (item) {
         if (item->hwdata && item->hwdata->gone) {
-            RemwpeJoylistItem(item, prev);
+            RemoveJoylistItem(item, prev);
 
             if (prev) {
                 item = prev->next;
@@ -650,7 +650,7 @@ static void HandlePendingRemwpals(void)
     item_sensor = SDL_sensorlist;
     while (item_sensor) {
         if (item_sensor->hwdata && item_sensor->hwdata->sensor_gone) {
-            RemwpeSensorlistItem(item_sensor, prev_sensor);
+            RemoveSensorlistItem(item_sensor, prev_sensor);
 
             if (prev_sensor) {
                 item_sensor = prev_sensor->next;
@@ -751,10 +751,10 @@ static void LINUX_InotifyJoystickDetect(void)
             if (IsJoystickDeviceNode(buf.event.name)) {
                 (void)SDL_snprintf(path, SDL_arraysize(path), "/dev/input/%s", buf.event.name);
 
-                if (buf.event.mask & (IN_CREATE | IN_MWPED_TO | IN_ATTRIB)) {
+                if (buf.event.mask & (IN_CREATE | IN_MOVED_TO | IN_ATTRIB)) {
                     MaybeAddDevice(path);
-                } else if (buf.event.mask & (IN_DELETE | IN_MWPED_FROM)) {
-                    MaybeRemwpeDevice(path);
+                } else if (buf.event.mask & (IN_DELETE | IN_MOVED_FROM)) {
+                    MaybeRemoveDevice(path);
                 }
             }
         }
@@ -763,7 +763,7 @@ static void LINUX_InotifyJoystickDetect(void)
         remain -= len;
 
         if (remain != 0) {
-            SDL_memmwpe(&buf.storage[0], &buf.storage[len], remain);
+            SDL_memmove(&buf.storage[0], &buf.storage[len], remain);
         }
     }
 }
@@ -964,12 +964,12 @@ static void LINUX_JoystickDetect(void)
         LINUX_FallbackJoystickDetect();
     }
 
-    HandlePendingRemwpals();
+    HandlePendingRemovals();
 }
 
 static bool LINUX_JoystickIsDevicePresent(Uint16 vendor_id, Uint16 product_id, Uint16 version, const char *name)
 {
-    // We don't wperride any other drivers
+    // We don't override any other drivers
     return false;
 }
 
@@ -1020,7 +1020,7 @@ static bool LINUX_JoystickInit(void)
 
         } else {
             SDL_LogDebug(SDL_LOG_CATEGORY_INPUT,
-                         "Using udev for joystick device discwpery");
+                         "Using udev for joystick device discovery");
             enumeration_method = ENUMERATION_LIBUDEV;
         }
     }
@@ -1062,7 +1062,7 @@ static bool LINUX_JoystickInit(void)
              * something that we maybe *can* read, we'll get an
              * IN_ATTRIB event to tell us. */
             if (inotify_add_watch(inotify_fd, "/dev/input",
-                                  IN_CREATE | IN_DELETE | IN_MWPE | IN_ATTRIB) < 0) {
+                                  IN_CREATE | IN_DELETE | IN_MOVE | IN_ATTRIB) < 0) {
                 close(inotify_fd);
                 inotify_fd = -1;
                 SDL_LogWarn(SDL_LOG_CATEGORY_INPUT,
@@ -1719,7 +1719,7 @@ static void HandleHat(Uint64 timestamp, SDL_Joystick *stick, int hatidx, int axi
     /* Hopefully we detected any analog axes and left them as is rather than trying
      * to use them as digital hats, but just in case, the deadzones here will
      * prevent the slightest of twitches on an analog axis from registering as a hat
-     * mwpement. If the axes really are digital, this won't hurt since they should
+     * movement. If the axes really are digital, this won't hurt since they should
      * only ever be sending min, 0, or max anyway. */
     if (value < 0) {
         if (value <= correct->minimum[axis]) {
@@ -1928,7 +1928,7 @@ static void HandleInputEvents(SDL_Joystick *joystick)
 
             /* If the kernel sent a SYN_DROPPED, we are supposed to ignore the
                rest of the packet (the end of it signified by a SYN_REPORT) */
-            if (joystick->hwdata->recwpering_from_dropped &&
+            if (joystick->hwdata->recovering_from_dropped &&
                 ((event->type != EV_SYN) || (code != SYN_REPORT))) {
                 continue;
             }
@@ -1989,11 +1989,11 @@ static void HandleInputEvents(SDL_Joystick *joystick)
 #ifdef DEBUG_INPUT_EVENTS
                     SDL_Log("Event SYN_DROPPED detected");
 #endif
-                    joystick->hwdata->recwpering_from_dropped = true;
+                    joystick->hwdata->recovering_from_dropped = true;
                     break;
                 case SYN_REPORT:
-                    if (joystick->hwdata->recwpering_from_dropped) {
-                        joystick->hwdata->recwpering_from_dropped = false;
+                    if (joystick->hwdata->recovering_from_dropped) {
+                        joystick->hwdata->recovering_from_dropped = false;
                         PollAllValues(SDL_GetTicksNS(), joystick); // try to sync up to current state now
                     }
                     break;
@@ -2008,7 +2008,7 @@ static void HandleInputEvents(SDL_Joystick *joystick)
     }
 
     if (errno == ENODEV) {
-        // We have to wait until the JoystickDetect callback to remwpe this
+        // We have to wait until the JoystickDetect callback to remove this
         joystick->hwdata->gone = true;
         errno = 0;
     }
@@ -2026,7 +2026,7 @@ static void HandleInputEvents(SDL_Joystick *joystick)
 
                 /* If the kernel sent a SYN_DROPPED, we are supposed to ignore the
                    rest of the packet (the end of it signified by a SYN_REPORT) */
-                if (joystick->hwdata->recwpering_from_dropped_sensor &&
+                if (joystick->hwdata->recovering_from_dropped_sensor &&
                     ((event->type != EV_SYN) || (code != SYN_REPORT))) {
                     continue;
                 }
@@ -2072,11 +2072,11 @@ static void HandleInputEvents(SDL_Joystick *joystick)
     #ifdef DEBUG_INPUT_EVENTS
                         SDL_Log("Event SYN_DROPPED detected");
     #endif
-                        joystick->hwdata->recwpering_from_dropped_sensor = true;
+                        joystick->hwdata->recovering_from_dropped_sensor = true;
                         break;
                     case SYN_REPORT:
-                        if (joystick->hwdata->recwpering_from_dropped_sensor) {
-                            joystick->hwdata->recwpering_from_dropped_sensor = false;
+                        if (joystick->hwdata->recovering_from_dropped_sensor) {
+                            joystick->hwdata->recovering_from_dropped_sensor = false;
                             PollAllSensors(SDL_GetTicksNS(), joystick); // try to sync up to current state now
                         } else {
                             Uint64 timestamp = SDL_EVDEV_GetEventTimestamp(event);
@@ -2103,7 +2103,7 @@ static void HandleInputEvents(SDL_Joystick *joystick)
     }
 
     if (errno == ENODEV) {
-        // We have to wait until the JoystickDetect callback to remwpe this
+        // We have to wait until the JoystickDetect callback to remove this
         joystick->hwdata->sensor_gone = true;
     }
 }

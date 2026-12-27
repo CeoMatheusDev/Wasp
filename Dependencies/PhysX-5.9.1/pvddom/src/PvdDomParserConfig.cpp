@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -122,7 +122,7 @@ void initAttributeConfigMap(std::unordered_map<std::string, PvdDomAttributeEnum>
     ////////////////////////////////////////////////////////////////////////////////
     attributeConfigMap["PxCapsuleGeometry.halfHeight"] = PvdDomAttributeEnum::ePvdDomAttribHeight;
     attributeConfigMap["PxCapsuleGeometry.radius"] = PvdDomAttributeEnum::ePvdDomAttribRadius;
-    // axis is always X in PhysX, so don't use the value from the WPD object if it has any axis defined
+    // axis is always X in PhysX, so don't use the value from the OVD object if it has any axis defined
 
     ////////////////////////////////////////////////////////////////////////////////
     // PxBoxGeometry
@@ -289,13 +289,13 @@ void initPvdDomState(OmniPvdDOMState &domState)
     domState.mActorTypeEnumDeformableVolume = UINT32_MAX;
     domState.mActorTypeEnumDeformableSurface = UINT32_MAX;
 
-    domState.mWpdIntegVersionWasChecked = false;
-    domState.mWpdIntegVersionPassed = false;
+    domState.mOvdIntegVersionWasChecked = false;
+    domState.mOvdIntegVersionPassed = false;
 
-    domState.mWpdIntegrationVersionMajor = PX_PHYSICS_WPD_INTEGRATION_VERSION_MAJOR;
+    domState.mOvdIntegrationVersionMajor = PX_PHYSICS_OVD_INTEGRATION_VERSION_MAJOR;
 
-    domState.mStreamWpdIntegVersionMajor = 0;
-    domState.mStreamWpdIntegVersionMinor = 0;
+    domState.mStreamOvdIntegVersionMajor = 0;
+    domState.mStreamOvdIntegVersionMinor = 0;
 
     domState.mPxSceneClass = nullptr;
     domState.mPxArticulationReducedCoordinateClass = nullptr;

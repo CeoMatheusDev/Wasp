@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,13 +53,13 @@ namespace
 		virtual			~NpSqAdapter()	{}
 
 		// Adapter
-		virtual	const PxGeometry&	getGeometry(const PrunerPayload& payload)	const PX_WPERRIDE;
+		virtual	const PxGeometry&	getGeometry(const PrunerPayload& payload)	const PX_OVERRIDE;
 		//~Adapter
 
 		// QueryAdapter
-		virtual	PrunerHandle		findPrunerHandle(const PxQueryCache& cache, PrunerCompoundId& compoundId, PxU32& prunerIndex)	const PX_WPERRIDE;
-		virtual	void				getFilterData(const PrunerPayload& payload, PxFilterData& filterData)							const PX_WPERRIDE;
-		virtual	void				getActorShape(const PrunerPayload& payload, PxActorShape& actorShape)							const PX_WPERRIDE;
+		virtual	PrunerHandle		findPrunerHandle(const PxQueryCache& cache, PrunerCompoundId& compoundId, PxU32& prunerIndex)	const PX_OVERRIDE;
+		virtual	void				getFilterData(const PrunerPayload& payload, PxFilterData& filterData)							const PX_OVERRIDE;
+		virtual	void				getActorShape(const PrunerPayload& payload, PxActorShape& actorShape)							const PX_OVERRIDE;
 		//~QueryAdapter
 
 				ActorShapeMap		mDatabase;
@@ -123,9 +123,9 @@ void NpSceneQueries::sweep(const PxGeometry& geometry, const PxTransform& pose, 
 	mSingleSqCollector.sweep(geometry, pose, unitDir, distance, hit, hitsNum, filterData, multipleHits);
 }
 
-void NpSceneQueries::wperlap(const PxGeometry& geometry, const PxTransform& pose, const PxWperlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData)
+void NpSceneQueries::overlap(const PxGeometry& geometry, const PxTransform& pose, const PxOverlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData)
 {
-	mSingleSqCollector.wperlapMultiple(geometry, pose, hit, hitsNum, filterData);
+	mSingleSqCollector.overlapMultiple(geometry, pose, hit, hitsNum, filterData);
 }
 #endif
 
@@ -142,18 +142,18 @@ static PX_FORCE_INLINE bool isDynamicActor(const PxRigidActor& actor)
 
 namespace
 {
-	struct DatabaseCleaner : PrunerPayloadRemwpalCallback
+	struct DatabaseCleaner : PrunerPayloadRemovalCallback
 	{
 		DatabaseCleaner(NpSqAdapter& adapter) : mAdapter(adapter){}
 
-		virtual void	invoke(PxU32 nbRemwped, const PrunerPayload* remwped)	PX_WPERRIDE PX_FINAL
+		virtual void	invoke(PxU32 nbRemoved, const PrunerPayload* removed)	PX_OVERRIDE PX_FINAL
 		{
 			PxU32 actorIndex = NP_UNUSED_BASE_INDEX;
 			const NpActor* cachedActor = NULL;
 
-			while(nbRemwped--)
+			while(nbRemoved--)
 			{
-				const PrunerPayload& payload = *remwped++;
+				const PrunerPayload& payload = *removed++;
 
 				const NpActor* npActor = getActorFromPayload(payload);
 
@@ -164,7 +164,7 @@ namespace
 				}
 				PX_ASSERT(actorIndex!=NP_UNUSED_BASE_INDEX);
 
-				bool status = mAdapter.mDatabase.remwpe(actorIndex, npActor, getShapeFromPayload(payload), NULL);
+				bool status = mAdapter.mDatabase.remove(actorIndex, npActor, getShapeFromPayload(payload), NULL);
 				PX_ASSERT(status);
 				PX_UNUSED(status);
 			}
@@ -190,25 +190,25 @@ namespace
 		PX_FORCE_INLINE	Sq::PrunerManager&			SQ()				{ return mQueries.mSQManager;	}
 		PX_FORCE_INLINE	const Sq::PrunerManager&	SQ()	const		{ return mQueries.mSQManager;	}
 
-		virtual		void				release() PX_WPERRIDE
+		virtual		void				release() PX_OVERRIDE
 		{
 			mRefCount--;
 			if(!mRefCount)
 				PX_DELETE_THIS;
 		}
 
-		virtual		void				acquireReference() PX_WPERRIDE
+		virtual		void				acquireReference() PX_OVERRIDE
 		{
 			mRefCount++;
 		}
 
-		virtual		void				preallocate(PxU32 prunerIndex, PxU32 nbShapes) PX_WPERRIDE
+		virtual		void				preallocate(PxU32 prunerIndex, PxU32 nbShapes) PX_OVERRIDE
 		{
 			SQ().preallocate(prunerIndex, nbShapes);
 		}
 
 		// PT: TODO: returning PxSQShapeHandle means we have to store them in PhysX, inside the shape manager's mSceneQueryData array. But if we'd change the API here
-		// and also pass the actor/shape couple instead of cached PxSQShapeHandle to functions like remwpeSQShape, it would simplify the internal PhysX code and truly
+		// and also pass the actor/shape couple instead of cached PxSQShapeHandle to functions like removeSQShape, it would simplify the internal PhysX code and truly
 		// decouple the SQ parts from the rest. It is unclear what the consequences would be on performance: on one hand the PxSQ implementation would need a
 		// hashmap or something to remap actor/shape to the SQ data, on the other hand the current code for that in PhysX is only fast for non-shared shapes.
 		// (see findSceneQueryData)
@@ -223,14 +223,14 @@ namespace
 		// => so the ref-finding code could stay, and just reuse findPrunerData (like the query cache). It wouldn't fully decouple the internal PhysX code from SQ,
 		// since we'd still store an array of "PrunerData" internally. *BUT* we could still drop mSceneQueryData. So, still worth trying.
 		//
-		// The nail in the coffin for this idea though is that we still need to prwpide an internal implementation of PxSQ, and that one does use mSceneQueryData.
-		// So we're struck with this array, unless we decide that there is NO internal implementation, and it's all mwped to Extensions all the time.
+		// The nail in the coffin for this idea though is that we still need to provide an internal implementation of PxSQ, and that one does use mSceneQueryData.
+		// So we're struck with this array, unless we decide that there is NO internal implementation, and it's all moved to Extensions all the time.
 		//
-		// If we mwpe the implementation to Extension, suddenly we need to link to SceneQuery.lib, which was not the case previously. At this point it becomes
-		// appealing to just mwpe the Sq code to Gu: it solves the link errors, we could finally include it from Sc, we'd get rid of cross-DLL calls between
+		// If we move the implementation to Extension, suddenly we need to link to SceneQuery.lib, which was not the case previously. At this point it becomes
+		// appealing to just move the Sq code to Gu: it solves the link errors, we could finally include it from Sc, we'd get rid of cross-DLL calls between
 		// Sq and Gu, etc
 		virtual		void	addSQShape(	const PxRigidActor& actor, const PxShape& shape, const PxBounds3& bounds,
-										const PxTransform& transform, const PxSQCompoundHandle* compoundHandle, bool hasPruningStructure) PX_WPERRIDE
+										const PxTransform& transform, const PxSQCompoundHandle* compoundHandle, bool hasPruningStructure) PX_OVERRIDE
 		{
 			const NpShape& npShape = static_cast<const NpShape&>(shape);
 			const NpActor& npActor = NpActor::getFromPxActor(actor);
@@ -248,7 +248,7 @@ namespace
 			mAdapter.mDatabase.add(actorIndex, &npActor, &npShape, createActorShapeData(prunerData, pcid));
 		}
 
-		virtual	void						remwpeSQShape(const PxRigidActor& actor, const PxShape& shape) PX_WPERRIDE
+		virtual	void						removeSQShape(const PxRigidActor& actor, const PxShape& shape) PX_OVERRIDE
 		{
 			const NpActor& npActor = NpActor::getFromPxActor(actor);
 			const NpShape& npShape = static_cast<const NpShape&>(shape);
@@ -257,15 +257,15 @@ namespace
 			PX_ASSERT(actorIndex!=NP_UNUSED_BASE_INDEX);
 
 			ActorShapeData actorShapeData;
-			mAdapter.mDatabase.remwpe(actorIndex, &npActor, &npShape, &actorShapeData);
+			mAdapter.mDatabase.remove(actorIndex, &npActor, &npShape, &actorShapeData);
 
 			const PrunerData data = getPrunerData(actorShapeData);
 			const PrunerCompoundId compoundId = getCompoundID(actorShapeData);
 
-			SQ().remwpePrunerShape(compoundId, data, NULL);
+			SQ().removePrunerShape(compoundId, data, NULL);
 		}
 
-		virtual		void				updateSQShape(const PxRigidActor& actor, const PxShape& shape, const PxTransform& transform) PX_WPERRIDE
+		virtual		void				updateSQShape(const PxRigidActor& actor, const PxShape& shape, const PxTransform& transform) PX_OVERRIDE
 		{
 			const NpActor& npActor = NpActor::getFromPxActor(actor);
 			const NpShape& npShape = static_cast<const NpShape&>(shape);
@@ -281,7 +281,7 @@ namespace
 			SQ().markForUpdate(pcid, shapeHandle, transform);
 		}
 
-		virtual		PxSQCompoundHandle	addSQCompound(const PxRigidActor& actor, const PxShape** shapes, const PxBVH& pxbvh, const PxTransform* transforms) PX_WPERRIDE
+		virtual		PxSQCompoundHandle	addSQCompound(const PxRigidActor& actor, const PxShape** shapes, const PxBVH& pxbvh, const PxTransform* transforms) PX_OVERRIDE
 		{
 			const BVH& bvh = static_cast<const BVH&>(pxbvh);
 
@@ -308,31 +308,31 @@ namespace
 			return PxSQCompoundHandle(actorIndex);
 		}
 
-		virtual		void				remwpeSQCompound(PxSQCompoundHandle compoundHandle) PX_WPERRIDE
+		virtual		void				removeSQCompound(PxSQCompoundHandle compoundHandle) PX_OVERRIDE
 		{
 			DatabaseCleaner cleaner(mAdapter);
-			SQ().remwpeCompoundActor(PrunerCompoundId(compoundHandle), &cleaner);
+			SQ().removeCompoundActor(PrunerCompoundId(compoundHandle), &cleaner);
 		}
 
-		virtual		void				updateSQCompound(PxSQCompoundHandle compoundHandle, const PxTransform& compoundTransform) PX_WPERRIDE
+		virtual		void				updateSQCompound(PxSQCompoundHandle compoundHandle, const PxTransform& compoundTransform) PX_OVERRIDE
 		{
 			SQ().updateCompoundActor(PrunerCompoundId(compoundHandle), compoundTransform);
 		}
 
-		virtual	void							flushUpdates()												PX_WPERRIDE { SQ().flushUpdates();														}
-		virtual	void							flushMemory()												PX_WPERRIDE { SQ().flushMemory();														}
-		virtual	void							visualize(PxU32 prunerIndex, PxRenderOutput& out)	const	PX_WPERRIDE { SQ().visualize(prunerIndex, out);											}
-		virtual	void							shiftOrigin(const PxVec3& shift)							PX_WPERRIDE { SQ().shiftOrigin(shift);													}
-		virtual	PxSQBuildStepHandle				prepareSceneQueryBuildStep(PxU32 prunerIndex)				PX_WPERRIDE { return SQ().prepareSceneQueriesUpdate(PruningIndex::Enum(prunerIndex));	}
-		virtual	void							sceneQueryBuildStep(PxSQBuildStepHandle handle)				PX_WPERRIDE { SQ().sceneQueryBuildStep(handle);											}
-		virtual	void							setDynamicTreeRebuildRateHint(PxU32 dynTreeRebuildRateHint)	PX_WPERRIDE { SQ().setDynamicTreeRebuildRateHint(dynTreeRebuildRateHint);				}
-		virtual	PxU32							getDynamicTreeRebuildRateHint()						const	PX_WPERRIDE { return SQ().getDynamicTreeRebuildRateHint();								}
-		virtual	void							forceRebuildDynamicTree(PxU32 prunerIndex)					PX_WPERRIDE { SQ().forceRebuildDynamicTree(prunerIndex);								}
-		virtual	PxSceneQueryUpdateMode::Enum	getUpdateMode()										const	PX_WPERRIDE { return mUpdateMode;														}
-		virtual	void							setUpdateMode(PxSceneQueryUpdateMode::Enum mode)			PX_WPERRIDE { mUpdateMode = mode;														}
-		virtual	PxU32							getStaticTimestamp()								const	PX_WPERRIDE { return SQ().getStaticTimestamp();											}
+		virtual	void							flushUpdates()												PX_OVERRIDE { SQ().flushUpdates();														}
+		virtual	void							flushMemory()												PX_OVERRIDE { SQ().flushMemory();														}
+		virtual	void							visualize(PxU32 prunerIndex, PxRenderOutput& out)	const	PX_OVERRIDE { SQ().visualize(prunerIndex, out);											}
+		virtual	void							shiftOrigin(const PxVec3& shift)							PX_OVERRIDE { SQ().shiftOrigin(shift);													}
+		virtual	PxSQBuildStepHandle				prepareSceneQueryBuildStep(PxU32 prunerIndex)				PX_OVERRIDE { return SQ().prepareSceneQueriesUpdate(PruningIndex::Enum(prunerIndex));	}
+		virtual	void							sceneQueryBuildStep(PxSQBuildStepHandle handle)				PX_OVERRIDE { SQ().sceneQueryBuildStep(handle);											}
+		virtual	void							setDynamicTreeRebuildRateHint(PxU32 dynTreeRebuildRateHint)	PX_OVERRIDE { SQ().setDynamicTreeRebuildRateHint(dynTreeRebuildRateHint);				}
+		virtual	PxU32							getDynamicTreeRebuildRateHint()						const	PX_OVERRIDE { return SQ().getDynamicTreeRebuildRateHint();								}
+		virtual	void							forceRebuildDynamicTree(PxU32 prunerIndex)					PX_OVERRIDE { SQ().forceRebuildDynamicTree(prunerIndex);								}
+		virtual	PxSceneQueryUpdateMode::Enum	getUpdateMode()										const	PX_OVERRIDE { return mUpdateMode;														}
+		virtual	void							setUpdateMode(PxSceneQueryUpdateMode::Enum mode)			PX_OVERRIDE { mUpdateMode = mode;														}
+		virtual	PxU32							getStaticTimestamp()								const	PX_OVERRIDE { return SQ().getStaticTimestamp();											}
 
-		virtual	void							finalizeUpdates() PX_WPERRIDE
+		virtual	void							finalizeUpdates() PX_OVERRIDE
 		{
 			switch(mUpdateMode)
 			{
@@ -342,7 +342,7 @@ namespace
 			}
 		}
 
-		virtual		void				merge(const PxPruningStructure& pxps) PX_WPERRIDE
+		virtual		void				merge(const PxPruningStructure& pxps) PX_OVERRIDE
 		{
 			Pruner* staticPruner = SQ().getPruner(PruningIndex::eSTATIC);
 			if(staticPruner)
@@ -356,7 +356,7 @@ namespace
 		virtual		bool				raycast(	const PxVec3& origin, const PxVec3& unitDir, const PxReal distance,
 													PxRaycastCallback& hitCall, PxHitFlags hitFlags,
 													const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
-													const PxQueryCache* cache, PxGeometryQueryFlags flags) const PX_WPERRIDE
+													const PxQueryCache* cache, PxGeometryQueryFlags flags) const PX_OVERRIDE
 		{
 			return mQueries._raycast(origin, unitDir, distance, hitCall, hitFlags, filterData, filterCall, cache, flags);
 		}
@@ -365,21 +365,21 @@ namespace
 												const PxVec3& unitDir, const PxReal distance,
 												PxSweepCallback& hitCall, PxHitFlags hitFlags,
 												const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
-												const PxQueryCache* cache, const PxReal inflation, PxGeometryQueryFlags flags) const	PX_WPERRIDE
+												const PxQueryCache* cache, const PxReal inflation, PxGeometryQueryFlags flags) const	PX_OVERRIDE
 
 		{
 			return mQueries._sweep(geometry, pose, unitDir, distance, hitCall, hitFlags, filterData, filterCall, cache, inflation, flags);
 		}
 
-		virtual		bool				wperlap(	const PxGeometry& geometry, const PxTransform& transform,
-													PxWperlapCallback& hitCall, 
+		virtual		bool				overlap(	const PxGeometry& geometry, const PxTransform& transform,
+													PxOverlapCallback& hitCall, 
 													const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
-													const PxQueryCache* cache, PxGeometryQueryFlags flags) const PX_WPERRIDE
+													const PxQueryCache* cache, PxGeometryQueryFlags flags) const PX_OVERRIDE
 		{
-			return mQueries._wperlap( geometry, transform, hitCall, filterData, filterCall, cache, flags);
+			return mQueries._overlap( geometry, transform, hitCall, filterData, filterCall, cache, flags);
 		}
 
-		virtual	PxSQPrunerHandle		getHandle(const PxRigidActor& actor, const PxShape& shape, PxU32& prunerIndex)	const PX_WPERRIDE
+		virtual	PxSQPrunerHandle		getHandle(const PxRigidActor& actor, const PxShape& shape, PxU32& prunerIndex)	const PX_OVERRIDE
 		{
 			const NpActor& npActor = NpActor::getFromPxActor(actor);
 			const NpShape& npShape = static_cast<const NpShape&>(shape);
@@ -396,7 +396,7 @@ namespace
 			return PxSQPrunerHandle(getPrunerHandle(prunerData));
 		}
 
-		virtual		void				sync(PxU32 prunerIndex, const PxSQPrunerHandle* handles, const PxU32* boundsIndices, const PxBounds3* bounds, const PxTransform32* transforms, PxU32 count, const PxBitMap& ignoredIndices) PX_WPERRIDE
+		virtual		void				sync(PxU32 prunerIndex, const PxSQPrunerHandle* handles, const PxU32* boundsIndices, const PxBounds3* bounds, const PxTransform32* transforms, PxU32 count, const PxBitMap& ignoredIndices) PX_OVERRIDE
 		{
 			PX_ASSERT(prunerIndex==PruningIndex::eDYNAMIC);
 			if(prunerIndex==PruningIndex::eDYNAMIC)
@@ -510,7 +510,7 @@ void NpSceneQueries::sync(PxU32 prunerIndex, const ScPrunerHandle* handles, cons
 
 #include "NpScene.h"
 
-// PT: TODO: eventually mwpe NP_READ_CHECK to internal PxSQ version ?
+// PT: TODO: eventually move NP_READ_CHECK to internal PxSQ version ?
 
 bool NpScene::raycast(
 	const PxVec3& origin, const PxVec3& unitDir, const PxReal distance,
@@ -521,13 +521,13 @@ bool NpScene::raycast(
 	return mNpSQ.mSQ->raycast(origin, unitDir, distance, hits, hitFlags, filterData, filterCall, cache, flags);
 }
 
-bool NpScene::wperlap(
-	const PxGeometry& geometry, const PxTransform& pose, PxWperlapCallback& hits,
+bool NpScene::overlap(
+	const PxGeometry& geometry, const PxTransform& pose, PxOverlapCallback& hits,
 	const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
 	const PxQueryCache* cache, PxGeometryQueryFlags flags) const
 {
 	NP_READ_CHECK(this);
-	return mNpSQ.mSQ->wperlap(geometry, pose, hits, filterData, filterCall, cache, flags);
+	return mNpSQ.mSQ->overlap(geometry, pose, hits, filterData, filterCall, cache, flags);
 }
 
 bool NpScene::sweep(
@@ -611,7 +611,7 @@ namespace
 		SqRefFinder(const PxSceneQuerySystem& pxsq) : mPXSQ(pxsq)	{}
 		const PxSceneQuerySystem&	mPXSQ;
 
-		virtual	ScPrunerHandle find(const PxRigidBody* body, const PxShape* shape, PxU32& prunerIndex) PX_WPERRIDE
+		virtual	ScPrunerHandle find(const PxRigidBody* body, const PxShape* shape, PxU32& prunerIndex) PX_OVERRIDE
 		{
 			return mPXSQ.getHandle(*body, *shape, prunerIndex);
 		}
@@ -722,11 +722,11 @@ void NpScene::sceneQueriesUpdate(PxBaseTask* completionTask, bool controlSimulat
 		if(runUpdateTasksDynamic)
 			mSceneQueriesDynamicPrunerUpdate.setContinuation(&mSceneQueriesCompletion);
 
-		mSceneQueriesCompletion.remwpeReference();
+		mSceneQueriesCompletion.removeReference();
 		if(runUpdateTasksStatic)
-			mSceneQueriesStaticPrunerUpdate.remwpeReference();
+			mSceneQueriesStaticPrunerUpdate.removeReference();
 		if(runUpdateTasksDynamic)
-			mSceneQueriesDynamicPrunerUpdate.remwpeReference();
+			mSceneQueriesDynamicPrunerUpdate.removeReference();
 	}
 }
 

@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
 copyright notice, this list of conditions and the
 following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
 copyright notice, this list of conditions and the
 following disclaimer in the documentation and/or other
-materials prwpided with the distribution.
+materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
 contributors may be used to endorse or promote products
 derived from this software without specific prior
 written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -1470,7 +1470,7 @@ void glTF2Exporter::MergeMeshes() {
         if (nMeshes > 1) {
             Ref<Mesh> firstMesh = node->meshes.at(0);
 
-            // loop backwards to allow easy remwpal of a mesh from a node once it's merged
+            // loop backwards to allow easy removal of a mesh from a node once it's merged
             for (unsigned int m = nMeshes - 1; m >= 1; --m) {
                 Ref<Mesh> mesh = node->meshes.at(m);
 
@@ -1480,10 +1480,10 @@ void glTF2Exporter::MergeMeshes() {
                         mesh->primitives.begin(),
                         mesh->primitives.end());
 
-                // remwpe the mesh from the list of meshes
-                unsigned int remwpedIndex = mAsset->meshes.Remwpe(mesh->id.c_str());
+                // remove the mesh from the list of meshes
+                unsigned int removedIndex = mAsset->meshes.Remove(mesh->id.c_str());
 
-                // find the presence of the remwped mesh in other nodes
+                // find the presence of the removed mesh in other nodes
                 for (unsigned int nn = 0; nn < mAsset->nodes.Size(); ++nn) {
                     Ref<Node> curNode = mAsset->nodes.Get(nn);
 
@@ -1491,9 +1491,9 @@ void glTF2Exporter::MergeMeshes() {
                         Ref<Mesh> &meshRef = curNode->meshes.at(mm);
                         unsigned int meshIndex = meshRef.GetIndex();
 
-                        if (meshIndex == remwpedIndex) {
+                        if (meshIndex == removedIndex) {
                             curNode->meshes.erase(curNode->meshes.begin() + mm);
-                        } else if (meshIndex > remwpedIndex) {
+                        } else if (meshIndex > removedIndex) {
                             Ref<Mesh> newMeshRef = mAsset->meshes.Get(meshIndex - 1);
 
                             meshRef = newMeshRef;

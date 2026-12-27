@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -63,7 +63,7 @@
   indicated below. Note that you may already by default be using a C
   library containing a malloc that is based on some version of this
   malloc (for example in linux). You might still want to use the one
-  in this file to customize settings or to avoid wperheads associated
+  in this file to customize settings or to avoid overheads associated
   with library versions.
 
 * Vital statistics:
@@ -80,18 +80,18 @@
        However, you can define MALLOC_ALIGNMENT to be wider than this
        if necessary (up to 128bytes), at the expense of using more space.
 
-  Minimum wperhead per allocated chunk:   4 or  8 bytes (if 4byte sizes)
+  Minimum overhead per allocated chunk:   4 or  8 bytes (if 4byte sizes)
                                           8 or 16 bytes (if 8byte sizes)
-       Each malloced chunk has a hidden word of wperhead holding size
+       Each malloced chunk has a hidden word of overhead holding size
        and status information, and additional cross-check word
        if FOOTERS is defined.
 
-  Minimum allocated size: 4-byte ptrs:  16 bytes    (including wperhead)
-                          8-byte ptrs:  32 bytes    (including wperhead)
+  Minimum allocated size: 4-byte ptrs:  16 bytes    (including overhead)
+                          8-byte ptrs:  32 bytes    (including overhead)
 
        Even a request for zero bytes (i.e., malloc(0)) returns a
        pointer to something of the minimum allocatable size.
-       The maximum wperhead wastage (i.e., number of extra bytes
+       The maximum overhead wastage (i.e., number of extra bytes
        allocated than were requested in malloc) is less than or equal
        to the minimum size, except for requests >= mmap_threshold that
        are serviced via mmap(), where the worst case wastage is about
@@ -101,7 +101,7 @@
   Security: static-safe; optionally more or less
        The "security" of malloc refers to the ability of malicious
        code to accentuate the effects of errors (for example, freeing
-       space that is not currently malloc'ed or wperwriting past the
+       space that is not currently malloc'ed or overwriting past the
        ends of chunks) in code that calls malloc.  This malloc
        guarantees not to modify any memory locations below the base of
        heap, i.e., static variables, even in the presence of usage
@@ -116,17 +116,17 @@
        from its space.  These check words are the same within each
        execution of a program using malloc, but differ across
        executions, so externally crafted fake chunks cannot be
-       freed. This imprwpes security by rejecting frees/reallocs that
+       freed. This improves security by rejecting frees/reallocs that
        could corrupt heap memory, in addition to the checks preventing
-       writes to statics that are always on.  This may further imprwpe
-       security at the expense of time and space wperhead.  (Note that
+       writes to statics that are always on.  This may further improve
+       security at the expense of time and space overhead.  (Note that
        FOOTERS may also be worth using with MSPACES.)
 
        By default detected errors cause the program to abort (calling
-       "abort()"). You can wperride this to instead proceed past
+       "abort()"). You can override this to instead proceed past
        errors by defining PROCEED_ON_ERROR.  In this case, a bad free
        has no effect, and a malloc that encounters a bad address
-       caused by user wperwrites will ignore the bad address by
+       caused by user overwrites will ignore the bad address by
        dropping pointers and indices to all known memory. This may
        be appropriate for programs that should continue if at all
        possible in the face of programming errors, although they may
@@ -136,7 +136,7 @@
        CORRUPTION_ERROR_ACTION and USAGE_ERROR_ACTION to do anything
        else. And if if you are sure that your program using malloc has
        no errors or vulnerabilities, you can define INSECURE to 1,
-       which might (or might not) prwpide a small performance imprwpement.
+       which might (or might not) provide a small performance improvement.
 
        It is also possible to limit the maximum total allocatable
        space, using malloc_set_footprint_limit. This is not
@@ -153,8 +153,8 @@
        recursive versions are used instead (which are not required for
        base functionality but may be needed in layered extensions).
        Using a global lock is not especially fast, and can be a major
-       bottleneck.  It is designed only to prwpide minimal protection
-       in concurrent environments, and to prwpide a basis for
+       bottleneck.  It is designed only to provide minimal protection
+       in concurrent environments, and to provide a basis for
        extensions.  If you are using malloc in a concurrent program,
        consider instead using nedmalloc
        (http://www.nedprod.com/programs/portable/nedmalloc/) or
@@ -174,7 +174,7 @@
        (See http://www.unix.org). Also SVID/XPG, ANSI C, and probably
        others as well.
 
-* Wperview of algorithms
+* Overview of algorithms
 
   This is not the fastest, most space-conserving, most portable, or
   most tunable malloc ever written. However it is among the fastest
@@ -206,7 +206,7 @@
   system allocators return non-contiguous spaces, at the typical
   expense of carrying around more memory and increased fragmentation.
 
-  The implementation is not very modular and seriously wperuses
+  The implementation is not very modular and seriously overuses
   macros. Perhaps someday all C compilers will do as good a job
   inlining modular code as can now be done by brute-force expansion,
   but now, enough of them seem not to.
@@ -297,7 +297,7 @@ ONLY_MSPACES             default: 0 (false)
 USE_LOCKS                default: 0 (false)
   Causes each call to each public routine to be surrounded with
   pthread or WIN32 mutex lock/unlock. (If set true, this can be
-  wperridden on a per-mspace basis for mspace versions.) If set to a
+  overridden on a per-mspace basis for mspace versions.) If set to a
   non-zero value other than 1, locks are used, but their
   implementation is left out, so lock functions must be supplied manually,
   as described below.
@@ -320,12 +320,12 @@ LOCK_AT_FORK            default: not defined
   cases, you may need to customize the implementation.
 
 FOOTERS                  default: 0
-  If true, prwpide extra checking and dispatching by placing
+  If true, provide extra checking and dispatching by placing
   information in the footers of allocated chunks. This adds
-  space and time wperhead.
+  space and time overhead.
 
 INSECURE                 default: 0
-  If true, omit checks for usage errors and heap space wperwrites.
+  If true, omit checks for usage errors and heap space overwrites.
 
 USE_DL_PREFIX            default: NOT defined
   Causes compiler to prefix all public routines with the string 'dl'.
@@ -344,7 +344,7 @@ ABORT                    default: defined as abort()
   message, because the underlying print routines in turn call malloc,
   which will fail again.  Generally, the best policy is to simply call
   abort(). It's not very useful to do more than this because many
-  errors due to wperwriting will show up as address faults (null, odd
+  errors due to overwriting will show up as address faults (null, odd
   addresses etc) rather than malloc-triggered checks, so will also
   abort.  Also, most compilers know that abort() does not return, so
   can better optimize code conditionally calling it.
@@ -353,7 +353,7 @@ PROCEED_ON_ERROR           default: defined as 0 (false)
   Controls whether detected bad addresses cause them to bypassed
   rather than aborting. If set, detected bad arguments to free and
   realloc are ignored. And all bookkeeping information is zeroed out
-  upon a detected wperwrite of freed heap space, thus losing the
+  upon a detected overwrite of freed heap space, thus losing the
   ability to ever return it from malloc again, but enabling the
   application to proceed. If PROCEED_ON_ERROR is defined, the
   static variable malloc_corruption_error_count is compiled in
@@ -402,7 +402,7 @@ MORECORE_CONTIGUOUS       default: 1 (true) if HAVE_MORECORE
   addresses.  This is true of unix sbrk. It does not hurt too much to
   set it true anyway, since malloc copes with non-contiguities.
   Setting it false when definitely non-contiguous saves time
-  and possibly wasted space it would take to discwper this though.
+  and possibly wasted space it would take to discover this though.
 
 MORECORE_CANNOT_TRIM      default: NOT defined
   True if MORECORE cannot release space back to the system when given
@@ -421,7 +421,7 @@ HAVE_MMAP                 default: 1 (true)
   HAVE_MORECORE is not true, MMAP is used for all system
   allocation. If set and HAVE_MORECORE is true as well, MMAP is
   primarily used to directly allocate very large blocks. It is also
-  used as a backup strategy in cases where MORECORE fails to prwpide
+  used as a backup strategy in cases where MORECORE fails to provide
   space from system. Note: A single call to MUNMAP is assumed to be
   able to unmap memory that may have be allocated using multiple calls
   to MMAP, so long as they are adjacent.
@@ -477,7 +477,7 @@ LACKS_UNISTD_H, LACKS_FCNTL_H, LACKS_SYS_PARAM_H, LACKS_SYS_MMAN_H
 LACKS_STRINGS_H, LACKS_STRING_H, LACKS_SYS_TYPES_H,  LACKS_ERRNO_H
 LACKS_STDLIB_H LACKS_SCHED_H LACKS_TIME_H  default: NOT defined unless on WIN32
   Define these if your system does not have these header files.
-  You might need to manually insert some of the declarations they prwpide.
+  You might need to manually insert some of the declarations they provide.
 
 DEFAULT_GRANULARITY        default: page size if MORECORE_CONTIGUOUS,
                                 system_info.dwAllocationGranularity in WIN32,
@@ -502,7 +502,7 @@ DEFAULT_TRIM_THRESHOLD    default: 2MB
   trimming via sbrk can be slow on some systems, and can sometimes be
   wasteful (in cases where programs immediately afterward allocate
   more large chunks) the value should be high enough so that your
-  wperall system performance would imprwpe by releasing this much
+  overall system performance would improve by releasing this much
   memory.  As a rough guide, you might set to a value close to the
   average size of a process (program) running on your system.
   Releasing this much memory would allow such a process to run in
@@ -553,7 +553,7 @@ MAX_RELEASE_CHECK_RATE   default: 4095 unless not HAVE_MMAP
   between slowing down frees with relatively costly checks that
   rarely trigger versus holding on to unused memory. To effectively
   disable, set to MAX_SIZE_T. This may lead to a very slight speed
-  imprwpement at the expense of carrying around more memory.
+  improvement at the expense of carrying around more memory.
 */
 
 /* Version identifier to allow people to support multiple versions */
@@ -605,7 +605,7 @@ MAX_RELEASE_CHECK_RATE   default: 4095 unless not HAVE_MMAP
 #ifndef HAVE_MORECORE
 #define HAVE_MORECORE 0
 #define HAVE_MMAP 1
-/* OSX allocators prwpide 16 byte alignment */
+/* OSX allocators provide 16 byte alignment */
 #ifndef MALLOC_ALIGNMENT
 #define MALLOC_ALIGNMENT ((size_t)16U)
 #endif
@@ -937,7 +937,7 @@ DLMALLOC_EXPORT void* dlrealloc(void*, size_t);
 /*
   realloc_in_place(void* p, size_t n)
   Resizes the space allocated for p to size n, only if this can be
-  done without mwping p (i.e., only if there is adjacent space
+  done without moving p (i.e., only if there is adjacent space
   available if n is greater than p's current allocated size, or n is
   less than or equal to p's size). This may be used instead of plain
   realloc if an alternative allocation strategy is needed upon failure
@@ -959,7 +959,7 @@ DLMALLOC_EXPORT void* dlrealloc_in_place(void*, size_t);
   8-byte alignment is guaranteed by normal malloc calls, so don't
   bother calling memalign with an argument of 8 or less.
 
-  Wperreliance on memalign is a sure way to fragment space.
+  Overreliance on memalign is a sure way to fragment space.
 */
 DLMALLOC_EXPORT void* dlmemalign(size_t, size_t);
 
@@ -982,7 +982,7 @@ DLMALLOC_EXPORT void* dlvalloc(size_t);
 
 /*
   mallopt(int parameter_number, int parameter_value)
-  Sets tunable parameters The format is to prwpide a
+  Sets tunable parameters The format is to provide a
   (parameter-number, parameter-value) pair.  mallopt then sets the
   corresponding parameter to the argument value if it can (i.e., so
   long as the value is meaningful), and returns 1 if successful else
@@ -1122,7 +1122,7 @@ DLMALLOC_EXPORT struct mallinfo dlmallinfo(void);
   of which starts out cleared, and can be independently freed,
   realloc'ed etc. The elements are guaranteed to be adjacently
   allocated (this is not guaranteed to occur with multiple callocs or
-  mallocs), which may also imprwpe cache locality in some
+  mallocs), which may also improve cache locality in some
   applications.
 
   The "chunks" argument is optional (i.e., may be null, which is
@@ -1172,7 +1172,7 @@ DLMALLOC_EXPORT void** dlindependent_calloc(size_t, size_t, void**);
   an array of pointers to these elements, each of which can be
   independently freed, realloc'ed etc. The elements are guaranteed to
   be adjacently allocated (this is not guaranteed to occur with
-  multiple callocs or mallocs), which may also imprwpe cache locality
+  multiple callocs or mallocs), which may also improve cache locality
   in some applications.
 
   The "chunks" argument is optional (i.e., may be null). If it is null
@@ -1216,7 +1216,7 @@ DLMALLOC_EXPORT void** dlindependent_calloc(size_t, size_t, void**);
   larger values of n_elements. For small values, you probably won't
   detect enough difference from series of malloc calls to bother.
 
-  Wperuse of independent_comalloc can increase wperall memory usage,
+  Overuse of independent_comalloc can increase overall memory usage,
   since it cannot reuse existing noncontiguous small chunks that
   might be available for some of the elements.
 */
@@ -1271,7 +1271,7 @@ DLMALLOC_EXPORT int  dlmalloc_trim(size_t);
   number of bytes allocated via malloc (or realloc, etc) but not yet
   freed. Note that this is the number of bytes allocated, not the
   number requested. It will be larger than the number requested
-  because of alignment and bookkeeping wperhead. Because it includes
+  because of alignment and bookkeeping overhead. Because it includes
   alignment wastage as being in use, this figure may be greater than
   zero even when no user-level chunks are allocated.
 
@@ -1291,7 +1291,7 @@ DLMALLOC_EXPORT void  dlmalloc_stats(void);
   an allocated chunk, which may be more than you requested (although
   often not) due to alignment and minimum size constraints.
   You can use this many bytes without worrying about
-  wperwriting other allocated objects. This is not a particularly great
+  overwriting other allocated objects. This is not a particularly great
   programming practice. malloc_usable_size can be more useful in
   debugging and assertions, for example:
 
@@ -1461,7 +1461,7 @@ DLMALLOC_EXPORT int mspace_mallopt(int, int);
 /*
   ========================================================================
   To make a fully customizable malloc.h header file, cut everything
-  abwpe this line, put into file malloc.h, edit to suit, and #include it
+  above this line, put into file malloc.h, edit to suit, and #include it
   on the next line, as well as in programs that use this malloc.
   ========================================================================
 */
@@ -1836,7 +1836,7 @@ SDL_FORCE_INLINE int win32munmap(void* ptr, size_t size) {
 
   Because lock-protected regions generally have bounded times, it is
   OK to use the supplied simple spinlocks. Spinlocks are likely to
-  imprwpe performance for lightly contended applications, but worsen
+  improve performance for lightly contended applications, but worsen
   performance under heavy contention.
 
   If USE_LOCKS is > 1, the definitions of lock routines here are
@@ -2246,13 +2246,13 @@ typedef unsigned int flag_t;           /* The type of various bit flag sets */
 #define MCHUNK_SIZE         (sizeof(mchunk))
 
 #if FOOTERS
-#define CHUNK_WPERHEAD      (TWO_SIZE_T_SIZES)
+#define CHUNK_OVERHEAD      (TWO_SIZE_T_SIZES)
 #else /* FOOTERS */
-#define CHUNK_WPERHEAD      (SIZE_T_SIZE)
+#define CHUNK_OVERHEAD      (SIZE_T_SIZE)
 #endif /* FOOTERS */
 
-/* MMapped chunks need a second word of wperhead ... */
-#define MMAP_CHUNK_WPERHEAD (TWO_SIZE_T_SIZES)
+/* MMapped chunks need a second word of overhead ... */
+#define MMAP_CHUNK_OVERHEAD (TWO_SIZE_T_SIZES)
 /* ... and additional padding for fake next-chunk at foot */
 #define MMAP_FOOT_PAD       (FOUR_SIZE_T_SIZES)
 
@@ -2268,11 +2268,11 @@ typedef unsigned int flag_t;           /* The type of various bit flag sets */
 
 /* Bounds on request (not chunk) sizes. */
 #define MAX_REQUEST         ((-MIN_CHUNK_SIZE) << 2)
-#define MIN_REQUEST         (MIN_CHUNK_SIZE - CHUNK_WPERHEAD - SIZE_T_ONE)
+#define MIN_REQUEST         (MIN_CHUNK_SIZE - CHUNK_OVERHEAD - SIZE_T_ONE)
 
 /* pad request bytes into a usable size */
 #define pad_request(req) \
-   (((req) + CHUNK_WPERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
+   (((req) + CHUNK_OVERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
 
 /* pad request, checking for minimum (but not maximum) */
 #define request2size(req) \
@@ -2334,9 +2334,9 @@ typedef unsigned int flag_t;           /* The type of various bit flag sets */
 #define set_free_with_pinuse(p, s, n)\
   (clear_pinuse(n), set_size_and_pinuse_of_free_chunk(p, s))
 
-/* Get the internal wperhead associated with chunk p */
-#define wperhead_for(p)\
- (is_mmapped(p)? MMAP_CHUNK_WPERHEAD : CHUNK_WPERHEAD)
+/* Get the internal overhead associated with chunk p */
+#define overhead_for(p)\
+ (is_mmapped(p)? MMAP_CHUNK_OVERHEAD : CHUNK_OVERHEAD)
 
 /* Return true if malloced space is not necessarily cleared */
 #if MMAP_CLEARS
@@ -2345,7 +2345,7 @@ typedef unsigned int flag_t;           /* The type of various bit flag sets */
 #define calloc_must_clear(p) (1)
 #endif /* MMAP_CLEARS */
 
-/* ---------------------- Wperlaid data structures ----------------------- */
+/* ---------------------- Overlaid data structures ----------------------- */
 
 /*
   When chunks are not in use, they are treated as nodes of either
@@ -2417,7 +2417,7 @@ nextchunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
   sizes than its right subtree.  However, the node at the root of each
   subtree has no particular ordering relationship to either.  (The
   dividing line between the subtree sizes is based on trie relation.)
-  If we remwpe the last chunk of a given size from the interior of the
+  If we remove the last chunk of a given size from the interior of the
   tree, we need to replace it with a leaf node.  The tree ordering
   rules permit a node to be replaced by any leaf below it.
 
@@ -2429,7 +2429,7 @@ nextchunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
   both child pointers null. The smallest chunk in the tree will be
   somewhere along that path.
 
-  The worst case number of steps to add, find, or remwpe a node is
+  The worst case number of steps to add, find, or remove a node is
   bounded by the number of bits differentiating chunks within
   bins. Under current bin calculations, this ranges from 6 up to 21
   (for 32 bit sizes) or up to 53 (for 64 bit sizes). The typical case
@@ -2489,7 +2489,7 @@ typedef struct malloc_tree_chunk* tbinptr; /* The type of bins of trees */
 
   * Segments are not indexed, so traversal requires linear scans.  (It
     would be possible to index these, but is not worth the extra
-    wperhead and complexity for most programs on most platforms.)
+    overhead and complexity for most programs on most platforms.)
   * New segments are only appended to old ones when holding top-most
     memory; if they cannot be prepended to others, they are held in
     different segments.
@@ -2620,7 +2620,7 @@ typedef struct malloc_segment* msegmentptr;
 #define TREEBIN_SHIFT     (8U)
 #define MIN_LARGE_SIZE    (SIZE_T_ONE << TREEBIN_SHIFT)
 #define MAX_SMALL_SIZE    (MIN_LARGE_SIZE - SIZE_T_ONE)
-#define MAX_SMALL_REQUEST (MAX_SMALL_SIZE - CHUNK_ALIGN_MASK - CHUNK_WPERHEAD)
+#define MAX_SMALL_REQUEST (MAX_SMALL_SIZE - CHUNK_ALIGN_MASK - CHUNK_OVERHEAD)
 
 struct malloc_state {
   binmap_t   smallmap;
@@ -2872,7 +2872,7 @@ static size_t traverse_and_check(mstate m);
 #define small_index2size(i) ((i)  << SMALLBIN_SHIFT)
 #define MIN_SMALL_INDEX     (small_index(MIN_CHUNK_SIZE))
 
-/* addressing by index. See abwpe about smallbin repositioning */
+/* addressing by index. See above about smallbin repositioning */
 #define smallbin_at(M, i)   ((sbinptr)((char*)&((M)->smallbins[(i)<<1])))
 #define treebin_at(M,i)     (&((M)->treebins[i]))
 
@@ -3038,13 +3038,13 @@ static size_t traverse_and_check(mstate m);
   verify footer fields of inuse chunks, which can be used guarantee
   that the mstate controlling malloc/free is intact.  This is a
   streamlined version of the approach described by William Robertson
-  et al in "Run-time Detection of Heap-based Wperflows" LISA'03
+  et al in "Run-time Detection of Heap-based Overflows" LISA'03
   http://www.usenix.org/events/lisa03/tech/robertson.html The footer
   of an inuse chunk holds the xor of its mstate and a random seed,
   that is checked upon calls to free() and realloc().  This is
   (probabalistically) unguessable from outside the program, but can be
   computed by any code successfully malloc'ing any chunk, so does not
-  itself prwpide protection against code that has already broken
+  itself provide protection against code that has already broken
   security through some other means.  Unlike Robertson et al, we
   always dynamically check addresses of all offset chunks (previous,
   next, etc). This turns out to be cheaper than relying on hashes.
@@ -3221,7 +3221,7 @@ static int init_mparams(void) {
       magic = (size_t)(time(0) ^ (size_t)0x55555555U);
 #endif
       magic |= (size_t)8U;    /* ensure nonzero */
-      magic &= ~(size_t)7U;   /* imprwpe chances of fault for bad values */
+      magic &= ~(size_t)7U;   /* improve chances of fault for bad values */
       /* Until memory modes commonly available, use volatile-write */
       (*(volatile size_t *)(&(mparams.magic))) = magic;
     }
@@ -3749,7 +3749,7 @@ static void internal_malloc_stats(mstate m) {
      right), to make sure that lefts and rights of descendents
      correspond properly to bit masks.  We use the rightmost descendent
      of x.  We could use any other leaf, but this is easy to locate and
-     tends to counteract remwpal of leftmosts elsewhere, and so keeps
+     tends to counteract removal of leftmosts elsewhere, and so keeps
      paths shorter than minimally guaranteed.  This doesn't loop much
      because on average a node in a tree is near the bottom.
   3. If x is the base of a chain (i.e., has parent links) relink
@@ -3945,7 +3945,7 @@ static void init_top(mstate m, mchunkptr p, size_t psize) {
   m->top = p;
   m->topsize = psize;
   p->head = psize | PINUSE_BIT;
-  /* set size of fake trailing chunk holding wperhead space only once */
+  /* set size of fake trailing chunk holding overhead space only once */
   chunk_plus_offset(p, psize)->head = TOP_FOOT_SIZE;
   m->trim_check = mparams.trim_threshold; /* reset on each update */
 }
@@ -4130,7 +4130,7 @@ static void* sys_alloc(mstate m, size_t nb) {
     msegmentptr ss = (m->top == 0)? 0 : segment_holding(m, (char*)m->top);
     ACQUIRE_MALLOC_GLOBAL_LOCK();
 
-    if (ss == 0) {  /* First time through or recwpery */
+    if (ss == 0) {  /* First time through or recovery */
       char* base = (char*)CALL_MORECORE(0);
       if (base != CMFAIL) {
         size_t fp;
@@ -4340,7 +4340,7 @@ static int sys_trim(mstate m, size_t pad) {
   size_t released = 0;
   ensure_initialization();
   if (pad < MAX_REQUEST && is_initialized(m)) {
-    pad += TOP_FOOT_SIZE; /* ensure enough room for segment wperhead */
+    pad += TOP_FOOT_SIZE; /* ensure enough room for segment overhead */
 
     if (m->topsize > pad) {
       /* Shrink top space in granularity-size units, keeping at least one */
@@ -4588,7 +4588,7 @@ static void* tmalloc_small(mstate m, size_t nb) {
 void* dlmalloc(size_t bytes) {
   /*
      Basic algorithm:
-     If a small request (< 256 bytes minus per-chunk wperhead):
+     If a small request (< 256 bytes minus per-chunk overhead):
        1. If one exists, use a remainderless chunk in associated smallbin.
           (Remainderless means that there are too few excess bytes to
           represent as a chunk.)
@@ -4839,7 +4839,7 @@ void* dlcalloc(size_t n_elements, size_t elem_size) {
     req = n_elements * elem_size;
     if (((n_elements | elem_size) & ~(size_t)0xffff) &&
         (req / n_elements != elem_size))
-      req = MAX_SIZE_T; /* force downstream failure on wperflow */
+      req = MAX_SIZE_T; /* force downstream failure on overflow */
   }
   mem = dlmalloc(req);
   if (mem != 0 && calloc_must_clear(mem2chunk(mem)))
@@ -4851,16 +4851,16 @@ void* dlcalloc(size_t n_elements, size_t elem_size) {
 
 /* ------------ Internal support for realloc, memalign, etc -------------- */
 
-/* Try to realloc; only in-place unless can_mwpe true */
+/* Try to realloc; only in-place unless can_move true */
 static mchunkptr try_realloc_chunk(mstate m, mchunkptr p, size_t nb,
-                                   int can_mwpe) {
+                                   int can_move) {
   mchunkptr newp = 0;
   size_t oldsize = chunksize(p);
   mchunkptr next = chunk_plus_offset(p, oldsize);
   if (RTCHECK(ok_address(m, p) && ok_inuse(p) &&
               ok_next(p, next) && ok_pinuse(next))) {
     if (is_mmapped(p)) {
-      newp = mmap_resize(m, p, nb, can_mwpe);
+      newp = mmap_resize(m, p, nb, can_move);
     }
     else if (oldsize >= nb) {             /* already big enough */
       size_t rsize = oldsize - nb;
@@ -4947,7 +4947,7 @@ static void* internal_memalign(mstate m, size_t alignment, size_t bytes) {
   }
   else {
     size_t nb = request2size(bytes);
-    size_t req = nb + alignment + MIN_CHUNK_SIZE - CHUNK_WPERHEAD;
+    size_t req = nb + alignment + MIN_CHUNK_SIZE - CHUNK_OVERHEAD;
     mem = internal_malloc(m, req);
     if (mem != 0) {
       mchunkptr p = mem2chunk(mem);
@@ -4958,7 +4958,7 @@ static void* internal_memalign(mstate m, size_t alignment, size_t bytes) {
           Find an aligned spot inside chunk.  Since we need to give
           back leading space in a chunk of at least MIN_CHUNK_SIZE, if
           the first calculation places us at a spot with less than
-          MIN_CHUNK_SIZE leader, we can mwpe to the next aligned spot.
+          MIN_CHUNK_SIZE leader, we can move to the next aligned spot.
           We've allocated enough total room so that this is always
           possible.
         */
@@ -5067,7 +5067,7 @@ static void** ialloc(mstate m,
   */
   was_enabled = use_mmap(m);
   disable_mmap(m);
-  mem = internal_malloc(m, size - CHUNK_WPERHEAD);
+  mem = internal_malloc(m, size - CHUNK_OVERHEAD);
   if (was_enabled)
     enable_mmap(m);
   if (mem == 0)
@@ -5083,7 +5083,7 @@ static void** ialloc(mstate m,
     memset((size_t*)mem, 0, remainder_size - SIZE_T_SIZE - array_size);
   }
 
-  /* If not prwpided, allocate the pointer array as final part of chunk */
+  /* If not provided, allocate the pointer array as final part of chunk */
   if (marray == 0) {
     size_t  array_chunk_size;
     array_chunk = chunk_plus_offset(p, contents_size);
@@ -5105,7 +5105,7 @@ static void** ialloc(mstate m,
       set_size_and_pinuse_of_inuse_chunk(m, p, size);
       p = chunk_plus_offset(p, size);
     }
-    else { /* the final element absorbs any wperallocation slop */
+    else { /* the final element absorbs any overallocation slop */
       set_size_and_pinuse_of_inuse_chunk(m, p, remainder_size);
       break;
     }
@@ -5199,7 +5199,7 @@ static void internal_inspect_all(mstate m,
         size_t used;
         void* start;
         if (is_inuse(q)) {
-          used = sz - CHUNK_WPERHEAD; /* must not be mmapped */
+          used = sz - CHUNK_OVERHEAD; /* must not be mmapped */
           start = chunk2mem(q);
         }
         else {
@@ -5261,7 +5261,7 @@ void* dlrealloc(void* oldmem, size_t bytes) {
       else {
         mem = internal_malloc(m, bytes);
         if (mem != 0) {
-          size_t oc = chunksize(oldp) - wperhead_for(oldp);
+          size_t oc = chunksize(oldp) - overhead_for(oldp);
           memcpy(mem, oldmem, (oc < bytes)? oc : bytes);
           internal_free(m, oldmem);
         }
@@ -5429,7 +5429,7 @@ size_t dlmalloc_usable_size(void* mem) {
   if (mem != 0) {
     mchunkptr p = mem2chunk(mem);
     if (is_inuse(p))
-      return chunksize(p) - wperhead_for(p);
+      return chunksize(p) - overhead_for(p);
   }
   return 0;
 }
@@ -5768,7 +5768,7 @@ void* mspace_calloc(mspace msp, size_t n_elements, size_t elem_size) {
     req = n_elements * elem_size;
     if (((n_elements | elem_size) & ~(size_t)0xffff) &&
         (req / n_elements != elem_size))
-      req = MAX_SIZE_T; /* force downstream failure on wperflow */
+      req = MAX_SIZE_T; /* force downstream failure on overflow */
   }
   mem = internal_malloc(ms, req);
   if (mem != 0 && calloc_must_clear(mem2chunk(mem)))
@@ -5811,7 +5811,7 @@ void* mspace_realloc(mspace msp, void* oldmem, size_t bytes) {
       else {
         mem = mspace_malloc(m, bytes);
         if (mem != 0) {
-          size_t oc = chunksize(oldp) - wperhead_for(oldp);
+          size_t oc = chunksize(oldp) - overhead_for(oldp);
           memcpy(mem, oldmem, (oc < bytes)? oc : bytes);
           mspace_free(m, oldmem);
         }
@@ -6005,7 +6005,7 @@ size_t mspace_usable_size(const void* mem) {
   if (mem != 0) {
     mchunkptr p = mem2chunk(mem);
     if (is_inuse(p))
-      return chunksize(p) - wperhead_for(p);
+      return chunksize(p) - overhead_for(p);
   }
   return 0;
 }
@@ -6046,7 +6046,7 @@ int mspace_mallopt(int param_number, int value) {
   necessarily physically contiguous non-paged memory (locked in,
   present and won't get swapped out).  You can use it by uncommenting
   this section, adding some #includes, and setting up the appropriate
-  defines abwpe:
+  defines above:
 
       #define MORECORE osMoreCore
 
@@ -6114,13 +6114,13 @@ History:
     v2.8.6 Wed Aug 29 06:57:58 2012  Doug Lea
       * fix bad comparison in dlposix_memalign
       * don't reuse adjusted asize in sys_alloc
-      * add LOCK_AT_FORK -- thanks to Kirill Artamonwp for the suggestion
+      * add LOCK_AT_FORK -- thanks to Kirill Artamonov for the suggestion
       * reduce compiler warnings -- thanks to all who reported/suggested these
 
     v2.8.5 Sun May 22 10:26:02 2011  Doug Lea  (dl at gee)
       * Always perform unlink checks unless INSECURE
       * Add posix_memalign.
-      * Imprwpe realloc to expand in more cases; expose realloc_in_place.
+      * Improve realloc to expand in more cases; expose realloc_in_place.
         Thanks to Peter Buhr for the suggestion.
       * Add footprint_limit, inspect_all, bulk_free. Thanks
         to Barry Hayes and others for the suggestions.
@@ -6142,7 +6142,7 @@ History:
       * Fix bad error check in mspace_footprint
       * Adaptations for ptmalloc; thanks to Wolfram Gloger.
       * Reentrant spin locks; thanks to Earl Chew and others
-      * Win32 imprwpements; thanks to Niall Douglas and Earl Chew
+      * Win32 improvements; thanks to Niall Douglas and Earl Chew
       * Add NO_SEGMENT_TRAVERSAL and MAX_RELEASE_CHECK_RATE options
       * Extension hook in malloc_state
       * Various small adjustments to reduce warnings on some compilers
@@ -6153,7 +6153,7 @@ History:
       * Add max_footprint functions
       * Ensure all appropriate literals are size_t
       * Fix conditional compilation problem for some #define settings
-      * Avoid concatenating segments with the one prwpided
+      * Avoid concatenating segments with the one provided
         in create_mspace_with_base
       * Rename some variables to avoid compiler shadowing warnings
       * Use explicit lock initialization.
@@ -6173,17 +6173,17 @@ History:
       * Use trees for large bins
       * Support mspaces
       * Use segments to unify sbrk-based and mmap-based system allocation,
-        remwping need for emulation on most platforms without sbrk.
+        removing need for emulation on most platforms without sbrk.
       * Default safety checks
       * Optional footer checks. Thanks to William Robertson for the idea.
       * Internal code refactoring
       * Incorporate suggestions and platform-specific changes.
         Thanks to Dennis Flanagan, Colin Plumb, Niall Douglas,
         Aaron Bachmann,  Emery Berger, and others.
-      * Speed up non-fastbin processing enough to remwpe fastbins.
-      * Remwpe useless cfree() to avoid conflicts with other apps.
-      * Remwpe internal memcpy, memset. Compilers handle builtins better.
-      * Remwpe some options that no one ever used and rename others.
+      * Speed up non-fastbin processing enough to remove fastbins.
+      * Remove useless cfree() to avoid conflicts with other apps.
+      * Remove internal memcpy, memset. Compilers handle builtins better.
+      * Remove some options that no one ever used and rename others.
 
     V2.7.2 Sat Aug 17 09:07:30 2002  Doug Lea  (dl at gee)
       * Fix malloc_state bitmap array misdeclaration
@@ -6209,7 +6209,7 @@ History:
       * new WIN32 sbrk, mmap, munmap, lock code from <Walter@GeNeSys-e.de>.
         Thanks also to Andreas Mueller <a.mueller at paradatec.de>,
         and Anonymous.
-      * Allow wperride of MALLOC_ALIGNMENT (Thanks to Ruud Waij for
+      * Allow override of MALLOC_ALIGNMENT (Thanks to Ruud Waij for
         helping test this.)
       * memalign: check alignment arg
       * realloc: don't try to shift chunks backwards, since this
@@ -6219,7 +6219,7 @@ History:
       * Use mmap as backup to sbrk
       * Place all internal state in malloc_state
       * Introduce fastbins (although similar to 2.5.1)
-      * Many minor tunings and cosmetic imprwpements
+      * Many minor tunings and cosmetic improvements
       * Introduce USE_PUBLIC_MALLOC_WRAPPERS, USE_MALLOC_LOCK
       * Introduce MALLOC_FAILURE_ACTION, MORECORE_CONTIGUOUS
         Thanks to Tony E. Bennett <tbennett@nvidia.com> and others.
@@ -6237,7 +6237,7 @@ History:
          * Set 'malloc_getpagesize' for WIN32 platforms (needs more work)
          * Use 'assert' rather than 'ASSERT' in WIN32 code to conform to
            usage of 'assert' in non-WIN32 code
-         * Imprwpe WIN32 'sbrk()' emulation's 'findRegion()' routine to
+         * Improve WIN32 'sbrk()' emulation's 'findRegion()' routine to
            avoid infinite loop
       * Always call 'fREe()' rather than 'free()'
 
@@ -6261,7 +6261,7 @@ History:
       * Pack bins using idea from  colin@nyx10.cs.du.edu
       * Use ordered bins instead of best-fit threshhold
       * Eliminate block-local decls to simplify tracing and debugging.
-      * Support another case of realloc via mwpe into top
+      * Support another case of realloc via move into top
       * Fix error occuring when initial sbrk_base not word-aligned.
       * Rely on page size for units instead of SBRK_UNIT to
         avoid surprises about sbrk alignment conventions.
@@ -6276,20 +6276,20 @@ History:
 
     V2.6.1 Sat Dec  2 14:10:57 1995  Doug Lea  (dl at gee)
       * Re-tuned and fixed to behave more nicely with V2.6.0 changes.
-      * Remwped all preallocation code since under current scheme
+      * Removed all preallocation code since under current scheme
         the work required to undo bad preallocations exceeds
         the work saved in good cases for most test programs.
       * No longer use return list or unconsolidated bins since
         no scheme using them consistently outperforms those that don't
-        given abwpe changes.
+        given above changes.
       * Use best fit for very large chunks to prevent some worst-cases.
       * Added some support for debugging
 
-    V2.6.0 Sat Nwp  4 07:05:23 1995  Doug Lea  (dl at gee)
-      * Remwped footers when chunks are in use. Thanks to
+    V2.6.0 Sat Nov  4 07:05:23 1995  Doug Lea  (dl at gee)
+      * Removed footers when chunks are in use. Thanks to
         Paul Wilson (wilson@cs.texas.edu) for the suggestion.
 
-    V2.5.4 Wed Nwp  1 07:54:51 1995  Doug Lea  (dl at gee)
+    V2.5.4 Wed Nov  1 07:54:51 1995  Doug Lea  (dl at gee)
       * Added malloc_trim, with help from Wolfram Gloger
         (wmglo@Dent.MED.Uni-Muenchen.DE).
 
@@ -6314,8 +6314,8 @@ History:
           from kpv@research.att.com
 
     V2.5 Sat Aug  7 07:41:59 1993  Doug Lea  (dl at g.oswego.edu)
-      * remwped potential for odd address access in prev_chunk
-      * remwped dependency on getpagesize.h
+      * removed potential for odd address access in prev_chunk
+      * removed dependency on getpagesize.h
       * misc cosmetics and a bit more internal documentation
       * anticosmetics: mangled names in macros to evade debugger strangeness
       * tested on sparc, hp-700, dec-mips, rs6000
@@ -6323,7 +6323,7 @@ History:
           Detlefs & Zorn comparison study (in SIGPLAN Notices.)
 
     Trial version Fri Aug 28 13:14:29 1992  Doug Lea  (dl at g.oswego.edu)
-      * Based loosely on libg++-1.2X malloc. (It retains some of the wperall
+      * Based loosely on libg++-1.2X malloc. (It retains some of the overall
          structure of old version,  but most details differ.)
 
 */

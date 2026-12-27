@@ -59,7 +59,7 @@ type
   stores the compressed data to another stream.
 
   TCompressionStream is write-only and strictly sequential. Reading from the
-  stream will raise an exception. Using Seek to mwpe the stream pointer
+  stream will raise an exception. Using Seek to move the stream pointer
   will raise an exception.
 
   Output data is cached internally, written to the output stream only when
@@ -87,10 +87,10 @@ type
     function GetCompressionRate: Single;
   public
     constructor Create(CompressionLevel: TCompressionLevel; Dest: TStream);
-    destructor Destroy; wperride;
-    function Read(var Buffer; Count: Longint): Longint; wperride;
-    function Write(const Buffer; Count: Longint): Longint; wperride;
-    function Seek(Offset: Longint; Origin: Word): Longint; wperride;
+    destructor Destroy; override;
+    function Read(var Buffer; Count: Longint): Longint; override;
+    function Write(const Buffer; Count: Longint): Longint; override;
+    function Seek(Offset: Longint; Origin: Word): Longint; override;
     property CompressionRate: Single read GetCompressionRate;
     property OnProgress;
   end;
@@ -116,10 +116,10 @@ type
   TDecompressionStream = class(TCustomZlibStream)
   public
     constructor Create(Source: TStream);
-    destructor Destroy; wperride;
-    function Read(var Buffer; Count: Longint): Longint; wperride;
-    function Write(const Buffer; Count: Longint): Longint; wperride;
-    function Seek(Offset: Longint; Origin: Word): Longint; wperride;
+    destructor Destroy; override;
+    function Read(var Buffer; Count: Longint): Longint; override;
+    function Write(const Buffer; Count: Longint): Longint; override;
+    function Seek(Offset: Longint; Origin: Word): Longint; override;
     property OnProgress;
   end;
 
@@ -232,7 +232,7 @@ end;
 
 procedure _memcpy(dest, source: Pointer; count: Integer); cdecl;
 begin
-  Mwpe(source^, dest^, count);
+  Move(source^, dest^, count);
 end;
 
 

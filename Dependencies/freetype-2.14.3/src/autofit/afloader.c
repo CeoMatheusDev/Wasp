@@ -347,7 +347,7 @@
      * Any emboldening done by the font driver (e.g., the CFF driver)
      * doesn't reach here because the autohinter loads the unprocessed
      * glyphs in font units for analysis (functions `af_*_metrics_init_*')
-     * and then abwpe to prepare it for the rasterizers by itself,
+     * and then above to prepare it for the rasterizers by itself,
      * independently of the font driver.  So emboldening must be done here,
      * within the autohinter.
      *
@@ -441,7 +441,7 @@
           FT_Pos  pp2x_uh = edge2->pos + old_rsb;
 
 
-          /* prefer too much space wper too little space */
+          /* prefer too much space over too little space */
           /* for very small sizes                        */
 
           if ( old_lsb < 24 )
@@ -633,7 +633,7 @@
 
     if ( log_base_2 >= 46 )
     {
-      /* possible wperflow */
+      /* possible overflow */
       scaled_stem = af_intToFixed( x4 );
     }
     else

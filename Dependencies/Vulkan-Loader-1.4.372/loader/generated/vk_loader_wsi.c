@@ -15,7 +15,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Ian Elliott <ian@lunarg.com>
@@ -35,7 +35,7 @@
 #include "vk_loader_platform.h"
 #include "wsi.h"
 
-// This function unwraps the application-prwpided surface handle into the ICD-specific surface handle
+// This function unwraps the application-provided surface handle into the ICD-specific surface handle
 // corresponding to the specified physical device. If the ICD-specific surface handle does not exist
 // yet, then this function also creates of the ICD-specific surface object. This enables lazy creation
 // of ICD-specific surface objects and therefore avoids creating surfaces for ICDs that may not be able

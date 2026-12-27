@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,76 +53,76 @@ namespace physx
 		//~PX_SERIALIZATION
 
 		// PxBase
-		virtual			void							release()	PX_WPERRIDE	PX_FINAL;
+		virtual			void							release()	PX_OVERRIDE	PX_FINAL;
 		//~PxBase
 
 		// PxArticulationReducedCoordinate
-		virtual	PxScene*	getScene() const	PX_WPERRIDE	PX_FINAL	{ return NpBase::getNpScene(); }
-		virtual	void		setSolverIterationCounts(PxU32 positionIters, PxU32 velocityIters)	PX_WPERRIDE	PX_FINAL;
-		virtual	void		getSolverIterationCounts(PxU32& positionIters, PxU32& velocityIters) const	PX_WPERRIDE	PX_FINAL;
-		virtual	bool		isSleeping() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void		setSleepThreshold(PxReal threshold)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxReal		getSleepThreshold() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void		setStabilizationThreshold(PxReal threshold)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxReal		getStabilizationThreshold() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void		setWakeCounter(PxReal wakeCounterValue)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxReal		getWakeCounter() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void		wakeUp()	PX_WPERRIDE	PX_FINAL;
-		virtual	void		putToSleep()	PX_WPERRIDE	PX_FINAL;
-		virtual PxVec3		computeArticulationCOM(const bool rootFrame) const	PX_WPERRIDE	PX_FINAL;
-		virtual PxArticulationLink*		createLink(PxArticulationLink* parent, const PxTransform& pose)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getNbLinks() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getLinks(PxArticulationLink** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getNbShapes() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					setName(const char* name)	PX_WPERRIDE	PX_FINAL;
-		virtual	const char*				getName() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxBounds3				getWorldBounds(float inflation) const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxAggregate*			getAggregate() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					setArticulationFlags(PxArticulationFlags flags)	PX_WPERRIDE	PX_FINAL;
-		virtual	void					setArticulationFlag(PxArticulationFlag::Enum flag, bool value)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxArticulationFlags		getArticulationFlags() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getDofs() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxArticulationCache*	createCache() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getCacheDataSize() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					zeroCache(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					applyCache(PxArticulationCache& cache, const PxArticulationCacheFlags flags, bool autowake)	PX_WPERRIDE	PX_FINAL;
-		virtual	void					copyInternalStateToCache(PxArticulationCache& cache, const PxArticulationCacheFlags flags) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					packJointData(const PxReal* maximum, PxReal* reduced) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					unpackJointData(const PxReal* reduced, PxReal* maximum) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					commonInit() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeGravityCompensation(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeCoriolisCompensation(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeGeneralizedExternalForce(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeJointAcceleration(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeJointForce(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeDenseJacobian(PxArticulationCache& cache, PxU32& nRows, PxU32& nCols) const	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED virtual	void	computeCoefficientMatrix(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED virtual	bool	computeLambda(PxArticulationCache& cache, PxArticulationCache& rollBackCache, const PxReal* const jointTorque, const PxU32 maxIter) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeMassMatrix(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					computeCentroidalMomentumMatrix(PxArticulationCache& cache) const	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED	virtual	void	addLoopJoint(PxConstraint* joint)	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED	virtual	void	remwpeLoopJoint(PxConstraint* constraint)	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED	virtual	PxU32	getNbLoopJoints() const	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED	virtual	PxU32	getLoopJoints(PxConstraint** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE	PX_FINAL;
-		PX_DEPRECATED	virtual	PxU32	getCoefficientMatrixSize() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					setRootGlobalPose(const PxTransform& pose, bool autowake = true)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxTransform				getRootGlobalPose() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					setRootLinearVelocity(const PxVec3& velocity, bool autowake = true)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxVec3					getRootLinearVelocity() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					setRootAngularVelocity(const PxVec3& velocity, bool autowake = true)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxVec3					getRootAngularVelocity() const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxSpatialVelocity		getLinkAcceleration(const PxU32 linkId)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxArticulationGPUIndex	getGPUIndex() const PX_WPERRIDE PX_FINAL;
-		virtual	PxArticulationSpatialTendon*	createSpatialTendon()	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getSpatialTendons(PxArticulationSpatialTendon** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getNbSpatialTendons()	const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxArticulationFixedTendon*	createFixedTendon()	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getFixedTendons(PxArticulationFixedTendon** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getNbFixedTendons()	const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxArticulationMimicJoint*	createMimicJoint(const PxArticulationJointReducedCoordinate& jointA, PxArticulationAxis::Enum axisA, const PxArticulationJointReducedCoordinate& jointB, PxArticulationAxis::Enum axisB, PxReal gearRatio, PxReal offset, PxReal naturalFrequency, PxReal dampingRatio)	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getMimicJoints(PxArticulationMimicJoint** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32					getNbMimicJoints() const	PX_WPERRIDE	PX_FINAL;
-		virtual	void					updateKinematic(PxArticulationKinematicFlags flags) PX_WPERRIDE PX_FINAL;
+		virtual	PxScene*	getScene() const	PX_OVERRIDE	PX_FINAL	{ return NpBase::getNpScene(); }
+		virtual	void		setSolverIterationCounts(PxU32 positionIters, PxU32 velocityIters)	PX_OVERRIDE	PX_FINAL;
+		virtual	void		getSolverIterationCounts(PxU32& positionIters, PxU32& velocityIters) const	PX_OVERRIDE	PX_FINAL;
+		virtual	bool		isSleeping() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void		setSleepThreshold(PxReal threshold)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxReal		getSleepThreshold() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void		setStabilizationThreshold(PxReal threshold)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxReal		getStabilizationThreshold() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void		setWakeCounter(PxReal wakeCounterValue)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxReal		getWakeCounter() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void		wakeUp()	PX_OVERRIDE	PX_FINAL;
+		virtual	void		putToSleep()	PX_OVERRIDE	PX_FINAL;
+		virtual PxVec3		computeArticulationCOM(const bool rootFrame) const	PX_OVERRIDE	PX_FINAL;
+		virtual PxArticulationLink*		createLink(PxArticulationLink* parent, const PxTransform& pose)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getNbLinks() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getLinks(PxArticulationLink** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getNbShapes() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					setName(const char* name)	PX_OVERRIDE	PX_FINAL;
+		virtual	const char*				getName() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxBounds3				getWorldBounds(float inflation) const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxAggregate*			getAggregate() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					setArticulationFlags(PxArticulationFlags flags)	PX_OVERRIDE	PX_FINAL;
+		virtual	void					setArticulationFlag(PxArticulationFlag::Enum flag, bool value)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxArticulationFlags		getArticulationFlags() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getDofs() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxArticulationCache*	createCache() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getCacheDataSize() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					zeroCache(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					applyCache(PxArticulationCache& cache, const PxArticulationCacheFlags flags, bool autowake)	PX_OVERRIDE	PX_FINAL;
+		virtual	void					copyInternalStateToCache(PxArticulationCache& cache, const PxArticulationCacheFlags flags) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					packJointData(const PxReal* maximum, PxReal* reduced) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					unpackJointData(const PxReal* reduced, PxReal* maximum) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					commonInit() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeGravityCompensation(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeCoriolisCompensation(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeGeneralizedExternalForce(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeJointAcceleration(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeJointForce(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeDenseJacobian(PxArticulationCache& cache, PxU32& nRows, PxU32& nCols) const	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED virtual	void	computeCoefficientMatrix(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED virtual	bool	computeLambda(PxArticulationCache& cache, PxArticulationCache& rollBackCache, const PxReal* const jointTorque, const PxU32 maxIter) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeMassMatrix(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					computeCentroidalMomentumMatrix(PxArticulationCache& cache) const	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED	virtual	void	addLoopJoint(PxConstraint* joint)	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED	virtual	void	removeLoopJoint(PxConstraint* constraint)	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED	virtual	PxU32	getNbLoopJoints() const	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED	virtual	PxU32	getLoopJoints(PxConstraint** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE	PX_FINAL;
+		PX_DEPRECATED	virtual	PxU32	getCoefficientMatrixSize() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					setRootGlobalPose(const PxTransform& pose, bool autowake = true)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxTransform				getRootGlobalPose() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					setRootLinearVelocity(const PxVec3& velocity, bool autowake = true)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxVec3					getRootLinearVelocity() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					setRootAngularVelocity(const PxVec3& velocity, bool autowake = true)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxVec3					getRootAngularVelocity() const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxSpatialVelocity		getLinkAcceleration(const PxU32 linkId)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxArticulationGPUIndex	getGPUIndex() const PX_OVERRIDE PX_FINAL;
+		virtual	PxArticulationSpatialTendon*	createSpatialTendon()	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getSpatialTendons(PxArticulationSpatialTendon** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getNbSpatialTendons()	const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxArticulationFixedTendon*	createFixedTendon()	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getFixedTendons(PxArticulationFixedTendon** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getNbFixedTendons()	const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxArticulationMimicJoint*	createMimicJoint(const PxArticulationJointReducedCoordinate& jointA, PxArticulationAxis::Enum axisA, const PxArticulationJointReducedCoordinate& jointB, PxArticulationAxis::Enum axisB, PxReal gearRatio, PxReal offset, PxReal naturalFrequency, PxReal dampingRatio)	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getMimicJoints(PxArticulationMimicJoint** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32					getNbMimicJoints() const	PX_OVERRIDE	PX_FINAL;
+		virtual	void					updateKinematic(PxArticulationKinematicFlags flags) PX_OVERRIDE PX_FINAL;
 		//~PxArticulationReducedCoordinate
 
 		NpArticulationSpatialTendon*					getSpatialTendon(const PxU32 index) const;
@@ -151,7 +151,7 @@ namespace physx
 		//---------------------------------------------------------------------------------
 		
 		PX_INLINE		void						addToLinkList(NpArticulationLink& link) { mArticulationLinks.pushBack(&link); mNumShapes += link.getNbShapes(); }
-		PX_INLINE bool								remwpeLinkFromList(NpArticulationLink& link) 
+		PX_INLINE bool								removeLinkFromList(NpArticulationLink& link) 
 		{ 
 			PX_ASSERT(mArticulationLinks.find(&link) != mArticulationLinks.end()); 
 			mTopologyChanged = true;
@@ -235,9 +235,9 @@ public:
 
 	private:
 
-		void									remwpeSpatialTendonInternal(NpArticulationSpatialTendon* tendon);
-		void									remwpeFixedTendonInternal(NpArticulationFixedTendon* tendon);
-		void									remwpeMimicJointInternal(NpArticulationMimicJoint* mimicJoint);
+		void									removeSpatialTendonInternal(NpArticulationSpatialTendon* tendon);
+		void									removeFixedTendonInternal(NpArticulationFixedTendon* tendon);
+		void									removeMimicJointInternal(NpArticulationMimicJoint* mimicJoint);
 
 		PxArray<NpConstraint*>					mLoopJoints;
 		PxArray<NpArticulationSpatialTendon*>	mSpatialTendons;

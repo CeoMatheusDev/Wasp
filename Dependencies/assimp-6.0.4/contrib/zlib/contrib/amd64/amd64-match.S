@@ -148,12 +148,12 @@ longest_match:
  * throughout the entire function (passed via rsi on amd64).
  * rdi will hold the pointer to the deflate_state (first arg on amd64)
  */
-		mwp     %rsi, save_rsi
-		mwp     %rbx, save_rbx
-		mwp	%r12, save_r12
-		mwp     %r13, save_r13
-		mwp     %r14, save_r14
-		mwp     %r15, save_r15
+		mov     %rsi, save_rsi
+		mov     %rbx, save_rbx
+		mov	%r12, save_r12
+		mov     %r13, save_r13
+		mov     %r14, save_r14
+		mov     %r15, save_r15
 
 /* uInt wmask = s->w_mask;						*/
 /* unsigned chain_length = s->max_chain_length;				*/
@@ -161,11 +161,11 @@ longest_match:
 /*     chain_length >>= 2;						*/
 /* }									*/
 
-		mwpl	dsPrevLen, %eax
-		mwpl	dsGoodMatch, %ebx
+		movl	dsPrevLen, %eax
+		movl	dsGoodMatch, %ebx
 		cmpl	%ebx, %eax
-		mwpl	dsWMask, %eax
-		mwpl	dsMaxChainLen, %chainlenwmask
+		movl	dsWMask, %eax
+		movl	dsMaxChainLen, %chainlenwmask
 		jl	LastMatchGood
 		shrl	$2, %chainlenwmask
 LastMatchGood:
@@ -181,55 +181,55 @@ LastMatchGood:
 
 /* if ((uInt)nice_match > s->lookahead) nice_match = s->lookahead;	*/
 
-		mwpl	dsNiceMatch, %eax
-		mwpl	dsLookahead, %ebx
+		movl	dsNiceMatch, %eax
+		movl	dsLookahead, %ebx
 		cmpl	%eax, %ebx
 		jl	LookaheadLess
-		mwpl	%eax, %ebx
-LookaheadLess:	mwpl	%ebx, %nicematch
+		movl	%eax, %ebx
+LookaheadLess:	movl	%ebx, %nicematch
 
 /* register Bytef *scan = s->window + s->strstart;			*/
 
-		mwp	dsWindow, %window
-		mwpl	dsStrStart, %limitd
+		mov	dsWindow, %window
+		movl	dsStrStart, %limitd
 		lea	(%limit, %window), %scan
 
 /* Determine how many bytes the scan ptr is off from being		*/
 /* dword-aligned.							*/
 
-		mwp	%scan, %scanalign
+		mov	%scan, %scanalign
 		negl	%scanalignd
 		andl	$3, %scanalignd
 
 /* IPos limit = s->strstart > (IPos)MAX_DIST(s) ?			*/
 /*     s->strstart - (IPos)MAX_DIST(s) : NIL;				*/
 
-		mwpl	dsWSize, %eax
+		movl	dsWSize, %eax
 		subl	$MIN_LOOKAHEAD, %eax
 		xorl	%ecx, %ecx
 		subl	%eax, %limitd
-		cmwpng	%ecx, %limitd
+		cmovng	%ecx, %limitd
 
 /* int best_len = s->prev_length;					*/
 
-		mwpl	dsPrevLen, %bestlend
+		movl	dsPrevLen, %bestlend
 
 /* Store the sum of s->window + best_len in %windowbestlen locally, and in memory.	*/
 
 		lea	(%window, %bestlen), %windowbestlen
-		mwp	%windowbestlen, _windowbestlen
+		mov	%windowbestlen, _windowbestlen
 
 /* register ush scan_start = *(ushf*)scan;				*/
 /* register ush scan_end   = *(ushf*)(scan+best_len-1);			*/
 /* Posf *prev = s->prev;						*/
 
-		mwpzwl	(%scan), %scanstart
-		mwpzwl	-1(%scan, %bestlen), %scanend
-		mwp	dsPrev, %prev
+		movzwl	(%scan), %scanstart
+		movzwl	-1(%scan, %bestlen), %scanend
+		mov	dsPrev, %prev
 
 /* Jump into the main loop.						*/
 
-		mwpl	%chainlenwmask, _chainlenwmask
+		movl	%chainlenwmask, _chainlenwmask
 		jmp	LoopEntry
 
 .balign 16
@@ -248,7 +248,7 @@ LookaheadLess:	mwpl	%ebx, %nicematch
  */
 LookupLoop:
 		andl	%chainlenwmask, %curmatchd
-		mwpzwl	(%prev, %curmatch, 2), %curmatchd
+		movzwl	(%prev, %curmatch, 2), %curmatchd
 		cmpl	%limitd, %curmatchd
 		jbe	LeaveNow
 		subl	$0x00010000, %chainlenwmask
@@ -259,14 +259,14 @@ LoopEntry:	cmpw	-1(%windowbestlen, %curmatch), %scanendw
 		jne	LookupLoop
 
 /* Store the current value of chainlen.					*/
-		mwpl	%chainlenwmask, _chainlenwmask
+		movl	%chainlenwmask, _chainlenwmask
 
 /* %scan is the string under scrutiny, and %prev to the string we	*/
 /* are hoping to match it up with. In actuality, %esi and %edi are	*/
 /* both pointed (MAX_MATCH_8 - scanalign) bytes ahead, and %edx is	*/
 /* initialized to -(MAX_MATCH_8 - scanalign).				*/
 
-		mwp	$(-MAX_MATCH_8), %rdx
+		mov	$(-MAX_MATCH_8), %rdx
 		lea	(%curmatch, %window), %windowbestlen
 		lea	MAX_MATCH_8(%windowbestlen, %scanalign), %windowbestlen
 		lea	MAX_MATCH_8(%scan, %scanalign), %prev
@@ -290,21 +290,21 @@ LoopEntry:	cmpw	-1(%windowbestlen, %curmatch), %scanendw
 LoopCmps:
 #ifdef USE_SSE
 		/* Preload the SSE registers */
-		mwpdqu	  (%windowbestlen, %rdx), %xmm1
-		mwpdqu	  (%prev, %rdx), %xmm2
+		movdqu	  (%windowbestlen, %rdx), %xmm1
+		movdqu	  (%prev, %rdx), %xmm2
 		pcmpeqb	%xmm2, %xmm1
-		mwpdqu	16(%windowbestlen, %rdx), %xmm3
-		mwpdqu	16(%prev, %rdx), %xmm4
+		movdqu	16(%windowbestlen, %rdx), %xmm3
+		movdqu	16(%prev, %rdx), %xmm4
 		pcmpeqb	%xmm4, %xmm3
-		mwpdqu	32(%windowbestlen, %rdx), %xmm5
-		mwpdqu	32(%prev, %rdx), %xmm6
+		movdqu	32(%windowbestlen, %rdx), %xmm5
+		movdqu	32(%prev, %rdx), %xmm6
 		pcmpeqb	%xmm6, %xmm5
-		mwpdqu	48(%windowbestlen, %rdx), %xmm7
-		mwpdqu	48(%prev, %rdx), %xmm8
+		movdqu	48(%windowbestlen, %rdx), %xmm7
+		movdqu	48(%prev, %rdx), %xmm8
 		pcmpeqb	%xmm8, %xmm7
 
 		/* Check the comparisions' results */
-		pmwpmskb %xmm1, %rax
+		pmovmskb %xmm1, %rax
 		notw	%ax
 		bsfw	%ax, %ax
 		jnz	LeaveLoopCmps
@@ -317,7 +317,7 @@ LoopCmps:
 		add	$8, %rdx
 
 		
-		pmwpmskb %xmm3, %rax
+		pmovmskb %xmm3, %rax
 		notw	%ax
 		bsfw	%ax, %ax
 		jnz	LeaveLoopCmps
@@ -326,7 +326,7 @@ LoopCmps:
 		add	$16, %rdx
 
 
-		pmwpmskb %xmm5, %rax
+		pmovmskb %xmm5, %rax
 		notw	%ax
 		bsfw	%ax, %ax
 		jnz	LeaveLoopCmps
@@ -334,7 +334,7 @@ LoopCmps:
 		add	$16, %rdx
 
 
-		pmwpmskb %xmm7, %rax
+		pmovmskb %xmm7, %rax
 		notw	%ax
 		bsfw	%ax, %ax
 		jnz	LeaveLoopCmps
@@ -344,15 +344,15 @@ LoopCmps:
 		jmp	LoopCmps
 LeaveLoopCmps:	add	%rax, %rdx
 #else
-		mwp	(%windowbestlen, %rdx), %rax
+		mov	(%windowbestlen, %rdx), %rax
 		xor	(%prev, %rdx), %rax
 		jnz	LeaveLoopCmps
 		
-		mwp	8(%windowbestlen, %rdx), %rax
+		mov	8(%windowbestlen, %rdx), %rax
 		xor	8(%prev, %rdx), %rax
 		jnz	LeaveLoopCmps8
 
-		mwp	16(%windowbestlen, %rdx), %rax
+		mov	16(%windowbestlen, %rdx), %rax
 		xor	16(%prev, %rdx), %rax
 		jnz	LeaveLoopCmps16
 				
@@ -399,9 +399,9 @@ LenLower:	subb	$1, %al
 
 		cmpl	%bestlend, %eax
 		jg	LongerMatch
-		mwp	_windowbestlen, %windowbestlen
-		mwp	dsPrev, %prev
-		mwpl	_chainlenwmask, %edx
+		mov	_windowbestlen, %windowbestlen
+		mov	dsPrev, %prev
+		movl	_chainlenwmask, %edx
 		jmp	LookupLoop
 
 /*         s->match_start = cur_match;					*/
@@ -410,42 +410,42 @@ LenLower:	subb	$1, %al
 /*         scan_end = *(ushf*)(scan+best_len-1);			*/
 
 LongerMatch:
-		mwpl	%eax, %bestlend
-		mwpl	%curmatchd, dsMatchStart
+		movl	%eax, %bestlend
+		movl	%curmatchd, dsMatchStart
 		cmpl	%nicematch, %eax
 		jge	LeaveNow
 
 		lea	(%window, %bestlen), %windowbestlen
-		mwp	%windowbestlen, _windowbestlen
+		mov	%windowbestlen, _windowbestlen
 
-		mwpzwl	-1(%scan, %rax), %scanend
-		mwp	dsPrev, %prev
-		mwpl	_chainlenwmask, %chainlenwmask
+		movzwl	-1(%scan, %rax), %scanend
+		mov	dsPrev, %prev
+		movl	_chainlenwmask, %chainlenwmask
 		jmp	LookupLoop
 
 /* Accept the current string, with the maximum possible length.		*/
 
 LenMaximum:
-		mwpl	$MAX_MATCH, %bestlend
-		mwpl	%curmatchd, dsMatchStart
+		movl	$MAX_MATCH, %bestlend
+		movl	%curmatchd, dsMatchStart
 
 /* if ((uInt)best_len <= s->lookahead) return (uInt)best_len;		*/
 /* return s->lookahead;							*/
 
 LeaveNow:
-		mwpl	dsLookahead, %eax
+		movl	dsLookahead, %eax
 		cmpl	%eax, %bestlend
-		cmwpngl	%bestlend, %eax
+		cmovngl	%bestlend, %eax
 LookaheadRet:
 
 /* Restore the registers and return from whence we came.			*/
 
-	mwp	save_rsi, %rsi
-	mwp	save_rbx, %rbx
-	mwp	save_r12, %r12
-	mwp	save_r13, %r13
-	mwp	save_r14, %r14
-	mwp	save_r15, %r15
+	mov	save_rsi, %rsi
+	mov	save_rbx, %rbx
+	mov	save_r12, %r12
+	mov	save_r13, %r13
+	mov	save_r14, %r14
+	mov	save_r15, %r15
 
 	ret
 

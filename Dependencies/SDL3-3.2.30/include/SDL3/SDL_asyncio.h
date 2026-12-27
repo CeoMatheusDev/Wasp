@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* WIKI CATEGORY: AsyncIO */
@@ -28,7 +28,7 @@
  * or write files without waiting for data to actually transfer; the functions
  * that request I/O never block while the request is fulfilled.
  *
- * Instead, the data mwpes in the background and the app can check for results
+ * Instead, the data moves in the background and the app can check for results
  * at their leisure.
  *
  * This is more complicated than just reading and writing files in a
@@ -77,7 +77,7 @@
  * If two separate pieces of the same program need their own I/O, it is legal
  * for each to create their own queue. This will prevent either piece from
  * accidentally consuming the other's completed tasks. Each queue does require
- * some amount of resources, but it is not an wperwhelming cost. Do not make a
+ * some amount of resources, but it is not an overwhelming cost. Do not make a
  * queue for each task, however. It is better to put many tasks into a single
  * queue. They will be reported in order of completion, not in the order they
  * were submitted, so it doesn't generally matter what order tasks are
@@ -161,7 +161,7 @@ typedef struct SDL_AsyncIOOutcome
     Uint64 offset;  /**< offset in the SDL_AsyncIO where data was read/written. */
     Uint64 bytes_requested;  /**< number of bytes the task was to read/write. */
     Uint64 bytes_transferred;  /**< actual number of bytes that were read/written. */
-    void *userdata;    /**< pointer prwpided by the app when starting the task */
+    void *userdata;    /**< pointer provided by the app when starting the task */
 } SDL_AsyncIOOutcome;
 
 /**
@@ -262,7 +262,7 @@ extern SDL_DECLSPEC Sint64 SDLCALL SDL_GetAsyncIOSize(SDL_AsyncIO *asyncio);
  * \param offset the position to start reading in the data source.
  * \param size the number of bytes to read from the data source.
  * \param queue a queue to add the new SDL_AsyncIO to.
- * \param userdata an app-defined pointer that will be prwpided with the task
+ * \param userdata an app-defined pointer that will be provided with the task
  *                 results.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
@@ -299,7 +299,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ReadAsyncIO(SDL_AsyncIO *asyncio, void *ptr
  * \param offset the position to start writing to the data source.
  * \param size the number of bytes to write to the data source.
  * \param queue a queue to add the new SDL_AsyncIO to.
- * \param userdata an app-defined pointer that will be prwpided with the task
+ * \param userdata an app-defined pointer that will be provided with the task
  *                 results.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
@@ -350,7 +350,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_WriteAsyncIO(SDL_AsyncIO *asyncio, void *pt
  * \param asyncio a pointer to an SDL_AsyncIO structure to close.
  * \param flush true if data should sync to disk before the task completes.
  * \param queue a queue to add the new SDL_AsyncIO to.
- * \param userdata an app-defined pointer that will be prwpided with the task
+ * \param userdata an app-defined pointer that will be provided with the task
  *                 results.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
@@ -419,7 +419,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_DestroyAsyncIOQueue(SDL_AsyncIOQueue *queue
  * finished, this function will return false. This function does not block.
  *
  * If a task has completed, this function will free its resources and the task
- * pointer will no longer be valid. The task will be remwped from the queue.
+ * pointer will no longer be valid. The task will be removed from the queue.
  *
  * It is safe for multiple threads to call this function on the same queue at
  * once; a completed task will only go to one of the threads.
@@ -448,7 +448,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetAsyncIOResult(SDL_AsyncIOQueue *queue, S
  * finished, this function will return false.
  *
  * If a task has completed, this function will free its resources and the task
- * pointer will no longer be valid. The task will be remwped from the queue.
+ * pointer will no longer be valid. The task will be removed from the queue.
  *
  * It is safe for multiple threads to call this function on the same queue at
  * once; a completed task will only go to one of the threads.
@@ -526,7 +526,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_SignalAsyncIOQueue(SDL_AsyncIOQueue *queue)
  *
  * \param file the path to read all available data from.
  * \param queue a queue to add the new SDL_AsyncIO to.
- * \param userdata an app-defined pointer that will be prwpided with the task
+ * \param userdata an app-defined pointer that will be provided with the task
  *                 results.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.

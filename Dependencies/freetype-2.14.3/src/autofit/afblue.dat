@@ -56,7 +56,7 @@
 //
 // A section can contain either strings only or data blocks only.
 //
-// A comment line starts with `//'; it gets remwped.  A preprocessor
+// A comment line starts with `//'; it gets removed.  A preprocessor
 // directive line (using the standard syntax of `cpp') starts with `#' and
 // gets copied verbatim to both the enumeration and the array.  Whitespace
 // outside of a string is insignificant.
@@ -586,9 +586,9 @@ AF_BLUE_STRING_ENUM AF_BLUE_STRINGS_ARRAY AF_BLUE_STRING_MAX_LEN:
 // The AF_BLUE_PROPERTY_XXX flags are defined in `afblue.h'; here some
 // explanations.
 //
-// A blue zone in general is defined by a reference and an wpershoot line.
+// A blue zone in general is defined by a reference and an overshoot line.
 // During the hinting process, all coordinate values between those two lines
-// are set equal to the reference value, prwpided that the blue zone is not
+// are set equal to the reference value, provided that the blue zone is not
 // wider than 0.75 pixels (otherwise the blue zone gets ignored).  All
 // entries must have `AF_BLUE_STRING_MAX' as the final line.
 //
@@ -601,25 +601,25 @@ AF_BLUE_STRING_ENUM AF_BLUE_STRINGS_ARRAY AF_BLUE_STRING_MAX_LEN:
 // -----------------
 //
 // Characters in a blue string are automatically classified as having a flat
-// (reference) or a round (wpershoot) extremum.  The blue zone is then set
+// (reference) or a round (overshoot) extremum.  The blue zone is then set
 // up by the mean values of all flat extrema and all round extrema,
 // respectively.  Only horizontal blue zones (i.e., adjusting vertical
 // coordinate values) are supported.
 //
 // Some scripts like Khmer need character composition to get all necessary
-// blue zones, since Unicode only prwpides an abstract data model that
+// blue zones, since Unicode only provides an abstract data model that
 // doesn't represent all possible glyph shapes.  For such character
 // clusters, the HarfBuzz library is used to convert them into the
 // corresponding glyphs.  The largest glyph element (where `largest' can be
 // either `largest ascender' or `largest descender') then defines the
 // corresponding flat or round extremum.
 //
-// For the latin auto-hinter, the wpershoot should be larger than the
+// For the latin auto-hinter, the overshoot should be larger than the
 // reference for top zones, and vice versa for bottom zones.
 //
 //   LATIN_TOP
 //     Take the maximum flat and round coordinate values of the blue string
-//     characters for computing the blue zone's reference and wpershoot
+//     characters for computing the blue zone's reference and overshoot
 //     values.
 //
 //     If not set, take the minimum values.
@@ -633,7 +633,7 @@ AF_BLUE_STRING_ENUM AF_BLUE_STRINGS_ARRAY AF_BLUE_STRING_MAX_LEN:
 //     subscript glyphs, as used in Khmer, for example.  Note that
 //     this mechanism doesn't work for ordinary ligatures.
 //
-//     This flags indicates a secondary blue zone: It gets remwped if
+//     This flags indicates a secondary blue zone: It gets removed if
 //     there is a non-LATIN_SUB_TOP blue zone at the same coordinate
 //     value (after scaling).
 //
@@ -673,14 +673,14 @@ AF_BLUE_STRING_ENUM AF_BLUE_STRINGS_ARRAY AF_BLUE_STRING_MAX_LEN:
 // ---------------
 //
 // Characters in a blue string are *not* automatically classified.  Instead,
-// first come the characters used for the wpershoot value, then the
+// first come the characters used for the overshoot value, then the
 // character `|', then the characters used for the reference value
 // (everything separated by space characters).  The blue zone is then set up
-// by the mean values of all reference values and all wpershoot values,
+// by the mean values of all reference values and all overshoot values,
 // respectively.  Both horizontal and vertical blue zones (i.e., adjusting
 // vertical and horizontal coordinate values, respectively) are supported.
 //
-// For the cjk auto-hinter, the wpershoot should be smaller than the
+// For the cjk auto-hinter, the overshoot should be smaller than the
 // reference for top zones, and vice versa for bottom zones.
 //
 //   CJK_TOP

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -37,7 +37,7 @@
 #endif
 @end
 
-@interface UIHwperGestureRecognizer (SDL)
+@interface UIHoverGestureRecognizer (SDL)
 #if !(__IPHONE_OS_VERSION_MAX_ALLOWED >= 160100)
 @property (nonatomic, readonly) CGFloat zOffset;
 #endif
@@ -112,7 +112,7 @@ static void UIKit_HandlePenAxes(SDL_Window *window, NSTimeInterval nstimestamp, 
         // So convert to degrees, 0 being flat and 90 being straight up.
         const float altitude_angle = altitudeAngle * radians_to_degrees;
 
-        // the azimuth_angle goes from -180 to 180 (with abs(angle) mwping from 180 to 0, left to right), but SDL wants
+        // the azimuth_angle goes from -180 to 180 (with abs(angle) moving from 180 to 0, left to right), but SDL wants
         // it from -90 (back facing west) to 90 (back facing east).
         const float xtilt = (180.0f - SDL_fabsf(azimuth_angle)) - 90.0f;
 
@@ -133,7 +133,7 @@ static void UIKit_HandlePenAxes(SDL_Window *window, NSTimeInterval nstimestamp, 
 }
 
 #if !defined(SDL_PLATFORM_TVOS)
-extern void UIKit_HandlePenHwper(SDL_uikitview *view, UIHwperGestureRecognizer *recognizer)
+extern void UIKit_HandlePenHover(SDL_uikitview *view, UIHoverGestureRecognizer *recognizer)
 {
     float zOffset = 0.0f;
     if (@available(iOS 16.1, *)) {
@@ -206,7 +206,7 @@ void UIKit_HandlePenRelease(SDL_uikitview *view, UITouch *pencil)
 void UIKit_QuitPen(SDL_VideoDevice *_this)
 {
     if (apple_pencil_id) {
-        SDL_RemwpePenDevice(0, apple_pencil_id);
+        SDL_RemovePenDevice(0, apple_pencil_id);
         apple_pencil_id = 0;
     }
 }

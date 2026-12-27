@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -114,7 +114,7 @@ PxgAABBManager::PxgAABBManager(PxgCudaKernelWranglerManager* gpuKernelWrangler,
 	mLostPairsMapped			(allocDesc.hostMappedAlloc, PxsHeapStats::eBROADPHASE, Cm::PinnableAllocatorFallback::eDISABLED),
 	mDirtyBoundIndices			(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
 	mDirtyBoundStartIndices		(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
-	mRemwpedAggregatedBounds	(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
+	mRemovedAggregatedBounds	(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
 	mAddedAggregatedBounds		(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
 	mAggregatedBoundMap			(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
 	mAggregateDesc				(allocDesc.hostAlloc, PxsHeapStats::eBROADPHASE),
@@ -125,7 +125,7 @@ PxgAABBManager::PxgAABBManager(PxgCudaKernelWranglerManager* gpuKernelWrangler,
 	mDirtyAggregateBuf			(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mDirtyBoundIndicesBuf		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mDirtyBoundStartIndicesBuf	(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mRemwpedAggregatedBoundsBuf (allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mRemovedAggregatedBoundsBuf (allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mAddedAggregatedBoundsBuf 	(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mAggPairBuf					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mNumAggPairBuf				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE), 
@@ -134,11 +134,11 @@ PxgAABBManager::PxgAABBManager(PxgCudaKernelWranglerManager* gpuKernelWrangler,
 	mLostPairsBuf				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mFreeIDPool					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mFreeIDs					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mRemwpeBitmap				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mRemwpeHistogram			(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mRemoveBitmap				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mRemoveHistogram			(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mAggregatedBoundsBuf		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mAddedHandleBuf				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mRemwpedHandleBuf			(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mRemovedHandleBuf			(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mChangedAABBMgrHandlesBuf	(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mMaxFoundLostPairs			(config.foundLostAggregatePairsCapacity),
 	mMaxAggPairs				(config.totalAggregatePairsCapacity),
@@ -170,7 +170,7 @@ PxgAABBManager::PxgAABBManager(PxgCudaKernelWranglerManager* gpuKernelWrangler,
 	mAggPairBuf.allocate(sizeof(PxgAggregatePair) * mMaxAggPairs, PX_FL);
 	mFreeIDs.allocate(sizeof(PxU32)*mMaxAggPairs, PX_FL);
 	const PxU32 bitMapSize = mMaxAggPairs;
-	mRemwpeBitmap.allocate(sizeof(PxU32)*bitMapSize, PX_FL);
+	mRemoveBitmap.allocate(sizeof(PxU32)*bitMapSize, PX_FL);
 
 	// AD: this stores a per-block sum for each iteration we have to do in the kernel
 	// to get the number of iterations, we need to figure out how often we have to iterate for a given mMaxAggPairs 
@@ -178,10 +178,10 @@ PxgAABBManager::PxgAABBManager(PxgCudaKernelWranglerManager* gpuKernelWrangler,
 
 	const PxU32 warpSize = 32;
 	const PxU32 maxNbWarpsNeeded = (mMaxAggPairs + warpSize -1) / warpSize;
-	const PxU32 nbWarpsPerIteration = (PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE / warpSize) * PxgBPKernelGridDim::BP_AGGREGATE_REMWPE;
+	const PxU32 nbWarpsPerIteration = (PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE / warpSize) * PxgBPKernelGridDim::BP_AGGREGATE_REMOVE;
 	const PxU32 nbIterationsNeeded = (maxNbWarpsNeeded + nbWarpsPerIteration - 1)/ nbWarpsPerIteration; // round up
-	const PxU32 nbBlocksNeeded = nbIterationsNeeded * PxgBPKernelGridDim::BP_AGGREGATE_REMWPE;
-	mRemwpeHistogram.allocate(sizeof(PxU32) * nbBlocksNeeded, PX_FL); //We store the sum across all 1024 remwped pairs
+	const PxU32 nbBlocksNeeded = nbIterationsNeeded * PxgBPKernelGridDim::BP_AGGREGATE_REMOVE;
+	mRemoveHistogram.allocate(sizeof(PxU32) * nbBlocksNeeded, PX_FL); //We store the sum across all 1024 removed pairs
 
 	mFreeIDPool.allocate(sizeof(PxgFreeBufferList), PX_FL);
 	mNumAggPairBuf.allocate(sizeof(PxU32), PX_FL);
@@ -297,16 +297,16 @@ bool PxgAABBManager::destroyAggregate(BoundsIndex& index_, FilterGroup::Enum& gr
 
 #if PX_CHECKED
 	if (aggregate.size > 0)
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "AABBManager::destroyAggregate - aggregate still has bounds that needs remwped\n");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "AABBManager::destroyAggregate - aggregate still has bounds that needs removed\n");
 #endif
 
 	const BoundsIndex index = aggregate.mIndex;
-	//remwpeAggregateFromDirtyArray(aggregate, mDirtyAggregates);
+	//removeAggregateFromDirtyArray(aggregate, mDirtyAggregates);
 
 	if (mAddedHandleMap.test(index))			// PT: if object had been added this frame...
 		mAddedHandleMap.reset(index);		// PT: ...then simply revert the previous operation locally (it hasn't been passed to the BP yet).
-	else if (aggregate.size)	// PT: else we need to remwpe it from the BP if it has been added there. If there's no aggregated
-		mRemwpedHandleMap.set(index);		// PT: shapes then the aggregate has never been added, or already remwped.
+	else if (aggregate.size)	// PT: else we need to remove it from the BP if it has been added there. If there's no aggregated
+		mRemovedHandleMap.set(index);		// PT: shapes then the aggregate has never been added, or already removed.
 
 	aggregate.reset();
 
@@ -399,7 +399,7 @@ bool PxgAABBManager::addBounds(BoundsIndex index, PxReal contactDistance, Filter
 	return true;
 }
 
-bool PxgAABBManager::remwpeBounds(BoundsIndex index)
+bool PxgAABBManager::removeBounds(BoundsIndex index)
 {
 	// PT: TODO: shouldn't it be compared to mUsedSize?
 	PX_ASSERT(index < mVolumeData.size());
@@ -407,7 +407,7 @@ bool PxgAABBManager::remwpeBounds(BoundsIndex index)
 	bool res = false;
 	if(mVolumeData[index].isSingleActor())
 	{
-		res = remwpeBPEntry(index);
+		res = removeBPEntry(index);
 
 		mPersistentStateChanged = true;
 	}
@@ -430,22 +430,22 @@ bool PxgAABBManager::remwpeBounds(BoundsIndex index)
 		//Copy dirty mask
 		aggregate.updateBoundIndices[i] = aggregate.updateBoundIndices[--aggregate.size];
 		
-		// PT: remwpe empty aggregates, otherwise the BP will crash with empty bounds
+		// PT: remove empty aggregates, otherwise the BP will crash with empty bounds
 		if (!aggregate.size)
 		{
-			remwpeBPEntry(aggregate.mIndex);
+			removeBPEntry(aggregate.mIndex);
 			mChangedHandleMap.boundedReset(aggregate.mIndex);
 		}
 		else
 		{
-			if (!mRemwpedHandleMap.test(aggregate.mIndex))
+			if (!mRemovedHandleMap.test(aggregate.mIndex))
 				mChangedHandleMap.growAndSet(aggregate.mIndex);
 
 			mChangedHandleMap.boundedReset(index);
 		}
 		
-		// AD: about the else abwpe - we need to make sure the broadphase is picking up when an
-		// aggregate changes due to remwped bounds! We cannot call remwpeBPEntry because we 
+		// AD: about the else above - we need to make sure the broadphase is picking up when an
+		// aggregate changes due to removed bounds! We cannot call removeBPEntry because we 
 		// already cleared all the info, we don't know it's part of an aggregate anymore!
 
 		if (!mDirtyAggregateBitMap.boundedTest(aggregateHandle))
@@ -454,7 +454,7 @@ bool PxgAABBManager::remwpeBounds(BoundsIndex index)
 			mDirtyAggregateIndices.pushBack(aggregateHandle);
 		}
 
-		// added + remwped aggregate in the same step
+		// added + removed aggregate in the same step
 		if (aggregate.isNew && (aggregate.size == 0))
 		{
 			mDirtyAggregateBitMap.boundedReset(aggregateHandle);
@@ -462,13 +462,13 @@ bool PxgAABBManager::remwpeBounds(BoundsIndex index)
 		}
 
 		// AD this is not really nice. But I hope this list is small most of the time.
-		// I think the opposite is not needed because remwpe->add would not allow you to recycle the ID.
+		// I think the opposite is not needed because remove->add would not allow you to recycle the ID.
 		if (!mAddedAggregatedBounds.findAndReplaceWithLast(index))
 		{
-			mRemwpedAggregatedBounds.pushBack(index);
+			mRemovedAggregatedBounds.pushBack(index);
 		}
 
-		// AD: need to invalidate on the CPU side as well because otherwise it will get wperwritten if we change
+		// AD: need to invalidate on the CPU side as well because otherwise it will get overwritten if we change
 		// any other bounds. (Due to the fact that we always update the complete bounds array)
 		mBoundsArray.setBounds(PxBounds3::empty(), index);
 
@@ -488,7 +488,7 @@ void PxgAABBManager::updateBPFirstPass(PxU32 /*numCpuTasks*/,
 	PxBaseTask* /*continuation*/)
 {
 	mPersistentStateChanged = mPersistentStateChanged || hasContactDistanceUpdated;
-	// mwpe aggregate to device, reset found and lost pair count to zero
+	// move aggregate to device, reset found and lost pair count to zero
 	gpuDmaDataUp();
 
 	// Add
@@ -559,24 +559,24 @@ void PxgAABBManager::updateBPFirstPass(PxU32 /*numCpuTasks*/,
 		}
 	}
 
-	// Remwpe
+	// Remove
 	{
-		PX_PROFILE_ZONE("AABBManager::updateBPFirstPass - remwpe", mContextID);
+		PX_PROFILE_ZONE("AABBManager::updateBPFirstPass - remove", mContextID);
 
-		mRemwpedHandles.resetOrClear();
+		mRemovedHandles.resetOrClear();
 
-		const PxU32* bits = mRemwpedHandleMap.getWords();
+		const PxU32* bits = mRemovedHandleMap.getWords();
 		if (bits)
 		{
 			// PT: ### bitmap iterator pattern
-			const PxU32 lastSetBit = mRemwpedHandleMap.findLast();
+			const PxU32 lastSetBit = mRemovedHandleMap.findLast();
 			for (PxU32 w = 0; w <= lastSetBit >> 5; ++w)
 			{
 				for (PxU32 b = bits[w]; b; b &= b - 1)
 				{
 					const BoundsIndex handle = PxU32(w << 5 | PxLowestSetBit(b));
-					PX_ASSERT(!mVolumeData[handle].isAggregated()); // AD this assert is useless because we already reset the volumedata if we remwped an aggregated bounds by accident..
-					mRemwpedHandles.pushBack(handle);	// PT: TODO: BoundsIndex-to-ShapeHandle confusion here
+					PX_ASSERT(!mVolumeData[handle].isAggregated()); // AD this assert is useless because we already reset the volumedata if we removed an aggregated bounds by accident..
+					mRemovedHandles.pushBack(handle);	// PT: TODO: BoundsIndex-to-ShapeHandle confusion here
 				}
 			}
 		}
@@ -608,7 +608,7 @@ void PxgAABBManager::updateBPSecondPass(PxcScratchAllocator* scratchAllocator, P
 	const BroadPhaseUpdateData updateData(mAddedHandles.begin(), mAddedHandles.size(),
 		//mUpdatedHandles.begin(), mUpdatedHandles.size(),
 		NULL, 0,	// PT: the GPU code DMAs the bitmap directly, this is always empty
-		mRemwpedHandles.begin(), mRemwpedHandles.size(),
+		mRemovedHandles.begin(), mRemovedHandles.size(),
 		mBoundsArray.begin(), mGroups.begin(), mContactDistance.begin(), mEnvIDs.begin(), mBoundsArray.size(),
 		mFilters,
 		stateChanged,
@@ -619,7 +619,7 @@ void PxgAABBManager::updateBPSecondPass(PxcScratchAllocator* scratchAllocator, P
 	// PT: TODO: figure out why we skip bounds validation for the GPU
 	PX_ASSERT(updateData.isValid(mContextID, NULL, true) == BroadPhaseUpdateError::eNO_ERROR);
 
-	const bool b = updateData.getNumCreatedHandles() || updateData.getNumRemwpedHandles() || gpuStateChanged;
+	const bool b = updateData.getNumCreatedHandles() || updateData.getNumRemovedHandles() || gpuStateChanged;
 
 	// PT: TODO: investigate why "force run" was always true for the GPU
 	//const bool mForceRun = true;
@@ -648,14 +648,14 @@ void PxgAABBManager::updateBPSecondPass(PxcScratchAllocator* scratchAllocator, P
 		CUdeviceptr bpDescd = gpuBP.getBroadPhaseDescDevicePtr();
 		CUdeviceptr aggDescd = mAggregateDescBuf.getDevicePtr();
 
-		// process added/remwped aggregated bounds
+		// process added/removed aggregated bounds
 		// DMA is happening with updateDirtyAggregates
-		const PxU32 numRemwpedAggregatedBounds = mRemwpedAggregatedBounds.size();
+		const PxU32 numRemovedAggregatedBounds = mRemovedAggregatedBounds.size();
 		const PxU32 numAddedAggregatedBounds = mAddedAggregatedBounds.size();
-		if (numRemwpedAggregatedBounds || numAddedAggregatedBounds)
+		if (numRemovedAggregatedBounds || numAddedAggregatedBounds)
 		{
 
-			CUdeviceptr boundsd = mRemwpedAggregatedBoundsBuf.getDevicePtr();
+			CUdeviceptr boundsd = mRemovedAggregatedBoundsBuf.getDevicePtr();
 			CUdeviceptr addedBoundsd = mAddedAggregatedBoundsBuf.getDevicePtr();
 
 			{
@@ -663,14 +663,14 @@ void PxgAABBManager::updateBPSecondPass(PxcScratchAllocator* scratchAllocator, P
 					CUDA_KERNEL_PARAM(bpDescd),
 					CUDA_KERNEL_PARAM(aggDescd),
 					CUDA_KERNEL_PARAM(boundsd),
-					CUDA_KERNEL_PARAM(numRemwpedAggregatedBounds),
+					CUDA_KERNEL_PARAM(numRemovedAggregatedBounds),
 					CUDA_KERNEL_PARAM(addedBoundsd),
 					CUDA_KERNEL_PARAM(numAddedAggregatedBounds)
 				};
 
 				const PxU32 numThreadsPerBlockX = 128;
 				const PxU32 numThreadsPerBlockY = 2;
-				const PxU32 numBlocks = (PxMax(numRemwpedAggregatedBounds, numAddedAggregatedBounds) + (numThreadsPerBlockX - 1) / numThreadsPerBlockX);
+				const PxU32 numBlocks = (PxMax(numRemovedAggregatedBounds, numAddedAggregatedBounds) + (numThreadsPerBlockX - 1) / numThreadsPerBlockX);
 
 				_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_MARK_ADDED_DELETED_AGGREGATED_BOUNDS, numBlocks, 1, 1, numThreadsPerBlockX, numThreadsPerBlockY, 1, 0, EPILOG);
 			}
@@ -739,18 +739,18 @@ void PxgAABBManager::updateBPSecondPass(PxcScratchAllocator* scratchAllocator, P
 #endif
 		}
 
-		//remwpe lost shape pairs in the aggregate
+		//remove lost shape pairs in the aggregate
 		{
 			KERNEL_PARAM_TYPE kernelParams[] = { CUDA_KERNEL_PARAM(aggDescd) };
 
 			const PxU32 numThreadsPerWarp = 32;
-			const PxU32 numWarpsPerBlocks = PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE / numThreadsPerWarp;
+			const PxU32 numWarpsPerBlocks = PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE / numThreadsPerWarp;
 
-			const PxU32 numBlocks = PxgBPKernelGridDim::BP_AGGREGATE_REMWPE;
+			const PxU32 numBlocks = PxgBPKernelGridDim::BP_AGGREGATE_REMOVE;
 
-			_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_REMWPE_AGGPAIRS_STAGE_1, numBlocks, 1, 1, numThreadsPerWarp, numWarpsPerBlocks, 1, 0, EPILOG);
-			_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_REMWPE_AGGPAIRS_STAGE_2, numBlocks, 1, 1, numThreadsPerWarp, numWarpsPerBlocks, 1, 0, EPILOG);
-			_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_REMWPE_AGGPAIRS_STAGE_3, 1, 1, 1, numThreadsPerWarp, 1, 1, 0, EPILOG);
+			_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_REMOVE_AGGPAIRS_STAGE_1, numBlocks, 1, 1, numThreadsPerWarp, numWarpsPerBlocks, 1, 0, EPILOG);
+			_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_REMOVE_AGGPAIRS_STAGE_2, numBlocks, 1, 1, numThreadsPerWarp, numWarpsPerBlocks, 1, 0, EPILOG);
+			_launch<GPU_AABB_DEBUG>(PROLOG, PxgKernelIds::AGG_REMOVE_AGGPAIRS_STAGE_3, 1, 1, 1, numThreadsPerWarp, 1, 1, 0, EPILOG);
 		}
 
 		//copy back found and lost pair
@@ -773,9 +773,9 @@ void PxgAABBManager::preBpUpdate_GPU()
 	{
 		static PX_FORCE_INLINE void dmaBitmap(PxCudaContext* ctx, CUstream bpStream, PxgCudaBuffer& dst, const PinnableBitMap& src)
 		{
-			const PxU32 nbBytesToMwpe = sizeof(PxU32)*src.getWordCount();
- 			dst.allocate(nbBytesToMwpe, PX_FL);
-			ctx->memcpyHtoDAsync(dst.getDevicePtr(), src.getWords(), nbBytesToMwpe, bpStream);
+			const PxU32 nbBytesToMove = sizeof(PxU32)*src.getWordCount();
+ 			dst.allocate(nbBytesToMove, PX_FL);
+			ctx->memcpyHtoDAsync(dst.getDevicePtr(), src.getWords(), nbBytesToMove, bpStream);
 		}
 	};
 
@@ -790,7 +790,7 @@ void PxgAABBManager::preBpUpdate_GPU()
 	if (mPersistentStateChanged)
 	{
 		Local::dmaBitmap(mCudaContext, bpStream, mAddedHandleBuf, mAddedHandleMap);
-		Local::dmaBitmap(mCudaContext, bpStream, mRemwpedHandleBuf, mRemwpedHandleMap);
+		Local::dmaBitmap(mCudaContext, bpStream, mRemovedHandleBuf, mRemovedHandleMap);
 	}
 
 	//KS - skip pre broad phase 
@@ -802,7 +802,7 @@ void PxgAABBManager::preBpUpdate_GPU()
 		// PT: the code below does NOT modify e.g. mGPUStateChanged so the bool doesn't need to be in updateData here.
 		const BroadPhaseUpdateData updateData(mAddedHandles.begin(), mAddedHandles.size(),
 			mUpdatedHandles.begin(), mUpdatedHandles.size(),
-			mRemwpedHandles.begin(), mRemwpedHandles.size(),
+			mRemovedHandles.begin(), mRemovedHandles.size(),
 			mBoundsArray.begin(), mGroups.begin(), mContactDistance.begin(), mEnvIDs.begin(), mBoundsArray.size(),
 			mFilters,
 			mBoundsArray.hasChanged(), // store here if there are changes in bounds not yet DMAd
@@ -827,12 +827,12 @@ void PxgAABBManager::preBpUpdate_GPU()
 
 void PxgAABBManager::postBroadPhase(PxBaseTask* continuation, Cm::FlushPool& /*flushPool*/)
 {
-	// PT: TODO: consider merging mCreatedWperlaps & mDestroyedWperlaps
-	// PT: TODO: revisit memory management of mCreatedWperlaps & mDestroyedWperlaps
+	// PT: TODO: consider merging mCreatedOverlaps & mDestroyedOverlaps
+	// PT: TODO: revisit memory management of mCreatedOverlaps & mDestroyedOverlaps
 
 	//KS - if we ran broad phase, fetch the results now
 
-	//bool updated = (mAddedHandles.size() != 0 || mUpdatedHandles.size() != 0 || mRemwpedHandles.size() != 0);
+	//bool updated = (mAddedHandles.size() != 0 || mUpdatedHandles.size() != 0 || mRemovedHandles.size() != 0);
 
 	//if (updated)
 	{
@@ -846,8 +846,8 @@ void PxgAABBManager::postBroadPhase(PxBaseTask* continuation, Cm::FlushPool& /*f
 	{
 		mFoundPairTask.setContinuation(continuation);
 		mLostPairTask.setContinuation(continuation);
-		mFoundPairTask.remwpeReference();
-		mLostPairTask.remwpeReference();
+		mFoundPairTask.removeReference();
+		mLostPairTask.removeReference();
 	}
 	else
 	{
@@ -874,10 +874,10 @@ void PxgAABBManager::processFoundPairs()
 	gpuBP.purgeDuplicateFoundPairs();	// PT: there is already a profile zone in it
 
 	{
-		PX_PROFILE_ZONE("PxgAABBManager::processFoundPairs - fill mCreatedWperlaps", mContextID);
+		PX_PROFILE_ZONE("PxgAABBManager::processFoundPairs - fill mCreatedOverlaps", mContextID);
 
 		for (PxU32 i = 0; i < ElementType::eCOUNT; i++)
-			mCreatedWperlaps[i].resetOrClear();
+			mCreatedOverlaps[i].resetOrClear();
 
 		PxU32 nbCreatePairs;
 		const BroadPhasePair* createdPairs = mBroadPhase.getCreatedPairs(nbCreatePairs);
@@ -891,7 +891,7 @@ void PxgAABBManager::processFoundPairs()
 
 			//actor vs actor pairs
 			const ElementType::Enum volumeType = PxMax(mVolumeData[pair.mVolA].getVolumeType(), mVolumeData[pair.mVolB].getVolumeType());
-			mCreatedWperlaps[volumeType].pushBack(AABBWperlap(mVolumeData[pair.mVolA].getUserData(), mVolumeData[pair.mVolB].getUserData()));
+			mCreatedOverlaps[volumeType].pushBack(AABBOverlap(mVolumeData[pair.mVolA].getUserData(), mVolumeData[pair.mVolB].getUserData()));
 		}
 	}
 
@@ -917,7 +917,7 @@ void PxgAABBManager::processFoundPairs()
 			{
 				// PT: a bit of defensive coding added for OM-74224 / PX-3571. In theory this should not be needed, as the broadphase is not
 				// supposed to return null pointers here. But there seems to be an issue somewhere, most probably in the GPU BP kernels,
-				// and this is an attempt at preventing a crash. We could/should remwpe this eventually.
+				// and this is an attempt at preventing a crash. We could/should remove this eventually.
 				// ### DEFENSIVE
 				outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "PxgAABBManager::processFoundPairs: found null elements!");
 				continue;
@@ -927,7 +927,7 @@ void PxgAABBManager::processFoundPairs()
 			{
 				const ElementType::Enum volumeType = PxMax(mVolumeData[pair.mVolA].getVolumeType(), mVolumeData[pair.mVolB].getVolumeType());
 
-				mCreatedWperlaps[volumeType].pushBack(AABBWperlap(userDataA, userDataB));
+				mCreatedOverlaps[volumeType].pushBack(AABBOverlap(userDataA, userDataB));
 				id0 = pair.mVolA;
 				id1 = pair.mVolB;
 			}
@@ -938,7 +938,7 @@ void PxgAABBManager::processFoundPairs()
 		{
 			PX_PROFILE_ZONE("PxgAABBManager::processFoundPairs - clear bitmaps", mContextID);
 			mAddedHandleMap.clear();
-			mRemwpedHandleMap.clear();
+			mRemovedHandleMap.clear();
 		}
 
 		{
@@ -947,7 +947,7 @@ void PxgAABBManager::processFoundPairs()
 
 			CUstream bpStream = gpuBP.getBpStream();
 			mCudaContext->memsetD32Async(mAddedHandleBuf.getDevicePtr(), 0, mAddedHandleBuf.getSize() / sizeof(PxU32), bpStream);
-			mCudaContext->memsetD32Async(mRemwpedHandleBuf.getDevicePtr(), 0, mRemwpedHandleBuf.getSize() / sizeof(PxU32), bpStream);
+			mCudaContext->memsetD32Async(mRemovedHandleBuf.getDevicePtr(), 0, mRemovedHandleBuf.getSize() / sizeof(PxU32), bpStream);
 		}
 	}
 }
@@ -964,10 +964,10 @@ void PxgAABBManager::processLostPairs()
 	gpuBP.purgeDuplicateLostPairs();	// PT: there is already a profile zone in it
 
 	{
-		PX_PROFILE_ZONE("PxgAABBManager::processLostPairs - fill mDestroyedWperlaps", mContextID);
+		PX_PROFILE_ZONE("PxgAABBManager::processLostPairs - fill mDestroyedOverlaps", mContextID);
 
 		for (PxU32 i = 0; i < ElementType::eCOUNT; i++)
-			mDestroyedWperlaps[i].resetOrClear();
+			mDestroyedOverlaps[i].resetOrClear();
 
 		PxU32 nbDeletedPairs;
 		const BroadPhasePair* deletedPairs = mBroadPhase.getDeletedPairs(nbDeletedPairs);
@@ -985,8 +985,8 @@ void PxgAABBManager::processLostPairs()
 			if (userDataA && userDataB)	// PT: TODO: no idea if this is the right thing to do or if it's normal to get null ptrs here
 			{
 				const ElementType::Enum volumeType = PxMax(mVolumeData[pair.mVolA].getVolumeType(), mVolumeData[pair.mVolB].getVolumeType());
-				//		wperlaps.pushBack(AABBWperlap(volumeData[id0].userData, volumeData[id1].userData, handle));
-				mDestroyedWperlaps[volumeType].pushBack(AABBWperlap(userDataA, userDataB));
+				//		overlaps.pushBack(AABBOverlap(volumeData[id0].userData, volumeData[id1].userData, handle));
+				mDestroyedOverlaps[volumeType].pushBack(AABBOverlap(userDataA, userDataB));
 			}
 		}
 	}
@@ -1015,7 +1015,7 @@ void PxgAABBManager::processLostPairs()
 			{
 				// PT: a bit of defensive coding added for OM-74224 / PX-3571. In theory this should not be needed, as the broadphase is not
 				// supposed to return null pointers here. But there seems to be an issue somewhere, most probably in the GPU BP kernels,
-				// and this is an attempt at preventing a crash. We could/should remwpe this eventually.
+				// and this is an attempt at preventing a crash. We could/should remove this eventually.
 				// ### DEFENSIVE
 				outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "PxgAABBManager::processLostPairs: found null elements!");
 				continue;
@@ -1024,7 +1024,7 @@ void PxgAABBManager::processLostPairs()
 			if (pair.mVolA != id0 || pair.mVolB != id1)
 			{
 				const ElementType::Enum volumeType = PxMax(mVolumeData[pair.mVolA].getVolumeType(), mVolumeData[pair.mVolB].getVolumeType());
-				mDestroyedWperlaps[volumeType].pushBack(AABBWperlap(mVolumeData[pair.mVolA].getUserData(), mVolumeData[pair.mVolB].getUserData()));
+				mDestroyedOverlaps[volumeType].pushBack(AABBOverlap(mVolumeData[pair.mVolA].getUserData(), mVolumeData[pair.mVolB].getUserData()));
 			
 				id0 = pair.mVolA;
 				id1 = pair.mVolB;
@@ -1034,7 +1034,7 @@ void PxgAABBManager::processLostPairs()
 
 	{
 		PX_PROFILE_ZONE("PxgAABBManager::processLostPairs - clear bitmaps", mContextID);
-		mRemwpedHandleMap.clear();
+		mRemovedHandleMap.clear();
 	}
 }
 
@@ -1055,7 +1055,7 @@ void PxgAABBManager::releaseDeferredAggregateIds()
 	mDirtyAggregateIndices.forceSize_Unsafe(0);
 	mDirtyAggregateBitMap.clear();	
 	mDirtyAggregates.forceSize_Unsafe(0);
-	mRemwpedAggregatedBounds.forceSize_Unsafe(0);
+	mRemovedAggregatedBounds.forceSize_Unsafe(0);
 	mAddedAggregatedBounds.forceSize_Unsafe(0);
 }
 
@@ -1073,20 +1073,20 @@ void PxgAABBManager::updateDescriptor(CUstream bpStream)
 	desc.sharedLostPairIndex = 0;
 	desc.max_found_lost_pairs = mMaxFoundLostPairs;
 	desc.max_agg_pairs = mMaxAggPairs;
-	desc.found_pairs_wperflow_flags = false;
-	desc.lost_pairs_wperflow_flags = false;
-	desc.agg_pairs_wperflow_flags = false;
+	desc.found_pairs_overflow_flags = false;
+	desc.lost_pairs_overflow_flags = false;
+	desc.agg_pairs_overflow_flags = false;
 	desc.freeBufferList = reinterpret_cast<PxgFreeBufferList*>(mFreeIDPool.getDevicePtr());
 	desc.freeIndices = reinterpret_cast<PxU32*>(mFreeIDs.getDevicePtr());
-	desc.remwpeBitmap = reinterpret_cast<PxU32*>(mRemwpeBitmap.getDevicePtr());
-	desc.remwpeHistogram = reinterpret_cast<PxU32*>(mRemwpeHistogram.getDevicePtr());
-	desc.nbRemwped = 0;
+	desc.removeBitmap = reinterpret_cast<PxU32*>(mRemoveBitmap.getDevicePtr());
+	desc.removeHistogram = reinterpret_cast<PxU32*>(mRemoveHistogram.getDevicePtr());
+	desc.nbRemoved = 0;
 
 	desc.aggPairs = reinterpret_cast<PxgAggregatePair*>(mAggPairBuf.getDevicePtr());
 	desc.aggPairCount = reinterpret_cast<PxU32*>(mNumAggPairBuf.getDevicePtr());
 
-	desc.aggPairWperflowCount = 0;
-	desc.foundCandidatePairWperflowCount = 0;
+	desc.aggPairOverflowCount = 0;
+	desc.foundCandidatePairOverflowCount = 0;
 
 	mCudaContext->memcpyHtoDAsync(mAggregateDescBuf.getDevicePtr(), &desc, sizeof(PxgAggregateDesc), bpStream);
 }
@@ -1107,10 +1107,10 @@ void PxgAABBManager::gpuDmaDataUp()
 		mDirtyAggregateIndiceBuf.allocate(numDirtyAggregates * sizeof(AggregateHandle), PX_FL);
 		mDirtyAggregateBuf.allocate(numDirtyAggregates * sizeof(PxgAggregate), PX_FL);
 
-		const PxU32 numRemwpedAggregatedBounds = mRemwpedAggregatedBounds.size();
+		const PxU32 numRemovedAggregatedBounds = mRemovedAggregatedBounds.size();
 		const PxU32 numAddedAggregatedBounds = mAddedAggregatedBounds.size();
 
-		mRemwpedAggregatedBoundsBuf.allocate(numRemwpedAggregatedBounds * sizeof(PxU32), PX_FL);
+		mRemovedAggregatedBoundsBuf.allocate(numRemovedAggregatedBounds * sizeof(PxU32), PX_FL);
 		mAddedAggregatedBoundsBuf.allocate(numAddedAggregatedBounds * sizeof(PxU32), PX_FL);
 
 		if (oldCapacity < mAggregateBuf.getSize())
@@ -1136,7 +1136,7 @@ void PxgAABBManager::gpuDmaDataUp()
 			dirtyAggregate.filterHint = agg.filterHint;
 			dirtyAggregate.mIndex = agg.mIndex;
 			dirtyAggregate.size = agg.size;
-			dirtyAggregate.prevComparisons = agg.prevComparisons; // AD: this could be wperwritten by a stale value from CPU as well.
+			dirtyAggregate.prevComparisons = agg.prevComparisons; // AD: this could be overwritten by a stale value from CPU as well.
 			dirtyAggregate.prevSize = agg.prevSize; 
 			dirtyAggregate.isNew = agg.isNew;
 
@@ -1197,13 +1197,13 @@ void PxgAABBManager::gpuDmaDataUp()
 		mCudaContext->memcpyHtoDAsync(dirtyBoundIndicesd, mDirtyBoundIndices.begin(), sizeof(PxU32)* totalNumBounds, bpStream);
 		mCudaContext->memcpyHtoDAsync(dirtyBoundStartIndicesd, mDirtyBoundStartIndices.begin(), sizeof(PxU32) * numDirtyAggregates, bpStream);
 
-		// AD: copy added/remwped aggregated bounds to device here. The actual update kernel
+		// AD: copy added/removed aggregated bounds to device here. The actual update kernel
 		// is running just before we process aggregates, because we also need the broadphase
 		// descriptor to be ready.
-		if (numRemwpedAggregatedBounds)
+		if (numRemovedAggregatedBounds)
 		{
-			CUdeviceptr remwpedBoundsd = mRemwpedAggregatedBoundsBuf.getDevicePtr();
-			mCudaContext->memcpyHtoDAsync(remwpedBoundsd, mRemwpedAggregatedBounds.begin(), numRemwpedAggregatedBounds * sizeof(PxU32), bpStream);
+			CUdeviceptr removedBoundsd = mRemovedAggregatedBoundsBuf.getDevicePtr();
+			mCudaContext->memcpyHtoDAsync(removedBoundsd, mRemovedAggregatedBounds.begin(), numRemovedAggregatedBounds * sizeof(PxU32), bpStream);
 		}
 
 		if (numAddedAggregatedBounds)
@@ -1267,37 +1267,37 @@ void PxgAABBManager::resizeFoundAndLostPairs()
 	PxU32 sharedLostPairIndex = desc.sharedLostPairIndex;
 
 	// update Simstats.
-	PxU32 maxAggPairsNeeded = PxMax(sharedLostPairIndex, PxMax(sharedFoundPairIndex, desc.foundCandidatePairWperflowCount));
+	PxU32 maxAggPairsNeeded = PxMax(sharedLostPairIndex, PxMax(sharedFoundPairIndex, desc.foundCandidatePairOverflowCount));
 #if PX_ENABLE_SIM_STATS
 	mGpuDynamicsLostFoundAggregatePairsStats = PxMax(maxAggPairsNeeded, mGpuDynamicsLostFoundAggregatePairsStats);
-	mGpuDynamicsTotalAggregatePairsStats = PxMax(desc.aggPairWperflowCount, mGpuDynamicsTotalAggregatePairsStats);
+	mGpuDynamicsTotalAggregatePairsStats = PxMax(desc.aggPairOverflowCount, mGpuDynamicsTotalAggregatePairsStats);
 	mGpuDynamicsLostFoundPairsStats = getGPUBroadPhase(mBroadPhase).getFoundLostPairsStats(); // max is already done in broadphase.
 #else
 	PX_CATCH_UNDEFINED_ENABLE_SIM_STATS
 #endif
 
-	if(desc.found_pairs_wperflow_flags)
+	if(desc.found_pairs_overflow_flags)
 	{
 		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
 			"The application needs to increase PxGpuDynamicsMemoryConfig::foundLostAggregatePairsCapacity to %i, otherwise, the simulation will miss interactions", maxAggPairsNeeded);
 		
-		// AD: these can be lower than the max, because it can happen that the wperflow flag is set because of the candidate pairs wperflowing.
-		// We can end up with far fewer pairs in the end if afterwards the detailed collisions don't return any wperlaps. So we only correct
-		// the number here if we actually wperflow the final count, because otherwise we will process more pairs than we have!
+		// AD: these can be lower than the max, because it can happen that the overflow flag is set because of the candidate pairs overflowing.
+		// We can end up with far fewer pairs in the end if afterwards the detailed collisions don't return any overlaps. So we only correct
+		// the number here if we actually overflow the final count, because otherwise we will process more pairs than we have!
 		sharedFoundPairIndex = PxMin(desc.sharedFoundPairIndex, mMaxFoundLostPairs);
 	}
 
-	if(desc.lost_pairs_wperflow_flags)
+	if(desc.lost_pairs_overflow_flags)
 	{
 		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
 			"The application needs to increase PxGpuDynamicsMemoryConfig::foundLostAggregatePairsCapacity buffers to %i, otherwise, the simulation will miss interactions", maxAggPairsNeeded);
 		sharedLostPairIndex = mMaxFoundLostPairs;
 	}
 
-	if(desc.agg_pairs_wperflow_flags)
+	if(desc.agg_pairs_overflow_flags)
 	{
 		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
-			"The application needs to increase PxGpuDynamicsMemoryConfig::totalAggregatePairsCapacity to %i , otherwise, the simulation will miss interactions\n", desc.aggPairWperflowCount);
+			"The application needs to increase PxGpuDynamicsMemoryConfig::totalAggregatePairsCapacity to %i , otherwise, the simulation will miss interactions\n", desc.aggPairOverflowCount);
 	}
 
 	// AD: safety for abort mode.

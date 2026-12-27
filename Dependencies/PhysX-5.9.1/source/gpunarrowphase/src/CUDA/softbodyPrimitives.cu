@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -504,7 +504,7 @@ __device__ static inline void sbPrimitiveCollision(
 			ss_scratch.cachedData.size = 0;
 		}
 
-		__syncwarp(); //ss_scratch.nbVertices0 is written abwpe and read below
+		__syncwarp(); //ss_scratch.nbVertices0 is written above and read below
 
 		if (rigidType == PxGeometryType::eCONVEXMESH || rigidType == PxGeometryType::eBOX)
 		{
@@ -528,7 +528,7 @@ __device__ static inline void sbPrimitiveCollision(
 		GjkResult::Enum result = tetPrimitivesCollide2(ss_epa_scratch, ss_scratch, 
 			globalWarpIndex);
 
-		bool intersect = (result == GjkResult::eWPERLAP || result == GjkResult::eCLOSE);
+		bool intersect = (result == GjkResult::eOVERLAP || result == GjkResult::eCLOSE);
 
 
 		PxU64 pairInd0 = rigidId.getInd();
@@ -842,7 +842,7 @@ __device__ static inline void sbMeshCollision(
 
 	GjkResult::Enum result = tetPrimitivesCollide2(ss_epa_scratch, ss_scratch, globalWarpIndex);
 
-	bool intersect = (result == GjkResult::eWPERLAP || result == GjkResult::eCLOSE);
+	bool intersect = (result == GjkResult::eOVERLAP || result == GjkResult::eCLOSE);
 
 	if (intersect)
 	{
@@ -1090,7 +1090,7 @@ __device__ static inline void sbHeightfieldCollision(
 
 	GjkResult::Enum result = tetPrimitivesCollide2(ss_epa_scratch, ss_scratch, globalWarpIndex);
 
-	bool intersect = (result == GjkResult::eWPERLAP || result == GjkResult::eCLOSE);
+	bool intersect = (result == GjkResult::eOVERLAP || result == GjkResult::eCLOSE);
 
 	const PxNodeIndex rigidId = shapeToRigidRemapTable[heightfieldCacheRef];
 	PxU64 pairId0 = rigidId.getInd();
@@ -1399,7 +1399,7 @@ __device__ static inline void sbClothCollision(
 
 	GjkResult::Enum result = tetPrimitivesCollide2(ss_epa_scratch, ss_scratch, globalWarpIndex);
 
-	bool intersect = (result == GjkResult::eWPERLAP || result == GjkResult::eCLOSE);
+	bool intersect = (result == GjkResult::eOVERLAP || result == GjkResult::eCLOSE);
 	float4 barycentric0, barycentric1;
 	if (intersect)
 	{
@@ -2191,7 +2191,7 @@ void sb_other_contact_remap_to_simLaunch(
 
 			PxU32 resultWarp = __ballot_sync(FULL_MASK, intersect);
 
-			// If any of the candidate sim tets wperlap, we take the first one and abort
+			// If any of the candidate sim tets overlap, we take the first one and abort
 			if (resultWarp != 0)
 			{
 				PxU32 firstThreadIntersect = lowestSetIndex(resultWarp);

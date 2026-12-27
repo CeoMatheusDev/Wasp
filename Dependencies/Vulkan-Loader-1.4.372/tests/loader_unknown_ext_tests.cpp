@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -774,7 +774,7 @@ TEST(UnknownFunction, QueueFromGIPAWithLayerInterceptionAndLayerImplementation) 
 }
 
 /*
- The purpose of LayerInterceptData is to prwpide a place to store data that is accessible inside the interception function.
+ The purpose of LayerInterceptData is to provide a place to store data that is accessible inside the interception function.
  It works by being a templated type with static variables. Every unique type used creates a new template instantiation, with its own
  static variable storage. Thus interception functions that are templated correctly have per-template static data storage at their
  disposal, which is used to query the next function in the chain and call down.

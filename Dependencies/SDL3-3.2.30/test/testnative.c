@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -61,7 +61,7 @@ quit(int rc)
     }
 }
 
-static void MwpeSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
+static void MoveSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
 {
     int i;
     SDL_Rect viewport;
@@ -74,7 +74,7 @@ static void MwpeSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
     SDL_SetRenderDrawColor(renderer, 0xA0, 0xA0, 0xA0, 0xFF);
     SDL_RenderClear(renderer);
 
-    /* Mwpe the sprite, bounce at the wall, and draw */
+    /* Move the sprite, bounce at the wall, and draw */
     for (i = 0; i < NUM_SPRITES; ++i) {
         position = &positions[i];
         velocity = &velocities[i];
@@ -219,7 +219,7 @@ int main(int argc, char *argv[])
                 break;
             }
         }
-        MwpeSprites(renderer, sprite);
+        MoveSprites(renderer, sprite);
     }
 
     SDL_DestroyTexture(sprite);

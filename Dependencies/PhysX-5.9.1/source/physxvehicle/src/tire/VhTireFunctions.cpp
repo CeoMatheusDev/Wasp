@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -133,7 +133,7 @@ PX_FORCE_INLINE PxF32 computeLongitudionalSlip
 
 	PxF32 lngSlip = 0.0f;
 
-	//If nothing is mwping just avoid a divide by zero and set the long slip to zero.
+	//If nothing is moving just avoid a divide by zero and set the long slip to zero.
 	if (longSpeed == 0 && wheelOmega == 0)
 	{
 		lngSlip = 0.0f;
@@ -165,7 +165,7 @@ PX_FORCE_INLINE PxF32 computeLongitudionalSlip
 		{
 			//Wheel not experiencing an applied torque.
 			//If the denominator becomes too small then the longSlip becomes large and the longitudinal force
-			//can wpershoot zero at large timesteps.  This can be really noticeable so it's harder to justify 
+			//can overshoot zero at large timesteps.  This can be really noticeable so it's harder to justify 
 			//not taking action.  Further, the car isn't being actually driven so there is a strong case to fiddle
 			//with the denominator because it doesn't really affect active handling.
 			//Don't let the denominator fall below a user-specified value.  This can be tuned upwards until the  
@@ -626,8 +626,8 @@ void computeTireForceMichiganModel
 	PxF32 nu = 1;
 	if (K <= 2.0f*PxPi)
 	{
-		const PxF32 latWperlLong = latStiff/longStiff;
-		nu = 0.5f*(1.0f + latWperlLong - (1.0f - latWperlLong)*PxCos(K*0.5f));
+		const PxF32 latOverlLong = latStiff/longStiff;
+		nu = 0.5f*(1.0f + latOverlLong - (1.0f - latOverlLong)*PxCos(K*0.5f));
 	}
 	const PxF32 FZero = tireFriction * tireLoad / (PxSqrt(longSlip*longSlip + nu * TEff*nu*TEff));
 	const PxF32 fz = longSlip * FBar*FZero;

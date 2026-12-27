@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -29,22 +29,22 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		virtual std::string GetName() wperride;
+		virtual std::string GetName() override;
 
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 		/**
 		* Defines how the component should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	protected:
-		virtual void ApplyGeometry(const Utils::MeshGeometry& p_geometry) wperride;
-		virtual bool HasCookedGeometry() const wperride;
+		virtual void ApplyGeometry(const Utils::MeshGeometry& p_geometry) override;
+		virtual bool HasCookedGeometry() const override;
 	};
 
 	template<>

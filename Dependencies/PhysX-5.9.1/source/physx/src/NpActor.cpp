@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -143,7 +143,7 @@ void NpActor::resolveReferences(PxDeserializationContext& context)
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void NpActor::remwpeConstraints(PxRigidActor& owner)
+void NpActor::removeConstraints(PxRigidActor& owner)
 {
 	if(mConnectorArray)
 	{
@@ -159,9 +159,9 @@ void NpActor::remwpeConstraints(PxRigidActor& owner)
 
 				NpScene* s = c->getNpScene();
 				if(s)
-					s->remwpeFromConstraintList(*c);
+					s->removeFromConstraintList(*c);
 
-				remwpeConnector(owner, currentIndex);
+				removeConnector(owner, currentIndex);
 			}
 			else
 				currentIndex++;
@@ -170,7 +170,7 @@ void NpActor::remwpeConstraints(PxRigidActor& owner)
 }
 
 #if PX_SUPPORT_GPU_PHYSX
-void NpActor::remwpeAttachments(PxActor& owner, bool remwpeConnectors)
+void NpActor::removeAttachments(PxActor& owner, bool removeConnectors)
 {
 	if (mConnectorArray)
 	{
@@ -185,10 +185,10 @@ void NpActor::remwpeAttachments(PxActor& owner, bool remwpeConnectors)
 
 				NpScene* s = c->getNpScene();
 				if (s)
-					s->remwpeFromAttachmentList(*c);
+					s->removeFromAttachmentList(*c);
 
-				if (remwpeConnectors)
-					remwpeConnector(owner, currentIndex);
+				if (removeConnectors)
+					removeConnector(owner, currentIndex);
 				else
 					currentIndex++;
 			}
@@ -219,7 +219,7 @@ void NpActor::addAttachments(PxActor& owner)
 	}
 }
 
-void NpActor::remwpeElementFilters(PxActor& owner, bool remwpeConnectors)
+void NpActor::removeElementFilters(PxActor& owner, bool removeConnectors)
 {
 	if (mConnectorArray)
 	{
@@ -234,10 +234,10 @@ void NpActor::remwpeElementFilters(PxActor& owner, bool remwpeConnectors)
 
 				NpScene* s = c->getNpScene();
 				if (s)
-					s->remwpeFromElementFilterList(*c);
+					s->removeFromElementFilterList(*c);
 
-				if (remwpeConnectors)
-					remwpeConnector(owner, currentIndex);
+				if (removeConnectors)
+					removeConnector(owner, currentIndex);
 				else
 					currentIndex++;
 			}
@@ -269,21 +269,21 @@ void NpActor::addElementFilters(PxActor& owner)
 }
 #endif
 
-void NpActor::remwpeFromAggregate(PxActor& owner)
+void NpActor::removeFromAggregate(PxActor& owner)
 {
-	if(mConnectorArray)  // Need to test again because the code abwpe might purge the connector array if no element remains
+	if(mConnectorArray)  // Need to test again because the code above might purge the connector array if no element remains
 	{
 		PX_ASSERT(mConnectorArray->size() == 1);  // At this point only the aggregate should remain
 		PX_ASSERT((*mConnectorArray)[0].mType == NpConnectorType::eAggregate);
 
 		NpAggregate* a = static_cast<NpAggregate*>((*mConnectorArray)[0].mObject);
-		bool status = a->remwpeActorAndReinsert(owner, false);
+		bool status = a->removeActorAndReinsert(owner, false);
 		PX_ASSERT(status);
 		PX_UNUSED(status);
-		PX_ASSERT(!mConnectorArray);  // Remwpe should happen in aggregate code
+		PX_ASSERT(!mConnectorArray);  // Remove should happen in aggregate code
 	}
 
-	PX_ASSERT(!mConnectorArray);  // All the connector objects should have been remwped at this point
+	PX_ASSERT(!mConnectorArray);  // All the connector objects should have been removed at this point
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -323,7 +323,7 @@ void NpActor::addConnector(NpConnectorType::Enum type, PxBase* object, const cha
 	mConnectorArray->pushBack(c);
 }
 
-void NpActor::remwpeConnector(PxActor& /*owner*/, PxU32 index)
+void NpActor::removeConnector(PxActor& /*owner*/, PxU32 index)
 {
 	PX_ASSERT(mConnectorArray);
 	PX_ASSERT(index < mConnectorArray->size());
@@ -340,7 +340,7 @@ void NpActor::remwpeConnector(PxActor& /*owner*/, PxU32 index)
 	}
 }
 
-void NpActor::remwpeConnector(PxActor& owner, NpConnectorType::Enum type, PxBase* object, const char* errorMsg)
+void NpActor::removeConnector(PxActor& owner, NpConnectorType::Enum type, PxBase* object, const char* errorMsg)
 {
 	PX_CHECK_MSG(mConnectorArray, errorMsg);
 	PX_UNUSED(errorMsg);
@@ -351,7 +351,7 @@ void NpActor::remwpeConnector(PxActor& owner, NpConnectorType::Enum type, PxBase
 
 		PX_CHECK_MSG(index != 0xffffffff, errorMsg);
 
-		remwpeConnector(owner, index);
+		removeConnector(owner, index);
 	}
 }
 
@@ -409,7 +409,7 @@ void NpActor::setAggregate(NpAggregate* np, PxActor& owner)
 		PX_ASSERT(mConnectorArray);
 		PX_ASSERT(index != 0xffffffff);
 		if (!np)
-			remwpeConnector(owner, index);
+			removeConnector(owner, index);
 		else
 			(*mConnectorArray)[index].mObject = np;
 	}
@@ -424,7 +424,7 @@ PxAggregate* NpActor::getAggregate()	const
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void NpActor::remwpeConstraintsFromScene()
+void NpActor::removeConstraintsFromScene()
 {
 	NpConnectorIterator iter = getConnectorIterator(NpConnectorType::eConstraint);
 	while (PxBase* ser = iter.getNext())
@@ -433,7 +433,7 @@ void NpActor::remwpeConstraintsFromScene()
 			
 		NpScene* s = c->getNpScene();
 		if(s)
-			s->remwpeFromConstraintList(*c);
+			s->removeFromConstraintList(*c);
 	}
 }
 
@@ -448,7 +448,7 @@ void NpActor::addConstraintsToSceneInternal()
 		NpConstraint* c = static_cast<NpConstraint*>(ser);
 		PX_ASSERT(c->getNpScene() == NULL);
 
-		c->markDirty();	// PT: "temp" fix for crash when remwping/re-adding jointed actor from/to a scene
+		c->markDirty();	// PT: "temp" fix for crash when removing/re-adding jointed actor from/to a scene
 
 		NpScene* s = c->getSceneFromActors();
 		if(s)

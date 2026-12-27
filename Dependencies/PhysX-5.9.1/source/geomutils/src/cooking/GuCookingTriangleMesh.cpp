@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -102,12 +102,12 @@ bool TriangleMeshBuilder::cleanMesh(bool validate, PxTriangleMeshCookingResult::
 		if(condition)
 			*condition = PxTriangleMeshCookingResult::eEMPTY_MESH;
 
-		return outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "TriangleMeshBuilder::cleanMesh: mesh cleaning remwped all triangles!");
+		return outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "TriangleMeshBuilder::cleanMesh: mesh cleaning removed all triangles!");
 	}
 
 	if(validate)
 	{
-		// if we do only validate, we check if cleaning did not remwpe any verts or triangles. 
+		// if we do only validate, we check if cleaning did not remove any verts or triangles. 
 		// such a mesh can be then directly used for cooking without clean flag
 		if((cleaner.mNbVerts != mMeshData.mNbVertices) || (cleaner.mNbTris != mMeshData.mNbTriangles))
 			return false;
@@ -621,7 +621,7 @@ void TriangleMeshBuilder::normalizeSDFCollisionMeshWinding(bool flipNormalsReque
 
 //
 // When suppressTriangleMeshRemapTable is true, the face remap table is not created.  This saves a significant amount of memory,
-// but the SDK will not be able to prwpide information about which mesh triangle is hit in collisions, sweeps or raycasts hits.
+// but the SDK will not be able to provide information about which mesh triangle is hit in collisions, sweeps or raycasts hits.
 //
 // The sequence is as follows:
 
@@ -1277,7 +1277,7 @@ struct RTreeCookerRemap : RTreeCooker::RemapCallback
 	{
 	}
 
-	virtual void remap(PxU32* val, PxU32 start, PxU32 leafCount) PX_WPERRIDE
+	virtual void remap(PxU32* val, PxU32 start, PxU32 leafCount) PX_OVERRIDE
 	{
 		PX_ASSERT(leafCount > 0);
 		PX_ASSERT(leafCount <= 16); // sanity check
@@ -1358,7 +1358,7 @@ bool immediateCooking::validateTriangleMesh(const PxCookingParams& params, const
 	PX_FPU_GUARD;
 
 	if(!desc.isValid())
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::validateTriangleMesh: user-prwpided triangle mesh descriptor is invalid!");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::validateTriangleMesh: user-provided triangle mesh descriptor is invalid!");
 
 	// PT: validation code doesn't look at midphase data, so ideally we wouldn't build the midphase structure at all here.
 	if(params.midphaseDesc.getType() == PxMeshMidPhase::eBVH33)
@@ -1391,7 +1391,7 @@ PxTriangleMesh* immediateCooking::createTriangleMesh(const PxCookingParams& para
 			if(!builder.loadFromDesc(desc_, condition_, false))
 				return NULL;
 
-			// check if the indices can be mwped from 32bits to 16bits
+			// check if the indices can be moved from 32bits to 16bits
 			if(!(cookingParams_.meshPreprocessParams & PxMeshPreprocessingFlag::eFORCE_32BIT_INDICES))
 				builder.checkMeshIndicesSize();
 

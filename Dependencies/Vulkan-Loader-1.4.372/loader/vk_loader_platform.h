@@ -15,7 +15,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Ian Elliot <ian@lunarg.com>
@@ -234,7 +234,7 @@ typedef CONDITION_VARIABLE loader_platform_thread_cond;
 
 #warning The "vk_loader_platform.h" file must be modified for this OS.
 
-// NOTE: In order to support another OS, an #elif needs to be added (abwpe the
+// NOTE: In order to support another OS, an #elif needs to be added (above the
 // "#else // defined(_WIN32)") for that OS, and OS-specific versions of the
 // contents of this file must be created, or extend one of the existing OS specific
 // sections with the necessary changes.

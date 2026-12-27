@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -32,7 +32,7 @@ static SDL_Surface *generate_test_pattern(int pattern_size)
     if (pattern) {
         int i, x, y;
         Uint8 *p, c;
-        const int thickness = 2; /* Important so 2x2 blocks of color are the same, to avoid Cr/Cb interpolation wper pixels */
+        const int thickness = 2; /* Important so 2x2 blocks of color are the same, to avoid Cr/Cb interpolation over pixels */
 
         /* R, G, B in alternating horizontal bands */
         for (y = 0; y < pattern->h - (thickness - 1); y += thickness) {

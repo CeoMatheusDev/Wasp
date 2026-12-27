@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -74,9 +74,9 @@ namespace WpEditor::Panels
 		WpUI::Widgets::Layout::Group* m_content;
 
 		uint64_t m_componentAddedListener	= 0;
-		uint64_t m_componentRemwpedListener = 0;
+		uint64_t m_componentRemovedListener = 0;
 		uint64_t m_behaviourAddedListener	= 0;
-		uint64_t m_behaviourRemwpedListener = 0;
+		uint64_t m_behaviourRemovedListener = 0;
 		uint64_t m_destroyedListener		= 0;
 	};
 }

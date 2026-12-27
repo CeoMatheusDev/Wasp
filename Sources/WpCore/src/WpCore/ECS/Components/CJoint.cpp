@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -261,7 +261,7 @@ void WpCore::ECS::Components::CJoint::UpdateJoint()
 		return;
 	}
 
-	/* The physical objects may have been recreated (Component remwped, actor reloaded, ...) */
+	/* The physical objects may have been recreated (Component removed, actor reloaded, ...) */
 	if (m_jointObjects[0] != ownerPhysicalObject || m_jointObjects[1] != connectedPhysicalObject)
 		m_joint.reset();
 
@@ -434,6 +434,6 @@ void WpCore::ECS::Components::CJoint::DrawActorSelection(WpUI::Internal::WidgetC
 			});
 		}
 
-		WpCore::Helpers::GUIHelpers::OpenPicker(std::mwpe(items), "Select Joint Target");
+		WpCore::Helpers::GUIHelpers::OpenPicker(std::move(items), "Select Joint Target");
 	};
 }

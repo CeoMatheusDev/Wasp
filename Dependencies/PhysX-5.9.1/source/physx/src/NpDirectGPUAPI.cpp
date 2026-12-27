@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,19 +19,19 @@ PX_IMPLEMENT_OUTPUT_ERROR
 NpDirectGPUAPI::NpDirectGPUAPI(NpScene& scene) :
 	mNpScene(scene)
 #if PX_SUPPORT_OMNI_PVD
-	,mWpdCallback(scene)
+	,mOvdCallback(scene)
 #endif
 {
 #if PX_SUPPORT_OMNI_PVD	
-	// if DirectGPU API is on for the scene set the WPDCallback for the data extraction
+	// if DirectGPU API is on for the scene set the OVDCallback for the data extraction
 	// This is basically a redundant test as supposedly the NpDirectGPUAPI is only set for Direct GPU API enabled scenes, this is just being ultra cautious
 	PxSceneFlags flags = mNpScene.getFlags();
 	if( (flags & PxSceneFlag::eENABLE_DIRECT_GPU_API) && (flags & PxSceneFlag::eENABLE_GPU_DYNAMICS) && (mNpScene.getBroadPhaseType() == PxBroadPhaseType::eGPU) )
 	{
 		PxsSimulationController* controller = mNpScene.getScScene().getSimulationController();
-		if (controller->getEnableWPDReadback())
+		if (controller->getEnableOVDReadback())
 		{
-			controller->setWPDCallbacks(mWpdCallback);
+			controller->setOVDCallbacks(mOvdCallback);
 		}
 	}
 #endif
@@ -159,15 +159,15 @@ bool NpDirectGPUAPI::getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndi
 		return outputError<PxErrorCode::eINVALID_OPERATION>(__LINE__, "PxDirectGPUAPI::getD6JointData(): data and gpuIndices have to be valid pointers.");
 
 	const PxReal elapsedTime = mNpScene.getElapsedTime();
-	const PxReal oneWperDt = elapsedTime != 0.0f ? 1.0f/elapsedTime : 0.0f;
+	const PxReal oneOverDt = elapsedTime != 0.0f ? 1.0f/elapsedTime : 0.0f;
 
-	return mNpScene.getScScene().getSimulationController()->getD6JointData(data, gpuIndices, dataType, nbElements, oneWperDt, startEvent, finishEvent);
+	return mNpScene.getScScene().getSimulationController()->getD6JointData(data, gpuIndices, dataType, nbElements, oneOverDt, startEvent, finishEvent);
 }
 
 #else // PX_SUPPORT_GPU_PHYSX
 
 /**
- * The following implementations are prwpided for CPU-only builds to ensure proper vtable generation.
+ * The following implementations are provided for CPU-only builds to ensure proper vtable generation.
  * These methods are never actually called in CPU-only mode because NpScene::getDirectGPUAPI()
  * returns a null pointer. However, GCC requires implementations for all virtual methods to
  * generate a complete vtable, which is why these empty implementations are necessary.
@@ -176,7 +176,7 @@ bool NpDirectGPUAPI::getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndi
 NpDirectGPUAPI::NpDirectGPUAPI(NpScene& scene) : 
 	mNpScene(scene)
 #if PX_SUPPORT_OMNI_PVD
-	,mWpdCallback(scene)
+	,mOvdCallback(scene)
 #endif
 {
 	// Empty implementation for CPU-only builds

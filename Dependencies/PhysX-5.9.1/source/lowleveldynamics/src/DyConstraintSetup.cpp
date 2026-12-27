@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -299,15 +299,15 @@ void diagonalize(Px1DConstraint** row,
 // hard equality constraints (no spring, targetVelocity=0, min/maxImpulse unlimited), changing
 // the constraint rows to make them orthogonal should not change the solution of the constraint
 // problem. As an example, one might consider a joint with two 1D constraints that lock linear
-// mwpement in the xy-plane (those are hard equality constraints). It's fine to choose different
-// constraint directions from the ones prwpided, assuming the new directions are still in the
+// movement in the xy-plane (those are hard equality constraints). It's fine to choose different
+// constraint directions from the ones provided, assuming the new directions are still in the
 // xy-plane and that the geometric errors get patched up accordingly.
 //
 // \param[in,out] row Pointers to the constraints to orthogonalize. The members
 //                    linear0/1, angular0/1, geometricError and velocityTarget will
 //                    get changed potentially
 // \param[in,out] angSqrtInvInertia0 body b0 angular velocity directions of the
-//                                   constraints prwpided in parameter row but
+//                                   constraints provided in parameter row but
 //                                   multiplied by the square root ot the inverse
 //                                   inertia tensor of body b0.
 //                                   I0^(-1/2) * angularDirection0, ...
@@ -448,7 +448,7 @@ void orthogonalize(Px1DConstraint** row,
 			const Vec3V s1 = V3MulAdd(Vec3V_From_Vec4V_WUndefined(angSqrtL1), ang1m[j], Vec3V_From_Vec4V_WUndefined(V4Mul(angSqrtL0, ang0m[j])));
 			const FloatV t = V3SumElems(V3Add(s0, s1));
 
-			l0AndG = V4NegScaleSub(lin0AndG[j], t, l0AndG);  // note: this can reduce the error term by the amount cwpered by the orthogonal base vectors
+			l0AndG = V4NegScaleSub(lin0AndG[j], t, l0AndG);  // note: this can reduce the error term by the amount covered by the orthogonal base vectors
 			a0AndT = V4NegScaleSub(ang0AndT[j], t, a0AndT);  // note: for equality and inequality constraints, target velocity is expected to be 0
 			l1 = V3NegScaleSub(lin1[j], t, l1);
 			a1 = V3NegScaleSub(ang1[j], t, a1);
@@ -472,7 +472,7 @@ void orthogonalize(Px1DConstraint** row,
 			ang1[i] = a1;
 
 			//
-			// compute the base vector used for orthogonalization (see comments further abwpe).
+			// compute the base vector used for orthogonalization (see comments further above).
 			//
 			
 			const Vec3V l0 = Vec3V_From_Vec4V(l0AndG);
@@ -498,11 +498,11 @@ void orthogonalize(Px1DConstraint** row,
 
 // PT: make sure that there's at least a PxU32 after angular0/angular1 in the Px1DConstraint structure (for safe SIMD reads)
 // Note that the code was V4LoadAding these before anyway so it must be safe already.
-// PT: remwped for now because some compilers didn't like it
+// PT: removed for now because some compilers didn't like it
 //PX_COMPILE_TIME_ASSERT((sizeof(Px1DConstraint) - PX_OFFSET_OF_RT(Px1DConstraint, angular0)) >= (sizeof(PxVec3) + sizeof(PxU32)));
 //PX_COMPILE_TIME_ASSERT((sizeof(Px1DConstraint) - PX_OFFSET_OF_RT(Px1DConstraint, angular1)) >= (sizeof(PxVec3) + sizeof(PxU32)));
 
-// PT: TODO: mwpe somewhere else
+// PT: TODO: move somewhere else
 PX_FORCE_INLINE Vec3V M33MulV4(const Mat33V& a, const Vec4V b)
 {
 	const FloatV x = V4GetX(b);
@@ -628,7 +628,7 @@ PxReal simDt, PxReal recipSimDt, PxReal biasCoefficient)
 	{
 		prepDesc.desc->constraint = NULL;
 		prepDesc.desc->writeBack = NULL;
-		prepDesc.desc->constraintLengthWper16 = 0;
+		prepDesc.desc->constraintLengthOver16 = 0;
 		return 0;
 	}
 
@@ -672,7 +672,7 @@ PxReal simDt, PxReal recipSimDt, PxReal biasCoefficient)
 
 	preprocessRows(sorted, prepDesc.rows, angSqrtInvInertia0, angSqrtInvInertia1, prepDesc.numRows, 
 		prepDesc.data0->sqrtInvInertia, prepDesc.data1->sqrtInvInertia, prepDesc.data0->invMass, prepDesc.data1->invMass, 
-		prepDesc.invMassScales, isExtended || prepDesc.disablePreprocessing, prepDesc.imprwpedSlerp);
+		prepDesc.invMassScales, isExtended || prepDesc.disablePreprocessing, prepDesc.improvedSlerp);
 
 	const PxReal erp = biasCoefficient;
 

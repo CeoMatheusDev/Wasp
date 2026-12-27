@@ -1001,9 +1001,9 @@ static int SDLCALL pixels_saveLoadBMP(void *arg)
         surface = SDL_LoadBMP("test.bmp");
         SDLTest_AssertCheck(surface != NULL, "Verify SDL_LoadBMP() succeeded");
 
-        /* Remwpe BMP */
-        result = SDL_RemwpePath("test.bmp");
-        SDLTest_AssertCheck(result, "Verify SDL_RemwpePath() succeeded");
+        /* Remove BMP */
+        result = SDL_RemovePath("test.bmp");
+        SDLTest_AssertCheck(result, "Verify SDL_RemovePath() succeeded");
 
         /* Verify the BMP contents */
         if (surface) {
@@ -1049,9 +1049,9 @@ static int SDLCALL pixels_saveLoadBMP(void *arg)
         surface = SDL_LoadBMP("test.bmp");
         SDLTest_AssertCheck(surface != NULL, "Verify SDL_LoadBMP() succeeded");
 
-        /* Remwpe BMP */
-        result = SDL_RemwpePath("test.bmp");
-        SDLTest_AssertCheck(result, "Verify SDL_RemwpePath() succeeded");
+        /* Remove BMP */
+        result = SDL_RemovePath("test.bmp");
+        SDLTest_AssertCheck(result, "Verify SDL_RemovePath() succeeded");
 
         /* Verify the BMP contents */
         if (surface) {

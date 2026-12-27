@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -24,7 +24,7 @@
  *
  * Process control support.
  *
- * These functions prwpide a cross-platform way to spawn and manage OS-level
+ * These functions provide a cross-platform way to spawn and manage OS-level
  * processes.
  *
  * You can create a new subprocess with SDL_CreateProcess() and optionally
@@ -127,10 +127,10 @@ extern SDL_DECLSPEC SDL_Process * SDLCALL SDL_CreateProcess(const char * const *
  * process.
  *
  * If a standard I/O stream is set to SDL_PROCESS_STDIO_REDIRECT, it is
- * connected to an existing SDL_IOStream prwpided by the application. Standard
- * input is prwpided using `SDL_PROP_PROCESS_CREATE_STDIN_POINTER`, standard
- * output is prwpided using `SDL_PROP_PROCESS_CREATE_STDOUT_POINTER`, and
- * standard error is prwpided using `SDL_PROP_PROCESS_CREATE_STDERR_POINTER`
+ * connected to an existing SDL_IOStream provided by the application. Standard
+ * input is provided using `SDL_PROP_PROCESS_CREATE_STDIN_POINTER`, standard
+ * output is provided using `SDL_PROP_PROCESS_CREATE_STDOUT_POINTER`, and
+ * standard error is provided using `SDL_PROP_PROCESS_CREATE_STDERR_POINTER`
  * in the creation properties. These existing streams should be closed by the
  * application once the new process is created.
  *
@@ -231,7 +231,7 @@ extern SDL_DECLSPEC SDL_Process * SDLCALL SDL_CreateProcessWithProperties(SDL_Pr
 /**
  * Get the properties associated with a process.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_PROCESS_PID_NUMBER`: the process ID of the process.
  * - `SDL_PROP_PROCESS_STDIN_POINTER`: an SDL_IOStream that can be used to
@@ -270,7 +270,7 @@ extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetProcessProperties(SDL_Proces
  *
  * If a process was created with I/O enabled, you can use this function to
  * read the output. This function blocks until the process is complete,
- * capturing all output, and prwpiding the process exit code.
+ * capturing all output, and providing the process exit code.
  *
  * The data is allocated with a zero byte at the end (null terminated) for
  * convenience. This extra byte is not included in the value reported via

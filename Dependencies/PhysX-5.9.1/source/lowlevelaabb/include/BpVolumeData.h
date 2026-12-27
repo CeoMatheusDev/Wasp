@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -86,7 +86,7 @@ namespace physx
 
 		private:
 							void*				mUserData;	// PT: in PhysX this is an Sc::ElementSim ptr
-			// PT: TODO: consider mwping this to a separate array, which wouldn't be allocated at all for people not using aggregates.
+			// PT: TODO: consider moving this to a separate array, which wouldn't be allocated at all for people not using aggregates.
 			// PT: current encoding:
 			// aggregate == PX_INVALID_U32 => single actor
 			// aggregate != PX_INVALID_U32 => aggregate index<<1|LSB. LSB==1 for aggregates, LSB==0 for aggregated actors.

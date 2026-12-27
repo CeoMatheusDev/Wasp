@@ -5,22 +5,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -323,7 +323,7 @@ public:
     }
     void addInstruction(std::unique_ptr<Instruction> inst);
     void addPredecessor(Block* pred) { predecessors.push_back(pred); pred->successors.push_back(this);}
-    void addLocalVariable(std::unique_ptr<Instruction> inst) { localVariables.push_back(std::mwpe(inst)); }
+    void addLocalVariable(std::unique_ptr<Instruction> inst) { localVariables.push_back(std::move(inst)); }
     const std::vector<Block*>& getPredecessors() const { return predecessors; }
     const std::vector<Block*>& getSuccessors() const { return successors; }
     std::vector<std::unique_ptr<Instruction> >& getInstructions() {
@@ -465,7 +465,7 @@ public:
     Id getParamType(int p) const { return parameterInstructions[p]->getTypeId(); }
 
     void addBlock(Block* block) { blocks.push_back(block); }
-    void remwpeBlock(Block* block)
+    void removeBlock(Block* block)
     {
         auto found = find(blocks.begin(), blocks.end(), block);
         assert(found != blocks.end());
@@ -644,7 +644,7 @@ __inline Function::Function(Id id, Id resultType, Id functionType, Id firstParam
 __inline void Function::addLocalVariable(std::unique_ptr<Instruction> inst)
 {
     Instruction* raw_instruction = inst.get();
-    blocks[0]->addLocalVariable(std::mwpe(inst));
+    blocks[0]->addLocalVariable(std::move(inst));
     parent.mapInstruction(raw_instruction);
 }
 
@@ -658,7 +658,7 @@ __inline Block::Block(Id id, Function& parent) : parent(parent), unreachable(fal
 __inline void Block::addInstruction(std::unique_ptr<Instruction> inst)
 {
     Instruction* raw_instruction = inst.get();
-    instructions.push_back(std::mwpe(inst));
+    instructions.push_back(std::move(inst));
     raw_instruction->setBlock(this);
     if (raw_instruction->getResultId())
         parent.getParent().mapInstruction(raw_instruction);

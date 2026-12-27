@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -49,10 +49,10 @@ namespace
 	const WpMaths::FVector3 kColliderColor = { 0.0f, 1.0f, 0.0f };
 	const WpMaths::FVector3 kFrustumColor = { 1.0f, 1.0f, 1.0f };
 
-	const WpMaths::FVector4 kHwperedOutlineColor{ 1.0f, 1.0f, 0.0f, 1.0f };
+	const WpMaths::FVector4 kHoveredOutlineColor{ 1.0f, 1.0f, 0.0f, 1.0f };
 	const WpMaths::FVector4 kSelectedOutlineColor{ 1.0f, 0.7f, 0.0f, 1.0f };
 
-	constexpr float kHwperedOutlineWidth = 2.5f;
+	constexpr float kHoveredOutlineWidth = 2.5f;
 	constexpr float kSelectedOutlineWidth = 5.0f;
 
 	WpMaths::FMatrix4 CalculateUnscaledModelMatrix(WpCore::ECS::Actor& p_actor)
@@ -130,7 +130,7 @@ public:
 	}
 
 protected:
-	virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+	virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 	{
 		ZoneScoped;
 		TracyGpuZone("DebugCamerasRenderPass");
@@ -143,7 +143,7 @@ protected:
 			WpTools::Utils::OptRef<LightingRenderFeature>{std::nullopt}
 		};
 
-		// Wperride the light buffer with fake lights
+		// Override the light buffer with fake lights
 		m_fakeLightsBuffer->Bind(
 			WpRendering::Types::EBufferType::SHADER_STORAGE,
 			lightingRenderFeature ?
@@ -195,7 +195,7 @@ public:
 	}
 
 protected:
-	virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+	virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 	{
 		ZoneScoped;
 		TracyGpuZone("DebugReflectionProbesRenderPass");
@@ -208,7 +208,7 @@ protected:
 			WpTools::Utils::OptRef<LightingRenderFeature>{std::nullopt}
 		};
 
-		// Wperride the light buffer with fake lights
+		// Override the light buffer with fake lights
 		m_fakeLightsBuffer->Bind(
 			WpRendering::Types::EBufferType::SHADER_STORAGE,
 			lightingRenderFeature ?
@@ -269,7 +269,7 @@ public:
 	}
 
 protected:
-	virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+	virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 	{
 		ZoneScoped;
 		TracyGpuZone("DebugLightsRenderPass");
@@ -320,7 +320,7 @@ public:
 protected:
 	WpRendering::Features::DebugShapeRenderFeature& m_debugShapeFeature;
 
-	virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+	virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 	{
 		ZoneScoped;
 		TracyGpuZone("DebugActorRenderPass");
@@ -333,13 +333,13 @@ protected:
 		if (debugSceneDescriptor.selectedActor)
 		{
 			auto& selectedActor = debugSceneDescriptor.selectedActor.value();
-			const bool isActorHwpered = debugSceneDescriptor.highlightedActor && debugSceneDescriptor.highlightedActor->GetID() == selectedActor.GetID();
+			const bool isActorHovered = debugSceneDescriptor.highlightedActor && debugSceneDescriptor.highlightedActor->GetID() == selectedActor.GetID();
 
 			DrawActorDebugElements(selectedActor);
 			m_renderer.GetFeature<WpEditor::Rendering::OutlineRenderFeature>().DrawOutline(
 				selectedActor,
-				isActorHwpered ?
-				kHwperedOutlineColor :
+				isActorHovered ?
+				kHoveredOutlineColor :
 				kSelectedOutlineColor,
 				kSelectedOutlineWidth
 			);
@@ -360,7 +360,7 @@ protected:
 			// Render the outline only if the actor is not already selected (as its outline render should have been handled already).
 			if (!debugSceneDescriptor.selectedActor || highlightedActor.GetID() != debugSceneDescriptor.selectedActor->GetID())
 			{
-				m_renderer.GetFeature<WpEditor::Rendering::OutlineRenderFeature>().DrawOutline(highlightedActor, kHwperedOutlineColor, kHwperedOutlineWidth);
+				m_renderer.GetFeature<WpEditor::Rendering::OutlineRenderFeature>().DrawOutline(highlightedActor, kHoveredOutlineColor, kHoveredOutlineWidth);
 			}
 		}
 	}
@@ -580,8 +580,8 @@ protected:
 		);
 	}
 
-	/* Abwpe this amount of triangles, drawing every edge of the collider costs too much
-	 * for a debug wperlay, so the wireframe is skipped */
+	/* Above this amount of triangles, drawing every edge of the collider costs too much
+	 * for a debug overlay, so the wireframe is skipped */
 	static constexpr std::uint32_t kMaxWireframeTriangles = 5000;
 
 	void DrawMeshColliderWireframe(WpCore::ECS::Components::CPhysicalMeshCollider& p_collider, WpCore::ECS::Actor& p_actor)

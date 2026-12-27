@@ -1,5 +1,5 @@
-﻿// Prwpides a C++11 implementation of a multi-producer, multi-consumer lock-free queue.
-// An wperview, including benchmark results, is prwpided here:
+﻿// Provides a C++11 implementation of a multi-producer, multi-consumer lock-free queue.
+// An overview, including benchmark results, is provided here:
 //     http://moodycamel.com/blog/2014/a-fast-general-purpose-lock-free-queue-for-c++
 // The full design is also described in excruciating detail at:
 //    http://moodycamel.com/blog/2014/detailed-design-of-a-lock-free-queue
@@ -9,15 +9,15 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without modification,
-// are permitted prwpided that the following conditions are met:
+// are permitted provided that the following conditions are met:
 //
-// - Redistributions of source code must retain the abwpe copyright notice, this list of
+// - Redistributions of source code must retain the above copyright notice, this list of
 // conditions and the following disclaimer.
-// - Redistributions in binary form must reproduce the abwpe copyright notice, this list of
+// - Redistributions in binary form must reproduce the above copyright notice, this list of
 // conditions and the following disclaimer in the documentation and/or other materials
-// prwpided with the distribution.
+// provided with the distribution.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
 // EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
 // MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
 // THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
@@ -126,8 +126,8 @@ struct ConcurrentQueueDefaultTraits
 
 	// The type used for the enqueue and dequeue indices. Must be at least as
 	// large as size_t. Should be significantly larger than the number of elements
-	// you expect to hold at once, especially if you have a high turnwper rate;
-	// for example, on 32-bit x86, if you expect to have wper a hundred million
+	// you expect to hold at once, especially if you have a high turnover rate;
+	// for example, on 32-bit x86, if you expect to have over a hundred million
 	// elements or pump several million elements through your queue in a very
 	// short space of time, using a 32-bit type *may* trigger a race condition.
 	// A 64-bit int type is recommended in that case, and in practice will
@@ -140,7 +140,7 @@ struct ConcurrentQueueDefaultTraits
 	// blocks; this is the smallest controllable unit. If you expect few elements
 	// but many producers, a smaller block size should be favoured. For few producers
 	// and/or many elements, a larger block size is preferred. A sane default
-	// is prwpided. Must be a power of 2.
+	// is provided. Must be a power of 2.
 	static const size_t BLOCK_SIZE = 64*1024;
 
 	// For explicit producers (i.e. when using a producer token), the block is
@@ -155,7 +155,7 @@ struct ConcurrentQueueDefaultTraits
 	static const size_t EXPLICIT_INITIAL_INDEX_SIZE = 32;
 
 	// Controls the number of items that an explicit consumer (i.e. one with a token)
-	// must consume before it causes all consumers to rotate and mwpe on to the next
+	// must consume before it causes all consumers to rotate and move on to the next
 	// internal queue.
 	static const std::uint32_t EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE = 256;
 
@@ -246,19 +246,19 @@ namespace details
 	template<typename T>
 	static inline void swap_relaxed(std::atomic<T>& left, std::atomic<T>& right)
 	{
-		T temp = std::mwpe(left.load(std::memory_order_relaxed));
-		left.store(std::mwpe(right.load(std::memory_order_relaxed)), std::memory_order_relaxed);
-		right.store(std::mwpe(temp), std::memory_order_relaxed);
+		T temp = std::move(left.load(std::memory_order_relaxed));
+		left.store(std::move(right.load(std::memory_order_relaxed)), std::memory_order_relaxed);
+		right.store(std::move(temp), std::memory_order_relaxed);
 	}
 
 	template<typename T>
-	static inline T const& nomwpe(T const& x)
+	static inline T const& nomove(T const& x)
 	{
 		return x;
 	}
 
 	template<bool Enable>
-	struct nomwpe_if
+	struct nomove_if
 	{
 		template<typename T>
 		static inline T const& eval(T const& x)
@@ -268,7 +268,7 @@ namespace details
 	};
 
 	template<>
-	struct nomwpe_if<false>
+	struct nomove_if<false>
 	{
 		template<typename U>
 		static inline auto eval(U&& x)
@@ -335,7 +335,7 @@ struct ProducerToken
 
 	// A token is always valid unless:
 	//     1) Memory allocation failed during construction
-	//     2) It was mwped via the mwpe constructor
+	//     2) It was moved via the move constructor
 	//        (Note: assignment does a swap, leaving both potentially valid)
 	//     3) The associated queue was destroyed
 	// Note that if valid() returns true, that only indicates
@@ -422,7 +422,7 @@ public:
 	static const std::uint32_t EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE = static_cast<std::uint32_t>(Traits::EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE);
 #ifdef _MSC_VER
 #pragma warning(push)
-#pragma warning(disable: 4307)		// + integral constant wperflow (that's what the ternary expression is for!)
+#pragma warning(disable: 4307)		// + integral constant overflow (that's what the ternary expression is for!)
 #pragma warning(disable: 4309)		// static_cast: Truncation of constant value
 #endif
 	static const size_t MAX_SUBQUEUE_SIZE = (details::const_numeric_max<size_t>::value - static_cast<size_t>(Traits::MAX_SUBQUEUE_SIZE) < BLOCK_SIZE) ? details::const_numeric_max<size_t>::value : ((static_cast<size_t>(Traits::MAX_SUBQUEUE_SIZE) + (BLOCK_SIZE - 1)) / BLOCK_SIZE * BLOCK_SIZE);
@@ -718,7 +718,7 @@ private:
 		{
 			// Since the refcount is zero, and nobody can increase it once it's zero (except us, and we run
 			// only one copy of this method per node at a time, i.e. the single thread case), then we know
-			// we can safely change the next pointer of the node; however, once the refcount is back abwpe
+			// we can safely change the next pointer of the node; however, once the refcount is back above
 			// zero, then other threads could increase it (happens under heavy contention, when the refcount
 			// goes to zero in between a load and a refcount increment of a node in try_get, then back up to
 			// something non-zero, then the refcount increment is done by the other thread) -- so, if the CAS
@@ -891,7 +891,7 @@ private:
 			tailIndex(0),
 			headIndex(0),
 			dequeueOptimisticCount(0),
-			dequeueWpercommit(0),
+			dequeueOvercommit(0),
 			tailBlock(nullptr),
 			parent(parent_)
 		{
@@ -920,7 +920,7 @@ private:
 		std::atomic<index_t> headIndex;		// Where to dequeue from next
 
 		std::atomic<index_t> dequeueOptimisticCount;
-		std::atomic<index_t> dequeueWpercommit;
+		std::atomic<index_t> dequeueOvercommit;
 
 		Block* tailBlock;
 
@@ -1025,8 +1025,8 @@ private:
                 this->tailBlock = this->tailBlock->next;
                 this->tailBlock->ConcurrentQueue::Block::reset_empty();
 
-                // We'll put the block on the block index (guaranteed to be room since we're conceptually remwping the
-                // last block from it first -- except instead of remwping then adding, we can just wperwrite).
+                // We'll put the block on the block index (guaranteed to be room since we're conceptually removing the
+                // last block from it first -- except instead of removing then adding, we can just overwrite).
                 // Note that there must be a valid block index here, since even if allocation failed in the ctor,
                 // it would have been re-attempted when adding the first block to the queue; since there is such
                 // a block, a block index must have been successfully allocated.
@@ -1080,21 +1080,21 @@ private:
 		size_t dequeue_bulk(NotifyThread notifyThread, ProcessData processData)
 		{
 			auto tail = this->tailIndex.load(std::memory_order_relaxed);
-			auto wpercommit = this->dequeueWpercommit.load(std::memory_order_relaxed);
-			auto desiredCount = static_cast<size_t>(tail - (this->dequeueOptimisticCount.load(std::memory_order_relaxed) - wpercommit));
+			auto overcommit = this->dequeueOvercommit.load(std::memory_order_relaxed);
+			auto desiredCount = static_cast<size_t>(tail - (this->dequeueOptimisticCount.load(std::memory_order_relaxed) - overcommit));
 			if (details::circular_less_than<size_t>(0, desiredCount)) {
 				desiredCount = desiredCount < 8192 ? desiredCount : 8192;
 				std::atomic_thread_fence(std::memory_order_acquire);
 
 				auto myDequeueCount = this->dequeueOptimisticCount.fetch_add(desiredCount, std::memory_order_relaxed);
-				assert(wpercommit <= myDequeueCount);
+				assert(overcommit <= myDequeueCount);
 
 				tail = this->tailIndex.load(std::memory_order_acquire);
-				auto actualCount = static_cast<size_t>(tail - (myDequeueCount - wpercommit));
+				auto actualCount = static_cast<size_t>(tail - (myDequeueCount - overcommit));
 				if (details::circular_less_than<size_t>(0, actualCount)) {
 					actualCount = desiredCount < actualCount ? desiredCount : actualCount;
 					if (actualCount < desiredCount) {
-						this->dequeueWpercommit.fetch_add(desiredCount - actualCount, std::memory_order_release);
+						this->dequeueOvercommit.fetch_add(desiredCount - actualCount, std::memory_order_release);
 					}
 
 					// Get the first index. Note that since there's guaranteed to be at least actualCount elements, this
@@ -1132,7 +1132,7 @@ private:
 				}
 				else {
 					// Wasn't anything to dequeue after all; make the effective dequeue count eventually consistent
-					this->dequeueWpercommit.fetch_add(desiredCount, std::memory_order_release);
+					this->dequeueOvercommit.fetch_add(desiredCount, std::memory_order_release);
 				}
 			}
 
@@ -1331,7 +1331,7 @@ private:
 
 	void reown_producers()
 	{
-		// After another instance is mwped-into/swapped-with this one, all the
+		// After another instance is moved-into/swapped-with this one, all the
 		// producers we stole still think their parents are the other queue.
 		// So fix them up!
 		for (auto ptr = producerListTail.load(std::memory_order_relaxed); ptr != nullptr; ptr = ptr->next_prod()) {

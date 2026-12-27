@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 --                      ZLib for Ada thick binding.                         --
 --                                                                          --
---              Copyright (C) 2002-2004 Dmitriy Anisimkwp                   --
+--              Copyright (C) 2002-2004 Dmitriy Anisimkov                   --
 --                                                                          --
 --  This library is free software; you can redistribute it and/or modify    --
 --  it under the terms of the GNU General Public License as published by    --
@@ -20,9 +20,9 @@
 --  As a special exception, if other files instantiate generics from this   --
 --  unit, or you link this unit with other files to produce an executable,  --
 --  this  unit  does not  by itself cause  the resulting executable to be   --
---  cwpered by the GNU General Public License. This exception does not      --
+--  covered by the GNU General Public License. This exception does not      --
 --  however invalidate any other reasons why the executable file  might be  --
---  cwpered by the  GNU Public License.                                     --
+--  covered by the  GNU Public License.                                     --
 ------------------------------------------------------------------------------
 
 --  $Id: zlib.ads,v 1.26 2004/09/06 06:53:19 vagul Exp $
@@ -83,13 +83,13 @@ package ZLib is
    --  Regular way for compression, no flush
 
    Partial_Flush : constant Flush_Mode;
-   --  Will be remwped, use Z_SYNC_FLUSH instead
+   --  Will be removed, use Z_SYNC_FLUSH instead
 
    Sync_Flush    : constant Flush_Mode;
    --  All pending output is flushed to the output buffer and the output
    --  is aligned on a byte boundary, so that the decompressor can get all
    --  input data available so far. (In particular avail_in is zero after the
-   --  call if enough output space has been prwpided  before the call.)
+   --  call if enough output space has been provided  before the call.)
    --  Flushing may degrade compression for some compression algorithms and so
    --  it should be used only when necessary.
 
@@ -141,7 +141,7 @@ package ZLib is
       Header       : in     Header_Type        := Default);
    --  Compressor initialization.
    --  When Header parameter is Auto or Default, then default zlib header
-   --  would be prwpided for compressed data.
+   --  would be provided for compressed data.
    --  When Header is GZip, then gzip header would be set instead of
    --  default header.
    --  When Header is None, no header would be set for compressed data.
@@ -184,7 +184,7 @@ package ZLib is
       In_Buffer_Size  : in     Integer := Default_Buffer_Size;
       Out_Buffer_Size : in     Integer := Default_Buffer_Size);
    --  Compress/decompress data fetch from Data_In routine and pass the result
-   --  to the Data_Out routine. User should prwpide Data_In and Data_Out
+   --  to the Data_Out routine. User should provide Data_In and Data_Out
    --  for compression/decompression data flow.
    --  Compression or decompression depend on Filter initialization.
 
@@ -241,7 +241,7 @@ package ZLib is
    generic
       with procedure Write
         (Item : in Ada.Streams.Stream_Element_Array);
-      --  User should prwpide this routine for accept
+      --  User should provide this routine for accept
       --  compressed/decompressed data.
 
       Buffer_Size : in Ada.Streams.Stream_Element_Offset
@@ -259,7 +259,7 @@ package ZLib is
       with procedure Read
         (Item : out Ada.Streams.Stream_Element_Array;
          Last : out Ada.Streams.Stream_Element_Offset);
-      --  User should prwpide data for compression/decompression
+      --  User should provide data for compression/decompression
       --  thru this routine.
 
       Buffer : in out Ada.Streams.Stream_Element_Array;
@@ -280,7 +280,7 @@ package ZLib is
       Last   :    out Ada.Streams.Stream_Element_Offset;
       Flush  : in     Flush_Mode := No_Flush);
    --  Compress/Decompress data from generic parameter procedure Read to the
-   --  Item. User should prwpide Buffer and initialized Rest_First, Rest_Last
+   --  Item. User should provide Buffer and initialized Rest_First, Rest_Last
    --  indicators. If Allow_Read_Some is True, Read routines could return
    --  Last < Item'Last only at end of stream.
 

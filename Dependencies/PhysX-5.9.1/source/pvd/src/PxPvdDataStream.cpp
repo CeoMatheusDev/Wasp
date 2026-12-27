@@ -15,14 +15,14 @@ namespace
 
 struct ScopedMetaData
 {
-	PvdOMMetaDataPrwpider& mPrwpider;
+	PvdOMMetaDataProvider& mProvider;
 	PvdObjectModelMetaData& mMeta;
-	ScopedMetaData(PvdOMMetaDataPrwpider& prwpider) : mPrwpider(prwpider), mMeta(prwpider.lock())
+	ScopedMetaData(PvdOMMetaDataProvider& provider) : mProvider(provider), mMeta(provider.lock())
 	{
 	}
 	~ScopedMetaData()
 	{
-		mPrwpider.unlock();
+		mProvider.unlock();
 	}
 	PvdObjectModelMetaData* operator->()
 	{
@@ -36,15 +36,15 @@ struct ScopedMetaData
 struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 {
 	PvdDataStream* mStream;
-	PvdOMMetaDataPrwpider& mPrwpider;
+	PvdOMMetaDataProvider& mProvider;
     PxArray<char> mNameBuffer;
     PxArray<uint32_t> mNameStack;
     PxArray<NamedValue> mNamedValues;
     PxArray<PropertyMessageArg> mPropertyMessageArgs;
 
-	PropertyDefinitionHelper(PvdOMMetaDataPrwpider& prwpider)
+	PropertyDefinitionHelper(PvdOMMetaDataProvider& provider)
 	: mStream(NULL)
-	, mPrwpider(prwpider)
+	, mProvider(provider)
 	, mNameBuffer("PropertyDefinitionHelper::mNameBuffer")
 	, mNameStack("PropertyDefinitionHelper::mNameStack")
 	, mNamedValues("PropertyDefinitionHelper::mNamedValues")
@@ -74,7 +74,7 @@ struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 		PxMemCopy(endPtr, str, static_cast<uint32_t>(strLen));
 	}
 
-	virtual void pushName(const char* nm, const char* appender = ".") PX_WPERRIDE
+	virtual void pushName(const char* nm, const char* appender = ".") PX_OVERRIDE
 	{
 		size_t nameBufLen = mNameBuffer.size();
 		mNameStack.pushBack(static_cast<uint32_t>(nameBufLen));
@@ -84,7 +84,7 @@ struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 		mNameBuffer.back() = 0;
 	}
 
-	virtual void pushBracketedName(const char* inName, const char* leftBracket = "[", const char* rightBracket = "]") PX_WPERRIDE
+	virtual void pushBracketedName(const char* inName, const char* leftBracket = "[", const char* rightBracket = "]") PX_OVERRIDE
 	{
 		size_t nameBufLen = mNameBuffer.size();
 		mNameStack.pushBack(static_cast<uint32_t>(nameBufLen));
@@ -94,7 +94,7 @@ struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 		mNameBuffer.back() = 0;
 	}
 
-	virtual void popName() PX_WPERRIDE
+	virtual void popName() PX_OVERRIDE
 	{
 		if(mNameStack.empty())
 			return;
@@ -104,49 +104,49 @@ struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 			mNameBuffer.back() = 0;
 	}
 
-	virtual const char* getTopName() PX_WPERRIDE
+	virtual const char* getTopName() PX_OVERRIDE
 	{
 		if(mNameBuffer.size())
 			return mNameBuffer.begin();
 		return "";
 	}
-	virtual void clearNameStack() PX_WPERRIDE
+	virtual void clearNameStack() PX_OVERRIDE
 	{
 		mNameBuffer.clear();
 		mNameStack.clear();
 	}
 
-	virtual void addNamedValue(const char* name, uint32_t value) PX_WPERRIDE
+	virtual void addNamedValue(const char* name, uint32_t value) PX_OVERRIDE
 	{
 		mNamedValues.pushBack(NamedValue(name, value));
 	}
-	virtual void clearNamedValues() PX_WPERRIDE
+	virtual void clearNamedValues() PX_OVERRIDE
 	{
 		mNamedValues.clear();
 	}
 
-	virtual DataRef<NamedValue> getNamedValues() PX_WPERRIDE
+	virtual DataRef<NamedValue> getNamedValues() PX_OVERRIDE
 	{
 		return DataRef<NamedValue>(mNamedValues.begin(), mNamedValues.size());
 	}
 
 	virtual void createProperty(const NamespacedName& clsName, const char* inSemantic, const NamespacedName& dtypeName,
-	                            PropertyType::Enum propType) PX_WPERRIDE
+	                            PropertyType::Enum propType) PX_OVERRIDE
 	{
 		mStream->createProperty(clsName, getTopName(), inSemantic, dtypeName, propType, getNamedValues());
 		clearNamedValues();
 	}
 	const char* registerStr(const char* str)
 	{
-		ScopedMetaData scopedPrwpider(mPrwpider);
-		return scopedPrwpider->getStringTable().registerStr(str);
+		ScopedMetaData scopedProvider(mProvider);
+		return scopedProvider->getStringTable().registerStr(str);
 	}
-	virtual void addPropertyMessageArg(const NamespacedName& inDatatype, uint32_t inOffset, uint32_t inSize) PX_WPERRIDE
+	virtual void addPropertyMessageArg(const NamespacedName& inDatatype, uint32_t inOffset, uint32_t inSize) PX_OVERRIDE
 	{
 		mPropertyMessageArgs.pushBack(PropertyMessageArg(registerStr(getTopName()), inDatatype, inOffset, inSize));
 	}
 	virtual void addPropertyMessage(const NamespacedName& clsName, const NamespacedName& msgName,
-	                                uint32_t inStructSizeInBytes) PX_WPERRIDE
+	                                uint32_t inStructSizeInBytes) PX_OVERRIDE
 	{
 		if(mPropertyMessageArgs.empty())
 		{
@@ -157,7 +157,7 @@ struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 		    clsName, msgName, DataRef<PropertyMessageArg>(mPropertyMessageArgs.begin(), mPropertyMessageArgs.size()),
 		    inStructSizeInBytes);
 	}
-	virtual void clearPropertyMessageArgs() PX_WPERRIDE
+	virtual void clearPropertyMessageArgs() PX_OVERRIDE
 	{
 		mPropertyMessageArgs.clear();
 	}
@@ -227,7 +227,7 @@ class PvdMemPool
 struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 {
     PxHashMap<String, uint32_t> mStringHashMap;
-	PvdOMMetaDataPrwpider& mMetaDataPrwpider;
+	PvdOMMetaDataProvider& mMetaDataProvider;
     PxArray<uint8_t> mTempBuffer;
 	PropertyDefinitionHelper mPropertyDefinitionHelper;
 	DataStreamState::Enum mStreamState;
@@ -246,11 +246,11 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	PvdMemPool mPvdCommandPool;
 	PxPvdTransport& mTransport;
 
-	PvdOutStream(PxPvdTransport& transport, PvdOMMetaDataPrwpider& prwpider, uint64_t streamId)
+	PvdOutStream(PxPvdTransport& transport, PvdOMMetaDataProvider& provider, uint64_t streamId)
 	: mStringHashMap("PvdOutStream::mStringHashMap")
-	, mMetaDataPrwpider(prwpider)
+	, mMetaDataProvider(provider)
 	, mTempBuffer("PvdOutStream::mTempBuffer")
-	, mPropertyDefinitionHelper(mMetaDataPrwpider)
+	, mPropertyDefinitionHelper(mMetaDataProvider)
 	, mStreamState(DataStreamState::Open)
 	, mSPVBuffer("PvdCommStreamBufferedEventSink::mSPVBuffer")
 	, mEventCount(0)
@@ -267,7 +267,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	{
 	}
 
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		PVD_DELETE(this);
 	}
@@ -279,7 +279,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
         const PxHashMap<String, uint32_t>::Entry* entry(mStringHashMap.find(nm));
 		if(entry)
 			return entry->second;
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		StringHandle hdl = meta->getStringTable().strToHandle(nm);
 		nm = meta->getStringTable().handleToStr(hdl);
 		handlePvdEvent(StringHandleEvent(nm, hdl));
@@ -292,22 +292,22 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		return StreamNamespacedName(toStream(nm.mNamespace), toStream(nm.mName));
 	}
 
-	virtual	bool isClassExist(const NamespacedName& nm)	PX_WPERRIDE
+	virtual	bool isClassExist(const NamespacedName& nm)	PX_OVERRIDE
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		return meta->findClass(nm).hasValue();
 	}
 
 	bool createMetaClass(const NamespacedName& nm)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		meta->getOrCreateClass(nm);
 		return true;
 	}
 
 	bool deriveMetaClass(const NamespacedName& parent, const NamespacedName& child)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		return meta->deriveClass(parent, child);
 	}
 
@@ -319,7 +319,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 
 	bool propertyExists(const NamespacedName& nm, String pname)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		return meta->findProperty(nm, pname).hasValue();
 	}
 
@@ -333,7 +333,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	}
 
 	// PvdMetaDataStream
-	virtual PvdError createClass(const NamespacedName& nm) PX_WPERRIDE
+	virtual PvdError createClass(const NamespacedName& nm) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 #if PX_DEBUG
@@ -343,7 +343,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		return boolToError(handlePvdEvent(CreateClass(toStream(nm))));
 	}
 
-	virtual PvdError deriveClass(const NamespacedName& parent, const NamespacedName& child) PX_WPERRIDE
+	virtual PvdError deriveClass(const NamespacedName& parent, const NamespacedName& child) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 #if PX_DEBUG
@@ -376,7 +376,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	// A struct with a float member and a long member would work (more efficiently).
 	bool isValidPropertyDatatype(const NamespacedName& dtypeName)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		ClassDescription clsDesc(meta->findClass(dtypeName));
 		return clsDesc.mRequiresDestruction == false;
 	}
@@ -386,7 +386,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	NamespacedName createMetaProperty(const NamespacedName& clsName, String name, String semantic,
 	                                  const NamespacedName& dtypeName, PropertyType::Enum propertyType)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		int32_t dtypeType = meta->findClass(dtypeName)->mClassId;
 		NamespacedName typeName = dtypeName;
 		if(dtypeType == getPvdTypeForType<String>())
@@ -403,7 +403,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 
 	virtual PvdError createProperty(const NamespacedName& clsName, String name, String semantic,
 	                                const NamespacedName& incomingDtypeName, PropertyType::Enum propertyType,
-	                                DataRef<NamedValue> values) PX_WPERRIDE
+	                                DataRef<NamedValue> values) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 #if PX_DEBUG
@@ -437,21 +437,21 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	bool createMetaPropertyMessage(const NamespacedName& cls, const NamespacedName& msgName,
 	                               DataRef<PropertyMessageArg> entries, uint32_t messageSizeInBytes)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		return meta->createPropertyMessage(cls, msgName, entries, messageSizeInBytes).hasValue();
 	}
 #if PX_DEBUG
 
 	bool messageExists(const NamespacedName& msgName)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		return meta->findPropertyMessage(msgName).hasValue();
 	}
 
 #endif
 
 	virtual PvdError createPropertyMessage(const NamespacedName& cls, const NamespacedName& msgName,
-	                                       DataRef<PropertyMessageArg> entries, uint32_t messageSizeInBytes) PX_WPERRIDE
+	                                       DataRef<PropertyMessageArg> entries, uint32_t messageSizeInBytes) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 #if PX_DEBUG
@@ -474,19 +474,19 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	{
 		return PVD_POINTER_TO_U64(instance);
 	}
-	virtual PvdError createInstance(const NamespacedName& cls, const void* instance) PX_WPERRIDE
+	virtual PvdError createInstance(const NamespacedName& cls, const void* instance) PX_OVERRIDE
 	{
 		PX_ASSERT(isInstanceValid(instance) == false);
 		PX_ASSERT(mStreamState == DataStreamState::Open);
-		bool success = mMetaDataPrwpider.createInstance(cls, instance);
+		bool success = mMetaDataProvider.createInstance(cls, instance);
 		PX_ASSERT(success);
 		(void)success;
 		return boolToError(handlePvdEvent(CreateInstance(toStream(cls), toStream(instance))));
 	}
 
-	virtual bool isInstanceValid(const void* instance) PX_WPERRIDE
+	virtual bool isInstanceValid(const void* instance) PX_OVERRIDE
 	{
-		return mMetaDataPrwpider.isInstanceValid(instance);
+		return mMetaDataProvider.isInstanceValid(instance);
 	}
 
 #if PX_DEBUG
@@ -494,8 +494,8 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	// If the property will fit or is already completely in memory
 	bool checkPropertyType(const void* instance, String name, const NamespacedName& incomingType)
 	{
-		int32_t instType = mMetaDataPrwpider.getInstanceClassType(instance);
-		ScopedMetaData meta(mMetaDataPrwpider);
+		int32_t instType = mMetaDataProvider.getInstanceClassType(instance);
+		ScopedMetaData meta(mMetaDataProvider);
 		Option<PropertyDescription> prop = meta->findProperty(instType, name);
 		if(prop.hasValue() == false)
 			return false;
@@ -546,7 +546,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	}
 
 	virtual PvdError setPropertyValue(const void* instance, String name, DataRef<const uint8_t> data,
-	                                  const NamespacedName& incomingTypeName) PX_WPERRIDE
+	                                  const NamespacedName& incomingTypeName) PX_OVERRIDE
 	{
 
 		PX_ASSERT(isInstanceValid(instance));
@@ -556,7 +556,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		ClassDescription clsDesc;
 		{
-			ScopedMetaData meta(mMetaDataPrwpider);
+			ScopedMetaData meta(mMetaDataProvider);
 			clsDesc = meta->findClass(incomingTypeName);
 		}
 		uint32_t realSize = clsDesc.getNativeSize();
@@ -567,7 +567,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 	}
 
 	// Else if the property is very large (contact reports) you can send it in chunks.
-	virtual PvdError beginSetPropertyValue(const void* instance, String name, const NamespacedName& incomingTypeName) PX_WPERRIDE
+	virtual PvdError beginSetPropertyValue(const void* instance, String name, const NamespacedName& incomingTypeName) PX_OVERRIDE
 	{
 		PX_ASSERT(isInstanceValid(instance));
 #if PX_DEBUG
@@ -577,14 +577,14 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		mStreamState = DataStreamState::SetPropertyValue;
 		{
-			ScopedMetaData meta(mMetaDataPrwpider);
+			ScopedMetaData meta(mMetaDataProvider);
 			mSPVClass = meta->findClass(incomingTypeName);
 		}
 		BeginSetPropertyValue evt(toStream(instance), toStream(name), toStream(incomingTypeName));
 		return boolToError(handlePvdEvent(evt));
 	}
 
-	virtual PvdError appendPropertyValueData(DataRef<const uint8_t> data) PX_WPERRIDE
+	virtual PvdError appendPropertyValueData(DataRef<const uint8_t> data) PX_OVERRIDE
 	{
 		uint32_t realSize = mSPVClass.getNativeSize();
 		uint32_t numItems = data.size() / realSize;
@@ -592,7 +592,7 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		PX_ASSERT(mStreamState == DataStreamState::SetPropertyValue);
 		return boolToError(handlePvdEvent(AppendPropertyValueData(data, numItems)));
 	}
-	virtual PvdError endSetPropertyValue() PX_WPERRIDE
+	virtual PvdError endSetPropertyValue() PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::SetPropertyValue);
 		mStreamState = DataStreamState::Open;
@@ -603,8 +603,8 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 
 	bool checkPropertyMessage(const void* instance, const NamespacedName& msgName)
 	{
-		int32_t clsId = mMetaDataPrwpider.getInstanceClassType(instance);
-		ScopedMetaData meta(mMetaDataPrwpider);
+		int32_t clsId = mMetaDataProvider.getInstanceClassType(instance);
+		ScopedMetaData meta(mMetaDataProvider);
 		PropertyMessageDescription desc(meta->findPropertyMessage(msgName));
 		bool retval = meta->isDerivedFrom(clsId, desc.mClassId);
 		return retval;
@@ -631,9 +631,9 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		return data;
 	}
 
-	virtual PvdError setPropertyMessage(const void* instance, const NamespacedName& msgName, DataRef<const uint8_t> data) PX_WPERRIDE
+	virtual PvdError setPropertyMessage(const void* instance, const NamespacedName& msgName, DataRef<const uint8_t> data) PX_OVERRIDE
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		PX_ASSERT(isInstanceValid(instance));
 #if PX_DEBUG
 		PX_ASSERT(messageExists(msgName));
@@ -654,14 +654,14 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 
 	bool checkBeginPropertyMessageGroup(const NamespacedName& msgName)
 	{
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		PropertyMessageDescription desc(meta->findPropertyMessage(msgName));
 		return desc.mStringOffsets.size() == 0;
 	}
 
 #endif
 	// If you need to send of lot of identical messages, this avoids a hashtable lookup per message.
-	virtual PvdError beginPropertyMessageGroup(const NamespacedName& msgName) PX_WPERRIDE
+	virtual PvdError beginPropertyMessageGroup(const NamespacedName& msgName) PX_OVERRIDE
 	{
 #if PX_DEBUG
 		PX_ASSERT(messageExists(msgName));
@@ -669,12 +669,12 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 #endif
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		mStreamState = DataStreamState::PropertyMessageGroup;
-		ScopedMetaData meta(mMetaDataPrwpider);
+		ScopedMetaData meta(mMetaDataProvider);
 		mMessageDesc = meta->findPropertyMessage(msgName);
 		return boolToError(handlePvdEvent(BeginPropertyMessageGroup(toStream(msgName))));
 	}
 
-	virtual PvdError sendPropertyMessageFromGroup(const void* instance, DataRef<const uint8_t> data) PX_WPERRIDE
+	virtual PvdError sendPropertyMessageFromGroup(const void* instance, DataRef<const uint8_t> data) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::PropertyMessageGroup);
 		PX_ASSERT(isInstanceValid(instance));
@@ -691,61 +691,61 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		data = bufferPropertyMessage(mMessageDesc, data);
 		return boolToError(handlePvdEvent(SendPropertyMessageFromGroup(toStream(instance), data)));
 	}
-	virtual PvdError endPropertyMessageGroup() PX_WPERRIDE
+	virtual PvdError endPropertyMessageGroup() PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::PropertyMessageGroup);
 		mStreamState = DataStreamState::Open;
 		return boolToError(handlePvdEvent(EndPropertyMessageGroup()));
 	}
-	virtual PvdError pushBackObjectRef(const void* instance, String propName, const void* data) PX_WPERRIDE
+	virtual PvdError pushBackObjectRef(const void* instance, String propName, const void* data) PX_OVERRIDE
 	{
 		PX_ASSERT(isInstanceValid(instance));
 		PX_ASSERT(isInstanceValid(data));
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		return boolToError(handlePvdEvent(PushBackObjectRef(toStream(instance), toStream(propName), toStream(data))));
 	}
-	virtual PvdError remwpeObjectRef(const void* instance, String propName, const void* data) PX_WPERRIDE
+	virtual PvdError removeObjectRef(const void* instance, String propName, const void* data) PX_OVERRIDE
 	{
 		PX_ASSERT(isInstanceValid(instance));
 		PX_ASSERT(isInstanceValid(data));
 		PX_ASSERT(mStreamState == DataStreamState::Open);
-		return boolToError(handlePvdEvent(RemwpeObjectRef(toStream(instance), toStream(propName), toStream(data))));
+		return boolToError(handlePvdEvent(RemoveObjectRef(toStream(instance), toStream(propName), toStream(data))));
 	}
 	// Instance elimination.
-	virtual PvdError destroyInstance(const void* instance) PX_WPERRIDE
+	virtual PvdError destroyInstance(const void* instance) PX_OVERRIDE
 	{
 		PX_ASSERT(isInstanceValid(instance));
 		PX_ASSERT(mStreamState == DataStreamState::Open);
-		mMetaDataPrwpider.destroyInstance(instance);
+		mMetaDataProvider.destroyInstance(instance);
 		return boolToError(handlePvdEvent(DestroyInstance(toStream(instance))));
 	}
 
 	// Profiling hooks
-	virtual PvdError beginSection(const void* instance, String name) PX_WPERRIDE
+	virtual PvdError beginSection(const void* instance, String name) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		return boolToError(handlePvdEvent(
             BeginSection(toStream(instance), toStream(name), PxTime::getCurrentCounterValue())));
 	}
 
-	virtual PvdError endSection(const void* instance, String name) PX_WPERRIDE
+	virtual PvdError endSection(const void* instance, String name) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		return boolToError(handlePvdEvent(
             EndSection(toStream(instance), toStream(name), PxTime::getCurrentCounterValue())));
 	}
 
-	virtual PvdError originShift(const void* scene, PxVec3 shift) PX_WPERRIDE
+	virtual PvdError originShift(const void* scene, PxVec3 shift) PX_OVERRIDE
 	{
 		PX_ASSERT(mStreamState == DataStreamState::Open);
 		return boolToError(handlePvdEvent(OriginShift(toStream(scene), shift)));
 	}
 
-	virtual void addProfileZone(void* zone, const char* name) PX_WPERRIDE
+	virtual void addProfileZone(void* zone, const char* name) PX_OVERRIDE
 	{
 		handlePvdEvent(AddProfileZone(toStream(zone), name));
 	}
-	virtual void addProfileZoneEvent(void* zone, const char* name, uint16_t eventId, bool compileTimeEnabled) PX_WPERRIDE
+	virtual void addProfileZoneEvent(void* zone, const char* name, uint16_t eventId, bool compileTimeEnabled) PX_OVERRIDE
 	{
 		handlePvdEvent(AddProfileZoneEvent(toStream(zone), name, eventId, compileTimeEnabled));
 	}
@@ -762,18 +762,18 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		mTransport.unlock();
 	}
 
-	virtual	void setIsTopLevelUIElement(const void* instance, bool topLevel)	PX_WPERRIDE
+	virtual	void setIsTopLevelUIElement(const void* instance, bool topLevel)	PX_OVERRIDE
 	{
 		addEvent(SetIsTopLevel(static_cast<uint64_t>(reinterpret_cast<size_t>(instance)), topLevel),
 		         getCommStreamEventType<SetIsTopLevel>());
 	}
 
-	virtual void sendErrorMessage(uint32_t code, const char* message, const char* file, uint32_t line)	PX_WPERRIDE
+	virtual void sendErrorMessage(uint32_t code, const char* message, const char* file, uint32_t line)	PX_OVERRIDE
 	{
 		addEvent(ErrorMessage(code, message, file, line), getCommStreamEventType<ErrorMessage>());
 	}
 
-	virtual void updateCamera(const char* name, const PxVec3& origin, const PxVec3& up, const PxVec3& target)	PX_WPERRIDE
+	virtual void updateCamera(const char* name, const PxVec3& origin, const PxVec3& up, const PxVec3& target)	PX_OVERRIDE
 	{
 		addEvent(SetCamera(name, origin, up, target), getCommStreamEventType<SetCamera>());
 	}
@@ -785,28 +785,28 @@ struct PvdOutStream : public PvdDataStream, public PxUserAllocated
 		return mConnected;
 	}
 
-	virtual PvdPropertyDefinitionHelper& getPropertyDefinitionHelper() PX_WPERRIDE
+	virtual PvdPropertyDefinitionHelper& getPropertyDefinitionHelper() PX_OVERRIDE
 	{
 		mPropertyDefinitionHelper.clearBufferedData();
 		return mPropertyDefinitionHelper;
 	}
 
-	virtual bool isConnected() PX_WPERRIDE
+	virtual bool isConnected() PX_OVERRIDE
 	{
 		return mConnected;
 	}
 
-	virtual void* allocateMemForCmd(uint32_t length) PX_WPERRIDE
+	virtual void* allocateMemForCmd(uint32_t length) PX_OVERRIDE
 	{
 		return mPvdCommandPool.allocate(length);
 	}
 
-	virtual void pushPvdCommand(PvdCommand& cmd) PX_WPERRIDE
+	virtual void pushPvdCommand(PvdCommand& cmd) PX_OVERRIDE
 	{
 		mPvdCommandArray.pushBack(&cmd);
 	}
 
-	virtual void flushPvdCommand() PX_WPERRIDE
+	virtual void flushPvdCommand() PX_OVERRIDE
 	{
 		uint32_t cmdQueueSize = mPvdCommandArray.size();
 		for(uint32_t i = 0; i < cmdQueueSize; i++)
@@ -835,5 +835,5 @@ PvdDataStream* PvdDataStream::create(PxPvd* pvd)
 	}
 
 	PvdImpl* pvdImpl = static_cast<PvdImpl*>(pvd);
-	return PVD_NEW(PvdOutStream)(*pvdImpl->getTransport(), pvdImpl->getMetaDataPrwpider(), pvdImpl->getNextStreamId());
+	return PVD_NEW(PvdOutStream)(*pvdImpl->getTransport(), pvdImpl->getMetaDataProvider(), pvdImpl->getNextStreamId());
 }

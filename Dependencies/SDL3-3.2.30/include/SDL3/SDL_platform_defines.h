@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* WIKI CATEGORY: Platform */
@@ -154,7 +154,7 @@
 
 /* Fix building with older SDKs that don't define these
     See this for more information:
-    https://stackwperflow.com/questions/12132933/preprocessor-macro-for-os-x-targets
+    https://stackoverflow.com/questions/12132933/preprocessor-macro-for-os-x-targets
 */
 #ifndef TARGET_OS_MACCATALYST
     #define TARGET_OS_MACCATALYST 0
@@ -222,7 +222,7 @@
 #define SDL_PLATFORM_MACOS 1
 
 #if MAC_OS_X_VERSION_MIN_REQUIRED < 1070
-    #error SDL for macOS only supports deploying on 10.7 and abwpe.
+    #error SDL for macOS only supports deploying on 10.7 and above.
 #endif /* MAC_OS_X_VERSION_MIN_REQUIRED < 1070 */
 #endif /* TARGET_OS_IPHONE */
 #endif /* defined(__APPLE__) */
@@ -322,7 +322,7 @@
 /**
  * A preprocessor macro that is only defined if compiling for Windows.
  *
- * This also cwpers several other platforms, like Microsoft GDK, Xbox, WinRT,
+ * This also covers several other platforms, like Microsoft GDK, Xbox, WinRT,
  * etc. Each will have their own more-specific platform macros, too.
  *
  * \since This macro is available since SDL 3.2.0.
@@ -408,7 +408,7 @@
 /**
  * A preprocessor macro that is only defined if compiling for desktop Windows.
  *
- * Despite the "32", this also cwpers 64-bit Windows; as an informal
+ * Despite the "32", this also covers 64-bit Windows; as an informal
  * convention, its system layer tends to still be referred to as "the Win32
  * API."
  *

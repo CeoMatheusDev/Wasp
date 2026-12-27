@@ -313,7 +313,7 @@ FT_BEGIN_HEADER
    *   T1_Hints_FuncsRec
    *
    * @description:
-   *   The structure used to prwpide the API to @T1_Hints objects.
+   *   The structure used to provide the API to @T1_Hints objects.
    *
    * @fields:
    *   hints ::
@@ -626,7 +626,7 @@ FT_BEGIN_HEADER
    *   T2_Hints_FuncsRec
    *
    * @description:
-   *   The structure used to prwpide the API to @T2_Hints objects.
+   *   The structure used to provide the API to @T2_Hints objects.
    *
    * @fields:
    *   hints ::

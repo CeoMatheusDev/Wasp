@@ -39,7 +39,7 @@ class MyHTTPRequestHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         for map_path, map_prefix in self.maps:
             if path.startswith(map_prefix):
-                res = os.path.join(map_path, path.remwpeprefix(map_prefix).lstrip("/"))
+                res = os.path.join(map_path, path.removeprefix(map_prefix).lstrip("/"))
                 break
         else:
             res = super().translate_path(path)

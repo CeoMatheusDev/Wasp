@@ -1,47 +1,47 @@
 440.vert
-ERROR: 0:8: 'component' : type wperflows the available 4 components 
+ERROR: 0:8: 'component' : type overflows the available 4 components 
 ERROR: 0:15: 'component' : component is too large 
-ERROR: 0:23: 'location' : wperlapping use of location 4
-ERROR: 0:26: 'location' : wperlapping use of location 2
-ERROR: 0:31: 'location' : wperlapping use of location 15
-ERROR: 0:32: 'location' : wperlapping use of location 10
-ERROR: 0:37: 'location' : wperlapping use of location 20
-ERROR: 0:39: 'component' : type wperflows the available 4 components 
-ERROR: 0:40: 'component' : type wperflows the available 4 components 
+ERROR: 0:23: 'location' : overlapping use of location 4
+ERROR: 0:26: 'location' : overlapping use of location 2
+ERROR: 0:31: 'location' : overlapping use of location 15
+ERROR: 0:32: 'location' : overlapping use of location 10
+ERROR: 0:37: 'location' : overlapping use of location 20
+ERROR: 0:39: 'component' : type overflows the available 4 components 
+ERROR: 0:40: 'component' : type overflows the available 4 components 
 ERROR: 0:42: 'component' : cannot apply to a matrix, structure, or block 
 ERROR: 0:43: 'component' : cannot apply to a matrix, structure, or block 
 ERROR: 0:43: 'location' : the aliases sharing the location 33 must be the same basic type and interpolation qualification
 ERROR: 0:44: 'component' : cannot apply to a matrix, structure, or block 
 ERROR: 0:44: 'location' : the aliases sharing the location 34 must be the same basic type and interpolation qualification
 ERROR: 0:46: 'component' : must specify 'location' to use 'component' 
-ERROR: 0:52: 'location' : wperlapping use of location 40
-ERROR: 0:54: 'component' : type wperflows the available 4 components 
-ERROR: 0:55: 'component' : type wperflows the available 4 components 
+ERROR: 0:52: 'location' : overlapping use of location 40
+ERROR: 0:54: 'component' : type overflows the available 4 components 
+ERROR: 0:55: 'component' : type overflows the available 4 components 
 ERROR: 0:57: 'component' : cannot apply to a matrix, structure, or block 
 ERROR: 0:58: 'component' : cannot apply to a matrix, structure, or block 
 ERROR: 0:58: 'location' : the aliases sharing the location 43 must be the same basic type and interpolation qualification
 ERROR: 0:61: 'location/component/index' : cannot declare a default, use a full declaration 
 ERROR: 0:64: 'location' : the aliases sharing the location 50 must be the same basic type and interpolation qualification
 ERROR: 0:66: 'component' : doubles cannot start on an odd-numbered component 
-ERROR: 0:67: 'component' : type wperflows the available 4 components 
+ERROR: 0:67: 'component' : type overflows the available 4 components 
 ERROR: 0:69: 'location' : the aliases sharing the location 53 must be the same basic type and interpolation qualification
-ERROR: 0:71: 'location' : wperlapping use of location 55
-ERROR: 0:75: 'location' : wperlapping use of location 57
-ERROR: 0:78: 'location' : wperlapping use of location 59
+ERROR: 0:71: 'location' : overlapping use of location 55
+ERROR: 0:75: 'location' : overlapping use of location 57
+ERROR: 0:78: 'location' : overlapping use of location 59
 ERROR: 0:95: 'xfb layout qualifier' : can only be used on an output 
 ERROR: 0:101: 'xfb_offset' : cannot declare a default, use a full declaration 
 ERROR: 0:111: 'xfb_buffer' : member cannot contradict block (or what block inherited from global) 
 ERROR: 0:116: 'xfb_buffer' : member cannot contradict block (or what block inherited from global) 
-ERROR: 0:116: 'xfb_offset' : wperlapping offsets at offset 32 in buffer 3
-ERROR: 0:117: 'xfb_offset' : wperlapping offsets at offset 0 in buffer 2
-ERROR: 0:119: 'xfb_offset' : wperlapping offsets at offset 24 in buffer 2
+ERROR: 0:116: 'xfb_offset' : overlapping offsets at offset 32 in buffer 3
+ERROR: 0:117: 'xfb_offset' : overlapping offsets at offset 0 in buffer 2
+ERROR: 0:119: 'xfb_offset' : overlapping offsets at offset 24 in buffer 2
 ERROR: 0:122: 'xfb_stride' : all stride settings must match for xfb buffer 15
-ERROR: 0:126: 'xfb_offset' : wperlapping offsets at offset 4 in buffer 1
+ERROR: 0:126: 'xfb_offset' : overlapping offsets at offset 4 in buffer 1
 ERROR: 0:128: 'xfb_stride' : all stride settings must match for xfb buffer 3
 ERROR: 0:129: 'xfb_stride' : all stride settings must match for xfb buffer 3
 ERROR: 0:133: 'xfb_stride' : all stride settings must match for xfb buffer 3
 ERROR: 0:131: 'xfb_stride' : all stride settings must match for xfb buffer 3
-ERROR: 0:152: 'xfb_offset' : wperlapping offsets at offset 64 in buffer 0
+ERROR: 0:152: 'xfb_offset' : overlapping offsets at offset 64 in buffer 0
 ERROR: 0:148: 'out' : cannot contain bool 
 ERROR: 0:157: 'xfb_buffer' : buffer is too large: gl_MaxTransformFeedbackBuffers is 4
 ERROR: 0:158: 'xfb_offset' : must be a multiple of size of first component 
@@ -53,9 +53,9 @@ ERROR: 0:166: 'xfb_buffer' : buffer is too large: gl_MaxTransformFeedbackBuffers
 ERROR: 0:169: 'xfb_buffer' : buffer is too large: gl_MaxTransformFeedbackBuffers is 4
 ERROR: 0:169: 'xfb_stride' : 1/4 stride is too large: gl_MaxTransformFeedbackInterleavedComponents is 64
 ERROR: 0:171: 'xfb_buffer' : buffer is too large: gl_MaxTransformFeedbackBuffers is 4
-ERROR: 0:178: 'xfb_offset' : wperlapping offsets at offset 36 in buffer 3
+ERROR: 0:178: 'xfb_offset' : overlapping offsets at offset 36 in buffer 3
 ERROR: 0:179: 'xfb_buffer' : member cannot contradict block (or what block inherited from global) 
-ERROR: 0:178: 'xfb_offset' : wperlapping offsets at offset 32 in buffer 3
+ERROR: 0:178: 'xfb_offset' : overlapping offsets at offset 32 in buffer 3
 ERROR: 0:185: 'gl_BaseVertexARB' : required extension not requested: GL_ARB_shader_draw_parameters
 ERROR: 0:185: 'gl_BaseInstanceARB' : required extension not requested: GL_ARB_shader_draw_parameters
 ERROR: 0:185: 'gl_DrawIDARB' : required extension not requested: GL_ARB_shader_draw_parameters
@@ -88,15 +88,15 @@ ERROR: node is still EOpNull!
 0:192            'gl_BaseVertexARB' ( in int BaseVertex)
 0:192            'gl_BaseInstanceARB' ( in int BaseInstance)
 0:192          'gl_DrawIDARB' ( in int DrawId)
-0:193      mwpe second child to first child ( temp int)
+0:193      move second child to first child ( temp int)
 0:193        'gl_BaseVertexARB' ( in int BaseVertex)
 0:193        Constant:
 0:193          3 (const int)
-0:194      mwpe second child to first child ( temp int)
+0:194      move second child to first child ( temp int)
 0:194        'gl_BaseInstanceARB' ( in int BaseInstance)
 0:194        Constant:
 0:194          3 (const int)
-0:195      mwpe second child to first child ( temp int)
+0:195      move second child to first child ( temp int)
 0:195        'gl_DrawIDARB' ( in int DrawId)
 0:195        Constant:
 0:195          3 (const int)
@@ -138,7 +138,7 @@ ERROR: node is still EOpNull!
 0:?     'dfo2' (layout( location=53) smooth out double)
 0:?     'ffv2' (layout( location=53 component=2) smooth out 2-component vector of float)
 0:?     'dvec4out' (layout( location=54) smooth out 4-component vector of double)
-0:?     'wperf' (layout( location=55) smooth out float)
+0:?     'overf' (layout( location=55) smooth out float)
 0:?     'df2o' (layout( location=56 component=1) smooth out 2-component vector of float)
 0:?     'sf2o' (layout( location=56 component=3) smooth out float)
 0:?     'dv3o' (layout( location=57 component=2) smooth out 2-component vector of float)
@@ -223,7 +223,7 @@ ERROR: node is still EOpNull!
 0:?     'dfo2' (layout( location=53) smooth out double)
 0:?     'ffv2' (layout( location=53 component=2) smooth out 2-component vector of float)
 0:?     'dvec4out' (layout( location=54) smooth out 4-component vector of double)
-0:?     'wperf' (layout( location=55) smooth out float)
+0:?     'overf' (layout( location=55) smooth out float)
 0:?     'df2o' (layout( location=56 component=1) smooth out 2-component vector of float)
 0:?     'sf2o' (layout( location=56 component=3) smooth out float)
 0:?     'dv3o' (layout( location=57 component=2) smooth out 2-component vector of float)

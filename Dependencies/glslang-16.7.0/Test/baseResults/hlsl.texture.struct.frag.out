@@ -8,7 +8,7 @@ gl_FragCoord origin is upper left
 0:?     Sequence
 0:38      Branch: Return with expression
 0:38        Sequence
-0:38          mwpe second child to first child ( temp 4-component vector of float)
+0:38          move second child to first child ( temp 4-component vector of float)
 0:38            '@sampleResultShadow' ( temp 4-component vector of float)
 0:?             texture ( temp 4-component vector of float)
 0:38              Construct combined texture-sampler ( temp sampler2D)
@@ -17,7 +17,7 @@ gl_FragCoord origin is upper left
 0:38              Constant:
 0:38                0.600000
 0:38                0.610000
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            c0: direct index for structure ( temp float)
 0:38              '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:38              Constant:
@@ -26,7 +26,7 @@ gl_FragCoord origin is upper left
 0:38              '@sampleResultShadow' ( temp 4-component vector of float)
 0:38              Constant:
 0:38                0 (const uint)
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            direct index ( temp float)
 0:38              c1: direct index for structure ( temp 2-component vector of float)
 0:38                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -38,7 +38,7 @@ gl_FragCoord origin is upper left
 0:38              '@sampleResultShadow' ( temp 4-component vector of float)
 0:38              Constant:
 0:38                1 (const uint)
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            direct index ( temp float)
 0:38              c1: direct index for structure ( temp 2-component vector of float)
 0:38                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -50,7 +50,7 @@ gl_FragCoord origin is upper left
 0:38              '@sampleResultShadow' ( temp 4-component vector of float)
 0:38              Constant:
 0:38                2 (const uint)
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            c2: direct index for structure ( temp float)
 0:38              '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:38              Constant:
@@ -66,7 +66,7 @@ gl_FragCoord origin is upper left
 0:?     Sequence
 0:39      Branch: Return with expression
 0:39        Sequence
-0:39          mwpe second child to first child ( temp 4-component vector of float)
+0:39          move second child to first child ( temp 4-component vector of float)
 0:39            '@sampleResultShadow' ( temp 4-component vector of float)
 0:?             texture ( temp 4-component vector of float)
 0:39              Construct combined texture-sampler ( temp sampler2D)
@@ -75,7 +75,7 @@ gl_FragCoord origin is upper left
 0:39              Constant:
 0:39                0.600000
 0:39                0.610000
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            c0: direct index for structure ( temp float)
 0:39              '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:39              Constant:
@@ -84,7 +84,7 @@ gl_FragCoord origin is upper left
 0:39              '@sampleResultShadow' ( temp 4-component vector of float)
 0:39              Constant:
 0:39                0 (const uint)
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            direct index ( temp float)
 0:39              c1: direct index for structure ( temp 3-component vector of float)
 0:39                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -96,7 +96,7 @@ gl_FragCoord origin is upper left
 0:39              '@sampleResultShadow' ( temp 4-component vector of float)
 0:39              Constant:
 0:39                1 (const uint)
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            direct index ( temp float)
 0:39              c1: direct index for structure ( temp 3-component vector of float)
 0:39                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -108,7 +108,7 @@ gl_FragCoord origin is upper left
 0:39              '@sampleResultShadow' ( temp 4-component vector of float)
 0:39              Constant:
 0:39                2 (const uint)
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            direct index ( temp float)
 0:39              c1: direct index for structure ( temp 3-component vector of float)
 0:39                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -125,10 +125,10 @@ gl_FragCoord origin is upper left
 0:42    Function Parameters: 
 0:?     Sequence
 0:43      Sequence
-0:43        mwpe second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
+0:43        move second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43          's1' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43          Sequence
-0:43            mwpe second child to first child ( temp 4-component vector of float)
+0:43            move second child to first child ( temp 4-component vector of float)
 0:43              '@sampleResultShadow' ( temp 4-component vector of float)
 0:?               texture ( temp 4-component vector of float)
 0:43                Construct combined texture-sampler ( temp sampler2D)
@@ -137,7 +137,7 @@ gl_FragCoord origin is upper left
 0:43                Constant:
 0:43                  0.100000
 0:43                  0.110000
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              c0: direct index for structure ( temp float)
 0:43                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43                Constant:
@@ -146,7 +146,7 @@ gl_FragCoord origin is upper left
 0:43                '@sampleResultShadow' ( temp 4-component vector of float)
 0:43                Constant:
 0:43                  0 (const uint)
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              direct index ( temp float)
 0:43                c1: direct index for structure ( temp 2-component vector of float)
 0:43                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -158,7 +158,7 @@ gl_FragCoord origin is upper left
 0:43                '@sampleResultShadow' ( temp 4-component vector of float)
 0:43                Constant:
 0:43                  1 (const uint)
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              direct index ( temp float)
 0:43                c1: direct index for structure ( temp 2-component vector of float)
 0:43                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -170,7 +170,7 @@ gl_FragCoord origin is upper left
 0:43                '@sampleResultShadow' ( temp 4-component vector of float)
 0:43                Constant:
 0:43                  2 (const uint)
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              c2: direct index for structure ( temp float)
 0:43                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43                Constant:
@@ -181,10 +181,10 @@ gl_FragCoord origin is upper left
 0:43                  3 (const uint)
 0:43            '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:44      Sequence
-0:44        mwpe second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
+0:44        move second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:44          's2' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:44          Sequence
-0:44            mwpe second child to first child ( temp 4-component vector of float)
+0:44            move second child to first child ( temp 4-component vector of float)
 0:44              '@sampleResultShadow' ( temp 4-component vector of float)
 0:?               texture ( temp 4-component vector of float)
 0:44                Construct combined texture-sampler ( temp sampler2D)
@@ -193,7 +193,7 @@ gl_FragCoord origin is upper left
 0:44                Constant:
 0:44                  0.200000
 0:44                  0.210000
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              c0: direct index for structure ( temp float)
 0:44                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:44                Constant:
@@ -202,7 +202,7 @@ gl_FragCoord origin is upper left
 0:44                '@sampleResultShadow' ( temp 4-component vector of float)
 0:44                Constant:
 0:44                  0 (const uint)
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              direct index ( temp float)
 0:44                c1: direct index for structure ( temp 3-component vector of float)
 0:44                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -214,7 +214,7 @@ gl_FragCoord origin is upper left
 0:44                '@sampleResultShadow' ( temp 4-component vector of float)
 0:44                Constant:
 0:44                  1 (const uint)
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              direct index ( temp float)
 0:44                c1: direct index for structure ( temp 3-component vector of float)
 0:44                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -226,7 +226,7 @@ gl_FragCoord origin is upper left
 0:44                '@sampleResultShadow' ( temp 4-component vector of float)
 0:44                Constant:
 0:44                  2 (const uint)
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              direct index ( temp float)
 0:44                c1: direct index for structure ( temp 3-component vector of float)
 0:44                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -240,10 +240,10 @@ gl_FragCoord origin is upper left
 0:44                  3 (const uint)
 0:44            '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:45      Sequence
-0:45        mwpe second child to first child ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
+0:45        move second child to first child ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
 0:45          's3' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
 0:45          Sequence
-0:45            mwpe second child to first child ( temp 4-component vector of float)
+0:45            move second child to first child ( temp 4-component vector of float)
 0:45              '@sampleResultShadow' ( temp 4-component vector of float)
 0:?               texture ( temp 4-component vector of float)
 0:45                Construct combined texture-sampler ( temp sampler2D)
@@ -252,7 +252,7 @@ gl_FragCoord origin is upper left
 0:45                Constant:
 0:45                  0.300000
 0:45                  0.310000
-0:45            mwpe second child to first child ( temp float)
+0:45            move second child to first child ( temp float)
 0:45              direct index ( temp float)
 0:45                c0: direct index for structure ( temp 2-component vector of float)
 0:45                  '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
@@ -264,7 +264,7 @@ gl_FragCoord origin is upper left
 0:45                '@sampleResultShadow' ( temp 4-component vector of float)
 0:45                Constant:
 0:45                  0 (const uint)
-0:45            mwpe second child to first child ( temp float)
+0:45            move second child to first child ( temp float)
 0:45              direct index ( temp float)
 0:45                c0: direct index for structure ( temp 2-component vector of float)
 0:45                  '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
@@ -276,7 +276,7 @@ gl_FragCoord origin is upper left
 0:45                '@sampleResultShadow' ( temp 4-component vector of float)
 0:45                Constant:
 0:45                  1 (const uint)
-0:45            mwpe second child to first child ( temp float)
+0:45            move second child to first child ( temp float)
 0:45              direct index ( temp float)
 0:45                c1: direct index for structure ( temp 1-component vector of float)
 0:45                  '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
@@ -290,10 +290,10 @@ gl_FragCoord origin is upper left
 0:45                  2 (const uint)
 0:45            '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
 0:46      Sequence
-0:46        mwpe second child to first child ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
+0:46        move second child to first child ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46          's4' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46          Sequence
-0:46            mwpe second child to first child ( temp 4-component vector of int)
+0:46            move second child to first child ( temp 4-component vector of int)
 0:46              '@sampleResultShadow' ( temp 4-component vector of int)
 0:?               texture ( temp 4-component vector of int)
 0:46                Construct combined texture-sampler ( temp isampler2D)
@@ -302,7 +302,7 @@ gl_FragCoord origin is upper left
 0:46                Constant:
 0:46                  0.400000
 0:46                  0.410000
-0:46            mwpe second child to first child ( temp int)
+0:46            move second child to first child ( temp int)
 0:46              c0: direct index for structure ( temp int)
 0:46                '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46                Constant:
@@ -311,7 +311,7 @@ gl_FragCoord origin is upper left
 0:46                '@sampleResultShadow' ( temp 4-component vector of int)
 0:46                Constant:
 0:46                  0 (const uint)
-0:46            mwpe second child to first child ( temp float)
+0:46            move second child to first child ( temp float)
 0:46              direct index ( temp float)
 0:46                c1: direct index for structure ( temp 2-component vector of int)
 0:46                  '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
@@ -324,7 +324,7 @@ gl_FragCoord origin is upper left
 0:46                  '@sampleResultShadow' ( temp 4-component vector of int)
 0:46                  Constant:
 0:46                    1 (const uint)
-0:46            mwpe second child to first child ( temp float)
+0:46            move second child to first child ( temp float)
 0:46              direct index ( temp float)
 0:46                c1: direct index for structure ( temp 2-component vector of int)
 0:46                  '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
@@ -337,7 +337,7 @@ gl_FragCoord origin is upper left
 0:46                  '@sampleResultShadow' ( temp 4-component vector of int)
 0:46                  Constant:
 0:46                    2 (const uint)
-0:46            mwpe second child to first child ( temp int)
+0:46            move second child to first child ( temp int)
 0:46              c2: direct index for structure ( temp int)
 0:46                '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46                Constant:
@@ -348,10 +348,10 @@ gl_FragCoord origin is upper left
 0:46                  3 (const uint)
 0:46            '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:47      Sequence
-0:47        mwpe second child to first child ( temp structure{ temp uint c0,  temp uint c1})
+0:47        move second child to first child ( temp structure{ temp uint c0,  temp uint c1})
 0:47          's5' ( temp structure{ temp uint c0,  temp uint c1})
 0:47          Sequence
-0:47            mwpe second child to first child ( temp 4-component vector of uint)
+0:47            move second child to first child ( temp 4-component vector of uint)
 0:47              '@sampleResultShadow' ( temp 4-component vector of uint)
 0:?               texture ( temp 4-component vector of uint)
 0:47                Construct combined texture-sampler ( temp usampler2D)
@@ -360,7 +360,7 @@ gl_FragCoord origin is upper left
 0:47                Constant:
 0:47                  0.500000
 0:47                  0.510000
-0:47            mwpe second child to first child ( temp uint)
+0:47            move second child to first child ( temp uint)
 0:47              c0: direct index for structure ( temp uint)
 0:47                '@sampleStructTemp' ( temp structure{ temp uint c0,  temp uint c1})
 0:47                Constant:
@@ -369,7 +369,7 @@ gl_FragCoord origin is upper left
 0:47                '@sampleResultShadow' ( temp 4-component vector of uint)
 0:47                Constant:
 0:47                  0 (const uint)
-0:47            mwpe second child to first child ( temp uint)
+0:47            move second child to first child ( temp uint)
 0:47              c1: direct index for structure ( temp uint)
 0:47                '@sampleStructTemp' ( temp structure{ temp uint c0,  temp uint c1})
 0:47                Constant:
@@ -380,17 +380,17 @@ gl_FragCoord origin is upper left
 0:47                  1 (const uint)
 0:47            '@sampleStructTemp' ( temp structure{ temp uint c0,  temp uint c1})
 0:49      Sequence
-0:49        mwpe second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
+0:49        move second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:49          'r0' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:49          Function Call: fn1(t2-tx-struct0-1; ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:49            'g_tTex2s1' ( uniform texture2D)
 0:50      Sequence
-0:50        mwpe second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
+0:50        move second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:50          'r1' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:50          Function Call: fn1(t2-tx-struct1-1; ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:50            'g_tTex2s2' ( uniform texture2D)
 0:51      Sequence
-0:51        mwpe second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
+0:51        move second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:51          'r2' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:51          Function Call: fn1(t2-tx-struct0-1; ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:51            'g_tTex2s1a' ( uniform texture2D)
@@ -403,7 +403,7 @@ gl_FragCoord origin is upper left
 0:42  Function Definition: main( ( temp void)
 0:42    Function Parameters: 
 0:?     Sequence
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:42        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -429,7 +429,7 @@ gl_FragCoord origin is upper left
 0:?     Sequence
 0:38      Branch: Return with expression
 0:38        Sequence
-0:38          mwpe second child to first child ( temp 4-component vector of float)
+0:38          move second child to first child ( temp 4-component vector of float)
 0:38            '@sampleResultShadow' ( temp 4-component vector of float)
 0:?             texture ( temp 4-component vector of float)
 0:38              Construct combined texture-sampler ( temp sampler2D)
@@ -438,7 +438,7 @@ gl_FragCoord origin is upper left
 0:38              Constant:
 0:38                0.600000
 0:38                0.610000
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            c0: direct index for structure ( temp float)
 0:38              '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:38              Constant:
@@ -447,7 +447,7 @@ gl_FragCoord origin is upper left
 0:38              '@sampleResultShadow' ( temp 4-component vector of float)
 0:38              Constant:
 0:38                0 (const uint)
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            direct index ( temp float)
 0:38              c1: direct index for structure ( temp 2-component vector of float)
 0:38                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -459,7 +459,7 @@ gl_FragCoord origin is upper left
 0:38              '@sampleResultShadow' ( temp 4-component vector of float)
 0:38              Constant:
 0:38                1 (const uint)
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            direct index ( temp float)
 0:38              c1: direct index for structure ( temp 2-component vector of float)
 0:38                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -471,7 +471,7 @@ gl_FragCoord origin is upper left
 0:38              '@sampleResultShadow' ( temp 4-component vector of float)
 0:38              Constant:
 0:38                2 (const uint)
-0:38          mwpe second child to first child ( temp float)
+0:38          move second child to first child ( temp float)
 0:38            c2: direct index for structure ( temp float)
 0:38              '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:38              Constant:
@@ -487,7 +487,7 @@ gl_FragCoord origin is upper left
 0:?     Sequence
 0:39      Branch: Return with expression
 0:39        Sequence
-0:39          mwpe second child to first child ( temp 4-component vector of float)
+0:39          move second child to first child ( temp 4-component vector of float)
 0:39            '@sampleResultShadow' ( temp 4-component vector of float)
 0:?             texture ( temp 4-component vector of float)
 0:39              Construct combined texture-sampler ( temp sampler2D)
@@ -496,7 +496,7 @@ gl_FragCoord origin is upper left
 0:39              Constant:
 0:39                0.600000
 0:39                0.610000
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            c0: direct index for structure ( temp float)
 0:39              '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:39              Constant:
@@ -505,7 +505,7 @@ gl_FragCoord origin is upper left
 0:39              '@sampleResultShadow' ( temp 4-component vector of float)
 0:39              Constant:
 0:39                0 (const uint)
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            direct index ( temp float)
 0:39              c1: direct index for structure ( temp 3-component vector of float)
 0:39                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -517,7 +517,7 @@ gl_FragCoord origin is upper left
 0:39              '@sampleResultShadow' ( temp 4-component vector of float)
 0:39              Constant:
 0:39                1 (const uint)
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            direct index ( temp float)
 0:39              c1: direct index for structure ( temp 3-component vector of float)
 0:39                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -529,7 +529,7 @@ gl_FragCoord origin is upper left
 0:39              '@sampleResultShadow' ( temp 4-component vector of float)
 0:39              Constant:
 0:39                2 (const uint)
-0:39          mwpe second child to first child ( temp float)
+0:39          move second child to first child ( temp float)
 0:39            direct index ( temp float)
 0:39              c1: direct index for structure ( temp 3-component vector of float)
 0:39                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -546,10 +546,10 @@ gl_FragCoord origin is upper left
 0:42    Function Parameters: 
 0:?     Sequence
 0:43      Sequence
-0:43        mwpe second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
+0:43        move second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43          's1' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43          Sequence
-0:43            mwpe second child to first child ( temp 4-component vector of float)
+0:43            move second child to first child ( temp 4-component vector of float)
 0:43              '@sampleResultShadow' ( temp 4-component vector of float)
 0:?               texture ( temp 4-component vector of float)
 0:43                Construct combined texture-sampler ( temp sampler2D)
@@ -558,7 +558,7 @@ gl_FragCoord origin is upper left
 0:43                Constant:
 0:43                  0.100000
 0:43                  0.110000
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              c0: direct index for structure ( temp float)
 0:43                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43                Constant:
@@ -567,7 +567,7 @@ gl_FragCoord origin is upper left
 0:43                '@sampleResultShadow' ( temp 4-component vector of float)
 0:43                Constant:
 0:43                  0 (const uint)
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              direct index ( temp float)
 0:43                c1: direct index for structure ( temp 2-component vector of float)
 0:43                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -579,7 +579,7 @@ gl_FragCoord origin is upper left
 0:43                '@sampleResultShadow' ( temp 4-component vector of float)
 0:43                Constant:
 0:43                  1 (const uint)
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              direct index ( temp float)
 0:43                c1: direct index for structure ( temp 2-component vector of float)
 0:43                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
@@ -591,7 +591,7 @@ gl_FragCoord origin is upper left
 0:43                '@sampleResultShadow' ( temp 4-component vector of float)
 0:43                Constant:
 0:43                  2 (const uint)
-0:43            mwpe second child to first child ( temp float)
+0:43            move second child to first child ( temp float)
 0:43              c2: direct index for structure ( temp float)
 0:43                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:43                Constant:
@@ -602,10 +602,10 @@ gl_FragCoord origin is upper left
 0:43                  3 (const uint)
 0:43            '@sampleStructTemp' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:44      Sequence
-0:44        mwpe second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
+0:44        move second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:44          's2' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:44          Sequence
-0:44            mwpe second child to first child ( temp 4-component vector of float)
+0:44            move second child to first child ( temp 4-component vector of float)
 0:44              '@sampleResultShadow' ( temp 4-component vector of float)
 0:?               texture ( temp 4-component vector of float)
 0:44                Construct combined texture-sampler ( temp sampler2D)
@@ -614,7 +614,7 @@ gl_FragCoord origin is upper left
 0:44                Constant:
 0:44                  0.200000
 0:44                  0.210000
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              c0: direct index for structure ( temp float)
 0:44                '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:44                Constant:
@@ -623,7 +623,7 @@ gl_FragCoord origin is upper left
 0:44                '@sampleResultShadow' ( temp 4-component vector of float)
 0:44                Constant:
 0:44                  0 (const uint)
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              direct index ( temp float)
 0:44                c1: direct index for structure ( temp 3-component vector of float)
 0:44                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -635,7 +635,7 @@ gl_FragCoord origin is upper left
 0:44                '@sampleResultShadow' ( temp 4-component vector of float)
 0:44                Constant:
 0:44                  1 (const uint)
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              direct index ( temp float)
 0:44                c1: direct index for structure ( temp 3-component vector of float)
 0:44                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -647,7 +647,7 @@ gl_FragCoord origin is upper left
 0:44                '@sampleResultShadow' ( temp 4-component vector of float)
 0:44                Constant:
 0:44                  2 (const uint)
-0:44            mwpe second child to first child ( temp float)
+0:44            move second child to first child ( temp float)
 0:44              direct index ( temp float)
 0:44                c1: direct index for structure ( temp 3-component vector of float)
 0:44                  '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
@@ -661,10 +661,10 @@ gl_FragCoord origin is upper left
 0:44                  3 (const uint)
 0:44            '@sampleStructTemp' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:45      Sequence
-0:45        mwpe second child to first child ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
+0:45        move second child to first child ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
 0:45          's3' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
 0:45          Sequence
-0:45            mwpe second child to first child ( temp 4-component vector of float)
+0:45            move second child to first child ( temp 4-component vector of float)
 0:45              '@sampleResultShadow' ( temp 4-component vector of float)
 0:?               texture ( temp 4-component vector of float)
 0:45                Construct combined texture-sampler ( temp sampler2D)
@@ -673,7 +673,7 @@ gl_FragCoord origin is upper left
 0:45                Constant:
 0:45                  0.300000
 0:45                  0.310000
-0:45            mwpe second child to first child ( temp float)
+0:45            move second child to first child ( temp float)
 0:45              direct index ( temp float)
 0:45                c0: direct index for structure ( temp 2-component vector of float)
 0:45                  '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
@@ -685,7 +685,7 @@ gl_FragCoord origin is upper left
 0:45                '@sampleResultShadow' ( temp 4-component vector of float)
 0:45                Constant:
 0:45                  0 (const uint)
-0:45            mwpe second child to first child ( temp float)
+0:45            move second child to first child ( temp float)
 0:45              direct index ( temp float)
 0:45                c0: direct index for structure ( temp 2-component vector of float)
 0:45                  '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
@@ -697,7 +697,7 @@ gl_FragCoord origin is upper left
 0:45                '@sampleResultShadow' ( temp 4-component vector of float)
 0:45                Constant:
 0:45                  1 (const uint)
-0:45            mwpe second child to first child ( temp float)
+0:45            move second child to first child ( temp float)
 0:45              direct index ( temp float)
 0:45                c1: direct index for structure ( temp 1-component vector of float)
 0:45                  '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
@@ -711,10 +711,10 @@ gl_FragCoord origin is upper left
 0:45                  2 (const uint)
 0:45            '@sampleStructTemp' ( temp structure{ temp 2-component vector of float c0,  temp 1-component vector of float c1})
 0:46      Sequence
-0:46        mwpe second child to first child ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
+0:46        move second child to first child ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46          's4' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46          Sequence
-0:46            mwpe second child to first child ( temp 4-component vector of int)
+0:46            move second child to first child ( temp 4-component vector of int)
 0:46              '@sampleResultShadow' ( temp 4-component vector of int)
 0:?               texture ( temp 4-component vector of int)
 0:46                Construct combined texture-sampler ( temp isampler2D)
@@ -723,7 +723,7 @@ gl_FragCoord origin is upper left
 0:46                Constant:
 0:46                  0.400000
 0:46                  0.410000
-0:46            mwpe second child to first child ( temp int)
+0:46            move second child to first child ( temp int)
 0:46              c0: direct index for structure ( temp int)
 0:46                '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46                Constant:
@@ -732,7 +732,7 @@ gl_FragCoord origin is upper left
 0:46                '@sampleResultShadow' ( temp 4-component vector of int)
 0:46                Constant:
 0:46                  0 (const uint)
-0:46            mwpe second child to first child ( temp float)
+0:46            move second child to first child ( temp float)
 0:46              direct index ( temp float)
 0:46                c1: direct index for structure ( temp 2-component vector of int)
 0:46                  '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
@@ -745,7 +745,7 @@ gl_FragCoord origin is upper left
 0:46                  '@sampleResultShadow' ( temp 4-component vector of int)
 0:46                  Constant:
 0:46                    1 (const uint)
-0:46            mwpe second child to first child ( temp float)
+0:46            move second child to first child ( temp float)
 0:46              direct index ( temp float)
 0:46                c1: direct index for structure ( temp 2-component vector of int)
 0:46                  '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
@@ -758,7 +758,7 @@ gl_FragCoord origin is upper left
 0:46                  '@sampleResultShadow' ( temp 4-component vector of int)
 0:46                  Constant:
 0:46                    2 (const uint)
-0:46            mwpe second child to first child ( temp int)
+0:46            move second child to first child ( temp int)
 0:46              c2: direct index for structure ( temp int)
 0:46                '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:46                Constant:
@@ -769,10 +769,10 @@ gl_FragCoord origin is upper left
 0:46                  3 (const uint)
 0:46            '@sampleStructTemp' ( temp structure{ temp int c0,  temp 2-component vector of int c1,  temp int c2})
 0:47      Sequence
-0:47        mwpe second child to first child ( temp structure{ temp uint c0,  temp uint c1})
+0:47        move second child to first child ( temp structure{ temp uint c0,  temp uint c1})
 0:47          's5' ( temp structure{ temp uint c0,  temp uint c1})
 0:47          Sequence
-0:47            mwpe second child to first child ( temp 4-component vector of uint)
+0:47            move second child to first child ( temp 4-component vector of uint)
 0:47              '@sampleResultShadow' ( temp 4-component vector of uint)
 0:?               texture ( temp 4-component vector of uint)
 0:47                Construct combined texture-sampler ( temp usampler2D)
@@ -781,7 +781,7 @@ gl_FragCoord origin is upper left
 0:47                Constant:
 0:47                  0.500000
 0:47                  0.510000
-0:47            mwpe second child to first child ( temp uint)
+0:47            move second child to first child ( temp uint)
 0:47              c0: direct index for structure ( temp uint)
 0:47                '@sampleStructTemp' ( temp structure{ temp uint c0,  temp uint c1})
 0:47                Constant:
@@ -790,7 +790,7 @@ gl_FragCoord origin is upper left
 0:47                '@sampleResultShadow' ( temp 4-component vector of uint)
 0:47                Constant:
 0:47                  0 (const uint)
-0:47            mwpe second child to first child ( temp uint)
+0:47            move second child to first child ( temp uint)
 0:47              c1: direct index for structure ( temp uint)
 0:47                '@sampleStructTemp' ( temp structure{ temp uint c0,  temp uint c1})
 0:47                Constant:
@@ -801,17 +801,17 @@ gl_FragCoord origin is upper left
 0:47                  1 (const uint)
 0:47            '@sampleStructTemp' ( temp structure{ temp uint c0,  temp uint c1})
 0:49      Sequence
-0:49        mwpe second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
+0:49        move second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:49          'r0' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:49          Function Call: fn1(t2-tx-struct0-1; ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:49            'g_tTex2s1' ( uniform texture2D)
 0:50      Sequence
-0:50        mwpe second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
+0:50        move second child to first child ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:50          'r1' ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:50          Function Call: fn1(t2-tx-struct1-1; ( temp structure{ temp float c0,  temp 3-component vector of float c1})
 0:50            'g_tTex2s2' ( uniform texture2D)
 0:51      Sequence
-0:51        mwpe second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
+0:51        move second child to first child ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:51          'r2' ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:51          Function Call: fn1(t2-tx-struct0-1; ( temp structure{ temp float c0,  temp 2-component vector of float c1,  temp float c2})
 0:51            'g_tTex2s1a' ( uniform texture2D)
@@ -824,7 +824,7 @@ gl_FragCoord origin is upper left
 0:42  Function Definition: main( ( temp void)
 0:42    Function Parameters: 
 0:?     Sequence
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:42        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

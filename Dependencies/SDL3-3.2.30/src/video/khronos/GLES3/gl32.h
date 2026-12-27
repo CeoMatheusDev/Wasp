@@ -34,7 +34,7 @@ extern "C" {
  * Versions emitted: .*
  * Default extensions included: None
  * Additional extensions included: _nomatch_^
- * Extensions remwped: _nomatch_^
+ * Extensions removed: _nomatch_^
  */
 
 #ifndef GL_ES_VERSION_2_0
@@ -119,8 +119,8 @@ typedef khronos_uint8_t GLubyte;
 #define GL_DEPTH_TEST                     0x0B71
 #define GL_SCISSOR_TEST                   0x0C11
 #define GL_POLYGON_OFFSET_FILL            0x8037
-#define GL_SAMPLE_ALPHA_TO_CWPERAGE       0x809E
-#define GL_SAMPLE_CWPERAGE                0x80A0
+#define GL_SAMPLE_ALPHA_TO_COVERAGE       0x809E
+#define GL_SAMPLE_COVERAGE                0x80A0
 #define GL_NO_ERROR                       0
 #define GL_INVALID_ENUM                   0x0500
 #define GL_INVALID_VALUE                  0x0501
@@ -172,8 +172,8 @@ typedef khronos_uint8_t GLubyte;
 #define GL_TEXTURE_BINDING_2D             0x8069
 #define GL_SAMPLE_BUFFERS                 0x80A8
 #define GL_SAMPLES                        0x80A9
-#define GL_SAMPLE_CWPERAGE_VALUE          0x80AA
-#define GL_SAMPLE_CWPERAGE_INVERT         0x80AB
+#define GL_SAMPLE_COVERAGE_VALUE          0x80AA
+#define GL_SAMPLE_COVERAGE_INVERT         0x80AB
 #define GL_NUM_COMPRESSED_TEXTURE_FORMATS 0x86A2
 #define GL_COMPRESSED_TEXTURE_FORMATS     0x86A3
 #define GL_DONT_CARE                      0x1100
@@ -456,7 +456,7 @@ typedef void (GL_APIENTRYP PFNGLPOLYGONOFFSETPROC) (GLfloat factor, GLfloat unit
 typedef void (GL_APIENTRYP PFNGLREADPIXELSPROC) (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels);
 typedef void (GL_APIENTRYP PFNGLRELEASESHADERCOMPILERPROC) (void);
 typedef void (GL_APIENTRYP PFNGLRENDERBUFFERSTORAGEPROC) (GLenum target, GLenum internalformat, GLsizei width, GLsizei height);
-typedef void (GL_APIENTRYP PFNGLSAMPLECWPERAGEPROC) (GLfloat value, GLboolean invert);
+typedef void (GL_APIENTRYP PFNGLSAMPLECOVERAGEPROC) (GLfloat value, GLboolean invert);
 typedef void (GL_APIENTRYP PFNGLSCISSORPROC) (GLint x, GLint y, GLsizei width, GLsizei height);
 typedef void (GL_APIENTRYP PFNGLSHADERBINARYPROC) (GLsizei count, const GLuint *shaders, GLenum binaryformat, const void *binary, GLsizei length);
 typedef void (GL_APIENTRYP PFNGLSHADERSOURCEPROC) (GLuint shader, GLsizei count, const GLchar *const*string, const GLint *length);
@@ -599,7 +599,7 @@ GL_APICALL void GL_APIENTRY glPolygonOffset (GLfloat factor, GLfloat units);
 GL_APICALL void GL_APIENTRY glReadPixels (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels);
 GL_APICALL void GL_APIENTRY glReleaseShaderCompiler (void);
 GL_APICALL void GL_APIENTRY glRenderbufferStorage (GLenum target, GLenum internalformat, GLsizei width, GLsizei height);
-GL_APICALL void GL_APIENTRY glSampleCwperage (GLfloat value, GLboolean invert);
+GL_APICALL void GL_APIENTRY glSampleCoverage (GLfloat value, GLboolean invert);
 GL_APICALL void GL_APIENTRY glScissor (GLint x, GLint y, GLsizei width, GLsizei height);
 GL_APICALL void GL_APIENTRY glShaderBinary (GLsizei count, const GLuint *shaders, GLenum binaryformat, const void *binary, GLsizei length);
 GL_APICALL void GL_APIENTRY glShaderSource (GLuint shader, GLsizei count, const GLchar *const*string, const GLint *length);
@@ -1507,7 +1507,7 @@ typedef void (GL_APIENTRY  *GLDEBUGPROC)(GLenum source,GLenum type,GLuint id,GLe
 #define GL_MULTISAMPLE_LINE_WIDTH_GRANULARITY 0x9382
 #define GL_MULTIPLY                       0x9294
 #define GL_SCREEN                         0x9295
-#define GL_WPERLAY                        0x9296
+#define GL_OVERLAY                        0x9296
 #define GL_DARKEN                         0x9297
 #define GL_LIGHTEN                        0x9298
 #define GL_COLORDODGE                     0x9299
@@ -1558,7 +1558,7 @@ typedef void (GL_APIENTRY  *GLDEBUGPROC)(GLenum source,GLenum type,GLuint id,GLe
 #define GL_DEBUG_SEVERITY_LOW             0x9148
 #define GL_DEBUG_OUTPUT                   0x92E0
 #define GL_CONTEXT_FLAG_DEBUG_BIT         0x00000002
-#define GL_STACK_WPERFLOW                 0x0503
+#define GL_STACK_OVERFLOW                 0x0503
 #define GL_STACK_UNDERFLOW                0x0504
 #define GL_GEOMETRY_SHADER                0x8DD9
 #define GL_GEOMETRY_SHADER_BIT            0x00000004
@@ -1566,7 +1566,7 @@ typedef void (GL_APIENTRY  *GLDEBUGPROC)(GLenum source,GLenum type,GLuint id,GLe
 #define GL_GEOMETRY_INPUT_TYPE            0x8917
 #define GL_GEOMETRY_OUTPUT_TYPE           0x8918
 #define GL_GEOMETRY_SHADER_INVOCATIONS    0x887F
-#define GL_LAYER_PRWPOKING_VERTEX         0x825E
+#define GL_LAYER_PROVOKING_VERTEX         0x825E
 #define GL_LINES_ADJACENCY                0x000A
 #define GL_LINE_STRIP_ADJACENCY           0x000B
 #define GL_TRIANGLES_ADJACENCY            0x000C

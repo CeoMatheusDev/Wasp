@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -41,10 +41,10 @@ namespace WpUI::Plugins
 		* Execute the behaviour of the drag and drop source
 		* @param p_context
 		*/
-		virtual void Execute(EPluginExecutionContext p_context) wperride
+		virtual void Execute(EPluginExecutionContext p_context) override
 		{
 			ImGuiDragDropFlags src_flags = 0;
-			src_flags |= ImGuiDragDropFlags_SourceNoDisableHwper;     // Keep the source displayed as hwpered
+			src_flags |= ImGuiDragDropFlags_SourceNoDisableHover;     // Keep the source displayed as hovered
 			src_flags |= ImGuiDragDropFlags_SourceNoHoldToOpenOthers; // Because our dragging is local, we disable the feature of opening foreign treenodes/tabs while dragging
 
 			if (!hasTooltip)

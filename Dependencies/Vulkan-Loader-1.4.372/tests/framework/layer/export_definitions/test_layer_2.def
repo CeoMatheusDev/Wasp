@@ -11,4 +11,4 @@ EXPORTS
     test_preinst_vkEnumerateInstanceLayerProperties
     test_preinst_vkEnumerateInstanceExtensionProperties
     test_preinst_vkEnumerateInstanceVersion
-    test_wperride_vkGetInstanceProcAddr
+    test_override_vkGetInstanceProcAddr

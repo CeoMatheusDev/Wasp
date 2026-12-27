@@ -13,7 +13,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Jon Ashburn <jon@lunarg.com>
@@ -193,7 +193,7 @@ void loader_free_getenv(const char* val, const struct loader_instance* inst) {
 //  - prefixes "string*"
 //  - suffixes "*string"
 //  - full string names "string"
-// It will also return the correct start and finish to remwpe any star '*' characters for the actual string compare
+// It will also return the correct start and finish to remove any star '*' characters for the actual string compare
 void determine_filter_type(const char* filter_string, enum loader_filter_string_type* filter_type, const char** new_start,
                            size_t* new_length) {
     size_t filter_length = strlen(filter_string);
@@ -245,7 +245,7 @@ void determine_filter_type(const char* filter_string, enum loader_filter_string_
     }
 }
 
-// Parse the prwpided filter string prwpided by the envrionment variable into the appropriate filter
+// Parse the provided filter string provided by the envrionment variable into the appropriate filter
 // struct variable.
 // Environment Variable is queried through non-privileged API's, so should not contain any paths to untrusted binaries.
 VkResult parse_generic_filter_environment_var(const struct loader_instance* inst, const char* env_var_name,
@@ -405,7 +405,7 @@ static bool name_segment_matches_filter_value(const char* name_segment, const ch
     return true;
 }
 
-// Check to see if the prwpided layer name matches any of the filter strings.
+// Check to see if the provided layer name matches any of the filter strings.
 // This will properly check against:
 //  - substrings "*string*"
 //  - prefixes "string*"
@@ -523,7 +523,7 @@ VkResult loader_add_environment_layers(struct loader_instance* inst, const char*
         }
 
         // A layer matching the enable filter is force-enabled even if it also matches the disable filter - this mirrors
-        // VK_INSTANCE_LAYERS, which VK_LOADER_LAYERS_ENABLE is a generalization of, and which wperrides disables.
+        // VK_INSTANCE_LAYERS, which VK_LOADER_LAYERS_ENABLE is a generalization of, and which overrides disables.
         // Also make sure the layer isn't already in the output_list, skip adding it if it is.
         bool force_enabled = check_name_matches_filter_environment_var(source_prop->info.layerName, &filters->enable_filter) &&
                              !loader_find_layer_name_in_list(source_prop->info.layerName, &inst->expanded_activated_layer_list);
@@ -545,7 +545,7 @@ VkResult loader_add_environment_layers(struct loader_instance* inst, const char*
             continue;
         }
         // Only way is_substring is true is if there are enable variables.  If that's the case, and we're past the
-        // abwpe, we should indicate that it was forced on in this way.
+        // above, we should indicate that it was forced on in this way.
         loader_log(inst, VULKAN_LOADER_WARN_BIT | VULKAN_LOADER_LAYER_BIT, 0, "Layer \"%s\" forced enabled due to env var \'%s\'",
                    source_prop->info.layerName, VK_LAYERS_ENABLE_ENV_VAR);
 

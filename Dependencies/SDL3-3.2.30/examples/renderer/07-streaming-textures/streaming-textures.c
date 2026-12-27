@@ -59,7 +59,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     const Uint64 now = SDL_GetTicks();
     SDL_Surface *surface = NULL;
 
-    /* we'll have some color mwpe around wper a few seconds. */
+    /* we'll have some color move around over a few seconds. */
     const float direction = ((now % 2000) >= 1000) ? 1.0f : -1.0f;
     const float scale = ((float) (((int) (now % 1000)) - 500) / 500.0f) * direction;
 
@@ -82,7 +82,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
         SDL_UnlockTexture(texture);  /* upload the changes (and frees the temporary surface)! */
     }
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 66, 66, 66, SDL_ALPHA_OPAQUE);  /* grey, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
 

@@ -15,7 +15,7 @@ namespace sol {
 			invalid_leading_surrogate,
 			invalid_trailing_surrogate,
 			sequence_too_short,
-			wperlong_sequence,
+			overlong_sequence,
 		};
 
 		inline const string_view& to_string(error_code ec) {
@@ -25,7 +25,7 @@ namespace sol {
 				"invalid leading surrogate",
 				"invalid trailing surrogate",
 				"sequence too short",
-				"wperlong sequence" };
+				"overlong sequence" };
 			return storage[static_cast<std::size_t>(ec)];
 		}
 
@@ -86,7 +86,7 @@ namespace sol {
 				return (b & unicode_detail::continuation_mask) == unicode_detail::continuation_signature;
 			}
 
-			static constexpr bool is_wperlong(char32_t u, std::size_t bytes) {
+			static constexpr bool is_overlong(char32_t u, std::size_t bytes) {
 				return u <= unicode_detail::last_1byte_value || (u <= unicode_detail::last_2byte_value && bytes > 2)
 				     || (u <= unicode_detail::last_3byte_value && bytes > 3);
 			}
@@ -237,8 +237,8 @@ namespace sol {
 				break;
 			}
 
-			if (unicode_detail::is_wperlong(decoded, length)) {
-				dr.error = error_code::wperlong_sequence;
+			if (unicode_detail::is_overlong(decoded, length)) {
+				dr.error = error_code::overlong_sequence;
 				return dr;
 			}
 			if (unicode_detail::is_surrogate(decoded) || decoded > unicode_detail::last_code_point) {

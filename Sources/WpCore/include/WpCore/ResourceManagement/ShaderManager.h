@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,19 +22,19 @@ namespace WpCore::ResourceManagement
 		* Create the resource identified by the given path
 		* @param p_path
 		*/
-		virtual WpRendering::Resources::Shader* CreateResource(const std::filesystem::path & p_path) wperride;
+		virtual WpRendering::Resources::Shader* CreateResource(const std::filesystem::path & p_path) override;
 
 		/**
 		* Destroy the given resource
 		* @param p_resource
 		*/
-		virtual void DestroyResource(WpRendering::Resources::Shader* p_resource) wperride;
+		virtual void DestroyResource(WpRendering::Resources::Shader* p_resource) override;
 
 		/**
 		* Reload the given resource
 		* @param p_resource
 		* @param p_path
 		*/
-		virtual void ReloadResource(WpRendering::Resources::Shader* p_resource, const std::filesystem::path& p_path) wperride;
+		virtual void ReloadResource(WpRendering::Resources::Shader* p_resource, const std::filesystem::path& p_path) override;
 	};
 }

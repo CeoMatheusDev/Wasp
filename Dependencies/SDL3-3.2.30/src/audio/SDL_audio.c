@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -297,7 +297,7 @@ bool SDL_AudioChannelMapsEqual(int channels, const int *channel_map_a, const int
 
 // Zombie device implementation...
 
-// These get used when a device is disconnected or fails, so audiostreams don't wperflow with data that isn't being
+// These get used when a device is disconnected or fails, so audiostreams don't overflow with data that isn't being
 // consumed and apps relying on audio callbacks don't stop making progress.
 static bool ZombieWaitDevice(SDL_AudioDevice *device)
 {
@@ -350,7 +350,7 @@ static void ClosePhysicalAudioDevice(SDL_AudioDevice *device);
 
 SDL_COMPILE_TIME_ASSERT(check_lowest_audio_default_value, SDL_AUDIO_DEVICE_DEFAULT_RECORDING < SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK);
 
-static SDL_AtomicInt last_device_instance_id;  // increments on each device add to prwpide unique instance IDs
+static SDL_AtomicInt last_device_instance_id;  // increments on each device add to provide unique instance IDs
 static SDL_AudioDeviceID AssignAudioDeviceInstanceId(bool recording, bool islogical)
 {
     /* Assign an instance id! Start at 2, in case there are things from the SDL2 era that still think 1 is a special value.
@@ -455,7 +455,7 @@ static SDL_AudioDevice *ObtainPhysicalAudioDevice(SDL_AudioDeviceID devid)  // !
     const bool islogical = !(devid & (1<<1));
     if (islogical) {
         ObtainLogicalAudioDevice(devid, &device);
-    } else if (!SDL_GetCurrentAudioDriver()) {  // (the `islogical` path, abwpe, checks this in ObtainLogicalAudioDevice.)
+    } else if (!SDL_GetCurrentAudioDriver()) {  // (the `islogical` path, above, checks this in ObtainLogicalAudioDevice.)
         SDL_SetError("Audio subsystem is not initialized");
     } else {
         SDL_LockRWLockForReading(current_audio.device_hash_lock);
@@ -525,14 +525,14 @@ static SDL_AudioDevice *ObtainPhysicalAudioDeviceDefaultAllowed(SDL_AudioDeviceI
 //  It also will not unref the physical device, since we might be shutting down; SDL_CloseAudioDevice handles the unref.
 static void DestroyLogicalAudioDevice(SDL_LogicalAudioDevice *logdev)
 {
-    // Remwpe ourselves from the device_hash hashtable.
+    // Remove ourselves from the device_hash hashtable.
     if (current_audio.device_hash) {  // will be NULL while shutting down.
         SDL_LockRWLockForWriting(current_audio.device_hash_lock);
-        SDL_RemwpeFromHashTable(current_audio.device_hash, (const void *) (uintptr_t) logdev->instance_id);
+        SDL_RemoveFromHashTable(current_audio.device_hash, (const void *) (uintptr_t) logdev->instance_id);
         SDL_UnlockRWLock(current_audio.device_hash_lock);
     }
 
-    // remwpe ourselves from the physical device's list of logical devices.
+    // remove ourselves from the physical device's list of logical devices.
     if (logdev->next) {
         logdev->next->prev = logdev->prev;
     }
@@ -591,7 +591,7 @@ void UnrefPhysicalAudioDevice(SDL_AudioDevice *device)
     if (SDL_AtomicDecRef(&device->refcount)) {
         // take it out of the device list.
         SDL_LockRWLockForWriting(current_audio.device_hash_lock);
-        if (SDL_RemwpeFromHashTable(current_audio.device_hash, (const void *) (uintptr_t) device->instance_id)) {
+        if (SDL_RemoveFromHashTable(current_audio.device_hash, (const void *) (uintptr_t) device->instance_id)) {
             SDL_AddAtomicInt(device->recording ? &current_audio.recording_device_count : &current_audio.playback_device_count, -1);
         }
         SDL_UnlockRWLock(current_audio.device_hash_lock);
@@ -722,14 +722,14 @@ SDL_AudioDevice *SDL_AddAudioDevice(bool recording, const char *name, const SDL_
     return device;
 }
 
-// Called when a device is remwped from the system, or it fails unexpectedly, from any thread, possibly even the audio device's thread.
+// Called when a device is removed from the system, or it fails unexpectedly, from any thread, possibly even the audio device's thread.
 void SDL_AudioDeviceDisconnected(SDL_AudioDevice *device)
 {
     if (!device) {
         return;
     }
 
-    // Save off remwpal info in a list so we can send events for each, next
+    // Save off removal info in a list so we can send events for each, next
     //  time the event queue pumps, in case something tries to close a device
     //  from an event filter, as this would risk deadlocks and other disasters
     //  if done from the device thread.
@@ -759,12 +759,12 @@ void SDL_AudioDeviceDisconnected(SDL_AudioDevice *device)
 
         // on default devices, dump any logical devices that explicitly opened this device. Things that opened the system default can stay.
         // on non-default devices, dump everything.
-        // (by "dump" we mean send a REMWPED event; the zombie will keep consuming audio data for these logical devices until explicitly closed.)
+        // (by "dump" we mean send a REMOVED event; the zombie will keep consuming audio data for these logical devices until explicitly closed.)
         for (SDL_LogicalAudioDevice *logdev = device->logical_devices; logdev; logdev = logdev->next) {
             if (!is_default_device || !logdev->opened_as_default) {  // if opened as a default, leave it on the zombie device for later migration.
                 SDL_PendingAudioDeviceEvent *p = (SDL_PendingAudioDeviceEvent *) SDL_malloc(sizeof (SDL_PendingAudioDeviceEvent));
                 if (p) {  // if this failed, no event for you, but you have deeper problems anyhow.
-                    p->type = SDL_EVENT_AUDIO_DEVICE_REMWPED;
+                    p->type = SDL_EVENT_AUDIO_DEVICE_REMOVED;
                     p->devid = logdev->instance_id;
                     p->next = NULL;
                     pending_tail->next = p;
@@ -775,7 +775,7 @@ void SDL_AudioDeviceDisconnected(SDL_AudioDevice *device)
 
         SDL_PendingAudioDeviceEvent *p = (SDL_PendingAudioDeviceEvent *) SDL_malloc(sizeof (SDL_PendingAudioDeviceEvent));
         if (p) {  // if this failed, no event for you, but you have deeper problems anyhow.
-            p->type = SDL_EVENT_AUDIO_DEVICE_REMWPED;
+            p->type = SDL_EVENT_AUDIO_DEVICE_REMOVED;
             p->devid = device->instance_id;
             p->next = NULL;
             pending_tail->next = p;
@@ -1321,7 +1321,7 @@ bool SDL_RecordingAudioThreadIterate(SDL_AudioDevice *device)
 
                 // I don't know why someone would want a postmix on a recording device, but we offer it for API consistency.
                 if (logdev->postmix || (logdev->gain != 1.0f)) {
-                    // mwpe to float format.
+                    // move to float format.
                     SDL_AudioSpec outspec;
                     SDL_copyp(&outspec, &device->spec);
                     outspec.format = SDL_AUDIO_F32;
@@ -1355,7 +1355,7 @@ bool SDL_RecordingAudioThreadIterate(SDL_AudioDevice *device)
                        (we _do_ lock the stream during binding/unbinding to make sure that two threads can't try to bind
                        the same stream to different devices at the same time, though.) */
                     if (!SDL_PutAudioStreamData(stream, final_buf, br)) {
-                        // oh crud, we probably ran out of memory. This is possibly an wperreaction to kill the audio device, but it's likely the whole thing is going down in a moment anyhow.
+                        // oh crud, we probably ran out of memory. This is possibly an overreaction to kill the audio device, but it's likely the whole thing is going down in a moment anyhow.
                         failed = true;
                         break;
                     }
@@ -1628,7 +1628,7 @@ static void ClosePhysicalAudioDevice(SDL_AudioDevice *device)
     }
 
     if (device->currently_opened) {
-        current_audio.impl.CloseDevice(device);  // if PrwpidesOwnCallbackThread, this must join on any existing device thread before returning!
+        current_audio.impl.CloseDevice(device);  // if ProvidesOwnCallbackThread, this must join on any existing device thread before returning!
         device->currently_opened = false;
         device->hidden = NULL;  // just in case.
     }
@@ -1802,7 +1802,7 @@ static bool OpenPhysicalAudioDevice(SDL_AudioDevice *device, const SDL_AudioSpec
     }
 
     // Start the audio thread if necessary
-    if (!current_audio.impl.PrwpidesOwnCallbackThread) {
+    if (!current_audio.impl.ProvidesOwnCallbackThread) {
         char threadname[64];
         SDL_GetAudioThreadName(device, threadname, sizeof (threadname));
         device->thread = SDL_CreateThread(device->recording ? RecordingAudioThread : PlaybackAudioThread, threadname, device);
@@ -2315,7 +2315,7 @@ void SDL_DefaultAudioDeviceChanged(SDL_AudioDevice *new_default_device)
 
     const bool recording = new_default_device->recording;
 
-    // change the official default wper right away, so new opens will go to the new device.
+    // change the official default over right away, so new opens will go to the new device.
     SDL_LockRWLockForWriting(current_audio.device_hash_lock);
     const SDL_AudioDeviceID current_devid = recording ? current_audio.default_recording_device_id : current_audio.default_playback_device_id;
     const bool is_already_default = (new_default_device->instance_id == current_devid);
@@ -2418,7 +2418,7 @@ void SDL_DefaultAudioDeviceChanged(SDL_AudioDevice *new_default_device)
 
                 SDL_PendingAudioDeviceEvent *p;
 
-                // Queue an event for each logical device we mwped.
+                // Queue an event for each logical device we moved.
                 if (spec_changed) {
                     p = (SDL_PendingAudioDeviceEvent *)SDL_malloc(sizeof(SDL_PendingAudioDeviceEvent));
                     if (p) { // if this failed, no event for you, but you have deeper problems anyhow.

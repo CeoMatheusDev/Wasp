@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,14 +28,14 @@ PX_FORCE_INLINE __device__ PxU32 setContactPointAndForcePointers(PxsContactManag
 
 		if ((contactByteOffset + sizeof(PxContact)) > contactBytesLimit)
 		{
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-			contactByteOffset = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+			contactByteOffset = 0xFFFFFFFF; //overflow
 		}
 
 		if ((forceAndIndiceByteOffset + sizeof(PxU32)) > forceBytesLimit)
 		{
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-			forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+			forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 		}
 	
 		if (contactByteOffset != 0xFFFFFFFF)
@@ -93,11 +93,11 @@ PX_FORCE_INLINE __device__ PxU32 registerContactPatch(PxsContactManagerOutput* P
 
 		if ((patchIndex + sizeof(PxContactPatch)) > patchBytesLimit)
 		{
-			//patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-			//patchIndex = 0xFFFFFFFF; //wperflow
+			//patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+			//patchIndex = 0xFFFFFFFF; //overflow
 
-			patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-			patchIndex = 0xFFFFFFFF; //wperflow
+			patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+			patchIndex = 0xFFFFFFFF; //overflow
 
 			statusFlags &= (~PxsContactManagerStatusFlag::eTOUCH_KNOWN);
 			statusFlags |= PxsContactManagerStatusFlag::eHAS_NO_TOUCH;

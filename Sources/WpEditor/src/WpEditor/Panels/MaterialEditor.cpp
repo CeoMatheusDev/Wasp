@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -116,7 +116,7 @@ WpCore::Resources::Material * WpEditor::Panels::MaterialEditor::GetTarget() cons
 	return m_target;
 }
 
-void WpEditor::Panels::MaterialEditor::RemwpeTarget()
+void WpEditor::Panels::MaterialEditor::RemoveTarget()
 {
 	m_target = nullptr;
 	m_targetMaterialText->content.clear();
@@ -158,11 +158,11 @@ void WpEditor::Panels::MaterialEditor::OnMaterialDropped()
 	}
 	else
 	{
-		m_materialSettingsColumns->RemwpeAllWidgets();
+		m_materialSettingsColumns->RemoveAllWidgets();
 	}
 
 	m_materialProperties->enabled = false;
-	m_materialPropertiesColumns->RemwpeAllWidgets();
+	m_materialPropertiesColumns->RemoveAllWidgets();
 
 	if (m_target && m_target->GetShader())
 	{
@@ -188,8 +188,8 @@ void WpEditor::Panels::MaterialEditor::OnShaderDropped()
 	}
 	else
 	{
-		m_materialPropertiesColumns->RemwpeAllWidgets();
-		m_materialFeaturesColumns->RemwpeAllWidgets();
+		m_materialPropertiesColumns->RemoveAllWidgets();
+		m_materialFeaturesColumns->RemoveAllWidgets();
 	}
 }
 
@@ -197,7 +197,7 @@ void WpEditor::Panels::MaterialEditor::CreateHeaderButtons()
 {
 	auto& saveButton = CreateWidget<Buttons::Button>("Save");
 	saveButton.backgroundColor = WPUI_STYLE(SuccessButton);
-	saveButton.hwperedBackgroundColor = WPUI_STYLE(SuccessButtonHwpered);
+	saveButton.hoveredBackgroundColor = WPUI_STYLE(SuccessButtonHovered);
 	saveButton.clickedBackgroundColor = WPUI_STYLE(SuccessButtonActive);
 	saveButton.tooltip = "Save the current material to file";
 	saveButton.lineBreak = false;
@@ -259,7 +259,7 @@ void WpEditor::Panels::MaterialEditor::CreateHeaderButtons()
 
 	auto& resetButton = CreateWidget<Buttons::Button>("Reset");
 	resetButton.backgroundColor = WPUI_STYLE(DangerButton);
-	resetButton.hwperedBackgroundColor = WPUI_STYLE(DangerButtonHwpered);
+	resetButton.hoveredBackgroundColor = WPUI_STYLE(DangerButtonHovered);
 	resetButton.clickedBackgroundColor = WPUI_STYLE(DangerButtonActive);
 	resetButton.tooltip = "Reset the current material to its default state";
 	resetButton.ClickedEvent += std::bind(&MaterialEditor::Reset, this);
@@ -313,8 +313,8 @@ void WpEditor::Panels::MaterialEditor::CreateMaterialProperties()
 
 void WpEditor::Panels::MaterialEditor::GenerateMaterialSettingsContent()
 {
-	m_materialSettingsColumns->RemwpeAllWidgets(); // Ensure that the m_shaderSettingsColumns is empty
-	m_materialPipelineStateColumns->RemwpeAllWidgets(); // Ensure that the m_materialADvancedSettingsColumns is empty
+	m_materialSettingsColumns->RemoveAllWidgets(); // Ensure that the m_shaderSettingsColumns is empty
+	m_materialPipelineStateColumns->RemoveAllWidgets(); // Ensure that the m_materialADvancedSettingsColumns is empty
 
 	GUIDrawer::DrawBoolean(*m_materialPipelineStateColumns, "Blendable", std::bind(&WpCore::Resources::Material::IsBlendable, m_target), std::bind(&WpCore::Resources::Material::SetBlendable, m_target, std::placeholders::_1));
 	GUIDrawer::DrawBoolean(*m_materialPipelineStateColumns, "Back-face Culling", std::bind(&WpCore::Resources::Material::HasBackfaceCulling, m_target), std::bind(&WpCore::Resources::Material::SetBackfaceCulling, m_target, std::placeholders::_1));
@@ -335,7 +335,7 @@ void WpEditor::Panels::MaterialEditor::GenerateMaterialSettingsContent()
 
 void WpEditor::Panels::MaterialEditor::GenerateMaterialFeaturesContent()
 {
-	m_materialFeaturesColumns->RemwpeAllWidgets();
+	m_materialFeaturesColumns->RemoveAllWidgets();
 
 	if (m_target && m_target->GetShader())
 	{
@@ -358,7 +358,7 @@ void WpEditor::Panels::MaterialEditor::GenerateMaterialFeaturesContent()
 					}
 					else
 					{
-						m_target->RemwpeFeature(feature);
+						m_target->RemoveFeature(feature);
 						GenerateMaterialPropertiesContent();
 					}
 				}
@@ -372,7 +372,7 @@ void WpEditor::Panels::MaterialEditor::GenerateMaterialPropertiesContent()
 	using namespace WpRendering::Settings;
 	using namespace WpRendering::Resources;
 
-	m_materialPropertiesColumns->RemwpeAllWidgets(); // Ensure that the m_shaderSettingsColumns is empty
+	m_materialPropertiesColumns->RemoveAllWidgets(); // Ensure that the m_shaderSettingsColumns is empty
 
 	if (!m_target->HasShader())
 	{

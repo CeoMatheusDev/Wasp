@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -37,19 +37,19 @@ namespace WpUI::Widgets::Layout
 		GroupCollapsable(const std::string& p_name = "");
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 
 	public:
 		std::string name;
 		bool closable = false;
 		bool opened = true;
 		bool reorderable = false;
-		bool canMwpeUp = true;
-		bool canMwpeDown = true;
+		bool canMoveUp = true;
+		bool canMoveDown = true;
 		std::vector<HeaderAction> actions;
 		WpTools::Eventing::Event<> CloseEvent;
 		WpTools::Eventing::Event<> OpenEvent;
-		WpTools::Eventing::Event<> MwpeUpEvent;
-		WpTools::Eventing::Event<> MwpeDownEvent;
+		WpTools::Eventing::Event<> MoveUpEvent;
+		WpTools::Eventing::Event<> MoveDownEvent;
 	};
 }

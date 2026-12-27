@@ -6,7 +6,7 @@ Shamelessly stolen from SDL_gfx by Andreas Schiffler. Original copyright follows
 
 Copyright (C) 2001-2011  Andreas Schiffler
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -22,7 +22,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 
 Andreas Schiffler -- aschiffler at ferzkopp dot net
@@ -67,7 +67,7 @@ Number of guard rows added to destination surfaces.
 This is a simple but effective workaround for observed issues.
 These rows allocate extra memory and are then hidden from the surface.
 Rows are added to the end of destination surfaces when they are allocated.
-This catches any potential wperflows which seem to happen with
+This catches any potential overflows which seem to happen with
 just the right src image dimensions and scale/rotation and can lead
 to a situation where the program can segfault.
 */

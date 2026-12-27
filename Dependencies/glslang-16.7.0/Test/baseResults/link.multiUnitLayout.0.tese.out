@@ -8,7 +8,7 @@ triangle order = cw
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp 4-component vector of float)
+0:9        move second child to first child ( temp 4-component vector of float)
 0:9          'p0' ( temp 4-component vector of float)
 0:9          vector-scale ( temp 4-component vector of float)
 0:9            direct index ( temp float)
@@ -23,7 +23,7 @@ triangle order = cw
 0:9              Constant:
 0:9                0 (const int)
 0:10      Sequence
-0:10        mwpe second child to first child ( temp 4-component vector of float)
+0:10        move second child to first child ( temp 4-component vector of float)
 0:10          'p1' ( temp 4-component vector of float)
 0:10          vector-scale ( temp 4-component vector of float)
 0:10            direct index ( temp float)
@@ -38,7 +38,7 @@ triangle order = cw
 0:10              Constant:
 0:10                0 (const int)
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:11          'p2' ( temp 4-component vector of float)
 0:11          vector-scale ( temp 4-component vector of float)
 0:11            direct index ( temp float)
@@ -52,7 +52,7 @@ triangle order = cw
 0:11                  2 (const int)
 0:11              Constant:
 0:11                0 (const int)
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:12        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:12          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:12          Constant:
@@ -96,7 +96,7 @@ triangle order = cw
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp 4-component vector of float)
+0:9        move second child to first child ( temp 4-component vector of float)
 0:9          'p0' ( temp 4-component vector of float)
 0:9          vector-scale ( temp 4-component vector of float)
 0:9            direct index ( temp float)
@@ -111,7 +111,7 @@ triangle order = cw
 0:9              Constant:
 0:9                0 (const int)
 0:10      Sequence
-0:10        mwpe second child to first child ( temp 4-component vector of float)
+0:10        move second child to first child ( temp 4-component vector of float)
 0:10          'p1' ( temp 4-component vector of float)
 0:10          vector-scale ( temp 4-component vector of float)
 0:10            direct index ( temp float)
@@ -126,7 +126,7 @@ triangle order = cw
 0:10              Constant:
 0:10                0 (const int)
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:11          'p2' ( temp 4-component vector of float)
 0:11          vector-scale ( temp 4-component vector of float)
 0:11            direct index ( temp float)
@@ -140,7 +140,7 @@ triangle order = cw
 0:11                  2 (const int)
 0:11              Constant:
 0:11                0 (const int)
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:12        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:12          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:12          Constant:

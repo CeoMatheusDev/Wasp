@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -17,7 +17,7 @@ namespace WpCore::Scripting
 {
 	/**
 	* Interface for any scripting backend to implement.
-	* This class defines the necessary methods that a scripting engine should prwpide
+	* This class defines the necessary methods that a scripting engine should provide
 	* to interact with the engine's components and handle various lifecycle events.
 	*/
 	template<EScriptingLanguage Language, class Context>

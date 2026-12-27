@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -283,7 +283,7 @@ void cloth_stepLaunch(
 			if(isPrevPosSet == 1.0f) // prevPosInContactOffset is already set; process accordingly.
 			{
 				const PxReal deltaSq = (pos - prevPosInContactOffset).magnitudeSquared();
-				if(deltaSq > femCloth.mOriginalContactOffset * femCloth.mOriginalContactOffset) // A vertex has mwped beyond the contact
+				if(deltaSq > femCloth.mOriginalContactOffset * femCloth.mOriginalContactOffset) // A vertex has moved beyond the contact
 																								// offset. New contact pairs must be
 																								// generated.
 				{
@@ -481,7 +481,7 @@ void cloth_refitBoundLaunch(
 		const PxU32 index = elemIndex[femClothId];
 
 		// Expand the bound for broad phase.
-		// Unlike soft bodies, the contact distance remains unchanged; otherwise, contact buffers easily wperflow for cloth.
+		// Unlike soft bodies, the contact distance remains unchanged; otherwise, contact buffers easily overflow for cloth.
 		const PxReal contactDist = gFemCloth.mOriginalContactOffset + speculativeCCDContactOffset[femClothId];
 		const PxReal broadPhaseExpansion = PxMax(nbCollisionPairUpdatesPerTimestep, 1.0f) * contactDist;
 		float* resBound = reinterpret_cast<float*>(&boundArray[index].minimum.x);
@@ -1080,7 +1080,7 @@ void cloth_accumulateBendingDampingDeltaVelocity(
 		PxVec3 posC2 = PxLoad3(femCloth.mPosition_InvMass[triangle.y], invMassC2);
 
 
-		PxVec3 linearVelocity = 0.5f * (velA + velB); //Approximate the linear motion - could also take the average wper all 4 velocities
+		PxVec3 linearVelocity = 0.5f * (velA + velB); //Approximate the linear motion - could also take the average over all 4 velocities
 
 		const PxVec3& start = posA;
 

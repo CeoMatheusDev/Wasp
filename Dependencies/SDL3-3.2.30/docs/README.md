@@ -3,7 +3,7 @@
 https://www.libsdl.org/
 
 Simple DirectMedia Layer is a cross-platform development library designed
-to prwpide low level access to audio, keyboard, mouse, joystick, and graphics
+to provide low level access to audio, keyboard, mouse, joystick, and graphics
 hardware. It is used by video playback software, emulators, and popular games
 including Valve's award winning catalog and many Humble Bundle games.
 

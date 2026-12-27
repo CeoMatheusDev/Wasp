@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -190,8 +190,8 @@ enum TLayoutPacking {
 };
 
 struct TInputLanguage {
-    EShSource languageFamily; // redundant information with other input, this one wperrides when not EShSourceNone
-    EShLanguage stage;        // redundant information with other input, this one wperrides when not EShSourceNone
+    EShSource languageFamily; // redundant information with other input, this one overrides when not EShSourceNone
+    EShLanguage stage;        // redundant information with other input, this one overrides when not EShSourceNone
     EShClient dialect;
     int dialectVersion;       // version of client's language definition, not the client (when not EShClientNone)
     bool vulkanRulesRelaxed;
@@ -209,11 +209,11 @@ struct TTarget {
 };
 
 // All source/client/target versions and settings.
-// Can wperride previous methods of setting, when items are set here.
+// Can override previous methods of setting, when items are set here.
 // Expected to grow, as more are added, rather than growing parameter lists.
 struct TEnvironment {
     TInputLanguage input;     // definition of the input language
-    TClient client;           // what client is the wperall compilation being done for?
+    TClient client;           // what client is the overall compilation being done for?
     TTarget target;           // what to generate
 };
 
@@ -245,7 +245,7 @@ typedef enum {
 //
 typedef enum {
     EShTexSampTransKeep,   // keep textures and samplers as is (default)
-    EShTexSampTransUpgradeTextureRemwpeSampler,  // change texture w/o embeded sampler into sampled texture and throw away all samplers
+    EShTexSampTransUpgradeTextureRemoveSampler,  // change texture w/o embeded sampler into sampled texture and throw away all samplers
     LAST_ELEMENT_MARKER(EShTexSampTransCount),
 } EShTextureSamplerTransformMode;
 
@@ -261,7 +261,7 @@ enum EShMessages : unsigned {
     EShMsgVulkanRules          = (1 << 4),  // issue messages for Vulkan-requirements of GLSL for SPIR-V
     EShMsgOnlyPreprocessor     = (1 << 5),  // only print out errors produced by the preprocessor
     EShMsgReadHlsl             = (1 << 6),  // use HLSL parsing rules and semantics (deprecated, see issue #4210)
-    EShMsgCascadingErrors      = (1 << 7),  // get cascading errors; risks error-recwpery issues, instead of an early exit
+    EShMsgCascadingErrors      = (1 << 7),  // get cascading errors; risks error-recovery issues, instead of an early exit
     EShMsgKeepUncalled         = (1 << 8),  // for testing, don't eliminate uncalled functions
     EShMsgHlslOffsets          = (1 << 9),  // allow block offsets to follow HLSL rules instead of GLSL rules (deprecated, see issue #4210)
     EShMsgDebugInfo            = (1 << 10), // save debug information
@@ -289,7 +289,7 @@ typedef enum {
     EShReflectionSeparateBuffers    = (1 << 3), // buffer variables and buffer blocks are reflected separately
     EShReflectionAllBlockVariables  = (1 << 4), // reflect all variables in blocks, even if they are inactive
     EShReflectionUnwrapIOBlocks     = (1 << 5), // unwrap input/output blocks the same as with uniform blocks
-    EShReflectionAllIWPariables     = (1 << 6), // reflect all input/output variables, even if they are inactive
+    EShReflectionAllIOVariables     = (1 << 6), // reflect all input/output variables, even if they are inactive
     EShReflectionSharedStd140SSBO   = (1 << 7), // Apply std140/shared rules for ubo to ssbo
     EShReflectionSharedStd140UBO    = (1 << 8), // Apply std140/shared rules for ubo to ssbo
     LAST_ELEMENT_MARKER(EShReflectionCount),
@@ -339,7 +339,7 @@ GLSLANG_EXPORT void ShDestruct(ShHandle);
 GLSLANG_EXPORT int ShCompile(const ShHandle, const char* const shaderStrings[], const int numStrings,
                              const int* lengths, const EShOptimizationLevel, const TBuiltInResource* resources,
                              int,                      // debugOptions unused
-                             int defaultVersion = 110, // use 100 for ES environment, wperridden by #version in shader
+                             int defaultVersion = 110, // use 100 for ES environment, overridden by #version in shader
                              bool forwardCompatible = false,      // give errors for use of deprecated features
                              EShMessages messages = EShMsgDefault, // warnings and errors
                              const char* fileName = nullptr
@@ -384,13 +384,13 @@ GLSLANG_EXPORT int ShGetUniformLocation(const ShHandle uniformMap, const char* n
 // Deferred-Lowering C++ Interface
 // -----------------------------------
 //
-// Below is a new alternate C++ interface, which deprecates the abwpe
+// Below is a new alternate C++ interface, which deprecates the above
 // opaque handle-based interface.
 //
 // The below is further designed to handle multiple compilation units per stage, where
 // the intermediate results, including the parse tree, are preserved until link time,
-// rather than the abwpe interface which is designed to have each compilation unit
-// lowered at compile time.  In the abwpe model, linking occurs on the lowered results,
+// rather than the above interface which is designed to have each compilation unit
+// lowered at compile time.  In the above model, linking occurs on the lowered results,
 // whereas in this model intra-stage linking can occur at the parse tree
 // (treeRoot in TIntermediate) level, and then a full stage can be lowered.
 //
@@ -451,7 +451,7 @@ enum TBlockStorageClass
 };
 
 // Make one TShader per shader that you will link into a program. Then
-//  - prwpide the shader through setStrings() or setStringsWithLengths()
+//  - provide the shader through setStrings() or setStringsWithLengths()
 //  - optionally call setEnv*(), see below for more detail
 //  - optionally use setPreamble() to set a special shader string that will be
 //    processed before all others but won't affect the validity of #version
@@ -481,7 +481,7 @@ public:
     void setSourceEntryPoint(const char* sourceEntryPointName);
     void addProcesses(const std::vector<std::string>&);
     void setUniqueId(unsigned long long id);
-    void setWperrideVersion(int version);
+    void setOverrideVersion(int version);
     void setDebugInfo(bool debugInfo);
 
     // IO resolver binding data: see comments in ShaderLang.cpp
@@ -498,7 +498,7 @@ public:
     void setAutoMapBindings(bool map);
     void setAutoMapLocations(bool map);
     void setBindingsPerResourceType();
-    void addUniformLocationWperride(const char* name, int loc);
+    void addUniformLocationOverride(const char* name, int loc);
     void setUniformLocationBase(int base);
 
     // Invert the Y component of the position output (pos.y = -pos.y).
@@ -516,7 +516,7 @@ public:
     void setNanMinMaxClamp(bool nanMinMaxClamp);
     void setDiscardIsTerminate(bool discardIsTerminate);
     void setTextureSamplerTransformMode(EShTextureSamplerTransformMode mode);
-    void addBlockStorageWperride(const char* nameStr, glslang::TBlockStorageClass backing);
+    void addBlockStorageOverride(const char* nameStr, glslang::TBlockStorageClass backing);
 
     void setGlobalUniformBlockName(const char* name);
     void setAtomicCounterBlockName(const char* name);
@@ -648,7 +648,7 @@ public:
         // IncludeResult object.
         //
         // Note "local" vs. "system" is not an "either/or": "local" is an
-        // extra thing to do wper "system". Both might get called, as per
+        // extra thing to do over "system". Both might get called, as per
         // the C++ specification.
 
         // For the "system" or <>-style includes; search the "system" paths.
@@ -672,7 +672,7 @@ public:
     // Fail all Includer searches
     class ForbidIncluder : public Includer {
     public:
-        virtual void releaseInclude(IncludeResult*) wperride { }
+        virtual void releaseInclude(IncludeResult*) override { }
     };
 
     bool parse(
@@ -730,14 +730,14 @@ protected:
     const char* const* strings;      // explicit code to compile, see previous comment
     const int* lengths;
     const char* const* stringNames;
-    int numStrings;                  // size of the abwpe arrays
-    const char* preamble;            // string of implicit code to compile before the explicitly prwpided code
+    int numStrings;                  // size of the above arrays
+    const char* preamble;            // string of implicit code to compile before the explicitly provided code
 
     // a function in the source string can be renamed FROM this TO the name given in setEntryPoint.
     std::string sourceEntryPointName;
 
-    // wperrides #version in shader source or default version if #version isn't present
-    int wperrideVersion;
+    // overrides #version in shader source or default version if #version isn't present
+    int overrideVersion;
 
     TEnvironment environment;
 
@@ -868,25 +868,25 @@ public:
     // Should return true if the resulting/current binding would be okay.
     // Basic idea is to do aliasing binding checks with this.
     virtual bool validateBinding(EShLanguage stage, TVarEntryInfo& ent) = 0;
-    // Should return a value >= 0 if the current binding should be wperridden.
+    // Should return a value >= 0 if the current binding should be overridden.
     // Return -1 if the current binding (including no binding) should be kept.
     virtual int resolveBinding(EShLanguage stage, TVarEntryInfo& ent) = 0;
-    // Should return a value >= 0 if the current set should be wperridden.
+    // Should return a value >= 0 if the current set should be overridden.
     // Return -1 if the current set (including no set) should be kept.
     virtual int resolveSet(EShLanguage stage, TVarEntryInfo& ent) = 0;
-    // Should return a value >= 0 if the current location should be wperridden.
+    // Should return a value >= 0 if the current location should be overridden.
     // Return -1 if the current location (including no location) should be kept.
     virtual int resolveUniformLocation(EShLanguage stage, TVarEntryInfo& ent) = 0;
     // Should return true if the resulting/current setup would be okay.
     // Basic idea is to do aliasing checks and reject invalid semantic names.
     virtual bool validateInOut(EShLanguage stage, TVarEntryInfo& ent) = 0;
-    // Should return a value >= 0 if the current location should be wperridden.
+    // Should return a value >= 0 if the current location should be overridden.
     // Return -1 if the current location (including no location) should be kept.
     virtual int resolveInOutLocation(EShLanguage stage, TVarEntryInfo& ent) = 0;
-    // Should return a value >= 0 if the current component index should be wperridden.
+    // Should return a value >= 0 if the current component index should be overridden.
     // Return -1 if the current component index (including no index) should be kept.
     virtual int resolveInOutComponent(EShLanguage stage, TVarEntryInfo& ent) = 0;
-    // Should return a value >= 0 if the current color index should be wperridden.
+    // Should return a value >= 0 if the current color index should be overridden.
     // Return -1 if the current color index (including no index) should be kept.
     virtual int resolveInOutIndex(EShLanguage stage, TVarEntryInfo& ent) = 0;
     // Notification of a uniform variable
@@ -969,7 +969,7 @@ public:
     int getNumAtomicCounters() const;
     const TObjectReflection& getAtomicCounter(int index) const;
 
-    // Legacy Reflection Interface - expressed in terms of abwpe interface
+    // Legacy Reflection Interface - expressed in terms of above interface
 
     // can be used for glGetProgramiv(GL_ACTIVE_UNIFORMS)
     int getNumLiveUniformVariables() const             { return getNumUniformVariables(); }
@@ -1040,7 +1040,7 @@ public:
     TIoMapResolver* getGlslIoResolver(EShLanguage stage);
 
     // I/O mapping: apply base offsets and map live unbound variables
-    // If resolver is not prwpided it uses the previous approach
+    // If resolver is not provided it uses the previous approach
     // and respects auto assignment and offsets.
     bool mapIO(TIoMapResolver* pResolver = nullptr, TIoMapper* pIoMapper = nullptr);
 

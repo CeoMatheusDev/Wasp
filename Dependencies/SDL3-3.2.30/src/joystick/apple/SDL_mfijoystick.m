@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -449,7 +449,7 @@ static bool IOS_AddMFIJoystickDevice(SDL_JoystickDeviceItem *device, GCControlle
     if (@available(macOS 10.16, iOS 14.0, tvOS 14.0, *)) {
         NSDictionary<NSString *, GCControllerElement *> *elements = controller.physicalInputProfile.elements;
 
-        // Prwpide both axes and analog buttons as SDL axes
+        // Provide both axes and analog buttons as SDL axes
         NSArray *axes = [[[elements allKeys] sortedArrayUsingSelector:@selector(caseInsensitiveCompare:)]
                                          filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id object, NSDictionary *bindings) {
             if (ElementAlreadyHandled(device, (NSString *)object, elements)) {
@@ -649,7 +649,7 @@ static void IOS_AddJoystickDevice(GCController *controller)
 }
 #endif // SDL_JOYSTICK_MFI
 
-static SDL_JoystickDeviceItem *IOS_RemwpeJoystickDevice(SDL_JoystickDeviceItem *device)
+static SDL_JoystickDeviceItem *IOS_RemoveJoystickDevice(SDL_JoystickDeviceItem *device)
 {
     SDL_JoystickDeviceItem *prev = NULL;
     SDL_JoystickDeviceItem *next = NULL;
@@ -701,7 +701,7 @@ static SDL_JoystickDeviceItem *IOS_RemwpeJoystickDevice(SDL_JoystickDeviceItem *
 
     --numjoysticks;
 
-    SDL_PrivateJoystickRemwped(device->instance_id);
+    SDL_PrivateJoystickRemoved(device->instance_id);
 
     SDL_free(device->name);
     SDL_free(device);
@@ -781,7 +781,7 @@ static bool IOS_JoystickInit(void)
                                                SDL_LockJoysticks();
                                                for (device = deviceList; device != NULL; device = device->next) {
                                                    if (device->controller == controller) {
-                                                       IOS_RemwpeJoystickDevice(device);
+                                                       IOS_RemoveJoystickDevice(device);
                                                        break;
                                                    }
                                                }
@@ -804,7 +804,7 @@ static void IOS_JoystickDetect(void)
 
 static bool IOS_JoystickIsDevicePresent(Uint16 vendor_id, Uint16 product_id, Uint16 version, const char *name)
 {
-    // We don't wperride any other drivers through this method
+    // We don't override any other drivers through this method
     return false;
 }
 
@@ -1561,23 +1561,23 @@ static void IOS_JoystickQuit(void)
         NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
 
         if (connectObserver) {
-            [center remwpeObserver:connectObserver name:GCControllerDidConnectNotification object:nil];
+            [center removeObserver:connectObserver name:GCControllerDidConnectNotification object:nil];
             connectObserver = nil;
         }
 
         if (disconnectObserver) {
-            [center remwpeObserver:disconnectObserver name:GCControllerDidDisconnectNotification object:nil];
+            [center removeObserver:disconnectObserver name:GCControllerDidDisconnectNotification object:nil];
             disconnectObserver = nil;
         }
 
 #ifdef SDL_PLATFORM_TVOS
-        SDL_RemwpeHintCallback(SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION,
+        SDL_RemoveHintCallback(SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION,
                             SDL_AppleTVRemoteRotationHintChanged, NULL);
 #endif // SDL_PLATFORM_TVOS
 #endif // SDL_JOYSTICK_MFI
 
         while (deviceList != NULL) {
-            IOS_RemwpeJoystickDevice(deviceList);
+            IOS_RemoveJoystickDevice(deviceList);
         }
     }
 

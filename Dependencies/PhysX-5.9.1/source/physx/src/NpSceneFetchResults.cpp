@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -517,9 +517,9 @@ bool NpScene::fetchResults(bool block, PxU32* errorState)
 			}
 #endif
 
-			NpOmniPvdSceneClient& wpdClient = getSceneWpdClientInternal();
-			wpdClient.resetForces();
-			wpdClient.incrementFrame(*pvdWriter, true);
+			NpOmniPvdSceneClient& ovdClient = getSceneOvdClientInternal();
+			ovdClient.resetForces();
+			ovdClient.incrementFrame(*pvdWriter, true);
 			OMNI_PVD_WRITE_SCOPE_END
 		}
 #endif
@@ -580,7 +580,7 @@ namespace
 			setContextId(contextID);
 		}
 
-		virtual void run()	PX_WPERRIDE PX_FINAL
+		virtual void run()	PX_OVERRIDE PX_FINAL
 		{
 			PxSimulationEventCallback* callback = mScene->getSimulationEventCallback();
 			if (!callback)
@@ -599,7 +599,7 @@ namespace
 			mScene->unlockRead();
 		}
 
-		virtual const char* getName() const	PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE PX_FINAL
 		{
 			return "NpContactCallbackTask";
 		}
@@ -623,7 +623,7 @@ void NpScene::processCallbacks(PxBaseTask* continuation)
 	{
 		NpContactCallbackTask* task = PX_PLACEMENT_NEW(flushPool->allocate(sizeof(NpContactCallbackTask)), NpContactCallbackTask)(this, contactPairs+i, getContextId(), PxMin(nbToProcess, nbPairs - i));
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 	}
 }
 
@@ -655,9 +655,9 @@ void NpScene::fetchResultsFinish(PxU32* errorState)
 			OMNI_PVD_GET_WRITER(pvdWriter)
 			if (pvdWriter)
 			{
-				NpOmniPvdSceneClient& wpdClient = getSceneWpdClientInternal();
-				wpdClient.resetForces();
-				wpdClient.incrementFrame(*pvdWriter, true);
+				NpOmniPvdSceneClient& ovdClient = getSceneOvdClientInternal();
+				ovdClient.resetForces();
+				ovdClient.incrementFrame(*pvdWriter, true);
 			}
 		}
 #endif

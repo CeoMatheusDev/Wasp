@@ -1,5 +1,5 @@
 loopsArtificial.frag
-WARNING: 0:14: varying deprecated in version 130; may be remwped in future release
+WARNING: 0:14: varying deprecated in version 130; may be removed in future release
 
 Shader version: 130
 0:? Sequence
@@ -7,7 +7,7 @@ Shader version: 130
 0:53    Function Parameters: 
 0:55    Sequence
 0:55      Sequence
-0:55        mwpe second child to first child ( temp 4-component vector of float)
+0:55        move second child to first child ( temp 4-component vector of float)
 0:55          'color' ( temp 4-component vector of float)
 0:55          'BaseColor' ( smooth in 4-component vector of float)
 0:71      Loop with condition not tested first
@@ -162,7 +162,7 @@ Shader version: 130
 0:91              'd4' ( uniform float)
 0:94      Post-Increment ( temp 4-component vector of float)
 0:94        'color' ( temp 4-component vector of float)
-0:95      mwpe second child to first child ( temp 4-component vector of float)
+0:95      move second child to first child ( temp 4-component vector of float)
 0:95        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:95        'color' ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -224,7 +224,7 @@ Shader version: 130
 0:53    Function Parameters: 
 0:55    Sequence
 0:55      Sequence
-0:55        mwpe second child to first child ( temp 4-component vector of float)
+0:55        move second child to first child ( temp 4-component vector of float)
 0:55          'color' ( temp 4-component vector of float)
 0:55          'BaseColor' ( smooth in 4-component vector of float)
 0:71      Loop with condition not tested first
@@ -379,7 +379,7 @@ Shader version: 130
 0:91              'd4' ( uniform float)
 0:94      Post-Increment ( temp 4-component vector of float)
 0:94        'color' ( temp 4-component vector of float)
-0:95      mwpe second child to first child ( temp 4-component vector of float)
+0:95      move second child to first child ( temp 4-component vector of float)
 0:95        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:95        'color' ( temp 4-component vector of float)
 0:?   Linker Objects

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,7 +14,7 @@ AABBManagerBase::AABBManagerBase(	BroadPhase& bp, BoundsArray& boundsArray, Pinn
 									PxU32 maxNbAggregates, PxU32 maxNbShapes, VirtualAllocatorCallback& allocator, PxU64 contextID,
 									PxPairFilteringMode::Enum kineKineFilteringMode, PxPairFilteringMode::Enum staticKineFilteringMode) :
 	mAddedHandleMap			(allocator),
-	mRemwpedHandleMap		(allocator),
+	mRemovedHandleMap		(allocator),
 	mChangedHandleMap		(allocator),
 	mGroups					(allocator),
 	mEnvIDs					(allocator),
@@ -23,7 +23,7 @@ AABBManagerBase::AABBManagerBase(	BroadPhase& bp, BoundsArray& boundsArray, Pinn
 	mFilters				(kineKineFilteringMode == PxPairFilteringMode::eKILL, staticKineFilteringMode == PxPairFilteringMode::eKILL),
 	mAddedHandles			(allocator),
 	mUpdatedHandles			(allocator),
-	mRemwpedHandles			(allocator),
+	mRemovedHandles			(allocator),
 	mBroadPhase				(bp),
 	mBoundsArray			(boundsArray),
 	mUsedSize				(0),
@@ -41,10 +41,10 @@ AABBManagerBase::AABBManagerBase(	BroadPhase& bp, BoundsArray& boundsArray, Pinn
 	mContextID				(contextID),
 	mOriginShifted			(false)
 {
-	PX_UNUSED(maxNbAggregates);	// PT: TODO: use it or remwpe it
+	PX_UNUSED(maxNbAggregates);	// PT: TODO: use it or remove it
 	reserveShapeSpace(PxMax(maxNbShapes, 1u));
 
-	//	mCreatedWperlaps.reserve(16000);
+	//	mCreatedOverlaps.reserve(16000);
 }
 
 void AABBManagerBase::reserveShapeSpace(PxU32 nbTotalBounds)
@@ -54,7 +54,7 @@ void AABBManagerBase::reserveShapeSpace(PxU32 nbTotalBounds)
 	mVolumeData.resize(nbTotalBounds);					//KS - must be initialized so that userData is NULL for SQ-only shapes
 	mContactDistance.resizeUninitialized(nbTotalBounds);
 	mAddedHandleMap.resize(nbTotalBounds);
-	mRemwpedHandleMap.resize(nbTotalBounds);
+	mRemovedHandleMap.resize(nbTotalBounds);
 }
 
 void AABBManagerBase::reserveSpaceForBounds(BoundsIndex index)

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -15,11 +15,11 @@ WpRendering::Graphics::Texture& WpRendering::Resources::Texture::GetTexture()
 
 WpRendering::Resources::Texture::Texture(const std::string p_path, std::unique_ptr<WpRendering::Graphics::Texture>&& p_texture) : path(p_path)
 {
-	SetTexture(std::mwpe(p_texture));
+	SetTexture(std::move(p_texture));
 }
 
 void WpRendering::Resources::Texture::SetTexture(std::unique_ptr<WpRendering::Graphics::Texture>&& p_texture)
 {
 	WPASSERT(p_texture != nullptr, "Cannot assign an invalid texture!");
-	m_texture = std::mwpe(p_texture);
+	m_texture = std::move(p_texture);
 }

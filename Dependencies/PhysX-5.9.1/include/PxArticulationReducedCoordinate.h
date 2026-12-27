@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -332,7 +332,7 @@ namespace physx
 		// Members and memory below here are not zeroed when zeroCache is called, and are not included in the size returned by PxArticulationReducedCoordinate::getCacheDataSize.
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Constraint coefficient matrix.
 
@@ -344,7 +344,7 @@ namespace physx
 		PX_DEPRECATED PxReal*			coefficientMatrix;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Constraint lambda values (impulses applied by the respective constraints).
 
@@ -406,7 +406,7 @@ namespace physx
 		Setting a higher position iteration count may therefore help in scenarios where the articulation
 		is subject to many constraints; for example, a manipulator articulation with drives and joint limits
 		that is grasping objects, or several such articulations interacting through contacts. Other situations
-		where higher position iterations may imprwpe simulation fidelity are: large mass ratios within the
+		where higher position iterations may improve simulation fidelity are: large mass ratios within the
 		articulation or between the articulation and an object in contact with it; or strong drives in the
 		articulation being used to manipulate a light object.
 
@@ -433,7 +433,7 @@ namespace physx
 		/**
 		\brief Returns true if this articulation is sleeping.
 
-		When an actor does not mwpe for a period of time, it is no longer simulated in order to reduce computational cost. This state
+		When an actor does not move for a period of time, it is no longer simulated in order to reduce computational cost. This state
 		is called sleeping. However, because the object automatically wakes up when it is either touched by an awake object,
 		or a sleep-affecting property is changed by the user, the entire sleep mechanism should be transparent to the user.
 
@@ -441,7 +441,7 @@ namespace physx
 		if at least one of the following holds:
 
 		\li The wake counter of any link in the articulation is positive (see #setWakeCounter()).
-		\li The mass-normalized energy of any link in the articulation is abwpe a threshold (see #setSleepThreshold()).
+		\li The mass-normalized energy of any link in the articulation is above a threshold (see #setSleepThreshold()).
 		\li A non-zero force or torque has been applied to any joint or link.
 
 		If an articulation is sleeping, the following state is guaranteed:
@@ -450,7 +450,7 @@ namespace physx
 		\li The linear and angular velocity of all links is zero.
 		\li There is no force update pending.
 
-		When an articulation gets inserted into a scene, it will be considered asleep if all the points abwpe hold, else it will
+		When an articulation gets inserted into a scene, it will be considered asleep if all the points above hold, else it will
 		be treated as awake.
 
 		If an articulation is asleep after the call to #PxScene::fetchResults() returns, it is guaranteed that the poses of the
@@ -492,7 +492,7 @@ namespace physx
 		/**
 		\brief Sets the mass-normalized kinetic energy threshold below which the articulation may participate in stabilization.
 
-		Articulations whose kinetic energy divided by their mass is abwpe this threshold will not participate in stabilization.
+		Articulations whose kinetic energy divided by their mass is above this threshold will not participate in stabilization.
 
 		This value has no effect if PxSceneFlag::eENABLE_STABILIZATION was not enabled on the PxSceneDesc.
 
@@ -509,7 +509,7 @@ namespace physx
 		/**
 		\brief Returns the mass-normalized kinetic energy below which the articulation may participate in stabilization.
 
-		Articulations whose kinetic energy divided by their mass is abwpe this threshold will not participate in stabilization.
+		Articulations whose kinetic energy divided by their mass is above this threshold will not participate in stabilization.
 
 		\return The energy threshold for participating in stabilization.
 
@@ -580,12 +580,12 @@ namespace physx
 		\return The new link, or NULL if the link cannot be created.
 
 		\note Creating a link is not allowed while the articulation is in a scene. In order to add a link,
-		remwpe and then re-add the articulation to the scene.
+		remove and then re-add the articulation to the scene.
 
 		\note  When the articulation is added to a scene, the root link adopts the specified pose. The pose of the 
 		root link is propagated through the ensemble of links from parent to child after accounting for each child's 
 		inbound joint frames and the joint positions set by PxArticulationJointReducedCoordinate::setJointPosition().
-		As a consequence, the pose of each non-root link is automatically wperwritten when adding the articulation to the scene.
+		As a consequence, the pose of each non-root link is automatically overwritten when adding the articulation to the scene.
 
 		\see PxArticulationLink
 		*/
@@ -600,7 +600,7 @@ namespace physx
 
 		\note This call does not release any PxArticulationCache instance that has been instantiated using #createCache()
 		*/
-		virtual		void				release() PX_WPERRIDE = 0;
+		virtual		void				release() PX_OVERRIDE = 0;
 
 		/**
 		\brief Returns the number of links in the articulation.
@@ -748,7 +748,7 @@ namespace physx
 		virtual		PxU32					getCacheDataSize() const = 0;
 
 		/**
-		\brief Zeroes all data in the articulation cache, except user-prwpided and scratch memory, and cache version.
+		\brief Zeroes all data in the articulation cache, except user-provided and scratch memory, and cache version.
 
 		\note This call may only be made on articulations that are in a scene.
 
@@ -851,11 +851,11 @@ namespace physx
 		/**
 		\brief Computes the forces required to counteract gravitational forces for the given articulation pose.
 
-		In the case of a fixed-base articulation, the gravity compensation force accounts for the gravity on all the links and prwpides
+		In the case of a fixed-base articulation, the gravity compensation force accounts for the gravity on all the links and provides
 		the force required to compensate the gravitational forces for all the joint DoFs.
 		The indexing follows the internal DOF index order, see PxArticulationCache::jointVelocity.
 
-		In the case of a floating-base articulation, the gravity compensation force also accounts for the gravity on the root link and also prwpides
+		In the case of a floating-base articulation, the gravity compensation force also accounts for the gravity on the root link and also provides
 		the force on the root required to compensate its gravitational force. The indexing is:
 			| Root force X | Root force Y | Root force Z | Root torque X | Root torque Y | Root torque Z | Force/Torque DOF 0 | ... | Force/Torque DOF N |
 
@@ -906,7 +906,7 @@ namespace physx
 		- Inputs:	External forces on links (in cache), articulation pose (joint positions + base transform).
 		- Outputs:	Joint forces to counteract the external forces (in cache).
 
-		- Only the external spatial forces prwpided in the cache and the articulation pose are considered in the computation.
+		- Only the external spatial forces provided in the cache and the articulation pose are considered in the computation.
 		- The external spatial forces are with respect to the links' centers of mass, and not the actor's origin.
 		- commonInit() must be called before the computation, and after setting the articulation pose via applyCache().
 
@@ -971,7 +971,7 @@ namespace physx
 		virtual		void					computeDenseJacobian(PxArticulationCache& cache, PxU32& nRows, PxU32& nCols) const = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Computes the coefficient matrix for contact forces.
 
@@ -989,7 +989,7 @@ namespace physx
 		virtual	PX_DEPRECATED	void		computeCoefficientMatrix(PxArticulationCache& cache) const = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Computes the lambda values when the test impulse is 1.
 
@@ -1072,7 +1072,7 @@ namespace physx
 		virtual		void					computeCentroidalMomentumMatrix(PxArticulationCache& cache) const = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Adds a loop joint to the articulation system for inverse dynamics.
 
@@ -1085,18 +1085,18 @@ namespace physx
 		virtual	PX_DEPRECATED	void		addLoopJoint(PxConstraint* joint) = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
-		\brief Remwpes a loop joint from the articulation for inverse dynamics.
+		\brief Removes a loop joint from the articulation for inverse dynamics.
 
 		\note This call may not be made during simulation.
 
-		\param[in] joint The joint to remwpe.
+		\param[in] joint The joint to remove.
 		*/
-		virtual	PX_DEPRECATED	void		remwpeLoopJoint(PxConstraint* joint) = 0;
+		virtual	PX_DEPRECATED	void		removeLoopJoint(PxConstraint* joint) = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Returns the number of loop joints in the articulation for inverse dynamics.
 
@@ -1105,7 +1105,7 @@ namespace physx
 		virtual	PX_DEPRECATED	PxU32		getNbLoopJoints() const = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 		\brief Returns the set of loop constraints (i.e. joints) in the articulation.
 
 		\param[in] userBuffer Target buffer for the constraint pointers.
@@ -1118,7 +1118,7 @@ namespace physx
 		virtual	PX_DEPRECATED	PxU32		getLoopJoints(PxConstraint** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const = 0;
 
 		/**
-		\deprecated The API related to loop joints will be remwped in a future version once a replacement is made available.
+		\deprecated The API related to loop joints will be removed in a future version once a replacement is made available.
 
 		\brief Returns the required size of the coefficient matrix in the articulation.
 
@@ -1282,7 +1282,7 @@ namespace physx
 		\return The new spatial tendon.
 
 		\note Creating a spatial tendon is not allowed while the articulation is in a scene. In order to
-		add the tendon, remwpe and then re-add the articulation to the scene.
+		add the tendon, remove and then re-add the articulation to the scene.
 
 		\note The spatial tendon is released with PxArticulationReducedCoordinate::release()
 
@@ -1296,7 +1296,7 @@ namespace physx
 		\return The new fixed tendon.
 
 		\note Creating a fixed tendon is not allowed while the articulation is in a scene. In order to
-		add the tendon, remwpe and then re-add the articulation to the scene.
+		add the tendon, remove and then re-add the articulation to the scene.
 
 		\note The fixed tendon is released with PxArticulationReducedCoordinate::release()
 
@@ -1428,7 +1428,7 @@ namespace physx
 
 		\return The string name.
 		*/
-		virtual		const char*				getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL { return "PxArticulationReducedCoordinate"; }
+		virtual		const char*				getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL { return "PxArticulationReducedCoordinate"; }
 
 		virtual								~PxArticulationReducedCoordinate() {}
 
@@ -1438,7 +1438,7 @@ namespace physx
 		PX_INLINE							PxArticulationReducedCoordinate(PxType concreteType, PxBaseFlags baseFlags) : PxBase(concreteType, baseFlags), userData(NULL)   {}
 		PX_INLINE							PxArticulationReducedCoordinate(PxBaseFlags baseFlags) : PxBase(baseFlags) {}
 
-		virtual		bool			isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxArticulationReducedCoordinate", PxBase); }
+		virtual		bool			isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxArticulationReducedCoordinate", PxBase); }
 	};
 
 #if PX_VC

@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of Google Inc. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -415,8 +415,8 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.aggOps.frag",
         "spv.always-discard.frag",
         "spv.always-discard2.frag",
-        "spv.arbPostDepthCwperage.frag",
-        "spv.arbPostDepthCwperage_Error.frag",
+        "spv.arbPostDepthCoverage.frag",
+        "spv.arbPostDepthCoverage_Error.frag",
         "spv.atomicCounter.comp",
         "spv.bitCast.frag",
         "spv.bool.vert",
@@ -487,10 +487,10 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.ext.ShaderTileImage.depth_stencil.frag",
         "spv.ext.ShaderTileImage.subpassinput.frag",
         "spv.ext.ShaderTileImage.typemismatch.frag",
-        "spv.ext.ShaderTileImage.wperlap.frag",
+        "spv.ext.ShaderTileImage.overlap.frag",
         "spv.ext.ShaderTileImage.wronglayout.frag",
-        "spv.extPostDepthCwperage.frag",
-        "spv.extPostDepthCwperage_Error.frag",
+        "spv.extPostDepthCoverage.frag",
+        "spv.extPostDepthCoverage_Error.frag",
         "spv.float16convertonlyarith.comp",
         "spv.float16convertonlystorage.comp",
         "spv.flowControl.frag",
@@ -503,7 +503,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.fragmentDensity-neg.frag",
         "spv.fsi.frag",
         "spv.fsi_Error.frag",
-        "spv.fullyCwpered.frag",
+        "spv.fullyCovered.frag",
         "spv.functionCall.frag",
         "spv.functionControlAttributes.frag",
         "spv.functionControlAttributes.error.frag",
@@ -582,7 +582,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.sample.frag",
         "spv.sampleId.frag",
         "spv.samplePosition.frag",
-        "spv.sampleMaskWperrideCwperage.frag",
+        "spv.sampleMaskOverrideCoverage.frag",
         "spv.samplerRect_Error.frag",
         "spv.scalarlayout.frag",
         "spv.scalarlayoutfloat16.frag",
@@ -1236,7 +1236,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.rankShift.comp",
         "spv.specConst.vert",
         "spv.specTexture.frag",
-        "spv.WPR_multiview.vert",
+        "spv.OVR_multiview.vert",
         "spv.uniformInitializer.frag",
         "spv.uniformInitializerSpecConstant.frag",
         "spv.uniformInitializerStruct.frag",
@@ -1245,7 +1245,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.viewportArray2.perVertex.notRequested.tesc",
         "spv.xfbOffsetOnBlockMembersAssignment.vert",
         "spv.xfbOffsetOnStructMembersAssignment.vert",
-        "spv.xfbWperlapOffsetCheckWithBlockAndMember.vert",
+        "spv.xfbOverlapOffsetCheckWithBlockAndMember.vert",
         "spv.xfbStrideJustOnce.vert",
     })),
     FileNameAsCustomTestSuffix
@@ -1355,7 +1355,7 @@ INSTANTIATE_TEST_SUITE_P(
 INSTANTIATE_TEST_SUITE_P(
     Glsl, CompileVulkanToSpirvTestNV,
     ::testing::ValuesIn(std::vector<std::string>({
-    "spv.sampleMaskWperrideCwperage.frag",
+    "spv.sampleMaskOverrideCoverage.frag",
     "spv.GeometryShaderPassthrough.geom",
     "spv.viewportArray2.vert",
     "spv.viewportArray2.tesc",

@@ -4,7 +4,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, prwpided that this notice
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -62,7 +62,7 @@ typedef unsigned int u_int32_t;
 	ix0 = *(n0+(int*)&x);			* high word of x *
 	ix1 = *((1-n0)+(int*)&x);		* low word of x *
    to dig two 32 bit words out of the 64 bit IEEE floating point
-   value.  That is non-ANSI, and, morewper, the gcc instruction
+   value.  That is non-ANSI, and, moreover, the gcc instruction
    scheduler gets it wrong.  We instead use the following macros.
    Unlike the original code, we determine the endianness at compile
    time, not at run time; I don't see much benefit to selecting

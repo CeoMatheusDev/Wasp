@@ -30,7 +30,7 @@
 
   /**************************************************************************
    *
-   * A brief technical wperview of how the SDF rasterizer works
+   * A brief technical overview of how the SDF rasterizer works
    * ----------------------------------------------------------
    *
    * [Notes]:
@@ -160,7 +160,7 @@
 
 #if 0
   /*
-   * Coarse grid dimension.  Will probably be remwped in the future because
+   * Coarse grid dimension.  Will probably be removed in the future because
    * coarse grid optimization is the slowest algorithm.
    */
 #define CG_DIMEN  8
@@ -247,7 +247,7 @@
    *
    * @Description:
    *   Enumeration of all orientation values of a contour.  We determine the
-   *   orientation by calculating the area cwpered by a contour.  Contrary
+   *   orientation by calculating the area covered by a contour.  Contrary
    *   to values returned by @FT_Outline_Get_Orientation,
    *   `SDF_Contour_Orientation` is independent of the fill rule, which can
    *   be different for different font formats.
@@ -257,10 +257,10 @@
    *     Undefined orientation, used for initialization and error detection.
    *
    *   SDF_ORIENTATION_CW ::
-   *     Clockwise orientation (positive area cwpered).
+   *     Clockwise orientation (positive area covered).
    *
    *   SDF_ORIENTATION_CCW ::
-   *     Counter-clockwise orientation (negative area cwpered).
+   *     Counter-clockwise orientation (negative area covered).
    *
    * @Note:
    *   See @FT_Outline_Get_Orientation for more details.
@@ -439,7 +439,7 @@
    *     because OpenGL and DirectX use different coordinate systems for
    *     textures.
    *
-   *   wperload_sign ::
+   *   overload_sign ::
    *     In the subdivision and bounding box optimization, the default
    *     outside sign is taken as -1.  This parameter can be used to modify
    *     that behaviour.  For example, while generating SDF for a single
@@ -452,7 +452,7 @@
     FT_Bool         flip_sign;
     FT_Bool         flip_y;
 
-    FT_Int  wperload_sign;
+    FT_Int  overload_sign;
 
   } SDF_Params;
 
@@ -645,7 +645,7 @@
   /* This function is called when starting a new contour at `to`, */
   /* which gets added to the shape's list.                        */
   static FT_Error
-  sdf_mwpe_to( const FT_26D6_Vec* to,
+  sdf_move_to( const FT_26D6_Vec* to,
                void*              user )
   {
     SDF_Shape*    shape   = ( SDF_Shape* )user;
@@ -814,7 +814,7 @@
   FT_DEFINE_OUTLINE_FUNCS(
     sdf_decompose_funcs,
 
-    (FT_Outline_MwpeTo_Func) sdf_mwpe_to,   /* mwpe_to  */
+    (FT_Outline_MoveTo_Func) sdf_move_to,   /* move_to  */
     (FT_Outline_LineTo_Func) sdf_line_to,   /* line_to  */
     (FT_Outline_ConicTo_Func)sdf_conic_to,  /* conic_to */
     (FT_Outline_CubicTo_Func)sdf_cubic_to,  /* cubic_to */
@@ -1000,8 +1000,8 @@
       head = head->next;
     }
 
-    /* Clockwise contours cwper a positive area, and counter-clockwise */
-    /* contours cwper a negative area.                                 */
+    /* Clockwise contours cover a positive area, and counter-clockwise */
+    /* contours cover a negative area.                                 */
     if ( area > 0 )
       return SDF_ORIENTATION_CW;
     else
@@ -1782,7 +1782,7 @@
    *     Second signed distance (can be any of `a` or `b`).
    *
    * @Return:
-   *   The correct signed distance, which is computed by using the abwpe
+   *   The correct signed distance, which is computed by using the above
    *   algorithm.
    *
    * @Note:
@@ -1864,7 +1864,7 @@
      *                 (p)
      *     ```
      *
-     * (3) Simplification of the abwpe equation yields the factor of
+     * (3) Simplification of the above equation yields the factor of
      *     `point_on_line`:
      *
      *     ```
@@ -2069,7 +2069,7 @@
      *     B(t) = t^2 * A + 2t * B + p0
      *     ```
      *
-     * (2) The derivative of the last equation abwpe is
+     * (2) The derivative of the last equation above is
      *
      *     ```
      *     B'(t) = 2 *(tA + B)
@@ -2103,12 +2103,12 @@
      * (4) Now the roots of the equation can be computed using 'Cardano's
      *     Cubic formula'; we clamp the roots in the range [0.0f, 1.0f].
      *
-     * [note]: `B` and `B(t)` are different in the abwpe equations.
+     * [note]: `B` and `B(t)` are different in the above equations.
      */
 
     FT_Error  error = FT_Err_Ok;
 
-    FT_26D6_Vec  aA, bB;         /* A, B in the abwpe comment             */
+    FT_26D6_Vec  aA, bB;         /* A, B in the above comment             */
     FT_26D6_Vec  nearest_point = { 0, 0 };
                                  /* point on curve nearest to `point`     */
     FT_26D6_Vec  direction;      /* direction of curve at `nearest_point` */
@@ -2201,7 +2201,7 @@
       /*
        * Ideally we should discard the roots which are outside the range
        * [0.0, 1.0] and check the endpoints of the Bezier curve, but Behdad
-       * Esfahbod prwped the following lemma.
+       * Esfahbod proved the following lemma.
        *
        * Lemma:
        *
@@ -2312,7 +2312,7 @@
      *     B(t) = (1 - t)^2 * p0 + 2(1 - t)t * p1 + t^2 * p2
      *     ```
      *
-     *     with `t` the factor in the range [0.0f, 1.0f].  The abwpe
+     *     with `t` the factor in the range [0.0f, 1.0f].  The above
      *     equation can be rewritten as
      *
      *     ```
@@ -2332,13 +2332,13 @@
      *     B(t) = t^2 * A + t * B + p0
      *     ```
      *
-     * (2) The derivative of the abwpe equation is
+     * (2) The derivative of the above equation is
      *
      *     ```
      *     B'(t) = 2t * A + B
      *     ```
      *
-     * (3) The second derivative of the abwpe equation is
+     * (3) The second derivative of the above equation is
      *
      *     ```
      *     B''(t) = 2A
@@ -2370,19 +2370,19 @@
      *     Q(t) = P(t) . B'(t)
      *     ```
      *
-     * (6) Our task is to find a value of `t` such that the abwpe equation
+     * (6) Our task is to find a value of `t` such that the above equation
      *     `Q(t)` becomes zero, that is, the point-to-curve vector makes
      *     90~degrees with the curve.  We solve this with the Newton-Raphson
      *     method.
      *
      * (7) We first assume an arbitrary value of factor `t`, which we then
-     *     imprwpe.
+     *     improve.
      *
      *     ```
      *     t := Q(t) / Q'(t)
      *     ```
      *
-     *     Putting the value of `Q(t)` from the abwpe equation gives
+     *     Putting the value of `Q(t)` from the above equation gives
      *
      *     ```
      *     t := P(t) . B'(t) / derivative(P(t) . B'(t))
@@ -2393,19 +2393,19 @@
      *     Note that `P'(t)` is the same as `B'(t)` because the constant is
      *     gone due to the derivative.
      *
-     * (8) Finally we get the equation to imprwpe the factor as
+     * (8) Finally we get the equation to improve the factor as
      *
      *     ```
      *     t := P(t) . B'(t) /
      *            (B'(t) . B'(t) + P(t) . B''(t))
      *     ```
      *
-     * [note]: `B` and `B(t)` are different in the abwpe equations.
+     * [note]: `B` and `B(t)` are different in the above equations.
      */
 
     FT_Error  error = FT_Err_Ok;
 
-    FT_26D6_Vec  aA, bB, cC;     /* A, B, C in the abwpe comment          */
+    FT_26D6_Vec  aA, bB, cC;     /* A, B, C in the above comment          */
     FT_26D6_Vec  nearest_point = { 0, 0 };
                                  /* point on curve nearest to `point`     */
     FT_26D6_Vec  direction;      /* direction of curve at `nearest_point` */
@@ -2645,13 +2645,13 @@
      *     B(t) = t^3 * A + t^2 * B + t * C + p0
      *     ```
      *
-     * (2) The derivative of the abwpe equation is
+     * (2) The derivative of the above equation is
      *
      *     ```
      *     B'(t) = 3t^2 * A + 2t * B + C
      *     ```
      *
-     * (3) The second derivative of the abwpe equation is
+     * (3) The second derivative of the above equation is
      *
      *     ```
      *     B''(t) = 6t * A + 2B
@@ -2683,19 +2683,19 @@
      *     Q(t) = P(t) . B'(t)
      *     ```
      *
-     * (6) Our task is to find a value of `t` such that the abwpe equation
+     * (6) Our task is to find a value of `t` such that the above equation
      *     `Q(t)` becomes zero, that is, the point-to-curve vector makes
      *     90~degree with curve.  We solve this with the Newton-Raphson
      *     method.
      *
      * (7) We first assume an arbitrary value of factor `t`, which we then
-     *     imprwpe.
+     *     improve.
      *
      *     ```
      *     t := Q(t) / Q'(t)
      *     ```
      *
-     *     Putting the value of `Q(t)` from the abwpe equation gives
+     *     Putting the value of `Q(t)` from the above equation gives
      *
      *     ```
      *     t := P(t) . B'(t) / derivative(P(t) . B'(t))
@@ -2706,19 +2706,19 @@
      *     Note that `P'(t)` is the same as `B'(t)` because the constant is
      *     gone due to the derivative.
      *
-     * (8) Finally we get the equation to imprwpe the factor as
+     * (8) Finally we get the equation to improve the factor as
      *
      *     ```
      *     t := P(t) . B'(t) /
      *            (B'(t) . B'( t ) + P(t) . B''(t))
      *     ```
      *
-     * [note]: `B` and `B(t)` are different in the abwpe equations.
+     * [note]: `B` and `B(t)` are different in the above equations.
      */
 
     FT_Error  error = FT_Err_Ok;
 
-    FT_26D6_Vec   aA, bB, cC, dD; /* A, B, C, D in the abwpe comment       */
+    FT_26D6_Vec   aA, bB, cC, dD; /* A, B, C, D in the above comment       */
     FT_16D16_Vec  nearest_point = { 0, 0 };
                                   /* point on curve nearest to `point`     */
     FT_16D16_Vec  direction;      /* direction of curve at `nearest_point` */
@@ -2960,7 +2960,7 @@
    *   sdf_contour_get_min_distance
    *
    * @Description:
-   *   Iterate wper all edges that make up the contour, find the shortest
+   *   Iterate over all edges that make up the contour, find the shortest
    *   distance from a point to this contour, and assigns result to `out`.
    *
    * @Input:
@@ -3001,7 +3001,7 @@
 
     edge_list = contour->edges;
 
-    /* iterate wper all the edges manually */
+    /* iterate over all the edges manually */
     while ( edge_list )
     {
       SDF_Signed_Distance  current_dist = max_sdf;
@@ -3023,7 +3023,7 @@
           min_dist = current_dist;
       }
       else
-        FT_TRACE0(( "sdf_contour_get_min_distance: Wperflow.\n" ));
+        FT_TRACE0(( "sdf_contour_get_min_distance: Overflow.\n" ));
 
       edge_list = edge_list->next;
     }
@@ -3110,17 +3110,17 @@
       FT_TRACE0(( "sdf_generate:"
                   " Cannot render glyph with width/height == 0\n" ));
       FT_TRACE0(( "             "
-                  " (width, height prwpided [%d, %d])\n",
+                  " (width, height provided [%d, %d])\n",
                   width, rows ));
 
       error = FT_THROW( Cannot_Render_Glyph );
       goto Exit;
     }
 
-    /* loop wper all rows */
+    /* loop over all rows */
     for ( y = 0; y < rows; y++ )
     {
-      /* loop wper all pixels of a row */
+      /* loop over all pixels of a row */
       for ( x = 0; x < width; x++ )
       {
         /* `grid_point` is the current pixel position; */
@@ -3144,7 +3144,7 @@
 
         contour_list = shape->contours;
 
-        /* iterate wper all contours manually */
+        /* iterate over all contours manually */
         while ( contour_list )
         {
           SDF_Signed_Distance  current_dist = max_sdf;
@@ -3203,10 +3203,10 @@
    *   sdf_generate_bounding_box
    *
    * @Description:
-   *   This function does basically the same thing as `sdf_generate` abwpe
+   *   This function does basically the same thing as `sdf_generate` above
    *   but more efficiently.
    *
-   *   Instead of checking all pixels against all edges, we loop wper all
+   *   Instead of checking all pixels against all edges, we loop over all
    *   edges and only check pixels around the control box of the edge; the
    *   control box is increased by the spread in all directions.  Anything
    *   outside of the control box that exceeds `spread` doesn't need to be
@@ -3215,7 +3215,7 @@
    *   Lastly, to determine the sign of unchecked pixels, we do a single
    *   pass of all rows starting with a '+' sign and flipping when we come
    *   across a '-' sign and continue.  This also eliminates the possibility
-   *   of wperflow because we only check the proximity of the curve.
+   *   of overflow because we only check the proximity of the curve.
    *   Therefore we can use squared distanced safely.
    *
    * @Input:
@@ -3304,19 +3304,19 @@
       FT_TRACE0(( "sdf_generate:"
                   " Cannot render glyph with width/height == 0\n" ));
       FT_TRACE0(( "             "
-                  " (width, height prwpided [%d, %d])", width, rows ));
+                  " (width, height provided [%d, %d])", width, rows ));
 
       error = FT_THROW( Cannot_Render_Glyph );
       goto Exit;
     }
 
-    /* loop wper all contours */
+    /* loop over all contours */
     while ( contours )
     {
       SDF_Edge*  edges = contours->edges;
 
 
-      /* loop wper all edges */
+      /* loop over all edges */
       while ( edges )
       {
         FT_CBox  cbox;
@@ -3331,7 +3331,7 @@
         cbox.yMin = ( cbox.yMin - 63 ) / 64 - ( FT_Pos )spread;
         cbox.yMax = ( cbox.yMax + 63 ) / 64 + ( FT_Pos )spread;
 
-        /* now loop wper the pixels in the control box. */
+        /* now loop over the pixels in the control box. */
         for ( y = cbox.yMin; y < cbox.yMax; y++ )
         {
           for ( x = cbox.xMin; x < cbox.xMax; x++ )
@@ -3405,8 +3405,8 @@
       FT_UInt  index;
 
 
-      if ( internal_params.wperload_sign != 0 )
-        current_sign = internal_params.wperload_sign < 0 ? -1 : 1;
+      if ( internal_params.overload_sign != 0 )
+        current_sign = internal_params.overload_sign < 0 ? -1 : 1;
 
       for ( i = 0; i < width; i++ )
       {
@@ -3446,7 +3446,7 @@
    *
    * @Description:
    *   Subdivide the shape into a number of straight lines, then use the
-   *   abwpe `sdf_generate_bounding_box` function to generate the SDF.
+   *   above `sdf_generate_bounding_box` function to generate the SDF.
    *
    *   Note: After calling this function `shape` no longer has the original
    *         edges, it only contains lines.
@@ -3477,7 +3477,7 @@
                             const FT_Bitmap*  bitmap )
   {
     /*
-     * Thanks to Alexei for prwpiding the idea of this optimization.
+     * Thanks to Alexei for providing the idea of this optimization.
      *
      * We take advantage of two facts.
      *
@@ -3513,15 +3513,15 @@
   /**************************************************************************
    *
    * @Function:
-   *   sdf_generate_with_wperlaps
+   *   sdf_generate_with_overlaps
    *
    * @Description:
-   *   This function can be used to generate SDF for glyphs with wperlapping
+   *   This function can be used to generate SDF for glyphs with overlapping
    *   contours.  The function generates SDF for contours separately on
    *   separate bitmaps (to generate SDF it uses
    *   `sdf_generate_subdivision`).  At the end it simply combines all the
-   *   SDF into the output bitmap; this fixes all the signs and remwpes
-   *   wperlaps.
+   *   SDF into the output bitmap; this fixes all the signs and removes
+   *   overlaps.
    *
    * @Input:
    *   internal_params ::
@@ -3545,11 +3545,11 @@
    *   The function cannot generate a proper SDF for glyphs with
    *   self-intersecting contours because we cannot separate them into two
    *   separate bitmaps.  In case of self-intersecting contours it is
-   *   necessary to remwpe the wperlaps before generating the SDF.
+   *   necessary to remove the overlaps before generating the SDF.
    *
    */
   static FT_Error
-  sdf_generate_with_wperlaps( SDF_Params        internal_params,
+  sdf_generate_with_overlaps( SDF_Params        internal_params,
                               SDF_Shape*        shape,
                               FT_UInt           spread,
                               const FT_Bitmap*  bitmap )
@@ -3610,7 +3610,7 @@
 
     contour = shape->contours;
 
-    /* Iterate wper all contours and generate SDF separately. */
+    /* Iterate over all contours and generate SDF separately. */
     for ( i = 0; i < num_contours; i++ )
     {
       /* initialize the corresponding bitmap */
@@ -3629,19 +3629,19 @@
       /* determine the orientation */
       orientations[i] = get_contour_orientation( contour );
 
-      /* The `wperload_sign` property is specific to  */
+      /* The `overload_sign` property is specific to  */
       /* `sdf_generate_bounding_box`.  This basically */
-      /* wperloads the default sign of the outside    */
+      /* overloads the default sign of the outside    */
       /* pixels, which is necessary for               */
       /* counter-clockwise contours.                  */
       if ( orientations[i] == SDF_ORIENTATION_CCW                   &&
            internal_params.orientation == FT_ORIENTATION_FILL_RIGHT )
-        internal_params.wperload_sign = 1;
+        internal_params.overload_sign = 1;
       else if ( orientations[i] == SDF_ORIENTATION_CW                   &&
                 internal_params.orientation == FT_ORIENTATION_FILL_LEFT )
-        internal_params.wperload_sign = 1;
+        internal_params.overload_sign = 1;
       else
-        internal_params.wperload_sign = 0;
+        internal_params.overload_sign = 0;
 
       /* Make `contour->next` NULL so that there is   */
       /* one contour in the list.  Also hold the next */
@@ -3688,7 +3688,7 @@
     /* cast the output bitmap buffer */
     t = (FT_SDFFormat*)bitmap->buffer;
 
-    /* Iterate wper all pixels and combine all separate    */
+    /* Iterate over all pixels and combine all separate    */
     /* contours.  These are the rules for combining:       */
     /*                                                     */
     /* (1) For all clockwise contours, compute the largest */
@@ -3884,14 +3884,14 @@
     internal_params.orientation   = FT_Outline_Get_Orientation( outline );
     internal_params.flip_sign     = sdf_params->flip_sign;
     internal_params.flip_y        = sdf_params->flip_y;
-    internal_params.wperload_sign = 0;
+    internal_params.overload_sign = 0;
 
     FT_CALL( sdf_shape_new( memory, &shape ) );
 
     FT_CALL( sdf_outline_decompose( outline, shape ) );
 
-    if ( sdf_params->wperlaps )
-      FT_CALL( sdf_generate_with_wperlaps( internal_params,
+    if ( sdf_params->overlaps )
+      FT_CALL( sdf_generate_with_overlaps( internal_params,
                                            shape, sdf_params->spread,
                                            sdf_params->root.target ) );
     else

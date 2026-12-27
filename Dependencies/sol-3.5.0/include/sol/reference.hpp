@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -38,7 +38,7 @@ namespace sol {
 	} // namespace detail
 
 	namespace stack {
-		inline void remwpe(lua_State* L_, int rawindex, int count) {
+		inline void remove(lua_State* L_, int rawindex, int count) {
 			if (count < 1)
 				return;
 			int top = lua_gettop(L_);
@@ -51,7 +51,7 @@ namespace sol {
 				return;
 			}
 
-			// Remwpe each item one at a time using stack operations
+			// Remove each item one at a time using stack operations
 			// Probably slower, maybe, haven't benchmarked,
 			// but necessary
 			int index = lua_absindex(L_, rawindex);
@@ -60,7 +60,7 @@ namespace sol {
 			}
 			int last = index + count;
 			for (int i = index; i < last; ++i) {
-				lua_remwpe(L_, index);
+				lua_remove(L_, index);
 			}
 		}
 
@@ -71,7 +71,7 @@ namespace sol {
 			push_popper_at(lua_State* L_, int index_ = -1, int count_ = 1) : L(L_), index(index_), count(count_) {
 			}
 			~push_popper_at() {
-				remwpe(L, index, count);
+				remove(L, index, count);
 			}
 		};
 
@@ -274,7 +274,7 @@ namespace sol {
 			return rL;
 		}
 
-		lua_State* mwpe_assign(lua_State* L_, lua_State* rL, stateless_reference&& r) {
+		lua_State* move_assign(lua_State* L_, lua_State* rL, stateless_reference&& r) {
 			if (valid(L_)) {
 				deref(L_);
 			}
@@ -291,7 +291,7 @@ namespace sol {
 		stateless_reference(lua_State* L_, global_tag_t) noexcept {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push this reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_pushglobaltable(L_);
 			ref = luaL_ref(L_, LUA_REGISTRYINDEX);
 		}
@@ -341,7 +341,7 @@ namespace sol {
 				ref = LUA_REFNIL;
 				return;
 			}
-			if (L_ != r.lua_state() && !detail::xmwpable(L_, r.lua_state())) {
+			if (L_ != r.lua_state() && !detail::xmovable(L_, r.lua_state())) {
 				return;
 			}
 			r.push(L_);
@@ -354,7 +354,7 @@ namespace sol {
 		stateless_reference(lua_State* L_, int index = -1) noexcept {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push this reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_pushvalue(L_, index);
 			ref = luaL_ref(L_, LUA_REGISTRYINDEX);
 		}
@@ -385,7 +385,7 @@ namespace sol {
 		int push(lua_State* L_) const noexcept {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push this reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_rawgeti(L_, LUA_REGISTRYINDEX, ref);
 			return 1;
 		}
@@ -409,7 +409,7 @@ namespace sol {
 			reset(L_);
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push this reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_pushvalue(L_, index_);
 			ref = luaL_ref(L_, LUA_REGISTRYINDEX);
 		}
@@ -495,7 +495,7 @@ namespace sol {
 				ref = LUA_NOREF;
 				return;
 			}
-			if (detail::xmwpable(lua_state(), r.lua_state())) {
+			if (detail::xmovable(lua_state(), r.lua_state())) {
 				r.push(lua_state());
 				ref = luaL_ref(lua_state(), LUA_REGISTRYINDEX);
 				return;
@@ -505,7 +505,7 @@ namespace sol {
 		}
 
 		template <bool r_main_only>
-		void mwpe_assign(basic_reference<r_main_only>&& r) {
+		void move_assign(basic_reference<r_main_only>&& r) {
 			if (valid()) {
 				deref();
 			}
@@ -519,7 +519,7 @@ namespace sol {
 				ref = LUA_NOREF;
 				return;
 			}
-			if (detail::xmwpable(lua_state(), r.lua_state())) {
+			if (detail::xmovable(lua_state(), r.lua_state())) {
 				r.push(lua_state());
 				ref = luaL_ref(lua_state(), LUA_REGISTRYINDEX);
 				return;
@@ -571,7 +571,7 @@ namespace sol {
 				ref = LUA_NOREF;
 				return;
 			}
-			if (detail::xmwpable(lua_state(), r.lua_state())) {
+			if (detail::xmovable(lua_state(), r.lua_state())) {
 				r.push(lua_state());
 				ref = luaL_ref(lua_state(), LUA_REGISTRYINDEX);
 				return;
@@ -589,7 +589,7 @@ namespace sol {
 				ref = LUA_NOREF;
 				return;
 			}
-			if (detail::xmwpable(lua_state(), r.lua_state())) {
+			if (detail::xmovable(lua_state(), r.lua_state())) {
 				r.push(lua_state());
 				ref = luaL_ref(lua_state(), LUA_REGISTRYINDEX);
 				return;
@@ -608,7 +608,7 @@ namespace sol {
 				ref = LUA_REFNIL;
 				return;
 			}
-			if (lua_state() != r.lua_state() && !detail::xmwpable(lua_state(), r.lua_state())) {
+			if (lua_state() != r.lua_state() && !detail::xmovable(lua_state(), r.lua_state())) {
 				return;
 			}
 			r.push(lua_state());
@@ -618,7 +618,7 @@ namespace sol {
 			// use L_ to stick with that state's execution stack
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push this reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_pushvalue(L_, index);
 			ref = luaL_ref(L_, LUA_REGISTRYINDEX);
 		}
@@ -638,7 +638,7 @@ namespace sol {
 		basic_reference(const basic_reference& o) noexcept : stateless_reference(o.copy_ref()), luastate(o.lua_state()) {
 		}
 
-		basic_reference(basic_reference&& o) noexcept : stateless_reference(std::mwpe(o)), luastate(o.lua_state()) {
+		basic_reference(basic_reference&& o) noexcept : stateless_reference(std::move(o)), luastate(o.lua_state()) {
 			o.luastate = nullptr;
 		}
 
@@ -647,13 +647,13 @@ namespace sol {
 		}
 
 		basic_reference(basic_reference<!main_only>&& o) noexcept
-		: stateless_reference(std::mwpe(o)), luastate(detail::pick_main_thread<main_only>(o.lua_state(), o.lua_state())) {
+		: stateless_reference(std::move(o)), luastate(detail::pick_main_thread<main_only>(o.lua_state(), o.lua_state())) {
 			o.luastate = nullptr;
 			o.ref = LUA_NOREF;
 		}
 
 		basic_reference& operator=(basic_reference&& r) noexcept {
-			mwpe_assign(std::mwpe(r));
+			move_assign(std::move(r));
 			return *this;
 		}
 
@@ -663,7 +663,7 @@ namespace sol {
 		}
 
 		basic_reference& operator=(basic_reference<!main_only>&& r) noexcept {
-			mwpe_assign(std::mwpe(r));
+			move_assign(std::move(r));
 			return *this;
 		}
 
@@ -695,14 +695,14 @@ namespace sol {
 		int push(lua_State* L_) const noexcept {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push this reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			if (lua_state() == nullptr) {
 				lua_pushnil(L_);
 				return 1;
 			}
 			lua_rawgeti(lua_state(), LUA_REGISTRYINDEX, ref);
 			if (L_ != lua_state()) {
-				lua_xmwpe(lua_state(), L_, 1);
+				lua_xmove(lua_state(), L_, 1);
 			}
 			return 1;
 		}

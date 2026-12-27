@@ -10,7 +10,7 @@ triangle order = ccw
 0:17      'BlockID' ( in uint)
 0:17      'Inside' ( out 2-element array of float)
 0:?     Sequence
-0:19      mwpe second child to first child ( temp float)
+0:19      move second child to first child ( temp float)
 0:19        direct index ( temp float)
 0:19          Edges: direct index for structure ( temp 4-element array of float)
 0:19            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -20,7 +20,7 @@ triangle order = ccw
 0:19            0 (const int)
 0:19        Constant:
 0:19          2.500000
-0:20      mwpe second child to first child ( temp float)
+0:20      move second child to first child ( temp float)
 0:20        direct index ( temp float)
 0:20          Edges: direct index for structure ( temp 4-element array of float)
 0:20            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -30,7 +30,7 @@ triangle order = ccw
 0:20            1 (const int)
 0:20        Constant:
 0:20          4.250000
-0:21      mwpe second child to first child ( temp float)
+0:21      move second child to first child ( temp float)
 0:21        direct index ( temp float)
 0:21          Edges: direct index for structure ( temp 4-element array of float)
 0:21            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -40,7 +40,7 @@ triangle order = ccw
 0:21            2 (const int)
 0:21        Constant:
 0:21          5.750000
-0:22      mwpe second child to first child ( temp float)
+0:22      move second child to first child ( temp float)
 0:22        direct index ( temp float)
 0:22          Edges: direct index for structure ( temp 4-element array of float)
 0:22            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -50,14 +50,14 @@ triangle order = ccw
 0:22            3 (const int)
 0:22        Constant:
 0:22          7.500000
-0:24      mwpe second child to first child ( temp float)
+0:24      move second child to first child ( temp float)
 0:24        direct index ( temp float)
 0:24          'Inside' ( out 2-element array of float)
 0:24          Constant:
 0:24            0 (const int)
 0:24        Constant:
 0:24          6.750000
-0:25      mwpe second child to first child ( temp float)
+0:25      move second child to first child ( temp float)
 0:25        direct index ( temp float)
 0:25          'Inside' ( out 2-element array of float)
 0:25          Constant:
@@ -71,7 +71,7 @@ triangle order = ccw
 0:42      'inputPatch' ( in 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:42      'uCPID' ( in uint)
 0:?     Sequence
-0:44      mwpe second child to first child ( temp 4-component vector of float)
+0:44      move second child to first child ( temp 4-component vector of float)
 0:44        Position: direct index for structure ( temp 4-component vector of float)
 0:44          'Out' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:44          Constant:
@@ -82,7 +82,7 @@ triangle order = ccw
 0:44            'uCPID' ( in uint)
 0:44          Constant:
 0:44            0 (const int)
-0:45      mwpe second child to first child ( temp 3-component vector of float)
+0:45      move second child to first child ( temp 3-component vector of float)
 0:45        Color: direct index for structure ( temp 3-component vector of float)
 0:45          'Out' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:45          Constant:
@@ -99,7 +99,7 @@ triangle order = ccw
 0:42    Function Parameters: 
 0:?     Sequence
 0:42      Sequence
-0:42        mwpe second child to first child ( temp 4-component vector of float)
+0:42        move second child to first child ( temp 4-component vector of float)
 0:42          f4Position: direct index for structure ( temp 4-component vector of float)
 0:42            direct index ( temp structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?               'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
@@ -111,7 +111,7 @@ triangle order = ccw
 0:?             'inputPatch.f4Position' ( in 1-element array of 4-component vector of float Position)
 0:42            Constant:
 0:42              0 (const int)
-0:42        mwpe second child to first child ( temp 3-component vector of float)
+0:42        move second child to first child ( temp 3-component vector of float)
 0:42          f3Color: direct index for structure ( temp 3-component vector of float)
 0:42            direct index ( temp structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?               'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
@@ -123,16 +123,16 @@ triangle order = ccw
 0:?             'inputPatch.f3Color' (layout( location=0) in 1-element array of 3-component vector of float)
 0:42            Constant:
 0:42              0 (const int)
-0:42      mwpe second child to first child ( temp uint)
+0:42      move second child to first child ( temp uint)
 0:?         'uCPID' ( temp uint)
 0:?         'uCPID' ( in uint InvocationID)
 0:42      Sequence
-0:42        mwpe second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
+0:42        move second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:42          'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:42          Function Call: @main(struct-VSOutput-vf4-vf31[1];u1; ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:?             'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?             'uCPID' ( temp uint)
-0:42        mwpe second child to first child ( temp 4-component vector of float)
+0:42        move second child to first child ( temp 4-component vector of float)
 0:42          indirect index (layout( location=0) out 4-component vector of float)
 0:?             '@entryPointOutput.Position' (layout( location=0) out 1-element array of 4-component vector of float)
 0:?             'uCPID' ( in uint InvocationID)
@@ -140,7 +140,7 @@ triangle order = ccw
 0:42            'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:42            Constant:
 0:42              0 (const int)
-0:42        mwpe second child to first child ( temp 3-component vector of float)
+0:42        move second child to first child ( temp 3-component vector of float)
 0:42          indirect index (layout( location=1) out 3-component vector of float)
 0:?             '@entryPointOutput.Color' (layout( location=1) out 1-element array of 3-component vector of float)
 0:?             'uCPID' ( in uint InvocationID)
@@ -157,14 +157,14 @@ triangle order = ccw
 0:?             0 (const int)
 0:?         true case
 0:?         Sequence
-0:?           mwpe second child to first child ( temp structure{ temp 4-element array of float Edges})
+0:?           move second child to first child ( temp structure{ temp 4-element array of float Edges})
 0:?             '@patchConstantResult' ( temp structure{ temp 4-element array of float Edges})
 0:?             Function Call: ConstantHS(struct-VSOutput-vf4-vf31[1];u1;f1[2]; ( temp structure{ temp 4-element array of float Edges})
 0:?               'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?               'BlockID' ( in uint PrimitiveID)
 0:?               'Inside' ( patch out 2-element array of float TessLevelInner)
 0:?           Sequence
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -176,7 +176,7 @@ triangle order = ccw
 0:?                     0 (const int)
 0:?                 Constant:
 0:?                   0 (const int)
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -188,7 +188,7 @@ triangle order = ccw
 0:?                     0 (const int)
 0:?                 Constant:
 0:?                   1 (const int)
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -200,7 +200,7 @@ triangle order = ccw
 0:?                     0 (const int)
 0:?                 Constant:
 0:?                   2 (const int)
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -237,7 +237,7 @@ triangle order = ccw
 0:17      'BlockID' ( in uint)
 0:17      'Inside' ( out 2-element array of float)
 0:?     Sequence
-0:19      mwpe second child to first child ( temp float)
+0:19      move second child to first child ( temp float)
 0:19        direct index ( temp float)
 0:19          Edges: direct index for structure ( temp 4-element array of float)
 0:19            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -247,7 +247,7 @@ triangle order = ccw
 0:19            0 (const int)
 0:19        Constant:
 0:19          2.500000
-0:20      mwpe second child to first child ( temp float)
+0:20      move second child to first child ( temp float)
 0:20        direct index ( temp float)
 0:20          Edges: direct index for structure ( temp 4-element array of float)
 0:20            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -257,7 +257,7 @@ triangle order = ccw
 0:20            1 (const int)
 0:20        Constant:
 0:20          4.250000
-0:21      mwpe second child to first child ( temp float)
+0:21      move second child to first child ( temp float)
 0:21        direct index ( temp float)
 0:21          Edges: direct index for structure ( temp 4-element array of float)
 0:21            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -267,7 +267,7 @@ triangle order = ccw
 0:21            2 (const int)
 0:21        Constant:
 0:21          5.750000
-0:22      mwpe second child to first child ( temp float)
+0:22      move second child to first child ( temp float)
 0:22        direct index ( temp float)
 0:22          Edges: direct index for structure ( temp 4-element array of float)
 0:22            'Factors' ( temp structure{ temp 4-element array of float Edges})
@@ -277,14 +277,14 @@ triangle order = ccw
 0:22            3 (const int)
 0:22        Constant:
 0:22          7.500000
-0:24      mwpe second child to first child ( temp float)
+0:24      move second child to first child ( temp float)
 0:24        direct index ( temp float)
 0:24          'Inside' ( out 2-element array of float)
 0:24          Constant:
 0:24            0 (const int)
 0:24        Constant:
 0:24          6.750000
-0:25      mwpe second child to first child ( temp float)
+0:25      move second child to first child ( temp float)
 0:25        direct index ( temp float)
 0:25          'Inside' ( out 2-element array of float)
 0:25          Constant:
@@ -298,7 +298,7 @@ triangle order = ccw
 0:42      'inputPatch' ( in 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:42      'uCPID' ( in uint)
 0:?     Sequence
-0:44      mwpe second child to first child ( temp 4-component vector of float)
+0:44      move second child to first child ( temp 4-component vector of float)
 0:44        Position: direct index for structure ( temp 4-component vector of float)
 0:44          'Out' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:44          Constant:
@@ -309,7 +309,7 @@ triangle order = ccw
 0:44            'uCPID' ( in uint)
 0:44          Constant:
 0:44            0 (const int)
-0:45      mwpe second child to first child ( temp 3-component vector of float)
+0:45      move second child to first child ( temp 3-component vector of float)
 0:45        Color: direct index for structure ( temp 3-component vector of float)
 0:45          'Out' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:45          Constant:
@@ -326,7 +326,7 @@ triangle order = ccw
 0:42    Function Parameters: 
 0:?     Sequence
 0:42      Sequence
-0:42        mwpe second child to first child ( temp 4-component vector of float)
+0:42        move second child to first child ( temp 4-component vector of float)
 0:42          f4Position: direct index for structure ( temp 4-component vector of float)
 0:42            direct index ( temp structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?               'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
@@ -338,7 +338,7 @@ triangle order = ccw
 0:?             'inputPatch.f4Position' ( in 1-element array of 4-component vector of float Position)
 0:42            Constant:
 0:42              0 (const int)
-0:42        mwpe second child to first child ( temp 3-component vector of float)
+0:42        move second child to first child ( temp 3-component vector of float)
 0:42          f3Color: direct index for structure ( temp 3-component vector of float)
 0:42            direct index ( temp structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?               'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
@@ -350,16 +350,16 @@ triangle order = ccw
 0:?             'inputPatch.f3Color' (layout( location=0) in 1-element array of 3-component vector of float)
 0:42            Constant:
 0:42              0 (const int)
-0:42      mwpe second child to first child ( temp uint)
+0:42      move second child to first child ( temp uint)
 0:?         'uCPID' ( temp uint)
 0:?         'uCPID' ( in uint InvocationID)
 0:42      Sequence
-0:42        mwpe second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
+0:42        move second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:42          'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:42          Function Call: @main(struct-VSOutput-vf4-vf31[1];u1; ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:?             'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?             'uCPID' ( temp uint)
-0:42        mwpe second child to first child ( temp 4-component vector of float)
+0:42        move second child to first child ( temp 4-component vector of float)
 0:42          indirect index (layout( location=0) out 4-component vector of float)
 0:?             '@entryPointOutput.Position' (layout( location=0) out 1-element array of 4-component vector of float)
 0:?             'uCPID' ( in uint InvocationID)
@@ -367,7 +367,7 @@ triangle order = ccw
 0:42            'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 3-component vector of float Color})
 0:42            Constant:
 0:42              0 (const int)
-0:42        mwpe second child to first child ( temp 3-component vector of float)
+0:42        move second child to first child ( temp 3-component vector of float)
 0:42          indirect index (layout( location=1) out 3-component vector of float)
 0:?             '@entryPointOutput.Color' (layout( location=1) out 1-element array of 3-component vector of float)
 0:?             'uCPID' ( in uint InvocationID)
@@ -384,14 +384,14 @@ triangle order = ccw
 0:?             0 (const int)
 0:?         true case
 0:?         Sequence
-0:?           mwpe second child to first child ( temp structure{ temp 4-element array of float Edges})
+0:?           move second child to first child ( temp structure{ temp 4-element array of float Edges})
 0:?             '@patchConstantResult' ( temp structure{ temp 4-element array of float Edges})
 0:?             Function Call: ConstantHS(struct-VSOutput-vf4-vf31[1];u1;f1[2]; ( temp structure{ temp 4-element array of float Edges})
 0:?               'inputPatch' ( temp 1-element array of structure{ temp 4-component vector of float f4Position,  temp 3-component vector of float f3Color})
 0:?               'BlockID' ( in uint PrimitiveID)
 0:?               'Inside' ( patch out 2-element array of float TessLevelInner)
 0:?           Sequence
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -403,7 +403,7 @@ triangle order = ccw
 0:?                     0 (const int)
 0:?                 Constant:
 0:?                   0 (const int)
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -415,7 +415,7 @@ triangle order = ccw
 0:?                     0 (const int)
 0:?                 Constant:
 0:?                   1 (const int)
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:
@@ -427,7 +427,7 @@ triangle order = ccw
 0:?                     0 (const int)
 0:?                 Constant:
 0:?                   2 (const int)
-0:?             mwpe second child to first child ( temp float)
+0:?             move second child to first child ( temp float)
 0:?               direct index ( patch out float TessLevelOuter)
 0:?                 '@patchConstantOutput.Edges' ( patch out 4-element array of float TessLevelOuter)
 0:?                 Constant:

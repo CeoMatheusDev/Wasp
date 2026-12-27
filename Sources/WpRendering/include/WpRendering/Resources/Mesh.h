@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -53,32 +53,32 @@ namespace WpRendering::Resources
 		/**
 		* Bind the mesh (Actually bind its VAO)
 		*/
-		virtual void Bind() const wperride;
+		virtual void Bind() const override;
 
 		/**
 		* Unbind the mesh (Actually unbind its VAO)
 		*/
-		virtual void Unbind() const wperride;
+		virtual void Unbind() const override;
 
 		/**
 		* Returns the number of vertices
 		*/
-		virtual uint32_t GetVertexCount() const wperride;
+		virtual uint32_t GetVertexCount() const override;
 
 		/**
 		* Returns the number of indices
 		*/
-		virtual uint32_t GetIndexCount() const wperride;
+		virtual uint32_t GetIndexCount() const override;
 
 		/**
 		* Returns the bounding sphere of the mesh
 		*/
-		virtual const WpRendering::Geometry::BoundingSphere& GetBoundingSphere() const wperride;
+		virtual const WpRendering::Geometry::BoundingSphere& GetBoundingSphere() const override;
 
 		/**
 		* Returns the associated vertex array (Vulkan vertex/index buffers)
 		*/
-		virtual const WpRendering::Graphics::VertexArray* GetVertexArray() const wperride;
+		virtual const WpRendering::Graphics::VertexArray* GetVertexArray() const override;
 
 		/**
 		* Returns the material index of the mesh

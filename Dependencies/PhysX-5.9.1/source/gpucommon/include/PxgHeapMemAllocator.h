@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -56,7 +56,7 @@ namespace physx
 		
 		PX_FORCE_INLINE bool isEmpty() { return mHeaderSizes == 0; }
 		void insertBlockHeader(const PxU32 rootIndex, const PxU32 offset, PxPool<BlockHeader>& pool);
-		void remwpeBlockHeader(BlockHeader* header, PxPool<BlockHeader>& pool);
+		void removeBlockHeader(BlockHeader* header, PxPool<BlockHeader>& pool);
 		BlockHeader* findBuddy(const PxU32 offsetToFind, const PxU32 rootIndex);
 		BlockHeader* getFreeBlocks(){ return mEndHeader; }
 
@@ -99,8 +99,8 @@ namespace physx
 		PxU32 getNextFreeBlock(const PxU32 blockIndex, const PxU32 allocationSize, const char* file, const int line);
 	
 		// Cm::VirtualAllocatorCallback
-		virtual	void* allocate(const size_t byteSize, const int group, const char* file, const int line)	PX_WPERRIDE;
-		virtual	void deallocate(void* ptr)																	PX_WPERRIDE;
+		virtual	void* allocate(const size_t byteSize, const int group, const char* file, const int line)	PX_OVERRIDE;
+		virtual	void deallocate(void* ptr)																	PX_OVERRIDE;
 		//~Cm::VirtualAllocatorCallback
 
 		void deallocateDeferred(void* ptr);
@@ -146,9 +146,9 @@ namespace physx
 		virtual ~PxgHeapMemoryAllocatorManager();
 
 		// PxsHeapMemoryAllocatorManager
-		virtual PxU64			getDeviceMemorySize()	const	PX_WPERRIDE PX_FINAL;
-		virtual PxsHeapStats	getDeviceHeapStats()	const	PX_WPERRIDE PX_FINAL;
-		virtual void			flushDeferredDeallocs()			PX_WPERRIDE PX_FINAL;
+		virtual PxU64			getDeviceMemorySize()	const	PX_OVERRIDE PX_FINAL;
+		virtual PxsHeapStats	getDeviceHeapStats()	const	PX_OVERRIDE PX_FINAL;
+		virtual void			flushDeferredDeallocs()			PX_OVERRIDE PX_FINAL;
 		//~PxsHeapMemoryAllocatorManager
 
 		PxgHeapMemoryAllocator*	mDeviceMemoryAllocator;

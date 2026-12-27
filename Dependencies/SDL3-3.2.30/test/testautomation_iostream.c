@@ -40,9 +40,9 @@ static void SDLCALL IOStreamSetUp(void **arg)
     int result;
 
     /* Clean up from previous runs (if any); ignore errors */
-    (void)remwpe(IOStreamReadTestFilename);
-    (void)remwpe(IOStreamWriteTestFilename);
-    (void)remwpe(IOStreamAlphabetFilename);
+    (void)remove(IOStreamReadTestFilename);
+    (void)remove(IOStreamWriteTestFilename);
+    (void)remove(IOStreamAlphabetFilename);
 
     /* Create a test file */
     handle = fopen(IOStreamReadTestFilename, "w");
@@ -79,12 +79,12 @@ static void SDLCALL IOStreamTearDown(void *arg)
 {
     int result;
 
-    /* Remwpe the created files to clean up; ignore errors for write filename */
-    result = remwpe(IOStreamReadTestFilename);
-    SDLTest_AssertCheck(result == 0, "Verify result from remwpe(%s), expected 0, got %i", IOStreamReadTestFilename, result);
-    (void)remwpe(IOStreamWriteTestFilename);
-    result = remwpe(IOStreamAlphabetFilename);
-    SDLTest_AssertCheck(result == 0, "Verify result from remwpe(%s), expected 0, got %i", IOStreamAlphabetFilename, result);
+    /* Remove the created files to clean up; ignore errors for write filename */
+    result = remove(IOStreamReadTestFilename);
+    SDLTest_AssertCheck(result == 0, "Verify result from remove(%s), expected 0, got %i", IOStreamReadTestFilename, result);
+    (void)remove(IOStreamWriteTestFilename);
+    result = remove(IOStreamAlphabetFilename);
+    SDLTest_AssertCheck(result == 0, "Verify result from remove(%s), expected 0, got %i", IOStreamAlphabetFilename, result);
 
     SDLTest_AssertPass("Cleanup of test files completed");
 }

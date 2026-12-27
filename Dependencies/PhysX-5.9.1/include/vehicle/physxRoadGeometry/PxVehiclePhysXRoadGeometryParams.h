@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,13 +22,13 @@ struct PxVehicleScale;
 
 /**
 \brief PhysX scene queries may be raycasts or sweeps.
-\note eNONE will result in no PhysX scene query. This option will not wperwrite the associated PxVehicleRoadGeometryState.
+\note eNONE will result in no PhysX scene query. This option will not overwrite the associated PxVehicleRoadGeometryState.
 */
 struct PxVehiclePhysXRoadGeometryQueryType
 {
 	enum Enum
 	{
-		eNONE = 0,  //!< Info about the road geometry below the wheel is prwpided by the user
+		eNONE = 0,  //!< Info about the road geometry below the wheel is provided by the user
 		eRAYCAST,   //!< The road geometry below the wheel is analyzed using a raycast query
 		eSWEEP,     //!< The road geometry below the wheel is analyzed using a sweep query
 		eMAX_NB
@@ -43,7 +43,7 @@ struct PxVehiclePhysXRoadGeometryQueryParams
 	/**
 	\brief The default filter data to use for the physx scene query.
 
-	If per wheel filter data is prwpided in #filterDataEntries, then this member
+	If per wheel filter data is provided in #filterDataEntries, then this member
 	will be ignored.
 
 	\see PxSceneQuerySystemBase::raycast

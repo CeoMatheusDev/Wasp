@@ -222,7 +222,7 @@
 
 
   /*
-   * passed tables_size cwpers whole StateTable, including kern fmt1 header
+   * passed tables_size covers whole StateTable, including kern fmt1 header
    */
   static void
   gxv_kern_subtable_fmt1_subtable_setup( FT_UShort      table_size,
@@ -556,7 +556,7 @@
 
 
   static FT_Bool
-  gxv_kern_cwperage_new_apple_validate( FT_UShort      cwperage,
+  gxv_kern_coverage_new_apple_validate( FT_UShort      coverage,
                                         FT_UShort*     format,
                                         GXV_Validator  gxvalid )
   {
@@ -571,16 +571,16 @@
 
 
     /* reserved bits = 0 */
-    if ( cwperage & 0x1FFC )
+    if ( coverage & 0x1FFC )
       return FALSE;
 
 #ifdef GXV_LOAD_TRACE_VARS
-    kernVertical    = FT_BOOL( ( cwperage >> 15 ) & 1 );
-    kernCrossStream = FT_BOOL( ( cwperage >> 14 ) & 1 );
-    kernVariation   = FT_BOOL( ( cwperage >> 13 ) & 1 );
+    kernVertical    = FT_BOOL( ( coverage >> 15 ) & 1 );
+    kernCrossStream = FT_BOOL( ( coverage >> 14 ) & 1 );
+    kernVariation   = FT_BOOL( ( coverage >> 13 ) & 1 );
 #endif
 
-    *format = (FT_UShort)( cwperage & 0x0003 );
+    *format = (FT_UShort)( coverage & 0x0003 );
 
     GXV_TRACE(( "new Apple-dialect: "
                 "horizontal=%d, cross-stream=%d, variation=%d, format=%d\n",
@@ -593,7 +593,7 @@
 
 
   static FT_Bool
-  gxv_kern_cwperage_classic_apple_validate( FT_UShort      cwperage,
+  gxv_kern_coverage_classic_apple_validate( FT_UShort      coverage,
                                             FT_UShort*     format,
                                             GXV_Validator  gxvalid )
   {
@@ -605,19 +605,19 @@
 
 
     /* check expected flags, but don't check if MS-dialect is impossible */
-    if ( !( cwperage & 0xFD00 ) && KERN_ALLOWS_MS( gxvalid ) )
+    if ( !( coverage & 0xFD00 ) && KERN_ALLOWS_MS( gxvalid ) )
       return FALSE;
 
     /* reserved bits = 0 */
-    if ( cwperage & 0x02FC )
+    if ( coverage & 0x02FC )
       return FALSE;
 
 #ifdef GXV_LOAD_TRACE_VARS
-    horizontal   = FT_BOOL( ( cwperage >> 15 ) & 1 );
-    cross_stream = FT_BOOL( ( cwperage >> 13 ) & 1 );
+    horizontal   = FT_BOOL( ( coverage >> 15 ) & 1 );
+    cross_stream = FT_BOOL( ( coverage >> 13 ) & 1 );
 #endif
 
-    *format = (FT_UShort)( cwperage & 0x0003 );
+    *format = (FT_UShort)( coverage & 0x0003 );
 
     GXV_TRACE(( "classic Apple-dialect: "
                 "horizontal=%d, cross-stream=%d, format=%d\n",
@@ -634,7 +634,7 @@
 
 
   static FT_Bool
-  gxv_kern_cwperage_classic_microsoft_validate( FT_UShort      cwperage,
+  gxv_kern_coverage_classic_microsoft_validate( FT_UShort      coverage,
                                                 FT_UShort*     format,
                                                 GXV_Validator  gxvalid )
   {
@@ -643,29 +643,29 @@
     FT_Bool  horizontal;
     FT_Bool  minimum;
     FT_Bool  cross_stream;
-    FT_Bool  wperride;
+    FT_Bool  override;
 #endif
 
     FT_UNUSED( gxvalid );
 
 
     /* reserved bits = 0 */
-    if ( cwperage & 0xFDF0 )
+    if ( coverage & 0xFDF0 )
       return FALSE;
 
 #ifdef GXV_LOAD_TRACE_VARS
-    horizontal   = FT_BOOL(   cwperage        & 1 );
-    minimum      = FT_BOOL( ( cwperage >> 1 ) & 1 );
-    cross_stream = FT_BOOL( ( cwperage >> 2 ) & 1 );
-    wperride     = FT_BOOL( ( cwperage >> 3 ) & 1 );
+    horizontal   = FT_BOOL(   coverage        & 1 );
+    minimum      = FT_BOOL( ( coverage >> 1 ) & 1 );
+    cross_stream = FT_BOOL( ( coverage >> 2 ) & 1 );
+    override     = FT_BOOL( ( coverage >> 3 ) & 1 );
 #endif
 
-    *format = (FT_UShort)( ( cwperage >> 8 ) & 0x0003 );
+    *format = (FT_UShort)( ( coverage >> 8 ) & 0x0003 );
 
     GXV_TRACE(( "classic Microsoft-dialect: "
                 "horizontal=%d, minimum=%d, cross-stream=%d, "
-                "wperride=%d, format=%d\n",
-                horizontal, minimum, cross_stream, wperride, *format ));
+                "override=%d, format=%d\n",
+                horizontal, minimum, cross_stream, override, *format ));
 
     if ( *format == 2 )
       GXV_TRACE((
@@ -684,20 +684,20 @@
   /*************************************************************************/
 
   static GXV_kern_Dialect
-  gxv_kern_cwperage_validate( FT_UShort      cwperage,
+  gxv_kern_coverage_validate( FT_UShort      coverage,
                               FT_UShort*     format,
                               GXV_Validator  gxvalid )
   {
     GXV_kern_Dialect  result = KERN_DIALECT_UNKNOWN;
 
 
-    GXV_NAME_ENTER( "validating cwperage" );
+    GXV_NAME_ENTER( "validating coverage" );
 
-    GXV_TRACE(( "interpret cwperage 0x%04x by Apple style\n", cwperage ));
+    GXV_TRACE(( "interpret coverage 0x%04x by Apple style\n", coverage ));
 
     if ( KERN_IS_NEW( gxvalid ) )
     {
-      if ( gxv_kern_cwperage_new_apple_validate( cwperage,
+      if ( gxv_kern_coverage_new_apple_validate( coverage,
                                                  format,
                                                  gxvalid ) )
       {
@@ -708,7 +708,7 @@
 
     if ( KERN_IS_CLASSIC( gxvalid ) && KERN_ALLOWS_APPLE( gxvalid ) )
     {
-      if ( gxv_kern_cwperage_classic_apple_validate( cwperage,
+      if ( gxv_kern_coverage_classic_apple_validate( coverage,
                                                      format,
                                                      gxvalid ) )
       {
@@ -719,7 +719,7 @@
 
     if ( KERN_IS_CLASSIC( gxvalid ) && KERN_ALLOWS_MS( gxvalid ) )
     {
-      if ( gxv_kern_cwperage_classic_microsoft_validate( cwperage,
+      if ( gxv_kern_coverage_classic_microsoft_validate( coverage,
                                                          format,
                                                          gxvalid ) )
       {
@@ -728,7 +728,7 @@
       }
     }
 
-    GXV_TRACE(( "cannot interpret cwperage, broken kern subtable\n" ));
+    GXV_TRACE(( "cannot interpret coverage, broken kern subtable\n" ));
 
   Exit:
     GXV_EXIT;
@@ -746,7 +746,7 @@
     FT_UShort  version = 0;    /* MS only: subtable version, unused */
 #endif
     FT_ULong   length;         /* MS: 16bit, Apple: 32bit */
-    FT_UShort  cwperage;
+    FT_UShort  coverage;
 #ifdef GXV_LOAD_TRACE_VARS
     FT_UShort  tupleIndex = 0; /* Apple only */
 #endif
@@ -759,9 +759,9 @@
     GXV_LIMIT_CHECK( 2 + 2 + 2 );
     u16[0]   = FT_NEXT_USHORT( p ); /* Apple: length_hi MS: version */
     u16[1]   = FT_NEXT_USHORT( p ); /* Apple: length_lo MS: length */
-    cwperage = FT_NEXT_USHORT( p );
+    coverage = FT_NEXT_USHORT( p );
 
-    switch ( gxv_kern_cwperage_validate( cwperage, &format, gxvalid ) )
+    switch ( gxv_kern_coverage_validate( coverage, &format, gxvalid ) )
     {
     case KERN_DIALECT_MS:
 #ifdef GXV_LOAD_TRACE_VARS

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -174,20 +174,20 @@ __device__ static inline void sbHeightfieldMidphaseCore(
 		PxTransform heightfieldTransform = scratch->heightfieldTransform;
 
 		PxgShape heightfieldShape = scratch->heightfieldShape;
-		const PxReal oneWperHeightScale = 1.f / heightfieldShape.scale.scale.y;
-		const PxReal oneWperRowScale = 1.f / PxAbs(heightfieldShape.scale.scale.x);
-		const PxReal oneWperlColScale = 1.f / PxAbs(heightfieldShape.scale.scale.z);
+		const PxReal oneOverHeightScale = 1.f / heightfieldShape.scale.scale.y;
+		const PxReal oneOverRowScale = 1.f / PxAbs(heightfieldShape.scale.scale.x);
+		const PxReal oneOverlColScale = 1.f / PxAbs(heightfieldShape.scale.scale.z);
 
 		//bound is in world space, we need to transform the bound to the local space of height field
 		localBound = PxBounds3::transformFast(heightfieldTransform.getInverse(), tetBound);
 
-		localBound.minimum.x *= oneWperRowScale;
-		localBound.minimum.y *= oneWperHeightScale;
-		localBound.minimum.z *= oneWperlColScale;
+		localBound.minimum.x *= oneOverRowScale;
+		localBound.minimum.y *= oneOverHeightScale;
+		localBound.minimum.z *= oneOverlColScale;
 
-		localBound.maximum.x *= oneWperRowScale;
-		localBound.maximum.y *= oneWperHeightScale;
-		localBound.maximum.z *= oneWperlColScale;
+		localBound.maximum.x *= oneOverRowScale;
+		localBound.maximum.y *= oneOverHeightScale;
+		localBound.maximum.z *= oneOverlColScale;
 
 		//row scale
 		if (heightfieldShape.scale.scale.x < 0.f)

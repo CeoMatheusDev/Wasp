@@ -26,10 +26,10 @@ When using GCCSDK 4.7.4 release 6 or earlier versions, the builtin atomic functi
 Current level of implementation
 -------------------------------
 
-The video driver currently prwpides full screen video support with keyboard and mouse input. Windowed mode is not yet supported, but is planned in the future. Only software rendering is supported.
+The video driver currently provides full screen video support with keyboard and mouse input. Windowed mode is not yet supported, but is planned in the future. Only software rendering is supported.
 
 The filesystem APIs return either Unix-style paths or RISC OS-style paths based on the value of the `__riscosify_control` symbol, as is standard for UnixLib functions.
 
-The audio, loadso, thread and timer APIs are currently prwpided by UnixLib.
+The audio, loadso, thread and timer APIs are currently provided by UnixLib.
 
 The joystick, locale and power APIs are not yet implemented.

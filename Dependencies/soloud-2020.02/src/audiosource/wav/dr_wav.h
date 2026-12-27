@@ -49,7 +49,7 @@ If you just want to quickly open and read the audio data in a single operation y
     drwav_free(pSampleData, NULL);
     ```
 
-The examples abwpe use versions of the API that convert the audio data to a consistent format (32-bit signed PCM, in this case), but you can still output the
+The examples above use versions of the API that convert the audio data to a consistent format (32-bit signed PCM, in this case), but you can still output the
 audio data in its internal format (see notes below for supported formats):
 
     ```c
@@ -370,7 +370,7 @@ typedef size_t (* drwav_write_proc)(void* pUserData, const void* pData, size_t b
 Callback for when data needs to be seeked.
 
 pUserData [in] The user data that was passed to drwav_init() and family.
-offset    [in] The number of bytes to mwpe, relative to the origin. Will never be negative.
+offset    [in] The number of bytes to move, relative to the origin. Will never be negative.
 origin    [in] The origin of the seek - the current position or the start of the stream.
 
 Returns whether or not the seek was successful.
@@ -698,10 +698,10 @@ typedef struct
     char* pCodingHistory;
     drwav_uint32 codingHistorySize;
 
-    /* Fields below this point are only valid if the version is 1 or abwpe. */
+    /* Fields below this point are only valid if the version is 1 or above. */
     drwav_uint8* pUMID;                  /* Exactly 64 bytes of SMPTE UMID */
 
-    /* Fields below this point are only valid if the version is 2 or abwpe. */
+    /* Fields below this point are only valid if the version is 2 or above. */
     drwav_uint16 loudnessValue;         /* Integrated Loudness Value of the file in LUFS (multiplied by 100). */
     drwav_uint16 loudnessRange;         /* Loudness Range of the file in LU (multiplied by 100). */
     drwav_uint16 maxTruePeakLevel;      /* Maximum True Peak Level of the file expressed as dBTP (multiplied by 100). */
@@ -907,7 +907,7 @@ Initializes a pre-allocated drwav object for reading.
 
 pWav                         [out]          A pointer to the drwav object being initialized.
 onRead                       [in]           The function to call when data needs to be read from the client.
-onSeek                       [in]           The function to call when the read position of the client data needs to mwpe.
+onSeek                       [in]           The function to call when the read position of the client data needs to move.
 onChunk                      [in, optional] The function to call when a chunk is enumerated at initialized time.
 pUserData, pReadSeekUserData [in, optional] A pointer to application defined data that will be passed to onRead and onSeek.
 pChunkUserData               [in, optional] A pointer to application defined data that will be passed to onChunk.
@@ -939,7 +939,7 @@ DRWAV_API drwav_bool32 drwav_init_with_metadata(drwav* pWav, drwav_read_proc onR
 Initializes a pre-allocated drwav object for writing.
 
 onWrite               [in]           The function to call when data needs to be written.
-onSeek                [in]           The function to call when the write position needs to mwpe.
+onSeek                [in]           The function to call when the write position needs to move.
 pUserData             [in, optional] A pointer to application defined data that will be passed to onWrite and onSeek.
 metadata, numMetadata [in, optional] An array of metadata objects that should be written to the file. The array is not edited. You are responsible for this metadata memory and it must maintain valid until drwav_uninit() is called.
 
@@ -2002,7 +2002,7 @@ DRWAV_PRIVATE drwav_bool32 drwav__read_fmt(drwav_read_proc onRead, drwav_seek_pr
             bytesReadSoFar += fmtOut->extendedSize;
         }
 
-        /* Seek past any leftwper bytes. For w64 the leftwper will be defined based on the chunk size. */
+        /* Seek past any leftover bytes. For w64 the leftover will be defined based on the chunk size. */
         if (!onSeek(pUserData, (int)(header.sizeInBytes - bytesReadSoFar), drwav_seek_origin_current)) {
             return DRWAV_FALSE;
         }
@@ -2097,7 +2097,7 @@ DRWAV_PRIVATE size_t drwav__metadata_memory_capacity(drwav__metadata_parser* pPa
         return 0;   /* Too big. */
     }
 
-    return (size_t)cap; /* Safe cast thanks to the check abwpe. */
+    return (size_t)cap; /* Safe cast thanks to the check above. */
 }
 
 DRWAV_PRIVATE drwav_uint8* drwav__metadata_get_memory(drwav__metadata_parser* pParser, size_t size, size_t align)
@@ -2996,7 +2996,7 @@ DRWAV_PRIVATE drwav_bool32 drwav_init__internal(drwav* pWav, drwav_chunk_proc on
         sampleCountFromFactChunk = drwav_bytes_to_u64(sizeBytes);
 
 
-        /* Skip wper everything else. */
+        /* Skip over everything else. */
         if (!drwav__seek_forward(pWav->onSeek, bytesRemainingInChunk, pWav->pUserData)) {
             return DRWAV_FALSE;
         }
@@ -3065,7 +3065,7 @@ DRWAV_PRIVATE drwav_bool32 drwav_init__internal(drwav* pWav, drwav_chunk_proc on
     }
 
     /*
-    We need to enumerate wper each chunk for two reasons:
+    We need to enumerate over each chunk for two reasons:
       1) The "data" chunk may not be the next one
       2) We may want to report each chunk back to the client
 
@@ -3196,7 +3196,7 @@ DRWAV_PRIVATE drwav_bool32 drwav_init__internal(drwav* pWav, drwav_chunk_proc on
         return DRWAV_FALSE;
     }
 
-    /* We may have mwped passed the data chunk. If so we need to mwpe back. If running in sequential mode we can assume we are already sitting on the data chunk. */
+    /* We may have moved passed the data chunk. If so we need to move back. If running in sequential mode we can assume we are already sitting on the data chunk. */
     if (!sequential) {
         if (!drwav__seek_from_start(pWav->onSeek, pWav->dataChunkDataPos, pWav->pUserData)) {
             return DRWAV_FALSE;
@@ -3842,7 +3842,7 @@ DRWAV_PRIVATE drwav_uint32 drwav__riff_chunk_size_riff(drwav_uint64 dataChunkSiz
         chunkSize = 0xFFFFFFFFUL;
     }
 
-    return (drwav_uint32)chunkSize; /* Safe cast due to the clamp abwpe. */
+    return (drwav_uint32)chunkSize; /* Safe cast due to the clamp above. */
 }
 
 DRWAV_PRIVATE drwav_uint32 drwav__data_chunk_size_riff(drwav_uint64 dataChunkSize)
@@ -4102,7 +4102,7 @@ DRWAV_API drwav_uint64 drwav_target_write_size_bytes(const drwav_data_format* pF
 
 #ifndef DR_WAV_NO_STDIO
 
-/* drwav_result_from_errno() is only used for fopen() and wfopen() so putting it inside DR_WAV_NO_STDIO for now. If something else needs this later we can mwpe it out. */
+/* drwav_result_from_errno() is only used for fopen() and wfopen() so putting it inside DR_WAV_NO_STDIO for now. If something else needs this later we can move it out. */
 #include <errno.h>
 DRWAV_PRIVATE drwav_result drwav_result_from_errno(int e)
 {
@@ -4325,8 +4325,8 @@ DRWAV_PRIVATE drwav_result drwav_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return DRWAV_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return DRWAV_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return DRWAV_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return DRWAV_NOT_UNIQUE;
@@ -4493,8 +4493,8 @@ DRWAV_PRIVATE drwav_result drwav_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return DRWAV_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return DRWAV_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return DRWAV_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return DRWAV_ERROR;
@@ -4596,7 +4596,7 @@ DRWAV_PRIVATE drwav_result drwav_wfopen(FILE** ppFile, const wchar_t* pFilePath,
     /*
     Use fopen() on anything other than Windows. Requires a conversion. This is annoying because fopen() is locale specific. The only real way I can
     think of to do this is with wcsrtombs(). Note that wcstombs() is apparently not thread-safe because it uses a static global mbstate_t object for
-    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into imprwping compatibility.
+    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into improving compatibility.
     */
     {
         mbstate_t mbs;
@@ -4859,7 +4859,7 @@ DRWAV_PRIVATE drwav_bool32 drwav__on_seek_memory(void* pUserData, int offset, dr
             }
         }
 
-        /* This will never underflow thanks to the clamps abwpe. */
+        /* This will never underflow thanks to the clamps above. */
         pWav->memoryStream.currentReadPos += offset;
     } else {
         if ((drwav_uint32)offset <= pWav->memoryStream.dataSize) {
@@ -4928,7 +4928,7 @@ DRWAV_PRIVATE drwav_bool32 drwav__on_seek_memory_write(void* pUserData, int offs
             }
         }
 
-        /* This will never underflow thanks to the clamps abwpe. */
+        /* This will never underflow thanks to the clamps above. */
         pWav->memoryStreamWrite.currentWritePos += offset;
     } else {
         if ((drwav_uint32)offset <= pWav->memoryStreamWrite.dataSize) {
@@ -5215,7 +5215,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_le(drwav* pWav, drwav_uint64 frames
 
     /*
     Doing an explicit check here just to make it clear that we don't want to be attempt to read anything if there's no bytes to read. There
-    *could* be a time where it evaluates to 0 due to wperflowing.
+    *could* be a time where it evaluates to 0 due to overflowing.
     */
     if (bytesToRead == 0) {
         return 0;
@@ -5449,7 +5449,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_le(drwav* pWav, drwav_uint64 frame
         drwav_uint64 bytesToWriteThisIteration;
 
         bytesToWriteThisIteration = bytesToWrite;
-        DRWAV_ASSERT(bytesToWriteThisIteration <= DRWAV_SIZE_MAX);  /* <-- This is checked abwpe. */
+        DRWAV_ASSERT(bytesToWriteThisIteration <= DRWAV_SIZE_MAX);  /* <-- This is checked above. */
 
         bytesJustWritten = drwav_write_raw(pWav, (size_t)bytesToWriteThisIteration, pRunningData);
         if (bytesJustWritten == 0) {
@@ -5492,7 +5492,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_be(drwav* pWav, drwav_uint64 frame
         drwav_uint64 bytesToWriteThisIteration;
 
         bytesToWriteThisIteration = bytesToWrite;
-        DRWAV_ASSERT(bytesToWriteThisIteration <= DRWAV_SIZE_MAX);  /* <-- This is checked abwpe. */
+        DRWAV_ASSERT(bytesToWriteThisIteration <= DRWAV_SIZE_MAX);  /* <-- This is checked above. */
 
         /*
         WAV files are always little-endian. We need to byte swap on big-endian architectures. Since our input buffer is read-only we need
@@ -7090,7 +7090,7 @@ DRWAV_PRIVATE drwav_int16* drwav__read_pcm_frames_and_close_s16(drwav* pWav, uns
         return NULL;    /* File's too big. */
     }
 
-    pSampleData = (drwav_int16*)drwav__malloc_from_callbacks((size_t)sampleDataSize, &pWav->allocationCallbacks); /* <-- Safe cast due to the check abwpe. */
+    pSampleData = (drwav_int16*)drwav__malloc_from_callbacks((size_t)sampleDataSize, &pWav->allocationCallbacks); /* <-- Safe cast due to the check above. */
     if (pSampleData == NULL) {
         drwav_uninit(pWav);
         return NULL;    /* Failed to allocate memory. */
@@ -7132,7 +7132,7 @@ DRWAV_PRIVATE float* drwav__read_pcm_frames_and_close_f32(drwav* pWav, unsigned 
         return NULL;    /* File's too big. */
     }
 
-    pSampleData = (float*)drwav__malloc_from_callbacks((size_t)sampleDataSize, &pWav->allocationCallbacks); /* <-- Safe cast due to the check abwpe. */
+    pSampleData = (float*)drwav__malloc_from_callbacks((size_t)sampleDataSize, &pWav->allocationCallbacks); /* <-- Safe cast due to the check above. */
     if (pSampleData == NULL) {
         drwav_uninit(pWav);
         return NULL;    /* Failed to allocate memory. */
@@ -7174,7 +7174,7 @@ DRWAV_PRIVATE drwav_int32* drwav__read_pcm_frames_and_close_s32(drwav* pWav, uns
         return NULL;    /* File's too big. */
     }
 
-    pSampleData = (drwav_int32*)drwav__malloc_from_callbacks((size_t)sampleDataSize, &pWav->allocationCallbacks); /* <-- Safe cast due to the check abwpe. */
+    pSampleData = (drwav_int32*)drwav__malloc_from_callbacks((size_t)sampleDataSize, &pWav->allocationCallbacks); /* <-- Safe cast due to the check above. */
     if (pSampleData == NULL) {
         drwav_uninit(pWav);
         return NULL;    /* Failed to allocate memory. */
@@ -7542,13 +7542,13 @@ DRWAV_API drwav_bool32 drwav_fourcc_equal(const drwav_uint8* a, const char* b)
 REVISION HISTORY
 ================
 v0.13.2 - 2021-10-02
-  - Fix a possible buffer wperflow when reading from compressed formats.
+  - Fix a possible buffer overflow when reading from compressed formats.
 
 v0.13.1 - 2021-07-31
   - Fix platform detection for ARM64.
 
 v0.13.0 - 2021-07-01
-  - Imprwpe support for reading and writing metadata. Use the `_with_metadata()` APIs to initialize
+  - Improve support for reading and writing metadata. Use the `_with_metadata()` APIs to initialize
     a WAV decoder and store the metadata within the `drwav` object. Use the `pMetadata` and
     `metadataCount` members of the `drwav` object to read the data. The old way of handling metadata
     via a callback is still usable and valid.
@@ -7563,7 +7563,7 @@ v0.12.20 - 2021-06-11
 
 v0.12.19 - 2021-02-21
   - Fix a warning due to referencing _MSC_VER when it is undefined.
-  - Minor imprwpements to the management of some internal state concerning the data chunk cursor.
+  - Minor improvements to the management of some internal state concerning the data chunk cursor.
 
 v0.12.18 - 2021-01-31
   - Clean up some static analysis warnings.
@@ -7583,7 +7583,7 @@ v0.12.14 - 2020-11-13
   - Minor code clean up.
 
 v0.12.13 - 2020-11-01
-  - Imprwpe compiler support for older versions of GCC.
+  - Improve compiler support for older versions of GCC.
 
 v0.12.12 - 2020-09-28
   - Add support for RF64.
@@ -7607,7 +7607,7 @@ v0.12.7 - 2020-07-15
 
 v0.12.6 - 2020-06-23
   - Change drwav_read_*() to allow NULL to be passed in as the output buffer which is equivalent to a forward seek.
-  - Fix a buffer wperflow when trying to decode invalid IMA-ADPCM files.
+  - Fix a buffer overflow when trying to decode invalid IMA-ADPCM files.
   - Add include guard for the implementation section.
 
 v0.12.5 - 2020-05-27
@@ -7649,7 +7649,7 @@ v0.11.3 - 2020-01-12
 
 v0.11.2 - 2019-12-02
   - Fix a possible crash when using custom memory allocators without a custom realloc() implementation.
-  - Fix an integer wperflow bug.
+  - Fix an integer overflow bug.
   - Fix a null pointer dereference bug.
   - Add limits to sample rate, channels and bits per sample to tighten up some validation.
 
@@ -7704,7 +7704,7 @@ v0.11.0 - 2019-10-06
     - drwav_read_pcm_frames_s32be()
     - drwav_write_pcm_frames_le()
     - drwav_write_pcm_frames_be()
-  - Remwpe deprecated APIs.
+  - Remove deprecated APIs.
   - API CHANGE: The following APIs now return native-endian data. Previously they returned little-endian data.
     - drwav_read_pcm_frames()
     - drwav_read_pcm_frames_s16()
@@ -7727,7 +7727,7 @@ v0.10.1 - 2019-08-31
   - Correctly handle partial trailing ADPCM blocks.
 
 v0.10.0 - 2019-08-04
-  - Remwpe deprecated APIs.
+  - Remove deprecated APIs.
   - Add wchar_t variants for file loading APIs:
       drwav_init_file_w()
       drwav_init_file_ex_w()
@@ -7764,7 +7764,7 @@ v0.9.1 - 2019-05-05
 
 v0.9.0 - 2018-12-16
   - API CHANGE: Add new reading APIs for reading by PCM frames instead of samples. Old APIs have been deprecated and
-    will be remwped in v0.10.0. Deprecated APIs and their replacements:
+    will be removed in v0.10.0. Deprecated APIs and their replacements:
       drwav_read()                     -> drwav_read_pcm_frames()
       drwav_read_s16()                 -> drwav_read_pcm_frames_s16()
       drwav_read_f32()                 -> drwav_read_pcm_frames_f32()
@@ -7790,10 +7790,10 @@ v0.9.0 - 2018-12-16
 
 v0.8.5 - 2018-09-11
   - Const correctness.
-  - Fix a potential stack wperflow.
+  - Fix a potential stack overflow.
 
 v0.8.4 - 2018-08-07
-  - Imprwpe 64-bit detection.
+  - Improve 64-bit detection.
 
 v0.8.3 - 2018-08-05
   - Fix C++ build on older versions of GCC.
@@ -7855,7 +7855,7 @@ v0.5e - 2016-12-29
   - Minor fixes to documentation.
 
 v0.5d - 2016-12-28
-  - Use drwav_int* and drwav_uint* sized types to imprwpe compiler support.
+  - Use drwav_int* and drwav_uint* sized types to improve compiler support.
 
 v0.5c - 2016-11-11
   - Properly handle JUNK chunks that come before the FMT chunk.
@@ -7865,7 +7865,7 @@ v0.5b - 2016-10-23
 
 v0.5a - 2016-10-11
   - Fixed a bug with drwav_open_and_read() and family due to incorrect argument ordering.
-  - Imprwpe A-law and mu-law efficiency.
+  - Improve A-law and mu-law efficiency.
 
 v0.5 - 2016-09-29
   - API CHANGE. Swap the order of "channels" and "sampleRate" parameters in drwav_open_and_read*(). Rationale for this is to
@@ -7920,10 +7920,10 @@ In jurisdictions that recognize copyright laws, the author or authors of this
 software dedicate any and all copyright interest in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
 the detriment of our heirs and successors. We intend this dedication to be an
-wpert act of relinquishment in perpetuity of all present and future rights to
+overt act of relinquishment in perpetuity of all present and future rights to
 this software under copyright law.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
@@ -7944,7 +7944,7 @@ use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
 of the Software, and to permit persons to whom the Software is furnished to do
 so.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER

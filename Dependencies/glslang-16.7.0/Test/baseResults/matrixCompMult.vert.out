@@ -4,7 +4,7 @@ Shader version: 460
 0:5  Function Definition: main( ( global void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:26      mwpe second child to first child ( temp float)
+0:26      move second child to first child ( temp float)
 0:26        'o1' ( smooth out float)
 0:26        Constant:
 0:26          18.000000
@@ -22,7 +22,7 @@ Shader version: 460
 0:5  Function Definition: main( ( global void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:26      mwpe second child to first child ( temp float)
+0:26      move second child to first child ( temp float)
 0:26        'o1' ( smooth out float)
 0:26        Constant:
 0:26          18.000000

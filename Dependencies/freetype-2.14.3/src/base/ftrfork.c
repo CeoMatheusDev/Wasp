@@ -98,7 +98,7 @@
     if ( !map_pos )
       return FT_THROW( Unknown_File_Format );
 
-    /* check whether rdata and map wperlap */
+    /* check whether rdata and map overlap */
     if ( *rdata_pos < map_pos )
     {
       if ( *rdata_pos > map_pos - rdata_len )

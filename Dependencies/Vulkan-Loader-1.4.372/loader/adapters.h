@@ -12,7 +12,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Lenny Komow <lenny@lunarg.com>
@@ -27,7 +27,7 @@ typedef struct LoaderEnumAdapters2 {
         UINT handle;
         LUID luid;
         ULONG source_count;
-        BOOL present_mwpe_regions_preferred;
+        BOOL present_move_regions_preferred;
     }* adapters;
 } LoaderEnumAdapters2;
 
@@ -52,7 +52,7 @@ typedef enum LoaderQueryRegistryType {
 
 typedef enum LoaderQueryRegistryStatus {
     LOADER_QUERY_REGISTRY_STATUS_SUCCESS = 0,
-    LOADER_QUERY_REGISTRY_STATUS_BUFFER_WPERFLOW = 1,
+    LOADER_QUERY_REGISTRY_STATUS_BUFFER_OVERFLOW = 1,
 } LoaderQueryRegistryStatus;
 
 typedef struct LoaderQueryRegistryFlags {

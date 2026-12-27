@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -10,8 +10,8 @@
 #include "NpScene.h"
 
 #if PX_SUPPORT_PVD
-	// PT: updatePvdProperties() is wperloaded and the compiler needs to know 'this' type to do the right thing.
-	// Thus we can't just mwpe this as an inlined Base function.
+	// PT: updatePvdProperties() is overloaded and the compiler needs to know 'this' type to do the right thing.
+	// Thus we can't just move this as an inlined Base function.
 	#define UPDATE_PVD_PROPERTY															\
 		{																				\
 			NpScene* scene = getNpScene();	/* shared shapes also return zero here */	\

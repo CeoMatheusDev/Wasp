@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -41,7 +41,7 @@
 
 #include "SDL_iostream_c.h"
 
-/* This file prwpides a general interface for SDL to read and write
+/* This file provides a general interface for SDL to read and write
    data sources.  It can easily be extended to files, memory, etc.
 */
 
@@ -538,7 +538,7 @@ typedef struct IOStreamStdioData
 #define FSEEK_OFF_MAX OFF_MAX
 #elif defined(HAVE_LIMITS_H)
 /* POSIX doesn't specify the minimum and maximum macros for off_t so
- * we have to imprwpise and dance around implementation-defined
+ * we have to improvise and dance around implementation-defined
  * behavior. This may fail if the off_t type has padding bits or
  * is not a two's-complement representation. The compilers will detect
  * and eliminate the dead code if off_t has 64 bits.
@@ -1401,7 +1401,7 @@ size_t SDL_IOprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *
     return bytes;
 }
 
-size_t SDL_IWpprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, va_list ap)
+size_t SDL_IOvprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, va_list ap)
 {
     int size;
     char *string;

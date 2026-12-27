@@ -2,5 +2,5 @@
 
 --- Represents a Shader resource handle
 ---@class Shader
----@wperload fun(): Shader
+---@overload fun(): Shader
 Shader = {}

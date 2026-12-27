@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ namespace physx
 
 	struct PxsShapeCore;
 
-	struct PxsExternalAccelerationPrwpider;
+	struct PxsExternalAccelerationProvider;
 	
 	class PxsSimulationControllerCallback : public PxUserAllocated
 	{
@@ -74,7 +74,7 @@ namespace physx
 	};
 
 #if PX_SUPPORT_OMNI_PVD
-	class PxsSimulationControllerWPDCallbacks : public PxUserAllocated
+	class PxsSimulationControllerOVDCallbacks : public PxUserAllocated
 	{
 	public:
 		virtual void    processRigidDynamicSet(const PxsRigidBody* const * rigids, const void* dataVec, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements) = 0;
@@ -85,7 +85,7 @@ namespace physx
 		PX_FORCE_INLINE void getArticulationDataElements(PxArticulationGPUAPIWriteType::Enum dataType, PxU32 maxLinks, PxU32 maxDofs, PxU32 maxFixedTendons, PxU32 maxTendonJoints, PxU32 maxSpatialTendons, PxU32 maxSpatialTendonAttachments,
 			PxU32& nbSubElements, PxU32& blockSize) const;
 
-		virtual ~PxsSimulationControllerWPDCallbacks() {}
+		virtual ~PxsSimulationControllerOVDCallbacks() {}
 	};
 #endif
 
@@ -97,7 +97,7 @@ namespace physx
 
 		virtual void addPxgShape(Sc::ShapeSimBase* /*shapeSimBase*/, const PxsShapeCore* /*shapeCore*/, PxNodeIndex /*nodeIndex*/, PxU32 /*index*/){}
 		virtual void setPxgShapeBodyNodeIndex(PxNodeIndex /*nodeIndex*/, PxU32 /*index*/) {}
-		virtual void remwpePxgShape(PxU32 /*index*/){}
+		virtual void removePxgShape(PxU32 /*index*/){}
 
 		virtual void addDynamic(PxsRigidBody* /*rigidBody*/, const PxNodeIndex& /*nodeIndex*/){}
 		virtual void addDynamics(PxsRigidBody** /*rigidBody*/, const PxU32* /*nodeIndex*/, PxU32 /*nbBodies*/) {}
@@ -119,7 +119,7 @@ namespace physx
 		virtual PxU32 addRigidAttachment(Dy::DeformableVolume* /*deformableVolume*/, const PxNodeIndex& /*softBodyNodeIndex*/,
 			PxsRigidBody* /*rigidBody*/, const PxNodeIndex& /*rigidNodeIndex*/, PxU32 /*vertIndex*/, const PxVec3& /*actorSpacePose*/,
 			const bool /*isActive*/, bool /*doConversion*/) 	{ return 0; }
-		virtual void remwpeRigidAttachment(Dy::DeformableVolume* /*deformableVolume*/, PxU32 /*handle*/) 	{}
+		virtual void removeRigidAttachment(Dy::DeformableVolume* /*deformableVolume*/, PxU32 /*handle*/) 	{}
 
 		virtual void addTetRigidFilter(Dy::DeformableVolume* /*deformableVolume*/,
 			const PxNodeIndex& /*rigidNodeIndex*/, PxU32 /*tetId*/) 	{}
@@ -129,35 +129,35 @@ namespace physx
 			const PxVec4& /*barycentrics*/, const PxVec3& /*actorSpacePose*/,
 			const bool /*isActive*/, bool /*doConversion*/) { return 0; }
 
-		virtual void remwpeTetRigidFilter(Dy::DeformableVolume* /*deformableVolume*/, 
+		virtual void removeTetRigidFilter(Dy::DeformableVolume* /*deformableVolume*/, 
 			const PxNodeIndex& /*rigidNodeIndex*/, PxU32 /*tetId*/) 	{}
 
 		virtual void addSoftBodyFilter(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32 /*tetIdx0*/, 
 			PxU32 /*tetIdx1*/) 	{}
-		virtual void remwpeSoftBodyFilter(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32 /*tetIdx0*/,
+		virtual void removeSoftBodyFilter(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32 /*tetIdx0*/,
 			PxU32 /*tetId1*/) 	{}
 		virtual void addSoftBodyFilters(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32* /*tetIndices0*/, PxU32* /*tetIndices1*/,
 			PxU32 /*tetIndicesSize*/) 	{}
-		virtual void remwpeSoftBodyFilters(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32* /*tetIndices0*/, PxU32* /*tetIndices1*/,
+		virtual void removeSoftBodyFilters(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32* /*tetIndices0*/, PxU32* /*tetIndices1*/,
 			PxU32 /*tetIndicesSize*/) 	{}
 
 		virtual PxU32 addSoftBodyAttachment(Dy::DeformableVolume* /*deformableVolume0*/, Dy::DeformableVolume* /*deformableVolume1*/, PxU32 /*tetIdx0*/, PxU32 /*tetIdx1*/,
 			const PxVec4& /*tetBarycentric0*/, const PxVec4& /*tetBarycentric1*/,
 			const bool /*isActive*/, bool /*doConversion*/) { return 0; }
 
-		virtual void remwpeSoftBodyAttachment(Dy::DeformableVolume* /*deformableVolume0*/, PxU32 /*handle*/) 	{}
+		virtual void removeSoftBodyAttachment(Dy::DeformableVolume* /*deformableVolume0*/, PxU32 /*handle*/) 	{}
 
 		virtual void addClothFilter(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*triIdx*/, PxU32 /*tetIdx*/) 	{}
-		virtual void remwpeClothFilter(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*triIdx*/, PxU32 /*tetIdx*/) 	{}
+		virtual void removeClothFilter(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*triIdx*/, PxU32 /*tetIdx*/) 	{}
 
 		virtual void addVertClothFilter(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*vertIdx*/, PxU32 /*tetIdx*/) 	{}
-		virtual void remwpeVertClothFilter(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*vertIdx*/, PxU32 /*tetIdx*/) 	{}
+		virtual void removeVertClothFilter(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*vertIdx*/, PxU32 /*tetIdx*/) 	{}
 
 		virtual PxU32 addClothAttachment(Dy::DeformableVolume* /*deformableVolume*/, Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*triIdx*/,
 			const PxVec4& /*triBarycentric*/, PxU32 /*tetIdx*/, const PxVec4& /*tetBarycentric*/,
 			const bool /*isActive*/, bool /*doConversion*/) { return 0; }
 
-		virtual void remwpeClothAttachment(Dy::DeformableVolume* /*deformableVolume*/,PxU32 /*handle*/) 	{}
+		virtual void removeClothAttachment(Dy::DeformableVolume* /*deformableVolume*/,PxU32 /*handle*/) 	{}
 
 		virtual void addFEMCloth(Dy::DeformableSurface*, const PxNodeIndex&) {}
 		virtual void releaseFEMCloth(Dy::DeformableSurface*) 	{}
@@ -169,12 +169,12 @@ namespace physx
 		virtual PxU32 addRigidAttachment(Dy::DeformableSurface* /*cloth*/, const PxNodeIndex& /*clothNodeIndex*/,
 			PxsRigidBody* /*rigidBody*/, const PxNodeIndex& /*rigidNodeIndex*/, PxU32 /*vertIndex*/, const PxVec3& /*actorSpacePose*/,
 			const bool /*isActive*/) 	{ return 0; }
-		virtual void remwpeRigidAttachment(Dy::DeformableSurface* /*cloth*/, PxU32 /*handle*/) 	{}
+		virtual void removeRigidAttachment(Dy::DeformableSurface* /*cloth*/, PxU32 /*handle*/) 	{}
 
 		virtual void addTriRigidFilter(Dy::DeformableSurface* /*deformableSurface*/,
 			const PxNodeIndex& /*rigidNodeIndex*/, PxU32 /*triIdx*/) 	{}
 
-		virtual void remwpeTriRigidFilter(Dy::DeformableSurface* /*deformableSurface*/, 
+		virtual void removeTriRigidFilter(Dy::DeformableSurface* /*deformableSurface*/, 
 			const PxNodeIndex& /*rigidNodeIndex*/, PxU32 /*triIdx*/) 	{}
 
 		virtual PxU32 addTriRigidAttachment(Dy::DeformableSurface* /*deformableSurface*/,
@@ -182,15 +182,15 @@ namespace physx
 			const PxVec3& /*actorSpacePose*/,
 			const bool /*isActive*/) { return 0; }
 
-		virtual void remwpeTriRigidAttachment(Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*handle*/) 	{}
+		virtual void removeTriRigidAttachment(Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*handle*/) 	{}
 
 		virtual void addClothFilter(Dy::DeformableSurface* /*deformableSurface0*/, Dy::DeformableSurface* /*deformableSurface1*/, PxU32 /*triIdx0*/, PxU32 /*triIdx1*/) 	{}
-		virtual void remwpeClothFilter(Dy::DeformableSurface* /*deformableSurface0*/, Dy::DeformableSurface* /*deformableSurface1*/, PxU32 /*triIdx0*/, PxU32 /*triIdx1*/) 	{}
+		virtual void removeClothFilter(Dy::DeformableSurface* /*deformableSurface0*/, Dy::DeformableSurface* /*deformableSurface1*/, PxU32 /*triIdx0*/, PxU32 /*triIdx1*/) 	{}
 
 		virtual PxU32 addTriClothAttachment(Dy::DeformableSurface* /*deformableSurface0*/, Dy::DeformableSurface* /*deformableSurface1*/, PxU32 /*triIdx0*/, PxU32 /*triIdx1*/,
 			const PxVec4& /*triBarycentric0*/, const PxVec4& /*triBarycentric1*/, const bool /*addToActive*/) { return 0; }
 
-		virtual void remwpeTriClothAttachment(Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*handle*/) 	{}
+		virtual void removeTriClothAttachment(Dy::DeformableSurface* /*deformableSurface*/, PxU32 /*handle*/) 	{}
 
 		virtual void addParticleSystem(Dy::ParticleSystem* /*particleSystem*/, const PxNodeIndex& /*nodeIndex*/) 	{}
 		virtual void releaseParticleSystem(Dy::ParticleSystem* /*particleSystem*/) 	{}
@@ -198,19 +198,19 @@ namespace physx
 
 #endif
 
-		virtual void setEnableWPDReadback(bool) {}
-		virtual bool getEnableWPDReadback() const { return false; }
-		virtual void setEnableWPDCollisionReadback(bool) {}
-		virtual bool getEnableWPDCollisionReadback() const { return false; }
+		virtual void setEnableOVDReadback(bool) {}
+		virtual bool getEnableOVDReadback() const { return false; }
+		virtual void setEnableOVDCollisionReadback(bool) {}
+		virtual bool getEnableOVDCollisionReadback() const { return false; }
 
 #if PX_SUPPORT_OMNI_PVD
-		virtual void setWPDCallbacks(PxsSimulationControllerWPDCallbacks& /*wpdCallbacks*/) {}
+		virtual void setOVDCallbacks(PxsSimulationControllerOVDCallbacks& /*ovdCallbacks*/) {}
 #endif
 
 		virtual void updateDynamic(Dy::FeatherstoneArticulation* /*articulation*/, const PxNodeIndex& /*nodeIndex*/) {}
 		virtual void addJoint(const Dy::Constraint&) {}
 		virtual void updateJoint(const PxU32 /*edgeIndex*/, Dy::Constraint* /*constraint*/){}
-		virtual void updateBodies(PxsRigidBody** /*rigidBodies*/, PxU32* /*nodeIndices*/, const PxU32 /*nbBodies*/, PxsExternalAccelerationPrwpider* /*externalAccelerations*/) {}
+		virtual void updateBodies(PxsRigidBody** /*rigidBodies*/, PxU32* /*nodeIndices*/, const PxU32 /*nbBodies*/, PxsExternalAccelerationProvider* /*externalAccelerations*/) {}
 //		virtual void updateBody(PxsRigidBody* /*rigidBody*/, const PxU32 /*nodeIndex*/) {}
 		virtual void updateBodies(PxBaseTask* /*continuation*/){}
 		virtual void updateShapes(PxBaseTask* /*continuation*/) {}
@@ -232,7 +232,7 @@ namespace physx
 		// PdHC: Returns pointer to GPU-computed rigid body accelerations, or NULL if not available.
 		// Accelerations are computed on GPU using velocity-delta in gpuMemDmaBack for both
 		// DirectGPU and non-DirectGPU (CPU Frontend + GPU Backend) modes.
-		// GPU implementations (PxgSimulationController) prwpide actual data; CPU implementations return NULL.
+		// GPU implementations (PxgSimulationController) provide actual data; CPU implementations return NULL.
 		virtual const void* getRigidBodyAccelerations() const { return NULL; }
 
 		virtual PxU32* getActiveBodies()		{ return NULL;	}
@@ -274,7 +274,7 @@ namespace physx
 
 		virtual PxArticulationGPUAPIMaxCounts getArticulationGPUAPIMaxCounts()	const	{ return PxArticulationGPUAPIMaxCounts(); }
 
-		virtual	bool	getD6JointData(void* /*data*/, const PxD6JointGPUIndex* /*gpuIndices*/, PxD6JointGPUAPIReadType::Enum /*dataType*/, PxU32 /*nbElements*/, PxF32 /*oneWperDt*/, CUevent /*startEvent*/, CUevent /*finishEvent*/) const { return false; }
+		virtual	bool	getD6JointData(void* /*data*/, const PxD6JointGPUIndex* /*gpuIndices*/, PxD6JointGPUAPIReadType::Enum /*dataType*/, PxU32 /*nbElements*/, PxF32 /*oneOverDt*/, CUevent /*startEvent*/, CUevent /*finishEvent*/) const { return false; }
 
 		// END NEW DIRECT-GPU API
 
@@ -311,7 +311,7 @@ namespace physx
 	};
 
 #if PX_SUPPORT_OMNI_PVD
-	PX_FORCE_INLINE void PxsSimulationControllerWPDCallbacks::getArticulationDataElements(PxArticulationGPUAPIWriteType::Enum dataType, PxU32 maxLinks, PxU32 maxDofs, PxU32 maxFixedTendons, PxU32 maxTendonJoints, PxU32 maxSpatialTendons, PxU32 maxSpatialTendonAttachments,
+	PX_FORCE_INLINE void PxsSimulationControllerOVDCallbacks::getArticulationDataElements(PxArticulationGPUAPIWriteType::Enum dataType, PxU32 maxLinks, PxU32 maxDofs, PxU32 maxFixedTendons, PxU32 maxTendonJoints, PxU32 maxSpatialTendons, PxU32 maxSpatialTendonAttachments,
 		PxU32& nbSubElements, PxU32& blockSize) const
 	{
 		PxU32 singleSubElementSize = 0;

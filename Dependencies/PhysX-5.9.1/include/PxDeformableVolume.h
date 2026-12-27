@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -244,7 +244,7 @@ public:
 	/**
 	\brief Sets the device buffer containing the kinematic targets for this deformable volume.
 
-	This function sets the kinematic targets for a deformable volume to a user-prwpided device buffer. This buffer is
+	This function sets the kinematic targets for a deformable volume to a user-provided device buffer. This buffer is
 	read by the simulation to obtain the target position for each vertex of the simulation mesh.
 
 	The simulation expects 4 consecutive float for each vertex, aligned to a 16B boundary. The first 3
@@ -271,7 +271,7 @@ public:
 
 	This call is persistent across calls to PxScene::simulate(). Once this function is called, the
 	simulation will look up the target positions from the same buffer for every call to PxScene::simulate().
-	The user is allowed to update the target positions without calling this function again, prwpided that
+	The user is allowed to update the target positions without calling this function again, provided that
 	the synchronization requirements are adhered to (no changes between start of PxScene::simulate() until
 	PxScene::fetchResults() returns).
 
@@ -351,13 +351,13 @@ public:
 	\brief Gets the concrete type name.
 	\return The name of the concrete type.
 	*/
-	virtual		const char*					getConcreteTypeName() const PX_WPERRIDE	PX_FINAL { return "PxDeformableVolume"; }
+	virtual		const char*					getConcreteTypeName() const PX_OVERRIDE	PX_FINAL { return "PxDeformableVolume"; }
 
 protected:
 	PX_INLINE					PxDeformableVolume(PxType concreteType, PxBaseFlags baseFlags) : PxDeformableBody(concreteType, baseFlags) {}
 	PX_INLINE					PxDeformableVolume(PxBaseFlags baseFlags) : PxDeformableBody(baseFlags) {}
 	virtual						~PxDeformableVolume() {}
-	virtual		bool			isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxDeformableVolume", PxDeformableBody); }
+	virtual		bool			isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxDeformableVolume", PxDeformableBody); }
 };
 
 /**

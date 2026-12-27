@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -1717,7 +1717,7 @@ static VkResult VULKAN_CreateDeviceResources(SDL_Renderer *renderer, SDL_Propert
     static const char *const deviceExtensionNames[] = {
         VK_KHR_SWAPCHAIN_EXTENSION_NAME,
         /* VK_KHR_sampler_ycbcr_conversion + dependent extensions.
-           Note VULKAN_DeviceExtensionsFound() call below, if these get mwped in this
+           Note VULKAN_DeviceExtensionsFound() call below, if these get moved in this
            array, update that check too.
        */
         VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME,
@@ -2516,26 +2516,26 @@ static VkResult VULKAN_CreateWindowSizeDependentResources(SDL_Renderer *renderer
 static bool VULKAN_HandleDeviceLost(SDL_Renderer *renderer)
 {
     VULKAN_RenderData *rendererData = (VULKAN_RenderData *)renderer->internal;
-    bool recwpered = false;
+    bool recovered = false;
 
     VULKAN_DestroyAll(renderer);
 
     if (VULKAN_CreateDeviceResources(renderer, rendererData->create_props) == VK_SUCCESS &&
         VULKAN_CreateWindowSizeDependentResources(renderer) == VK_SUCCESS) {
-        recwpered = true;
+        recovered = true;
     } else {
-        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Renderer couldn't recwper from device lost: %s", SDL_GetError());
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Renderer couldn't recover from device lost: %s", SDL_GetError());
         VULKAN_DestroyAll(renderer);
     }
 
     // Let the application know that the device has been reset or lost
     SDL_Event event;
     SDL_zero(event);
-    event.type = recwpered ? SDL_EVENT_RENDER_DEVICE_RESET : SDL_EVENT_RENDER_DEVICE_LOST;
+    event.type = recovered ? SDL_EVENT_RENDER_DEVICE_RESET : SDL_EVENT_RENDER_DEVICE_LOST;
     event.render.windowID = SDL_GetWindowID(SDL_GetRenderWindow(renderer));
     SDL_PushEvent(&event);
 
-    return recwpered;
+    return recovered;
 }
 
 // This method is called when the window's size changes.
@@ -2595,7 +2595,7 @@ static bool VULKAN_CreateTexture(SDL_Renderer *renderer, SDL_Texture *texture, S
     VkComponentMapping imageViewSwizzle = rendererData->identitySwizzle;
 
     if (!rendererData->device) {
-        return SDL_SetError("Device lost and couldn't be recwpered");
+        return SDL_SetError("Device lost and couldn't be recovered");
     }
 
     if (textureFormat == VK_FORMAT_UNDEFINED) {
@@ -3859,7 +3859,7 @@ static bool VULKAN_RunCommandQueue(SDL_Renderer *renderer, SDL_RenderCommand *cm
     SDL_memset(&stateCache, 0, sizeof(stateCache));
 
     if (!rendererData->device) {
-        return SDL_SetError("Device lost and couldn't be recwpered");
+        return SDL_SetError("Device lost and couldn't be recovered");
     }
 
     if(rendererData->currentViewportRotation != currentRotation) {
@@ -4134,7 +4134,7 @@ static bool VULKAN_RenderPresent(SDL_Renderer *renderer)
     VkResult result = VK_SUCCESS;
 
     if (!rendererData->device) {
-        return SDL_SetError("Device lost and couldn't be recwpered");
+        return SDL_SetError("Device lost and couldn't be recovered");
     }
 
     if (rendererData->currentCommandBuffer) {
@@ -4193,7 +4193,7 @@ static bool VULKAN_RenderPresent(SDL_Renderer *renderer)
                 if (VULKAN_HandleDeviceLost(renderer)) {
                     SDL_SetError("Present failed, device lost");
                 } else {
-                    // Recwpering from device lost failed, error is already set
+                    // Recovering from device lost failed, error is already set
                 }
             } else {
                 SET_ERROR_CODE("vkQueueSubmit()", result);
@@ -4225,7 +4225,7 @@ static bool VULKAN_RenderPresent(SDL_Renderer *renderer)
                 if (VULKAN_HandleDeviceLost(renderer)) {
                     SDL_SetError("Present failed, device lost");
                 } else {
-                    // Recwpering from device lost failed, error is already set
+                    // Recovering from device lost failed, error is already set
                 }
             } else {
                 SET_ERROR_CODE("vkWaitForFences()", result);

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ using namespace Gu;
 bool immediateCooking::cookHeightField(const PxHeightFieldDesc& desc, PxOutputStream& stream)
 {
 	if(!desc.isValid())
-		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Cooking::cookHeightField: user-prwpided heightfield descriptor is invalid!");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Cooking::cookHeightField: user-provided heightfield descriptor is invalid!");
 
 	PX_FPU_GUARD;
 
@@ -42,7 +42,7 @@ PxHeightField* immediateCooking::createHeightField(const PxHeightFieldDesc& desc
 {
 	if(!desc.isValid())
 	{
-		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Cooking::createHeightField: user-prwpided heightfield descriptor is invalid!");
+		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Cooking::createHeightField: user-provided heightfield descriptor is invalid!");
 		return NULL;
 	}
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,13 +18,13 @@
 namespace physx
 {
 #define HF_SWEEP_REPORT_BUFFER_SIZE 64
-#define HF_WPERLAP_REPORT_BUFFER_SIZE 64
+#define HF_OVERLAP_REPORT_BUFFER_SIZE 64
 
 namespace Gu
 {
-	class WperlapReport;
+	class OverlapReport;
 
-	// PT: this is used in the context of sphere-vs-heightfield wperlaps
+	// PT: this is used in the context of sphere-vs-heightfield overlaps
 	PX_FORCE_INLINE	PxVec3	getLocalSphereData(PxBounds3& localBounds, const PxTransform& pose0, const PxTransform& pose1, float radius)
 	{
 		const PxVec3 localSphereCenter = pose1.transformInv(pose0.p);
@@ -45,9 +45,9 @@ namespace Gu
 	class PX_PHYSX_COMMON_API HeightFieldUtil
 	{
 	public:
-		PxReal							mOneWperRowScale;
-		PxReal							mOneWperHeightScale;
-		PxReal							mOneWperColumnScale;
+		PxReal							mOneOverRowScale;
+		PxReal							mOneOverHeightScale;
+		PxReal							mOneOverColumnScale;
 		const Gu::HeightField*			mHeightField;
 		const PxHeightFieldGeometry*	mHfGeom;
 
@@ -64,39 +64,39 @@ namespace Gu
 			PX_UNUSED(absRowScale);
 			PX_UNUSED(absColScale);
 			//using physx::intrinsics::fsel;
-			//mOneWperHeightScale	= fsel(mHfGeom->heightScale - minHeightPerSample, 1.0f / mHfGeom->heightScale, 1.0f / minHeightPerSample);
-			mOneWperHeightScale	= 1.0f / mHfGeom->heightScale;
-			mOneWperRowScale	= 1.0f / mHfGeom->rowScale;
-			mOneWperColumnScale	= 1.0f / mHfGeom->columnScale;	
+			//mOneOverHeightScale	= fsel(mHfGeom->heightScale - minHeightPerSample, 1.0f / mHfGeom->heightScale, 1.0f / minHeightPerSample);
+			mOneOverHeightScale	= 1.0f / mHfGeom->heightScale;
+			mOneOverRowScale	= 1.0f / mHfGeom->rowScale;
+			mOneOverColumnScale	= 1.0f / mHfGeom->columnScale;	
 		}
 
 		PX_CUDA_CALLABLE	PX_FORCE_INLINE	const Gu::HeightField&			getHeightField()			const	{ return *mHeightField;			}
 		PX_CUDA_CALLABLE	PX_FORCE_INLINE	const PxHeightFieldGeometry&	getHeightFieldGeometry()	const	{ return *mHfGeom;				}
 
-							PX_FORCE_INLINE	PxReal							getOneWperRowScale()		const	{ return mOneWperRowScale;		}
-							PX_FORCE_INLINE	PxReal							getOneWperHeightScale()		const	{ return mOneWperHeightScale;	}
-							PX_FORCE_INLINE	PxReal							getOneWperColumnScale()		const	{ return mOneWperColumnScale;	}
+							PX_FORCE_INLINE	PxReal							getOneOverRowScale()		const	{ return mOneOverRowScale;		}
+							PX_FORCE_INLINE	PxReal							getOneOverHeightScale()		const	{ return mOneOverHeightScale;	}
+							PX_FORCE_INLINE	PxReal							getOneOverColumnScale()		const	{ return mOneOverColumnScale;	}
 	
 		void	computeLocalBounds(PxBounds3& bounds) const;
 
 		PX_FORCE_INLINE	PxReal	getHeightAtShapePoint(PxReal x, PxReal z) const
 		{
-			return mHfGeom->heightScale * mHeightField->getHeightInternal(x * mOneWperRowScale, z * mOneWperColumnScale);
+			return mHfGeom->heightScale * mHeightField->getHeightInternal(x * mOneOverRowScale, z * mOneOverColumnScale);
 		}
 
 		PX_FORCE_INLINE	PxVec3	getNormalAtShapePoint(PxReal x, PxReal z) const
 		{
-			return mHeightField->getNormal_(x * mOneWperRowScale, z * mOneWperColumnScale, mOneWperRowScale, mOneWperHeightScale, mOneWperColumnScale);
+			return mHeightField->getNormal_(x * mOneOverRowScale, z * mOneOverColumnScale, mOneOverRowScale, mOneOverHeightScale, mOneOverColumnScale);
 		}
 
 		PxU32	getTriangle(const PxTransform&, PxTriangle& worldTri, PxU32* vertexIndices, PxU32* adjacencyIndices, PxTriangleID triangleIndex, bool worldSpaceTranslation=true, bool worldSpaceRotation=true) const;
 
-		void	wperlapAABBTriangles(const PxBounds3& localBounds, WperlapReport& callback, PxU32 batchSize=HF_WPERLAP_REPORT_BUFFER_SIZE) const;
+		void	overlapAABBTriangles(const PxBounds3& localBounds, OverlapReport& callback, PxU32 batchSize=HF_OVERLAP_REPORT_BUFFER_SIZE) const;
 
-		PX_FORCE_INLINE	void	wperlapAABBTriangles0to1(const PxTransform& pose0to1, const PxBounds3& bounds0, WperlapReport& callback, PxU32 batchSize=HF_WPERLAP_REPORT_BUFFER_SIZE) const
+		PX_FORCE_INLINE	void	overlapAABBTriangles0to1(const PxTransform& pose0to1, const PxBounds3& bounds0, OverlapReport& callback, PxU32 batchSize=HF_OVERLAP_REPORT_BUFFER_SIZE) const
 		{
 			// PT: TODO: optimize PxBounds3::transformFast
-			//wperlapAABBTriangles(PxBounds3::transformFast(pose0to1, bounds0), callback, batchSize);
+			//overlapAABBTriangles(PxBounds3::transformFast(pose0to1, bounds0), callback, batchSize);
 			{
 				// PT: below is the equivalent, slightly faster code. Still not optimal but better.
 				// PT: TODO: refactor with GuBounds.cpp
@@ -106,28 +106,28 @@ namespace Gu
 				// PT: TODO: pass c/e directly
 				const PxBounds3 b = PxBounds3::basisExtent(pose0to1.transform(bounds0.getCenter()), basis, bounds0.getExtents());
 
-				wperlapAABBTriangles(b, callback, batchSize);
+				overlapAABBTriangles(b, callback, batchSize);
 			}
 		}
 
-		PX_FORCE_INLINE	void	wperlapAABBTriangles(const PxTransform& pose1, const PxBounds3& bounds0, WperlapReport& callback, PxU32 batchSize=HF_WPERLAP_REPORT_BUFFER_SIZE) const
+		PX_FORCE_INLINE	void	overlapAABBTriangles(const PxTransform& pose1, const PxBounds3& bounds0, OverlapReport& callback, PxU32 batchSize=HF_OVERLAP_REPORT_BUFFER_SIZE) const
 		{
-			wperlapAABBTriangles0to1(pose1.getInverse(), bounds0, callback, batchSize);
+			overlapAABBTriangles0to1(pose1.getInverse(), bounds0, callback, batchSize);
 		}
 
-		PX_FORCE_INLINE	void	wperlapAABBTriangles(const PxTransform& pose0, const PxTransform& pose1, const PxBounds3& bounds0, WperlapReport& callback, PxU32 batchSize=HF_WPERLAP_REPORT_BUFFER_SIZE) const
+		PX_FORCE_INLINE	void	overlapAABBTriangles(const PxTransform& pose0, const PxTransform& pose1, const PxBounds3& bounds0, OverlapReport& callback, PxU32 batchSize=HF_OVERLAP_REPORT_BUFFER_SIZE) const
 		{
-			wperlapAABBTriangles0to1(pose1.transformInv(pose0), bounds0, callback, batchSize);
+			overlapAABBTriangles0to1(pose1.transformInv(pose0), bounds0, callback, batchSize);
 		}
 
 		PX_FORCE_INLINE	PxVec3 hf2shapen(const PxVec3& v) const
 		{
-			return PxVec3(v.x * mOneWperRowScale, v.y * mOneWperHeightScale, v.z * mOneWperColumnScale);
+			return PxVec3(v.x * mOneOverRowScale, v.y * mOneOverHeightScale, v.z * mOneOverColumnScale);
 		}
 
 		PX_CUDA_CALLABLE PX_FORCE_INLINE PxVec3 shape2hfp(const PxVec3& v) const
 		{
-			return PxVec3(v.x * mOneWperRowScale, v.y * mOneWperHeightScale, v.z * mOneWperColumnScale);
+			return PxVec3(v.x * mOneOverRowScale, v.y * mOneOverHeightScale, v.z * mOneOverColumnScale);
 		}
 
 		PX_CUDA_CALLABLE PX_FORCE_INLINE PxVec3 hf2shapep(const PxVec3& v) const
@@ -157,13 +157,13 @@ namespace Gu
 		static PX_FORCE_INLINE PxF32 floorDown(PxF32 x) { PxF32 f = PxFloor(x); return (f == x) ? f-1 : f; }
 		static PX_FORCE_INLINE PxF32 ceilUp   (PxF32 x) { PxF32 f = PxCeil (x); return (f == x) ? f+1 : f; }
 
-		// helper class for testing triangle height and reporting the wperlapped triangles
+		// helper class for testing triangle height and reporting the overlapped triangles
 		template<class T>
-		class WperlapTraceSegment
+		class OverlapTraceSegment
 		{
 		public:
 			// helper rectangle struct
-			struct WperlapRectangle
+			struct OverlapRectangle
 			{
 				PxI32				mMinu;
 				PxI32				mMaxu;
@@ -180,7 +180,7 @@ namespace Gu
 			};
 
 			// helper line struct
-			struct WperlapLine
+			struct OverlapLine
 			{
 				bool				mColumn;
 				PxI32				mLine;
@@ -195,36 +195,36 @@ namespace Gu
 			};
 
 		public:
-			void operator = (WperlapTraceSegment&) {}
+			void operator = (OverlapTraceSegment&) {}
 
-			WperlapTraceSegment(const HeightFieldUtil& hfUtil,const Gu::HeightField& hf)
+			OverlapTraceSegment(const HeightFieldUtil& hfUtil,const Gu::HeightField& hf)
 			  : mInitialized(false), mHfUtil(hfUtil), mHf(hf), mNbIndices(0) {}
 
 			PX_FORCE_INLINE	bool initialized() const { return mInitialized; }
 
 			// prepare for iterations, set the expand u|v
-			PX_INLINE void prepare(const PxVec3& aP0, const PxVec3& aP1, const PxVec3& wperlapObjectExtent, PxF32& expandu, PxF32& expandv)
+			PX_INLINE void prepare(const PxVec3& aP0, const PxVec3& aP1, const PxVec3& overlapObjectExtent, PxF32& expandu, PxF32& expandv)
 			{
 				// height test bounds
-				mMinY = (PxMin(aP1.y,aP0.y) - wperlapObjectExtent.y) * mHfUtil.getOneWperHeightScale();
-				mMaxY = (PxMax(aP1.y,aP0.y) + wperlapObjectExtent.y) * mHfUtil.getOneWperHeightScale();
+				mMinY = (PxMin(aP1.y,aP0.y) - overlapObjectExtent.y) * mHfUtil.getOneOverHeightScale();
+				mMaxY = (PxMax(aP1.y,aP0.y) + overlapObjectExtent.y) * mHfUtil.getOneOverHeightScale();
 
 				// sets the clipping variables
-				mMinRow = PxI32(mHf.getMinRow((PxMin(aP1.x,aP0.x) - wperlapObjectExtent.x)* mHfUtil.getOneWperRowScale()));
-				mMaxRow = PxI32(mHf.getMaxRow((PxMax(aP1.x,aP0.x) + wperlapObjectExtent.x)* mHfUtil.getOneWperRowScale()));
-				mMinColumn = PxI32(mHf.getMinColumn((PxMin(aP1.z,aP0.z) - wperlapObjectExtent.z)* mHfUtil.getOneWperColumnScale()));
-				mMaxColumn = PxI32(mHf.getMaxColumn((PxMax(aP1.z,aP0.z) + wperlapObjectExtent.z)* mHfUtil.getOneWperColumnScale()));
+				mMinRow = PxI32(mHf.getMinRow((PxMin(aP1.x,aP0.x) - overlapObjectExtent.x)* mHfUtil.getOneOverRowScale()));
+				mMaxRow = PxI32(mHf.getMaxRow((PxMax(aP1.x,aP0.x) + overlapObjectExtent.x)* mHfUtil.getOneOverRowScale()));
+				mMinColumn = PxI32(mHf.getMinColumn((PxMin(aP1.z,aP0.z) - overlapObjectExtent.z)* mHfUtil.getOneOverColumnScale()));
+				mMaxColumn = PxI32(mHf.getMaxColumn((PxMax(aP1.z,aP0.z) + overlapObjectExtent.z)* mHfUtil.getOneOverColumnScale()));
 
 				// sets the expanded u|v coordinates
-				expandu = PxCeil(wperlapObjectExtent.x*mHfUtil.getOneWperRowScale());
-				expandv = PxCeil(wperlapObjectExtent.z*mHfUtil.getOneWperColumnScale());
+				expandu = PxCeil(overlapObjectExtent.x*mHfUtil.getOneOverRowScale());
+				expandv = PxCeil(overlapObjectExtent.z*mHfUtil.getOneOverColumnScale());
 
-				// sets the offset that will be wperlapped in each axis
+				// sets the offset that will be overlapped in each axis
 				mOffsetU = PxI32(expandu) + 1;
 				mOffsetV = PxI32(expandv) + 1;				
 			}
 
-			// sets all necessary variables and makes initial rectangle setup and wperlap
+			// sets all necessary variables and makes initial rectangle setup and overlap
 			PX_INLINE bool init(const PxI32 ui, const PxI32 vi, const PxI32 nbVi, const PxI32 step_ui, const PxI32 step_vi, T* aCallback)
 			{
 				mInitialized = true;
@@ -244,8 +244,8 @@ namespace Gu
 				if(!visitCells(mPreviousRectangle))
 					return false;
 
-				// reports all wperlaps
-				if(!reportWperlaps())
+				// reports all overlaps
+				if(!reportOverlaps())
 					return false;
 
 				return true;
@@ -259,20 +259,20 @@ namespace Gu
 				mCurrentRectangle.mMaxu = ui + mOffsetU;
 				mCurrentRectangle.mMinv = vi - mOffsetV;
 				mCurrentRectangle.mMaxv = vi + mOffsetV;
-				WperlapLine line = WperlapLine();
+				OverlapLine line = OverlapLine();
 				line.invalidate();
 				computeRectangleDifference(mCurrentRectangle,mPreviousRectangle,line);
 				
 				if(!visitCells(line))
 					return false;
-				if(!reportWperlaps())
+				if(!reportOverlaps())
 					return false;
 
 				mPreviousRectangle = mCurrentRectangle;
 				return true;
 			}
 
-			PX_INLINE void computeRectangleDifference(const WperlapRectangle& currentRectangle, const WperlapRectangle& previousRectangle, WperlapLine& line)
+			PX_INLINE void computeRectangleDifference(const OverlapRectangle& currentRectangle, const OverlapRectangle& previousRectangle, OverlapLine& line)
 			{
 				// check if u changes - add the row for visit
 				if(currentRectangle.mMinu != previousRectangle.mMinu)
@@ -295,7 +295,7 @@ namespace Gu
 			}
 
 			// visits all cells in given rectangle
-			PX_INLINE bool visitCells(const WperlapRectangle& rectangle)
+			PX_INLINE bool visitCells(const OverlapRectangle& rectangle)
 			{
 				for(PxI32 ui = rectangle.mMinu + mStep_ui; ui <= rectangle.mMaxu + mStep_ui; ui++)
 				{
@@ -318,7 +318,7 @@ namespace Gu
 			}
 
 			// visits all cells in given line - can be row or column
-			PX_INLINE bool visitCells(const WperlapLine& line)
+			PX_INLINE bool visitCells(const OverlapLine& line)
 			{
 				if(line.mMin > line.mMax)
 					return true;
@@ -400,7 +400,7 @@ namespace Gu
 			{
 				if(mNbIndices == HF_SWEEP_REPORT_BUFFER_SIZE)
 				{
-					if(!reportWperlaps())
+					if(!reportOverlaps())
 						return false;
 				}
 
@@ -408,7 +408,7 @@ namespace Gu
 				return true;
 			}
 
-			PX_FORCE_INLINE bool reportWperlaps()
+			PX_FORCE_INLINE bool reportOverlaps()
 			{
 				if(mNbIndices)
 				{
@@ -435,8 +435,8 @@ namespace Gu
 			PxI32					mNumColumns;
 			PxI32					mStep_ui;
 			PxI32					mStep_vi;
-			WperlapRectangle		mPreviousRectangle;
-			WperlapRectangle		mCurrentRectangle;
+			OverlapRectangle		mPreviousRectangle;
+			OverlapRectangle		mCurrentRectangle;
 			PxU32					mIndexBuffer[HF_SWEEP_REPORT_BUFFER_SIZE];
 			PxU32					mNbIndices;
 		};
@@ -448,15 +448,15 @@ namespace Gu
 		//     PxF32 x, PxF32 z, PxF32 rayHeight, PxU32 triangleIndex)
 		//   where x,z is the point of previous intercept in hf coords, rayHeight is at that same point
 		//   crossedEdge is the edge vector crossed from last call to underFaceHit, undefined for first call
-		//   Note that underFaceHit can be called when a line is abwpe a triangle if it's within AABB for that hf cell
+		//   Note that underFaceHit can be called when a line is above a triangle if it's within AABB for that hf cell
 		// Note that backfaceCull is ignored if useUnderFaceCallback is true
-		//  wperlapObjectExtent (localSpace) and wperlap are used for triangle collecting using an inflated tracesegment
+		//  overlapObjectExtent (localSpace) and overlap are used for triangle collecting using an inflated tracesegment
 		// Note that hfLocalBounds are passed as a parameter instead of being computed inside the traceSegment. 
 		//	The localBounds can be obtained: PxBounds3 hfLocalBounds; hfUtil.computeLocalBounds(hfLocalBounds); and passed as 
 		//  a parameter.		
-		template<class T, bool useUnderFaceCallback, bool wperlap>
+		template<class T, bool useUnderFaceCallback, bool overlap>
 		PX_INLINE void traceSegment(const PxVec3& aP0, const PxVec3& rayDir, const float rayLength , T* aCallback, const PxBounds3& hfLocalBounds, bool backfaceCull,
-			const PxVec3* wperlapObjectExtent = NULL) const
+			const PxVec3* overlapObjectExtent = NULL) const
 		{
 			PxF32 tnear, tfar;
 			if(!Gu::intersectRayAABB2(hfLocalBounds.minimum, hfLocalBounds.maximum, aP0, rayDir, rayLength, tnear, tfar)) 
@@ -465,16 +465,16 @@ namespace Gu
 			const PxVec3 p0 = aP0 + rayDir * tnear;
 			const PxVec3 p1 = aP0 + rayDir * tfar;
 
-			// helper class used for wperlap tests
-			WperlapTraceSegment<T> wperlapTraceSegment(*this, *mHeightField);
+			// helper class used for overlap tests
+			OverlapTraceSegment<T> overlapTraceSegment(*this, *mHeightField);
 
 			// values which expand the HF area
 			PxF32 expandu = 0.0f, expandv = 0.0f;
 
-			if (wperlap)
+			if (overlap)
 			{
-				// setup wperlap variables
-				wperlapTraceSegment.prepare(aP0,aP0 + rayDir*rayLength,*wperlapObjectExtent,expandu,expandv);
+				// setup overlap variables
+				overlapTraceSegment.prepare(aP0,aP0 + rayDir*rayLength,*overlapObjectExtent,expandu,expandv);
 			}
 
 			// row = x|u, column = z|v
@@ -495,16 +495,16 @@ namespace Gu
 
 			// map p0 from (x, z, y) to (u0, v0, h0)
 			// we need to use the unclamped values, otherwise we change the direction of the traversal
-			const PxF32 uu0 = p0.x * mOneWperRowScale;  
+			const PxF32 uu0 = p0.x * mOneOverRowScale;  
 			PxF32 u0 = PxMin(PxMax(uu0, 1e-7f - expandu), nbUcells + expandu); // multiplication rescales the u,v grid steps to 1
-			const PxF32 uv0 = p0.z * mOneWperColumnScale; 
+			const PxF32 uv0 = p0.z * mOneOverColumnScale; 
 			PxF32 v0 = PxMin(PxMax(uv0, 1e-7f - expandv), nbVcells + expandv);
 			const PxReal h0 = p0.y; // we don't scale y
 
 			// map p1 from (x, z, y) to (u1, v1, h1)
 			// we need to use the unclamped values, otherwise we change the direction of the traversal
-			const PxF32 uu1 = p1.x * mOneWperRowScale; 
-			const PxF32 uv1 = p1.z * mOneWperColumnScale;
+			const PxF32 uu1 = p1.x * mOneOverRowScale; 
+			const PxF32 uv1 = p1.z * mOneOverColumnScale;
 			const PxReal h1 = p1.y; // we don't scale y
 
 			PxF32 du = uu1 - uu0, dv = uv1 - uv0; // recompute du, dv from adjusted uvs
@@ -522,8 +522,8 @@ namespace Gu
 			if(PxAbs(dv) < divEpsilon) 
 				dv = step_vif * divEpsilon;
 
-			const PxVec3 auhP0(aP0.x*mOneWperRowScale, aP0.y, aP0.z*mOneWperColumnScale);			
-			const PxVec3 duhv(rayDir.x*rayLength*mOneWperRowScale, rayDir.y*rayLength, rayDir.z*rayLength*mOneWperColumnScale);
+			const PxVec3 auhP0(aP0.x*mOneOverRowScale, aP0.y, aP0.z*mOneOverColumnScale);			
+			const PxVec3 duhv(rayDir.x*rayLength*mOneOverRowScale, rayDir.y*rayLength, rayDir.z*rayLength*mOneOverColumnScale);
 			const PxReal duhvLength = duhv.magnitude();
 			PxVec3 duhvNormalized = duhv;
 			if(duhvLength > PX_NORMALIZATION_EPSILON)
@@ -568,9 +568,9 @@ namespace Gu
 			PxI32 vflip = (1-step_vi)/2; /*0 or 1*/
 
 			// this epsilon is needed to ensure that we include the last [t, t+1] range in the do {} while(t<tEnd) loop
-			// A.B. in case of wperlap we do miss actually a line with this epsilon, should it not be +?
+			// A.B. in case of overlap we do miss actually a line with this epsilon, should it not be +?
 			PxF32 tEnd = 1.0f - 1e-4f;
-			if(wperlap)
+			if(overlap)
 				tEnd = 1.0f + 1e-4f;
 			PxF32 tMinUV;
 
@@ -588,19 +588,19 @@ namespace Gu
 				PX_ASSERT(ui >= 0 - expandu && ui < nbUi + expandu && vi >= 0 - expandv && vi < nbVi + expandv);
 				PX_ASSERT(ui+step_ui >= 0 - expandu && ui+step_ui < nbUi + expandu && vi+step_vi >= 0 - expandv && vi+step_vi < nbVi + expandv);
 
-				// handle wperlap in wperlapCallback
-				if(wperlap)
+				// handle overlap in overlapCallback
+				if(overlap)
 				{
-					if(!wperlapTraceSegment.initialized())
+					if(!overlapTraceSegment.initialized())
 					{
-						// initial wperlap and setup
-						if(!wperlapTraceSegment.init(ui,vi,nbVi,step_ui,step_vi,aCallback))
+						// initial overlap and setup
+						if(!overlapTraceSegment.init(ui,vi,nbVi,step_ui,step_vi,aCallback))
 							return;
 					}
 					else
 					{
-						// wperlap step
-						if(!wperlapTraceSegment.step(ui,vi))
+						// overlap step
+						if(!overlapTraceSegment.step(ui,vi))
 							return;
 					}
 				}
@@ -615,11 +615,11 @@ namespace Gu
 				PxF32 minH = PxMin(PxMin(h[0], h[1]), PxMin(h[2], h[3]));
 				PxF32 maxH = PxMax(PxMax(h[0], h[1]), PxMax(h[2], h[3]));
 
-				// how much space in h have we cwpered from previous to current u or v intercept
+				// how much space in h have we covered from previous to current u or v intercept
 				PxF32 hLineCellRangeMin = PxMin(hLinePrev, hLineNext);
 				PxF32 hLineCellRangeMax = PxMax(hLinePrev, hLineNext);
 
-				// do a quick wperlap test in h, this should be rejecting the vast majority of tests
+				// do a quick overlap test in h, this should be rejecting the vast majority of tests
 				if(!(hLineCellRangeMin-hEpsilon > maxH || hLineCellRangeMax+hEpsilon < minH) ||
 					(useUnderFaceCallback && hLineCellRangeMax < maxH))
 				{

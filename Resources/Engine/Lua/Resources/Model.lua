@@ -2,5 +2,5 @@
 
 --- Represents a Model resource handle
 ---@class Model
----@wperload fun(): Model
+---@overload fun(): Model
 Model = {}

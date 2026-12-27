@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -141,7 +141,7 @@ struct aiCamera {
      *  line of the screen and the left or right border.
      *  The default value is 1/4PI.
      */
-    float mHorizontalFWP;
+    float mHorizontalFOV;
 
     /** Distance of the near clipping plane from the camera.
      *
@@ -175,7 +175,7 @@ struct aiCamera {
      *  orthographic view box. If non-zero the camera is
      *  orthographic and the mAspect should define to the
      *  ratio between the orthographic width and height
-     *  and mHorizontalFWP should be set to 0.
+     *  and mHorizontalFOV should be set to 0.
      *  The default value is 0 (not orthographic).
      */
     float mOrthographicWidth;
@@ -184,7 +184,7 @@ struct aiCamera {
     aiCamera() AI_NO_EXCEPT
             : mUp(0.f, 1.f, 0.f),
               mLookAt(0.f, 0.f, 1.f),
-              mHorizontalFWP(0.25f * (float)AI_MATH_PI),
+              mHorizontalFOV(0.25f * (float)AI_MATH_PI),
               mClipPlaneNear(0.1f),
               mClipPlaneFar(1000.f),
               mAspect(0.f),

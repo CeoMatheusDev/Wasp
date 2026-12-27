@@ -5,12 +5,12 @@ Shader version: 110
 0:13    Function Parameters: 
 0:15    Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp float)
+0:15        move second child to first child ( temp float)
 0:15          'blendscale' ( temp float)
 0:15          Constant:
 0:15            1.789000
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 4-component vector of float)
+0:17        move second child to first child ( temp 4-component vector of float)
 0:17          'v' ( temp 4-component vector of float)
 0:17          vector swizzle ( temp 4-component vector of float)
 0:17            texture ( global 4-component vector of float)
@@ -30,14 +30,14 @@ Shader version: 110
 0:17              Constant:
 0:17                0 (const int)
 0:19      Sequence
-0:19        mwpe second child to first child ( temp 4-component vector of float)
+0:19        move second child to first child ( temp 4-component vector of float)
 0:19          'w' ( temp 4-component vector of float)
 0:19          add ( temp 4-component vector of float)
 0:19            texture ( global 4-component vector of float)
 0:19              'texSampler3D' ( uniform sampler3D)
 0:19              'coords' ( smooth in 3-component vector of float)
 0:19            'v' ( temp 4-component vector of float)
-0:21      mwpe second child to first child ( temp 4-component vector of float)
+0:21      move second child to first child ( temp 4-component vector of float)
 0:21        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:21        mix ( global 4-component vector of float)
 0:21          'w' ( temp 4-component vector of float)
@@ -64,12 +64,12 @@ Shader version: 110
 0:13    Function Parameters: 
 0:15    Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp float)
+0:15        move second child to first child ( temp float)
 0:15          'blendscale' ( temp float)
 0:15          Constant:
 0:15            1.789000
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 4-component vector of float)
+0:17        move second child to first child ( temp 4-component vector of float)
 0:17          'v' ( temp 4-component vector of float)
 0:17          vector swizzle ( temp 4-component vector of float)
 0:17            texture ( global 4-component vector of float)
@@ -89,14 +89,14 @@ Shader version: 110
 0:17              Constant:
 0:17                0 (const int)
 0:19      Sequence
-0:19        mwpe second child to first child ( temp 4-component vector of float)
+0:19        move second child to first child ( temp 4-component vector of float)
 0:19          'w' ( temp 4-component vector of float)
 0:19          add ( temp 4-component vector of float)
 0:19            texture ( global 4-component vector of float)
 0:19              'texSampler3D' ( uniform sampler3D)
 0:19              'coords' ( smooth in 3-component vector of float)
 0:19            'v' ( temp 4-component vector of float)
-0:21      mwpe second child to first child ( temp 4-component vector of float)
+0:21      move second child to first child ( temp 4-component vector of float)
 0:21        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:21        mix ( global 4-component vector of float)
 0:21          'w' ( temp 4-component vector of float)

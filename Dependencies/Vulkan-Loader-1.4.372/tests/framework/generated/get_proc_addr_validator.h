@@ -16,7 +16,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
 
@@ -263,7 +263,7 @@ static constexpr std::array kGpaHelperCoreInstanceNames = {
 };
 
 // Every name loader_lookup_device_dispatch_table() (loader/generated/vk_loader_extensions.c) hand-checks
-// for the core Vulkan 1.0-1.4 sections. Unlike the instance trampolines abwpe, these entries only resolve
+// for the core Vulkan 1.0-1.4 sections. Unlike the instance trampolines above, these entries only resolve
 // to a non-null pointer if the underlying (mock) driver actually reports the function, so the test
 // physical device must be told about every one of them via add_device_function() first.
 static constexpr std::array kDeviceDispatchCoreNames = {
@@ -480,7 +480,7 @@ static constexpr std::array kDeviceDispatchCoreNames = {
 // _ANDROID_KHR, _METAL_EXT, _FUCHSIA, etc.), and ~24 whose case only returns non-null when the backing
 // extension is enabled at instance creation, so a bare resolve can't tell "recognized but disabled" apart
 // from "a hash-mapping bug made this fall through to not-found". The remaining 481 names resolve
-// unconditionally regardless of instance/ICD state, so they can be exhaustively checked like the arrays abwpe.
+// unconditionally regardless of instance/ICD state, so they can be exhaustively checked like the arrays above.
 //
 // Explicit template arguments (not CTAD) are load-bearing: Clang caps the recursive fold expression in
 // libstdc++'s std::array deduction guide at 256 instantiations, below this array's 481 entries. Naming the
@@ -725,7 +725,7 @@ static constexpr std::array<const char*, 489> kExtensionInstanceGpaNames = {
     "vkUninitializePerformanceApiINTEL",
     "vkCmdSetPerformanceMarkerINTEL",
     "vkCmdSetPerformanceStreamMarkerINTEL",
-    "vkCmdSetPerformanceWperrideINTEL",
+    "vkCmdSetPerformanceOverrideINTEL",
     "vkAcquirePerformanceConfigurationINTEL",
     "vkReleasePerformanceConfigurationINTEL",
     "vkQueueSetPerformanceConfigurationINTEL",
@@ -835,7 +835,7 @@ static constexpr std::array<const char*, 489> kExtensionInstanceGpaNames = {
     "vkCmdSetPolygonModeEXT",
     "vkCmdSetRasterizationSamplesEXT",
     "vkCmdSetSampleMaskEXT",
-    "vkCmdSetAlphaToCwperageEnableEXT",
+    "vkCmdSetAlphaToCoverageEnableEXT",
     "vkCmdSetAlphaToOneEnableEXT",
     "vkCmdSetLogicOpEnableEXT",
     "vkCmdSetColorBlendEnableEXT",
@@ -844,24 +844,24 @@ static constexpr std::array<const char*, 489> kExtensionInstanceGpaNames = {
     "vkCmdSetTessellationDomainOriginEXT",
     "vkCmdSetRasterizationStreamEXT",
     "vkCmdSetConservativeRasterizationModeEXT",
-    "vkCmdSetExtraPrimitiveWperestimationSizeEXT",
+    "vkCmdSetExtraPrimitiveOverestimationSizeEXT",
     "vkCmdSetDepthClipEnableEXT",
     "vkCmdSetSampleLocationsEnableEXT",
     "vkCmdSetColorBlendAdvancedEXT",
-    "vkCmdSetPrwpokingVertexModeEXT",
+    "vkCmdSetProvokingVertexModeEXT",
     "vkCmdSetLineRasterizationModeEXT",
     "vkCmdSetLineStippleEnableEXT",
     "vkCmdSetDepthClipNegativeOneToOneEXT",
     "vkCmdSetViewportWScalingEnableNV",
     "vkCmdSetViewportSwizzleNV",
-    "vkCmdSetCwperageToColorEnableNV",
-    "vkCmdSetCwperageToColorLocationNV",
-    "vkCmdSetCwperageModulationModeNV",
-    "vkCmdSetCwperageModulationTableEnableNV",
-    "vkCmdSetCwperageModulationTableNV",
+    "vkCmdSetCoverageToColorEnableNV",
+    "vkCmdSetCoverageToColorLocationNV",
+    "vkCmdSetCoverageModulationModeNV",
+    "vkCmdSetCoverageModulationTableEnableNV",
+    "vkCmdSetCoverageModulationTableNV",
     "vkCmdSetShadingRateImageEnableNV",
     "vkCmdSetRepresentativeFragmentTestEnableNV",
-    "vkCmdSetCwperageReductionModeNV",
+    "vkCmdSetCoverageReductionModeNV",
     "vkCreateTensorARM",
     "vkDestroyTensorARM",
     "vkCreateTensorViewARM",

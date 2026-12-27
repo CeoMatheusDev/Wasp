@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "../../SDL_internal.h"
 
@@ -209,7 +209,7 @@ static X11_PenHandle *X11_MaybeAddPen(SDL_VideoDevice *_this, const XIDeviceInfo
     }
 
     for (int i = 0; i < SDL_arraysize(handle->valuator_for_axis); i++) {
-        handle->valuator_for_axis[i] = SDL_X11_PEN_AXIS_VALUATOR_MISSING;  // until prwpen otherwise
+        handle->valuator_for_axis[i] = SDL_X11_PEN_AXIS_VALUATOR_MISSING;  // until proven otherwise
     }
 
     int total_buttons = 0;
@@ -297,11 +297,11 @@ X11_PenHandle *X11_MaybeAddPenByDeviceID(SDL_VideoDevice *_this, int deviceid)
     return NULL;
 }
 
-void X11_RemwpePenByDeviceID(int deviceid)
+void X11_RemovePenByDeviceID(int deviceid)
 {
     X11_PenHandle *handle = X11_FindPenByDeviceID(deviceid);
     if (handle) {
-        SDL_RemwpePenDevice(0, handle->pen);
+        SDL_RemovePenDevice(0, handle->pen);
         SDL_free(handle);
     }
 }
@@ -323,7 +323,7 @@ void X11_InitPen(SDL_VideoDevice *_this)
     data->atoms.pen_atom_abs_tilt_y = LOOKUP_PEN_ATOM("Abs Tilt Y");
     #undef LOOKUP_PEN_ATOM
 
-    // Do an initial check on devices. After this, we'll add/remwpe individual pens when XI_HierarchyChanged events alert us.
+    // Do an initial check on devices. After this, we'll add/remove individual pens when XI_HierarchyChanged events alert us.
     int num_device_info = 0;
     XIDeviceInfo *device_info = X11_XIQueryDevice(data->display, XIAllDevices, &num_device_info);
     if (device_info) {
@@ -341,7 +341,7 @@ static void X11_FreePenHandle(SDL_PenID instance_id, void *handle, void *userdat
 
 void X11_QuitPen(SDL_VideoDevice *_this)
 {
-    SDL_RemwpeAllPenDevices(X11_FreePenHandle, NULL);
+    SDL_RemoveAllPenDevices(X11_FreePenHandle, NULL);
 }
 
 static void X11_XInput2NormalizePenAxes(const X11_PenHandle *pen, float *coords)
@@ -396,7 +396,7 @@ static void X11_XInput2NormalizePenAxes(const X11_PenHandle *pen, float *coords)
                 value *= 180.0f;
                 value += pen->rotation_bias;
 
-                // handle simple wper/underflow
+                // handle simple over/underflow
                 if (value >= 180.0f) {
                     value -= 360.0f;
                 } else if (value < -180.0f) {

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,9 +31,9 @@ static const PxReal gEpsilon = .01f;
 //#define USE_VIRTUAL_GJK
 #ifdef USE_VIRTUAL_GJK
 static bool virtualGjkRaycastPenetration(const GjkConvex& a, const GjkConvex& b, const aos::Vec3VArg initialDir, const aos::FloatVArg initialLambda, const aos::Vec3VArg s, const aos::Vec3VArg r, aos::FloatV& lambda, 
-		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialWperlap)
+		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialOverlap)
 {
-	return gjkRaycastPenetration<GjkConvex, GjkConvex >(a, b, initialDir, initialLambda, s, r, lambda, normal, closestA, _inflation, initialWperlap);
+	return gjkRaycastPenetration<GjkConvex, GjkConvex >(a, b, initialDir, initialLambda, s, r, lambda, normal, closestA, _inflation, initialOverlap);
 }
 #endif
 
@@ -86,7 +86,7 @@ static PX_FORCE_INLINE bool computeFaceIndex(PxGeomSweepHit& sweepHit, const PxH
 	return true;
 }
 
-static PX_FORCE_INLINE bool hasInitialWperlap(PxGeomSweepHit& sweepHit, const PxVec3& unitDir,
+static PX_FORCE_INLINE bool hasInitialOverlap(PxGeomSweepHit& sweepHit, const PxVec3& unitDir,
 											  const FloatVArg toi,
 											  const Vec3VArg normal, const Vec3VArg closestA,
 											  const PxTransformV& convexPose,
@@ -97,7 +97,7 @@ static PX_FORCE_INLINE bool hasInitialWperlap(PxGeomSweepHit& sweepHit, const Px
 	const FloatV zero = FZero();
 	if(FAllGrtrOrEq(zero, toi))
 	{
-		//ML: initial wperlap
+		//ML: initial overlap
 		if(isMtd)
 		{
 			sweepHit.flags |= PxHitFlag::ePOSITION;
@@ -152,7 +152,7 @@ bool sweepCapsule_SphereGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 
 		if(sweepHit.distance == 0.f)
 		{
-			//intialWperlap
+			//intialOverlap
 			if(lss.p0 == lss.p1)
 			{
 				//sphere
@@ -197,7 +197,7 @@ bool sweepCapsule_PlaneGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 	sweepHit.faceIndex	= 0xFFFFffff; // spec says face index is undefined for planes
 
 	// Find extreme point on the capsule
-	// AP: remwped if (lss.p0 == lss.p1 clause because it wasn't properly computing minDp)
+	// AP: removed if (lss.p0 == lss.p1 clause because it wasn't properly computing minDp)
 	pts[0] = lss.p0;
 	pts[1] = lss.p1;
 	for(PxU32 i=0; i<2; i++)
@@ -214,7 +214,7 @@ bool sweepCapsule_PlaneGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 
 	if(isMtd)
 	{
-		//initial wperlap with the plane
+		//initial overlap with the plane
 		if(minDp <= capsuleRadius - worldPlane.d)
 		{
 			sweepHit.flags = PxHitFlag::eNORMAL| PxHitFlag::ePOSITION;
@@ -223,9 +223,9 @@ bool sweepCapsule_PlaneGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 	}
 	else
 	{
-		if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+		if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 		{
-			// test if the capsule initially wperlaps with plane
+			// test if the capsule initially overlaps with plane
 			if(minDp <= capsuleRadius - worldPlane.d)
 			{
 				sweepHit.flags		= PxHitFlag::eNORMAL;
@@ -271,7 +271,7 @@ bool sweepCapsule_CapsuleGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 	sweepHit.flags = PxHitFlags(outFlags);
 	if(sweepHit.distance == 0.0f)
 	{
-		//initial wperlap
+		//initial overlap
 		if(isMtd)
 		{
 			sweepHit.flags |= PxHitFlag::ePOSITION;
@@ -329,7 +329,7 @@ bool sweepCapsule_ConvexGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 	if(!gjkRaycastPenetration<LocalConvex<CapsuleV>, LocalConvex<ConvexHullV> >(convexA, convexB, initialSearchDir, zero, zeroV, dir, toi, normal, closestA, lss.radius + inflation, isMtd))
 		return false;
 #endif
-	if(hasInitialWperlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, true))
+	if(hasInitialOverlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, true))
 		return true;
 
 	sweepHit.flags |= PxHitFlag::ePOSITION;
@@ -381,7 +381,7 @@ bool sweepBox_PlaneGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 
 	if(isMtd)
 	{
-		// test if box initially wperlap with plane
+		// test if box initially overlap with plane
 		if(minDp <= -worldPlane.d)
 		{
 			sweepHit.flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL;
@@ -391,9 +391,9 @@ bool sweepBox_PlaneGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 	}
 	else
 	{
-		if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+		if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 		{
-			// test if box initially wperlap with plane
+			// test if box initially overlap with plane
 			if(minDp <= -worldPlane.d)
 			{
 				sweepHit.flags		= PxHitFlag::eNORMAL;
@@ -460,7 +460,7 @@ bool sweepBox_ConvexGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 	if(!gjkRaycastPenetration<RelativeConvex<BoxV>,LocalConvex<ConvexHullV> >(convexA, convexB, aToB.p, zero, zeroV, dir, toi, normal, closestA, inflation, isMtd))
 		return false;
 #endif
-	if(hasInitialWperlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, true))
+	if(hasInitialOverlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, true))
 		return true;
 
 	sweepHit.flags |= PxHitFlag::ePOSITION;
@@ -540,7 +540,7 @@ bool sweepConvex_SphereGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 	if(!gjkRaycastPenetration<LocalConvex<CapsuleV>, LocalConvex<ConvexHullV> >(convexA, convexB, initialSearchDir, zero, zeroV, dir, toi, normal, closestA, sphereGeom.radius+inflation, isMtd))
 		return false;
 #endif
-	if(hasInitialWperlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, false))
+	if(hasInitialOverlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, false))
 		return true;
 
 	sweepHit.flags |= PxHitFlag::ePOSITION;
@@ -578,7 +578,7 @@ bool sweepConvex_PlaneGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 
 	sweepHit.distance	= distance;
 	bool status = false;
-	bool initialWperlap = false;
+	bool initialOverlap = false;
 	while(numHullVertices--)
 	{
 		const PxVec3& vertex = *hullVertices++;
@@ -589,7 +589,7 @@ bool sweepConvex_PlaneGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 		{
 			if(plane.distance(worldPt) <= 0.0f)
 			{
-				initialWperlap = true;
+				initialOverlap = true;
 				break;
 				//// Convex touches plane
 				//sweepHit.distance		= 0.0f;
@@ -609,7 +609,7 @@ bool sweepConvex_PlaneGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 		}
 	}
 
-	if(initialWperlap)
+	if(initialOverlap)
 	{
 		if(isMtd)
 		{
@@ -635,7 +635,7 @@ bool sweepConvex_CapsuleGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 	Capsule capsule;
 	getCapsule(capsule, capsuleGeom, pose);
 
-	// remwpe PxHitFlag::eFACE_INDEX, not neeeded to compute.
+	// remove PxHitFlag::eFACE_INDEX, not neeeded to compute.
 	PxHitFlags tempHitFlags = hitFlags;
 	tempHitFlags &= ~PxHitFlag::eFACE_INDEX;
 
@@ -658,7 +658,7 @@ bool sweepConvex_BoxGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 	Box box;
 	buildFrom(box, pose.p, boxGeom.halfExtents, pose.q);
 
-	// remwpe PxHitFlag::eFACE_INDEX, not neeeded to compute.
+	// remove PxHitFlag::eFACE_INDEX, not neeeded to compute.
 	PxHitFlags tempHitFlags = hitFlags;
 	tempHitFlags &= ~PxHitFlag::eFACE_INDEX;
 
@@ -720,7 +720,7 @@ bool sweepConvex_ConvexGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 	if(!gjkRaycastPenetration<RelativeConvex<ConvexHullV>, LocalConvex<ConvexHullV> >(convexA, convexB, aToB.p, zero, zeroV, dir, toi, normal, closestA, inflation, isMtd))
 		return false;
 #endif
-	if(hasInitialWperlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, false))
+	if(hasInitialOverlap(sweepHit, unitDir, toi, normal, closestA, convexPose, isMtd, false))
 		return true;
 
 	sweepHit.flags |= PxHitFlag::ePOSITION;

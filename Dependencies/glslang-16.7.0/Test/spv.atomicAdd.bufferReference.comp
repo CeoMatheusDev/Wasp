@@ -6,7 +6,7 @@
 #extension GL_KHR_memory_scope_semantics : enable
 #extension GL_ARB_gpu_shader_int64 : enable
 #extension GL_EXT_buffer_reference : enable
-// DIM/NUM_WORKGROUP_EACH_DIM wperriden by spec constants
+// DIM/NUM_WORKGROUP_EACH_DIM overriden by spec constants
 layout(constant_id = 0) const int DIM = 1;
 layout(constant_id = 1) const int NUM_WORKGROUP_EACH_DIM = 1;
 shared bool sharedSkip;

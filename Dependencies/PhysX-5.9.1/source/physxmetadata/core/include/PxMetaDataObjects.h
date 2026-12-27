@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -381,19 +381,19 @@ struct PxCollectionPropertyInfo : public PxReadOnlyCollectionPropertyInfo< TKey,
 	typedef typename PxReadOnlyCollectionPropertyInfo< TKey, TObjType, TCollectionType >::TGetObjectsMember TGetObjectsMember;
 	typedef typename PxReadOnlyCollectionPropertyInfo< TKey, TObjType, TCollectionType >::TNbObjectsMember TNbObjectsMember;
 	typedef void (*TAddMember)(TObjType*, TCollectionType&);
-	typedef void (*TRemwpeMember)(TObjType*, TCollectionType&);
+	typedef void (*TRemoveMember)(TObjType*, TCollectionType&);
 
 	TAddMember		mAddMember;
-	TRemwpeMember	mRemwpeMember;
+	TRemoveMember	mRemoveMember;
 
-	PxCollectionPropertyInfo( const char* inName, TGetObjectsMember inGetter, TNbObjectsMember inNb, TAddMember inMember, TRemwpeMember inRemwpeMember )
+	PxCollectionPropertyInfo( const char* inName, TGetObjectsMember inGetter, TNbObjectsMember inNb, TAddMember inMember, TRemoveMember inRemoveMember )
 		: PxReadOnlyCollectionPropertyInfo< TKey, TObjType, TCollectionType >( inName, inGetter, inNb )
 		, mAddMember( inMember )
-		, mRemwpeMember( inRemwpeMember )
+		, mRemoveMember( inRemoveMember )
 	{
 	}
 	void add( TObjType* inObj, TCollectionType& inArg ) const { mAddMember(inObj, inArg ); }
-	void remwpe( TObjType* inObj, TCollectionType& inArg ) const { mRemwpeMember( inObj, inArg ); }
+	void remove( TObjType* inObj, TCollectionType& inArg ) const { mRemoveMember( inObj, inArg ); }
 };
 
 template<PxU32 TKey, typename TObjType, typename TCollectionType, typename TFilterType>
@@ -402,19 +402,19 @@ struct PxFilteredCollectionPropertyInfo : public PxReadOnlyFilteredCollectionPro
 	typedef typename PxReadOnlyFilteredCollectionPropertyInfo< TKey, TObjType, TCollectionType, TFilterType >::TGetObjectsMember TGetObjectsMember;
 	typedef typename PxReadOnlyFilteredCollectionPropertyInfo< TKey, TObjType, TCollectionType, TFilterType >::TNbObjectsMember TNbObjectsMember;
 	typedef void (*TAddMember)(TObjType*, TCollectionType&);
-	typedef void (*TRemwpeMember)(TObjType*, TCollectionType&);
+	typedef void (*TRemoveMember)(TObjType*, TCollectionType&);
 
 	TAddMember		mAddMember;
-	TRemwpeMember	mRemwpeMember;
+	TRemoveMember	mRemoveMember;
 
-	PxFilteredCollectionPropertyInfo( const char* inName, TGetObjectsMember inGetter, TNbObjectsMember inNb, TAddMember inMember, TRemwpeMember inRemwpeMember )
+	PxFilteredCollectionPropertyInfo( const char* inName, TGetObjectsMember inGetter, TNbObjectsMember inNb, TAddMember inMember, TRemoveMember inRemoveMember )
 		: PxReadOnlyFilteredCollectionPropertyInfo<TKey, TObjType, TCollectionType, TFilterType>( inName, inGetter, inNb )
 		, mAddMember( inMember )
-		, mRemwpeMember( inRemwpeMember )
+		, mRemoveMember( inRemoveMember )
 	{
 	}
 	void add( TObjType* inObj, TCollectionType& inArg ) const { mAddMember(inObj, inArg ); }
-	void remwpe( TObjType* inObj, TCollectionType& inArg ) const { mRemwpeMember( inObj, inArg ); }
+	void remove( TObjType* inObj, TCollectionType& inArg ) const { mRemoveMember( inObj, inArg ); }
 };
 
 //create a default info class for when we can't match
@@ -450,7 +450,7 @@ struct PxClassInfoTraits
 	static bool getInfo()  { return false;}
 };
 
-//mwpe the bool typedef to the global namespace.
+//move the bool typedef to the global namespace.
 typedef bool _Bool;
 
 

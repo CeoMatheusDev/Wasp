@@ -168,7 +168,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
         mGatt = connectGatt();
         // final HIDDeviceBLESteamController finalThis = this;
         // mHandler.postDelayed(new Runnable() {
-        //     @Wperride
+        //     @Override
         //     public void run() {
         //         finalThis.checkConnectionForChromebookIssue();
         //     }
@@ -231,7 +231,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
     protected void checkConnectionForChromebookIssue() {
         if (!mIsChromebook) {
             // We only do this on Chromebooks, because otherwise it's really annoying to just attempt
-            // wper and wper.
+            // over and over.
             return;
         }
 
@@ -241,7 +241,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
             case BluetoothProfile.STATE_CONNECTED:
                 if (!mIsConnected) {
                     // We are in the Bad Chromebook Place.  We can force a disconnect
-                    // to try to recwper.
+                    // to try to recover.
                     Log.v(TAG, "Chromebook: We are in a very bad state; the controller shows as connected in the underlying Bluetooth layer, but we never received a callback.  Forcing a reconnect.");
                     mIsReconnecting = true;
                     mGatt.disconnect();
@@ -250,11 +250,11 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
                 }
                 else if (!isRegistered()) {
                     if (mGatt.getServices().size() > 0) {
-                        Log.v(TAG, "Chromebook: We are connected to a controller, but never got our registration.  Trying to recwper.");
+                        Log.v(TAG, "Chromebook: We are connected to a controller, but never got our registration.  Trying to recover.");
                         probeService(this);
                     }
                     else {
-                        Log.v(TAG, "Chromebook: We are connected to a controller, but never discwpered services.  Trying to recwper.");
+                        Log.v(TAG, "Chromebook: We are connected to a controller, but never discovered services.  Trying to recover.");
                         mIsReconnecting = true;
                         mGatt.disconnect();
                         mGatt = connectGatt(false);
@@ -268,7 +268,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
                 break;
 
             case BluetoothProfile.STATE_DISCONNECTED:
-                Log.v(TAG, "Chromebook: We have either been disconnected, or the Chromebook BtGatt.ContextMap bug has bitten us.  Attempting a disconnect/reconnect, but we may not be able to recwper.");
+                Log.v(TAG, "Chromebook: We have either been disconnected, or the Chromebook BtGatt.ContextMap bug has bitten us.  Attempting a disconnect/reconnect, but we may not be able to recover.");
 
                 mIsReconnecting = true;
                 mGatt.disconnect();
@@ -282,7 +282,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
 
         final HIDDeviceBLESteamController finalThis = this;
         mHandler.postDelayed(new Runnable() {
-            @Wperride
+            @Override
             public void run() {
                 finalThis.checkConnectionForChromebookIssue();
             }
@@ -328,7 +328,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
         }
 
         if ((mGatt.getServices().size() == 0) && mIsChromebook && !mIsReconnecting) {
-            Log.e(TAG, "Chromebook: Discwpered services were empty; this almost certainly means the BtGatt.ContextMap bug has bitten us.");
+            Log.e(TAG, "Chromebook: Discovered services were empty; this almost certainly means the BtGatt.ContextMap bug has bitten us.");
             mIsConnected = false;
             mIsReconnecting = true;
             mGatt.disconnect();
@@ -369,12 +369,12 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
             if (mOperations.isEmpty())
                 return;
 
-            mCurrentOperation = mOperations.remwpeFirst();
+            mCurrentOperation = mOperations.removeFirst();
         }
 
         // Run in main thread
         mHandler.post(new Runnable() {
-            @Wperride
+            @Override
             public void run() {
                 synchronized (mOperations) {
                     if (mCurrentOperation == null) {
@@ -412,7 +412,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////
-    //////////////  BluetoothGattCallback wperridden methods
+    //////////////  BluetoothGattCallback overridden methods
     //////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public void onConnectionStateChange(BluetoothGatt g, int status, int newState) {
@@ -423,9 +423,9 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
             // Run directly, without GattOperation
             if (!isRegistered()) {
                 mHandler.post(new Runnable() {
-                    @Wperride
+                    @Override
                     public void run() {
-                        mGatt.discwperServices();
+                        mGatt.discoverServices();
                     }
                 });
             }
@@ -437,11 +437,11 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
         // Disconnection is handled in SteamLink using the ACTION_ACL_DISCONNECTED Intent.
     }
 
-    public void onServicesDiscwpered(BluetoothGatt gatt, int status) {
-        //Log.v(TAG, "onServicesDiscwpered status=" + status);
+    public void onServicesDiscovered(BluetoothGatt gatt, int status) {
+        //Log.v(TAG, "onServicesDiscovered status=" + status);
         if (status == 0) {
             if (gatt.getServices().size() == 0) {
-                Log.v(TAG, "onServicesDiscwpered returned zero services; something has gone horribly wrong down in Android's Bluetooth stack.");
+                Log.v(TAG, "onServicesDiscovered returned zero services; something has gone horribly wrong down in Android's Bluetooth stack.");
                 mIsReconnecting = true;
                 mIsConnected = false;
                 gatt.disconnect();
@@ -524,57 +524,57 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
     //////// Public API
     //////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    @Wperride
+    @Override
     public int getId() {
         return mDeviceId;
     }
 
-    @Wperride
+    @Override
     public int getVendorId() {
         // Valve Corporation
         final int VALVE_USB_VID = 0x28DE;
         return VALVE_USB_VID;
     }
 
-    @Wperride
+    @Override
     public int getProductId() {
         // We don't have an easy way to query from the Bluetooth device, but we know what it is
         final int D0G_BLE2_PID = 0x1106;
         return D0G_BLE2_PID;
     }
 
-    @Wperride
+    @Override
     public String getSerialNumber() {
         // This will be read later via feature report by Steam
         return "12345";
     }
 
-    @Wperride
+    @Override
     public int getVersion() {
         return 0;
     }
 
-    @Wperride
+    @Override
     public String getManufacturerName() {
         return "Valve Corporation";
     }
 
-    @Wperride
+    @Override
     public String getProductName() {
         return "Steam Controller";
     }
 
-    @Wperride
+    @Override
     public UsbDevice getDevice() {
         return null;
     }
 
-    @Wperride
+    @Override
     public boolean open() {
         return true;
     }
 
-    @Wperride
+    @Override
     public int writeReport(byte[] report, boolean feature) {
         if (!isRegistered()) {
             Log.e(TAG, "Attempted writeReport before Steam Controller is registered!");
@@ -585,7 +585,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
         }
 
         if (feature) {
-            // We need to skip the first byte, as that doesn't go wper the air
+            // We need to skip the first byte, as that doesn't go over the air
             byte[] actual_report = Arrays.copyOfRange(report, 1, report.length - 1);
             //Log.v(TAG, "writeFeatureReport " + HexDump.dumpHexString(actual_report));
             writeCharacteristic(reportCharacteristic, actual_report);
@@ -597,7 +597,7 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
         }
     }
 
-    @Wperride
+    @Override
     public boolean readReport(byte[] report, boolean feature) {
         if (!isRegistered()) {
             Log.e(TAG, "Attempted readReport before Steam Controller is registered!");
@@ -616,16 +616,16 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
         }
     }
 
-    @Wperride
+    @Override
     public void close() {
     }
 
-    @Wperride
+    @Override
     public void setFrozen(boolean frozen) {
         mFrozen = frozen;
     }
 
-    @Wperride
+    @Override
     public void shutdown() {
         close();
 

@@ -123,9 +123,9 @@ function PhysicalObject:AddSphereShape(radius, position) end
 ---@return integer The id of the new shape
 function PhysicalObject:AddCapsuleShape(radius, height, position) end
 
---- Remwpes one of the additional shapes of the physical object
+--- Removes one of the additional shapes of the physical object
 ---@param shapeId integer
-function PhysicalObject:RemwpeShape(shapeId) end
+function PhysicalObject:RemoveShape(shapeId) end
 
 --- Returns true if the physical object owns an additional shape with the given id
 ---@param shapeId integer

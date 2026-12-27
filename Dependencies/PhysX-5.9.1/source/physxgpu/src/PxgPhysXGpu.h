@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,25 +25,25 @@ class PxgPhysXGpu : public PxPhysXGpu, public PxUserAllocated
 {
 public:
 	//PxPhysXGpu implementation
-	virtual	void									release()	PX_WPERRIDE;
+	virtual	void									release()	PX_OVERRIDE;
 
-	virtual PxsParticleBuffer*						createParticleBuffer(PxU32 maxNumParticles, PxCudaContextManager& cudaContextManager)	PX_WPERRIDE;
-	virtual PxsParticleAndDiffuseBuffer*			createParticleAndDiffuseBuffer(PxU32 maxNumParticles, PxU32 maxDiffuseParticles, PxCudaContextManager& cudaContextManager)	PX_WPERRIDE;
+	virtual PxsParticleBuffer*						createParticleBuffer(PxU32 maxNumParticles, PxCudaContextManager& cudaContextManager)	PX_OVERRIDE;
+	virtual PxsParticleAndDiffuseBuffer*			createParticleAndDiffuseBuffer(PxU32 maxNumParticles, PxU32 maxDiffuseParticles, PxCudaContextManager& cudaContextManager)	PX_OVERRIDE;
 
-	virtual PxsMemoryManager*						createGpuMemoryManager(PxCudaContextManager* cudaContextManager)	PX_WPERRIDE;
+	virtual PxsMemoryManager*						createGpuMemoryManager(PxCudaContextManager* cudaContextManager)	PX_OVERRIDE;
 	
 	virtual PxsHeapMemoryAllocatorManager*			createGpuHeapMemoryAllocatorManager(const PxU32 heapCapacity,
 														PxsMemoryManager* memoryManager,
-														const PxU32 gpuComputeVersion)	PX_WPERRIDE;
+														const PxU32 gpuComputeVersion)	PX_OVERRIDE;
 
-	virtual PxsKernelWranglerManager*				getGpuKernelWranglerManager(PxCudaContextManager* cudaContextManager)	PX_WPERRIDE;
+	virtual PxsKernelWranglerManager*				getGpuKernelWranglerManager(PxCudaContextManager* cudaContextManager)	PX_OVERRIDE;
 
 	virtual Bp::BroadPhase*							createGpuBroadPhase(const PxGpuBroadPhaseDesc& desc,
 														PxsKernelWranglerManager* gpuKernelWrangler,
 														PxCudaContextManager* cudaContextManager,
 														PxU32 gpuComputeVersion,
 														const PxGpuDynamicsMemoryConfig& config,
-														PxsHeapMemoryAllocatorManager& heapMemoryManager, PxU64 contextID)	PX_WPERRIDE;
+														PxsHeapMemoryAllocatorManager& heapMemoryManager, PxU64 contextID)	PX_OVERRIDE;
 
 	virtual Bp::AABBManagerBase*					createGpuAABBManager(PxsKernelWranglerManager* gpuKernelWrangler,
 														PxCudaContextManager* cudaContextManager,
@@ -56,9 +56,9 @@ public:
 														PxU32 maxNbAggregates, PxU32 maxNbShapes,
 														PxU64 contextID,
 														PxPairFilteringMode::Enum kineKineFilteringMode,
-														PxPairFilteringMode::Enum staticKineFilteringMode)	PX_WPERRIDE;
+														PxPairFilteringMode::Enum staticKineFilteringMode)	PX_OVERRIDE;
 
-	virtual Bp::BoundsArray* 						createGpuBounds(Cm::VirtualAllocatorCallback& allocator)  PX_WPERRIDE;
+	virtual Bp::BoundsArray* 						createGpuBounds(Cm::VirtualAllocatorCallback& allocator)  PX_OVERRIDE;
 
 	virtual PxvNphaseImplementationContext*			createGpuNphaseImplementationContext(PxsContext& context,
 														PxsKernelWranglerManager* gpuKernelWrangler,
@@ -67,7 +67,7 @@ public:
 														void* patchStreamBase, void* forceAndIndiceStreamBase,
 														Bp::BoundsArray& bounds, IG::IslandSim* islandSim,
 														physx::Dy::Context* dynamicsContext, const PxU32 gpuComputeVersion,
-														PxsHeapMemoryAllocatorManager& heapMemoryManager, bool useGPUBP)	PX_WPERRIDE;
+														PxsHeapMemoryAllocatorManager& heapMemoryManager, bool useGPUBP)	PX_OVERRIDE;
 
 	virtual PxsSimulationController*				createGpuSimulationController(PxsKernelWranglerManager* gpuWranglerManagers, 
 														PxCudaContextManager* cudaContextManager,
@@ -76,13 +76,13 @@ public:
 														PxsSimulationControllerCallback* callback, PxU32 gpuComputeVersion,
 														PxsHeapMemoryAllocatorManager& heapMemoryManager, PxU32 maxDeformableVolumeContacts,
 														PxU32 maxDeformableSurfaceContacts, PxU32 maxParticleContacts,
-														PxU32 collisionStackSizeBytes, bool enableBodyAccelerations)	PX_WPERRIDE;
+														PxU32 collisionStackSizeBytes, bool enableBodyAccelerations)	PX_OVERRIDE;
 
 	virtual Dy::Context*							createGpuDynamicsContext(Cm::FlushPool& taskPool, PxsKernelWranglerManager* gpuKernelWragler, 
 														PxCudaContextManager* cudaContextManager,
 														const PxGpuDynamicsMemoryConfig& config, IG::SimpleIslandManager& islandManager, PxU32 maxNumPartitions, PxU32 maxNumStaticPartitions, PxReal maxBiasCoefficient,
 														PxU32 gpuComputeVersion, PxvSimStats& simStats, PxsHeapMemoryAllocatorManager& heapMemoryManager, PxSolverType::Enum solverType,
-														PxReal lengthScale, PxU64 contextID, PxSceneFlags sceneFlags) PX_WPERRIDE;
+														PxReal lengthScale, PxU64 contextID, PxSceneFlags sceneFlags) PX_OVERRIDE;
 	
 	//internals
 		

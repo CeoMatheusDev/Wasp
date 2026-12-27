@@ -120,7 +120,7 @@
 
     cur_idx = 1;
 
-    /* compress array to remwpe zero values */
+    /* compress array to remove zero values */
     for ( i = 1; i < *count; i++ )
     {
       if ( table[i].org )
@@ -1131,7 +1131,7 @@
           /* adjust first point */
           first = point;
 
-          /* now loop wper all points of the contour to get */
+          /* now loop over all points of the contour to get */
           /* `in' and `out' vector directions               */
 
           curr = first;
@@ -1698,7 +1698,7 @@
     AF_Point   first_point;
 
 
-    /* PASS 1: Mwpe segment points to edge positions */
+    /* PASS 1: Move segment points to edge positions */
 
     if ( dim == AF_DIMENSION_HORZ )
     {

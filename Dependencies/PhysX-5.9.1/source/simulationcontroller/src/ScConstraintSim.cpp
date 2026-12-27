@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -65,7 +65,7 @@ Sc::ConstraintSim::ConstraintSim(ConstraintCore& core, RigidCore* r0, RigidCore*
 
 Sc::ConstraintSim::~ConstraintSim()
 {
-	PX_ASSERT(mInteraction);  // This is fine now, a body which gets remwped from the scene remwpes all constraints automatically
+	PX_ASSERT(mInteraction);  // This is fine now, a body which gets removed from the scene removes all constraints automatically
 	PX_ASSERT(!mInteraction->isRegistered());  // constraint interactions must not register in the scene, there is a list of Sc::ConstraintSim instead
 
 	releaseInteraction(mInteraction, this, mScene);
@@ -128,7 +128,7 @@ void Sc::ConstraintSim::setBodies(RigidCore* r0, RigidCore* r1)
 {
 	PX_ASSERT(mInteraction);
 
-	mScene.remwpeConstraintFromMap(*mInteraction);
+	mScene.removeConstraintFromMap(*mInteraction);
 
 	releaseInteraction(mInteraction, this, mScene);
 
@@ -147,7 +147,7 @@ void Sc::ConstraintSim::setBodies(RigidCore* r0, RigidCore* r1)
 
 void Sc::ConstraintSim::getForce(PxVec3& lin, PxVec3& ang)
 {
-	const PxReal recipDt = mScene.getOneWperDt();
+	const PxReal recipDt = mScene.getOneOverDt();
 	Dy::ConstraintWriteback& solverOutput = mScene.getDynamicsContext()->getConstraintWriteBackPool()[mLowLevelConstraint.index];
 	lin = solverOutput.linearImpulse * recipDt;
 	ang = solverOutput.angularImpulse * recipDt;
@@ -174,7 +174,7 @@ void Sc::ConstraintSim::setBreakForceLL(PxReal linear, PxReal angular)
 		else
 		{
 			if (readFlag(eCHECK_MAX_FORCE_EXCEEDED))
-				mScene.remwpeActiveBreakableConstraint(this);
+				mScene.removeActiveBreakableConstraint(this);
 			clearFlag(eBREAKABLE);
 		}
 	}

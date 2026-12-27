@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -148,7 +148,7 @@ void WIN_UpdateKeymap(bool send_event)
                 SDL_SetKeymapEntry(keymap, scancode, mods[m], ch[1] == 0 ? ch[0] : 0xfffd);
                 SDL_free(ch);
             } else {
-                // The default keymap doesn't have any SDL_KMOD_MODE entries, so we don't need to wperride them
+                // The default keymap doesn't have any SDL_KMOD_MODE entries, so we don't need to override them
                 if (!(mods[m] & SDL_KMOD_MODE)) {
                     SDL_SetKeymapEntry(keymap, scancode, mods[m], SDLK_UNKNOWN);
                 }

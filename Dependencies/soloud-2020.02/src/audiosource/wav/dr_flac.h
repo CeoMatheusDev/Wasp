@@ -10,10 +10,10 @@ GitHub: https://github.com/mackron/dr_libs
 /*
 RELEASE NOTES - v0.12.0
 =======================
-Version 0.12.0 has breaking API changes including changes to the existing API and the remwpal of deprecated APIs.
+Version 0.12.0 has breaking API changes including changes to the existing API and the removal of deprecated APIs.
 
 
-Imprwped Client-Defined Memory Allocation
+Improved Client-Defined Memory Allocation
 -----------------------------------------
 The main change with this release is the addition of a more flexible way of implementing custom memory allocation routines. The
 existing system of DRFLAC_MALLOC, DRFLAC_REALLOC and DRFLAC_FREE are still in place and will be used by default when no custom
@@ -72,13 +72,13 @@ Every API that opens a drflac object now takes this extra parameter. These inclu
 
 Optimizations
 -------------
-Seeking performance has been greatly imprwped. A new binary search based seeking algorithm has been introduced which significantly
-imprwpes performance wper the brute force method which was used when no seek table was present. Seek table based seeking also takes
-advantage of the new binary search seeking system to further imprwpe performance there as well. Note that this depends on CRC which
+Seeking performance has been greatly improved. A new binary search based seeking algorithm has been introduced which significantly
+improves performance over the brute force method which was used when no seek table was present. Seek table based seeking also takes
+advantage of the new binary search seeking system to further improve performance there as well. Note that this depends on CRC which
 means it will be disabled when DR_FLAC_NO_CRC is used.
 
-The SSE4.1 pipeline has been cleaned up and optimized. You should see some imprwpements with decoding speed of 24-bit files in
-particular. 16-bit streams should also see some imprwpement.
+The SSE4.1 pipeline has been cleaned up and optimized. You should see some improvements with decoding speed of 24-bit files in
+particular. 16-bit streams should also see some improvement.
 
 drflac_read_pcm_frames_s16() has been optimized. Previously this sat on top of drflac_read_pcm_frames_s32() and performed it's s32
 to s16 conversion in a second pass. This is now all done in a single pass. This includes SSE2 and ARM NEON optimized paths.
@@ -86,16 +86,16 @@ to s16 conversion in a second pass. This is now all done in a single pass. This 
 A minor optimization has been implemented for drflac_read_pcm_frames_s32(). This will now use an SSE2 optimized pipeline for stereo
 channel reconstruction which is the last part of the decoding process.
 
-The ARM build has seen a few imprwpements. The CLZ (count leading zeroes) and REV (byte swap) instructions are now used when
+The ARM build has seen a few improvements. The CLZ (count leading zeroes) and REV (byte swap) instructions are now used when
 compiling with GCC and Clang which is achieved using inline assembly. The CLZ instruction requires ARM architecture version 5 at
 compile time and the REV instruction requires ARM architecture version 6.
 
 An ARM NEON optimized pipeline has been implemented. To enable this you'll need to add -mfpu=neon to the command line when compiling.
 
 
-Remwped APIs
+Removed APIs
 ------------
-The following APIs were deprecated in version 0.11.0 and have been completely remwped in version 0.12.0:
+The following APIs were deprecated in version 0.11.0 and have been completely removed in version 0.12.0:
 
     drflac_read_s32()                   -> drflac_read_pcm_frames_s32()
     drflac_read_s16()                   -> drflac_read_pcm_frames_s16()
@@ -111,7 +111,7 @@ The following APIs were deprecated in version 0.11.0 and have been completely re
     drflac_open_and_decode_memory_s16() -> drflac_open_memory_and_read_pcm_frames_s16()
     drflac_open_and_decode_memory_f32() -> drflac_open_memroy_and_read_pcm_frames_f32()
 
-Prior versions of dr_flac operated on a per-sample basis whereas now it operates on PCM frames. The remwped APIs all relate
+Prior versions of dr_flac operated on a per-sample basis whereas now it operates on PCM frames. The removed APIs all relate
 to the old per-sample APIs. You now need to use the "pcm_frame" versions.
 */
 
@@ -139,7 +139,7 @@ You can then #include this file in other parts of the program as you would with 
     ```
 
 The drflac object represents the decoder. It is a transparent type so all the information you need, such as the number of channels and the bits per sample,
-should be directly accessible - just make sure you don't change their values. Samples are always output as interleaved signed 32-bit PCM. In the example abwpe
+should be directly accessible - just make sure you don't change their values. Samples are always output as interleaved signed 32-bit PCM. In the example above
 a native FLAC stream was opened, however dr_flac has seamless support for Ogg encapsulated FLAC streams as well.
 
 You do not need to decode the entire stream in one go - you just specify how many samples you'd like at any given time and the decoder will give you as many
@@ -351,8 +351,8 @@ typedef drflac_uint32 drflac_cache_t;
 #define DRFLAC_PICTURE_TYPE_OTHER                   0
 #define DRFLAC_PICTURE_TYPE_FILE_ICON               1
 #define DRFLAC_PICTURE_TYPE_OTHER_FILE_ICON         2
-#define DRFLAC_PICTURE_TYPE_CWPER_FRONT             3
-#define DRFLAC_PICTURE_TYPE_CWPER_BACK              4
+#define DRFLAC_PICTURE_TYPE_COVER_FRONT             3
+#define DRFLAC_PICTURE_TYPE_COVER_BACK              4
 #define DRFLAC_PICTURE_TYPE_LEAFLET_PAGE            5
 #define DRFLAC_PICTURE_TYPE_MEDIA                   6
 #define DRFLAC_PICTURE_TYPE_LEAD_ARTIST             7
@@ -519,7 +519,7 @@ pUserData (in)
     The user data that was passed to drflac_open() and family.
 
 offset (in)
-    The number of bytes to mwpe, relative to the origin. Will never be negative.
+    The number of bytes to move, relative to the origin. Will never be negative.
 
 origin (in)
     The origin of the seek - the current position or the start of the stream.
@@ -583,7 +583,7 @@ typedef struct
     /* The function to call when more data needs to be read. */
     drflac_read_proc onRead;
 
-    /* The function to call when the current read position needs to be mwped. */
+    /* The function to call when the current read position needs to be moved. */
     drflac_seek_proc onSeek;
 
     /* The user data to pass around to onRead and onSeek. */
@@ -608,7 +608,7 @@ typedef struct
 
     /*
     The cached data which was most recently read from the client. There are two levels of cache. Data flows as such:
-    Client -> L2 -> L1. The L2 -> L1 mwpement is aligned and runs on a fast path in just a few instructions.
+    Client -> L2 -> L1. The L2 -> L1 movement is aligned and runs on a fast path in just a few instructions.
     */
     drflac_cache_t cacheL2[DR_FLAC_BUFFER_SIZE/sizeof(drflac_cache_t)];
     drflac_cache_t cache;
@@ -773,7 +773,7 @@ onRead (in)
     The function to call when data needs to be read from the client.
 
 onSeek (in)
-    The function to call when the read position of the client data needs to mwpe.
+    The function to call when the read position of the client data needs to move.
 
 pUserData (in, optional)
     A pointer to application defined data that will be passed to onRead and onSeek.
@@ -823,7 +823,7 @@ onRead (in)
     The function to call when data needs to be read from the client.
 
 onSeek (in)
-    The function to call when the read position of the client data needs to mwpe.
+    The function to call when the read position of the client data needs to move.
 
 container (in)
     Whether or not the FLAC stream is encapsulated using standard FLAC encapsulation or Ogg encapsulation.
@@ -864,7 +864,7 @@ onRead (in)
     The function to call when data needs to be read from the client.
 
 onSeek (in)
-    The function to call when the read position of the client data needs to mwpe.
+    The function to call when the read position of the client data needs to move.
 
 onMeta (in)
     The function to call for every metadata block.
@@ -897,7 +897,7 @@ the different metadata types.
 The STREAMINFO block must be present for this to succeed. Use `drflac_open_with_metadata_relaxed()` to open a FLAC stream where the header may not be present.
 
 Note that this will behave inconsistently with `drflac_open()` if the stream is an Ogg encapsulated stream and a metadata block is corrupted. This is due to
-the way the Ogg stream recwpers from corrupted pages. When `drflac_open_with_metadata()` is being used, the open routine will try to read the contents of the
+the way the Ogg stream recovers from corrupted pages. When `drflac_open_with_metadata()` is being used, the open routine will try to read the contents of the
 metadata block, whereas `drflac_open()` will simply seek past it (for the sake of efficiency). This inconsistency can result in different samples being
 returned depending on whether or not the stream is being opened with metadata.
 
@@ -1261,7 +1261,7 @@ typedef struct
 } drflac_vorbis_comment_iterator;
 
 /*
-Initializes a vorbis comment iterator. This can be used for iterating wper the vorbis comments in a VORBIS_COMMENT
+Initializes a vorbis comment iterator. This can be used for iterating over the vorbis comments in a VORBIS_COMMENT
 metadata block.
 */
 DRFLAC_API void drflac_init_vorbis_comment_iterator(drflac_vorbis_comment_iterator* pIter, drflac_uint32 commentCount, const void* pComments);
@@ -1302,7 +1302,7 @@ typedef struct
 } drflac_cuesheet_track;
 
 /*
-Initializes a cuesheet track iterator. This can be used for iterating wper the cuesheet tracks in a CUESHEET metadata
+Initializes a cuesheet track iterator. This can be used for iterating over the cuesheet tracks in a CUESHEET metadata
 block.
 */
 DRFLAC_API void drflac_init_cuesheet_track_iterator(drflac_cuesheet_track_iterator* pIter, drflac_uint32 trackCount, const void* pTrackData);
@@ -2024,25 +2024,25 @@ static DRFLAC_INLINE drflac_uint8 drflac_crc8(drflac_uint8 crc, drflac_uint32 da
     return crc;
 #else
     drflac_uint32 wholeBytes;
-    drflac_uint32 leftwperBits;
-    drflac_uint64 leftwperDataMask;
+    drflac_uint32 leftoverBits;
+    drflac_uint64 leftoverDataMask;
 
-    static drflac_uint64 leftwperDataMaskTable[8] = {
+    static drflac_uint64 leftoverDataMaskTable[8] = {
         0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F
     };
 
     DRFLAC_ASSERT(count <= 32);
 
     wholeBytes = count >> 3;
-    leftwperBits = count - (wholeBytes*8);
-    leftwperDataMask = leftwperDataMaskTable[leftwperBits];
+    leftoverBits = count - (wholeBytes*8);
+    leftoverDataMask = leftoverDataMaskTable[leftoverBits];
 
     switch (wholeBytes) {
-        case 4: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftwperBits)) >> (24 + leftwperBits)));
-        case 3: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftwperBits)) >> (16 + leftwperBits)));
-        case 2: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftwperBits)) >> ( 8 + leftwperBits)));
-        case 1: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftwperBits)) >> ( 0 + leftwperBits)));
-        case 0: if (leftwperBits > 0) crc = (drflac_uint8)((crc << leftwperBits) ^ drflac__crc8_table[(crc >> (8 - leftwperBits)) ^ (data & leftwperDataMask)]);
+        case 4: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftoverBits)) >> (24 + leftoverBits)));
+        case 3: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftoverBits)) >> (16 + leftoverBits)));
+        case 2: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftoverBits)) >> ( 8 + leftoverBits)));
+        case 1: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftoverBits)) >> ( 0 + leftoverBits)));
+        case 0: if (leftoverBits > 0) crc = (drflac_uint8)((crc << leftoverBits) ^ drflac__crc8_table[(crc >> (8 - leftoverBits)) ^ (data & leftoverDataMask)]);
     }
     return crc;
 #endif
@@ -2113,26 +2113,26 @@ static DRFLAC_INLINE drflac_uint16 drflac_crc16__32bit(drflac_uint16 crc, drflac
     return crc;
 #else
     drflac_uint32 wholeBytes;
-    drflac_uint32 leftwperBits;
-    drflac_uint64 leftwperDataMask;
+    drflac_uint32 leftoverBits;
+    drflac_uint64 leftoverDataMask;
 
-    static drflac_uint64 leftwperDataMaskTable[8] = {
+    static drflac_uint64 leftoverDataMaskTable[8] = {
         0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F
     };
 
     DRFLAC_ASSERT(count <= 64);
 
     wholeBytes = count >> 3;
-    leftwperBits = count & 7;
-    leftwperDataMask = leftwperDataMaskTable[leftwperBits];
+    leftoverBits = count & 7;
+    leftoverDataMask = leftoverDataMaskTable[leftoverBits];
 
     switch (wholeBytes) {
         default:
-        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftwperBits)) >> (24 + leftwperBits)));
-        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftwperBits)) >> (16 + leftwperBits)));
-        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftwperBits)) >> ( 8 + leftwperBits)));
-        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftwperBits)) >> ( 0 + leftwperBits)));
-        case 0: if (leftwperBits > 0) crc = (crc << leftwperBits) ^ drflac__crc16_table[(crc >> (16 - leftwperBits)) ^ (data & leftwperDataMask)];
+        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftoverBits)) >> (24 + leftoverBits)));
+        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftoverBits)) >> (16 + leftoverBits)));
+        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftoverBits)) >> ( 8 + leftoverBits)));
+        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftoverBits)) >> ( 0 + leftoverBits)));
+        case 0: if (leftoverBits > 0) crc = (crc << leftoverBits) ^ drflac__crc16_table[(crc >> (16 - leftoverBits)) ^ (data & leftoverDataMask)];
     }
     return crc;
 #endif
@@ -2148,30 +2148,30 @@ static DRFLAC_INLINE drflac_uint16 drflac_crc16__64bit(drflac_uint16 crc, drflac
     return 0;
 #else
     drflac_uint32 wholeBytes;
-    drflac_uint32 leftwperBits;
-    drflac_uint64 leftwperDataMask;
+    drflac_uint32 leftoverBits;
+    drflac_uint64 leftoverDataMask;
 
-    static drflac_uint64 leftwperDataMaskTable[8] = {
+    static drflac_uint64 leftoverDataMaskTable[8] = {
         0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F
     };
 
     DRFLAC_ASSERT(count <= 64);
 
     wholeBytes = count >> 3;
-    leftwperBits = count & 7;
-    leftwperDataMask = leftwperDataMaskTable[leftwperBits];
+    leftoverBits = count & 7;
+    leftoverDataMask = leftoverDataMaskTable[leftoverBits];
 
     switch (wholeBytes) {
         default:
-        case 8: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000 << 32) << leftwperBits)) >> (56 + leftwperBits)));    /* Weird "<< 32" bitshift is required for C89 because it doesn't support 64-bit constants. Should be optimized out by a good compiler. */
-        case 7: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000 << 32) << leftwperBits)) >> (48 + leftwperBits)));
-        case 6: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00 << 32) << leftwperBits)) >> (40 + leftwperBits)));
-        case 5: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF << 32) << leftwperBits)) >> (32 + leftwperBits)));
-        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000      ) << leftwperBits)) >> (24 + leftwperBits)));
-        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000      ) << leftwperBits)) >> (16 + leftwperBits)));
-        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00      ) << leftwperBits)) >> ( 8 + leftwperBits)));
-        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF      ) << leftwperBits)) >> ( 0 + leftwperBits)));
-        case 0: if (leftwperBits > 0) crc = (crc << leftwperBits) ^ drflac__crc16_table[(crc >> (16 - leftwperBits)) ^ (data & leftwperDataMask)];
+        case 8: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000 << 32) << leftoverBits)) >> (56 + leftoverBits)));    /* Weird "<< 32" bitshift is required for C89 because it doesn't support 64-bit constants. Should be optimized out by a good compiler. */
+        case 7: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000 << 32) << leftoverBits)) >> (48 + leftoverBits)));
+        case 6: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00 << 32) << leftoverBits)) >> (40 + leftoverBits)));
+        case 5: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF << 32) << leftoverBits)) >> (32 + leftoverBits)));
+        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000      ) << leftoverBits)) >> (24 + leftoverBits)));
+        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000      ) << leftoverBits)) >> (16 + leftoverBits)));
+        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00      ) << leftoverBits)) >> ( 8 + leftoverBits)));
+        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF      ) << leftoverBits)) >> ( 0 + leftoverBits)));
+        case 0: if (leftoverBits > 0) crc = (crc << leftoverBits) ^ drflac__crc16_table[(crc >> (16 - leftoverBits)) ^ (data & leftoverDataMask)];
     }
     return crc;
 #endif
@@ -2290,7 +2290,7 @@ static DRFLAC_INLINE drflac_bool32 drflac__reload_l1_cache_from_l2(drflac_bs* bs
 
     /*
     If we get here it means we were unable to retrieve enough data to fill the entire L2 cache. It probably
-    means we've just reached the end of the file. We need to mwpe the valid data down to the end of the buffer
+    means we've just reached the end of the file. We need to move the valid data down to the end of the buffer
     and adjust the index of the next line accordingly. Also keep in mind that the L2 cache must be aligned to
     the size of the L1 so we'll need to seek backwards by any misaligned bytes.
     */
@@ -2327,7 +2327,7 @@ static drflac_bool32 drflac__reload_cache(drflac_bs* bs)
     drflac__update_crc16(bs);
 #endif
 
-    /* Fast path. Try just mwping the next value in the L2 cache to the L1 cache. */
+    /* Fast path. Try just moving the next value in the L2 cache to the L1 cache. */
     if (drflac__reload_l1_cache_from_l2(bs)) {
         bs->cache = drflac__be2host__cache_line(bs->cache);
         bs->consumedBits = 0;
@@ -2355,7 +2355,7 @@ static drflac_bool32 drflac__reload_cache(drflac_bs* bs)
 
     bs->cache = drflac__be2host__cache_line(bs->unalignedCache);
     bs->cache &= DRFLAC_CACHE_L1_SELECTION_MASK(DRFLAC_CACHE_L1_BITS_REMAINING(bs));    /* <-- Make sure the consumed bits are always set to zero. Other parts of the library depend on this property. */
-    bs->unalignedByteCount = 0;     /* <-- At this point the unaligned bytes have been mwped into the cache and we thus have no more unaligned bytes. */
+    bs->unalignedByteCount = 0;     /* <-- At this point the unaligned bytes have been moved into the cache and we thus have no more unaligned bytes. */
 
 #ifndef DR_FLAC_NO_CRC
     bs->crc16Cache = bs->cache >> bs->consumedBits;
@@ -2417,7 +2417,7 @@ static DRFLAC_INLINE drflac_bool32 drflac__read_uint32(drflac_bs* bs, unsigned i
 
         return DRFLAC_TRUE;
     } else {
-        /* It straddles the cached data. It will never cwper more than the next chunk. We just read the number in two parts and combine them. */
+        /* It straddles the cached data. It will never cover more than the next chunk. We just read the number in two parts and combine them. */
         drflac_uint32 bitCountHi = DRFLAC_CACHE_L1_BITS_REMAINING(bs);
         drflac_uint32 bitCountLo = bitCount - bitCountHi;
         drflac_uint32 resultHi;
@@ -2606,7 +2606,7 @@ static drflac_bool32 drflac__seek_bits(drflac_bs* bs, size_t bitsToSeek)
         }
 #endif
 
-        /* Whole leftwper bytes. */
+        /* Whole leftover bytes. */
         while (bitsToSeek >= 8) {
             drflac_uint8 bin;
             if (!drflac__read_uint8(bs, 8, &bin)) {
@@ -2615,7 +2615,7 @@ static drflac_bool32 drflac__seek_bits(drflac_bs* bs, size_t bitsToSeek)
             bitsToSeek -= 8;
         }
 
-        /* Leftwper bits. */
+        /* Leftover bits. */
         if (bitsToSeek > 0) {
             drflac_uint8 bin;
             if (!drflac__read_uint8(bs, (drflac_uint32)bitsToSeek, &bin)) {
@@ -2630,13 +2630,13 @@ static drflac_bool32 drflac__seek_bits(drflac_bs* bs, size_t bitsToSeek)
 }
 
 
-/* This function mwpes the bit streamer to the first bit after the sync code (bit 15 of the of the frame header). It will also update the CRC-16. */
+/* This function moves the bit streamer to the first bit after the sync code (bit 15 of the of the frame header). It will also update the CRC-16. */
 static drflac_bool32 drflac__find_and_seek_to_next_sync_code(drflac_bs* bs)
 {
     DRFLAC_ASSERT(bs != NULL);
 
     /*
-    The sync code is always aligned to 8 bits. This is convenient for us because it means we can do byte-aligned mwpements. The first
+    The sync code is always aligned to 8 bits. This is convenient for us because it means we can do byte-aligned movements. The first
     thing to do is align to the next byte.
     */
     if (!drflac__seek_bits(bs, DRFLAC_CACHE_L1_BITS_REMAINING(bs) & 7)) {
@@ -2741,7 +2741,7 @@ static DRFLAC_INLINE drflac_uint32 drflac__clz_lzcnt(drflac_cache_t x)
     to achieve good performance, however on GCC and Clang it's a little bit more annoying. The __builtin_clzl() and __builtin_clzll() intrinsics leave
     it undefined as to the return value when `x` is 0. We need this to be well defined as returning 32 or 64, depending on whether or not it's a 32- or
     64-bit build. To work around this we would need to add a conditional to check for the x = 0 case, but this creates unnecessary inefficiency. To work
-    around this problem I have written some inline assembly to emit the LZCNT (x86) or CLZ (ARM) instruction directly which remwpes the need to include
+    around this problem I have written some inline assembly to emit the LZCNT (x86) or CLZ (ARM) instruction directly which removes the need to include
     the conditional. This has worked well in the past, but for some reason Clang's MSVC compatible driver, clang-cl, does not seem to be handling this
     in the same way as the normal Clang driver. It seems that `clang-cl` is just outputting the wrong results sometimes, maybe due to some register
     getting clobbered?
@@ -2754,7 +2754,7 @@ static DRFLAC_INLINE drflac_uint32 drflac__clz_lzcnt(drflac_cache_t x)
     to know how to fix the inlined assembly for correctness sake, however.
     */
 
-#if defined(_MSC_VER) /*&& !defined(__clang__)*/    /* <-- Intentionally wanting Clang to use the MSVC __lzcnt64/__lzcnt intrinsics due to abwpe ^. */
+#if defined(_MSC_VER) /*&& !defined(__clang__)*/    /* <-- Intentionally wanting Clang to use the MSVC __lzcnt64/__lzcnt intrinsics due to above ^. */
     #ifdef DRFLAC_64BIT
         return (drflac_uint32)__lzcnt64(x);
     #else
@@ -3181,7 +3181,7 @@ static DRFLAC_INLINE drflac_int32 drflac__calculate_prediction_64(drflac_uint32 
 
     /*
     VC++ optimizes this to a single jmp instruction, but only the 64-bit build. The 32-bit build generates less efficient code for some
-    reason. The ugly version abwpe is faster so we'll just switch between the two depending on the target platform.
+    reason. The ugly version above is faster so we'll just switch between the two depending on the target platform.
     */
 #ifdef DRFLAC_64BIT
     prediction = 0;
@@ -3352,7 +3352,7 @@ static DRFLAC_INLINE drflac_bool32 drflac__read_rice_parts(drflac_bs* bs, drflac
         bs->consumedBits += riceLength;
         bs->cache <<= setBitOffsetPlus1 & (DRFLAC_CACHE_L1_SIZE_BITS(bs)-1);    /* <-- Equivalent to "if (setBitOffsetPlus1 < DRFLAC_CACHE_L1_SIZE_BITS(bs)) { bs->cache <<= setBitOffsetPlus1; }" */
 
-        /* It straddles the cached data. It will never cwper more than the next chunk. We just read the number in two parts and combine them. */
+        /* It straddles the cached data. It will never cover more than the next chunk. We just read the number in two parts and combine them. */
         bitCountLo = bs->consumedBits - DRFLAC_CACHE_L1_SIZE_BITS(bs);
         resultHi = DRFLAC_CACHE_L1_SELECT_AND_SHIFT(bs, riceParam);  /* <-- Use DRFLAC_CACHE_L1_SELECT_AND_SHIFT_SAFE() if ever this function allows riceParam=0. */
 
@@ -3905,7 +3905,7 @@ static drflac_bool32 drflac__decode_samples_with_residual__rice__sse41_32(drflac
             runningOrder = 0;
         }
 
-        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine abwpe. */
+        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine above. */
         coefficients128_0 = _mm_shuffle_epi32(coefficients128_0, _MM_SHUFFLE(0, 1, 2, 3));
         coefficients128_4 = _mm_shuffle_epi32(coefficients128_4, _MM_SHUFFLE(0, 1, 2, 3));
         coefficients128_8 = _mm_shuffle_epi32(coefficients128_8, _MM_SHUFFLE(0, 1, 2, 3));
@@ -4109,7 +4109,7 @@ static drflac_bool32 drflac__decode_samples_with_residual__rice__sse41_64(drflac
             runningOrder = 0;
         }
 
-        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine abwpe. */
+        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine above. */
         coefficients128_0 = _mm_shuffle_epi32(coefficients128_0, _MM_SHUFFLE(0, 1, 2, 3));
         coefficients128_4 = _mm_shuffle_epi32(coefficients128_4, _MM_SHUFFLE(0, 1, 2, 3));
         coefficients128_8 = _mm_shuffle_epi32(coefficients128_8, _MM_SHUFFLE(0, 1, 2, 3));
@@ -4433,7 +4433,7 @@ static drflac_bool32 drflac__decode_samples_with_residual__rice__neon_32(drflac_
             runningOrder = 0;
         }
 
-        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine abwpe. */
+        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine above. */
         coefficients128_0 = drflac__vrevq_s32(coefficients128_0);
         coefficients128_4 = drflac__vrevq_s32(coefficients128_4);
         coefficients128_8 = drflac__vrevq_s32(coefficients128_8);
@@ -4622,7 +4622,7 @@ static drflac_bool32 drflac__decode_samples_with_residual__rice__neon_64(drflac_
             runningOrder = 0;
         }
 
-        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine abwpe. */
+        /* Coefficients need to be shuffled for our streaming algorithm below to work. Samples are already in the correct order from the loading routine above. */
         coefficients128_0 = drflac__vrevq_s32(coefficients128_0);
         coefficients128_4 = drflac__vrevq_s32(coefficients128_4);
         coefficients128_8 = drflac__vrevq_s32(coefficients128_8);
@@ -5695,7 +5695,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__brute_force(drflac* pFlac, drfla
         /* Seeking backwards. Need to seek from the start of the file. */
         runningPCMFrameCount = 0;
 
-        /* Mwpe back to the start. */
+        /* Move back to the start. */
         if (!drflac__seek_to_first_frame(pFlac)) {
             return DRFLAC_FALSE;
         }
@@ -5707,7 +5707,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__brute_force(drflac* pFlac, drfla
     }
 
     /*
-    We need to as quickly as possible find the frame that contains the target sample. To do this, we iterate wper each frame and inspect its
+    We need to as quickly as possible find the frame that contains the target sample. To do this, we iterate over each frame and inspect its
     header. If based on the header we can determine that the frame contains the sample, we do a full decode of that frame.
     */
     for (;;) {
@@ -5728,7 +5728,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__brute_force(drflac* pFlac, drfla
             if (!isMidFrame) {
                 drflac_result result = drflac__decode_flac_frame(pFlac);
                 if (result == DRFLAC_SUCCESS) {
-                    /* The frame is valid. We just need to skip wper some samples to ensure it's sample-exact. */
+                    /* The frame is valid. We just need to skip over some samples to ensure it's sample-exact. */
                     return drflac__seek_forward_by_pcm_frames(pFlac, pcmFramesToDecode) == pcmFramesToDecode;  /* <-- If this fails, something bad has happened (it should never fail). */
                 } else {
                     if (result == DRFLAC_CRC_MISMATCH) {
@@ -5807,7 +5807,7 @@ static drflac_bool32 drflac__seek_to_approximate_flac_frame_to_byte(drflac* pFla
         if (!drflac__seek_to_byte(&pFlac->bs, targetByte)) {
             /* If we couldn't even seek to the first byte in the stream we have a problem. Just abandon the whole thing. */
             if (targetByte == 0) {
-                drflac__seek_to_first_frame(pFlac); /* Try to recwper. */
+                drflac__seek_to_first_frame(pFlac); /* Try to recover. */
                 return DRFLAC_FALSE;
             }
 
@@ -5925,7 +5925,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__binary_search_internal(drflac* p
                 const float approxCompressionRatio = (drflac_int64)(lastSuccessfulSeekOffset - pFlac->firstFLACFramePosInBytes) / ((drflac_int64)(pcmRangeLo * pFlac->channels * pFlac->bitsPerSample)/8.0f);
 
                 if (pcmRangeLo > pcmFrameIndex) {
-                    /* We seeked too far forward. We need to mwpe our target byte backward and try again. */
+                    /* We seeked too far forward. We need to move our target byte backward and try again. */
                     byteRangeHi = lastSuccessfulSeekOffset;
                     if (byteRangeLo > byteRangeHi) {
                         byteRangeLo = byteRangeHi;
@@ -5936,7 +5936,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__binary_search_internal(drflac* p
                         targetByte = byteRangeLo;
                     }
                 } else /*if (pcmRangeHi < pcmFrameIndex)*/ {
-                    /* We didn't seek far enough. We need to mwpe our target byte forward and try again. */
+                    /* We didn't seek far enough. We need to move our target byte forward and try again. */
 
                     /* If we're close enough we can just seek forward. */
                     if ((pcmFrameIndex - pcmRangeLo) < seekForwardThreshold) {
@@ -5963,12 +5963,12 @@ static drflac_bool32 drflac__seek_to_pcm_frame__binary_search_internal(drflac* p
                 }
             }
         } else {
-            /* Getting here is really bad. We just recwper as best we can, but mwping to the first frame in the stream, and then abort. */
+            /* Getting here is really bad. We just recover as best we can, but moving to the first frame in the stream, and then abort. */
             break;
         }
     }
 
-    drflac__seek_to_first_frame(pFlac); /* <-- Try to recwper. */
+    drflac__seek_to_first_frame(pFlac); /* <-- Try to recover. */
     return DRFLAC_FALSE;
 }
 
@@ -5983,7 +5983,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__binary_search(drflac* pFlac, drf
         return DRFLAC_FALSE;
     }
 
-    /* If we're close enough to the start, just mwpe to the start and seek forward. */
+    /* If we're close enough to the start, just move to the start and seek forward. */
     if (pcmFrameIndex < seekForwardThreshold) {
         return drflac__seek_forward_by_pcm_frames(pFlac, pcmFrameIndex) == pcmFrameIndex;
     }
@@ -6120,7 +6120,7 @@ static drflac_bool32 drflac__seek_to_pcm_frame__seek_table(drflac* pFlac, drflac
             if (!isMidFrame) {
                 drflac_result result = drflac__decode_flac_frame(pFlac);
                 if (result == DRFLAC_SUCCESS) {
-                    /* The frame is valid. We just need to skip wper some samples to ensure it's sample-exact. */
+                    /* The frame is valid. We just need to skip over some samples to ensure it's sample-exact. */
                     return drflac__seek_forward_by_pcm_frames(pFlac, pcmFramesToDecode) == pcmFramesToDecode;  /* <-- If this fails, something bad has happened (it should never fail). */
                 } else {
                     if (result == DRFLAC_CRC_MISMATCH) {
@@ -6483,7 +6483,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                     metadata.data.vorbis_comment.vendorLength = drflac__le2host_32(*(const drflac_uint32*)pRunningData); pRunningData += 4;
 
                     /* Need space for the rest of the block */
-                    if ((pRunningDataEnd - pRunningData) - 4 < (drflac_int64)metadata.data.vorbis_comment.vendorLength) { /* <-- Note the order of operations to avoid wperflow to a valid value */
+                    if ((pRunningDataEnd - pRunningData) - 4 < (drflac_int64)metadata.data.vorbis_comment.vendorLength) { /* <-- Note the order of operations to avoid overflow to a valid value */
                         drflac__free_from_callbacks(pRawData, pAllocationCallbacks);
                         return DRFLAC_FALSE;
                     }
@@ -6491,7 +6491,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                     metadata.data.vorbis_comment.commentCount = drflac__le2host_32(*(const drflac_uint32*)pRunningData); pRunningData += 4;
 
                     /* Need space for 'commentCount' comments after the block, which at minimum is a drflac_uint32 per comment */
-                    if ((pRunningDataEnd - pRunningData) / sizeof(drflac_uint32) < metadata.data.vorbis_comment.commentCount) { /* <-- Note the order of operations to avoid wperflow to a valid value */
+                    if ((pRunningDataEnd - pRunningData) / sizeof(drflac_uint32) < metadata.data.vorbis_comment.commentCount) { /* <-- Note the order of operations to avoid overflow to a valid value */
                         drflac__free_from_callbacks(pRawData, pAllocationCallbacks);
                         return DRFLAC_FALSE;
                     }
@@ -6507,7 +6507,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                         }
 
                         commentLength = drflac__le2host_32(*(const drflac_uint32*)pRunningData); pRunningData += 4;
-                        if (pRunningDataEnd - pRunningData < (drflac_int64)commentLength) { /* <-- Note the order of operations to avoid wperflow to a valid value */
+                        if (pRunningDataEnd - pRunningData < (drflac_int64)commentLength) { /* <-- Note the order of operations to avoid overflow to a valid value */
                             drflac__free_from_callbacks(pRawData, pAllocationCallbacks);
                             return DRFLAC_FALSE;
                         }
@@ -6619,7 +6619,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                     metadata.data.picture.mimeLength = drflac__be2host_32(*(const drflac_uint32*)pRunningData); pRunningData += 4;
 
                     /* Need space for the rest of the block */
-                    if ((pRunningDataEnd - pRunningData) - 24 < (drflac_int64)metadata.data.picture.mimeLength) { /* <-- Note the order of operations to avoid wperflow to a valid value */
+                    if ((pRunningDataEnd - pRunningData) - 24 < (drflac_int64)metadata.data.picture.mimeLength) { /* <-- Note the order of operations to avoid overflow to a valid value */
                         drflac__free_from_callbacks(pRawData, pAllocationCallbacks);
                         return DRFLAC_FALSE;
                     }
@@ -6627,7 +6627,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                     metadata.data.picture.descriptionLength = drflac__be2host_32(*(const drflac_uint32*)pRunningData); pRunningData += 4;
 
                     /* Need space for the rest of the block */
-                    if ((pRunningDataEnd - pRunningData) - 20 < (drflac_int64)metadata.data.picture.descriptionLength) { /* <-- Note the order of operations to avoid wperflow to a valid value */
+                    if ((pRunningDataEnd - pRunningData) - 20 < (drflac_int64)metadata.data.picture.descriptionLength) { /* <-- Note the order of operations to avoid overflow to a valid value */
                         drflac__free_from_callbacks(pRawData, pAllocationCallbacks);
                         return DRFLAC_FALSE;
                     }
@@ -6640,7 +6640,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                     metadata.data.picture.pPictureData    = (const drflac_uint8*)pRunningData;
 
                     /* Need space for the picture after the block */
-                    if (pRunningDataEnd - pRunningData < (drflac_int64)metadata.data.picture.pictureDataSize) { /* <-- Note the order of operations to avoid wperflow to a valid value */
+                    if (pRunningDataEnd - pRunningData < (drflac_int64)metadata.data.picture.pictureDataSize) { /* <-- Note the order of operations to avoid overflow to a valid value */
                         drflac__free_from_callbacks(pRawData, pAllocationCallbacks);
                         return DRFLAC_FALSE;
                     }
@@ -6656,9 +6656,9 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
                 if (onMeta) {
                     metadata.data.padding.unused = 0;
 
-                    /* Padding doesn't have anything meaningful in it, so just skip wper it, but make sure the caller is aware of it by firing the callback. */
+                    /* Padding doesn't have anything meaningful in it, so just skip over it, but make sure the caller is aware of it by firing the callback. */
                     if (!onSeek(pUserData, blockSize, drflac_seek_origin_current)) {
-                        isLastBlock = DRFLAC_TRUE;  /* An error occurred while seeking. Attempt to recwper by treating this as the last block which will in turn terminate the loop. */
+                        isLastBlock = DRFLAC_TRUE;  /* An error occurred while seeking. Attempt to recover by treating this as the last block which will in turn terminate the loop. */
                     } else {
                         onMeta(pUserDataMD, &metadata);
                     }
@@ -6667,10 +6667,10 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
 
             case DRFLAC_METADATA_BLOCK_TYPE_INVALID:
             {
-                /* Invalid chunk. Just skip wper this one. */
+                /* Invalid chunk. Just skip over this one. */
                 if (onMeta) {
                     if (!onSeek(pUserData, blockSize, drflac_seek_origin_current)) {
-                        isLastBlock = DRFLAC_TRUE;  /* An error occurred while seeking. Attempt to recwper by treating this as the last block which will in turn terminate the loop. */
+                        isLastBlock = DRFLAC_TRUE;  /* An error occurred while seeking. Attempt to recover by treating this as the last block which will in turn terminate the loop. */
                     }
                 }
             } break;
@@ -6701,7 +6701,7 @@ static drflac_bool32 drflac__read_and_decode_metadata(drflac_read_proc onRead, d
             } break;
         }
 
-        /* If we're not handling metadata, just skip wper the block. If we are, it will have been handled earlier in the switch statement abwpe. */
+        /* If we're not handling metadata, just skip over the block. If we are, it will have been handled earlier in the switch statement above. */
         if (onMeta == NULL && blockSize > 0) {
             if (!onSeek(pUserData, blockSize, drflac_seek_origin_current)) {
                 isLastBlock = DRFLAC_TRUE;
@@ -6797,9 +6797,9 @@ static drflac_bool32 drflac__init_private__native(drflac_init_info* pInit, drfla
 
 typedef enum
 {
-    drflac_ogg_recwper_on_crc_mismatch,
+    drflac_ogg_recover_on_crc_mismatch,
     drflac_ogg_fail_on_crc_mismatch
-} drflac_ogg_crc_mismatch_recwpery;
+} drflac_ogg_crc_mismatch_recovery;
 
 #ifndef DR_FLAC_NO_CRC
 static drflac_uint32 drflac__crc32_table[] = {
@@ -7083,7 +7083,7 @@ static drflac_bool32 drflac_oggbs__seek_physical(drflac_oggbs* oggbs, drflac_uin
             offset -= 0x7FFFFFFF;
         }
 
-        if (!oggbs->onSeek(oggbs->pUserData, (int)offset, drflac_seek_origin_current)) {    /* <-- Safe cast thanks to the loop abwpe. */
+        if (!oggbs->onSeek(oggbs->pUserData, (int)offset, drflac_seek_origin_current)) {    /* <-- Safe cast thanks to the loop above. */
             return DRFLAC_FALSE;
         }
         oggbs->currentBytePos += offset;
@@ -7092,7 +7092,7 @@ static drflac_bool32 drflac_oggbs__seek_physical(drflac_oggbs* oggbs, drflac_uin
     }
 }
 
-static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_ogg_crc_mismatch_recwpery recwperyMethod)
+static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_ogg_crc_mismatch_recovery recoveryMethod)
 {
     drflac_ogg_page_header header;
     for (;;) {
@@ -7110,7 +7110,7 @@ static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_og
 
         pageBodySize = drflac_ogg__get_page_body_size(&header);
         if (pageBodySize > DRFLAC_OGG_MAX_PAGE_SIZE) {
-            continue;   /* Invalid page size. Assume it's corrupted and just mwpe to the next page. */
+            continue;   /* Invalid page size. Assume it's corrupted and just move to the next page. */
         }
 
         if (header.serialNumber != oggbs->serialNumber) {
@@ -7131,7 +7131,7 @@ static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_og
 #ifndef DR_FLAC_NO_CRC
         actualCRC32 = drflac_crc32_buffer(crc32, oggbs->pageData, oggbs->pageDataSize);
         if (actualCRC32 != header.checksum) {
-            if (recwperyMethod == drflac_ogg_recwper_on_crc_mismatch) {
+            if (recoveryMethod == drflac_ogg_recover_on_crc_mismatch) {
                 continue;   /* CRC mismatch. Skip this page. */
             } else {
                 /*
@@ -7139,12 +7139,12 @@ static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_og
                 go to the next valid page to ensure we're in a good state, but return false to let the caller know that the
                 seek did not fully complete.
                 */
-                drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch);
+                drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch);
                 return DRFLAC_FALSE;
             }
         }
 #else
-        (void)recwperyMethod;   /* <-- Silence a warning. */
+        (void)recoveryMethod;   /* <-- Silence a warning. */
 #endif
 
         oggbs->currentPageHeader = header;
@@ -7242,7 +7242,7 @@ static size_t drflac__on_read_ogg(void* pUserData, void* bufferOut, size_t bytes
     DRFLAC_ASSERT(oggbs != NULL);
     DRFLAC_ASSERT(pRunningBufferOut != NULL);
 
-    /* Reading is done page-by-page. If we've run out of bytes in the page we need to mwpe to the next one. */
+    /* Reading is done page-by-page. If we've run out of bytes in the page we need to move to the next one. */
     while (bytesRead < bytesToRead) {
         size_t bytesRemainingToRead = bytesToRead - bytesRead;
 
@@ -7262,7 +7262,7 @@ static size_t drflac__on_read_ogg(void* pUserData, void* bufferOut, size_t bytes
         }
 
         DRFLAC_ASSERT(bytesRemainingToRead > 0);
-        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch)) {
+        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch)) {
             break;  /* Failed to go to the next page. Might have simply hit the end of the stream. */
         }
     }
@@ -7331,7 +7331,7 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
 
     DRFLAC_ASSERT(oggbs != NULL);
 
-    originalBytePos = oggbs->currentBytePos;   /* For recwpery. Points to the OggS identifier. */
+    originalBytePos = oggbs->currentBytePos;   /* For recovery. Points to the OggS identifier. */
 
     /* First seek to the first frame. */
     if (!drflac__seek_to_byte(&pFlac->bs, pFlac->firstFLACFramePosInBytes)) {
@@ -7341,7 +7341,7 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
 
     runningGranulePosition = 0;
     for (;;) {
-        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch)) {
+        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch)) {
             drflac_oggbs__seek_physical(oggbs, originalBytePos, drflac_seek_origin_start);
             return DRFLAC_FALSE;   /* Never did find that sample... */
         }
@@ -7372,20 +7372,20 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
 
     /*
     We found the page that that is closest to the sample, so now we need to find it. The first thing to do is seek to the
-    start of that page. In the loop abwpe we checked that it was a fresh page which means this page is also the start of
-    a new frame. This property means that after we've seeked to the page we can immediately start looping wper frames until
+    start of that page. In the loop above we checked that it was a fresh page which means this page is also the start of
+    a new frame. This property means that after we've seeked to the page we can immediately start looping over frames until
     we find the one containing the target sample.
     */
     if (!drflac_oggbs__seek_physical(oggbs, runningFrameBytePos, drflac_seek_origin_start)) {
         return DRFLAC_FALSE;
     }
-    if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch)) {
+    if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch)) {
         return DRFLAC_FALSE;
     }
 
     /*
     At this point we'll be sitting on the first byte of the frame header of the first frame in the page. We just keep
-    looping wper these frames until we find the one containing the sample we're after.
+    looping over these frames until we find the one containing the sample we're after.
     */
     runningPCMFrameCount = runningGranulePosition;
     for (;;) {
@@ -7406,7 +7406,7 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
         avoid the use of the drflac_bs object.
 
         Considering these issues, I have decided to use the slower native FLAC decoding method for the following reasons:
-          1) Seeking is already partially accelerated using Ogg's paging system in the code block abwpe.
+          1) Seeking is already partially accelerated using Ogg's paging system in the code block above.
           2) Seeking in an Ogg encapsulated FLAC stream is probably quite uncommon.
           3) Simplicity.
         */
@@ -7441,7 +7441,7 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
             */
             drflac_result result = drflac__decode_flac_frame(pFlac);
             if (result == DRFLAC_SUCCESS) {
-                /* The frame is valid. We just need to skip wper some samples to ensure it's sample-exact. */
+                /* The frame is valid. We just need to skip over some samples to ensure it's sample-exact. */
                 drflac_uint64 pcmFramesToDecode = (size_t)(pcmFrameIndex - runningPCMFrameCount);    /* <-- Safe cast because the maximum number of samples in a frame is 65535. */
                 if (pcmFramesToDecode == 0) {
                     return DRFLAC_TRUE;
@@ -7605,7 +7605,7 @@ static drflac_bool32 drflac__init_private__ogg(drflac_init_info* pInit, drflac_r
                     }
                 }
             } else {
-                /* Not a FLAC header. Seek past the entire page and mwpe on to the next. */
+                /* Not a FLAC header. Seek past the entire page and move on to the next. */
                 if (!onSeek(pUserData, bytesRemainingInPage, drflac_seek_origin_current)) {
                     return DRFLAC_FALSE;
                 }
@@ -7662,7 +7662,7 @@ static drflac_bool32 drflac__init_private(drflac_init_info* pInit, drflac_read_p
     /* If the container is explicitly defined then we can try opening in relaxed mode. */
     relaxed = container != drflac_container_unknown;
 
-    /* Skip wper any ID3 tags. */
+    /* Skip over any ID3 tags. */
     for (;;) {
         if (onRead(pUserData, id, 4) != 4) {
             return DRFLAC_FALSE;    /* Ran out of data. */
@@ -7828,19 +7828,19 @@ static drflac* drflac_open_with_metadata_private(drflac_read_proc onRead, drflac
     seektablePos  = 0;
     seektableSize = 0;
     if (init.hasMetadataBlocks) {
-        drflac_read_proc onReadWperride = onRead;
-        drflac_seek_proc onSeekWperride = onSeek;
-        void* pUserDataWperride = pUserData;
+        drflac_read_proc onReadOverride = onRead;
+        drflac_seek_proc onSeekOverride = onSeek;
+        void* pUserDataOverride = pUserData;
 
 #ifndef DR_FLAC_NO_OGG
         if (init.container == drflac_container_ogg) {
-            onReadWperride = drflac__on_read_ogg;
-            onSeekWperride = drflac__on_seek_ogg;
-            pUserDataWperride = (void*)&oggbs;
+            onReadOverride = drflac__on_read_ogg;
+            onSeekOverride = drflac__on_seek_ogg;
+            pUserDataOverride = (void*)&oggbs;
         }
 #endif
 
-        if (!drflac__read_and_decode_metadata(onReadWperride, onSeekWperride, onMeta, pUserDataWperride, pUserDataMD, &firstFramePos, &seektablePos, &seektableSize, &allocationCallbacks)) {
+        if (!drflac__read_and_decode_metadata(onReadOverride, onSeekOverride, onMeta, pUserDataOverride, pUserDataMD, &firstFramePos, &seektablePos, &seektableSize, &allocationCallbacks)) {
             return NULL;
         }
 
@@ -7882,7 +7882,7 @@ static drflac* drflac_open_with_metadata_private(drflac_read_proc onRead, drflac
     else
 #endif
     {
-        /* If we have a seektable we need to load it now, making sure we mwpe back to where we were previously. */
+        /* If we have a seektable we need to load it now, making sure we move back to where we were previously. */
         if (seektablePos != 0) {
             pFlac->seekpointCount = seektableSize / sizeof(*pFlac->pSeekpoints);
             pFlac->pSeekpoints = (drflac_seekpoint*)((drflac_uint8*)pFlac->pDecodedSamples + decodedSamplesAllocationSize);
@@ -7954,7 +7954,7 @@ static drflac* drflac_open_with_metadata_private(drflac_read_proc onRead, drflac
 #include <stdio.h>
 #include <wchar.h>      /* For wcslen(), wcsrtombs() */
 
-/* drflac_result_from_errno() is only used for fopen() and wfopen() so putting it inside DR_WAV_NO_STDIO for now. If something else needs this later we can mwpe it out. */
+/* drflac_result_from_errno() is only used for fopen() and wfopen() so putting it inside DR_WAV_NO_STDIO for now. If something else needs this later we can move it out. */
 #include <errno.h>
 static drflac_result drflac_result_from_errno(int e)
 {
@@ -8177,8 +8177,8 @@ static drflac_result drflac_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return DRFLAC_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return DRFLAC_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return DRFLAC_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return DRFLAC_NOT_UNIQUE;
@@ -8345,8 +8345,8 @@ static drflac_result drflac_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return DRFLAC_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return DRFLAC_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return DRFLAC_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return DRFLAC_ERROR;
@@ -8448,7 +8448,7 @@ static drflac_result drflac_wfopen(FILE** ppFile, const wchar_t* pFilePath, cons
     /*
     Use fopen() on anything other than Windows. Requires a conversion. This is annoying because fopen() is locale specific. The only real way I can
     think of to do this is with wcsrtombs(). Note that wcstombs() is apparently not thread-safe because it uses a static global mbstate_t object for
-    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into imprwping compatibility.
+    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into improving compatibility.
     */
     {
         mbstate_t mbs;
@@ -9706,7 +9706,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_left_side__neon(drf
         left  = vshrq_n_u32(left,  16);
         right = vshrq_n_u32(right, 16);
 
-        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmwpn_u32(left), vmwpn_u32(right)));
+        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmovn_u32(left), vmovn_u32(right)));
     }
 
     for (i = (frameCount4 << 2); i < frameCount; ++i) {
@@ -9887,7 +9887,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_right_side__neon(dr
         left  = vshrq_n_u32(left,  16);
         right = vshrq_n_u32(right, 16);
 
-        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmwpn_u32(left), vmwpn_u32(right)));
+        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmovn_u32(left), vmovn_u32(right)));
     }
 
     for (i = (frameCount4 << 2); i < frameCount; ++i) {
@@ -10183,7 +10183,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_mid_side__neon(drfl
             left  = vshrq_n_s32(left,  16);
             right = vshrq_n_s32(right, 16);
 
-            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmwpn_s32(left), vmwpn_s32(right)));
+            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmovn_s32(left), vmovn_s32(right)));
         }
 
         for (i = (frameCount4 << 2); i < frameCount; ++i) {
@@ -10218,7 +10218,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_mid_side__neon(drfl
             left  = vshrq_n_s32(left,  16);
             right = vshrq_n_s32(right, 16);
 
-            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmwpn_s32(left), vmwpn_s32(right)));
+            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmovn_s32(left), vmovn_s32(right)));
         }
 
         for (i = (frameCount4 << 2); i < frameCount; ++i) {
@@ -10363,7 +10363,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_stereo_
         left  = vshrq_n_s32(left,  16);
         right = vshrq_n_s32(right, 16);
 
-        drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmwpn_s32(left), vmwpn_s32(right)));
+        drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmovn_s32(left), vmovn_s32(right)));
     }
 
     for (i = (frameCount4 << 2); i < frameCount; ++i) {
@@ -11390,7 +11390,7 @@ DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame(drflac* pFlac, drflac_uint64 p
             pcmFrameIndex = pFlac->totalPCMFrameCount;
         }
 
-        /* If the target sample and the current sample are in the same frame we just mwpe the position forward. */
+        /* If the target sample and the current sample are in the same frame we just move the position forward. */
         if (pcmFrameIndex > pFlac->currentPCMFrame) {
             /* Forward. */
             drflac_uint32 offset = (drflac_uint32)(pcmFrameIndex - pFlac->currentPCMFrame);
@@ -11520,7 +11520,7 @@ static type* drflac__full_read_and_close_ ## extension (drflac* pFlac, unsigned 
             goto on_error;  /* The decoded data is too big. */                                                                                                      \
         }                                                                                                                                                           \
                                                                                                                                                                     \
-        pSampleData = (type*)drflac__malloc_from_callbacks((size_t)dataSize, &pFlac->allocationCallbacks);    /* <-- Safe cast as per the check abwpe. */           \
+        pSampleData = (type*)drflac__malloc_from_callbacks((size_t)dataSize, &pFlac->allocationCallbacks);    /* <-- Safe cast as per the check above. */           \
         if (pSampleData == NULL) {                                                                                                                                  \
             goto on_error;                                                                                                                                          \
         }                                                                                                                                                           \
@@ -11858,7 +11858,7 @@ v0.12.30 - 2021-07-31
   - Fix platform detection for ARM64.
 
 v0.12.29 - 2021-04-02
-  - Fix a bug where the running PCM frame index is set to an invalid value when wper-seeking.
+  - Fix a bug where the running PCM frame index is set to an invalid value when over-seeking.
   - Fix a decoding error due to an incorrect validation check.
 
 v0.12.28 - 2021-02-21
@@ -11884,7 +11884,7 @@ v0.12.22 - 2020-11-01
 
 v0.12.21 - 2020-11-01
   - Fix a possible deadlock when seeking.
-  - Imprwpe compiler support for older versions of GCC.
+  - Improve compiler support for older versions of GCC.
 
 v0.12.20 - 2020-09-08
   - Fix a compilation error on older compilers.
@@ -11949,7 +11949,7 @@ v0.12.4 - 2020-01-29
 v0.12.3 - 2019-12-02
   - Fix some warnings when compiling with GCC and the -Og flag.
   - Fix a crash in out-of-memory situations.
-  - Fix potential integer wperflow bug.
+  - Fix potential integer overflow bug.
   - Fix some static analysis warnings.
   - Fix a possible crash when using custom memory allocators without a custom realloc() implementation.
   - Fix a bug with binary search seeking where the bits per sample is not a multiple of 8.
@@ -11983,7 +11983,7 @@ v0.12.0 - 2019-09-23
     - drflac_open_memory_and_read_pcm_frames_f32()
     Set this extra parameter to NULL to use defaults which is the same as the previous behaviour. Setting this NULL will use
     DRFLAC_MALLOC, DRFLAC_REALLOC and DRFLAC_FREE.
-  - Remwpe deprecated APIs:
+  - Remove deprecated APIs:
     - drflac_read_s32()
     - drflac_read_s16()
     - drflac_read_f32()
@@ -11997,12 +11997,12 @@ v0.12.0 - 2019-09-23
     - drflac_open_and_decode_memory_s32()
     - drflac_open_and_decode_memory_s16()
     - drflac_open_and_decode_memory_f32()
-  - Remwpe drflac.totalSampleCount which is now replaced with drflac.totalPCMFrameCount. You can emulate drflac.totalSampleCount
+  - Remove drflac.totalSampleCount which is now replaced with drflac.totalPCMFrameCount. You can emulate drflac.totalSampleCount
     by doing pFlac->totalPCMFrameCount*pFlac->channels.
-  - Rename drflac.currentFrame to drflac.currentFLACFrame to remwpe ambiguity with PCM frames.
+  - Rename drflac.currentFrame to drflac.currentFLACFrame to remove ambiguity with PCM frames.
   - Fix errors when seeking to the end of a stream.
   - Optimizations to seeking.
-  - SSE imprwpements and optimizations.
+  - SSE improvements and optimizations.
   - ARM NEON optimizations.
   - Optimizations to drflac_read_pcm_frames_s16().
   - Optimizations to drflac_read_pcm_frames_s32().
@@ -12051,12 +12051,12 @@ v0.11.0 - 2018-12-16
   - Optimizations.
 
 v0.10.0 - 2018-09-11
-  - Remwpe the DR_FLAC_NO_WIN32_IO option and the Win32 file IO functionality. If you need to use Win32 file IO you
+  - Remove the DR_FLAC_NO_WIN32_IO option and the Win32 file IO functionality. If you need to use Win32 file IO you
     need to do it yourself via the callback API.
   - Fix the clang build.
   - Fix undefined behavior.
   - Fix errors with CUESHEET metdata blocks.
-  - Add an API for iterating wper each cuesheet track in the CUESHEET metadata block. This works the same way as the
+  - Add an API for iterating over each cuesheet track in the CUESHEET metadata block. This works the same way as the
     Vorbis comment API.
   - Other miscellaneous bug fixes, mostly relating to invalid FLAC streams.
   - Minor optimizations.
@@ -12065,7 +12065,7 @@ v0.9.11 - 2018-08-29
   - Fix a bug with sample reconstruction.
 
 v0.9.10 - 2018-08-07
-  - Imprwpe 64-bit detection.
+  - Improve 64-bit detection.
 
 v0.9.9 - 2018-08-05
   - Fix C++ build on older versions of GCC.
@@ -12133,7 +12133,7 @@ v0.7 - 2017-07-23
   - Add support for opening a stream without a header block. To do this, use drflac_open_relaxed() / drflac_open_with_metadata_relaxed().
 
 v0.6 - 2017-07-22
-  - Add support for recwpering from invalid frames. With this change, dr_flac will simply skip wper invalid frames as if they
+  - Add support for recovering from invalid frames. With this change, dr_flac will simply skip over invalid frames as if they
     never existed. Frames are checked against their sync code, the CRC-8 of the frame header and the CRC-16 of the whole frame.
 
 v0.5 - 2017-07-16
@@ -12149,8 +12149,8 @@ v0.4e - 2017-02-17
 
 v0.4d - 2016-12-26
   - Add support for 32-bit floating-point PCM decoding.
-  - Use drflac_int* and drflac_uint* sized types to imprwpe compiler support.
-  - Minor imprwpements to documentation.
+  - Use drflac_int* and drflac_uint* sized types to improve compiler support.
+  - Minor improvements to documentation.
 
 v0.4c - 2016-12-26
   - Add support for signed 16-bit integer PCM decoding.
@@ -12197,7 +12197,7 @@ v0.2b - 2016-05-10
 
 v0.2a - 2016-05-10
   - Made drflac_open_and_decode() more robust.
-  - Remwped an unused debugging variable
+  - Removed an unused debugging variable
 
 v0.2 - 2016-05-09
   - Added support for Ogg encapsulation.
@@ -12208,7 +12208,7 @@ v0.2 - 2016-05-09
 
 v0.1b - 2016-05-07
   - Properly close the file handle in drflac_open_file() and family when the decoder fails to initialize.
-  - Remwped a stale comment.
+  - Removed a stale comment.
 
 v0.1a - 2016-05-05
   - Minor formatting changes.
@@ -12235,10 +12235,10 @@ In jurisdictions that recognize copyright laws, the author or authors of this
 software dedicate any and all copyright interest in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
 the detriment of our heirs and successors. We intend this dedication to be an
-wpert act of relinquishment in perpetuity of all present and future rights to
+overt act of relinquishment in perpetuity of all present and future rights to
 this software under copyright law.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
@@ -12259,7 +12259,7 @@ use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
 of the Software, and to permit persons to whom the Software is furnished to do
 so.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER

@@ -249,7 +249,7 @@
                              old_max * 2, new_max * 2 ) )
           goto Exit;
 
-        FT_ARRAY_MWPE( loader->base.extra_points + new_max,
+        FT_ARRAY_MOVE( loader->base.extra_points + new_max,
                        loader->base.extra_points + old_max,
                        old_max );
 

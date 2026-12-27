@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -177,12 +177,12 @@ PxU32 Sc::DeformableVolumeCore::addRigidAttachment(Sc::BodyCore* core, PxU32 par
 	return handle;
 }
 
-void Sc::DeformableVolumeCore::remwpeRigidAttachment(Sc::BodyCore* core, PxU32 handle)
+void Sc::DeformableVolumeCore::removeRigidAttachment(Sc::BodyCore* core, PxU32 handle)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	if (sim)
 	{
-		sim->getScene().remwpeRigidAttachment(core, *sim, handle);
+		sim->getScene().removeRigidAttachment(core, *sim, handle);
 		setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	}
 }
@@ -195,12 +195,12 @@ void Sc::DeformableVolumeCore::addTetRigidFilter(Sc::BodyCore* core, PxU32 tetId
 		sim->getScene().addTetRigidFilter(core, *sim, tetIdx);
 }
 
-void Sc::DeformableVolumeCore::remwpeTetRigidFilter(Sc::BodyCore* core, PxU32 tetIdx)
+void Sc::DeformableVolumeCore::removeTetRigidFilter(Sc::BodyCore* core, PxU32 tetIdx)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	if (sim)
 	{
-		sim->getScene().remwpeTetRigidFilter(core, *sim, tetIdx);
+		sim->getScene().removeTetRigidFilter(core, *sim, tetIdx);
 	}
 }
 
@@ -222,11 +222,11 @@ void Sc::DeformableVolumeCore::addSoftBodyFilter(Sc::DeformableVolumeCore& core,
 		sim->getScene().addSoftBodyFilter(core, tetIdx0, *sim, tetIdx1);
 }
 
-void Sc::DeformableVolumeCore::remwpeSoftBodyFilter(Sc::DeformableVolumeCore& core, PxU32 tetIdx0, PxU32 tetIdx1)
+void Sc::DeformableVolumeCore::removeSoftBodyFilter(Sc::DeformableVolumeCore& core, PxU32 tetIdx0, PxU32 tetIdx1)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	if (sim)
-		sim->getScene().remwpeSoftBodyFilter(core, tetIdx0, *sim, tetIdx1);
+		sim->getScene().removeSoftBodyFilter(core, tetIdx0, *sim, tetIdx1);
 }
 
 void Sc::DeformableVolumeCore::addSoftBodyFilters(Sc::DeformableVolumeCore& core, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
@@ -236,11 +236,11 @@ void Sc::DeformableVolumeCore::addSoftBodyFilters(Sc::DeformableVolumeCore& core
 		sim->getScene().addSoftBodyFilters(core, *sim, tetIndices0, tetIndices1, tetIndicesSize);
 }
 
-void Sc::DeformableVolumeCore::remwpeSoftBodyFilters(Sc::DeformableVolumeCore& core, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
+void Sc::DeformableVolumeCore::removeSoftBodyFilters(Sc::DeformableVolumeCore& core, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	if (sim)
-		sim->getScene().remwpeSoftBodyFilters(core, *sim, tetIndices0, tetIndices1, tetIndicesSize);
+		sim->getScene().removeSoftBodyFilters(core, *sim, tetIndices0, tetIndices1, tetIndicesSize);
 }
 
 
@@ -255,13 +255,13 @@ PxU32 Sc::DeformableVolumeCore::addSoftBodyAttachment(Sc::DeformableVolumeCore& 
 	return handle;
 }
 
-void Sc::DeformableVolumeCore::remwpeSoftBodyAttachment(Sc::DeformableVolumeCore& core, PxU32 handle)
+void Sc::DeformableVolumeCore::removeSoftBodyAttachment(Sc::DeformableVolumeCore& core, PxU32 handle)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	core.setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	if (sim)
-		sim->getScene().remwpeSoftBodyAttachment(core, *sim, handle);
+		sim->getScene().removeSoftBodyAttachment(core, *sim, handle);
 }
 
 
@@ -273,11 +273,11 @@ void Sc::DeformableVolumeCore::addClothFilter(Sc::DeformableSurfaceCore& core, P
 		sim->getScene().addClothFilter(core, triIdx, *sim, tetIdx);
 }
 
-void Sc::DeformableVolumeCore::remwpeClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, PxU32 tetIdx)
+void Sc::DeformableVolumeCore::removeClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, PxU32 tetIdx)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	if (sim)
-		sim->getScene().remwpeClothFilter(core, triIdx, *sim, tetIdx);
+		sim->getScene().removeClothFilter(core, triIdx, *sim, tetIdx);
 }
 
 PxU32 Sc::DeformableVolumeCore::addClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 triIdx, const PxVec4& triBarycentric, PxU32 tetIdx, const PxVec4& tetBarycentric,
@@ -291,13 +291,13 @@ PxU32 Sc::DeformableVolumeCore::addClothAttachment(Sc::DeformableSurfaceCore& co
 	return handle;
 }
 
-void Sc::DeformableVolumeCore::remwpeClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 handle)
+void Sc::DeformableVolumeCore::removeClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 handle)
 {
 	Sc::DeformableVolumeSim* sim = getSim();
 	setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	core.setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	if (sim)
-		sim->getScene().remwpeClothAttachment(core, *sim, handle);
+		sim->getScene().removeClothAttachment(core, *sim, handle);
 }
 
 //---------------------------------------------------------------------------------

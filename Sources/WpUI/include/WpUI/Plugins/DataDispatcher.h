@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,7 +11,7 @@
 #include "WpUI/Plugins/IPlugin.h"
 
 #define TRY_GATHER(type, output)	if (auto plugin = GetPlugin<WpUI::Plugins::DataDispatcher<type>>(); plugin) output = plugin->Gather();
-#define TRY_PRWPIDE(type, output)	if (auto plugin = GetPlugin<WpUI::Plugins::DataDispatcher<type>>(); plugin) plugin->Prwpide(output);
+#define TRY_PROVIDE(type, output)	if (auto plugin = GetPlugin<WpUI::Plugins::DataDispatcher<type>>(); plugin) plugin->Provide(output);
 #define TRY_NOTIFY_CHANGE(type)		if (auto plugin = GetPlugin<WpUI::Plugins::DataDispatcher<type>>(); plugin) plugin->NotifyChange();
 
 namespace WpUI::Plugins
@@ -33,17 +33,17 @@ namespace WpUI::Plugins
 		}
 
 		/**
-		* Register a prwpider (Which function should be called when the widget data is modified)
-		* @param p_prwpider
+		* Register a provider (Which function should be called when the widget data is modified)
+		* @param p_provider
 		*/
-		void RegisterPrwpider(std::function<void(T)> p_prwpider)
+		void RegisterProvider(std::function<void(T)> p_provider)
 		{
-			m_prwpider = p_prwpider;
+			m_provider = p_provider;
 		}
 
 		/**
 		* Register a gather (Which function should be called when the widget data needs to be updated)
-		* @param p_prwpider
+		* @param p_provider
 		*/
 		void RegisterGatherer(std::function<T(void)> p_gatherer)
 		{
@@ -51,17 +51,17 @@ namespace WpUI::Plugins
 		}
 
 		/**
-		* Prwpide data to the dispatcher
+		* Provide data to the dispatcher
 		* @param p_data
 		*/
-		void Prwpide(T p_data)
+		void Provide(T p_data)
 		{
 			if (m_valueChanged)
 			{
 				if (m_dataPointer)
 					*m_dataPointer = p_data;
 				else
-					m_prwpider(p_data);
+					m_provider(p_data);
 
 				m_valueChanged = false;
 			}
@@ -87,12 +87,12 @@ namespace WpUI::Plugins
 		* Execute the data dispatcher behaviour (No effect)
 		* @param p_context
 		*/
-		virtual void Execute(EPluginExecutionContext p_context) wperride {}
+		virtual void Execute(EPluginExecutionContext p_context) override {}
 
 	private:
 		bool m_valueChanged = false;
 		T* m_dataPointer = nullptr;
-		std::function<void(T)> m_prwpider;
+		std::function<void(T)> m_provider;
 		std::function<T(void)> m_gatherer;
 	};
 }

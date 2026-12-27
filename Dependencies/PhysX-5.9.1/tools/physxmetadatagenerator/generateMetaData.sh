@@ -17,7 +17,7 @@ export PYTHONPATH="${PM_MODULE_DIR}:${PYTHONPATH}"
 
 if [ -f "$PACKMAN_CMD" ] ; then
     source "$PACKMAN_CMD" init
-    "${PM_PYTHON}" -m unittest discwper -s "$SCRIPT_DIR/tests" -p "test_*.py"
+    "${PM_PYTHON}" -m unittest discover -s "$SCRIPT_DIR/tests" -p "test_*.py"
     if [ "$?" -ne "0" ]; then
         exit 1
     fi

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -70,7 +70,7 @@ namespace Sc
 
 	private:
 					PxConstraintFlags		mFlags;
-					//In order to support O(1) insert/remwpe mIsDirty really wants to be an index into NpScene's dirty joint array
+					//In order to support O(1) insert/remove mIsDirty really wants to be an index into NpScene's dirty joint array
 					PxU8					mIsDirty;
 					PxU8					mPadding;
 

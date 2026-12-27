@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -7,7 +7,7 @@
 #define GU_BV4_AABB_AABB_SWEEP_TEST_H
 
 #ifndef GU_BV4_USE_SLABS
-	PX_FORCE_INLINE PxIntBool BV4_SegmentAABBWperlap(const PxVec3& center, const PxVec3& extents, const PxVec3& extents2, const RayParams* PX_RESTRICT params)
+	PX_FORCE_INLINE PxIntBool BV4_SegmentAABBOverlap(const PxVec3& center, const PxVec3& extents, const PxVec3& extents2, const RayParams* PX_RESTRICT params)
 	{
 		const Vec4V fdirV = V4LoadA_Safe(&params->mFDir_PaddedAligned.x);
 		const Vec4V extentsV = V4Add(V4LoadU(&extents.x), V4LoadU(&extents2.x));
@@ -42,7 +42,7 @@
 
 #ifdef GU_BV4_QUANTIZED_TREE
 	template<class T>
-	PX_FORCE_INLINE PxIntBool BV4_SegmentAABBWperlap(const T* PX_RESTRICT node, const PxVec3& extents2, const RayParams* PX_RESTRICT params)
+	PX_FORCE_INLINE PxIntBool BV4_SegmentAABBOverlap(const T* PX_RESTRICT node, const PxVec3& extents2, const RayParams* PX_RESTRICT params)
 	{
 		const VecI32V testV = I4LoadA((PxI32*)node->mAABB.mData);
 		const VecI32V qextentsV = VecI32V_And(testV, I4Load(0x0000ffff));

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -53,7 +53,7 @@ namespace WpEditor::Rendering
 		);
 
 	private:
-		virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride;
+		virtual void Draw(WpRendering::Data::PipelineState p_pso) override;
 		void DrawPickableModels(WpRendering::Data::PipelineState p_pso, WpCore::SceneSystem::Scene& p_scene);
 		void DrawPickableCameras(WpRendering::Data::PipelineState p_pso, WpCore::SceneSystem::Scene& p_scene);
 		void DrawPickableReflectionProbes(WpRendering::Data::PipelineState p_pso, WpCore::SceneSystem::Scene& p_scene);

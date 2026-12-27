@@ -356,7 +356,7 @@ void luaV_finishset (lua_State *L, const TValue *t, TValue *key,
       luaT_callTM(L, tm, t, key, val);
       return;
     }
-    t = tm;  /* else repeat assignment wper 'tm' */
+    t = tm;  /* else repeat assignment over 'tm' */
     if (luaV_fastget(L, t, key, slot, luaH_get)) {
       luaV_finishfastset(L, t, slot, val);
       return;  /* done */
@@ -663,7 +663,7 @@ void luaV_concat (lua_State *L, int total) {
         size_t l = tsslen(tsvalue(s2v(top - n - 1)));
         if (l_unlikely(l >= MAX_SIZE - sizeof(TString) - tl)) {
           L->top.p = top - total;  /* pop strings to avoid wasting stack */
-          luaG_runerror(L, "string length wperflow");
+          luaG_runerror(L, "string length overflow");
         }
         tl += l;
       }
@@ -726,7 +726,7 @@ lua_Integer luaV_idiv (lua_State *L, lua_Integer m, lua_Integer n) {
   if (l_unlikely(l_castS2U(n) + 1u <= 1u)) {  /* special cases: -1 or 0 */
     if (n == 0)
       luaG_runerror(L, "attempt to divide by zero");
-    return intop(-, 0, m);   /* n==-1; avoid wperflow with 0x80000...//-1 */
+    return intop(-, 0, m);   /* n==-1; avoid overflow with 0x80000...//-1 */
   }
   else {
     lua_Integer q = m / n;  /* perform C division */
@@ -746,7 +746,7 @@ lua_Integer luaV_mod (lua_State *L, lua_Integer m, lua_Integer n) {
   if (l_unlikely(l_castS2U(n) + 1u <= 1u)) {  /* special cases: -1 or 0 */
     if (n == 0)
       luaG_runerror(L, "attempt to perform 'n%%0'");
-    return 0;   /* m % -1 == 0; avoid wperflow with 0x80000...%-1 */
+    return 0;   /* m % -1 == 0; avoid overflow with 0x80000...%-1 */
   }
   else {
     lua_Integer r = m % n;
@@ -918,7 +918,7 @@ void luaV_finishOp (lua_State *L) {
 
 
 /*
-** Auxiliary function for arithmetic operations wper floats and others
+** Auxiliary function for arithmetic operations over floats and others
 ** with two register operands.
 */
 #define op_arithf_aux(L,v1,v2,fop) {  \
@@ -929,7 +929,7 @@ void luaV_finishOp (lua_State *L) {
 
 
 /*
-** Arithmetic operations wper floats and others with register operands.
+** Arithmetic operations over floats and others with register operands.
 */
 #define op_arithf(L,fop) {  \
   StkId ra = RA(i); \
@@ -949,7 +949,7 @@ void luaV_finishOp (lua_State *L) {
 
 
 /*
-** Arithmetic operations wper integers and floats.
+** Arithmetic operations over integers and floats.
 */
 #define op_arith_aux(L,v1,v2,iop,fop) {  \
   StkId ra = RA(i); \
@@ -1007,7 +1007,7 @@ void luaV_finishOp (lua_State *L) {
 
 /*
 ** Order operations with register operands. 'opn' actually works
-** for all numbers, but the fast track imprwpes performance for
+** for all numbers, but the fast track improves performance for
 ** integers.
 */
 #define op_order(L,opi,opn,other) {  \
@@ -1179,7 +1179,7 @@ void luaV_execute (lua_State *L, CallInfo *ci) {
     /* invalidate top for instructions not expecting it */
     lua_assert(isIT(i) || (cast_void(L->top.p = base), 1));
     vmdispatch (GET_OPCODE(i)) {
-      vmcase(OP_MWPE) {
+      vmcase(OP_MOVE) {
         StkId ra = RA(i);
         setobjs2s(L, ra, RB(i));
         vmbreak;

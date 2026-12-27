@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -24,8 +24,8 @@ NpReadCheck::NpReadCheck(const NpScene* scene, const char* functionName) : mScen
 			else
 			{
 				PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, 
-					"Wperlapping API read and write call detected during %s from thread %d! Note that read operations to "
-					"the SDK must not be wperlapped with write calls, else the resulting behavior is undefined.", mName, PxU32(PxThread::getId()));
+					"Overlapping API read and write call detected during %s from thread %d! Note that read operations to "
+					"the SDK must not be overlapped with write calls, else the resulting behavior is undefined.", mName, PxU32(PxThread::getId()));
 			}
 		}
 
@@ -43,11 +43,11 @@ NpReadCheck::~NpReadCheck()
 		// By checking if the NpScene::mConcurrentErrorCount has been incremented
 		// we can detect if an erroneous read/write was performed during 
 		// this objects lifetime. In this case we also print this function's
-		// details so that the user can see which two API calls wperlapped
+		// details so that the user can see which two API calls overlapped
 		if(mScene->getReadWriteErrorCount() != mErrorCount && !(mScene->getScScene().getFlags() & PxSceneFlag::eREQUIRE_RW_LOCK))
 		{
 			PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, 
-				"Leaving %s on thread %d, an API wperlapping write on another thread was detected.", mName, PxU32(PxThread::getId()));
+				"Leaving %s on thread %d, an API overlapping write on another thread was detected.", mName, PxU32(PxThread::getId()));
 		}
 
 		mScene->stopRead();
@@ -70,8 +70,8 @@ NpWriteCheck::NpWriteCheck(NpScene* scene, const char* functionName, bool allowR
 			break;
 		case NpScene::StartWriteResult::eRACE_DETECTED:
 			PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL,
-				"Concurrent API write call or wperlapping API read and write call detected during %s from thread %d! "
-				"Note that write operations to the SDK must be sequential, i.e., no wperlap with "
+				"Concurrent API write call or overlapping API read and write call detected during %s from thread %d! "
+				"Note that write operations to the SDK must be sequential, i.e., no overlap with "
 				"other write or read calls, else the resulting behavior is undefined. "
 				"Also note that API writes during a callback function are not permitted.", mName, PxU32(PxThread::getId()));
 			break;
@@ -98,11 +98,11 @@ NpWriteCheck::~NpWriteCheck()
 		// By checking if the NpScene::mConcurrentErrorCount has been incremented
 		// we can detect if an erroneous read/write was performed during 
 		// this objects lifetime. In this case we also print this function's
-		// details so that the user can see which two API calls wperlapped
+		// details so that the user can see which two API calls overlapped
 		if(mScene->getReadWriteErrorCount() != mErrorCount && !(mScene->getScScene().getFlags() & PxSceneFlag::eREQUIRE_RW_LOCK))
 		{
 			PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, 
-			"Leaving %s on thread %d, an wperlapping API read or write by another thread was detected.", mName, PxU32(PxThread::getId()));
+			"Leaving %s on thread %d, an overlapping API read or write by another thread was detected.", mName, PxU32(PxThread::getId()));
 		}
 
 		mScene->stopWrite(mAllowReentry);

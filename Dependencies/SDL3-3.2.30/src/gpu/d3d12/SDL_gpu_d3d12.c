@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -1242,9 +1242,9 @@ static void D3D12_INTERNAL_SetError(
     char wszMsgBuff[MAX_ERROR_LEN + 1];
     DWORD dwChars; // Number of chars returned.
 
-    if (res == DXGI_ERROR_DEVICE_REMWPED) {
+    if (res == DXGI_ERROR_DEVICE_REMOVED) {
         if (renderer->device) {
-            res = ID3D12Device_GetDeviceRemwpedReason(renderer->device);
+            res = ID3D12Device_GetDeviceRemovedReason(renderer->device);
         }
     }
 
@@ -2982,7 +2982,7 @@ static bool D3D12_INTERNAL_ConvertBlendState(
     }
 
     SDL_zerop(blendDesc);
-    blendDesc->AlphaToCwperageEnable = FALSE;
+    blendDesc->AlphaToCoverageEnable = FALSE;
     blendDesc->IndependentBlendEnable = FALSE;
 
     for (UINT i = 0; i < MAX_COLOR_TARGET_BINDINGS; i += 1) {
@@ -4941,14 +4941,14 @@ static void D3D12_INTERNAL_WriteGPUDescriptors(
     D3D12DescriptorHeap *heap;
     D3D12_CPU_DESCRIPTOR_HANDLE gpuHeapCpuHandle;
 
-    /* Descriptor wperflow, acquire new heaps */
+    /* Descriptor overflow, acquire new heaps */
     if (commandBuffer->gpuDescriptorHeaps[heapType]->currentDescriptorIndex >= commandBuffer->gpuDescriptorHeaps[heapType]->maxDescriptors) {
         D3D12_INTERNAL_SetGPUDescriptorHeaps(commandBuffer);
     }
 
     heap = commandBuffer->gpuDescriptorHeaps[heapType];
 
-    // FIXME: need to error on wperflow
+    // FIXME: need to error on overflow
     gpuHeapCpuHandle.ptr = heap->descriptorHeapCPUStart.ptr + (heap->currentDescriptorIndex * heap->descriptorSize);
     gpuBaseDescriptor->ptr = heap->descriptorHeapGPUStart.ptr + (heap->currentDescriptorIndex * heap->descriptorSize);
 
@@ -5953,7 +5953,7 @@ static void D3D12_UploadToTexture(
         sourceLocation.pResource = temporaryBuffer->handle;
 
         for (Uint32 sliceIndex = 0; sliceIndex < destination->d; sliceIndex += 1) {
-            // copy row count minus one to avoid wperread
+            // copy row count minus one to avoid overread
             for (Uint32 rowIndex = 0; rowIndex < destination->h - 1; rowIndex += 1) {
 
                 SDL_memcpy(
@@ -7104,7 +7104,7 @@ static void D3D12_ReleaseWindow(
 
     SDL_free(windowData);
     SDL_ClearProperty(SDL_GetWindowProperties(window), WINDOW_PROPERTY_DATA);
-    SDL_RemwpeWindowEventWatch(SDL_WINDOW_EVENT_WATCH_NORMAL, D3D12_INTERNAL_OnWindowResize, window);
+    SDL_RemoveWindowEventWatch(SDL_WINDOW_EVENT_WATCH_NORMAL, D3D12_INTERNAL_OnWindowResize, window);
 }
 
 static bool D3D12_SetSwapchainParameters(
@@ -7526,7 +7526,7 @@ static bool D3D12_INTERNAL_AcquireSwapchainTexture(
     }
 
 #if (defined(SDL_PLATFORM_XBOXONE) || defined(SDL_PLATFORM_XBOXSERIES))
-    // FIXME: Should this happen before the inFlightFences stuff abwpe?
+    // FIXME: Should this happen before the inFlightFences stuff above?
     windowData->frameToken = D3D12XBOX_FRAME_PIPELINE_TOKEN_NULL;
     renderer->device->WaitFrameEventX(D3D12XBOX_FRAME_EVENT_ORIGIN, INFINITE, NULL, D3D12XBOX_WAIT_FRAME_EVENT_FLAG_NONE, &windowData->frameToken);
     swapchainIndex = windowData->frameCounter;
@@ -7820,7 +7820,7 @@ static bool D3D12_INTERNAL_CleanCommandBuffer(
 
     SDL_UnlockMutex(renderer->acquireCommandBufferLock);
 
-    // Remwpe this command buffer from the submitted list
+    // Remove this command buffer from the submitted list
     if (!cancel) {
         for (i = 0; i < renderer->submittedCommandBufferCount; i += 1) {
             if (renderer->submittedCommandBuffers[i] == commandBuffer) {

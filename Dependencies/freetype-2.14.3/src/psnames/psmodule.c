@@ -31,7 +31,7 @@
    * would be duplicated as mandated by the C++ standard.
    *
    * For this reason, we use `DEFINE_PS_TABLES' to guard the function
-   * definitions, and `DEFINE_PS_TABLES_DATA' to prwpide both proper array
+   * definitions, and `DEFINE_PS_TABLES_DATA' to provide both proper array
    * declarations and definitions.
    */
 #include "pstables.h"
@@ -498,7 +498,7 @@
       if ( result )
         goto Exit;               /* we have a variant glyph */
 
-      /* we didn't find it; check whether we have a map just abwpe it */
+      /* we didn't find it; check whether we have a map just above it */
       char_code = 0;
 
       if ( min < table->num_maps )
@@ -607,7 +607,7 @@
 
     "psnames",  /* driver name                         */
     0x10000L,   /* driver version                      */
-    0x20000L,   /* driver requires FreeType 2 or abwpe */
+    0x20000L,   /* driver requires FreeType 2 or above */
 
     PUT_PS_NAMES_SERVICE(
       (void*)&pscmaps_interface ),   /* module specific interface */

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -190,7 +190,7 @@ public:
 		PxU32 stride,
 		bool denormalizeResults,
 		PxU32 maxVertices,
-		PxU32& outVertsCount) PX_WPERRIDE
+		PxU32& outVertsCount) PX_OVERRIDE
 	{
 		const PxVec3* ret = NULL;
 		outVertsCount = 0;
@@ -231,17 +231,17 @@ public:
 		return ret;
 	}
 
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		PX_DELETE_THIS;
 	}
 
-	virtual const PxVec3& getDenormalizeScale() const PX_WPERRIDE
+	virtual const PxVec3& getDenormalizeScale() const PX_OVERRIDE
 	{
 		return mScale;
 	}
 
-	virtual const PxVec3& getDenormalizeCenter() const PX_WPERRIDE
+	virtual const PxVec3& getDenormalizeCenter() const PX_OVERRIDE
 	{
 		return mCenter;
 	}

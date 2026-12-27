@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -165,12 +165,12 @@ PxU32 Sc::DeformableSurfaceCore::addRigidAttachment(Sc::BodyCore* core, PxU32 pa
 	return handle;
 }
 
-void Sc::DeformableSurfaceCore::remwpeRigidAttachment(Sc::BodyCore* core, PxU32 handle)
+void Sc::DeformableSurfaceCore::removeRigidAttachment(Sc::BodyCore* core, PxU32 handle)
 {
 	Sc::DeformableSurfaceSim* sim = getSim();
 	if (sim)
 	{
-		sim->getScene().remwpeRigidAttachment(core, *sim, handle);
+		sim->getScene().removeRigidAttachment(core, *sim, handle);
 		setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	}
 }
@@ -184,11 +184,11 @@ void Sc::DeformableSurfaceCore::addTriRigidFilter(Sc::BodyCore* core, PxU32 triI
 
 }
 
-void Sc::DeformableSurfaceCore::remwpeTriRigidFilter(Sc::BodyCore* core, PxU32 triIdx)
+void Sc::DeformableSurfaceCore::removeTriRigidFilter(Sc::BodyCore* core, PxU32 triIdx)
 {
 	Sc::DeformableSurfaceSim* sim = getSim();
 	if (sim)
-		sim->getScene().remwpeTriRigidFilter(core, *sim, triIdx);
+		sim->getScene().removeTriRigidFilter(core, *sim, triIdx);
 }
 
 
@@ -202,12 +202,12 @@ PxU32 Sc::DeformableSurfaceCore::addTriRigidAttachment(Sc::BodyCore* core, PxU32
 	return handle;
 }
 
-void Sc::DeformableSurfaceCore::remwpeTriRigidAttachment(Sc::BodyCore* core, PxU32 handle)
+void Sc::DeformableSurfaceCore::removeTriRigidAttachment(Sc::BodyCore* core, PxU32 handle)
 {
 	Sc::DeformableSurfaceSim* sim = getSim();
 	if (sim)
 	{
-		sim->getScene().remwpeTriRigidAttachment(core, *sim, handle);
+		sim->getScene().removeTriRigidAttachment(core, *sim, handle);
 		setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	}
 }
@@ -219,11 +219,11 @@ void Sc::DeformableSurfaceCore::addClothFilter(Sc::DeformableSurfaceCore* otherC
 		sim->getScene().addClothFilter(*otherCore, otherTriIdx, *sim, triIdx);
 }
 
-void Sc::DeformableSurfaceCore::remwpeClothFilter(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx, PxU32 triIdx)
+void Sc::DeformableSurfaceCore::removeClothFilter(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx, PxU32 triIdx)
 {
 	Sc::DeformableSurfaceSim* sim = getSim();
 	if (sim)
-		sim->getScene().remwpeClothFilter(*otherCore, otherTriIdx, *sim, triIdx);
+		sim->getScene().removeClothFilter(*otherCore, otherTriIdx, *sim, triIdx);
 }
 
 PxU32 Sc::DeformableSurfaceCore::addClothAttachment(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx, const PxVec4& otherTriBarycentric, PxU32 triIdx, const PxVec4& triBarycentric)
@@ -236,13 +236,13 @@ PxU32 Sc::DeformableSurfaceCore::addClothAttachment(Sc::DeformableSurfaceCore* o
 	return handle;
 }
 
-void Sc::DeformableSurfaceCore::remwpeClothAttachment(Sc::DeformableSurfaceCore* otherCore, PxU32 handle)
+void Sc::DeformableSurfaceCore::removeClothAttachment(Sc::DeformableSurfaceCore* otherCore, PxU32 handle)
 {
 	Sc::DeformableSurfaceSim* sim = getSim();
 	setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	otherCore->setWakeCounterInternal(ScInternalWakeCounterResetValue);
 	if (sim)
-		sim->getScene().remwpeTriClothAttachment(*otherCore, *sim, handle);
+		sim->getScene().removeTriClothAttachment(*otherCore, *sim, handle);
 }
 
 void Sc::DeformableSurfaceCore::addMaterial(const PxU16 handle)

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -29,21 +29,21 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		virtual std::string GetName() wperride;
+		virtual std::string GetName() override;
 
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 	protected:
-		virtual void ApplyGeometry(const Utils::MeshGeometry& p_geometry) wperride;
-		virtual bool HasCookedGeometry() const wperride;
+		virtual void ApplyGeometry(const Utils::MeshGeometry& p_geometry) override;
+		virtual bool HasCookedGeometry() const override;
 
 		/**
 		* Uses the cooked hull instead of the source mesh to draw the wireframe
 		*/
-		virtual void BuildWireframe(const Utils::MeshGeometry& p_geometry) wperride;
+		virtual void BuildWireframe(const Utils::MeshGeometry& p_geometry) override;
 	};
 
 	template<>

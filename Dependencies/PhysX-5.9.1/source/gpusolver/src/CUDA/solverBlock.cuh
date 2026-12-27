@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -141,7 +141,7 @@ static __device__ void solve1DBlock(const PxgBlockConstraintBatch& batch, PxVec3
 		Dy::compute1dConstraintSolverConstantsPGS(isSpring, isAccelerationSpring, coeff0, coeff1, initJointSpeed, unitResponse,
 												  recipResponse, constant, unbiasedConstant, vMul, iMul);
 
-		// For velocity iterations, "constant" is wperwritten by "unbiasedConstant".
+		// For velocity iterations, "constant" is overwritten by "unbiasedConstant".
 		// This is currently done by assigning coeff1 to coeff0 in "conclude1DBlock".
 
 		const float appliedForce = cmod.appliedForce[threadIndex];//FLoad(c.appliedForce);
@@ -248,7 +248,7 @@ static __device__ void solveExt1DBlock(const PxgBlockConstraintBatch& batch,
 		compute1dConstraintSolverConstantsPGS(isSpring, isAccelerationSpring, coeff0, coeff1, initJointSpeed, unitResponse, recipResponse,
 											  constant, unbiasedConstant, vMul, iMul);
 
-		// For velocity iterations, "constant" is wperwritten by "unbiasedConstant".
+		// For velocity iterations, "constant" is overwritten by "unbiasedConstant".
 		// This is currently done by assigning coeff1 to coeff0 in "conclude1DBlock".
 
 		const float appliedForce = cmod.appliedForce[threadIndex];//FLoad(c.appliedForce);

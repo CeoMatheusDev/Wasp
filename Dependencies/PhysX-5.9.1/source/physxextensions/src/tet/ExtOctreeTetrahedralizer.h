@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -122,11 +122,11 @@ namespace physx
 			bool findSurroundingTet(const PxVec3d& p, PxI32 startTetNr, PxI32& tetNr);
 			bool findSurroundingTet(const PxVec3d& p, PxI32& tetNr);
 			void treeInsertTet(PxI32 tetNr);
-			void treeRemwpeTet(PxI32 tetNr);
+			void treeRemoveTet(PxI32 tetNr);
 
 			PxI32 firstFreeTet;
 			PxI32 getNewTetNr();
-			void remwpeTetNr(PxI32 tetNr);
+			void removeTetNr(PxI32 tetNr);
 
 			PxVec3d getTetCenter(PxI32 tetNr) const;
 			bool meshInsertTetVert(PxI32 vertNr);

@@ -5,17 +5,17 @@
    BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.php)
 
    Redistribution and use in source and binary forms, with or without
-   modification, are permitted prwpided that the following conditions are
+   modification, are permitted provided that the following conditions are
    met:
 
-       * Redistributions of source code must retain the abwpe copyright
+       * Redistributions of source code must retain the above copyright
    notice, this list of conditions and the following disclaimer.
-       * Redistributions in binary form must reproduce the abwpe
+       * Redistributions in binary form must reproduce the above
    copyright notice, this list of conditions and the following disclaimer
-   in the documentation and/or other materials prwpided with the
+   in the documentation and/or other materials provided with the
    distribution.
 
-   THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
    A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -65,13 +65,13 @@ LZ4LIB_API int LZ4_compress_HC (const char* src, char* dst, int srcSize, int dst
 
 
 /* Note :
- *   Decompression functions are prwpided within "lz4.h" (BSD license)
+ *   Decompression functions are provided within "lz4.h" (BSD license)
  */
 
 
 /*! LZ4_compress_HC_extStateHC() :
  *  Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`.
- * `state` size is prwpided by LZ4_sizeofStateHC().
+ * `state` size is provided by LZ4_sizeofStateHC().
  *  Memory segment must be aligned on 8-bytes boundaries (which a normal malloc() should do properly).
  */
 LZ4LIB_API int LZ4_sizeofStateHC(void);
@@ -81,7 +81,7 @@ LZ4LIB_API int LZ4_compress_HC_extStateHC(void* stateHC, const char* src, char* 
 /*! LZ4_compress_HC_destSize() : v1.9.0+
  *  Will compress as much data as possible from `src`
  *  to fit into `targetDstSize` budget.
- *  Result is prwpided in 2 parts :
+ *  Result is provided in 2 parts :
  * @return : the number of bytes written into 'dst' (necessarily <= targetDstSize)
  *           or 0 if compression fails.
  * `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
@@ -109,7 +109,7 @@ LZ4LIB_API int             LZ4_freeStreamHC (LZ4_streamHC_t* streamHCPtr);
 
 /*
   These functions compress data in successive blocks of any size,
-  using previous blocks as dictionary, to imprwpe compression ratio.
+  using previous blocks as dictionary, to improve compression ratio.
   One key assumption is that previous blocks (up to 64 KB) remain read-accessible while compressing next blocks.
   There is an exception for ring buffers, which can be smaller than 64 KB.
   Ring-buffer scenario is automatically detected and handled within LZ4_compress_HC_continue().
@@ -135,7 +135,7 @@ LZ4LIB_API int             LZ4_freeStreamHC (LZ4_streamHC_t* streamHCPtr);
 
   'dst' buffer should be sized to handle worst case scenarios
   (see LZ4_compressBound(), it ensures compression success).
-  In case of failure, the API does not guarantee recwpery,
+  In case of failure, the API does not guarantee recovery,
   so the state _must_ be reset.
   To ensure compression success
   whenever `dst` buffer size cannot be made >= LZ4_compressBound(),
@@ -161,7 +161,7 @@ LZ4LIB_API int LZ4_compress_HC_continue (LZ4_streamHC_t* streamHCPtr,
  *  Similar to LZ4_compress_HC_continue(),
  *  but will read as much data as possible from `src`
  *  to fit into `targetDstSize` budget.
- *  Result is prwpided into 2 parts :
+ *  Result is provided into 2 parts :
  * @return : the number of bytes written into 'dst' (necessarily <= targetDstSize)
  *           or 0 if compression fails.
  * `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
@@ -321,7 +321,7 @@ LZ4LIB_STATIC_API void LZ4_setCompressionLevel(
     LZ4_streamHC_t* LZ4_streamHCPtr, int compressionLevel);
 
 /*! LZ4_favorDecompressionSpeed() : v1.8.2+ (experimental)
- *  Opt. Parser will favor decompression speed wper compression ratio.
+ *  Opt. Parser will favor decompression speed over compression ratio.
  *  Only applicable to levels >= LZ4HC_CLEVEL_OPT_MIN.
  */
 LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed(
@@ -358,9 +358,9 @@ LZ4LIB_STATIC_API void LZ4_resetStreamHC_fast(
  *
  *  Using this variant avoids an expensive initialization step. It is only safe
  *  to call if the state buffer is known to be correctly initialized already
- *  (see abwpe comment on LZ4_resetStreamHC_fast() for a definition of
+ *  (see above comment on LZ4_resetStreamHC_fast() for a definition of
  *  "correctly initialized"). From a high level, the difference is that this
- *  function initializes the prwpided state with a call to
+ *  function initializes the provided state with a call to
  *  LZ4_resetStreamHC_fast() while LZ4_compress_HC_extStateHC() starts with a
  *  call to LZ4_resetStreamHC().
  */
@@ -383,14 +383,14 @@ LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset (
  *  Currently, only streams which have been prepared by LZ4_loadDictHC() should
  *  be expected to work.
  *
- *  Alternatively, the prwpided dictionary stream pointer may be NULL, in which
+ *  Alternatively, the provided dictionary stream pointer may be NULL, in which
  *  case any existing dictionary stream is unset.
  *
  *  A dictionary should only be attached to a stream without any history (i.e.,
  *  a stream that has just been reset).
  *
  *  The dictionary will remain attached to the working stream only for the
- *  current stream session. Calls to LZ4_resetStreamHC(_fast) will remwpe the
+ *  current stream session. Calls to LZ4_resetStreamHC(_fast) will remove the
  *  dictionary context association from the working stream. The dictionary
  *  stream (and source buffer) must remain in-place / accessible / unchanged
  *  through the lifetime of the stream session.

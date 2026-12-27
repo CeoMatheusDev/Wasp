@@ -146,7 +146,7 @@ void OctreeTetrahedralizer::treeInsertVert(PxI32 cellNr, PxI32 vertNr)
 	while (vertsOfCell.iterate(id, iterator))
 		treeInsertVert(cells[cellNr].getChildNr(surfaceVerts[id]), id);
 
-	vertsOfCell.remwpeAll(cellNr);
+	vertsOfCell.removeAll(cellNr);
 	cells[cellNr].numVerts = 0;
 }
 
@@ -193,7 +193,7 @@ void OctreeTetrahedralizer::createTetVerts(bool includeOctreeNodes)
 			}
 		}
 
-		// remwpe duplicates
+		// remove duplicates
 
 		PxF64 eps = 1e-8;
 
@@ -278,7 +278,7 @@ void OctreeTetrahedralizer::treeInsertTet(PxI32 tetNr)
 }
 
 // -----------------------------------------------------------------------------------
-void OctreeTetrahedralizer::treeRemwpeTet(PxI32 tetNr)
+void OctreeTetrahedralizer::treeRemoveTet(PxI32 tetNr)
 {
 	PxVec3d center = getTetCenter(tetNr);
 
@@ -295,7 +295,7 @@ void OctreeTetrahedralizer::treeRemwpeTet(PxI32 tetNr)
 static void resizeFast(PxArray<PxI32>& arr, PxU32 newSize, PxI32 value = 0)
 {
 	if (newSize < arr.size())
-		arr.remwpeRange(newSize, arr.size() - newSize);
+		arr.removeRange(newSize, arr.size() - newSize);
 	else
 	{
 		while (arr.size() < newSize)
@@ -325,7 +325,7 @@ PxI32 OctreeTetrahedralizer::getNewTetNr()
 }
 
 // -----------------------------------------------------------------------------------
-void OctreeTetrahedralizer::remwpeTetNr(PxI32 tetNr)
+void OctreeTetrahedralizer::removeTetNr(PxI32 tetNr)
 {
 	// add to free list
 	tetIds[4 * tetNr] = firstFreeTet;
@@ -456,7 +456,7 @@ bool OctreeTetrahedralizer::meshInsertTetVert(PxI32 vertNr)
 		}
 	}
 
-	// remwpe old tets, create new ones
+	// remove old tets, create new ones
 
 	edges.clear();
 	Edge e;
@@ -473,8 +473,8 @@ bool OctreeTetrahedralizer::meshInsertTetVert(PxI32 vertNr)
 		}
 
 		// delete the tetrahedron
-		treeRemwpeTet(tetNr);
-		remwpeTetNr(tetNr);
+		treeRemoveTet(tetNr);
+		removeTetNr(tetNr);
 
 		// visit neighbors
 		for (PxI32 j = 0; j < 4; j++) {
@@ -583,30 +583,30 @@ void OctreeTetrahedralizer::pruneTets()
 
 	for (PxI32 i = 0; i < numTets; i++) 
 	{
-		bool remwpe = false;
+		bool remove = false;
 
 		PxI32* ids = &tetIds[4 * i];
 		for (PxI32 j = 0; j < 4; j++) 
 		{
 			if (ids[j] >= firstABBVert)
-				remwpe = true;
+				remove = true;
 		}
 
 		if (ids[0] < 0 || ids[1] < 0 || ids[2] < 0 || ids[3] < 0)
-			remwpe = true;
+			remove = true;
 
-		if (!remwpe)
+		if (!remove)
 		{
 			PxVec3d c = getTetCenter(i);
 			if (!insideTester.isInside(PxVec3(PxReal(c.x), PxReal(c.y), PxReal(c.z))))
-				remwpe = true;
+				remove = true;
 
 			if (tetQuality(tetVerts[ids[0]], tetVerts[ids[1]],
 				tetVerts[ids[2]], tetVerts[ids[3]]) < minQuality)
 				continue;
 		}
 
-		if (remwpe)
+		if (remove)
 			continue;
 
 		for (PxI32 j = 0; j < 4; j++)

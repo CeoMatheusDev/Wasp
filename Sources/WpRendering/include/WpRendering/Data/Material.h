@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -87,32 +87,32 @@ namespace WpRendering::Data
 		void SetShader(WpRendering::Resources::Shader* p_shader);
 
 		/**
-		* Returns the variant (shader program) given a pass and the current feature set (or an wperride)
+		* Returns the variant (shader program) given a pass and the current feature set (or an override)
 		* @param p_pass
-		* @param p_wperride
+		* @param p_override
 		*/
 		WpTools::Utils::OptRef<Graphics::ShaderProgram> GetVariant(
 			std::optional<const std::string_view> p_pass = std::nullopt,
-			WpTools::Utils::OptRef<const Data::FeatureSet> p_wperride = std::nullopt
+			WpTools::Utils::OptRef<const Data::FeatureSet> p_override = std::nullopt
 		) const;
 
 		/**
-		* Add missing properties to the material based on the shader, and remwpe properties that are not used in the shader.
+		* Add missing properties to the material based on the shader, and remove properties that are not used in the shader.
 		*/
 		void UpdateProperties();
 
 		/**
-		* Bind the appropriate shader program based on a given pass and potential feature set wperride
+		* Bind the appropriate shader program based on a given pass and potential feature set override
 		* @return Material signature, used to skip redundant binding/upload operations
 		* @param p_pass
-		* @param p_featureSetWperride
+		* @param p_featureSetOverride
 		* @param p_emptyTexture2D (The texture to use if a texture uniform is null)
 		* @param p_emptyTextureCube (The texture to use if a texture uniform is null)
 		* @param p_previousMaterialSignature (Can be used to skip binding)
 		*/
 		MaterialSignatureSet Bind(
 			std::optional<const std::string_view> p_pass = std::nullopt,
-			WpTools::Utils::OptRef<const Data::FeatureSet> p_featureSetWperride = std::nullopt,
+			WpTools::Utils::OptRef<const Data::FeatureSet> p_featureSetOverride = std::nullopt,
 			Graphics::Texture* p_emptyTexture2D = nullptr,
 			Graphics::Texture* p_emptyTextureCube = nullptr,
 			std::optional<MaterialSignatureSet> p_previousMaterialSignature = std::nullopt
@@ -365,10 +365,10 @@ namespace WpRendering::Data
 		void AddFeature(const std::string& p_feature);
 
 		/**
-		* Remwpes a feature from the material
+		* Removes a feature from the material
 		* @param p_feature
 		*/
-		void RemwpeFeature(const std::string& p_feature);
+		void RemoveFeature(const std::string& p_feature);
 
 		/**
 		* Returns true if the material has a feature

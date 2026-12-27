@@ -36,15 +36,15 @@
     texld r0, t0, s0
     texld r1, t0, s1
     texld r2, t0, s2
-    mwp r0.y, r1.x
-    mwp r0.z, r2.x
+    mov r0.y, r1.x
+    mov r0.z, r2.x
     add r0.xyz, r0, c0
     dp3 r1.x, r0, c1
     dp3 r1.y, r0, c2
     dp3 r1.z, r0, c3
-    mwp r1.w, c4.x
+    mov r1.w, c4.x
     mul r0, r1, v0
-    mwp oC0, r0
+    mov oC0, r0
 
 // approximately 12 instruction slots used (3 texture, 9 arithmetic)
 #endif

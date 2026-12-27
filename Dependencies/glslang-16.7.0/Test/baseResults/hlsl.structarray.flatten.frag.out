@@ -6,7 +6,7 @@ gl_FragCoord origin is upper left
 0:23    Function Parameters: 
 0:23      'ps_output' ( out structure{ temp 4-component vector of float color})
 0:?     Sequence
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        color: direct index for structure ( temp 4-component vector of float)
 0:24          'ps_output' ( out structure{ temp 4-component vector of float color})
 0:24          Constant:
@@ -43,7 +43,7 @@ gl_FragCoord origin is upper left
 0:23      Function Call: @main(struct-PS_OUTPUT-vf41; ( temp void)
 0:?         'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:23      Sequence
-0:23        mwpe second child to first child ( temp 4-component vector of float)
+0:23        move second child to first child ( temp 4-component vector of float)
 0:?           'ps_output.color' (layout( location=0) out 4-component vector of float)
 0:23          color: direct index for structure ( temp 4-component vector of float)
 0:?             'ps_output' ( temp structure{ temp 4-component vector of float color})
@@ -86,7 +86,7 @@ gl_FragCoord origin is upper left
 0:23    Function Parameters: 
 0:23      'ps_output' ( out structure{ temp 4-component vector of float color})
 0:?     Sequence
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        color: direct index for structure ( temp 4-component vector of float)
 0:24          'ps_output' ( out structure{ temp 4-component vector of float color})
 0:24          Constant:
@@ -123,7 +123,7 @@ gl_FragCoord origin is upper left
 0:23      Function Call: @main(struct-PS_OUTPUT-vf41; ( temp void)
 0:?         'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:23      Sequence
-0:23        mwpe second child to first child ( temp 4-component vector of float)
+0:23        move second child to first child ( temp 4-component vector of float)
 0:?           'ps_output.color' (layout( location=0) out 4-component vector of float)
 0:23          color: direct index for structure ( temp 4-component vector of float)
 0:?             'ps_output' ( temp structure{ temp 4-component vector of float color})

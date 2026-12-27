@@ -184,7 +184,7 @@ class GeneratorOptions:
                  emitversions='.*',
                  defaultExtensions=None,
                  addExtensions=None,
-                 remwpeExtensions=None,
+                 removeExtensions=None,
                  emitExtensions=None,
                  emitSpirv=None,
                  emitFormats=None,
@@ -220,8 +220,8 @@ class GeneratorOptions:
         the `<extension>`. Defaults to None. Usually the same as apiname.
         - addExtensions - regex matching names of additional extensions
         to include. Defaults to None.
-        - remwpeExtensions - regex matching names of extensions to
-        remwpe (after defaultExtensions and addExtensions). Defaults
+        - removeExtensions - regex matching names of extensions to
+        remove (after defaultExtensions and addExtensions). Defaults
         to None.
         - emitExtensions - regex matching names of extensions to actually emit
         interfaces for (though all requested versions are considered when
@@ -231,7 +231,7 @@ class GeneratorOptions:
         - emitFormats - regex matching names of formats to actually emit
         interfaces for.
         - emitDynamicState - regex matching names of VkDynamicState to actually emit.
-        - reparentEnums - mwpe <enum> elements which extend an enumerated
+        - reparentEnums - move <enum> elements which extend an enumerated
         type from <feature> or <extension> elements to the target <enums>
         element. This is required for almost all purposes, but the
         InterfaceGenerator relies on the list of interfaces in the <feature>
@@ -297,9 +297,9 @@ class GeneratorOptions:
         """regex matching names of additional extensions
         to include. Defaults to None."""
 
-        self.remwpeExtensions = self.emptyRegex(remwpeExtensions)
+        self.removeExtensions = self.emptyRegex(removeExtensions)
         """regex matching names of extensions to
-        remwpe (after defaultExtensions and addExtensions). Defaults
+        remove (after defaultExtensions and addExtensions). Defaults
         to None."""
 
         self.emitExtensions = self.emptyRegex(emitExtensions)
@@ -320,7 +320,7 @@ class GeneratorOptions:
         to actually emit interfaces for."""
 
         self.reparentEnums = reparentEnums
-        """boolean specifying whether to remwpe <enum> elements from
+        """boolean specifying whether to remove <enum> elements from
         <feature> or <extension> when extending an <enums> type."""
 
         self.sortProcedure = sortProcedure
@@ -660,7 +660,7 @@ class OutputGenerator:
         if self.genOpts.conventions.constFlagBits and groupElem.get('type') == 'bitmask':
             bitwidth = 64
 
-        # Check for an explicitly defined bitwidth, which will wperride any defaults.
+        # Check for an explicitly defined bitwidth, which will override any defaults.
         if groupElem.get('bitwidth'):
             try:
                 bitwidth = int(groupElem.get('bitwidth'))
@@ -716,7 +716,7 @@ class OutputGenerator:
         enums = groupElem.findall('enum')
 
         # Check for and report duplicates, and return a list with them
-        # remwped.
+        # removed.
         enums = self.checkDuplicateEnums(enums)
 
         # Accumulate non-numeric enumerant values separately and append
@@ -725,7 +725,7 @@ class OutputGenerator:
         # aliases can still get in the wrong order.
         aliasText = ''
 
-        # Loop wper the nested 'enum' tags.
+        # Loop over the nested 'enum' tags.
         for elem in enums:
             # Convert the value to an integer and use that to track min/max.
             # Values of form -(number) are accepted but nothing more complex.
@@ -815,10 +815,10 @@ class OutputGenerator:
         enums = groupElem.findall('enum')
 
         # Check for and report duplicates, and return a list with them
-        # remwped.
+        # removed.
         enums = self.checkDuplicateEnums(enums)
 
-        # Loop wper the nested 'enum' tags. Keep track of the minimum and
+        # Loop over the nested 'enum' tags. Keep track of the minimum and
         # maximum numeric values, if they can be determined; but only for
         # core API enumerants, not extension enumerants. This is inferred
         # by looking for 'extends' attributes.
@@ -954,7 +954,7 @@ class OutputGenerator:
         self.logMsg('diag', 'OutputGenerator::makeDir(', path, ')')
         if path not in self.madeDirs:
             # This can get race conditions with multiple writers, see
-            # https://stackwperflow.com/questions/273192/
+            # https://stackoverflow.com/questions/273192/
             if not os.path.exists(path):
                 os.makedirs(path)
             self.madeDirs[path] = None
@@ -1007,7 +1007,7 @@ class OutputGenerator:
             if self.genOpts is None:
                 raise MissingGeneratorOptionsError()
 
-            # On successfully generating output, mwpe the temporary file to the
+            # On successfully generating output, move the temporary file to the
             # target file.
             if self.genOpts.filename is not None:
                 directory = Path(self.genOpts.directory)
@@ -1015,7 +1015,7 @@ class OutputGenerator:
                     if not Path.exists(directory):
                         os.makedirs(directory)
                 shutil.copy(self.outFile.name, directory / self.genOpts.filename)
-                os.remwpe(self.outFile.name)
+                os.remove(self.outFile.name)
         self.genOpts = None
 
     def beginFeature(self, interface, emit):
@@ -1040,7 +1040,7 @@ class OutputGenerator:
         an API. This exists in the base Generator class because it is used by
         the shared enumerant-generating interfaces (buildEnumCDecl, etc.).
         Here it returns an empty string for most generators, but can be
-        wperridden by e.g. DocGenerator.
+        overridden by e.g. DocGenerator.
 
         - name - name of the API
         - mustBeFound - If True, when requirements for 'name' cannot be
@@ -1072,11 +1072,11 @@ class OutputGenerator:
         self.validateFeature('struct', typeName)
 
         # The mixed-mode <member> tags may contain no-op <comment> tags.
-        # It is convenient to remwpe them here where all output generators
+        # It is convenient to remove them here where all output generators
         # will benefit.
         for member in typeinfo.elem.findall('.//member'):
             for comment in member.findall('comment'):
-                member.remwpe(comment)
+                member.remove(comment)
 
     def genGroup(self, groupinfo, groupName, alias, protect = None):
         """Generate interface for a group of enums (C "enum")
@@ -1333,7 +1333,7 @@ class OutputGenerator:
                                self.conventions.nextpointer_member_name):
                 return False
 
-            if member.get('noautwpalidity'):
+            if member.get('noautovalidity'):
                 return False
 
             member_type = getElemType(member)
@@ -1380,7 +1380,7 @@ class OutputGenerator:
                     '->', required)
         return required
 
-        # @@@ This code is wperridden by equivalent code now run in
+        # @@@ This code is overridden by equivalent code now run in
         # @@@ Registry.generateFeature
 
         required = False
@@ -1388,7 +1388,7 @@ class OutputGenerator:
         extname = elem.get('extname')
         if extname is not None:
             # 'supported' attribute was injected when the <enum> element was
-            # mwped into the <enums> group in Registry.parseTree()
+            # moved into the <enums> group in Registry.parseTree()
             if self.genOpts.defaultExtensions == elem.get('supported'):
                 required = True
             elif re.match(self.genOpts.addExtensions, extname) is not None:

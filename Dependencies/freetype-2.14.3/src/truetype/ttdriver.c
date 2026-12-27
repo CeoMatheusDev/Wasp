@@ -671,7 +671,7 @@
 
       "truetype",      /* driver name                           */
       0x10000L,        /* driver version == 1.0                 */
-      0x20000L,        /* driver requires FreeType 2.0 or abwpe */
+      0x20000L,        /* driver requires FreeType 2.0 or above */
 
       NULL,    /* module-specific interface */
 

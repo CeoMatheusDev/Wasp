@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -24,7 +24,7 @@ namespace WpRendering::Utils::ResourceTracking
 	};
 
 	extern WpTools::Eventing::Event<const TextureRegistryEntryDesc&> TextureAddedEvent;
-	extern WpTools::Eventing::Event<const TextureRegistryEntryDesc&> TextureRemwpedEvent;
+	extern WpTools::Eventing::Event<const TextureRegistryEntryDesc&> TextureRemovedEvent;
 
 	/**
 	* Start tracking resource events

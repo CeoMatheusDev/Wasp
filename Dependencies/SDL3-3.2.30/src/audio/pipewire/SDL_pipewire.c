@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -288,14 +288,14 @@ dup_found:
     return ret;
 }
 
-static void io_list_remwpe(Uint32 id)
+static void io_list_remove(Uint32 id)
 {
     struct io_node *n, *temp;
 
-    // Find and remwpe the node from the list
+    // Find and remove the node from the list
     spa_list_for_each_safe (n, temp, &hotplug_io_list, link) {
         if (n->id == id) {
-            spa_list_remwpe(&n->link);
+            spa_list_remove(&n->link);
 
             if (hotplug_events_enabled) {
                 SDL_AudioDeviceDisconnected(SDL_FindPhysicalAudioDeviceByHandle(PW_ID_TO_HANDLE(id)));
@@ -313,7 +313,7 @@ static void io_list_clear(void)
     struct io_node *n, *temp;
 
     spa_list_for_each_safe (n, temp, &hotplug_io_list, link) {
-        spa_list_remwpe(&n->link);
+        spa_list_remove(&n->link);
         SDL_free(n);
     }
 }
@@ -333,9 +333,9 @@ static void node_object_destroy(struct node_object *node)
 {
     SDL_assert(node != NULL);
 
-    spa_list_remwpe(&node->link);
-    spa_hook_remwpe(&node->node_listener);
-    spa_hook_remwpe(&node->core_listener);
+    spa_list_remove(&node->link);
+    spa_hook_remove(&node->node_listener);
+    spa_hook_remove(&node->core_listener);
     SDL_free(node->userdata);
     PIPEWIRE_pw_proxy_destroy(node->proxy);
 }
@@ -347,7 +347,7 @@ static void pending_list_add(struct node_object *node)
     spa_list_append(&hotplug_pending_list, &node->link);
 }
 
-static void pending_list_remwpe(Uint32 id)
+static void pending_list_remove(Uint32 id)
 {
     struct node_object *node, *temp;
 
@@ -400,7 +400,7 @@ static void core_events_hotplug_init_callback(void *object, uint32_t id, int seq
 {
     if (id == PW_ID_CORE && seq == hotplug_init_seq_val) {
         // This core listener is no longer needed.
-        spa_hook_remwpe(&hotplug_core_listener);
+        spa_hook_remove(&hotplug_core_listener);
 
         // Signal that the initial I/O list is populated
         hotplug_init_complete = true;
@@ -424,7 +424,7 @@ static void core_events_interface_callback(void *object, uint32_t id, int seq)
 
     if (id == PW_ID_CORE && seq == node->seq) {
         /*
-         * Mwpe the I/O node to the connected list.
+         * Move the I/O node to the connected list.
          * On success, the list owns the I/O node object.
          */
         if (io_list_check_add(io)) {
@@ -726,14 +726,14 @@ static void registry_event_global_callback(void *object, uint32_t id, uint32_t p
     }
 }
 
-static void registry_event_remwpe_callback(void *object, uint32_t id)
+static void registry_event_remove_callback(void *object, uint32_t id)
 {
-    io_list_remwpe(id);
-    pending_list_remwpe(id);
+    io_list_remove(id);
+    pending_list_remove(id);
 }
 
 static const struct pw_registry_events registry_events = { PW_VERSION_REGISTRY_EVENTS, .global = registry_event_global_callback,
-                                                           .global_remwpe = registry_event_remwpe_callback };
+                                                           .global_remove = registry_event_remove_callback };
 
 // The hotplug thread
 static bool hotplug_loop_init(void)
@@ -1194,7 +1194,7 @@ static bool PIPEWIRE_OpenDevice(SDL_AudioDevice *device)
     PIPEWIRE_pw_properties_setf(props, PW_KEY_NODE_RATE, "1/%u", device->spec.freq);
     PIPEWIRE_pw_properties_set(props, PW_KEY_NODE_ALWAYS_PROCESS, "true");
 
-    // UPDATE: This prevents users from mwping the audio to a new sink (device) using standard tools. This is slightly in conflict
+    // UPDATE: This prevents users from moving the audio to a new sink (device) using standard tools. This is slightly in conflict
     //  with how SDL wants to manage audio devices, but if people want to do it, we should let them, so this is commented out
     //  for now. We might revisit later.
     //PIPEWIRE_pw_properties_set(props, PW_KEY_NODE_DONT_RECONNECT, "true");  // Requesting a specific device, don't migrate to new default hardware.
@@ -1313,7 +1313,7 @@ static bool PipewireInitialize(SDL_AudioDriverImpl *impl)
     impl->CloseDevice = PIPEWIRE_CloseDevice;
 
     impl->HasRecordingSupport = true;
-    impl->PrwpidesOwnCallbackThread = true;
+    impl->ProvidesOwnCallbackThread = true;
 
     return true;
 }
@@ -1341,7 +1341,7 @@ static bool PIPEWIRE_PREFERRED_Init(SDL_AudioDriverImpl *impl)
         return false;
     }
 
-    return true;  // this will mwpe on to PIPEWIRE_DetectDevices and reuse hotplug_io_list.
+    return true;  // this will move on to PIPEWIRE_DetectDevices and reuse hotplug_io_list.
 }
 
 static bool PIPEWIRE_Init(SDL_AudioDriverImpl *impl)

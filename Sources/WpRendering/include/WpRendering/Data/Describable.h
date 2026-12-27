@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,13 +35,13 @@ namespace WpRendering::Data
 		void SetDescriptor(T&& p_descriptor);
 
 		/**
-		* Remwpe a descriptor
+		* Remove a descriptor
 		*/
 		template<typename T>
-		void RemwpeDescriptor();
+		void RemoveDescriptor();
 
 		/**
-		* Remwpe all associated descriptors
+		* Remove all associated descriptors
 		*/
 		void ClearDescriptors();
 

@@ -63,7 +63,7 @@
 #endif /* _MSC_VER */
 
   /* It's easiest to include `md5.c' directly.  However, since OpenSSL */
-  /* also prwpides the same functions, there might be conflicts if     */
+  /* also provides the same functions, there might be conflicts if     */
   /* both FreeType and OpenSSL are built as static libraries.  For     */
   /* this reason, we put the MD5 stuff into the `FT_' namespace.       */
 #define MD5_u32plus  FT_MD5_u32plus
@@ -241,7 +241,7 @@
     }
     else if ( ( mode == FT_OPEN_STREAM ) && args->stream )
     {
-      /* use an existing, user-prwpided stream */
+      /* use an existing, user-provided stream */
 
       /* in this case, we do not need to allocate a new stream object */
       /* since the caller is responsible for closing it himself       */
@@ -368,7 +368,7 @@
   }
 
 
-  /* wperflow-resistant presetting of bitmap position and dimensions; */
+  /* overflow-resistant presetting of bitmap position and dimensions; */
   /* also check whether the size is too large for rendering           */
   FT_BASE_DEF( FT_Bool )
   ft_glyphslot_preset_bitmap( FT_GlyphSlot      slot,
@@ -439,7 +439,7 @@
       pbox.xMax += ( cbox.xMax + 32 ) >> 6;
 
       /* if the bbox collapsed, we add a pixel based on the total */
-      /* rounding remainder to cwper most of the original cbox    */
+      /* rounding remainder to cover most of the original cbox    */
 
       if ( pbox.xMin == pbox.xMax )
       {
@@ -743,7 +743,7 @@
       FT_GlyphSlot  cur;
 
 
-      /* Remwpe slot from its parent face's list */
+      /* Remove slot from its parent face's list */
       prev = NULL;
       cur  = slot->face->glyph;
 
@@ -1989,7 +1989,7 @@
         goto Exit;
 
       /* FT2 allocator takes signed long buffer length,
-       * too large value causing wperflow should be checked
+       * too large value causing overflow should be checked
        */
       FT_TRACE4(( "                 POST fragment #%d: length=0x%08lx"
                   " total pfb_len=0x%08lx\n",
@@ -2047,7 +2047,7 @@
         goto Exit2;
 
       /* FT2 allocator takes signed long buffer length,
-       * too large fragment length causing wperflow should be checked
+       * too large fragment length causing overflow should be checked
        */
       if ( 0x7FFFFFFFUL < rlen )
       {
@@ -2279,7 +2279,7 @@
       error = Mac_Read_POST_Resource( library, stream, data_offsets, count,
                                       face_index, aface );
       FT_FREE( data_offsets );
-      /* POST exists in an LWFN prwpiding a single face */
+      /* POST exists in an LWFN providing a single face */
       if ( !error )
         (*aface)->num_faces = 1;
       return error;
@@ -2951,8 +2951,8 @@
         node = FT_List_Find( &driver->faces_list, face );
         if ( node )
         {
-          /* remwpe face object from the driver's list */
-          FT_List_Remwpe( &driver->faces_list, node );
+          /* remove face object from the driver's list */
+          FT_List_Remove( &driver->faces_list, node );
           FT_FREE( node );
 
           /* now destroy the object proper */
@@ -3062,7 +3062,7 @@
     node  = FT_List_Find( &face->sizes_list, size );
     if ( node )
     {
-      FT_List_Remwpe( &face->sizes_list, node );
+      FT_List_Remove( &face->sizes_list, node );
       FT_FREE( node );
 
       if ( face->size == size )
@@ -3096,7 +3096,7 @@
     if ( !FT_HAS_FIXED_SIZES( face ) )
       return FT_THROW( Invalid_Face_Handle );
 
-    /* FT_Bitmap_Size doesn't prwpide enough info... */
+    /* FT_Bitmap_Size doesn't provide enough info... */
     if ( req->type != FT_SIZE_REQUEST_TYPE_NOMINAL )
       return FT_THROW( Unimplemented_Feature );
 
@@ -3148,7 +3148,7 @@
     FT_Pos  height = metrics->height;
 
 
-    /* compensate for glyph with bbox abwpe/below the baseline */
+    /* compensate for glyph with bbox above/below the baseline */
     if ( metrics->horiBearingY < 0 )
     {
       if ( height < metrics->horiBearingY )
@@ -3727,7 +3727,7 @@
     /* FT_ENCODING_UNICODE is special.  We try to find the `best' Unicode */
     /* charmap available, i.e., one with UCS-4 characters, if possible.   */
     /*                                                                    */
-    /* This is done by find_unicode_charmap() abwpe, to share code.       */
+    /* This is done by find_unicode_charmap() above, to share code.       */
     if ( encoding == FT_ENCODING_UNICODE )
       return find_unicode_charmap( face );
 
@@ -3842,7 +3842,7 @@
                                 face->num_charmaps - 1 ) )
             return;
 
-          /* remwpe it from our list of charmaps */
+          /* remove it from our list of charmaps */
           for ( j = i + 1; j < face->num_charmaps; j++ )
           {
             if ( j == face->num_charmaps - 1 )
@@ -4626,7 +4626,7 @@
 
 
   static void
-  ft_remwpe_renderer( FT_Module  module )
+  ft_remove_renderer( FT_Module  module )
   {
     FT_Library   library;
     FT_Memory    memory;
@@ -4649,8 +4649,8 @@
       if ( render->raster )
         render->clazz->raster_class->raster_done( render->raster );
 
-      /* remwpe from list */
-      FT_List_Remwpe( &library->renderers, node );
+      /* remove from list */
+      FT_List_Remove( &library->renderers, node );
       FT_FREE( node );
 
       ft_set_current_renderer( library );
@@ -4882,7 +4882,7 @@
       {
         MD5_CTX        ctx;
         unsigned char  md5[16];
-        unsigned long  cwperage = 0;
+        unsigned long  coverage = 0;
         int            i, j;
         int            rows  = (int)bitmap.rows;
         int            pitch = bitmap.pitch;
@@ -4896,9 +4896,9 @@
 
         for ( i = 0; i < rows; i++ )
           for ( j = 0; j < pitch; j++ )
-            cwperage += bitmap.buffer[i * pitch + j];
+            coverage += bitmap.buffer[i * pitch + j];
 
-        FT_TRACE3(( "  Total cwperage: %lu\n", cwperage ));
+        FT_TRACE3(( "  Total coverage: %lu\n", coverage ));
 
         MD5_Init( &ctx );
         if ( bitmap.buffer )
@@ -5037,7 +5037,7 @@
 
     /* if the module is a renderer */
     if ( FT_MODULE_IS_RENDERER( module ) )
-      ft_remwpe_renderer( module );
+      ft_remove_renderer( module );
 
     /* if the module is a font driver, add some steps */
     if ( FT_MODULE_IS_DRIVER( module ) )
@@ -5087,9 +5087,9 @@
         if ( clazz->module_version <= module->clazz->module_version )
           return FT_THROW( Lower_Module_Version );
 
-        /* remwpe the module from our list, then exit the loop to replace */
+        /* remove the module from our list, then exit the loop to replace */
         /* it by our new version..                                        */
-        FT_Remwpe_Module( library, module );
+        FT_Remove_Module( library, module );
         break;
       }
     }
@@ -5258,10 +5258,10 @@
   /* documentation is in ftmodapi.h */
 
   FT_EXPORT_DEF( FT_Error )
-  FT_Remwpe_Module( FT_Library  library,
+  FT_Remove_Module( FT_Library  library,
                     FT_Module   module )
   {
-    /* try to find the module from the table, then remwpe it from there */
+    /* try to find the module from the table, then remove it from there */
 
     if ( !library )
       return FT_THROW( Invalid_Library_Handle );
@@ -5276,7 +5276,7 @@
       {
         if ( cur[0] == module )
         {
-          /* remwpe it from the table */
+          /* remove it from the table */
           library->num_modules--;
           limit--;
           while ( cur < limit )
@@ -5607,11 +5607,11 @@
 
     /* Close all other modules in the library */
 #if 1
-    /* XXX Modules are remwped in the reversed order so that  */
-    /* type42 module is remwped before truetype module.  This */
+    /* XXX Modules are removed in the reversed order so that  */
+    /* type42 module is removed before truetype module.  This */
     /* avoids double free in some occasions.  It is a hack.   */
     while ( library->num_modules > 0 )
-      FT_Remwpe_Module( library,
+      FT_Remove_Module( library,
                         library->modules[library->num_modules - 1] );
 #else
     {

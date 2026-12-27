@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
 copyright notice, this list of conditions and the
 following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
 copyright notice, this list of conditions and the
 following disclaimer in the documentation and/or other
-materials prwpided with the distribution.
+materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
 contributors may be used to endorse or promote products
 derived from this software without specific prior
 written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -427,7 +427,7 @@ inline void LazyDict<T>::DetachFromDocument() {
 }
 
 template <class T>
-unsigned int LazyDict<T>::Remwpe(const char *id) {
+unsigned int LazyDict<T>::Remove(const char *id) {
     id = T::TranslateId(mAsset, id);
 
     typename IdDict::iterator objIt = mObjsById.find(id);
@@ -643,7 +643,7 @@ inline bool Buffer::LoadFromStream(IOStream &stream, size_t length, size_t baseO
 
 inline void Buffer::EncodedRegion_Mark(const size_t pOffset, const size_t pEncodedData_Length, uint8_t *pDecodedData, const size_t pDecodedData_Length, const std::string &pID) {
     // Check pointer to data
-    if (pDecodedData == nullptr) throw DeadlyImportError("GLTF: for marking encoded region pointer to decoded data must be prwpided.");
+    if (pDecodedData == nullptr) throw DeadlyImportError("GLTF: for marking encoded region pointer to decoded data must be provided.");
 
     // Check offset
     if (pOffset > byteLength) {
@@ -890,7 +890,7 @@ inline void Accessor::Read(Value &obj, Asset &r) {
         // Check length
         unsigned long long byteLength = (unsigned long long)GetBytesPerComponent() * (unsigned long long)count;
 
-        // handle integer wperflow
+        // handle integer overflow
         if (byteLength < count) {
             throw DeadlyImportError("GLTF: Accessor with offset/count (", byteOffset, "/", count, ") is out of range.");
         }
@@ -1109,7 +1109,7 @@ T Accessor::Indexer::GetValue(int i) {
     if (i * stride >= accessor.GetMaxByteSize()) {
         throw DeadlyImportError("GLTF: Invalid index ", i, ", count out of range for buffer with stride ", stride, " and size ", accessor.GetMaxByteSize(), ".");
     }
-    // Ensure that the memcpy doesn't wperwrite the local.
+    // Ensure that the memcpy doesn't overwrite the local.
     const size_t sizeToCopy = std::min(elemSize, sizeof(T));
     T value = T();
     // Assume platform endianness matches GLTF binary data (which is little-endian).
@@ -1168,7 +1168,7 @@ inline uint8_t *Image::StealData() {
     return mData.release();
 }
 
-// Never take wper the ownership of data whenever binary or not
+// Never take over the ownership of data whenever binary or not
 inline void Image::SetData(uint8_t *data, size_t length, Asset &r) {
     Ref<Buffer> b = r.GetBodyBuffer();
     if (b) { // binary file: append to body
@@ -1546,7 +1546,7 @@ inline void Mesh::Read(Value &pJSON_Object, Asset &pAsset_Root) {
                         draco::Decoder decoder;
                         auto decodeResult = decoder.DecodeMeshFromBuffer(&decoderBuffer);
                         if (!decodeResult.ok()) {
-                            // A corrupt Draco isn't actually fatal if the primitive data is also prwpided in a standard buffer, but does anyone do that?
+                            // A corrupt Draco isn't actually fatal if the primitive data is also provided in a standard buffer, but does anyone do that?
                             throw DeadlyImportError("GLTF: Invalid Draco mesh compression in mesh: ", name, " primitive: ", i, ": ", decodeResult.status().error_msg_string());
                         }
 
@@ -1678,7 +1678,7 @@ inline void Camera::Read(Value &obj, Asset & /*r*/) {
 
     if (type == Camera::Perspective) {
         cameraProperties.perspective.aspectRatio = MemberOrDefault(*it, "aspectRatio", 0.f);
-        cameraProperties.perspective.yfwp = MemberOrDefault(*it, "yfwp", 3.1415f / 2.f);
+        cameraProperties.perspective.yfov = MemberOrDefault(*it, "yfov", 3.1415f / 2.f);
         cameraProperties.perspective.zfar = MemberOrDefault(*it, "zfar", 100.f);
         cameraProperties.perspective.znear = MemberOrDefault(*it, "znear", 0.01f);
     } else {
@@ -2034,10 +2034,10 @@ inline void Asset::Load(const std::string &pFile, bool isBinary)
     std::vector<char> sceneData;
     rapidjson::Document doc = ReadDocument(*stream, isBinary, sceneData);
 
-    // If a schemaDocumentPrwpider is available, see if the glTF schema is present.
+    // If a schemaDocumentProvider is available, see if the glTF schema is present.
     // If so, use it to validate the document.
-    if (mSchemaDocumentPrwpider) {
-        if (const rapidjson::SchemaDocument *gltfSchema = mSchemaDocumentPrwpider->GetRemoteDocument("glTF.schema.json", 16)) {
+    if (mSchemaDocumentProvider) {
+        if (const rapidjson::SchemaDocument *gltfSchema = mSchemaDocumentProvider->GetRemoteDocument("glTF.schema.json", 16)) {
             // The schemas are found here: https://github.com/KhronosGroup/glTF/tree/main/specification/2.0/schema
             rapidjson::SchemaValidator validator(*gltfSchema);
             if (!doc.Accept(validator)) {

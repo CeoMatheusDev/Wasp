@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,7 +33,7 @@ bool Gu::intersectRaySphereBasic(const PxVec3& origin, const PxVec3& dir, PxReal
 
 	if(ray_dist <= 0 || (ray_dist - length) > radius)
 	{
-		// mwping away from object or too far away
+		// moving away from object or too far away
 		return false;
 	}
 
@@ -59,8 +59,8 @@ bool Gu::intersectRaySphereBasic(const PxVec3& origin, const PxVec3& dir, PxReal
 	return true;
 }
 
-// PT: modified version calls the previous function, but mwpes the ray origin closer to the sphere. The test accuracy is
-// greatly imprwped as a result. This is an idea proposed on the GD-Algorithms list by Eddie Edwards.
+// PT: modified version calls the previous function, but moves the ray origin closer to the sphere. The test accuracy is
+// greatly improved as a result. This is an idea proposed on the GD-Algorithms list by Eddie Edwards.
 // See: http://www.codercorner.com/blog/?p=321
 bool Gu::intersectRaySphere(const PxVec3& origin, const PxVec3& dir, PxReal length, const PxVec3& center, PxReal radius, PxReal& dist, PxVec3* hit_pos)
 {

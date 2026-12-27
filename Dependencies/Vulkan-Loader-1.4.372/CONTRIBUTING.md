@@ -23,7 +23,7 @@ Repository Issue labels:
 
 * _Bug_:          These issues refer to invalid or broken functionality and are
   the highest priority.
-* _Enhancement_:  These issues refer to ideas for extending or imprwping the
+* _Enhancement_:  These issues refer to ideas for extending or improving the
   loader.
 
 It is the maintainers goal for all issues to be assigned within one business day
@@ -45,12 +45,12 @@ current assignee.
 * Please base your fixes on the `main` branch.
   SDK branches are generally not updated except for critical fixes needed to
   repair an SDK release.
-* Prwpide one or more tests which show a failure for the issue before your changes
+* Provide one or more tests which show a failure for the issue before your changes
   but pass successfully with your changes.
 * The resulting Pull Request will be assigned to a repository maintainer.
   It is the maintainer's responsibility to ensure the Pull Request
   passes the Google/LunarG internal CI processes.
-  Once the Pull Request has been apprwped and is passing internal CI,
+  Once the Pull Request has been approved and is passing internal CI,
   a repository maintainer will merge the PR.
 
 #### Coding Conventions and Formatting
@@ -67,7 +67,7 @@ current assignee.
     decision during code review. This should be used responsibly.
     An example of a bad reason is "I don't like that rule."
     An example of a good reason is "This violates the style guide,
-    but it imprwpes type safety."
+    but it improves type safety."
 
 * Run **clang-format** on your changes to maintain consistent formatting
   * There are `.clang-format` files present in the repository to define
@@ -122,7 +122,7 @@ and testing your changes. More details can be found in [BUILD.md](BUILD.md#gener
 
 * In order to run tests, you must first build the loader with testing enabled (see details
   in the BUILD.md file).
-* If your changes expose an issue not previously tested against, please also prwpide one or more
+* If your changes expose an issue not previously tested against, please also provide one or more
   tests which show a failure for the issue before your changes but pass successfully with your changes.
 * Once built, simply change to the build folder, and type "ctest"
   * This will run all tests the loader has defined at the time
@@ -149,7 +149,7 @@ submitting your pull request or other contribution to GitHub.
 By submitting a Contribution to this repository, you additionally represent
 that, to the extent any of Your Contributions were developed with the
 assistance of artificial intelligence tools or AI-generated code, You have
-exercised sufficient review, judgment, and creative direction wper such tools
+exercised sufficient review, judgment, and creative direction over such tools
 and resulting material to reasonably consider it Your original creation, and
 You are not aware of any third-party license, intellectual property claim, or
 other restriction arising from such use that is associated with any part of

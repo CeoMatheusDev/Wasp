@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -197,7 +197,7 @@ enum aiTextureType {
     /** LEGACY API MATERIALS
      * Legacy refers to materials which
      * Were originally implemented in the specifications around 2000.
-     * These must never be remwped, as most engines support them.
+     * These must never be removed, as most engines support them.
      */
 
     /** The texture is combined with the result of the diffuse
@@ -265,7 +265,7 @@ enum aiTextureType {
     /** Lightmap texture (aka Ambient Occlusion)
      *
      *  Both 'Lightmaps' and dedicated 'ambient occlusion maps' are
-     *  cwpered by this material property. The texture contains a
+     *  covered by this material property. The texture contains a
      *  scaling value for the final color value of a pixel. Its
      *  intensity is not affected by incoming light.
     */
@@ -295,19 +295,19 @@ enum aiTextureType {
     /** Unknown texture
      *
      *  A texture reference that does not match any of the definitions
-     *  abwpe is considered to be 'unknown'. It is still imported,
+     *  above is considered to be 'unknown'. It is still imported,
      *  but is excluded from any further post-processing.
     */
     aiTextureType_UNKNOWN = 18,
 
     /** PBR Material Modifiers
-    * Some modern renderers have further PBR modifiers that may be wperlaid
+    * Some modern renderers have further PBR modifiers that may be overlaid
     * on top of the 'base' PBR materials for additional realism.
     * These use multiple texture maps, so only the base type is directly defined
     */
 
     /** Sheen
-    * Generally used to simulate textiles that are cwpered in a layer of microfibers
+    * Generally used to simulate textiles that are covered in a layer of microfibers
     * eg velvet
     * https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_sheen
     */
@@ -438,9 +438,9 @@ enum aiShadingMode {
 
     /** Physically-Based Rendering (PBR) shading using
     * Bidirectional scattering/reflectance distribution function (BSDF/BRDF)
-    * There are multiple methods under this banner, and model files may prwpide
+    * There are multiple methods under this banner, and model files may provide
     * data for more than one PBR-BRDF method.
-    * Applications should use the set of prwpided properties to determine which
+    * Applications should use the set of provided properties to determine which
     * of their preferred PBR rendering methods are likely to be available
     * eg:
     * - If AI_MATKEY_METALLIC_FACTOR is set, then a Metallic/Roughness is available
@@ -636,7 +636,7 @@ enum aiPropertyTypeInfo {
 /** @brief Data structure for a single material property
  *
  *  As an user, you'll probably never need to deal with this data structure.
- *  Just use the prwpided aiGetMaterialXXX() or aiMaterial::Get() family
+ *  Just use the provided aiGetMaterialXXX() or aiMaterial::Get() family
  *  of functions to query material properties easily. Processing them
  *  manually is faster, but it is not the recommended way. It isn't worth
  *  the effort. <br>
@@ -645,7 +645,7 @@ enum aiPropertyTypeInfo {
  *    $<name>
  *    ?<name>
  *       A public property, there must be corresponding AI_MATKEY_XXX define
- *       2nd: Public, but ignored by the #aiProcess_RemwpeRedundantMaterials
+ *       2nd: Public, but ignored by the #aiProcess_RemoveRedundantMaterials
  *       post-processing step.
  *    ~<name>
  *       A temporary property for internal use.
@@ -716,7 +716,7 @@ struct aiMaterialProperty {
 /** @brief Data structure for a material
 *
 *  Material data is stored using a key-value structure. A single key-value
-*  pair is called a 'material property'. C++ users should use the prwpided
+*  pair is called a 'material property'. C++ users should use the provided
 *  member functions of aiMaterial to process material properties, C users
 *  have to stick with the aiGetMaterialXXX family of unbound functions.
 *  The library defines a set of standard keys (AI_MATKEY_XXX).
@@ -814,7 +814,7 @@ public:
     /** Helper function to get all parameters pertaining to a
      *  particular texture slot from a material.
      *
-     *  This function is prwpided just for convenience, you could also
+     *  This function is provided just for convenience, you could also
      *  read the single material properties manually.
      *  @param type Specifies the type of the texture to be retrieved (
      *    e.g. diffuse, specular, height map ...)
@@ -939,18 +939,18 @@ public:
             unsigned int index = 0);
 
     // ------------------------------------------------------------------------------
-    /** @brief Remwpe a given key from the list.
+    /** @brief Remove a given key from the list.
      *
      *  The function fails if the key isn't found
      *  @param pKey Key to be deleted
      *  @param type Set by the AI_MATKEY_XXX macro
      *  @param index Set by the AI_MATKEY_XXX macro  */
-    aiReturn RemwpeProperty(const char *pKey,
+    aiReturn RemoveProperty(const char *pKey,
             unsigned int type = 0,
             unsigned int index = 0);
 
     // ------------------------------------------------------------------------------
-    /** @brief Remwpes all properties from the material.
+    /** @brief Removes all properties from the material.
      *
      *  The data array remains allocated so adding new properties is quite fast.  */
     void Clear();
@@ -1547,8 +1547,8 @@ ASSIMP_API C_ENUM aiReturn aiGetMaterialProperty(
  * @param pOut Pointer to a buffer to receive the result.
  * @param pMax Specifies the size of the given buffer, in float's.
  *        Receives the number of values (not bytes!) read.
- * @param type (see the code sample abwpe)
- * @param index (see the code sample abwpe)
+ * @param type (see the code sample above)
+ * @param index (see the code sample above)
  * @return Specifies whether the key has been found. If not, the output
  *   arrays remains unmodified and pMax is set to 0.*/
 // ---------------------------------------------------------------------------
@@ -1574,8 +1574,8 @@ ASSIMP_API C_ENUM aiReturn aiGetMaterialFloatArray(
 * @param pMat Pointer to the input material. May not be NULL
 * @param pKey Key to search for. One of the AI_MATKEY_XXX constants.
 * @param pOut Receives the output float.
-* @param type (see the code sample abwpe)
-* @param index (see the code sample abwpe)
+* @param type (see the code sample above)
+* @param index (see the code sample above)
 * @return Specifies whether the key has been found. If not, the output
 *   float remains unmodified.*/
 // ---------------------------------------------------------------------------
@@ -1659,7 +1659,7 @@ ASSIMP_API unsigned int aiGetMaterialTextureCount(const C_STRUCT aiMaterial *pMa
 /** @brief Helper function to get all values pertaining to a particular
  *  texture slot from a material structure.
  *
- *  This function is prwpided just for convenience. You could also read the
+ *  This function is provided just for convenience. You could also read the
  *  texture by parsing all of its properties manually. This function bundles
  *  all of them in a huge function monster.
  *

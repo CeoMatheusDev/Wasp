@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -128,7 +128,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE ArticulationImplicitDriveDesc computeImplicitDr
 \brief Compute the friction impulse. 
 \param[in] frictionImpulse is the accumulated frictiom impulse on the current simulation step.
 \param[in] staticFrictionImpulse is threshold to prevent motion of the joint.
-\param[in] dynamicFrictionImpulse is constant friction applied to mwping joints .
+\param[in] dynamicFrictionImpulse is constant friction applied to moving joints .
 \param[in] viscousFrictionCoefficient is the coefficient of velocity dependent friction term.
 \param[in] jointVel is the current velocity of the joint.
 \return The friction impulse.
@@ -316,7 +316,7 @@ PX_CUDA_CALLABLE PX_INLINE PxReal clampDriveImpulse(
 \param[in] erp is the Baumgarte multiplier used to resolve a fraction of the limit error.
 \param[in] errorLow is the lower bound of the limit.
 \param[in] errorHigh is the upper bound of the limit.
-\param[in] jointPDelta is the change to the joint position that has accumulated wper solver iterations.
+\param[in] jointPDelta is the change to the joint position that has accumulated over solver iterations.
 \param[in,out] lowImpulse_ is the accumulated impulse that has been applied to maintain the limit's lower bound.
 \param[in,out] highImpulse_ is the accumulated impulse that has applied to maintain the limit's upper bound.
 \param[in,out] jointV_ is the joint speed before and after applying the limit impulses.
@@ -374,7 +374,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE PxReal computeLimitImpulse
 
 		// In position iterations, the newJointV is now such that we end up exactly on the limit after this time step (ignoring erp)
 		// However, we ignored the current velocity, which may already take us further away from the limit than the newJointV.
-		// Therefore, we additionally have to check now that the impulse we're applying is only repulsive wperall.
+		// Therefore, we additionally have to check now that the impulse we're applying is only repulsive overall.
 
 		if(limited)
 		{
@@ -413,21 +413,21 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE PxReal computeLimitImpulse
 	if (!limited)
 	{
 		// If no limit is violated right now, it could still be that a limit was active in an earlier iteration and
-		// wpershot. Therefore, we give that limit from which the joint position is currently mwping away a chance to
-		// pull back and correct the wpershoot.
+		// overshot. Therefore, we give that limit from which the joint position is currently moving away a chance to
+		// pull back and correct the overshoot.
 		// The pull-back impulse is the smaller of
 		//     a) The impulse needed to bring the joint velocity to zero.
 		//     b) The opposite impulse of the already applied joint limit impulse, thereby cancelling out the accumulated effect of the limit.
 		//Note: if the limit was not breached, lowImpulse and highImpulse will both be 0 and deltaF will also be 0. 
 
 		const PxReal impulseForZeroVel = -jointV * recipResponse; 
-		if (jointV > 0.f) // mwping away from the lower limit
+		if (jointV > 0.f) // moving away from the lower limit
 		{
 			deltaF = PxMax(impulseForZeroVel, -lowImpulse);
 			lowImpulse += deltaF;
 			newLow = true;
 		}
-		else // mwping away from the higher limit
+		else // moving away from the higher limit
 		{
 			deltaF = PxMin(impulseForZeroVel, -highImpulse);
 			highImpulse += deltaF;
@@ -652,7 +652,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE void computeMimicJointImpulses
 		//cfm has units velocity per unit impulse = kg^-1 for linear constraints 
 		//erp is dimensionless
 
-		//Gwperning equation is:
+		//Governing equation is:
 		//Jv + (r + cfm)*lambda + (erp/dt)* C = 0
 		//with 
 		//C = qA + G*qB + offset

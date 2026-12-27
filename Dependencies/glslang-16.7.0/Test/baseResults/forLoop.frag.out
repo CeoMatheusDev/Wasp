@@ -5,12 +5,12 @@ Shader version: 130
 0:10    Function Parameters: 
 0:12    Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:12          'color' ( temp 4-component vector of float)
 0:12          'BaseColor' ( smooth in 4-component vector of float)
 0:14      Sequence
 0:14        Sequence
-0:14          mwpe second child to first child ( temp int)
+0:14          move second child to first child ( temp int)
 0:14            'i' ( temp int)
 0:14            Constant:
 0:14              0 (const int)
@@ -27,17 +27,17 @@ Shader version: 130
 0:14          Loop Terminal Expression
 0:14          Pre-Increment ( temp int)
 0:14            'i' ( temp int)
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:18        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:18        'color' ( temp 4-component vector of float)
 0:20      Sequence
-0:20        mwpe second child to first child ( temp float)
+0:20        move second child to first child ( temp float)
 0:20          'sum' ( temp float)
 0:20          Constant:
 0:20            0.000000
 0:21      Sequence
 0:21        Sequence
-0:21          mwpe second child to first child ( temp int)
+0:21          move second child to first child ( temp int)
 0:21            'i' ( temp int)
 0:21            Constant:
 0:21              0 (const int)
@@ -59,7 +59,7 @@ Shader version: 130
 0:21            'i' ( temp int)
 0:26      Sequence
 0:26        Sequence
-0:26          mwpe second child to first child ( temp int)
+0:26          move second child to first child ( temp int)
 0:26            'i' ( temp int)
 0:26            Constant:
 0:26              0 (const int)
@@ -70,7 +70,7 @@ Shader version: 130
 0:26            Constant:
 0:26              4 (const int)
 0:26          Loop Body
-0:27          mwpe second child to first child ( temp float)
+0:27          move second child to first child ( temp float)
 0:27            indirect index ( temp float)
 0:27              'tv4' ( temp 4-component vector of float)
 0:27              'i' ( temp int)
@@ -90,7 +90,7 @@ Shader version: 130
 0:29          Construct vec4 ( temp 4-component vector of float)
 0:29            'sum' ( temp float)
 0:29          'tv4' ( temp 4-component vector of float)
-0:32      mwpe second child to first child ( temp 3-component vector of float)
+0:32      move second child to first child ( temp 3-component vector of float)
 0:32        vector swizzle ( temp 3-component vector of float)
 0:32          'r' ( temp 4-component vector of float)
 0:32          Sequence
@@ -111,7 +111,7 @@ Shader version: 130
 0:32              2 (const int)
 0:34      Sequence
 0:34        Sequence
-0:34          mwpe second child to first child ( temp int)
+0:34          move second child to first child ( temp int)
 0:34            'i' ( temp int)
 0:34            Constant:
 0:34              0 (const int)
@@ -121,7 +121,7 @@ Shader version: 130
 0:34            'i' ( temp int)
 0:34            'Count' ( uniform int)
 0:34          Loop Body
-0:35          mwpe second child to first child ( temp float)
+0:35          move second child to first child ( temp float)
 0:35            direct index ( temp float)
 0:35              'r' ( temp 4-component vector of float)
 0:35              Constant:
@@ -151,7 +151,7 @@ Shader version: 130
 0:37              2 (const int)
 0:39      Sequence
 0:39        Sequence
-0:39          mwpe second child to first child ( temp int)
+0:39          move second child to first child ( temp int)
 0:39            'i' ( temp int)
 0:39            Constant:
 0:39              0 (const int)
@@ -187,12 +187,12 @@ Shader version: 130
 0:10    Function Parameters: 
 0:12    Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:12          'color' ( temp 4-component vector of float)
 0:12          'BaseColor' ( smooth in 4-component vector of float)
 0:14      Sequence
 0:14        Sequence
-0:14          mwpe second child to first child ( temp int)
+0:14          move second child to first child ( temp int)
 0:14            'i' ( temp int)
 0:14            Constant:
 0:14              0 (const int)
@@ -209,17 +209,17 @@ Shader version: 130
 0:14          Loop Terminal Expression
 0:14          Pre-Increment ( temp int)
 0:14            'i' ( temp int)
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:18        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:18        'color' ( temp 4-component vector of float)
 0:20      Sequence
-0:20        mwpe second child to first child ( temp float)
+0:20        move second child to first child ( temp float)
 0:20          'sum' ( temp float)
 0:20          Constant:
 0:20            0.000000
 0:21      Sequence
 0:21        Sequence
-0:21          mwpe second child to first child ( temp int)
+0:21          move second child to first child ( temp int)
 0:21            'i' ( temp int)
 0:21            Constant:
 0:21              0 (const int)
@@ -241,7 +241,7 @@ Shader version: 130
 0:21            'i' ( temp int)
 0:26      Sequence
 0:26        Sequence
-0:26          mwpe second child to first child ( temp int)
+0:26          move second child to first child ( temp int)
 0:26            'i' ( temp int)
 0:26            Constant:
 0:26              0 (const int)
@@ -252,7 +252,7 @@ Shader version: 130
 0:26            Constant:
 0:26              4 (const int)
 0:26          Loop Body
-0:27          mwpe second child to first child ( temp float)
+0:27          move second child to first child ( temp float)
 0:27            indirect index ( temp float)
 0:27              'tv4' ( temp 4-component vector of float)
 0:27              'i' ( temp int)
@@ -272,7 +272,7 @@ Shader version: 130
 0:29          Construct vec4 ( temp 4-component vector of float)
 0:29            'sum' ( temp float)
 0:29          'tv4' ( temp 4-component vector of float)
-0:32      mwpe second child to first child ( temp 3-component vector of float)
+0:32      move second child to first child ( temp 3-component vector of float)
 0:32        vector swizzle ( temp 3-component vector of float)
 0:32          'r' ( temp 4-component vector of float)
 0:32          Sequence
@@ -293,7 +293,7 @@ Shader version: 130
 0:32              2 (const int)
 0:34      Sequence
 0:34        Sequence
-0:34          mwpe second child to first child ( temp int)
+0:34          move second child to first child ( temp int)
 0:34            'i' ( temp int)
 0:34            Constant:
 0:34              0 (const int)
@@ -303,7 +303,7 @@ Shader version: 130
 0:34            'i' ( temp int)
 0:34            'Count' ( uniform int)
 0:34          Loop Body
-0:35          mwpe second child to first child ( temp float)
+0:35          move second child to first child ( temp float)
 0:35            direct index ( temp float)
 0:35              'r' ( temp 4-component vector of float)
 0:35              Constant:
@@ -333,7 +333,7 @@ Shader version: 130
 0:37              2 (const int)
 0:39      Sequence
 0:39        Sequence
-0:39          mwpe second child to first child ( temp int)
+0:39          move second child to first child ( temp int)
 0:39            'i' ( temp int)
 0:39            Constant:
 0:39              0 (const int)

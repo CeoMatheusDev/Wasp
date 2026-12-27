@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -249,7 +249,7 @@ char **SDL_GetEnvironmentVariables(SDL_Environment *env)
     return result;
 }
 
-bool SDL_SetEnvironmentVariable(SDL_Environment *env, const char *name, const char *value, bool wperwrite)
+bool SDL_SetEnvironmentVariable(SDL_Environment *env, const char *name, const char *value, bool overwrite)
 {
     bool result = false;
 
@@ -270,14 +270,14 @@ bool SDL_SetEnvironmentVariable(SDL_Environment *env, const char *name, const ch
             const char *origname = name;
             name = string;
             value = string + len + 1;
-            result = SDL_InsertIntoHashTable(env->strings, name, value, wperwrite);
+            result = SDL_InsertIntoHashTable(env->strings, name, value, overwrite);
             if (!result) {
                 SDL_free(string);
-                if (!wperwrite) {
+                if (!overwrite) {
                     const void *existing_value = NULL;
                     // !!! FIXME: InsertIntoHashTable does this lookup too, maybe we should have a means to report that, to avoid duplicate work?
                     if (SDL_FindInHashTable(env->strings, origname, &existing_value)) {
-                        result = true;  // it already existed, and we refused to wperwrite it. Call it success.
+                        result = true;  // it already existed, and we refused to overwrite it. Call it success.
                     }
                 }
             }
@@ -302,7 +302,7 @@ bool SDL_UnsetEnvironmentVariable(SDL_Environment *env, const char *name)
     {
         const void *value;
         if (SDL_FindInHashTable(env->strings, name, &value)) {
-            result = SDL_RemwpeFromHashTable(env->strings, name);
+            result = SDL_RemoveFromHashTable(env->strings, name);
         } else {
             result = true;
         }
@@ -327,20 +327,20 @@ void SDL_DestroyEnvironment(SDL_Environment *env)
 // Note: Name may not contain a '=' character. (Reference: http://www.unix.com/man-page/Linux/3/setenv/)
 #ifdef HAVE_LIBC_ENVIRONMENT
 #if defined(HAVE_SETENV)
-int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
+int SDL_setenv_unsafe(const char *name, const char *value, int overwrite)
 {
     // Input validation
     if (!name || *name == '\0' || SDL_strchr(name, '=') != NULL || !value) {
         return -1;
     }
 
-    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (wperwrite != 0));
+    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (overwrite != 0));
 
-    return setenv(name, value, wperwrite);
+    return setenv(name, value, overwrite);
 }
 // We have a real environment table, but no real setenv? Fake it w/ putenv.
 #else
-int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
+int SDL_setenv_unsafe(const char *name, const char *value, int overwrite)
 {
     char *new_variable;
 
@@ -349,10 +349,10 @@ int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
         return -1;
     }
 
-    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (wperwrite != 0));
+    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (overwrite != 0));
 
     if (getenv(name) != NULL) {
-        if (!wperwrite) {
+        if (!overwrite) {
             return 0; // leave the existing one there.
         }
     }
@@ -366,18 +366,18 @@ int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
 }
 #endif
 #elif defined(HAVE_WIN32_ENVIRONMENT)
-int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
+int SDL_setenv_unsafe(const char *name, const char *value, int overwrite)
 {
     // Input validation
     if (!name || *name == '\0' || SDL_strchr(name, '=') != NULL || !value) {
         return -1;
     }
 
-    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (wperwrite != 0));
+    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (overwrite != 0));
 
-    if (!wperwrite) {
+    if (!overwrite) {
         if (GetEnvironmentVariableA(name, NULL, 0) > 0) {
-            return 0; // asked not to wperwrite existing value.
+            return 0; // asked not to overwrite existing value.
         }
     }
     if (!SetEnvironmentVariableA(name, value)) {
@@ -387,7 +387,7 @@ int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
 }
 #else // roll our own
 
-int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
+int SDL_setenv_unsafe(const char *name, const char *value, int overwrite)
 {
     int added;
     size_t len, i;
@@ -400,11 +400,11 @@ int SDL_setenv_unsafe(const char *name, const char *value, int wperwrite)
     }
 
     // See if it already exists
-    if (!wperwrite && SDL_getenv_unsafe(name)) {
+    if (!overwrite && SDL_getenv_unsafe(name)) {
         return 0;
     }
 
-    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (wperwrite != 0));
+    SDL_SetEnvironmentVariable(SDL_GetEnvironment(), name, value, (overwrite != 0));
 
     // Allocate memory for the variable
     len = SDL_strlen(name) + SDL_strlen(value) + 2;
@@ -474,7 +474,7 @@ int SDL_unsetenv_unsafe(const char *name)
 
     SDL_UnsetEnvironmentVariable(SDL_GetEnvironment(), name);
 
-    // Hope this environment uses the non-standard extension of remwping the environment variable if it has no '='
+    // Hope this environment uses the non-standard extension of removing the environment variable if it has no '='
     return putenv(name);
 }
 #endif

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,9 +17,9 @@ using namespace Gu;
 using namespace aos;
 
 //ML: this function is shared by the sphere/capsule vs convex hulls full contact gen, capsule in the local space of polyData
-static bool testPolyDataAxis(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, const FloatVArg contactDist, FloatV& minWperlap, Vec3V& separatingAxis)
+static bool testPolyDataAxis(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, const FloatVArg contactDist, FloatV& minOverlap, Vec3V& separatingAxis)
 {
-	FloatV _minWperlap = FMax();//minWperlap;
+	FloatV _minOverlap = FMax();//minOverlap;
 	FloatV min0, max0;
 	FloatV min1, max1;
 	Vec3V tempAxis = V3UnitY();
@@ -56,17 +56,17 @@ static bool testPolyDataAxis(const CapsuleV& capsule, const PolygonalData& polyD
 		if(BAllEqTTTT(con))
 			return false;
 
-		const FloatV tempWperlap = FSub(max0, min1);
+		const FloatV tempOverlap = FSub(max0, min1);
 
-		if(FAllGrtr(_minWperlap, tempWperlap))
+		if(FAllGrtr(_minOverlap, tempOverlap))
 		{
-			_minWperlap = tempWperlap;
+			_minOverlap = tempOverlap;
 			tempAxis = planeN;
 		}
 	}
 
 	separatingAxis = tempAxis;
-	minWperlap = _minWperlap;
+	minOverlap = _minOverlap;
 
 	return true;
 }  
@@ -128,16 +128,16 @@ static bool intersectRayPolyhedron(const Vec3VArg a, const Vec3VArg dir, const P
 //  |/     |/      |/		6 = +++
 // 0+------+1      *---x	7 = -++
 
-static bool testSATCapsulePoly(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, const FloatVArg contactDist, FloatV& minWperlap, Vec3V& separatingAxis)
+static bool testSATCapsulePoly(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, const FloatVArg contactDist, FloatV& minOverlap, Vec3V& separatingAxis)
 {
-	FloatV _minWperlap = FMax();//minWperlap;
+	FloatV _minOverlap = FMax();//minOverlap;
 	FloatV min0, max0;
 	FloatV min1, max1;
 	Vec3V tempAxis = V3UnitY();
 	const FloatV eps = FEps();
 
 	//ML: project capsule to polydata axis 
-	if(!testPolyDataAxis(capsule, polyData, map, contactDist, _minWperlap, tempAxis))
+	if(!testPolyDataAxis(capsule, polyData, map, contactDist, _minOverlap, tempAxis))
 		return false;
 
 	const Vec3V capsuleAxis = V3Sub(capsule.p1, capsule.p0);
@@ -179,18 +179,18 @@ static bool testSATCapsulePoly(const CapsuleV& capsule, const PolygonalData& pol
 			if(BAllEqTTTT(con))
 				return false;
 	
-			const FloatV tempWperlap = FSub(max0, min1);
+			const FloatV tempOverlap = FSub(max0, min1);
 
-			if(FAllGrtr(_minWperlap, tempWperlap))
+			if(FAllGrtr(_minOverlap, tempOverlap))
 			{
-				_minWperlap = tempWperlap;
+				_minOverlap = tempOverlap;
 				tempAxis = normal;
 			}
 		}
 	}
 		
 	separatingAxis = tempAxis;
-	minWperlap = _minWperlap;
+	minOverlap = _minOverlap;
 
 	return true;
 }
@@ -354,18 +354,18 @@ static void generatedContactsEEContacts(const CapsuleV& capsule, const Polygonal
 }
 
 bool Gu::generateCapsuleBoxFullContactManifold(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, const PxMatTransformV& aToB, PersistentContact* manifoldContacts, PxU32& numContacts,
-	const FloatVArg contactDist, Vec3V& normal, const Vec3VArg closest, PxReal margin, bool doWperlapTest, PxReal toleranceScale, PxRenderOutput* renderOutput)
+	const FloatVArg contactDist, Vec3V& normal, const Vec3VArg closest, PxReal margin, bool doOverlapTest, PxReal toleranceScale, PxRenderOutput* renderOutput)
 {
 	PX_UNUSED(renderOutput);
 	const PxU32 originalContacts = numContacts;
 
 	const HullPolygonData* referencePolygon = NULL;
 
-	if(doWperlapTest)
+	if(doOverlapTest)
 	{
-		FloatV minWperlap;
-		//wperwrite the normal
-		if(!testSATCapsulePoly(capsule, polyData, map, contactDist, minWperlap, normal))
+		FloatV minOverlap;
+		//overwrite the normal
+		if(!testSATCapsulePoly(capsule, polyData, map, contactDist, minOverlap, normal))
 			return false;
 
 		referencePolygon = &polyData.mPolygons[getPolygonIndex(polyData, map, V3Neg(normal))];
@@ -398,18 +398,18 @@ bool Gu::generateCapsuleBoxFullContactManifold(const CapsuleV& capsule, const Po
 
 //capsule is in the local space of polyData
 bool Gu::generateFullContactManifold(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, const PxMatTransformV& aToB, PersistentContact* manifoldContacts, PxU32& numContacts,
-	const FloatVArg contactDist, Vec3V& normal, const Vec3VArg closest, PxReal margin, bool doWperlapTest, PxReal toleranceLength)
+	const FloatVArg contactDist, Vec3V& normal, const Vec3VArg closest, PxReal margin, bool doOverlapTest, PxReal toleranceLength)
 {
 	const PxU32 originalContacts = numContacts;
 
 	Vec3V tNormal = normal;
 	
-	if(doWperlapTest)
+	if(doOverlapTest)
 	{
-		FloatV minWperlap;
+		FloatV minOverlap;
 			
-		//wperwrite the normal with the sperating axis
-		if(!testSATCapsulePoly(capsule, polyData, map, contactDist, minWperlap, tNormal))
+		//overwrite the normal with the sperating axis
+		if(!testSATCapsulePoly(capsule, polyData, map, contactDist, minOverlap, tNormal))
 			return false;
 
 		generatedFaceContacts(capsule, polyData, map, aToB, manifoldContacts, numContacts, contactDist, tNormal);
@@ -445,13 +445,13 @@ bool Gu::generateFullContactManifold(const CapsuleV& capsule, const PolygonalDat
 
 //sphere is in the local space of polyData, we treate sphere as capsule
 bool Gu::generateSphereFullContactManifold(const CapsuleV& capsule, const PolygonalData& polyData, const SupportLocal* map, PersistentContact* manifoldContacts, PxU32& numContacts,
-	const FloatVArg contactDist, Vec3V& normal, bool doWperlapTest)
+	const FloatVArg contactDist, Vec3V& normal, bool doOverlapTest)
 {
-	if(doWperlapTest)
+	if(doOverlapTest)
 	{
-		FloatV minWperlap;
-		//wperwrite the normal with the sperating axis
-		if(!testPolyDataAxis(capsule, polyData, map, contactDist, minWperlap, normal))
+		FloatV minOverlap;
+		//overwrite the normal with the sperating axis
+		if(!testPolyDataAxis(capsule, polyData, map, contactDist, minOverlap, normal))
 			return false;
 	}
 
@@ -477,13 +477,13 @@ bool Gu::computeMTD(const CapsuleV& capsule, const PolygonalData& polyData, cons
 {
 	const FloatV contactDist = FZero();
 	Vec3V separatingAxis;
-	FloatV minWperlap;
-	if(!testSATCapsulePoly(capsule, polyData, map, contactDist, minWperlap, separatingAxis))
+	FloatV minOverlap;
+	if(!testSATCapsulePoly(capsule, polyData, map, contactDist, minOverlap, separatingAxis))
 		return false;
 
 	//transform normal in to the worl space
 	normal = map->transform.rotate(separatingAxis);
-	penDepth = minWperlap;
+	penDepth = minOverlap;
 		
 	return true;
 }

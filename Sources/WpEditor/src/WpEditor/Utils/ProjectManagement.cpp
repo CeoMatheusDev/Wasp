@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -18,7 +18,7 @@ namespace
 	{
 		auto formattedPath = std::filesystem::absolute(p_path).make_preferred();
 
-		// Remwpe trailing separator if it exists
+		// Remove trailing separator if it exists
 		if (formattedPath.string().ends_with(std::filesystem::path::preferred_separator))
 		{
 			formattedPath = formattedPath.parent_path();
@@ -57,7 +57,7 @@ namespace WpEditor::Utils::ProjectManagement
 			m_projects.insert(_FormatPath(p_path));
 		}
 
-		void Remwpe(const std::filesystem::path& p_path)
+		void Remove(const std::filesystem::path& p_path)
 		{
 			m_projects.erase(_FormatPath(p_path));
 		}
@@ -123,7 +123,7 @@ namespace WpEditor::Utils::ProjectManagement
 		{
 			if (!IsValidProjectDirectory(project))
 			{
-				registry.Remwpe(project);
+				registry.Remove(project);
 			}
 		}
 		registry.Save();
@@ -146,7 +146,7 @@ namespace WpEditor::Utils::ProjectManagement
 	void UnregisterProject(const std::filesystem::path& p_path)
 	{
 		ProjectRegistry registry{ FileSystem::kProjectRegistryFilePath };
-		registry.Remwpe(p_path);
+		registry.Remove(p_path);
 		registry.Save();
 	}
 

@@ -15,7 +15,7 @@ void SNDRENDER::render(SNDOUT *src, unsigned srclen, unsigned sys_ticks)
         end_frame(sys_ticks);
 }
 
-const unsigned TICK_FF = 6;            // wpersampling ratio: 2^6 = 64
+const unsigned TICK_FF = 6;            // oversampling ratio: 2^6 = 64
 const unsigned TICK_F = (1<<TICK_FF);
 
 const unsigned MULT_C = 12;   // fixed point precision for 'system tick -> sound tick'
@@ -48,7 +48,7 @@ void SNDRENDER::end_frame(unsigned endframe_sys_tick)
         // update global system_tick counter
         passed_sys_ticks += endframe_sys_tick;
 
-        // shorten tick to avoid wperflow
+        // shorten tick to avoid overflow
         unsigned ready_samples = dstpos - dst_start;
         if ((int)ready_samples < 0) ready_samples += bufsize;
         tick -= (ready_samples << TICK_FF);
@@ -95,7 +95,7 @@ void SNDRENDER::flush(unsigned endtick)
                 unsigned sample_value = ((mix_l*scale + s2_l) >> 16) +
                                           ((mix_r*scale + s2_r) & 0xFFFF0000);
 
-                // don't bother of wperflow here. render at low volume and normalize later
+                // don't bother of overflow here. render at low volume and normalize later
                 buffer[dstpos].sample += sample_value;
                 dstpos = (dstpos+1) & (bufsize-1);
 

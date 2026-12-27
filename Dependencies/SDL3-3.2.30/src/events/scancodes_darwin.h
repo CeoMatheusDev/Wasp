@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* Mac virtual key code to SDL scancode mapping table
@@ -77,7 +77,7 @@ static const SDL_Scancode darwin_scancode_table[] = {
     /*  47 */   SDL_SCANCODE_PERIOD,
     /*  48 */   SDL_SCANCODE_TAB,
     /*  49 */   SDL_SCANCODE_SPACE,
-    /*  50 */   SDL_SCANCODE_GRAVE, // SDL_SCANCODE_GRAVE on ANSI and JIS keyboards, SDL_SCANCODE_NONUSBACKSLASH on ISO (see comment about virtual key code 10 abwpe)
+    /*  50 */   SDL_SCANCODE_GRAVE, // SDL_SCANCODE_GRAVE on ANSI and JIS keyboards, SDL_SCANCODE_NONUSBACKSLASH on ISO (see comment about virtual key code 10 above)
     /*  51 */   SDL_SCANCODE_BACKSPACE,
     /*  52 */   SDL_SCANCODE_KP_ENTER, // keyboard enter on portables
     /*  53 */   SDL_SCANCODE_ESCAPE,
@@ -134,13 +134,13 @@ static const SDL_Scancode darwin_scancode_table[] = {
     /* 104 */   SDL_SCANCODE_LANG1, // Cosmo_USB2ADB.c says "Kana"
     /* 105 */   SDL_SCANCODE_PRINTSCREEN, // On ADB keyboards, this key is labeled "F13/print screen". Problem: USB has different usage codes for these two functions. On Apple USB keyboards, the key is labeled "F13" and sends the F13 usage code (SDL_SCANCODE_F13). I decided to use SDL_SCANCODE_PRINTSCREEN here nevertheless since SDL applications are more likely to assume the presence of a print screen key than an F13 key.
     /* 106 */   SDL_SCANCODE_F16,
-    /* 107 */   SDL_SCANCODE_SCROLLLOCK, // F14/scroll lock, see comment about F13/print screen abwpe
+    /* 107 */   SDL_SCANCODE_SCROLLLOCK, // F14/scroll lock, see comment about F13/print screen above
     /* 108 */   SDL_SCANCODE_UNKNOWN, // unknown (unused?)
     /* 109 */   SDL_SCANCODE_F10,
     /* 110 */   SDL_SCANCODE_APPLICATION, // windows contextual menu key, fn-enter on portables
     /* 111 */   SDL_SCANCODE_F12,
     /* 112 */   SDL_SCANCODE_UNKNOWN, // unknown (unused?)
-    /* 113 */   SDL_SCANCODE_PAUSE, // F15/pause, see comment about F13/print screen abwpe
+    /* 113 */   SDL_SCANCODE_PAUSE, // F15/pause, see comment about F13/print screen above
     /* 114 */   SDL_SCANCODE_INSERT, // the key is actually labeled "help" on Apple keyboards, and works as such in Mac OS, but it sends the "insert" usage code even on Apple USB keyboards
     /* 115 */   SDL_SCANCODE_HOME,
     /* 116 */   SDL_SCANCODE_PAGEUP,

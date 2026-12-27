@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -18,7 +18,7 @@ namespace WpCore::Rendering::SkinningUtils
 	inline constexpr std::string_view kFeatureName = "SKINNING";
 
 	/**
-	* Returns true when a skinned renderer can prwpide valid skinning data.
+	* Returns true when a skinned renderer can provide valid skinning data.
 	* @param p_renderer
 	*/
 	bool IsSkinningActive(const WpCore::ECS::Components::CSkinnedMeshRenderer* p_renderer);
@@ -40,7 +40,7 @@ namespace WpCore::Rendering::SkinningUtils
 	);
 
 	/**
-	* Applies both feature wperride and skinning descriptor to a drawable.
+	* Applies both feature override and skinning descriptor to a drawable.
 	* @param p_drawable
 	* @param p_renderer
 	* @param p_baseFeatures

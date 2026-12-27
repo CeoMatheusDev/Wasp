@@ -29,25 +29,25 @@ gl_FragCoord origin is upper left
 0:17  Function Definition: @main( ( temp 4-component vector of float)
 0:17    Function Parameters: 
 0:?     Sequence
-0:19      mwpe second child to first child ( temp sampler)
+0:19      move second child to first child ( temp sampler)
 0:19        ss: direct index for structure ( temp sampler)
 0:19          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:19          Constant:
 0:19            0 (const int)
 0:19        'gss2' ( uniform sampler)
-0:20      mwpe second child to first child ( temp sampler)
+0:20      move second child to first child ( temp sampler)
 0:20        ss: direct index for structure ( temp sampler)
 0:20          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:20          Constant:
 0:20            0 (const int)
 0:20        'gss' ( uniform sampler)
-0:21      mwpe second child to first child ( temp texture2D)
+0:21      move second child to first child ( temp texture2D)
 0:21        tex: direct index for structure ( temp texture2D)
 0:21          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:21          Constant:
 0:21            2 (const int)
 0:21        'gtex' ( uniform texture2D)
-0:22      mwpe second child to first child ( temp float)
+0:22      move second child to first child ( temp float)
 0:22        a: direct index for structure ( temp float)
 0:22          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:22          Constant:
@@ -60,7 +60,7 @@ gl_FragCoord origin is upper left
 0:17  Function Definition: main( ( temp void)
 0:17    Function Parameters: 
 0:?     Sequence
-0:17      mwpe second child to first child ( temp 4-component vector of float)
+0:17      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:17        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -102,25 +102,25 @@ gl_FragCoord origin is upper left
 0:17  Function Definition: @main( ( temp 4-component vector of float)
 0:17    Function Parameters: 
 0:?     Sequence
-0:19      mwpe second child to first child ( temp sampler)
+0:19      move second child to first child ( temp sampler)
 0:19        ss: direct index for structure ( temp sampler)
 0:19          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:19          Constant:
 0:19            0 (const int)
 0:19        'gss2' ( uniform sampler)
-0:20      mwpe second child to first child ( temp sampler)
+0:20      move second child to first child ( temp sampler)
 0:20        ss: direct index for structure ( temp sampler)
 0:20          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:20          Constant:
 0:20            0 (const int)
 0:20        'gss' ( uniform sampler)
-0:21      mwpe second child to first child ( temp texture2D)
+0:21      move second child to first child ( temp texture2D)
 0:21        tex: direct index for structure ( temp texture2D)
 0:21          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:21          Constant:
 0:21            2 (const int)
 0:21        'gtex' ( uniform texture2D)
-0:22      mwpe second child to first child ( temp float)
+0:22      move second child to first child ( temp float)
 0:22        a: direct index for structure ( temp float)
 0:22          'os' ( temp structure{ temp sampler ss,  temp float a,  temp texture2D tex})
 0:22          Constant:
@@ -133,7 +133,7 @@ gl_FragCoord origin is upper left
 0:17  Function Definition: main( ( temp void)
 0:17    Function Parameters: 
 0:?     Sequence
-0:17      mwpe second child to first child ( temp 4-component vector of float)
+0:17      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:17        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

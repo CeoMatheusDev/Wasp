@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,13 +31,13 @@ Instances of this class are created by calling #PxPhysics::createRigidStatic() a
 class PxRigidStatic : public PxRigidActor
 {
 public:
-	virtual		const char*		getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxRigidStatic"; }
+	virtual		const char*		getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxRigidStatic"; }
 
 protected:
 	PX_INLINE					PxRigidStatic(PxType concreteType, PxBaseFlags baseFlags) : PxRigidActor(concreteType, baseFlags) {}
 	PX_INLINE					PxRigidStatic(PxBaseFlags baseFlags) : PxRigidActor(baseFlags){}
 	virtual						~PxRigidStatic() {}
-	virtual		bool			isKindOf(const char* name)	const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxRigidStatic", PxRigidActor); }
+	virtual		bool			isKindOf(const char* name)	const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxRigidStatic", PxRigidActor); }
 
 };
 

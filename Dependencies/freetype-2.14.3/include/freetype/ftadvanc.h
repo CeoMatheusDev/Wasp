@@ -148,7 +148,7 @@ FT_BEGIN_HEADER
    *
    * @output:
    *   padvance ::
-   *     The advance values.  This array, to be prwpided by the caller, must
+   *     The advance values.  This array, to be provided by the caller, must
    *     contain at least `count` elements.
    *
    *     If scaling is performed (based on the value of `load_flags`), the

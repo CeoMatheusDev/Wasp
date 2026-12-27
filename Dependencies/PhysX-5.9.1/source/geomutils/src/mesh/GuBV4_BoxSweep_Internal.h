@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -6,7 +6,7 @@
 #include "GuSweepTriangleUtils.h"
 #include "GuSweepBoxTriangle_FeatureBased.h"
 #include "GuSweepBoxTriangle_SAT.h"
-#include "GuBV4_BoxWperlap_Internal.h"
+#include "GuBV4_BoxOverlap_Internal.h"
 
 // PT: for box-sweeps please refer to %SDKRoot%\InternalDocumentation\GU\Sweep strategies.ppt.
 // We use:
@@ -32,7 +32,7 @@ namespace
 }
 	#include "GuBV4_AABBAABBSweepTest.h"
 #else
-	#include "GuBV4_BoxBoxWperlapTest.h"
+	#include "GuBV4_BoxBoxOverlapTest.h"
 #endif
 
 #include "GuBV4_BoxSweep_Params.h"
@@ -50,7 +50,7 @@ static PX_FORCE_INLINE Vec4V multiply3x3V(const Vec4V p, const PxMat33& mat_Padd
 	return ResV;
 }
 
-// PT: TODO: __fastcall remwped to make it compile everywhere. Revisit.
+// PT: TODO: __fastcall removed to make it compile everywhere. Revisit.
 static bool /*__fastcall*/ triBoxSweep(BoxSweepParams* PX_RESTRICT params, PxU32 primIndex, bool nodeSorting=true)
 {
 	PxU32 VRef0, VRef1, VRef2;
@@ -84,11 +84,11 @@ static bool /*__fastcall*/ triBoxSweep(BoxSweepParams* PX_RESTRICT params, PxU32
 	V4StoreU_Safe(v2V, &triBoxSpace.verts[2].x);
 
 	float Dist;
-	if(triBoxSweepTestBoxSpace_inlined(triBoxSpace, params->mOriginalExtents_Padded, params->mOriginalDir_Padded*params->mStabbedFace.mDistance, params->mOneWperDir_Padded, 1.0f, Dist, params->mBackfaceCulling))
+	if(triBoxSweepTestBoxSpace_inlined(triBoxSpace, params->mOriginalExtents_Padded, params->mOriginalDir_Padded*params->mStabbedFace.mDistance, params->mOneOverDir_Padded, 1.0f, Dist, params->mBackfaceCulling))
 	{
 		// PT: TODO: these muls & divs may not be needed at all - we just pass the unit dir/inverse dir to the sweep code. Revisit. (TA34704)
 		Dist *= params->mStabbedFace.mDistance;
-		params->mOneWperDir_Padded = params->mOneWperOriginalDir / Dist;
+		params->mOneOverDir_Padded = params->mOneOverOriginalDir / Dist;
 		params->mStabbedFace.mDistance = Dist;
 		params->mStabbedFace.mTriangleID = primIndex;
 		// PT: TODO: revisit this (TA34704)
@@ -294,7 +294,7 @@ public:
 				// PT: then replicate part from BV4_BoxSweepSingle:
 				if(b && params->mWorldm_Aligned)
 				{
-					// Mwpe to world space
+					// Move to world space
 					// PT: TODO: optimize (TA34704)
 					hit.mPos = params->mWorldm_Aligned->transform(hit.mPos);
 					hit.mNormal = params->mWorldm_Aligned->rotate(hit.mNormal);
@@ -313,7 +313,7 @@ public:
 }
 
 // PT: for design decisions in this function, refer to the comments of BV4_GenericSweepCB().
-// PT: 'worldm_Aligned' is only here to mwpe back results to world space, but input is already in local space.
+// PT: 'worldm_Aligned' is only here to move back results to world space, but input is already in local space.
 #ifdef SWEEP_AABB_IMPL
 void Sweep_AABB_BV4_CB(const Box& localBox, const PxVec3& localDir, float maxDist, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, SweepUnlimitedCallback callback, void* userData, PxU32 flags, bool nodeSorting)
 #else
@@ -362,7 +362,7 @@ void Sweep_OBB_BV4_CB(const Box& localBox, const PxVec3& localDir, float maxDist
 
 
 
-// New callback-based box sweeps. Reuses code abwpe, allow early exits. Some init code may be done in vain
+// New callback-based box sweeps. Reuses code above, allow early exits. Some init code may be done in vain
 // since the leaf tests are not performed (we don't do box-sweeps-vs-tri since the box is only a BV around
 // the actual shape, say a convex)
 

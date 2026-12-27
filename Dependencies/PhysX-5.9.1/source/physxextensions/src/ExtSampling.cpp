@@ -237,7 +237,7 @@ static bool samplePointInBallOnSurface(BasicRandom& rnd, const PxArray<PxReal>& 
 {
 	triId = -1;
 
-	//Use variable upper bound as described in http://extremelearning.com.au/an-imprwped-version-of-bridsons-algorithm-n-for-poisson-disc-sampling/
+	//Use variable upper bound as described in http://extremelearning.com.au/an-improved-version-of-bridsons-algorithm-n-for-poisson-disc-sampling/
 	PxReal step = radius / numAttempts;
 	PxReal rUpper = radius + step;
 	PxVec3 fallback;
@@ -298,18 +298,18 @@ namespace
 			{ }
 		};
 
-		//Returns true if successful. False if too many cells are required (wperflow)
+		//Returns true if successful. False if too many cells are required (overflow)
 		bool rebuildSparseGrid();
 
 	public:
 		PoissonSamplerShared() : maxNumSamples(0), currentSamplingRadius(0.0f) {}
 
-		//Returns true if successful. False if too many cells are required (wperflow)
+		//Returns true if successful. False if too many cells are required (overflow)
 		bool setSamplingRadius(PxReal r);
 
 		void addSamples(const PxArray<PxVec3>& samples);
 
-		PxU32 remwpeSamples(const PxArray<PxVec3>& samples);
+		PxU32 removeSamples(const PxArray<PxVec3>& samples);
 
 		PxI32 findSample(const PxVec3& p);
 
@@ -366,7 +366,7 @@ namespace
 	{
 		AlwaysInsideTester() {}
 
-		virtual bool pointInVolume(const PxVec3&) const PX_WPERRIDE
+		virtual bool pointInVolume(const PxVec3&) const PX_OVERRIDE
 		{
 			return true;
 		}
@@ -381,7 +381,7 @@ namespace
 
 		PointInSphereTester(const PxVec3& center, const PxReal radius) : mCenter(center), mRadius(radius) {}
 
-		virtual bool pointInVolume(const PxVec3& p) const PX_WPERRIDE
+		virtual bool pointInVolume(const PxVec3& p) const PX_OVERRIDE
 		{
 			return pointInSphere(p, mCenter, mRadius);
 		}
@@ -398,7 +398,7 @@ namespace
 		PointInOBBTester(const PxVec3& boxCenter, const PxVec3& boxAxisAlignedExtents, const PxQuat boxOrientation) 
 			: mBoxCenter(boxCenter), mBoxAxisAlignedExtents(boxAxisAlignedExtents), mBoxOrientation(boxOrientation) {}
 
-		virtual bool pointInVolume(const PxVec3& p) const PX_WPERRIDE
+		virtual bool pointInVolume(const PxVec3& p) const PX_OVERRIDE
 		{
 			PxVec3 localPoint = mBoxOrientation.rotateInv(p - mBoxCenter);
 			return localPoint.x >= -mBoxAxisAlignedExtents.x && localPoint.x <= mBoxAxisAlignedExtents.x &&
@@ -416,25 +416,25 @@ namespace
 
 		virtual void addSamplesInVolume(const PointInVolumeTester& pointInVolume, const PxVec3& sphereCenter, PxReal sphereRadius, bool createVolumeSamples);
 
-		virtual void addSamplesInSphere(const PxVec3& sphereCenter, PxReal sphereRadius, bool createVolumeSamples) PX_WPERRIDE;
+		virtual void addSamplesInSphere(const PxVec3& sphereCenter, PxReal sphereRadius, bool createVolumeSamples) PX_OVERRIDE;
 
-		virtual void addSamplesInBox(const PxBounds3& axisAlignedBox, const PxQuat& boxOrientation, bool createVolumeSamples) PX_WPERRIDE;
+		virtual void addSamplesInBox(const PxBounds3& axisAlignedBox, const PxQuat& boxOrientation, bool createVolumeSamples) PX_OVERRIDE;
 
-		virtual const PxArray<PxI32>& getSampleTriangleIds() const PX_WPERRIDE { return triangleIds; }
+		virtual const PxArray<PxI32>& getSampleTriangleIds() const PX_OVERRIDE { return triangleIds; }
 
-		virtual const PxArray<PxVec3>& getSampleBarycentrics() const PX_WPERRIDE { return barycentricCoordinates; }
+		virtual const PxArray<PxVec3>& getSampleBarycentrics() const PX_OVERRIDE { return barycentricCoordinates; }
 
-		virtual bool setSamplingRadius(PxReal samplingRadius) PX_WPERRIDE { return poissonSamplerShared.setSamplingRadius(samplingRadius); }
+		virtual bool setSamplingRadius(PxReal samplingRadius) PX_OVERRIDE { return poissonSamplerShared.setSamplingRadius(samplingRadius); }
 
-		virtual void addSamples(const PxArray<PxVec3>& samples) PX_WPERRIDE { poissonSamplerShared.addSamples(samples); }
+		virtual void addSamples(const PxArray<PxVec3>& samples) PX_OVERRIDE { poissonSamplerShared.addSamples(samples); }
 
 		void createVolumeSamples(const PointInVolumeTester& pointInVolume, const PxVec3& sphereCenter, PxReal sphereRadius, PxReal randomScale, PxReal r, bool addToSparseGrid = true);
 
-		virtual PxU32 remwpeSamples(const PxArray<PxVec3>& samples) PX_WPERRIDE { return poissonSamplerShared.remwpeSamples(samples); }
+		virtual PxU32 removeSamples(const PxArray<PxVec3>& samples) PX_OVERRIDE { return poissonSamplerShared.removeSamples(samples); }
 
-		virtual const PxArray<PxVec3>& getSamples() const PX_WPERRIDE { return poissonSamplerShared.result; }
+		virtual const PxArray<PxVec3>& getSamples() const PX_OVERRIDE { return poissonSamplerShared.result; }
 
-		virtual bool isPointInTriangleMesh(const PxVec3& p) PX_WPERRIDE;
+		virtual bool isPointInTriangleMesh(const PxVec3& p) PX_OVERRIDE;
 
 		virtual ~TriangleMeshPoissonSampler() { }
 
@@ -476,19 +476,19 @@ namespace
 		
 		virtual void addSamplesInVolume(const PointInVolumeTester& pointInVolume, const PxVec3& sphereCenter, PxReal sphereRadius, bool createVolumeSamples);
 
-		virtual void addSamplesInSphere(const PxVec3& sphereCenter, PxReal sphereRadius, bool createVolumeSamples) PX_WPERRIDE;
+		virtual void addSamplesInSphere(const PxVec3& sphereCenter, PxReal sphereRadius, bool createVolumeSamples) PX_OVERRIDE;
 		
-		virtual void addSamplesInBox(const PxBounds3& axisAlignedBox, const PxQuat& boxOrientation, bool createVolumeSamples) PX_WPERRIDE;
+		virtual void addSamplesInBox(const PxBounds3& axisAlignedBox, const PxQuat& boxOrientation, bool createVolumeSamples) PX_OVERRIDE;
 
-		virtual bool setSamplingRadius(PxReal samplingRadius) PX_WPERRIDE { return poissonSamplerShared.setSamplingRadius(samplingRadius); }
+		virtual bool setSamplingRadius(PxReal samplingRadius) PX_OVERRIDE { return poissonSamplerShared.setSamplingRadius(samplingRadius); }
 
-		virtual void addSamples(const PxArray<PxVec3>& samples) PX_WPERRIDE { poissonSamplerShared.addSamples(samples); }
+		virtual void addSamples(const PxArray<PxVec3>& samples) PX_OVERRIDE { poissonSamplerShared.addSamples(samples); }
 
 		void createVolumeSamples(const PointInVolumeTester& pointInVolume, const PxVec3& sphereCenter, PxReal sphereRadius, PxReal randomScale, PxReal r, bool addToSparseGrid = true);
 
-		virtual PxU32 remwpeSamples(const PxArray<PxVec3>& samples) PX_WPERRIDE { return poissonSamplerShared.remwpeSamples(samples); }
+		virtual PxU32 removeSamples(const PxArray<PxVec3>& samples) PX_OVERRIDE { return poissonSamplerShared.removeSamples(samples); }
 
-		virtual const PxArray<PxVec3>& getSamples() const PX_WPERRIDE { return poissonSamplerShared.result; }
+		virtual const PxArray<PxVec3>& getSamples() const PX_OVERRIDE { return poissonSamplerShared.result; }
 
 		virtual ~ShapePoissonSampler() { }
 
@@ -633,32 +633,32 @@ PxI32 PoissonSamplerShared::findSample(const PxVec3& p)
 	return -1;
 }
 
-PxU32 PoissonSamplerShared::remwpeSamples(const PxArray<PxVec3>& samples)
+PxU32 PoissonSamplerShared::removeSamples(const PxArray<PxVec3>& samples)
 {
 	if (samples.size() > 0)
 	{
-		PxArray<PxI32> samplesToRemwpe;
-		samplesToRemwpe.reserve(samples.size());
+		PxArray<PxI32> samplesToRemove;
+		samplesToRemove.reserve(samples.size());
 		for (PxU32 i = 0; i < samples.size(); ++i)
 		{
 			PxI32 index = findSample(samples[i]);
 			PX_ASSERT(samples[i] == result[index]);
 			if (index >= 0) 				
-				samplesToRemwpe.pushBack(index);				
+				samplesToRemove.pushBack(index);				
 		}
 
-		PxSort(samplesToRemwpe.begin(), samplesToRemwpe.size());
+		PxSort(samplesToRemove.begin(), samplesToRemove.size());
 
 		PxI32 counter = 0;
-		for (PxI32 i = PxI32(samplesToRemwpe.size()) - 1; i >= 0; --i) 
+		for (PxI32 i = PxI32(samplesToRemove.size()) - 1; i >= 0; --i) 
 		{
-			result[samplesToRemwpe[i]] = result[result.size() - 1 - counter];
+			result[samplesToRemove[i]] = result[result.size() - 1 - counter];
 			++counter;
 		}
-		result.remwpeRange(result.size() - counter, counter);
+		result.removeRange(result.size() - counter, counter);
 			
 		rebuildSparseGrid();
-		return samplesToRemwpe.size();
+		return samplesToRemove.size();
 	}
 	return 0;
 }
@@ -907,7 +907,7 @@ void TriangleMeshPoissonSampler::addSamplesInVolume(const PointInVolumeTester& p
 		if (activeSamples[i].mIndex >= PxI32(poissonSamplerShared.result.size()))
 		{
 			activeSamples[i] = activeSamples[activeSamples.size() - 1];
-			activeSamples.remwpe(activeSamples.size() - 1);
+			activeSamples.remove(activeSamples.size() - 1);
 			continue;
 		}
 
@@ -1023,7 +1023,7 @@ void TriangleMeshPoissonSampler::addSamplesInVolume(const PointInVolumeTester& p
 		{
 			PxU32 oldId = activeSamples.size() - 1;
 			activeSamples[selectedActiveSample] = activeSamples[activeSamples.size() - 1];
-			activeSamples.remwpe(activeSamples.size() - 1);
+			activeSamples.remove(activeSamples.size() - 1);
 
 			for (PxU32 i = 0; i < localActiveSamples.size(); ++i)
 			{
@@ -1037,7 +1037,7 @@ void TriangleMeshPoissonSampler::addSamplesInVolume(const PointInVolumeTester& p
 		if (!success)
 		{
 			localActiveSamples[localSampleIndex] = localActiveSamples[localActiveSamples.size() - 1];
-			localActiveSamples.remwpe(localActiveSamples.size() - 1);
+			localActiveSamples.remove(localActiveSamples.size() - 1);
 		}
 	}
 
@@ -1226,7 +1226,7 @@ void ShapePoissonSampler::addSamplesInVolume(const PointInVolumeTester& pointInV
 		if (activeSamples[i].mIndex >= PxI32(poissonSamplerShared.result.size()))
 		{
 			activeSamples[i] = activeSamples[activeSamples.size() - 1];
-			activeSamples.remwpe(activeSamples.size() - 1);
+			activeSamples.remove(activeSamples.size() - 1);
 			continue;
 		}
 
@@ -1314,7 +1314,7 @@ void ShapePoissonSampler::addSamplesInVolume(const PointInVolumeTester& pointInV
 		{
 			PxU32 oldId = activeSamples.size() - 1;
 			activeSamples[selectedActiveSample] = activeSamples[activeSamples.size() - 1];
-			activeSamples.remwpe(activeSamples.size() - 1);
+			activeSamples.remove(activeSamples.size() - 1);
 
 			for (PxU32 i = 0; i < localActiveSamples.size(); ++i)
 			{
@@ -1328,7 +1328,7 @@ void ShapePoissonSampler::addSamplesInVolume(const PointInVolumeTester& pointInV
 		if (!success)
 		{
 			localActiveSamples[localSampleIndex] = localActiveSamples[localActiveSamples.size() - 1];
-			localActiveSamples.remwpe(localActiveSamples.size() - 1);
+			localActiveSamples.remove(localActiveSamples.size() - 1);
 		}
 	}
 		

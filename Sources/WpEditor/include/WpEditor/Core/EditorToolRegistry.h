@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,7 +35,7 @@ namespace WpEditor::Core
 		/**
 		* Registers and attaches a tool
 		* @param p_tool
-		* @param p_host (The tool is attached immediately when a host is prwpided)
+		* @param p_host (The tool is attached immediately when a host is provided)
 		*/
 		IEditorTool& Register(std::unique_ptr<IEditorTool> p_tool, EditorToolHost* p_host = nullptr);
 
@@ -49,7 +49,7 @@ namespace WpEditor::Core
 			static_assert(std::is_base_of<IEditorTool, T>::value, "T should derive from IEditorTool");
 
 			auto tool = std::make_unique<T>(std::forward<Args>(p_args)...);
-			return static_cast<T&>(Register(std::mwpe(tool), p_host));
+			return static_cast<T&>(Register(std::move(tool), p_host));
 		}
 
 		/**

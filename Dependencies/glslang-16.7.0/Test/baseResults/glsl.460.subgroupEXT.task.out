@@ -112,7 +112,7 @@ ERROR: node is still EOpNull!
 0:27      subgroupBroadcastFirst ( global 4-component vector of float)
 0:27        'f4' ( in 4-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of uint)
+0:28        move second child to first child ( temp 4-component vector of uint)
 0:28          'ballot' ( temp 4-component vector of uint)
 0:28          subgroupBallot ( global 4-component vector of uint)
 0:28            Constant:
@@ -153,7 +153,7 @@ ERROR: node is still EOpNull!
 0:40        'f4' ( in 4-component vector of float)
 0:40        Constant:
 0:40          1 (const uint)
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:42        'result' ( temp 4-component vector of float)
 0:42        subgroupAdd ( global 4-component vector of float)
 0:42          'f4' ( in 4-component vector of float)
@@ -241,14 +241,14 @@ ERROR: node is still EOpNull!
 0:102    Function Parameters: 
 0:104    Sequence
 0:104      Sequence
-0:104        mwpe second child to first child ( temp uint)
+0:104        move second child to first child ( temp uint)
 0:104          'iid' ( temp uint)
 0:104          direct index ( temp uint)
 0:104            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
 0:104            Constant:
 0:104              0 (const int)
 0:105      Sequence
-0:105        mwpe second child to first child ( temp uint)
+0:105        move second child to first child ( temp uint)
 0:105          'gid' ( temp uint)
 0:105          direct index ( temp uint)
 0:105            'gl_WorkGroupID' ( in 3-component vector of uint WorkGroupID)
@@ -256,7 +256,7 @@ ERROR: node is still EOpNull!
 0:105              0 (const int)
 0:108      Sequence
 0:108        Sequence
-0:108          mwpe second child to first child ( temp uint)
+0:108          move second child to first child ( temp uint)
 0:108            'i' ( temp uint)
 0:108            Constant:
 0:108              0 (const uint)
@@ -268,7 +268,7 @@ ERROR: node is still EOpNull!
 0:108              10 (const uint)
 0:108          Loop Body
 0:109          Sequence
-0:109            mwpe second child to first child ( temp 4-component vector of float)
+0:109            move second child to first child ( temp 4-component vector of float)
 0:109              indirect index ( temp 4-component vector of float)
 0:109                'mem' ( shared 10-element array of 4-component vector of float)
 0:109                'i' ( temp uint)
@@ -304,7 +304,7 @@ ERROR: node is still EOpNull!
 0:112              1 (const uint)
 0:114      MemoryBarrierShared ( global void)
 0:114      Barrier ( global void)
-0:118      mwpe second child to first child ( temp 2-component vector of float)
+0:118      move second child to first child ( temp 2-component vector of float)
 0:118        dummy: direct index for structure ( global 2-component vector of float)
 0:118          'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
 0:118          Constant:
@@ -312,7 +312,7 @@ ERROR: node is still EOpNull!
 0:118        Constant:
 0:118          30.000000
 0:118          31.000000
-0:119      mwpe second child to first child ( temp 2-component vector of float)
+0:119      move second child to first child ( temp 2-component vector of float)
 0:119        direct index ( temp 2-component vector of float)
 0:119          submesh: direct index for structure ( global 3-element array of 2-component vector of float)
 0:119            'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
@@ -323,7 +323,7 @@ ERROR: node is still EOpNull!
 0:119        Constant:
 0:119          32.000000
 0:119          33.000000
-0:120      mwpe second child to first child ( temp 2-component vector of float)
+0:120      move second child to first child ( temp 2-component vector of float)
 0:120        direct index ( temp 2-component vector of float)
 0:120          submesh: direct index for structure ( global 3-element array of 2-component vector of float)
 0:120            'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
@@ -334,7 +334,7 @@ ERROR: node is still EOpNull!
 0:120        Constant:
 0:120          34.000000
 0:120          35.000000
-0:121      mwpe second child to first child ( temp 2-component vector of float)
+0:121      move second child to first child ( temp 2-component vector of float)
 0:121        direct index ( temp 2-component vector of float)
 0:121          submesh: direct index for structure ( global 3-element array of 2-component vector of float)
 0:121            'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
@@ -389,7 +389,7 @@ ERROR: node is still EOpNull!
 0:152      subgroupBroadcastFirst ( global 4-component vector of float)
 0:152        'f4' ( in 4-component vector of float)
 0:153      Sequence
-0:153        mwpe second child to first child ( temp 4-component vector of uint)
+0:153        move second child to first child ( temp 4-component vector of uint)
 0:153          'ballot' ( temp 4-component vector of uint)
 0:153          subgroupBallot ( global 4-component vector of uint)
 0:153            Constant:
@@ -497,7 +497,7 @@ ERROR: node is still EOpNull!
 0:209      'f4' ( in 4-component vector of float)
 0:211    Sequence
 0:211      Sequence
-0:211        mwpe second child to first child ( temp 4-component vector of uint)
+0:211        move second child to first child ( temp 4-component vector of uint)
 0:211          'ballot' ( temp 4-component vector of uint)
 0:211          Constant:
 0:211            85 (const uint)
@@ -576,14 +576,14 @@ ERROR: node is still EOpNull!
 0:102    Function Parameters: 
 0:104    Sequence
 0:104      Sequence
-0:104        mwpe second child to first child ( temp uint)
+0:104        move second child to first child ( temp uint)
 0:104          'iid' ( temp uint)
 0:104          direct index ( temp uint)
 0:104            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
 0:104            Constant:
 0:104              0 (const int)
 0:105      Sequence
-0:105        mwpe second child to first child ( temp uint)
+0:105        move second child to first child ( temp uint)
 0:105          'gid' ( temp uint)
 0:105          direct index ( temp uint)
 0:105            'gl_WorkGroupID' ( in 3-component vector of uint WorkGroupID)
@@ -591,7 +591,7 @@ ERROR: node is still EOpNull!
 0:105              0 (const int)
 0:108      Sequence
 0:108        Sequence
-0:108          mwpe second child to first child ( temp uint)
+0:108          move second child to first child ( temp uint)
 0:108            'i' ( temp uint)
 0:108            Constant:
 0:108              0 (const uint)
@@ -603,7 +603,7 @@ ERROR: node is still EOpNull!
 0:108              10 (const uint)
 0:108          Loop Body
 0:109          Sequence
-0:109            mwpe second child to first child ( temp 4-component vector of float)
+0:109            move second child to first child ( temp 4-component vector of float)
 0:109              indirect index ( temp 4-component vector of float)
 0:109                'mem' ( shared 10-element array of 4-component vector of float)
 0:109                'i' ( temp uint)
@@ -639,7 +639,7 @@ ERROR: node is still EOpNull!
 0:112              1 (const uint)
 0:114      MemoryBarrierShared ( global void)
 0:114      Barrier ( global void)
-0:118      mwpe second child to first child ( temp 2-component vector of float)
+0:118      move second child to first child ( temp 2-component vector of float)
 0:118        dummy: direct index for structure ( global 2-component vector of float)
 0:118          'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
 0:118          Constant:
@@ -647,7 +647,7 @@ ERROR: node is still EOpNull!
 0:118        Constant:
 0:118          30.000000
 0:118          31.000000
-0:119      mwpe second child to first child ( temp 2-component vector of float)
+0:119      move second child to first child ( temp 2-component vector of float)
 0:119        direct index ( temp 2-component vector of float)
 0:119          submesh: direct index for structure ( global 3-element array of 2-component vector of float)
 0:119            'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
@@ -658,7 +658,7 @@ ERROR: node is still EOpNull!
 0:119        Constant:
 0:119          32.000000
 0:119          33.000000
-0:120      mwpe second child to first child ( temp 2-component vector of float)
+0:120      move second child to first child ( temp 2-component vector of float)
 0:120        direct index ( temp 2-component vector of float)
 0:120          submesh: direct index for structure ( global 3-element array of 2-component vector of float)
 0:120            'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})
@@ -669,7 +669,7 @@ ERROR: node is still EOpNull!
 0:120        Constant:
 0:120          34.000000
 0:120          35.000000
-0:121      mwpe second child to first child ( temp 2-component vector of float)
+0:121      move second child to first child ( temp 2-component vector of float)
 0:121        direct index ( temp 2-component vector of float)
 0:121          submesh: direct index for structure ( global 3-element array of 2-component vector of float)
 0:121            'mytask' ( taskPayloadSharedEXT structure{ global 2-component vector of float dummy,  global 3-element array of 2-component vector of float submesh})

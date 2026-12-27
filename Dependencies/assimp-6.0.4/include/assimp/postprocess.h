@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -130,13 +130,13 @@ enum aiPostProcessSteps
     aiProcess_Triangulate = 0x8,
 
     // -------------------------------------------------------------------------
-    /** <hr>Remwpes some parts of the data structure (animations, materials,
+    /** <hr>Removes some parts of the data structure (animations, materials,
      *  light sources, cameras, textures, vertex components).
      *
-     * The  components to be remwped are specified in a separate
+     * The  components to be removed are specified in a separate
      * importer property, <tt>#AI_CONFIG_PP_RVC_FLAGS</tt>. This is quite useful
      * if you don't need all parts of the output structure. Vertex colors
-     * are rarely used today for example... Calling this step to remwpe unneeded
+     * are rarely used today for example... Calling this step to remove unneeded
      * data from the pipeline as early as possible results in increased
      * performance and a more optimized output data structure.
      * This step is also useful if you want to force Assimp to recompute
@@ -153,7 +153,7 @@ enum aiPostProcessSteps
      * this step, unneeded components are excluded as early as possible
      * thus opening more room for internal optimizations.
      */
-    aiProcess_RemwpeComponent = 0x10,
+    aiProcess_RemoveComponent = 0x10,
 
     // -------------------------------------------------------------------------
     /** <hr>Generates normals for all faces of all meshes.
@@ -206,7 +206,7 @@ enum aiPostProcessSteps
     aiProcess_SplitLargeMeshes = 0x80,
 
     // -------------------------------------------------------------------------
-    /** <hr>Remwpes the node graph and pre-transforms all vertices with
+    /** <hr>Removes the node graph and pre-transforms all vertices with
     * the local transformation matrices of their nodes.
     *
     * If the resulting scene can be reduced to a single mesh, with a single
@@ -219,7 +219,7 @@ enum aiPostProcessSteps
     * In either case, for rendering, you can
     * simply render all meshes in order - you don't need to pay
     * attention to local transformations and the node hierarchy.
-    * Animations are remwped during this step.
+    * Animations are removed during this step.
     * This step is intended for applications without a scenegraph.
     * The step CAN cause some problems: if e.g. a mesh of the asset
     * contains normals and another, using the same material index, does not,
@@ -236,7 +236,7 @@ enum aiPostProcessSteps
     *  to a maximum value.
     *
     * If any vertex is affected by more than the maximum number of bones, the least
-    * important vertex weights are remwped and the remaining vertex weights are
+    * important vertex weights are removed and the remaining vertex weights are
     * renormalized so that the weights still sum up to 1.
     * The default bone weight limit is 4 (defined as <tt>#AI_LMW_MAX_WEIGHTS</tt> in
     * config.h), but you can use the <tt>#AI_CONFIG_PP_LBW_MAX_WEIGHTS</tt> importer
@@ -278,7 +278,7 @@ enum aiPostProcessSteps
     // -------------------------------------------------------------------------
     /** <hr>Reorders triangles for better vertex cache locality.
      *
-     * The step tries to imprwpe the ACMR (average post-transform vertex cache
+     * The step tries to improve the ACMR (average post-transform vertex cache
      * miss ratio) for all meshes. The implementation runs in O(n) and is
      * roughly based on the 'tipsify' algorithm (see <a href="
      * http://www.cs.princeton.edu/gfx/pubs/Sander_2007_%3ETR/tipsy.pdf">this
@@ -288,10 +288,10 @@ enum aiPostProcessSteps
      * be of interest to you. The <tt>#AI_CONFIG_PP_ICL_PTCACHE_SIZE</tt>
      * importer property can be used to fine-tune the cache optimization.
      */
-    aiProcess_ImprwpeCacheLocality = 0x800,
+    aiProcess_ImproveCacheLocality = 0x800,
 
     // -------------------------------------------------------------------------
-    /** <hr>Searches for redundant/unreferenced materials and remwpes them.
+    /** <hr>Searches for redundant/unreferenced materials and removes them.
      *
      * This is especially useful in combination with the
      * #aiProcess_PreTransformVertices and #aiProcess_OptimizeMeshes flags.
@@ -309,7 +309,7 @@ enum aiPostProcessSteps
      * specify this flag. Alternatively take a look at the
      * <tt>#AI_CONFIG_PP_RRM_EXCLUDE_LIST</tt> importer property.
      */
-    aiProcess_RemwpeRedundantMaterials = 0x1000,
+    aiProcess_RemoveRedundantMaterials = 0x1000,
 
     // -------------------------------------------------------------------------
     /** <hr>This step tries to determine which meshes have normal vectors
@@ -346,7 +346,7 @@ enum aiPostProcessSteps
      *  returns, just one bit is set in aiMesh::mPrimitiveTypes. This is
      *  especially useful for real-time rendering where point and line
      *  primitives are often ignored or rendered separately.
-     *  You can use the <tt>#AI_CONFIG_PP_SBP_REMWPE</tt> importer property to
+     *  You can use the <tt>#AI_CONFIG_PP_SBP_REMOVE</tt> importer property to
      *  specify which primitive types you need. This can be used to easily
      *  exclude lines and points, which are rarely used, from the import.
     */
@@ -358,14 +358,14 @@ enum aiPostProcessSteps
      *
      * A face is 'degenerate' if one or more of its points are identical.
      * To have the degenerate stuff not only detected and collapsed but
-     * remwped, try one of the following procedures:
+     * removed, try one of the following procedures:
      * <br><b>1.</b> (if you support lines and points for rendering but don't
      *    want the degenerates)<br>
      * <ul>
      *   <li>Specify the #aiProcess_FindDegenerates flag.
      *   </li>
-     *   <li>Set the <tt>#AI_CONFIG_PP_FD_REMWPE</tt> importer property to
-     *       1. This will cause the step to remwpe degenerate triangles from the
+     *   <li>Set the <tt>#AI_CONFIG_PP_FD_REMOVE</tt> importer property to
+     *       1. This will cause the step to remove degenerate triangles from the
      *       import as soon as they're detected. They won't pass any further
      *       pipeline steps.
      *   </li>
@@ -374,22 +374,22 @@ enum aiPostProcessSteps
      * <ul>
      *   <li>Specify the #aiProcess_FindDegenerates flag.
      *   </li>
-     *   <li>Specify the #aiProcess_SortByPType flag. This mwpes line and
+     *   <li>Specify the #aiProcess_SortByPType flag. This moves line and
      *     point primitives to separate meshes.
      *   </li>
-     *   <li>Set the <tt>#AI_CONFIG_PP_SBP_REMWPE</tt> importer property to
+     *   <li>Set the <tt>#AI_CONFIG_PP_SBP_REMOVE</tt> importer property to
      *       @code aiPrimitiveType_POINT | aiPrimitiveType_LINE
      *       @endcode to cause SortByPType to reject point
      *       and line meshes from the scene.
      *   </li>
      * </ul>
      *
-     * This step also remwpes very small triangles with a surface area smaller
+     * This step also removes very small triangles with a surface area smaller
      * than 10^-6. If you rely on having these small triangles, or notice holes
      * in your model, set the property <tt>#AI_CONFIG_PP_FD_CHECKAREA</tt> to
      * false.
      * @note Degenerate polygons are not necessarily evil and that's why
-     * they're not remwped by default. There are several file formats which
+     * they're not removed by default. There are several file formats which
      * don't support lines or points, and some exporters bypass the
      * format specification and write them as degenerate triangles instead.
     */
@@ -397,13 +397,13 @@ enum aiPostProcessSteps
 
     // -------------------------------------------------------------------------
     /** <hr>This step searches all meshes for invalid data, such as zeroed
-     *  normal vectors or invalid UV coords and remwpes/fixes them. This is
+     *  normal vectors or invalid UV coords and removes/fixes them. This is
      *  intended to get rid of some common exporter errors.
      *
      * This is especially useful for normals. If they are invalid, and
-     * the step recognizes this, they will be remwped and can later
+     * the step recognizes this, they will be removed and can later
      * be recomputed, i.e. by the #aiProcess_GenSmoothNormals flag.<br>
-     * The step will also remwpe meshes that are infinitely small and reduce
+     * The step will also remove meshes that are infinitely small and reduce
      * animation tracks consisting of hundreds if redundant keys to a single
      * key. The <tt>AI_CONFIG_PP_FID_ANIM_ACCURACY</tt> config property decides
      * the accuracy of the check for duplicate animation tracks.
@@ -451,7 +451,7 @@ enum aiPostProcessSteps
      *  This step takes a while, so don't use it if speed is a concern.
      *  Its main purpose is to workaround the fact that many export
      *  file formats don't support instanced meshes, so exporters need to
-     *  duplicate meshes. This step remwpes the duplicates again. Please
+     *  duplicate meshes. This step removes the duplicates again. Please
      *  note that Assimp does not currently support per-node material
      *  assignment to meshes, which means that identical meshes with
      *  different materials are currently *not* joined, although this is
@@ -541,7 +541,7 @@ enum aiPostProcessSteps
     aiProcess_SplitByBoneCount  = 0x2000000,
 
     // -------------------------------------------------------------------------
-    /** <hr>This step remwpes bones losslessly or according to some threshold.
+    /** <hr>This step removes bones losslessly or according to some threshold.
      *
      *  In some cases (i.e. formats that require it) exporters are forced to
      *  assign dummy bone weights to otherwise static meshes assigned to
@@ -550,8 +550,8 @@ enum aiPostProcessSteps
      *  the data in that regard.
      *
      *  Use <tt>#AI_CONFIG_PP_DB_THRESHOLD</tt> to control this.
-     *  Use <tt>#AI_CONFIG_PP_DB_ALL_OR_NONE</tt> if you want bones remwped if and
-     *  only if all bones within the scene qualify for remwpal.
+     *  Use <tt>#AI_CONFIG_PP_DB_ALL_OR_NONE</tt> if you want bones removed if and
+     *  only if all bones within the scene qualify for removal.
     */
     aiProcess_Debone  = 0x4000000,
 
@@ -560,7 +560,7 @@ enum aiPostProcessSteps
     // -------------------------------------------------------------------------
     /** <hr>This step will perform a global scale of the model.
     *
-    *  Some importers are prwpiding a mechanism to define a scaling unit for the
+    *  Some importers are providing a mechanism to define a scaling unit for the
     *  model. This post processing step can be used to do so. You need to get the
     *  global scaling from your importer settings like in FBX. Use the flag
     *  AI_CONFIG_GLOBAL_SCALE_FACTOR_KEY from the global property table to configure this.
@@ -572,7 +572,7 @@ enum aiPostProcessSteps
     // -------------------------------------------------------------------------
     /** <hr>A postprocessing step to embed of textures.
      *
-     *  This will remwpe external data dependencies for textures.
+     *  This will remove external data dependencies for textures.
      *  If a texture's file does not exist at the specified path
      *  (due, for instance, to an absolute path generated on another system),
      *  it will check if a file with the same name exists at the root folder
@@ -652,7 +652,7 @@ enum aiPostProcessSteps
   *  @brief Default postprocess configuration optimizing the data for real-time rendering.
   *
   *  Unlike #aiProcessPreset_TargetRealtime_Fast, this configuration
-  *  performs some extra optimizations to imprwpe rendering speed and
+  *  performs some extra optimizations to improve rendering speed and
   *  to minimize memory usage. It could be a good choice for a level editor
   *  environment where import speed is not so important.
   *
@@ -667,9 +667,9 @@ enum aiPostProcessSteps
     aiProcess_CalcTangentSpace              |  \
     aiProcess_GenSmoothNormals              |  \
     aiProcess_JoinIdenticalVertices         |  \
-    aiProcess_ImprwpeCacheLocality          |  \
+    aiProcess_ImproveCacheLocality          |  \
     aiProcess_LimitBoneWeights              |  \
-    aiProcess_RemwpeRedundantMaterials      |  \
+    aiProcess_RemoveRedundantMaterials      |  \
     aiProcess_SplitLargeMeshes              |  \
     aiProcess_Triangulate                   |  \
     aiProcess_GenUVCoords                   |  \

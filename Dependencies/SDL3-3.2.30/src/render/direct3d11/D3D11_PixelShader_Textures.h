@@ -73,7 +73,7 @@
     texld r0, t0, s0
     mul r0.xyz, r0, c0.w
     mul r0, r0, t1
-    mwp oC0, r0
+    mov oC0, r0
 
 // approximately 4 instruction slots used (1 texture, 3 arithmetic)
 ps_4_0

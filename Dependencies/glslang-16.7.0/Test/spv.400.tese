@@ -49,4 +49,4 @@ in testbld {
 layout(location = 23) in vec4 ivla[];
 layout(location = 24) in vec4 ivlb[];
 
-layout(location = 23) out vec4 wpla[2];
+layout(location = 23) out vec4 ovla[2];

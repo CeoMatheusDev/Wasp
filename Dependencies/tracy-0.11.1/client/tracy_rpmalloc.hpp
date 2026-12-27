@@ -1,6 +1,6 @@
 /* rpmalloc.h  -  Memory allocator  -  Public Domain  -  2016 Mattias Jansson
  *
- * This library prwpides a cross-platform lock free thread caching malloc implementation in C11.
+ * This library provides a cross-platform lock free thread caching malloc implementation in C11.
  * The latest source code is always available at
  *
  * https://github.com/mjansson/rpmalloc
@@ -47,13 +47,13 @@ namespace tracy
 #endif
 
 //! Define RPMALLOC_CONFIGURABLE to enable configuring sizes. Will introduce
-//  a very small wperhead due to some size calculations not being compile time constants
+//  a very small overhead due to some size calculations not being compile time constants
 #ifndef RPMALLOC_CONFIGURABLE
 #define RPMALLOC_CONFIGURABLE 0
 #endif
 
 //! Define RPMALLOC_FIRST_CLASS_HEAPS to enable heap based API (rpmalloc_heap_* functions).
-//  Will introduce a very small wperhead to track fully allocated spans in heaps
+//  Will introduce a very small overhead to track fully allocated spans in heaps
 #ifndef RPMALLOC_FIRST_CLASS_HEAPS
 #define RPMALLOC_FIRST_CLASS_HEAPS 0
 #endif
@@ -173,7 +173,7 @@ typedef struct rpmalloc_config_t {
 	//  is defined to 1.
 	size_t span_size;
 	//! Number of spans to map at each request to map new virtual memory blocks. This can
-	//  be used to minimize the system call wperhead at the cost of virtual memory address
+	//  be used to minimize the system call overhead at the cost of virtual memory address
 	//  space. The extra mapped pages will not be written until actually used, so physical
 	//  committed memory should not be affected in the default implementation. Will be
 	//  aligned to a multiple of spans that match memory page size in case of huge pages.

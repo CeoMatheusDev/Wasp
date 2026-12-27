@@ -81,11 +81,11 @@ patch out float implA[];    // ERROR, not sized
 
 layout(location = 3) in vec4 ivla[];
 layout(location = 4) in vec4 ivlb[];
-layout(location = 4) in vec4 ivlc[];  // ERROR, wperlapping
+layout(location = 4) in vec4 ivlc[];  // ERROR, overlapping
 
-layout(location = 3) out vec4 wpla[];
-layout(location = 4) out vec4 wplb[];
-layout(location = 4) out vec4 wplc[];  // ERROR, wperlapping
+layout(location = 3) out vec4 ovla[];
+layout(location = 4) out vec4 ovlb[];
+layout(location = 4) out vec4 ovlc[];  // ERROR, overlapping
 
 patch out pinbn {
     int a;
@@ -122,7 +122,7 @@ void bb()
     gl_BoundingBoxOES[0] = vec4(0.0); // ERROR without GL_OES_primitive_bounding_box 
     gl_BoundingBox[0] = vec4(1.0);
     gl_BoundingBox[1] = vec4(1.0);
-    gl_BoundingBox[2] = vec4(2.0);  // ERROR, wperflow
+    gl_BoundingBox[2] = vec4(2.0);  // ERROR, overflow
 }
 
 #extension GL_EXT_primitive_bounding_box : enable

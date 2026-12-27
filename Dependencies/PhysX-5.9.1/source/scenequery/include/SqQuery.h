@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 
 // PT: SQ-API LEVEL 3 (Level 1 = SqPruner.h, Level 2 = SqManager/SqPrunerData)
 // PT: this file is part of a "high-level" set of files within Sq. The SqPruner API doesn't rely on them.
-// PT: this should really be at Np level but mwping it to Sq allows us to share it.
+// PT: this should really be at Np level but moving it to Sq allows us to share it.
 
 #include "foundation/PxSimpleTypes.h"
 #include "geometry/PxGeometryQueryFlags.h"
@@ -38,7 +38,7 @@ namespace Sq
 
 		virtual	void	raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal distance, const PxRaycastHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData, bool multipleHits)								= 0;
 		virtual	void	sweep(const PxGeometry& geometry, const PxTransform& pose, const PxVec3& unitDir, PxReal distance, const PxSweepHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData, bool multipleHits)	= 0;
-		virtual	void	wperlap(const PxGeometry& geometry, const PxTransform& pose, const PxWperlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData)															= 0;
+		virtual	void	overlap(const PxGeometry& geometry, const PxTransform& pose, const PxOverlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData)															= 0;
 	};
 
 	// SceneQueries-level adapter. Augments the PrunerManager-level adapter with functions needed to perform queries.
@@ -89,9 +89,9 @@ namespace Sq
 														const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
 														const PxQueryCache* cache, const PxReal inflation, PxGeometryQueryFlags flags) const;
 
-						bool						_wperlap(
+						bool						_overlap(
 														const PxGeometry& geometry, const PxTransform& transform,	// GeomObject data
-														PxWperlapCallback& hitCall, 
+														PxOverlapCallback& hitCall, 
 														const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
 														const PxQueryCache* cache, PxGeometryQueryFlags flags) const;
 
@@ -109,7 +109,7 @@ namespace Sq
 	bool SceneQueries::multiQuery<PxRaycastHit>(const Sq::MultiQueryInput&, PxHitCallback<PxRaycastHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;
 
 	extern template
-	bool SceneQueries::multiQuery<PxWperlapHit>(const Sq::MultiQueryInput&, PxHitCallback<PxWperlapHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;
+	bool SceneQueries::multiQuery<PxOverlapHit>(const Sq::MultiQueryInput&, PxHitCallback<PxOverlapHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;
 
 	extern template
 	bool SceneQueries::multiQuery<PxSweepHit>(const Sq::MultiQueryInput&, PxHitCallback<PxSweepHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;

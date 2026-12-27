@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -24,7 +24,7 @@ namespace WpUI::Widgets::Texts
 		TextLabelled(const std::string& p_content = "", const std::string& p_label = "");
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 
 	public:
 		std::string label;

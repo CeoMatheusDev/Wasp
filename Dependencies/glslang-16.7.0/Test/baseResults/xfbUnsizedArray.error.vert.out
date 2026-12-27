@@ -11,10 +11,10 @@ ERROR: node is still EOpNull!
 0:9    Function Parameters: 
 0:11    Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:11          'result' ( temp 4-component vector of float)
 0:11          'in_vs' ( in 4-component vector of float)
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        direct index (layout( xfb_buffer=0 xfb_offset=0) smooth temp 4-component vector of float)
 0:13          'xfb_buffer' (layout( xfb_buffer=0 xfb_offset=0) smooth out unsized 1-element array of 4-component vector of float)
 0:13          Constant:
@@ -23,7 +23,7 @@ ERROR: node is still EOpNull!
 0:13          'result' ( temp 4-component vector of float)
 0:13          Constant:
 0:13            2.000000
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:15        'out_vs' ( smooth out 4-component vector of float)
 0:15        'result' ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -45,10 +45,10 @@ ERROR: node is still EOpNull!
 0:9    Function Parameters: 
 0:11    Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:11          'result' ( temp 4-component vector of float)
 0:11          'in_vs' ( in 4-component vector of float)
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        direct index (layout( xfb_buffer=0 xfb_offset=0) smooth temp 4-component vector of float)
 0:13          'xfb_buffer' (layout( xfb_buffer=0 xfb_offset=0) smooth out 1-element array of 4-component vector of float)
 0:13          Constant:
@@ -57,7 +57,7 @@ ERROR: node is still EOpNull!
 0:13          'result' ( temp 4-component vector of float)
 0:13          Constant:
 0:13            2.000000
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:15        'out_vs' ( smooth out 4-component vector of float)
 0:15        'result' ( temp 4-component vector of float)
 0:?   Linker Objects

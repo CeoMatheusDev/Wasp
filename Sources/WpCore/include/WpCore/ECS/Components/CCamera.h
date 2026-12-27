@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,18 +33,18 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		std::string GetName() wperride;
+		std::string GetName() override;
 
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 		/**
-		* Sets the fwp of the camera to the given value
+		* Sets the fov of the camera to the given value
 		* @param p_value
 		*/
-		void SetFwp(float p_value);
+		void SetFov(float p_value);
 
         /**
         * Sets the size of the camera to the given value
@@ -89,9 +89,9 @@ namespace WpCore::ECS::Components
         void SetProjectionMode(WpRendering::Settings::EProjectionMode p_projectionMode);
 
 		/**
-		* Returns the fwp of the camera
+		* Returns the fov of the camera
 		*/
-		float GetFwp() const;
+		float GetFov() const;
 
         /**
         * Returns the size of the camera
@@ -138,20 +138,20 @@ namespace WpCore::ECS::Components
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Deserialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Defines how the component should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	private:
 		WpRendering::Entities::Camera m_camera;

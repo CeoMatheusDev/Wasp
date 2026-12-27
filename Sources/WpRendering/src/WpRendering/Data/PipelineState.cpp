@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -12,7 +12,7 @@ WpRendering::Data::PipelineState::PipelineState() :
 	culling(true),
 	dither(false),
 	polygonOffsetFill(false),
-	sampleAlphaToCwperage(false),
+	sampleAlphaToCoverage(false),
 	depthTest(true),
 	scissorTest(false),
 	stencilTest(false),

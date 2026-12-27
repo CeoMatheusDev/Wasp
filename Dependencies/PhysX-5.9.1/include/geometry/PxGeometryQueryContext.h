@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@ namespace physx
 	/**
 	\brief A per-thread context passed to low-level query functions.
 
-	This is a user-defined optional parameter that gets passed down to low-level query functions (raycast / wperlap / sweep).
+	This is a user-defined optional parameter that gets passed down to low-level query functions (raycast / overlap / sweep).
 
 	This is not used directly in PhysX, although the context in this case is the PxHitCallback used in the query. This allows
 	user-defined query functions, such as the ones from PxCustomGeometry, to get some additional data about the query. In this
@@ -35,9 +35,9 @@ namespace physx
 	typedef PxQueryThreadContext PxRaycastThreadContext;
 
 	/**
-	\brief A per-thread context passed to low-level wperlap functions.
+	\brief A per-thread context passed to low-level overlap functions.
 	*/
-	typedef PxQueryThreadContext PxWperlapThreadContext;
+	typedef PxQueryThreadContext PxOverlapThreadContext;
 
 	/**
 	\brief A per-thread context passed to low-level sweep functions.

@@ -75,7 +75,7 @@ SET(PHYSX_HEADERS
 	${PHYSX_ROOT_DIR}/include/PxIsosurfaceExtraction.h
 	${PHYSX_ROOT_DIR}/include/PxSmoothing.h
 	${PHYSX_ROOT_DIR}/include/PxAnisotropy.h
-	${PHYSX_ROOT_DIR}/include/PxParticleNeighborhoodPrwpider.h
+	${PHYSX_ROOT_DIR}/include/PxParticleNeighborhoodProvider.h
 	${PHYSX_ROOT_DIR}/include/PxArrayConverter.h
 	${PHYSX_ROOT_DIR}/include/PxSDFBuilder.h
 	${PHYSX_ROOT_DIR}/include/PxDirectGPUAPI.h

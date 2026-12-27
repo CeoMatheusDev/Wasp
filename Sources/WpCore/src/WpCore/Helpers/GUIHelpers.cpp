@@ -1,6 +1,6 @@
 /**
- * @project: Wperload
- * @author: Wperload Tech.
+ * @project: WaspEngine
+ * @author: WaspEngine Tech.
  * @licence: MIT
  */
 
@@ -12,11 +12,11 @@ namespace
 {
 	WpRendering::Resources::Texture* __EMPTY_TEXTURE = nullptr;
 	WpCore::Helpers::GUIHelpers::FileItemBuilderCallback __FILE_ITEM_BUILDER;
-	WpCore::Helpers::GUIHelpers::PickerPrwpiderCallback __PICKER_PRWPIDER;
-	WpCore::Helpers::GUIHelpers::PickerSearchTextPrwpiderCallback __PICKER_SEARCH_TEXT_PRWPIDER;
-	WpCore::Helpers::GUIHelpers::IconPrwpiderCallback __ICON_PRWPIDER;
-	WpCore::Helpers::GUIHelpers::OpenPrwpiderCallback __OPEN_PRWPIDER;
-	WpCore::Helpers::GUIHelpers::ActorSelectionPrwpiderCallback __ACTOR_SELECTION_PRWPIDER;
+	WpCore::Helpers::GUIHelpers::PickerProviderCallback __PICKER_PROVIDER;
+	WpCore::Helpers::GUIHelpers::PickerSearchTextProviderCallback __PICKER_SEARCH_TEXT_PROVIDER;
+	WpCore::Helpers::GUIHelpers::IconProviderCallback __ICON_PROVIDER;
+	WpCore::Helpers::GUIHelpers::OpenProviderCallback __OPEN_PROVIDER;
+	WpCore::Helpers::GUIHelpers::ActorSelectionProviderCallback __ACTOR_SELECTION_PROVIDER;
 	WpCore::Helpers::GUIHelpers::AssetExistsCallback __ASSET_EXISTS_CHECKER;
 	uint32_t __ACTOR_ICON_ID = 0;
 
@@ -38,7 +38,7 @@ namespace
 	}
 }
 
-void WpCore::Helpers::GUIHelpers::PrwpideEmptyTexture(WpRendering::Resources::Texture& p_emptyTexture)
+void WpCore::Helpers::GUIHelpers::ProvideEmptyTexture(WpRendering::Resources::Texture& p_emptyTexture)
 {
 	__EMPTY_TEXTURE = &p_emptyTexture;
 }
@@ -50,7 +50,7 @@ WpRendering::Resources::Texture* WpCore::Helpers::GUIHelpers::GetEmptyTexture()
 
 void WpCore::Helpers::GUIHelpers::SetFileItemBuilder(FileItemBuilderCallback p_builder)
 {
-	__FILE_ITEM_BUILDER = std::mwpe(p_builder);
+	__FILE_ITEM_BUILDER = std::move(p_builder);
 }
 
 void WpCore::Helpers::GUIHelpers::OpenAssetPicker(
@@ -60,7 +60,7 @@ void WpCore::Helpers::GUIHelpers::OpenAssetPicker(
 	bool p_searchEngineFiles
 )
 {
-	if (!__FILE_ITEM_BUILDER || !__PICKER_PRWPIDER)
+	if (!__FILE_ITEM_BUILDER || !__PICKER_PROVIDER)
 		return;
 
 	auto assetItems = __FILE_ITEM_BUILDER(p_fileType, p_onSelect, p_searchProjectFiles, p_searchEngineFiles);
@@ -70,49 +70,49 @@ void WpCore::Helpers::GUIHelpers::OpenAssetPicker(
 	for (const auto& item : assetItems.Items())
 		items.Add(item);
 
-	__PICKER_PRWPIDER(std::mwpe(items), TitleFromFileType(p_fileType));
+	__PICKER_PROVIDER(std::move(items), TitleFromFileType(p_fileType));
 }
 
-void WpCore::Helpers::GUIHelpers::SetOpenPrwpider(OpenPrwpiderCallback p_prwpider)
+void WpCore::Helpers::GUIHelpers::SetOpenProvider(OpenProviderCallback p_provider)
 {
-	__OPEN_PRWPIDER = std::mwpe(p_prwpider);
+	__OPEN_PROVIDER = std::move(p_provider);
 }
 
 void WpCore::Helpers::GUIHelpers::Open(const std::string& p_path)
 {
-	if (__OPEN_PRWPIDER && !p_path.empty())
-		__OPEN_PRWPIDER(p_path);
+	if (__OPEN_PROVIDER && !p_path.empty())
+		__OPEN_PROVIDER(p_path);
 }
 
-void WpCore::Helpers::GUIHelpers::SetIconPrwpider(IconPrwpiderCallback p_prwpider)
+void WpCore::Helpers::GUIHelpers::SetIconProvider(IconProviderCallback p_provider)
 {
-	__ICON_PRWPIDER = std::mwpe(p_prwpider);
+	__ICON_PROVIDER = std::move(p_provider);
 }
 
 uint32_t WpCore::Helpers::GUIHelpers::GetIconForFileType(WpTools::Utils::PathParser::EFileType p_fileType)
 {
-	return __ICON_PRWPIDER ? __ICON_PRWPIDER(p_fileType) : 0;
+	return __ICON_PROVIDER ? __ICON_PROVIDER(p_fileType) : 0;
 }
 
-void WpCore::Helpers::GUIHelpers::SetPickerPrwpider(PickerPrwpiderCallback p_prwpider)
+void WpCore::Helpers::GUIHelpers::SetPickerProvider(PickerProviderCallback p_provider)
 {
-	__PICKER_PRWPIDER = std::mwpe(p_prwpider);
+	__PICKER_PROVIDER = std::move(p_provider);
 }
 
 void WpCore::Helpers::GUIHelpers::OpenPicker(PickerItemList p_items, std::string p_title)
 {
-	if (__PICKER_PRWPIDER)
-		__PICKER_PRWPIDER(std::mwpe(p_items), std::mwpe(p_title));
+	if (__PICKER_PROVIDER)
+		__PICKER_PROVIDER(std::move(p_items), std::move(p_title));
 }
 
-void WpCore::Helpers::GUIHelpers::SetPickerSearchTextPrwpider(PickerSearchTextPrwpiderCallback p_prwpider)
+void WpCore::Helpers::GUIHelpers::SetPickerSearchTextProvider(PickerSearchTextProviderCallback p_provider)
 {
-	__PICKER_SEARCH_TEXT_PRWPIDER = std::mwpe(p_prwpider);
+	__PICKER_SEARCH_TEXT_PROVIDER = std::move(p_provider);
 }
 
 std::string WpCore::Helpers::GUIHelpers::GetPickerSearchText()
 {
-	return __PICKER_SEARCH_TEXT_PRWPIDER ? __PICKER_SEARCH_TEXT_PRWPIDER() : "";
+	return __PICKER_SEARCH_TEXT_PROVIDER ? __PICKER_SEARCH_TEXT_PROVIDER() : "";
 }
 
 void WpCore::Helpers::GUIHelpers::SetActorIconID(uint32_t p_id)
@@ -125,20 +125,20 @@ uint32_t WpCore::Helpers::GUIHelpers::GetActorIconID()
 	return __ACTOR_ICON_ID;
 }
 
-void WpCore::Helpers::GUIHelpers::SetActorSelectionPrwpider(ActorSelectionPrwpiderCallback p_prwpider)
+void WpCore::Helpers::GUIHelpers::SetActorSelectionProvider(ActorSelectionProviderCallback p_provider)
 {
-	__ACTOR_SELECTION_PRWPIDER = std::mwpe(p_prwpider);
+	__ACTOR_SELECTION_PROVIDER = std::move(p_provider);
 }
 
 void WpCore::Helpers::GUIHelpers::SelectActor(uint64_t p_guid)
 {
-	if (__ACTOR_SELECTION_PRWPIDER)
-		__ACTOR_SELECTION_PRWPIDER(p_guid);
+	if (__ACTOR_SELECTION_PROVIDER)
+		__ACTOR_SELECTION_PROVIDER(p_guid);
 }
 
 void WpCore::Helpers::GUIHelpers::SetAssetExistsChecker(AssetExistsCallback p_checker)
 {
-	__ASSET_EXISTS_CHECKER = std::mwpe(p_checker);
+	__ASSET_EXISTS_CHECKER = std::move(p_checker);
 }
 
 bool WpCore::Helpers::GUIHelpers::AssetExists(const std::string& p_path)

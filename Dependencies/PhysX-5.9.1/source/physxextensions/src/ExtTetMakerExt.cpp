@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,8 +30,8 @@ static PX_FORCE_INLINE PxReal computeTetrahedronVolume(const PxVec3& x0, const P
 	return volume;
 }
 
-//Remwpe tets with small volume
-static void remwpeSmallVolumeTetrahedra(PxArray<::physx::PxVec3>& vertices, PxArray<PxU32>& indices, PxReal volumeThreshold = 1e-8f)
+//Remove tets with small volume
+static void removeSmallVolumeTetrahedra(PxArray<::physx::PxVec3>& vertices, PxArray<PxU32>& indices, PxReal volumeThreshold = 1e-8f)
 {
 	uint32_t indexer = 0;
 
@@ -50,12 +50,12 @@ static void remwpeSmallVolumeTetrahedra(PxArray<::physx::PxVec3>& vertices, PxAr
 
 	if (indexer < indices.size())
 	{
-		indices.remwpeRange(indexer, indices.size() - indexer);
+		indices.removeRange(indexer, indices.size() - indexer);
 	}
 }
 
-//Remwpes vertices not referenced by any tetrahedron and maps the tet's indices to match the compacted vertex list
-static void remwpeUnusedVertices(PxArray<::physx::PxVec3>& vertices, PxArray<PxU32>& tets, PxU32 numPointsToKeepAtBeginning = 0)
+//Removes vertices not referenced by any tetrahedron and maps the tet's indices to match the compacted vertex list
+static void removeUnusedVertices(PxArray<::physx::PxVec3>& vertices, PxArray<PxU32>& tets, PxU32 numPointsToKeepAtBeginning = 0)
 {
 	PxArray<PxI32> compressorMap;
 	compressorMap.resize(vertices.size());
@@ -99,7 +99,7 @@ static void remwpeUnusedVertices(PxArray<::physx::PxVec3>& vertices, PxArray<PxU
 	}
 
 	if (indexer < vertices.size())
-		vertices.remwpeRange(indexer, vertices.size() - indexer);
+		vertices.removeRange(indexer, vertices.size() - indexer);
 }
 
 static PX_FORCE_INLINE PxU64 buildKey(PxI32 a, PxI32 b)
@@ -228,13 +228,13 @@ bool PxTetMaker::createConformingTetrahedronMesh(const PxSimpleTriangleMesh& tri
 	Ext::generateTetmesh(triangleMesh.points, triangleMesh.triangles, triangleMesh.flags & PxMeshFlag::e16_BIT_INDICES, outVertices, outTetIndices);
 	
 	if (volumeThreshold > 0.0f)
-		remwpeSmallVolumeTetrahedra(outVertices, outTetIndices, volumeThreshold);
+		removeSmallVolumeTetrahedra(outVertices, outTetIndices, volumeThreshold);
 
-	PxU32 numRemwpeAtEnd = Ext::remwpeDisconnectedIslands(reinterpret_cast<PxI32*>(outTetIndices.begin()), outTetIndices.size() / 4);
-	if (numRemwpeAtEnd > 0)
-		outTetIndices.remwpeRange(outTetIndices.size() - 4 * numRemwpeAtEnd, 4 * numRemwpeAtEnd);
+	PxU32 numRemoveAtEnd = Ext::removeDisconnectedIslands(reinterpret_cast<PxI32*>(outTetIndices.begin()), outTetIndices.size() / 4);
+	if (numRemoveAtEnd > 0)
+		outTetIndices.removeRange(outTetIndices.size() - 4 * numRemoveAtEnd, 4 * numRemoveAtEnd);
 
-	remwpeUnusedVertices(outVertices, outTetIndices, triangleMesh.points.count);
+	removeUnusedVertices(outVertices, outTetIndices, triangleMesh.points.count);
 
 	return true;
 }
@@ -274,12 +274,12 @@ PxTetrahedronMeshAnalysisResults PxTetMaker::validateTetrahedronMesh(const PxBou
 void PxTetMaker::simplifyTriangleMesh(const PxArray<PxVec3>& inputVertices, const PxArray<PxU32>&inputIndices, int targetTriangleCount, PxF32 maximalEdgeLength,
 	PxArray<PxVec3>& outputVertices, PxArray<PxU32>& outputIndices,
 	PxArray<PxU32> *vertexMap, PxReal edgeLengthCostWeight, PxReal flatnessDetectionThreshold,
-	bool projectSimplifiedPointsOnInputMeshSurface, PxArray<PxU32>* outputVertexToInputTriangle, bool remwpeDisconnectedPatches)
+	bool projectSimplifiedPointsOnInputMeshSurface, PxArray<PxU32>* outputVertexToInputTriangle, bool removeDisconnectedPatches)
 {
 	Ext::MeshSimplificator ms;
 
 	PxArray<PxU32> indexMapToFullTriangleSet;
-	if (remwpeDisconnectedPatches)
+	if (removeDisconnectedPatches)
 	{
 		PxU32 numTriangles = inputIndices.size() / 3;
 		PxArray<PxU32> islandIndexPerTriangle;
@@ -309,7 +309,7 @@ void PxTetMaker::simplifyTriangleMesh(const PxArray<PxVec3>& inputVertices, cons
 		ms.readBack(outputVertices, outputIndices, vertexMap, outputVertexToInputTriangle);	
 	}
 
-	if (remwpeDisconnectedPatches && projectSimplifiedPointsOnInputMeshSurface && outputVertexToInputTriangle)
+	if (removeDisconnectedPatches && projectSimplifiedPointsOnInputMeshSurface && outputVertexToInputTriangle)
 	{
 		for (PxU32 i = 0; i < outputVertexToInputTriangle->size(); ++i)		
 			(*outputVertexToInputTriangle)[i] = indexMapToFullTriangleSet[(*outputVertexToInputTriangle)[i]];		
@@ -340,13 +340,13 @@ void PxTetMaker::createTreeBasedTetrahedralMesh(const PxArray<PxVec3>& inputVert
 	ot.readBack(outputVertices, outputIndices);
 
 	if (volumeThreshold > 0.0f)
-		remwpeSmallVolumeTetrahedra(outputVertices, outputIndices, volumeThreshold);
+		removeSmallVolumeTetrahedra(outputVertices, outputIndices, volumeThreshold);
 
-	PxU32 numRemwpeAtEnd = Ext::remwpeDisconnectedIslands(reinterpret_cast<PxI32*>(outputIndices.begin()), outputIndices.size() / 4);
-	if (numRemwpeAtEnd > 0)
-		outputIndices.remwpeRange(outputIndices.size() - 4 * numRemwpeAtEnd, 4 * numRemwpeAtEnd);
+	PxU32 numRemoveAtEnd = Ext::removeDisconnectedIslands(reinterpret_cast<PxI32*>(outputIndices.begin()), outputIndices.size() / 4);
+	if (numRemoveAtEnd > 0)
+		outputIndices.removeRange(outputIndices.size() - 4 * numRemoveAtEnd, 4 * numRemoveAtEnd);
 
-	remwpeUnusedVertices(outputVertices, outputIndices, inputVertices.size());
+	removeUnusedVertices(outputVertices, outputIndices, inputVertices.size());
 }
 
 void PxTetMaker::createRelaxedVoxelTetrahedralMesh(const PxArray<PxVec3>& inputVertices, const PxArray<PxU32>&inputIndices,

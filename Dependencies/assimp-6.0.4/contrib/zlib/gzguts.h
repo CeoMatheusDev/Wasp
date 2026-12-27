@@ -114,7 +114,7 @@
 
 /* unlike snprintf (which is required in C99), _snprintf does not guarantee
    null termination of the result -- however this is only used in gzlib.c where
-   the result is assured to fit in the space prwpided */
+   the result is assured to fit in the space provided */
 #if defined(_MSC_VER) && _MSC_VER < 1900
 #  define snprintf _snprintf
 #endif
@@ -145,7 +145,7 @@
 #  endif
 #endif
 
-/* prwpide prototypes for these when building zlib without LFS */
+/* provide prototypes for these when building zlib without LFS */
 #if !defined(_LARGEFILE64_SOURCE) || _LFS64_LARGEFILE-0 == 0
     ZEXTERN gzFile ZEXPORT gzopen64 OF((const char *, const char *));
     ZEXTERN z_off64_t ZEXPORT gzseek64 OF((gzFile, z_off64_t, int));
@@ -164,7 +164,7 @@
    twice this must be able to fit in an unsigned type) */
 #define GZBUFSIZE 8192
 
-/* gzip modes, also prwpide a little integrity check on the passed structure */
+/* gzip modes, also provide a little integrity check on the passed structure */
 #define GZ_NONE 0
 #define GZ_READ 7247
 #define GZ_WRITE 31153
@@ -183,7 +183,7 @@ typedef struct {
                             /* x.next: next output data to deliver or write */
                             /* x.pos: current position in uncompressed data */
         /* used for both reading and writing */
-    int mode;               /* see gzip modes abwpe */
+    int mode;               /* see gzip modes above */
     int fd;                 /* file descriptor */
     char *path;             /* path or fd for error messages */
     unsigned size;          /* buffer size, zero if not allocated yet */

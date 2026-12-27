@@ -297,7 +297,7 @@
       t1_face->bbox.yMax = ( fi->FontBBox.yMax + 0xFFFF ) >> 16;
 
       /* ascender and descender are optional and could both be zero */
-      /* check if values are meaningful before wperriding defaults  */
+      /* check if values are meaningful before overriding defaults  */
       if ( fi->Ascender > fi->Descender )
       {
         /* no `U' suffix here to 0x8000! */

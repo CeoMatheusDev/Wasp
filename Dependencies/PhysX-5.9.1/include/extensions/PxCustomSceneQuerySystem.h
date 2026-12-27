@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ namespace physx
 		compound pruner. Our custom scene query system supports an arbitrary number of regular pruners.
 
 		This can be useful to reduce the load on each pruner, in particular during updates, when internal trees are rebuilt in the
-		background. On the other hand this implementation simply iterates wper all created pruners to perform queries, so their cost
+		background. On the other hand this implementation simply iterates over all created pruners to perform queries, so their cost
 		might increase if a large number of pruners is used.
 
 		In any case this serves as an example of how the PxSceneQuerySystem API can be used to customize scene queries.
@@ -67,7 +67,7 @@ namespace physx
 		The multi-threaded update is more efficient here than what it is in PxScene, because the "flushShapes()" call is
 		also multi-threaded (while it is not in PxScene).
 
-		Note that users are responsible for locks here, and these calls should not wperlap with other SQ calls. In particular
+		Note that users are responsible for locks here, and these calls should not overlap with other SQ calls. In particular
 		one should not add new objects to the SQ system or perform queries while these calls are happening.
 
 		\return	The number of pruners in the system.

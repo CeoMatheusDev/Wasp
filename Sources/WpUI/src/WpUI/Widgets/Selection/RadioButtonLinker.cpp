@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -32,7 +32,7 @@ void WpUI::Widgets::Selection::RadioButtonLinker::Unlink(RadioButton& p_radioBut
 
 	if (it != m_radioButtons.end())
 	{
-		it->second.get().ClickedEvent.RemwpeListener(it->first);
+		it->second.get().ClickedEvent.RemoveListener(it->first);
 		m_radioButtons.erase(it);
 	}
 }

@@ -1,11 +1,11 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 // PT: SQ-API LEVEL 2 (Level 1 = SqPruner.h)
 // PT: this file is part of a "high-level" set of files within Sq. The SqPruner API doesn't rely on them.
-// PT: this should really be at Np level but mwping it to Sq allows us to share it.
+// PT: this should really be at Np level but moving it to Sq allows us to share it.
 
 #include "SqManager.h"
 #include "GuSqInternal.h"
@@ -77,7 +77,7 @@ void PrunerExt::addToDirtyList(PrunerHandle handle, bool dynamic, const PxTransf
 		mDirtyStatic = true;
 }
 
-void PrunerExt::remwpeFromDirtyList(PrunerHandle handle)
+void PrunerExt::removeFromDirtyList(PrunerHandle handle)
 {
 	PxBitMap& dirtyMap = mDirtyMap;
 //	if(dirtyMap.test(handle))
@@ -87,7 +87,7 @@ void PrunerExt::remwpeFromDirtyList(PrunerHandle handle)
 		mDirtyList.findAndReplaceWithLast(handle);
 	}
 
-	// PT: if we remwpe the object that made us set mDirtyStatic to true, tough luck,
+	// PT: if we remove the object that made us set mDirtyStatic to true, tough luck,
 	// we don't bother fixing that bool here. It's going to potentially cause an
 	// unnecessary update of the character controller's caches, which is not a big deal.
 }
@@ -125,7 +125,7 @@ bool PrunerExt::processDirtyList(PxU32 index, const Adapter& adapter, float infl
 // PT: TODO: re-inline this
 /*void PrunerExt::growDirtyList(PrunerHandle handle)
 {
-	// pruners must either prwpide indices in order or reuse existing indices, so this 'if' is enough to ensure we have space for the new handle
+	// pruners must either provide indices in order or reuse existing indices, so this 'if' is enough to ensure we have space for the new handle
 	// PT: TODO: fix this. There is just no need for any of it. The pruning pool itself could support the feature for free, similar to what we do
 	// in MBP. There would be no need for the bitmap or the dirty list array. However doing this through the virtual interface would be clumsy,
 	// adding the cost of virtual calls for very cheap & simple operations. It would be a lot easier to drop it and go back to what we had before.
@@ -199,7 +199,7 @@ void CompoundPrunerExt::addToDirtyList(PrunerCompoundId compoundId, PrunerHandle
 	mDirtyList.insert(CompoundPair(compoundId, handle));
 }
 
-void CompoundPrunerExt::remwpeFromDirtyList(PrunerCompoundId compoundId, PrunerHandle handle)
+void CompoundPrunerExt::removeFromDirtyList(PrunerCompoundId compoundId, PrunerHandle handle)
 {
 	mDirtyList.erase(CompoundPair(compoundId, handle));
 }
@@ -211,7 +211,7 @@ void CompoundPrunerExt::remwpeFromDirtyList(PrunerCompoundId compoundId, PrunerH
 #include "common/PxRenderBuffer.h"
 #include "GuBVH.h"
 #include "foundation/PxAlloca.h"
-#include "PxSceneDesc.h"	// PT: for PxSceneLimits TODO: remwpe
+#include "PxSceneDesc.h"	// PT: for PxSceneLimits TODO: remove
 
 namespace
 {
@@ -292,7 +292,7 @@ PrunerData PrunerManager::addPrunerShape(const PrunerPayload& payload, bool dyna
 	return createPrunerData(index, handle);
 }
 
-void PrunerManager::remwpePrunerShape(PrunerCompoundId compoundId, PrunerData data, PrunerPayloadRemwpalCallback* remwpalCallback)
+void PrunerManager::removePrunerShape(PrunerCompoundId compoundId, PrunerData data, PrunerPayloadRemovalCallback* removalCallback)
 {
 	mPrunerNeedsUpdating = true;
 	const PxU32 index = getPrunerIndex(data);
@@ -305,13 +305,13 @@ void PrunerManager::remwpePrunerShape(PrunerCompoundId compoundId, PrunerData da
 	{
 		PX_ASSERT(mPrunerExt[index].pruner());
 
-		mPrunerExt[index].remwpeFromDirtyList(handle);
-		mPrunerExt[index].pruner()->remwpeObjects(&handle, 1, remwpalCallback);
+		mPrunerExt[index].removeFromDirtyList(handle);
+		mPrunerExt[index].pruner()->removeObjects(&handle, 1, removalCallback);
 	}
 	else
 	{
-		mCompoundPrunerExt.remwpeFromDirtyList(compoundId, handle);
-		mCompoundPrunerExt.pruner()->remwpeObject(compoundId, handle, remwpalCallback);
+		mCompoundPrunerExt.removeFromDirtyList(compoundId, handle);
+		mCompoundPrunerExt.pruner()->removeObject(compoundId, handle, removalCallback);
 	}
 }
 
@@ -509,10 +509,10 @@ void PrunerManager::updateCompoundActor(PrunerCompoundId compoundId, const PxTra
 		invalidateStaticTimestamp();
 }
 
-void PrunerManager::remwpeCompoundActor(PrunerCompoundId compoundId, PrunerPayloadRemwpalCallback* remwpalCallback)
+void PrunerManager::removeCompoundActor(PrunerCompoundId compoundId, PrunerPayloadRemovalCallback* removalCallback)
 {
 	PX_ASSERT(mCompoundPrunerExt.mPruner);
-	const bool isDynamic = mCompoundPrunerExt.mPruner->remwpeCompound(compoundId, remwpalCallback);
+	const bool isDynamic = mCompoundPrunerExt.mPruner->removeCompound(compoundId, removalCallback);
 	if(!isDynamic)
 		invalidateStaticTimestamp();
 }

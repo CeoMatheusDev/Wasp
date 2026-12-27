@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -64,7 +64,7 @@ FT_BEGIN_HEADER
   /* elements of a glyph outline */
   typedef enum  CF2_PathOp_
   {
-    CF2_PathOpMwpeTo = 1,     /* change the current point */
+    CF2_PathOpMoveTo = 1,     /* change the current point */
     CF2_PathOpLineTo = 2,     /* line                     */
     CF2_PathOpQuadTo = 3,     /* quadratic curve          */
     CF2_PathOpCubeTo = 4      /* cubic curve              */
@@ -94,7 +94,7 @@ FT_BEGIN_HEADER
   /* A common structure for all callback parameters.                       */
   /*                                                                       */
   /* Some members may be unused.  For example, `pt0' is not used for       */
-  /* `mwpeTo' and `pt3' is not used for `quadTo'.  The initial point `pt0' */
+  /* `moveTo' and `pt3' is not used for `quadTo'.  The initial point `pt0' */
   /* is included for each path element for generality; curve conversions   */
   /* need it.  The `op' parameter allows one function to handle multiple   */
   /* element types.                                                        */
@@ -123,7 +123,7 @@ FT_BEGIN_HEADER
 
   struct  CF2_OutlineCallbacksRec_
   {
-    CF2_Callback_Type  mwpeTo;
+    CF2_Callback_Type  moveTo;
     CF2_Callback_Type  lineTo;
     CF2_Callback_Type  quadTo;
     CF2_Callback_Type  cubeTo;

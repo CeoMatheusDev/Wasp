@@ -1,5 +1,5 @@
 //
-// ï¿½ Copyright Henrik Ravn 2004
+// © Copyright Henrik Ravn 2004
 //
 // Use, modification and distribution are subject to the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -51,7 +51,7 @@ namespace DotZLib
         /// <param name="offset">The index of the first byte to add from <c>data</c></param>
         /// <param name="count">The number of bytes to add</param>
         /// <remarks>Adding data may, or may not, raise the <c>DataAvailable</c> event</remarks>
-        public wperride void Add(byte[] data, int offset, int count)
+        public override void Add(byte[] data, int offset, int count)
         {
             if (data == null) throw new ArgumentNullException();
             if (offset < 0 || count < 0) throw new ArgumentOutOfRangeException();
@@ -81,7 +81,7 @@ namespace DotZLib
         /// <summary>
         /// Finishes up any pending data that needs to be processed and handled.
         /// </summary>
-        public wperride void Finish()
+        public override void Finish()
         {
             int err;
             do
@@ -98,7 +98,7 @@ namespace DotZLib
         /// <summary>
         /// Closes the internal zlib inflate stream
         /// </summary>
-        protected wperride void CleanUp() { inflateEnd(ref _ztream); }
+        protected override void CleanUp() { inflateEnd(ref _ztream); }
 
 
 	}

@@ -28,15 +28,15 @@ ERROR: node is still EOpNull!
 0:43      EmitVertex ( global void)
 0:44      EndPrimitive ( global void)
 0:46      Sequence
-0:46        mwpe second child to first child ( temp int)
+0:46        move second child to first child ( temp int)
 0:46          'i' ( temp int)
 0:46          'gl_InvocationID' ( in int InvocationID)
 0:51      Sequence
-0:51        mwpe second child to first child ( temp float)
+0:51        move second child to first child ( temp float)
 0:51          'k' ( temp float)
 0:51          Constant:
 0:51            0.000000
-0:52      mwpe second child to first child ( temp float)
+0:52      move second child to first child ( temp float)
 0:52        'k' ( temp float)
 0:52        Constant:
 0:52          0.000000

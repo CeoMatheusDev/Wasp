@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ using namespace physx;
 
 void renderRaycast(const PxVec3& origin, const PxVec3& unitDir, float maxDist, const PxRaycastHit* hit);
 void renderSweepBox(const PxVec3& origin, const PxVec3& unitDir, float maxDist, const PxVec3& halfExtents, const PxSweepHit* hit);
-void renderWperlapBox(const PxVec3& origin, const PxVec3& halfExtents, bool hit);
+void renderOverlapBox(const PxVec3& origin, const PxVec3& halfExtents, bool hit);
 
 /*
 	Two crossed bars.
@@ -59,14 +59,14 @@ struct BarCrosss : PxCustomGeometry::Callbacks
 		rayHits[0] = hits[0].distance < hits[1].distance ? hits[0] : hits[1];
 		return hits[0].distance < PX_MAX_REAL || hits[1].distance < PX_MAX_REAL ? 1 : 0;
 	}
-	virtual bool wperlap(const PxGeometry&, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxWperlapThreadContext*) const
+	virtual bool overlap(const PxGeometry&, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxOverlapThreadContext*) const
 	{
 		PxBoxGeometry barGeom(barExtents * 0.5f);
 		PxTransform p0 = pose0;
-		if (PxGeometryQuery::wperlap(barGeom, p0, geom1, pose1, PxGeometryQueryFlags(0)))
+		if (PxGeometryQuery::overlap(barGeom, p0, geom1, pose1, PxGeometryQueryFlags(0)))
 			return true;
 		p0 = pose0.transform(PxTransform(PxQuat(PX_PIDIV2, PxVec3(0, 1, 0))));
-		if (PxGeometryQuery::wperlap(barGeom, p0, geom1, pose1, PxGeometryQueryFlags(0)))
+		if (PxGeometryQuery::overlap(barGeom, p0, geom1, pose1, PxGeometryQueryFlags(0)))
 			return true;
 		return false;
 	}
@@ -177,13 +177,13 @@ void debugRender()
 		renderSweepBox(origin, unitDir, maxDist, halfExtents, buffer.hasBlock ? &buffer.block : nullptr);
 	}
 
-	// Wperlap
+	// Overlap
 	{
 		PxVec3 origin((gBarCrosss.barExtents.x) * -0.4f, 0, (gBarCrosss.barExtents.x) * -0.4f);
 		PxVec3 halfExtents(gBarCrosss.barExtents.z * 1.5f, gBarCrosss.barExtents.y * 1.1f, gBarCrosss.barExtents.z * 1.5f);
-		PxWperlapBuffer buffer;
-		gScene->wperlap(PxBoxGeometry(halfExtents), PxTransform(origin), buffer, PxQueryFilterData(PxQueryFlag::eANY_HIT | PxQueryFlag::eDYNAMIC));
-		renderWperlapBox(origin, halfExtents, buffer.hasAnyHits());
+		PxOverlapBuffer buffer;
+		gScene->overlap(PxBoxGeometry(halfExtents), PxTransform(origin), buffer, PxQueryFilterData(PxQueryFlag::eANY_HIT | PxQueryFlag::eDYNAMIC));
+		renderOverlapBox(origin, halfExtents, buffer.hasAnyHits());
 	}
 }
 

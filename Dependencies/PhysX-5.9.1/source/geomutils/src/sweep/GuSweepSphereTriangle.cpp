@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -49,19 +49,19 @@ static PX_FORCE_INLINE PxU32 rayTriSpecial(const PxVec3& orig, const PxVec3& dir
 //	if(det>-GU_CULLING_EPSILON_RAY_TRIANGLE && det<GU_CULLING_EPSILON_RAY_TRIANGLE)
 	if(det>-LOCAL_EPSILON && det<LOCAL_EPSILON)
 		return 0;
-	const PxReal oneWperDet = 1.0f / det;
+	const PxReal oneOverDet = 1.0f / det;
 
 	// Calculate distance from vert0 to ray origin
 	const PxVec3 tvec = orig - vert0;
 
 	// Calculate U parameter
-	u = (tvec.dot(pvec)) * oneWperDet;
+	u = (tvec.dot(pvec)) * oneOverDet;
 
 	// prepare to test V parameter
 	const PxVec3 qvec = tvec.cross(edge1);
 
 	// Calculate V parameter
-	v = (dir.dot(qvec)) * oneWperDet;
+	v = (dir.dot(qvec)) * oneOverDet;
 
 	if(u<0.0f || u>1.0f)
 		return 1;
@@ -69,7 +69,7 @@ static PX_FORCE_INLINE PxU32 rayTriSpecial(const PxVec3& orig, const PxVec3& dir
 		return 1;
 
 	// Calculate t, ray intersects triangle
-	t = (edge2.dot(qvec)) * oneWperDet;
+	t = (edge2.dot(qvec)) * oneOverDet;
 
 	return 2;
 }
@@ -87,32 +87,32 @@ static PX_FORCE_INLINE PxU32 rayTriSpecial3(const PxVec3& orig, const PxVec3& of
 //	if(det>-GU_CULLING_EPSILON_RAY_TRIANGLE && det<GU_CULLING_EPSILON_RAY_TRIANGLE)
 	if(det>-LOCAL_EPSILON && det<LOCAL_EPSILON)
 		return 0;
-	const PxReal oneWperDet = 1.0f / det;
+	const PxReal oneOverDet = 1.0f / det;
 
 	// Calculate distance from vert0 to ray origin
 	const PxVec3 tvec = orig - vert0;
 
 	// Calculate U parameter
-	u = (tvec.dot(pvec)) * oneWperDet;
+	u = (tvec.dot(pvec)) * oneOverDet;
 
 	// prepare to test V parameter
 	const PxVec3 qvec = tvec.cross(edge1);
 
 	// Calculate V parameter
-	v = (dir.dot(qvec)) * oneWperDet;
+	v = (dir.dot(qvec)) * oneOverDet;
 
 	if(u<0.0f || u>1.0f || v<0.0f || u+v>1.0f)
 	{
-		du = (offset.dot(pvec)) * oneWperDet;
+		du = (offset.dot(pvec)) * oneOverDet;
 
 		const PxVec3 qvec = offset.cross(edge1);
 
-		dv = (dir.dot(qvec)) * oneWperDet;
+		dv = (dir.dot(qvec)) * oneOverDet;
 		return 1;
 	}
 
 	// Calculate t, ray intersects triangle
-	t = (edge2.dot(qvec)) * oneWperDet;
+	t = (edge2.dot(qvec)) * oneOverDet;
 
 	return 2;
 }
@@ -177,7 +177,7 @@ static PX_FORCE_INLINE bool testRayVsSphereOrCapsule(PxReal& impactDistance, boo
 	return false;
 }
 
-bool Gu::sweepSphereVSTri(const PxVec3* PX_RESTRICT triVerts, const PxVec3& normal, const PxVec3& center, PxReal radius, const PxVec3& dir, PxReal& impactDistance, bool& directHit, bool testInitialWperlap)
+bool Gu::sweepSphereVSTri(const PxVec3* PX_RESTRICT triVerts, const PxVec3& normal, const PxVec3& center, PxReal radius, const PxVec3& dir, PxReal& impactDistance, bool& directHit, bool testInitialOverlap)
 {
 	// Ok, this new version is now faster than the original code. Needs more testing though.
 
@@ -185,7 +185,7 @@ bool Gu::sweepSphereVSTri(const PxVec3* PX_RESTRICT triVerts, const PxVec3& norm
 	const PxVec3 edge10 = triVerts[1] - triVerts[0];
 	const PxVec3 edge20 = triVerts[2] - triVerts[0];
 
-	if(testInitialWperlap)	// ### brute force version that always works, but we can probably do better
+	if(testInitialOverlap)	// ### brute force version that always works, but we can probably do better
 	{
 		const PxVec3 cp = closestPtPointTriangle2(center, triVerts[0], triVerts[1], triVerts[2], edge10, edge20);
 		if((cp - center).magnitudeSquared() <= radius*radius)
@@ -209,7 +209,7 @@ bool Gu::sweepSphereVSTri(const PxVec3* PX_RESTRICT triVerts, const PxVec3& norm
 		// The first point of the sphere to hit the triangle plane is the point of the sphere nearest to
 		// the triangle plane. Hence, we use center - (normal*radius) below.
 
-		// PT: casting against the extruded triangle in direction R is the same as casting from a ray mwped by -R
+		// PT: casting against the extruded triangle in direction R is the same as casting from a ray moved by -R
 		PxReal t;
 #ifdef PX_2413_FIX
 		const PxU32 r = rayTriSpecial3(center-R, R, dir, triVerts[0], edge10, edge20, t, u, v, du, dv);
@@ -435,7 +435,7 @@ bool Gu::sweepSphereTriangles(	PxU32 nbTris, const PxTriangle* PX_RESTRICT trian
 								const PxVec3& unitDir, PxReal distance,											// Ray data
 								const PxU32* PX_RESTRICT cachedIndex,											// Cache data
 								PxGeomSweepHit& h, PxVec3& triNormalOut,										// Results
-								bool isDoubleSided, bool meshBothSides, bool anyHit, bool testInitialWperlap)	// Query modifiers
+								bool isDoubleSided, bool meshBothSides, bool anyHit, bool testInitialOverlap)	// Query modifiers
 {
 	if(!nbTris)
 		return false;
@@ -476,7 +476,7 @@ bool Gu::sweepSphereTriangles(	PxU32 nbTris, const PxTriangle* PX_RESTRICT trian
 
 		PxReal currentDistance;
 		bool unused;
-		if(!sweepSphereVSTri(currentTri.verts, triNormal, center, radius, unitDir, currentDistance, unused, testInitialWperlap))
+		if(!sweepSphereVSTri(currentTri.verts, triNormal, center, radius, unitDir, currentDistance, unused, testInitialOverlap))
 			continue;
 
 		const PxReal hitDot = computeAlignmentValue(triNormal, unitDir);
@@ -485,7 +485,7 @@ bool Gu::sweepSphereTriangles(	PxU32 nbTris, const PxTriangle* PX_RESTRICT trian
 			if(currentDistance==0.0f)
 			{
 				triNormalOut = -unitDir;
-				return setInitialWperlapResults(h, unitDir, i);
+				return setInitialOverlapResults(h, unitDir, i);
 			}
 
 			curT = PxMin(curT, currentDistance); // exact lower bound
@@ -517,19 +517,19 @@ static PX_FORCE_INLINE PxU32 rayQuadSpecial2(const PxVec3& orig, const PxVec3& d
 	// the non-culling branch
 	if(det>-LOCAL_EPSILON && det<LOCAL_EPSILON)
 		return 0;
-	const float oneWperDet = 1.0f / det;
+	const float oneOverDet = 1.0f / det;
 
 	// Calculate distance from vert0 to ray origin
 	const PxVec3 tvec = orig - vert0;
 
 	// Calculate U parameter
-	u = tvec.dot(pvec) * oneWperDet;
+	u = tvec.dot(pvec) * oneOverDet;
 
 	// prepare to test V parameter
 	const PxVec3 qvec = tvec.cross(edge1);
 
 	// Calculate V parameter
-	v = dir.dot(qvec) * oneWperDet;
+	v = dir.dot(qvec) * oneOverDet;
 
 	if(u<0.0f || u>1.0f)
 		return 1;
@@ -537,7 +537,7 @@ static PX_FORCE_INLINE PxU32 rayQuadSpecial2(const PxVec3& orig, const PxVec3& d
 		return 1;
 
 	// Calculate t, ray intersects triangle
-	t = edge2.dot(qvec) * oneWperDet;
+	t = edge2.dot(qvec) * oneOverDet;
 
 	return 2;
 }
@@ -554,33 +554,33 @@ static PX_FORCE_INLINE PxU32 rayQuadSpecial3(const PxVec3& orig, const PxVec3& o
 	// the non-culling branch
 	if(det>-LOCAL_EPSILON && det<LOCAL_EPSILON)
 		return 0;
-	const float oneWperDet = 1.0f / det;
+	const float oneOverDet = 1.0f / det;
 
 	// Calculate distance from vert0 to ray origin
 	const PxVec3 tvec = orig - vert0;
 
 	// Calculate U parameter
-	u = tvec.dot(pvec) * oneWperDet;
+	u = tvec.dot(pvec) * oneOverDet;
 
 	// prepare to test V parameter
 	const PxVec3 qvec = tvec.cross(edge1);
 
 	// Calculate V parameter
-	v = dir.dot(qvec) * oneWperDet;
+	v = dir.dot(qvec) * oneOverDet;
 
 	if(u<0.0f || u>1.0f || v<0.0f || v>1.0f)
 	{
-		du = (offset.dot(pvec)) * oneWperDet;
+		du = (offset.dot(pvec)) * oneOverDet;
 
 		const PxVec3 qvec = offset.cross(edge1);
 
-		dv = (dir.dot(qvec)) * oneWperDet;
+		dv = (dir.dot(qvec)) * oneOverDet;
 
 		return 1;
 	}
 
 	// Calculate t, ray intersects triangle
-	t = edge2.dot(qvec) * oneWperDet;
+	t = edge2.dot(qvec) * oneOverDet;
 
 	return 2;
 }
@@ -646,7 +646,7 @@ bool Gu::sweepSphereVSQuad(const PxVec3* PX_RESTRICT quadVerts, const PxVec3& no
 		// The first point of the sphere to hit the quad plane is the point of the sphere nearest to
 		// the quad plane. Hence, we use center - (normal*radius) below.
 
-		// PT: casting against the extruded quad in direction R is the same as casting from a ray mwped by -R
+		// PT: casting against the extruded quad in direction R is the same as casting from a ray moved by -R
 		float t;
 #ifdef PX_2413_FIX
 		const PxU32 r = rayQuadSpecial3(center-R, R, dir, quadVerts[0], Edge10, Edge20, t, u, v, du, dv);

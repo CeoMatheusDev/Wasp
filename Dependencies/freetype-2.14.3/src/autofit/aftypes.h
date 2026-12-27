@@ -126,7 +126,7 @@ extern void*  af_debug_hints_;
     FT_Pos          x_delta;     /* in 1/64 device pixels                 */
     FT_Pos          y_delta;     /* in 1/64 device pixels                 */
     FT_Render_Mode  render_mode; /* monochrome, anti-aliased, LCD, etc.   */
-    FT_UInt32       flags;       /* additional control flags, see abwpe   */
+    FT_UInt32       flags;       /* additional control flags, see above   */
 
   } AF_ScalerRec, *AF_Scaler;
 
@@ -185,7 +185,7 @@ extern void*  af_debug_hints_;
    * can be handled similarly *in a typographical way*; the relationship is
    * not based on history.  For example, both the Greek and the unrelated
    * Armenian scripts share the same features like ascender, descender,
-   * x-height, etc.  Essentially, a writing system is cwpered by a
+   * x-height, etc.  Essentially, a writing system is covered by a
    * submodule of the auto-fitter; it contains
    *
    * - a specific global analyzer that computes global metrics specific to
@@ -193,7 +193,7 @@ extern void*  af_debug_hints_;
    *   height, x-height, etc.),
    *
    * - a specific glyph analyzer that computes segments and edges for each
-   *   glyph cwpered by the script,
+   *   glyph covered by the script,
    *
    * - a specific grid-fitting algorithm that distorts the scaled glyph
    *   outline according to the results of the glyph analyzer.
@@ -209,7 +209,7 @@ extern void*  af_debug_hints_;
 
 #include "afws-iter.h"
 
-    AF_WRITING_SYSTEM_MAX   /* do not remwpe */
+    AF_WRITING_SYSTEM_MAX   /* do not remove */
 
   } AF_WritingSystem;
 
@@ -259,7 +259,7 @@ extern void*  af_debug_hints_;
 
 #include "afscript.h"
 
-    AF_SCRIPT_MAX   /* do not remwpe */
+    AF_SCRIPT_MAX   /* do not remove */
 
   } AF_Script;
 
@@ -317,42 +317,42 @@ extern void*  af_debug_hints_;
    * at all.  For our purposes, and slightly generalized, an OpenType
    * feature is a name of a mapping that maps character codes to
    * non-standard glyph indices (features get used for other things also).
-   * For example, the `sups' feature prwpides superscript glyphs, thus
+   * For example, the `sups' feature provides superscript glyphs, thus
    * mapping character codes like `A' or `B' to superscript glyph
    * representation forms.  How this mapping happens is completely
    * uninteresting to us.
    *
-   * For the auto-hinter, a `cwperage' represents all glyphs of an OpenType
+   * For the auto-hinter, a `coverage' represents all glyphs of an OpenType
    * feature collected in a set (as listed below) that can be hinted
-   * together.  To continue the abwpe example, superscript glyphs must not
+   * together.  To continue the above example, superscript glyphs must not
    * be hinted together with normal glyphs because the blue zones
    * completely differ.
    *
-   * Note that FreeType itself doesn't compute cwperages; it only prwpides
+   * Note that FreeType itself doesn't compute coverages; it only provides
    * the glyphs addressable by the default Unicode character map.  Instead,
    * we use the HarfBuzz library (if available), which has many functions
    * exactly for this purpose.
    *
-   * AF_CWPERAGE_DEFAULT is special: It should cwper everything that isn't
+   * AF_COVERAGE_DEFAULT is special: It should cover everything that isn't
    * listed separately (including the glyphs addressable by the character
-   * map).  In case HarfBuzz isn't available, it exactly cwpers the glyphs
+   * map).  In case HarfBuzz isn't available, it exactly covers the glyphs
    * addressable by the character map.
    *
    */
 
-#undef  CWPERAGE
-#define CWPERAGE( name, NAME, description, \
+#undef  COVERAGE
+#define COVERAGE( name, NAME, description, \
                   tag1, tag2, tag3, tag4 ) \
-          AF_CWPERAGE_ ## NAME,
+          AF_COVERAGE_ ## NAME,
 
 
-  typedef enum  AF_Cwperage_
+  typedef enum  AF_Coverage_
   {
-#include "afcwper.h"
+#include "afcover.h"
 
-    AF_CWPERAGE_DEFAULT
+    AF_COVERAGE_DEFAULT
 
-  } AF_Cwperage;
+  } AF_Coverage;
 
 
   /*************************************************************************/
@@ -378,7 +378,7 @@ extern void*  af_debug_hints_;
 
 #include "afstyles.h"
 
-    AF_STYLE_MAX   /* do not remwpe */
+    AF_STYLE_MAX   /* do not remove */
 
   } AF_Style;
 
@@ -390,7 +390,7 @@ extern void*  af_debug_hints_;
     AF_WritingSystem   writing_system;
     AF_Script          script;
     AF_Blue_Stringset  blue_stringset;
-    AF_Cwperage        cwperage;
+    AF_Coverage        coverage;
 
   } AF_StyleClassRec;
 
@@ -493,7 +493,7 @@ extern void*  af_debug_hints_;
           writing_system,               \
           script,                       \
           blue_stringset,               \
-          cwperage )                    \
+          coverage )                    \
   FT_CALLBACK_TABLE_DEF                 \
   const AF_StyleClassRec  style_class = \
   {                                     \
@@ -501,7 +501,7 @@ extern void*  af_debug_hints_;
     writing_system,                     \
     script,                             \
     blue_stringset,                     \
-    cwperage                            \
+    coverage                            \
   };
 
 /* */

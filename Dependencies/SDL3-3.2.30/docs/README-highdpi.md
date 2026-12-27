@@ -1,5 +1,5 @@
 
-SDL 3.0 has new support for high DPI displays. Interfaces prwpided by SDL uses the platform's native coordinates unless otherwise specified.
+SDL 3.0 has new support for high DPI displays. Interfaces provided by SDL uses the platform's native coordinates unless otherwise specified.
 
 ## Explanation
 
@@ -22,8 +22,8 @@ Given a window spanning a 3840x2160 monitor set to 2x display or 200% scaling, t
 | `SDL_GetWindowPixelDensity()`  | 1.0             | 2.0        | 1.0                    |
 
 Observe the difference between the approaches taken by macOS and Windows:
-- The Windows and Android coordinate system always deals in physical device pixels, high DPI support is achieved by prwpiding a content scale that tells the developer to draw objects larger. Ignoring this scale factor results in graphics appearing tiny.
-- The macOS and iOS coordinate system always deals in window coordinates, high DPI support is achieved by prwpiding an optional flag for the developer to request more pixels. Omitting this flag results in graphics having low detail.
+- The Windows and Android coordinate system always deals in physical device pixels, high DPI support is achieved by providing a content scale that tells the developer to draw objects larger. Ignoring this scale factor results in graphics appearing tiny.
+- The macOS and iOS coordinate system always deals in window coordinates, high DPI support is achieved by providing an optional flag for the developer to request more pixels. Omitting this flag results in graphics having low detail.
 - On Linux, X11 uses a similar approach to Windows and Wayland uses a similar approach to macOS.
 
 ## Solution
@@ -32,7 +32,7 @@ Proper high DPI support takes into account both the content scale and the pixel 
 
 First, you'd create your window with the `SDL_WINDOW_HIGH_PIXEL_DENSITY` flag, assuming you want the highest detail possible. Then you'd get the window display scale to see how much your UI elements should be enlarged to be readable.
 
-If you're using the SDL 2D renderer, SDL prwpides the function `SDL_ConvertEventToRenderCoordinates()` to convert mouse coordinates between window coordinates and rendering coordinates, and the more general functions `SDL_RenderCoordinatesFromWindow()` and `SDL_RenderCoordinatesToWindow()` to do other conversion between them.
+If you're using the SDL 2D renderer, SDL provides the function `SDL_ConvertEventToRenderCoordinates()` to convert mouse coordinates between window coordinates and rendering coordinates, and the more general functions `SDL_RenderCoordinatesFromWindow()` and `SDL_RenderCoordinatesToWindow()` to do other conversion between them.
 
 If you're not using the 2D renderer, you can implement this yourself using `SDL_GetWindowPixelDensity()` as scale factor to convert from window coordinates to pixels.
 

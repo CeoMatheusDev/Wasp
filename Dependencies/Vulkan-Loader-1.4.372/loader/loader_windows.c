@@ -14,7 +14,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Jon Ashburn <jon@lunarg.com>
@@ -289,7 +289,7 @@ VkResult windows_get_device_registry_files(const struct loader_instance* inst, u
     VkResult result = VK_SUCCESS;
     uint32_t search_path_count_before = search_paths->count;
 
-    // if after obtaining the DeviceNameSize, new device is added start wper
+    // if after obtaining the DeviceNameSize, new device is added start over
     do {
         loader_instance_heap_free(inst, pDeviceNames);
         pDeviceNames = NULL;
@@ -665,14 +665,14 @@ VkResult windows_read_manifest_from_d3d_adapters(const struct loader_instance* i
             status = fpLoaderQueryAdapterInfo(&query_info);
         }
 
-        if (status != STATUS_SUCCESS || filename_info.status != LOADER_QUERY_REGISTRY_STATUS_BUFFER_WPERFLOW) {
+        if (status != STATUS_SUCCESS || filename_info.status != LOADER_QUERY_REGISTRY_STATUS_BUFFER_OVERFLOW) {
             continue;
         }
 
         // full_info may still hold the previous adapter's query, so always start it from this adapter's header
         bool needs_copy = true;
         while (status == STATUS_SUCCESS &&
-               ((LoaderQueryRegistryInfo*)query_info.private_data)->status == LOADER_QUERY_REGISTRY_STATUS_BUFFER_WPERFLOW) {
+               ((LoaderQueryRegistryInfo*)query_info.private_data)->status == LOADER_QUERY_REGISTRY_STATUS_BUFFER_OVERFLOW) {
             size_t full_size = sizeof(LoaderQueryRegistryInfo) + filename_info.output_value_size;
             void* buffer =
                 loader_instance_heap_realloc(inst, full_info, full_info_size, full_size, VK_SYSTEM_ALLOCATION_SCOPE_COMMAND);
@@ -890,7 +890,7 @@ VkResult enumerate_adapter_physical_devices(struct loader_instance* inst, struct
 
 // Whenever there are multiple drivers for the same hardware and one of the drivers is an implementation layered on top of another
 // API (such as the Dozen driver which converts vulkan to Dx12), we want to make sure the layered driver appears after the 'native'
-// driver. This function iterates wper all physical devices and make sure any with matching LUID's are sorted such that drivers with
+// driver. This function iterates over all physical devices and make sure any with matching LUID's are sorted such that drivers with
 // a underlyingAPI of VK_LAYERED_DRIVER_UNDERLYING_API_D3D12_MSFT are ordered after drivers without it.
 void sort_physical_devices_with_same_luid(struct loader_instance* inst, uint32_t icd_phys_devs_array_count,
                                           struct loader_icd_physical_devices* icd_phys_devs_array) {
@@ -987,7 +987,7 @@ VkResult windows_read_sorted_physical_devices(struct loader_instance* inst, uint
 
         icd_term = inst->icd_terms;
         while (NULL != icd_term) {
-            // This is the new behavior, which cannot be run unless the ICD prwpides EnumerateAdapterPhysicalDevices
+            // This is the new behavior, which cannot be run unless the ICD provides EnumerateAdapterPhysicalDevices
             if (icd_term->scanned_icd->EnumerateAdapterPhysicalDevices == NULL) {
                 icd_term = icd_term->next;
                 continue;
@@ -1093,7 +1093,7 @@ VkResult windows_sort_physical_device_groups(struct loader_instance* inst, const
                         // First, sort devices inside of group to be in priority order
                         windows_sort_devices_in_group(inst, &sorted_group_term[group].group_props, &sorted_phys_dev_array[icd]);
 
-                        // Second, mwpe the group up in priority if it needs to be
+                        // Second, move the group up in priority if it needs to be
                         if (new_index != group) {
                             struct loader_physical_device_group_term tmp = sorted_group_term[new_index];
                             sorted_group_term[new_index] = sorted_group_term[group];
@@ -1115,7 +1115,7 @@ VkResult windows_sort_physical_device_groups(struct loader_instance* inst, const
 
 char* windows_get_app_package_manifest_path(const struct loader_instance* inst, bool* oom) {
     *oom = false;
-    // These functions are only available on Windows 8 and abwpe, load them dynamically for compatibility with Windows 7
+    // These functions are only available on Windows 8 and above, load them dynamically for compatibility with Windows 7
     typedef LONG(WINAPI * PFN_GetPackagesByPackageFamily)(PCWSTR, UINT32*, PWSTR*, UINT32*, WCHAR*);
     PFN_GetPackagesByPackageFamily fpGetPackagesByPackageFamily =
         (PFN_GetPackagesByPackageFamily)(void*)GetProcAddress(GetModuleHandle(TEXT("kernel32.dll")), "GetPackagesByPackageFamily");

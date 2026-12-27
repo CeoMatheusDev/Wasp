@@ -48,7 +48,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 {
     const int charsize = SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE;
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);  /* black, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
 

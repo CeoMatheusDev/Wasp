@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -178,11 +178,11 @@ namespace physx
 		bool 								mNeedsKinematicUpdate;
 
 #if PX_SUPPORT_OMNI_PVD
-		void wpdArticulationCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices,
+		void ovdArticulationCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices,
 			PxArticulationGPUAPIWriteType::Enum dataType, PxU32 nbElements,
 			PxU32 maxLinks, PxU32 maxDofs, PxU32 maxFixedTendons, PxU32 maxTendonJoints, PxU32 maxSpatialTendons, PxU32 maxSpatialTendonAttachments);				
-		Cm::PinnableArray<PxU8> mWpdDataBuffer;
-		Cm::PinnableArray<PxU8> mWpdIndexBuffer;
+		Cm::PinnableArray<PxU8> mOvdDataBuffer;
+		Cm::PinnableArray<PxU8> mOvdIndexBuffer;
 #endif
 	};
 }

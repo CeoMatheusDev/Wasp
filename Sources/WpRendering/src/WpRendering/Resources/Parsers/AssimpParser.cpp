@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -331,7 +331,7 @@ namespace
 		}
 
 		const auto newIndex = static_cast<uint32_t>(p_embeddedTextures.size());
-		p_embeddedTextures.push_back(std::mwpe(textureData));
+		p_embeddedTextures.push_back(std::move(textureData));
 		p_textureIndexByKey.emplace(cacheKey, newIndex);
 
 		return newIndex;
@@ -467,7 +467,7 @@ namespace
 				{
 					WpRendering::Resources::EmbeddedMaterialData fallbackMaterial;
 					fallbackMaterial.name = fallbackName;
-					p_embeddedMaterials.push_back(std::mwpe(fallbackMaterial));
+					p_embeddedMaterials.push_back(std::move(fallbackMaterial));
 				}
 
 				continue;
@@ -712,7 +712,7 @@ namespace
 				}
 			}
 
-			p_embeddedMaterials.push_back(std::mwpe(embeddedMaterial));
+			p_embeddedMaterials.push_back(std::move(embeddedMaterial));
 		}
 	}
 
@@ -804,11 +804,11 @@ namespace
 
 					const auto trackIndex = static_cast<uint32_t>(outAnimation.tracks.size());
 					outAnimation.trackByNodeIndex.emplace(track.nodeIndex, trackIndex);
-					outAnimation.tracks.push_back(std::mwpe(track));
+					outAnimation.tracks.push_back(std::move(track));
 				}
 			}
 
-			p_animations.push_back(std::mwpe(outAnimation));
+			p_animations.push_back(std::move(outAnimation));
 		}
 	}
 

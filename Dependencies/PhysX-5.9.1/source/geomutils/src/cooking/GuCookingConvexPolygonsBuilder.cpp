@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -140,10 +140,10 @@ RunAgain:
 					||	(Copy[i].id1==ID0 && Copy[i].id0==ID1)
 					)
 				{
-					// Duplicate segment found => remwpe both
+					// Duplicate segment found => remove both
 					PX_ASSERT(Copy.size()>=2);
-					Copy.remwpe(i);
-					Copy.remwpe(j);
+					Copy.remove(i);
+					Copy.remove(j);
 					goto RunAgain;	
 				}
 			}
@@ -163,7 +163,7 @@ RunAgain:
 			lineStrip.pushBack(ref0);
 			lineStrip.pushBack(ref1);
 			PX_ASSERT(Copy.size()>=1);
-			Copy.remwpe(0);
+			Copy.remove(0);
 		}
 	}
 
@@ -189,7 +189,7 @@ Wrap:
 			lineStrip.pushBack(newRef1);	// Output the other reference
 			ref0 = newRef0;
 			ref1 = newRef1;
-			Copy.remwpe(i);			
+			Copy.remove(i);			
 			goto Wrap;
 		}
 		else if(newRef1==ref1)
@@ -199,7 +199,7 @@ Wrap:
 			lineStrip.pushBack(newRef0);	// Output the other reference
 			ref0 = newRef1;
 			ref1 = newRef0;
-			Copy.remwpe(i);		
+			Copy.remove(i);		
 			goto Wrap;
 		}
 	}
@@ -317,7 +317,7 @@ static bool CleanFaces(PxU32& nbFaces, IndexedTriangle32* faces, PxU32& nbVerts,
 	// Unify normals
 	TestUnifiedNormals(nbVerts, verts, nbFaces, faces, true);
 
-	// Remwpe zero-area triangles
+	// Remove zero-area triangles
 	//	TestZeroAreaTriangles(nbFaces, faces, verts, true);
 
 	// Unify normals again
@@ -333,7 +333,7 @@ static bool CleanFaces(PxU32& nbFaces, IndexedTriangle32* faces, PxU32& nbVerts,
 // check the newly constructed faces
 static bool CheckFaces(PxU32 nbFaces, const IndexedTriangle32* faces, PxU32 nbVerts, const PxVec3* verts)
 {
-	// Remwpe const since we use functions that can do both testing & repairing. But we won't change the data.
+	// Remove const since we use functions that can do both testing & repairing. But we won't change the data.
 	IndexedTriangle32* f = const_cast<IndexedTriangle32*>(faces);
 
 	// Test duplicate faces
@@ -376,7 +376,7 @@ static bool computeNewellPlane(PxPlane& plane, PxU32 nbVerts, const PxU8* indice
 *	\param		nb_polygons		[out] number of extracted polygons
 *	\param		polygon_data	[out] polygon data: (Nb indices, index 0, index 1... index N)(Nb indices, index 0, index 1... index N)(...)
 *	\param		hull			[in] convex hull
-*	\param      redundantVertices [out] redundant vertices found inside the polygons - we want to remwpe them because of PCM
+*	\param      redundantVertices [out] redundant vertices found inside the polygons - we want to remove them because of PCM
 */
 static void checkRedundantVertices(PxU32& nb_polygons, PxArray<PxU32>& polygon_data, const ConvexPolygonsBuilder& hull, PxArray<PxU32>& triangle_data, PxArray<PxU32>& redundantVertices)
 {
@@ -389,14 +389,14 @@ static void checkRedundantVertices(PxU32& nb_polygons, PxArray<PxU32>& polygon_d
 	bool* redundancyMarkers = reinterpret_cast<bool*>(PxAlloca(redundantVertices.size()*sizeof(bool)));
 	PxMemZero(redundancyMarkers, redundantVertices.size()*sizeof(bool));
 
-	// parse through the redundant vertices and if we cannot remwpe them split just the actual polygon if possible
+	// parse through the redundant vertices and if we cannot remove them split just the actual polygon if possible
 	PxArray<PxU32> polygonsContainer;
 	PxU32 numEntries = 0;
 	for (PxU32 i = redundantVertices.size(); i--;)
 	{
 		numEntries = 0;
 		polygonsContainer.clear();
-		// go through polygons, if polygons does have only 3 verts we cannot remwpe any vertex from it, try to decompose the second one
+		// go through polygons, if polygons does have only 3 verts we cannot remove any vertex from it, try to decompose the second one
 		PxU32* Data = polygon_data.begin();		
 		for(PxU32 t=0;t<nb_polygons;t++)
 		{
@@ -446,13 +446,13 @@ static void checkRedundantVertices(PxU32& nb_polygons, PxArray<PxU32>& polygon_d
 
 	if(needToSplitPolygons)
 	{
-		// parse from the end so we can remwpe it and not change the order
+		// parse from the end so we can remove it and not change the order
 		for (PxU32 i = redundantVertices.size(); i--;)
 		{
-			// remwpe it
+			// remove it
 			if(redundancyMarkers[i])
 			{
-				redundantVertices.remwpe(i);
+				redundantVertices.remove(i);
 			}
 		}
 
@@ -519,7 +519,7 @@ static void checkRedundantVertices(PxU32& nb_polygons, PxArray<PxU32>& polygon_d
 *	\param		polygon_data	[out] polygon data: (Nb indices, index 0, index 1... index N)(Nb indices, index 0, index 1... index N)(...)
 *	\param		hull			[in] convex hull
 *	\param		triangle_data	[out] triangle data
-*	\param      rendundantVertices [out] redundant vertices found inside the polygons - we want to remwpe them because of PCM
+*	\param      rendundantVertices [out] redundant vertices found inside the polygons - we want to remove them because of PCM
 *	\return		true if success
 */
 static bool extractHullPolygons(PxU32& nb_polygons, PxArray<PxU32>& polygon_data, const ConvexPolygonsBuilder& hull, PxArray<PxU32>* triangle_data, PxArray<PxU32>& rendundantVertices)
@@ -633,7 +633,7 @@ static bool extractHullPolygons(PxU32& nb_polygons, PxArray<PxU32>& polygon_data
 
 							if(testIndex != previousIndex)
 							{
-								// mwpe to next 
+								// move to next 
 								previousIndex = currentIndex;
 								currentIndex = testIndex;
 								break;
@@ -846,7 +846,7 @@ static bool extractHullPolygons(PxU32& nb_polygons, PxArray<PxU32>& polygon_data
 			}
 
 			// We assume the polygon is convex. In that case it should always be possible to retriangulate it so that the triangles are
-			// implicit (in particular, it should always be possible to remwpe interior triangles)
+			// implicit (in particular, it should always be possible to remove interior triangles)
 
 			PxArray<PxU32> lineStrip;
 			if(findLineStrip(lineStrip, activeSegments))
@@ -1089,7 +1089,7 @@ bool ConvexPolygonsBuilder::createPolygonData()
 	computeGeomCenter(geomCenter, mNbHullFaces, mFaces, mHullDataHullVertices, mHull->mNbHullVertices);
 
 	// Loop through polygons
-	// We have N polygons => remwpe N entries for number of vertices
+	// We have N polygons => remove N entries for number of vertices
 	PxU32 tmp = temp.size() - nbPolygons;
 	mHullDataVertexData8 = PX_ALLOCATE(PxU8, tmp, "mHullDataVertexData8");
 	PxU8* dest = mHullDataVertexData8;
@@ -1242,7 +1242,7 @@ bool ConvexPolygonsBuilder::createTrianglesFromPolygons()
 		// Check for these triangles and discard them
 		// Note: Such polygons should only occur if the user defines the convex hull, i.e., the triangles
 		//       of the convex shape, himself. If the convex hull is built from the vertices only, the
-		//       hull algorithm remwpes the useless vertices.
+		//       hull algorithm removes the useless vertices.
 		//
 		for (PxU32 j = 0; j < nbVerts - 2; j++)
 		{
@@ -1286,7 +1286,7 @@ bool ConvexPolygonsBuilder::createTrianglesFromPolygons()
 	}
 	mFaces = faces;
 	mNbHullFaces = nbTriangles;
-	// TODO: at this point useless vertices should be remwped from the hull. The current fix is to initialize
+	// TODO: at this point useless vertices should be removed from the hull. The current fix is to initialize
 	// support vertices to known valid vertices, but it's not really convincing.
 
 	// Re-unify normals

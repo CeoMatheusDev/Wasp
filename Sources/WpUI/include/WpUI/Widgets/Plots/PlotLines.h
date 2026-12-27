@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,9 +22,9 @@ namespace WpUI::Widgets::Plots
 		* @param p_minScale
 		* @param p_maxScale
 		* @param p_size
-		* @param p_wperlay
+		* @param p_overlay
 		* @param p_label
-		* @param p_forceHwper
+		* @param p_forceHover
 		*/
 		PlotLines
 		(
@@ -32,12 +32,12 @@ namespace WpUI::Widgets::Plots
 			float p_minScale = std::numeric_limits<float>::min(),
 			float p_maxScale = std::numeric_limits<float>::max(),
 			const WpMaths::FVector2& p_size = { 0.0f, 0.0f },
-			const std::string& p_wperlay = "",
+			const std::string& p_overlay = "",
 			const std::string& p_label = "",
-			int p_forceHwper = -1
+			int p_forceHover = -1
 		);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 	};
 }

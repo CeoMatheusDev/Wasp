@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 
 #include "GuBVConstants.h"
 
-#ifdef REMWPED
+#ifdef REMOVED
 	// Kajiya + PNS
 	template<const int inflateT, class LeafTestT, class ParamsT>
 	static void BV4_ProcessStreamKajiyaOrdered(const BVDataPacked* PX_RESTRICT node, PxU32 initData, ParamsT* PX_RESTRICT params)
@@ -40,7 +40,7 @@
 		if(inflateT)
 		{
 			Vec4V fattenAABBs4 = V4LoadU_Safe(&params->mOriginalExtents_Padded.x);
-			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 			fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 			fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 			fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);
@@ -138,7 +138,7 @@
 				}																	\
 			}*/
 
-		// PT: TODO: check that this version compiles to the same code as abwpe. Redo benchmarks.
+		// PT: TODO: check that this version compiles to the same code as above. Redo benchmarks.
 		#define DO_LEAF_TEST(x)														\
 			{																		\
 				if(!inflateT || distances4[x]<params->mStabbedFace.mDistance + GU_EPSILON_SAME_DISTANCE)	\
@@ -253,7 +253,7 @@
 				}																	\
 			}*/
 
-		// PT: TODO: check that this version compiles to the same code as abwpe. Redo benchmarks.
+		// PT: TODO: check that this version compiles to the same code as above. Redo benchmarks.
 		#define DO_LEAF_TEST(x)														\
 			{																		\
 				if(!inflateT || distances4[x]<params->mStabbedFace.mDistance + GU_EPSILON_SAME_DISTANCE)	\
@@ -328,7 +328,7 @@
 		if(inflateT)
 		{
 			Vec4V fattenAABBs4 = V4LoadU_Safe(&params->mOriginalExtents_Padded.x);
-			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 			fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 			fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 			fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);
@@ -458,7 +458,7 @@
 		if(inflateT)
 		{
 			Vec4V fattenAABBs4 = V4LoadU_Safe(&params->mOriginalExtents_Padded.x);
-			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+			fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4);	// US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 			fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 			fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 			fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);

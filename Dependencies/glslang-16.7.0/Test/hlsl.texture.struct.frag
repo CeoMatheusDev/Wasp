@@ -34,7 +34,7 @@ Texture2D <s5_t>   g_tTex2s5;
 
 Texture2D <s1_t>   g_tTex2s1a; // same type as g_tTex2s1, to test fn signature matching.
 
-// function wperloading to test name mangling with textures templatized on structs
+// function overloading to test name mangling with textures templatized on structs
 s1_t fn1(Texture2D <s1_t> t1) { return t1 . Sample(g_sSamp, float2(0.6, 0.61)); }
 s2_t fn1(Texture2D <s2_t> t2) { return t2 . Sample(g_sSamp, float2(0.6, 0.61)); }
 

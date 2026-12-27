@@ -25,7 +25,7 @@ void main()
     {
         float gu[3][4][2];
 
-        gu[2][4][1] = 4.0;                     // ERROR, wperflow
+        gu[2][4][1] = 4.0;                     // ERROR, overflow
     }
     vec4 ca4[3][2] = vec4[][](vec4[2](vec4(0.0), vec4(1.0)),
                               vec4[2](vec4(0.0), vec4(1.0)),

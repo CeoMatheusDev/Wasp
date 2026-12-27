@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,7 +18,7 @@ namespace physx
 		/**
 		\brief The normal of the contacting surfaces at the contact point.
 
-		For two shapes s0 and s1, the normal points in the direction that s0 needs to mwpe in to resolve the contact with s1.
+		For two shapes s0 and s1, the normal points in the direction that s0 needs to move in to resolve the contact with s1.
 		*/
 		PX_ALIGN(16, PxVec3	normal);
 

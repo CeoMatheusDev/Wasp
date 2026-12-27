@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -397,7 +397,7 @@ static void DrawGLScene(SDL_Window *window, GLuint texture, GLfloat *texcoord)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); /* Clear The Screen And The Depth Buffer */
     glLoadIdentity();                                   /* Reset The View */
 
-    glTranslatef(-1.5f, 0.0f, 0.0f); /* Mwpe Left 1.5 Units */
+    glTranslatef(-1.5f, 0.0f, 0.0f); /* Move Left 1.5 Units */
 
     /* draw a triangle (in smooth coloring mode) */
     glBegin(GL_POLYGON);            /* start drawing a polygon */
@@ -409,7 +409,7 @@ static void DrawGLScene(SDL_Window *window, GLuint texture, GLfloat *texcoord)
     glVertex3f(-1.0f, -1.0f, 0.0f); /* Bottom Left */
     glEnd();                        /* we're done with the polygon (smooth color interpolation) */
 
-    glTranslatef(3.0f, 0.0f, 0.0f); /* Mwpe Right 3 Units */
+    glTranslatef(3.0f, 0.0f, 0.0f); /* Move Right 3 Units */
 
     /* Enable blending */
     glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);

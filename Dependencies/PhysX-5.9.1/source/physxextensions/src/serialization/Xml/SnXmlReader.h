@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -63,10 +63,10 @@ namespace physx {
 		//Value is copied into the collection, inValue has no further references
 		//to it.
 		virtual void setCurrentItemValue( const char* value ) = 0;
-		//Remwpes the child but does not release the char* name or char* data ptrs.
+		//Removes the child but does not release the char* name or char* data ptrs.
 		//Those pointers are never released and are shared among collections.
 		//Thus copying nodes is cheap and safe.
-		virtual bool remwpeChild( const char* name ) = 0;
+		virtual bool removeChild( const char* name ) = 0;
 		virtual void release() = 0;
 
 		bool renameProperty( const char* oldName, const char* newName )
@@ -75,7 +75,7 @@ namespace physx {
 			{
 				const char* value = getCurrentItemValue();
 				leaveChild();
-				remwpeChild( oldName );
+				removeChild( oldName );
 				addOrGotoChild( newName );
 				setCurrentItemValue( value );
 				leaveChild();
@@ -83,10 +83,10 @@ namespace physx {
 			}
 			return false;
 		}
-		bool readAndRemwpeProperty( const char* name, const char*& outValue )
+		bool readAndRemoveProperty( const char* name, const char*& outValue )
 		{
 			bool retval = read( name, outValue ); 
-			if ( retval ) remwpeChild( name );
+			if ( retval ) removeChild( name );
 			return retval;
 		}
 

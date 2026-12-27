@@ -5,17 +5,17 @@
    BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.php)
 
    Redistribution and use in source and binary forms, with or without
-   modification, are permitted prwpided that the following conditions are
+   modification, are permitted provided that the following conditions are
    met:
 
-       * Redistributions of source code must retain the abwpe copyright
+       * Redistributions of source code must retain the above copyright
    notice, this list of conditions and the following disclaimer.
-       * Redistributions in binary form must reproduce the abwpe
+       * Redistributions in binary form must reproduce the above
    copyright notice, this list of conditions and the following disclaimer
-   in the documentation and/or other materials prwpided with the
+   in the documentation and/or other materials provided with the
    distribution.
 
-   THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
    A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -63,7 +63,7 @@
 /* LZ4_FORCE_MEMORY_ACCESS
  * By default, access to unaligned memory is controlled by `memcpy()`, which is safe and portable.
  * Unfortunately, on some target/compiler combinations, the generated assembly is sub-optimal.
- * The below switch allow to select different access method for imprwped performance.
+ * The below switch allow to select different access method for improved performance.
  * Method 0 (default) : use `memcpy()`. Safe and portable.
  * Method 1 : `__packed` statement. It depends on compiler extension (ie, not portable).
  *            This method is safe if your compiler supports it, and *generally* as fast or faster than `memcpy`.
@@ -149,7 +149,7 @@
  * However, this optimization hurts the decompression speed by >30%,
  * because the execution does not go to the optimized loop
  * for typical compressible data, and all of the preamble checks
- * before going to the fall-back path become useless wperhead.
+ * before going to the fall-back path become useless overhead.
  * This optimization happens only with the -O3 flag, and -O2 generates
  * a simple 8-byte copy loop.
  * With gcc on ppc64le, all of the LZ4_decompress_* and LZ4_wildCopy8
@@ -178,9 +178,9 @@
 #define unlikely(expr)   expect((expr) != 0, 0)
 #endif
 
-/* Should the alignment test prwpe unreliable, for some reason,
+/* Should the alignment test prove unreliable, for some reason,
  * it can be disabled by setting LZ4_ALIGN_TEST to 0 */
-#ifndef LZ4_ALIGN_TEST  /* can be externally prwpided */
+#ifndef LZ4_ALIGN_TEST  /* can be externally provided */
 # define LZ4_ALIGN_TEST 1
 #endif
 
@@ -197,7 +197,7 @@
  *  public/stable LZ4 v1 API functions, we don't recommend using this
  *  symbol to generate a library for distribution.
  *
- *  The following public functions are remwped when this symbol is defined.
+ *  The following public functions are removed when this symbol is defined.
  *  - lz4   : LZ4_createStream, LZ4_freeStream,
  *            LZ4_createStreamDecode, LZ4_freeStreamDecode, LZ4_create (deprecated)
  *  - lz4hc : LZ4_createStreamHC, LZ4_freeStreamHC,
@@ -242,7 +242,7 @@ void  LZ4_free(void* p);
 #define WILDCOPYLENGTH 8
 #define LASTLITERALS   5   /* see ../doc/lz4_Block_format.md#parsing-restrictions */
 #define MFLIMIT       12   /* see ../doc/lz4_Block_format.md#parsing-restrictions */
-#define MATCH_SAFEGUARD_DISTANCE  ((2*WILDCOPYLENGTH) - MINMATCH)   /* ensure it's possible to write 2 x wildcopyLength without wperflowing output buffer */
+#define MATCH_SAFEGUARD_DISTANCE  ((2*WILDCOPYLENGTH) - MINMATCH)   /* ensure it's possible to write 2 x wildcopyLength without overflowing output buffer */
 #define FASTLOOP_SAFE_DISTANCE 64
 static const int LZ4_minLength = (MFLIMIT+1);
 
@@ -352,11 +352,11 @@ namespace tracy
 #  endif
 #endif
 
-#if !defined(LZ4_memmwpe)
+#if !defined(LZ4_memmove)
 #  if defined(__GNUC__) && (__GNUC__ >= 4)
-#    define LZ4_memmwpe __builtin_memmwpe
+#    define LZ4_memmove __builtin_memmove
 #  else
-#    define LZ4_memmwpe memmwpe
+#    define LZ4_memmove memmove
 #  endif
 #endif
 
@@ -441,7 +441,7 @@ static void LZ4_writeLE16(void* memPtr, U16 value)
     }
 }
 
-/* customized variant of memcpy, which can wperwrite up to 8 bytes beyond dstEnd */
+/* customized variant of memcpy, which can overwrite up to 8 bytes beyond dstEnd */
 LZ4_FORCE_INLINE
 void LZ4_wildCopy8(void* dstPtr, const void* srcPtr, void* dstEnd)
 {
@@ -496,7 +496,7 @@ LZ4_memcpy_using_offset_base(BYTE* dstPtr, const BYTE* srcPtr, BYTE* dstEnd, con
     LZ4_wildCopy8(dstPtr, srcPtr, dstEnd);
 }
 
-/* customized variant of memcpy, which can wperwrite up to 32 bytes beyond dstEnd
+/* customized variant of memcpy, which can overwrite up to 32 bytes beyond dstEnd
  * this version copies two times 16 bytes (instead of one time 32 bytes)
  * because it must be compatible with offsets >= 16. */
 LZ4_FORCE_INLINE void
@@ -1078,7 +1078,7 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
         /* Encode Literals */
         {   unsigned const litLength = (unsigned)(ip - anchor);
             token = op++;
-            if ((outputDirective == limitedOutput) &&  /* Check output buffer wperflow */
+            if ((outputDirective == limitedOutput) &&  /* Check output buffer overflow */
                 (unlikely(op + litLength + (2 + 1 + LASTLITERALS) + (litLength/255) > olimit)) ) {
                 return 0;   /* cannot compress within `dst` budget. Stored indexes in hash table are nonetheless fine */
             }
@@ -1151,7 +1151,7 @@ _next_match:
                 DEBUGLOG(6, "             with matchLength=%u", matchCode+MINMATCH);
             }
 
-            if ((outputDirective) &&    /* Check output buffer wperflow */
+            if ((outputDirective) &&    /* Check output buffer overflow */
                 (unlikely(op + (1 + LASTLITERALS) + (matchCode+240)/255 > olimit)) ) {
                 if (outputDirective == fillOutput) {
                     /* Match description too long : reduce it */
@@ -1162,7 +1162,7 @@ _next_match:
                     if (unlikely(ip <= filledIp)) {
                         /* We have already filled up to filledIp so if ip ends up less than filledIp
                          * we have positions in the hash table beyond the current position. This is
-                         * a problem if we reuse the hash table. So we have to remwpe these positions
+                         * a problem if we reuse the hash table. So we have to remove these positions
                          * from the hash table.
                          */
                         const BYTE* ptr;
@@ -1262,7 +1262,7 @@ _next_match:
 _last_literals:
     /* Encode Last Literals */
     {   size_t lastRun = (size_t)(iend - anchor);
-        if ( (outputDirective) &&  /* Check output buffer wperflow */
+        if ( (outputDirective) &&  /* Check output buffer overflow */
             (op + lastRun + 1 + ((lastRun+255-RUN_MASK)/255) > olimit)) {
             if (outputDirective == fillOutput) {
                 /* adapt lastRun to fill 'dst' */
@@ -1546,13 +1546,13 @@ int LZ4_loadDict (LZ4_stream_t* LZ4_dict, const char* dictionary, int dictSize)
 
     /* It's necessary to reset the context,
      * and not just continue it with prepareTable()
-     * to avoid any risk of generating wperflowing matchIndex
+     * to avoid any risk of generating overflowing matchIndex
      * when compressing using this dictionary */
     LZ4_resetStream(LZ4_dict);
 
     /* We always increment the offset by 64 KB, since, if the dict is longer,
      * we truncate it to the last 64k, and if it's shorter, we still want to
-     * advance by a whole window length so we can prwpide the guarantee that
+     * advance by a whole window length so we can provide the guarantee that
      * there are only valid offsets in the window, which allows an optimization
      * in LZ4_compress_fast_continue() where it uses noDictIssue even when the
      * dictionary isn't a full 64k. */
@@ -1608,7 +1608,7 @@ void LZ4_attach_dictionary(LZ4_stream_t* workingStream, const LZ4_stream_t* dict
 static void LZ4_renormDictT(LZ4_stream_t_internal* LZ4_dict, int nextSize)
 {
     assert(nextSize >= 0);
-    if (LZ4_dict->currentOffset + (unsigned)nextSize > 0x80000000) {   /* potential ptrdiff_t wperflow (32-bits mode) */
+    if (LZ4_dict->currentOffset + (unsigned)nextSize > 0x80000000) {   /* potential ptrdiff_t overflow (32-bits mode) */
         /* rescale hash table */
         U32 const delta = LZ4_dict->currentOffset - 64 KB;
         const BYTE* dictEnd = LZ4_dict->dictionary + LZ4_dict->dictSize;
@@ -1636,7 +1636,7 @@ int LZ4_compress_fast_continue (LZ4_stream_t* LZ4_stream,
 
     DEBUGLOG(5, "LZ4_compress_fast_continue (inputSize=%i, dictSize=%u)", inputSize, streamPtr->dictSize);
 
-    LZ4_renormDictT(streamPtr, inputSize);   /* fix index wperflow */
+    LZ4_renormDictT(streamPtr, inputSize);   /* fix index overflow */
     if (acceleration < 1) acceleration = LZ4_ACCELERATION_DEFAULT;
     if (acceleration > LZ4_ACCELERATION_MAX) acceleration = LZ4_ACCELERATION_MAX;
 
@@ -1647,13 +1647,13 @@ int LZ4_compress_fast_continue (LZ4_stream_t* LZ4_stream,
       && (streamPtr->dictCtx == NULL)  /* usingDictCtx */
       ) {
         DEBUGLOG(5, "LZ4_compress_fast_continue: dictSize(%u) at addr:%p is too small", streamPtr->dictSize, streamPtr->dictionary);
-        /* remwpe dictionary existence from history, to employ faster prefix mode */
+        /* remove dictionary existence from history, to employ faster prefix mode */
         streamPtr->dictSize = 0;
         streamPtr->dictionary = (const BYTE*)source;
         dictEnd = source;
     }
 
-    /* Check wperlapping input/dictionary space */
+    /* Check overlapping input/dictionary space */
     {   const char* const sourceEnd = source + inputSize;
         if ((sourceEnd > (const char*)streamPtr->dictionary) && (sourceEnd < dictEnd)) {
             streamPtr->dictSize = (U32)(dictEnd - sourceEnd);
@@ -1745,7 +1745,7 @@ int LZ4_saveDict (LZ4_stream_t* LZ4_dict, char* safeBuffer, int dictSize)
     if (dictSize > 0) {
         const BYTE* const previousDictEnd = dict->dictionary + dict->dictSize;
         assert(dict->dictionary);
-        LZ4_memmwpe(safeBuffer, previousDictEnd - dictSize, (size_t)dictSize);
+        LZ4_memmove(safeBuffer, previousDictEnd - dictSize, (size_t)dictSize);
     }
 
     dict->dictionary = (const BYTE*)safeBuffer;
@@ -1785,7 +1785,7 @@ size_t read_long_length_no_check(const BYTE** pp)
  * - Decompress a full block (only)
  * @return : nb of bytes read from input.
  * Note : this variant is not optimized for speed, just for maintenance.
- *        the goal is to remwpe support of decompress_fast*() variants by v2.0
+ *        the goal is to remove support of decompress_fast*() variants by v2.0
 **/
 LZ4_FORCE_INLINE int
 LZ4_decompress_unsafe_generic(
@@ -1816,8 +1816,8 @@ LZ4_decompress_unsafe_generic(
                 /* long literal length */
                 ll += read_long_length_no_check(&ip);
             }
-            if ((size_t)(oend-op) < ll) return -1; /* output buffer wperflow */
-            LZ4_memmwpe(op, ip, ll); /* support in-place decompression */
+            if ((size_t)(oend-op) < ll) return -1; /* output buffer overflow */
+            LZ4_memmove(op, ip, ll); /* support in-place decompression */
             op += ll;
             ip += ll;
             if ((size_t)(oend-op) < MFLIMIT) {
@@ -1839,7 +1839,7 @@ LZ4_decompress_unsafe_generic(
             }
             ml += MINMATCH;
 
-            if ((size_t)(oend-op) < ml) return -1; /* output buffer wperflow */
+            if ((size_t)(oend-op) < ml) return -1; /* output buffer overflow */
 
             {   const BYTE* match = op - offset;
 
@@ -1857,19 +1857,19 @@ LZ4_decompress_unsafe_generic(
                     size_t const extml = (size_t)(dictEnd - extMatch);
                     if (extml > ml) {
                         /* match entirely within extDict */
-                        LZ4_memmwpe(op, extMatch, ml);
+                        LZ4_memmove(op, extMatch, ml);
                         op += ml;
                         ml = 0;
                     } else {
                         /* match split between extDict & prefix */
-                        LZ4_memmwpe(op, extMatch, extml);
+                        LZ4_memmove(op, extMatch, extml);
                         op += extml;
                         ml -= extml;
                     }
                     match = prefixStart;
                 }
 
-                /* match copy - slow variant, supporting wperlap copy */
+                /* match copy - slow variant, supporting overlap copy */
                 {   size_t u;
                     for (u=0; u<ml; u++) {
                         op[u] = match[u];
@@ -1914,7 +1914,7 @@ read_variable_length(const BYTE** ip, const BYTE* ilimit,
         if (unlikely((*ip) > ilimit)) {    /* read limit reached */
             return rvl_error;
         }
-        /* accumulator wperflow detection (32-bit mode only) */
+        /* accumulator overflow detection (32-bit mode only) */
         if ((sizeof(length)<8) && unlikely(length > ((Rvl_t)(-1)/2)) ) {
             return rvl_error;
         }
@@ -1924,10 +1924,10 @@ read_variable_length(const BYTE** ip, const BYTE* ilimit,
 }
 
 /*! LZ4_decompress_generic() :
- *  This generic decompression function cwpers all use cases.
+ *  This generic decompression function covers all use cases.
  *  It shall be instantiated several times, using different sets of directives.
  *  Note that it is important for performance that this function really get inlined,
- *  in order to remwpe useless branches during compilation optimization.
+ *  in order to remove useless branches during compilation optimization.
  */
 LZ4_FORCE_INLINE int
 LZ4_decompress_generic(
@@ -2001,8 +2001,8 @@ LZ4_decompress_generic(
                 size_t const addl = read_variable_length(&ip, iend-RUN_MASK, 1);
                 if (addl == rvl_error) { goto _output_error; }
                 length += addl;
-                if (unlikely((uptrval)(op)+length<(uptrval)(op))) { goto _output_error; } /* wperflow detection */
-                if (unlikely((uptrval)(ip)+length<(uptrval)(ip))) { goto _output_error; } /* wperflow detection */
+                if (unlikely((uptrval)(op)+length<(uptrval)(op))) { goto _output_error; } /* overflow detection */
+                if (unlikely((uptrval)(ip)+length<(uptrval)(ip))) { goto _output_error; } /* overflow detection */
 
                 /* copy literals */
                 cpy = op+length;
@@ -2023,7 +2023,7 @@ LZ4_decompress_generic(
             /* get offset */
             offset = LZ4_readLE16(ip); ip+=2;
             match = op - offset;
-            assert(match <= op);  /* wperflow check */
+            assert(match <= op);  /* overflow check */
 
             /* get matchlength */
             length = token & ML_MASK;
@@ -2033,7 +2033,7 @@ LZ4_decompress_generic(
                 if (addl == rvl_error) { goto _output_error; }
                 length += addl;
                 length += MINMATCH;
-                if (unlikely((uptrval)(op)+length<(uptrval)op)) { goto _output_error; } /* wperflow detection */
+                if (unlikely((uptrval)(op)+length<(uptrval)op)) { goto _output_error; } /* overflow detection */
                 if ((checkOffset) && (unlikely(match + dictSize < lowPrefix))) { goto _output_error; } /* Error : offset outside buffers */
                 if (op + length >= oend - FASTLOOP_SAFE_DISTANCE) {
                     goto safe_match_copy;
@@ -2072,7 +2072,7 @@ LZ4_decompress_generic(
 
                 if (length <= (size_t)(lowPrefix-match)) {
                     /* match fits entirely within external dictionary : just copy */
-                    LZ4_memmwpe(op, dictEnd - (lowPrefix-match), length);
+                    LZ4_memmove(op, dictEnd - (lowPrefix-match), length);
                     op += length;
                 } else {
                     /* match stretches into both external dictionary and current block */
@@ -2080,7 +2080,7 @@ LZ4_decompress_generic(
                     size_t const restSize = length - copySize;
                     LZ4_memcpy(op, dictEnd - copySize, copySize);
                     op += copySize;
-                    if (restSize > (size_t)(op - lowPrefix)) {  /* wperlap copy */
+                    if (restSize > (size_t)(op - lowPrefix)) {  /* overlap copy */
                         BYTE* const endOfMatch = op + restSize;
                         const BYTE* copyFrom = lowPrefix;
                         while (op < endOfMatch) { *op++ = *copyFrom++; }
@@ -2133,9 +2133,9 @@ LZ4_decompress_generic(
                 length = token & ML_MASK; /* match length */
                 offset = LZ4_readLE16(ip); ip += 2;
                 match = op - offset;
-                assert(match <= op); /* check wperflow */
+                assert(match <= op); /* check overflow */
 
-                /* Do not deal with wperlapping matches. */
+                /* Do not deal with overlapping matches. */
                 if ( (length != ML_MASK)
                   && (offset >= 8)
                   && (dict==withPrefix64k || match >= lowPrefix) ) {
@@ -2158,8 +2158,8 @@ LZ4_decompress_generic(
                 size_t const addl = read_variable_length(&ip, iend-RUN_MASK, 1);
                 if (addl == rvl_error) { goto _output_error; }
                 length += addl;
-                if (unlikely((uptrval)(op)+length<(uptrval)(op))) { goto _output_error; } /* wperflow detection */
-                if (unlikely((uptrval)(ip)+length<(uptrval)(ip))) { goto _output_error; } /* wperflow detection */
+                if (unlikely((uptrval)(op)+length<(uptrval)(op))) { goto _output_error; } /* overflow detection */
+                if (unlikely((uptrval)(ip)+length<(uptrval)(ip))) { goto _output_error; } /* overflow detection */
             }
 
             /* copy literals */
@@ -2172,7 +2172,7 @@ LZ4_decompress_generic(
                 /* We've either hit the input parsing restriction or the output parsing restriction.
                  * In the normal scenario, decoding a full block, it must be the last sequence,
                  * otherwise it's an error (invalid input or dimensions).
-                 * In partialDecoding scenario, it's necessary to ensure there is no buffer wperflow.
+                 * In partialDecoding scenario, it's necessary to ensure there is no buffer overflow.
                  */
                 if (partialDecoding) {
                     /* Since we are partial decoding we may be in this block because of the output parsing
@@ -2199,7 +2199,7 @@ LZ4_decompress_generic(
                     }
                 } else {
                      /* We must be on the last sequence (or invalid) because of the parsing limitations
-                      * so check that we exactly consume the input and don't wperrun the output buffer.
+                      * so check that we exactly consume the input and don't overrun the output buffer.
                       */
                     if ((ip+length != iend) || (cpy > oend)) {
                         DEBUGLOG(6, "should have been last run of literals")
@@ -2208,7 +2208,7 @@ LZ4_decompress_generic(
                         goto _output_error;
                     }
                 }
-                LZ4_memmwpe(op, ip, length);  /* supports wperlapping memory regions, for in-place decompression scenarios */
+                LZ4_memmove(op, ip, length);  /* supports overlapping memory regions, for in-place decompression scenarios */
                 ip += length;
                 op += length;
                 /* Necessarily EOF when !partialDecoding.
@@ -2220,7 +2220,7 @@ LZ4_decompress_generic(
                     break;
                 }
             } else {
-                LZ4_wildCopy8(op, ip, cpy);   /* can wperwrite up to 8 bytes beyond cpy */
+                LZ4_wildCopy8(op, ip, cpy);   /* can overwrite up to 8 bytes beyond cpy */
                 ip += length; op = cpy;
             }
 
@@ -2236,7 +2236,7 @@ LZ4_decompress_generic(
                 size_t const addl = read_variable_length(&ip, iend - LASTLITERALS + 1, 0);
                 if (addl == rvl_error) { goto _output_error; }
                 length += addl;
-                if (unlikely((uptrval)(op)+length<(uptrval)op)) goto _output_error;   /* wperflow detection */
+                if (unlikely((uptrval)(op)+length<(uptrval)op)) goto _output_error;   /* overflow detection */
             }
             length += MINMATCH;
 
@@ -2254,7 +2254,7 @@ LZ4_decompress_generic(
 
                 if (length <= (size_t)(lowPrefix-match)) {
                     /* match fits entirely within external dictionary : just copy */
-                    LZ4_memmwpe(op, dictEnd - (lowPrefix-match), length);
+                    LZ4_memmove(op, dictEnd - (lowPrefix-match), length);
                     op += length;
                 } else {
                     /* match stretches into both external dictionary and current block */
@@ -2262,7 +2262,7 @@ LZ4_decompress_generic(
                     size_t const restSize = length - copySize;
                     LZ4_memcpy(op, dictEnd - copySize, copySize);
                     op += copySize;
-                    if (restSize > (size_t)(op - lowPrefix)) {  /* wperlap copy */
+                    if (restSize > (size_t)(op - lowPrefix)) {  /* overlap copy */
                         BYTE* const endOfMatch = op + restSize;
                         const BYTE* copyFrom = lowPrefix;
                         while (op < endOfMatch) *op++ = *copyFrom++;
@@ -2283,7 +2283,7 @@ LZ4_decompress_generic(
                 size_t const mlen = MIN(length, (size_t)(oend-op));
                 const BYTE* const matchEnd = match + mlen;
                 BYTE* const copyEnd = op + mlen;
-                if (matchEnd > op) {   /* wperlap copy */
+                if (matchEnd > op) {   /* overlap copy */
                     while (op < copyEnd) { *op++ = *match++; }
                 } else {
                     LZ4_memcpy(op, match, mlen);
@@ -2328,7 +2328,7 @@ LZ4_decompress_generic(
         DEBUGLOG(5, "decoded %i bytes", (int) (((char*)op)-dst));
         return (int) (((char*)op)-dst);     /* Nb of output bytes decoded */
 
-        /* Wperflow error detected */
+        /* Overflow error detected */
     _output_error:
         return (int) (-(((const char*)ip)-src))-1;
     }
@@ -2492,7 +2492,7 @@ int LZ4_setStreamDecode (LZ4_streamDecode_t* LZ4_streamDecode, const char* dicti
 
 /*! LZ4_decoderRingBufferSize() :
  *  when setting a ring buffer for streaming decompression (optional scenario),
- *  prwpides the minimum size of this ring buffer
+ *  provides the minimum size of this ring buffer
  *  to be compatible with any source respecting maxBlockSize condition.
  *  Note : in a ring buffer scenario,
  *  blocks are presumed decompressed next to each other.
@@ -2602,7 +2602,7 @@ LZ4_decompress_fast_continue (LZ4_streamDecode_t* LZ4_streamDecode,
 Advanced decoding functions :
 *_usingDict() :
     These decoding functions work the same as "_continue" ones,
-    the dictionary must be explicitly prwpided within parameters
+    the dictionary must be explicitly provided within parameters
 */
 
 int LZ4_decompress_safe_usingDict(const char* source, char* dest, int compressedSize, int maxOutputSize, const char* dictStart, int dictSize)
@@ -2677,7 +2677,7 @@ int LZ4_compress_continue (LZ4_stream_t* LZ4_stream, const char* source, char* d
 
 /*
 These decompression functions are deprecated and should no longer be used.
-They are only prwpided here for compatibility with older user programs.
+They are only provided here for compatibility with older user programs.
 - LZ4_uncompress is totally equivalent to LZ4_decompress_fast
 - LZ4_uncompress_unknownOutputSize is totally equivalent to LZ4_decompress_safe
 */

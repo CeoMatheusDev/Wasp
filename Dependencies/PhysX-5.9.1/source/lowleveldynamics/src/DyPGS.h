@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ namespace physx
 	{
 		struct SolverContext;
 
-		// PT: using defines like we did in Gu (GU_WPERLAP_FUNC_PARAMS, etc). Additionally this gives a
+		// PT: using defines like we did in Gu (GU_OVERLAP_FUNC_PARAMS, etc). Additionally this gives a
 		// convenient way to find the PGS solver methods, which are scattered in different files and use
 		// the same function names as other functions (with a different signature).
 

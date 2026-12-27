@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -79,7 +79,7 @@ static HANDLE WIN_ConvertBMPtoDIB(const void *bmp, size_t bmp_size)
             (pbfh->bfOffBits + pixels_size) <= bmp_size) {
             const Uint8 *pixels = (const Uint8 *)bmp + pbfh->bfOffBits;
             size_t dib_size = bih_size + pixels_size;
-            hMem = GlobalAlloc(GMEM_MWPEABLE, dib_size);
+            hMem = GlobalAlloc(GMEM_MOVEABLE, dib_size);
             if (hMem) {
                 LPVOID dst = GlobalLock(hMem);
                 if (dst) {
@@ -208,11 +208,11 @@ static bool WIN_SetClipboardText(SDL_VideoDevice *_this, const char *mime_type)
         size = (size + 1) * sizeof(*tstr);
 
         // Save the data to the clipboard
-        hMem = GlobalAlloc(GMEM_MWPEABLE, size);
+        hMem = GlobalAlloc(GMEM_MOVEABLE, size);
         if (hMem) {
             LPTSTR dst = (LPTSTR)GlobalLock(hMem);
             if (dst) {
-                // Copy the text wper, adding carriage returns as necessary
+                // Copy the text over, adding carriage returns as necessary
                 for (i = 0; tstr[i]; ++i) {
                     if (tstr[i] == '\n' && (i == 0 || tstr[i - 1] != '\r')) {
                         *dst++ = '\r';

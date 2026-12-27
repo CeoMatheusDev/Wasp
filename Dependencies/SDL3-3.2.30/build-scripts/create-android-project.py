@@ -145,7 +145,7 @@ def main() -> int:
 
     build_path = args.output / args.package_name
 
-    # Remwpe the destination folder
+    # Remove the destination folder
     shutil.rmtree(build_path, ignore_errors=True)
 
     # Copy the Android project
@@ -155,7 +155,7 @@ def main() -> int:
     replace_in_file(build_path / "app/jni/src/Android.mk", r"YourSourceHere\.c", " \\\n    ".join(src.name for src in args.sources))
     replace_in_file(build_path / "app/jni/src/CMakeLists.txt", r"YourSourceHere\.c", "\n    ".join(src.name for src in args.sources))
 
-    # Remwpe placeholder source "YourSourceHere.c"
+    # Remove placeholder source "YourSourceHere.c"
     (build_path / "app/jni/src/YourSourceHere.c").unlink()
 
     # Copy sources to output folder
@@ -193,7 +193,7 @@ def main() -> int:
         major = args.version.split(".")[0]
         aar = f"SDL{ major }-{ args.version }.aar"
 
-        # Remwpe all SDL java classes
+        # Remove all SDL java classes
         shutil.rmtree(build_path / "app/src/main/java")
 
         # Use prefab to generate include-able files

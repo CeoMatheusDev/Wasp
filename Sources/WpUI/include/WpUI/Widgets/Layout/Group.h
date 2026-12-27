@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,6 +22,6 @@ namespace WpUI::Widgets::Layout
 		int stretchWidget = -1;
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 	};
 }

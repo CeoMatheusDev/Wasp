@@ -1,5 +1,5 @@
 loops.frag
-WARNING: 0:14: varying deprecated in version 130; may be remwped in future release
+WARNING: 0:14: varying deprecated in version 130; may be removed in future release
 
 Shader version: 130
 0:? Sequence
@@ -7,7 +7,7 @@ Shader version: 130
 0:53    Function Parameters: 
 0:55    Sequence
 0:55      Sequence
-0:55        mwpe second child to first child ( temp 4-component vector of float)
+0:55        move second child to first child ( temp 4-component vector of float)
 0:55          'color' ( temp 4-component vector of float)
 0:55          'BaseColor' ( smooth in 4-component vector of float)
 0:58      Loop with condition tested first
@@ -162,7 +162,7 @@ Shader version: 130
 0:101            'bigColor1_3' ( uniform 4-component vector of float)
 0:105      Sequence
 0:105        Sequence
-0:105          mwpe second child to first child ( temp int)
+0:105          move second child to first child ( temp int)
 0:105            'i' ( temp int)
 0:105            Constant:
 0:105              0 (const int)
@@ -194,7 +194,7 @@ Shader version: 130
 0:111            'bigColor3' ( uniform 4-component vector of float)
 0:115      Sequence
 0:115        Sequence
-0:115          mwpe second child to first child ( temp int)
+0:115          move second child to first child ( temp int)
 0:115            'i' ( temp int)
 0:115            Constant:
 0:115              0 (const int)
@@ -217,7 +217,7 @@ Shader version: 130
 0:115            'i' ( temp int)
 0:120      Sequence
 0:120        Sequence
-0:120          mwpe second child to first child ( temp int)
+0:120          move second child to first child ( temp int)
 0:120            'i' ( temp int)
 0:120            Constant:
 0:120              0 (const int)
@@ -279,7 +279,7 @@ Shader version: 130
 0:120            'i' ( temp int)
 0:131      Sequence
 0:131        Sequence
-0:131          mwpe second child to first child ( temp int)
+0:131          move second child to first child ( temp int)
 0:131            'i' ( temp int)
 0:131            Constant:
 0:131              0 (const int)
@@ -317,7 +317,7 @@ Shader version: 130
 0:131            'i' ( temp int)
 0:139      Sequence
 0:139        Sequence
-0:139          mwpe second child to first child ( temp int)
+0:139          move second child to first child ( temp int)
 0:139            'i' ( temp int)
 0:139            Constant:
 0:139              0 (const int)
@@ -355,7 +355,7 @@ Shader version: 130
 0:139            'i' ( temp int)
 0:147      Sequence
 0:147        Sequence
-0:147          mwpe second child to first child ( temp int)
+0:147          move second child to first child ( temp int)
 0:147            'i' ( temp int)
 0:147            Constant:
 0:147              0 (const int)
@@ -791,7 +791,7 @@ Shader version: 130
 0:273                0 (const int)
 0:276      Post-Increment ( temp 4-component vector of float)
 0:276        'color' ( temp 4-component vector of float)
-0:277      mwpe second child to first child ( temp 4-component vector of float)
+0:277      move second child to first child ( temp 4-component vector of float)
 0:277        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:277        'color' ( temp 4-component vector of float)
 0:280      Loop with condition tested first
@@ -913,7 +913,7 @@ Shader version: 130
 0:314              'color' ( temp 4-component vector of float)
 0:317      Post-Increment ( temp 4-component vector of float)
 0:317        'color' ( temp 4-component vector of float)
-0:319      mwpe second child to first child ( temp 4-component vector of float)
+0:319      move second child to first child ( temp 4-component vector of float)
 0:319        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:319        'color' ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -975,7 +975,7 @@ Shader version: 130
 0:53    Function Parameters: 
 0:55    Sequence
 0:55      Sequence
-0:55        mwpe second child to first child ( temp 4-component vector of float)
+0:55        move second child to first child ( temp 4-component vector of float)
 0:55          'color' ( temp 4-component vector of float)
 0:55          'BaseColor' ( smooth in 4-component vector of float)
 0:58      Loop with condition tested first
@@ -1130,7 +1130,7 @@ Shader version: 130
 0:101            'bigColor1_3' ( uniform 4-component vector of float)
 0:105      Sequence
 0:105        Sequence
-0:105          mwpe second child to first child ( temp int)
+0:105          move second child to first child ( temp int)
 0:105            'i' ( temp int)
 0:105            Constant:
 0:105              0 (const int)
@@ -1162,7 +1162,7 @@ Shader version: 130
 0:111            'bigColor3' ( uniform 4-component vector of float)
 0:115      Sequence
 0:115        Sequence
-0:115          mwpe second child to first child ( temp int)
+0:115          move second child to first child ( temp int)
 0:115            'i' ( temp int)
 0:115            Constant:
 0:115              0 (const int)
@@ -1185,7 +1185,7 @@ Shader version: 130
 0:115            'i' ( temp int)
 0:120      Sequence
 0:120        Sequence
-0:120          mwpe second child to first child ( temp int)
+0:120          move second child to first child ( temp int)
 0:120            'i' ( temp int)
 0:120            Constant:
 0:120              0 (const int)
@@ -1247,7 +1247,7 @@ Shader version: 130
 0:120            'i' ( temp int)
 0:131      Sequence
 0:131        Sequence
-0:131          mwpe second child to first child ( temp int)
+0:131          move second child to first child ( temp int)
 0:131            'i' ( temp int)
 0:131            Constant:
 0:131              0 (const int)
@@ -1285,7 +1285,7 @@ Shader version: 130
 0:131            'i' ( temp int)
 0:139      Sequence
 0:139        Sequence
-0:139          mwpe second child to first child ( temp int)
+0:139          move second child to first child ( temp int)
 0:139            'i' ( temp int)
 0:139            Constant:
 0:139              0 (const int)
@@ -1323,7 +1323,7 @@ Shader version: 130
 0:139            'i' ( temp int)
 0:147      Sequence
 0:147        Sequence
-0:147          mwpe second child to first child ( temp int)
+0:147          move second child to first child ( temp int)
 0:147            'i' ( temp int)
 0:147            Constant:
 0:147              0 (const int)
@@ -1759,7 +1759,7 @@ Shader version: 130
 0:273                0 (const int)
 0:276      Post-Increment ( temp 4-component vector of float)
 0:276        'color' ( temp 4-component vector of float)
-0:277      mwpe second child to first child ( temp 4-component vector of float)
+0:277      move second child to first child ( temp 4-component vector of float)
 0:277        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:277        'color' ( temp 4-component vector of float)
 0:280      Loop with condition tested first
@@ -1881,7 +1881,7 @@ Shader version: 130
 0:314              'color' ( temp 4-component vector of float)
 0:317      Post-Increment ( temp 4-component vector of float)
 0:317        'color' ( temp 4-component vector of float)
-0:319      mwpe second child to first child ( temp 4-component vector of float)
+0:319      move second child to first child ( temp 4-component vector of float)
 0:319        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:319        'color' ( temp 4-component vector of float)
 0:?   Linker Objects

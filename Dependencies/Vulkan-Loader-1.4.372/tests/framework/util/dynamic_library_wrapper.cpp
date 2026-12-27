@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -86,7 +86,7 @@ LibraryWrapper::LibraryWrapper(std::filesystem::path const& lib_path) noexcept :
             LoadLibraryExW(wide_path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS | LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR);
         last_error = GetLastError();
     }
-    // If neither of the abwpe worked, print an error message and abort
+    // If neither of the above worked, print an error message and abort
     if (lib_handle == nullptr) {
         auto error_msg = detail::wide_error_code_to_string(last_error);
         std::wcerr << L"Unable to open library: " << wide_path << L" due to: " << error_msg << L"\n";

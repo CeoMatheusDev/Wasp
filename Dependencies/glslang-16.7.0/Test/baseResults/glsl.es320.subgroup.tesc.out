@@ -6,7 +6,7 @@ vertices = 1
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp highp 4-component vector of uint)
+0:11      move second child to first child ( temp highp 4-component vector of uint)
 0:11        indirect index (layout( column_major std430 offset=0) temp highp 4-component vector of uint)
 0:11          result: direct index for structure (layout( column_major std430 offset=0) buffer runtime-sized array of highp 4-component vector of uint)
 0:11            'anon@0' (layout( set=0 binding=0 column_major std430) buffer block{layout( column_major std430 offset=0) buffer runtime-sized array of highp 4-component vector of uint result})
@@ -34,7 +34,7 @@ vertices = 1
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp highp 4-component vector of uint)
+0:11      move second child to first child ( temp highp 4-component vector of uint)
 0:11        indirect index (layout( column_major std430 offset=0) temp highp 4-component vector of uint)
 0:11          result: direct index for structure (layout( column_major std430 offset=0) buffer runtime-sized array of highp 4-component vector of uint)
 0:11            'anon@0' (layout( set=0 binding=0 column_major std430) buffer block{layout( column_major std430 offset=0) buffer runtime-sized array of highp 4-component vector of uint result})

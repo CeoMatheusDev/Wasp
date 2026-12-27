@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -43,8 +43,8 @@ namespace WpPhysics::Entities
 	private:
 		void CreateCollisionShape(const WpMaths::FVector3& p_size);
 		void RecreateCollisionShape(const WpMaths::FVector3& p_size);
-		virtual void CreateShape() wperride;
-		virtual void UpdateShapeGeometry() wperride;
+		virtual void CreateShape() override;
+		virtual void UpdateShapeGeometry() override;
 
 	private:
 		WpMaths::FVector3 m_size;

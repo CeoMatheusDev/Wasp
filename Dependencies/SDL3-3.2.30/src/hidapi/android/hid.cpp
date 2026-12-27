@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2022 Valve Corporation
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -1078,7 +1078,7 @@ struct hid_device_info HID_API_EXPORT * HID_API_CALL hid_enumerate(unsigned shor
 	for ( hid_device_ref<CHIDDevice> pDevice = g_Devices; pDevice; pDevice = pDevice->next )
 	{
 		// Don't enumerate devices that are currently being opened, we'll re-enumerate them when we're done
-		// Make sure we skip them at least once, so they get remwped and then re-added to the caller's device list
+		// Make sure we skip them at least once, so they get removed and then re-added to the caller's device list
 		if ( pDevice->BWasOpenPending() )
 		{
 			// Don't enumerate devices that failed to open, otherwise the application might try to keep prompting for access

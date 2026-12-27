@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -146,7 +146,7 @@ bool Wayland_StartTextInput(SDL_VideoDevice *_this, SDL_Window *window, SDL_Prop
     }
 
     if (input && input->xkb.compose_state) {
-        // Reset compose state so composite and dead keys don't carry wper
+        // Reset compose state so composite and dead keys don't carry over
         WAYLAND_xkb_compose_state_reset(input->xkb.compose_state);
     }
 
@@ -171,7 +171,7 @@ bool Wayland_StopTextInput(SDL_VideoDevice *_this, SDL_Window *window)
 #endif
 
     if (input && input->xkb.compose_state) {
-        // Reset compose state so composite and dead keys don't carry wper
+        // Reset compose state so composite and dead keys don't carry over
         WAYLAND_xkb_compose_state_reset(input->xkb.compose_state);
     }
     return true;

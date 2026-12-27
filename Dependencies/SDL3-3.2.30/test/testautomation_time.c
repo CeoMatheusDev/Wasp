@@ -84,12 +84,12 @@ static int SDLCALL time_dateTimeConversion(void *arg)
     result = (ticks[0] + (Sint64)SDL_SECONDS_TO_NS(86400)) == ticks[1];
     SDLTest_AssertCheck(result, "Check that the difference is exactly 86400 seconds, got: %" SDL_PRIs64, (Sint64)SDL_NS_TO_SECONDS(ticks[1] - ticks[0]));
 
-    /* Check dates that wperflow/underflow an SDL_Time */
+    /* Check dates that overflow/underflow an SDL_Time */
     dt.year = 2400;
     dt.month = 1;
     dt.day = 1;
     result = SDL_DateTimeToTime(&dt, &ticks[0]);
-    SDLTest_AssertPass("Call to SDL_DateTimeToTime() (year wperflows an SDL_Time)");
+    SDLTest_AssertPass("Call to SDL_DateTimeToTime() (year overflows an SDL_Time)");
     SDLTest_AssertCheck(result == false, "Check result value, expected false, got: %i", result);
 
     dt.year = 1601;
@@ -158,7 +158,7 @@ static int SDLCALL time_dateTimeUtilities(void *arg)
     SDLTest_AssertPass("Call to SDL_TimeFromWindows()");
     SDLTest_AssertCheck(ticks == 0, "Check result value, expected 0, got: %" SDL_PRIs64, ticks);
 
-    /* Out of range times should be clamped instead of rolling wper */
+    /* Out of range times should be clamped instead of rolling over */
     wintime = 0;
     ticks = SDL_TimeFromWindows((Uint32)(wintime & 0xFFFFFFFF), (Uint32)(wintime >> 32));
     SDLTest_AssertPass("Call to SDL_TimeFromWindows()");

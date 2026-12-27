@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,11 +22,11 @@ WpWindowing::Inputs::InputManager::InputManager(Window& p_window) :
 
 WpWindowing::Inputs::InputManager::~InputManager()
 {
-	m_window.KeyPressedEvent.RemwpeListener(m_keyPressedListener);
-	m_window.KeyReleasedEvent.RemwpeListener(m_keyReleasedListener);
-	m_window.MouseButtonPressedEvent.RemwpeListener(m_mouseButtonPressedListener);
-	m_window.MouseButtonReleasedEvent.RemwpeListener(m_mouseButtonReleasedListener);
-	m_window.MouseScrollEvent.RemwpeListener(m_mouseScrollListener);
+	m_window.KeyPressedEvent.RemoveListener(m_keyPressedListener);
+	m_window.KeyReleasedEvent.RemoveListener(m_keyReleasedListener);
+	m_window.MouseButtonPressedEvent.RemoveListener(m_mouseButtonPressedListener);
+	m_window.MouseButtonReleasedEvent.RemoveListener(m_mouseButtonReleasedListener);
+	m_window.MouseScrollEvent.RemoveListener(m_mouseScrollListener);
 }
 
 WpWindowing::Inputs::EKeyState WpWindowing::Inputs::InputManager::GetKeyState(EKey p_key) const

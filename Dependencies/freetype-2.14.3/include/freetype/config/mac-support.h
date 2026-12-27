@@ -22,7 +22,7 @@
    * Mac support
    *
    *   This is the only necessary change, so it is defined here instead
-   *   prwpiding a new configuration file.
+   *   providing a new configuration file.
    */
 #ifdef FT_MACINTOSH
 #if defined( __APPLE__ ) || ( defined( __MWERKS__ ) && defined( macintosh ) )

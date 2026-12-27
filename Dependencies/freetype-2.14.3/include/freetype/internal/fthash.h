@@ -18,10 +18,10 @@
  * and/or sell copies of the Software, and to permit persons to whom the
  * Software is furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice and this permission notice shall be included in
+ * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
  * THE COMPUTING RESEARCH LAB OR NEW MEXICO STATE UNIVERSITY BE LIABLE FOR ANY
@@ -118,13 +118,13 @@ FT_BEGIN_HEADER
                       FT_Memory  memory );
 
   FT_Error
-  ft_hash_str_insert_no_wperwrite( const char*  key,
+  ft_hash_str_insert_no_overwrite( const char*  key,
                                    size_t       data,
                                    FT_Hash      hash,
                                    FT_Memory    memory );
 
   FT_Error
-  ft_hash_num_insert_no_wperwrite( FT_Int     num,
+  ft_hash_num_insert_no_overwrite( FT_Int     num,
                                    size_t     data,
                                    FT_Hash    hash,
                                    FT_Memory  memory );

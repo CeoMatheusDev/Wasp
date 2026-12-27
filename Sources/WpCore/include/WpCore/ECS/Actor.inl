@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,10 +35,10 @@ namespace WpCore::ECS
 	}
 
 	template<typename T>
-	inline bool WpCore::ECS::Actor::RemwpeComponent()
+	inline bool WpCore::ECS::Actor::RemoveComponent()
 	{
 		static_assert(std::is_base_of<Components::AComponent, T>::value, "T should derive from AComponent");
-		static_assert(!std::is_same<Components::CTransform, T>::value, "You can't remwpe a CTransform from an actor");
+		static_assert(!std::is_same<Components::CTransform, T>::value, "You can't remove a CTransform from an actor");
 
 		std::shared_ptr<T> result(nullptr);
 
@@ -47,7 +47,7 @@ namespace WpCore::ECS
 			result = std::dynamic_pointer_cast<T>(*it);
 			if (result)
 			{
-				ComponentRemwpedEvent.Invoke(*result.get());
+				ComponentRemovedEvent.Invoke(*result.get());
 				m_components.erase(it);
 				return true;
 			}

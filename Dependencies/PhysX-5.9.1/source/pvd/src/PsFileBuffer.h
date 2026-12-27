@@ -60,7 +60,7 @@ public:
 		close();
 	}
 
-	virtual void close() PX_WPERRIDE
+	virtual void close() PX_OVERRIDE
 	{
 		if( mFph )
 		{
@@ -69,12 +69,12 @@ public:
 		}
 	}
 
-	virtual SeekType isSeekable() const PX_WPERRIDE
+	virtual SeekType isSeekable() const PX_OVERRIDE
 	{
 		return mSeekType;
 	}
 
-	virtual		uint32_t			read(void* buffer, uint32_t size) PX_WPERRIDE
+	virtual		uint32_t			read(void* buffer, uint32_t size) PX_OVERRIDE
 	{
 		uint32_t ret = 0;
 		if ( mFph )
@@ -87,7 +87,7 @@ public:
 		return ret;
 	}
 
-	virtual		uint32_t			peek(void* buffer, uint32_t size) PX_WPERRIDE
+	virtual		uint32_t			peek(void* buffer, uint32_t size) PX_OVERRIDE
 	{
 		uint32_t ret = 0;
 		if ( mFph )
@@ -101,7 +101,7 @@ public:
 		return ret;
 	}
 
-	virtual		uint32_t		write(const void* buffer, uint32_t size) PX_WPERRIDE
+	virtual		uint32_t		write(const void* buffer, uint32_t size) PX_OVERRIDE
 	{
 		uint32_t ret = 0;
 		if ( mFph )
@@ -118,17 +118,17 @@ public:
 		return ret;
 	}
 
-	virtual uint32_t tellRead() const PX_WPERRIDE
+	virtual uint32_t tellRead() const PX_OVERRIDE
 	{
 		return mSeekRead;
 	}
 
-	virtual uint32_t tellWrite() const PX_WPERRIDE
+	virtual uint32_t tellWrite() const PX_OVERRIDE
 	{
 		return mSeekWrite;
 	}
 
-	virtual uint32_t seekRead(uint32_t loc) PX_WPERRIDE
+	virtual uint32_t seekRead(uint32_t loc) PX_OVERRIDE
 	{
 		mSeekRead = loc;
 		if ( mSeekRead > mFileLength )
@@ -138,7 +138,7 @@ public:
 		return mSeekRead;
 	}
 
-	virtual uint32_t seekWrite(uint32_t loc) PX_WPERRIDE
+	virtual uint32_t seekWrite(uint32_t loc) PX_OVERRIDE
 	{
 		mSeekWrite = loc;
 		if ( mSeekWrite > mFileLength )
@@ -148,7 +148,7 @@ public:
 		return mSeekWrite;
 	}
 
-	virtual void flush() PX_WPERRIDE
+	virtual void flush() PX_OVERRIDE
 	{
 		if ( mFph )
 		{
@@ -156,18 +156,18 @@ public:
 		}
 	}
 
-	virtual OpenMode	getOpenMode() const PX_WPERRIDE
+	virtual OpenMode	getOpenMode() const PX_OVERRIDE
 	{
 		return mOpenMode;
 	}
 
-	virtual uint32_t getFileLength() const PX_WPERRIDE
+	virtual uint32_t getFileLength() const PX_OVERRIDE
 	{
 		return mFileLength;
 	}
 
 private:
-	// Mwpes the actual file pointer to the current read location
+	// Moves the actual file pointer to the current read location
 	void setSeekRead() 
 	{
 		if ( mSeekRead != mSeekCurrent && mFph )
@@ -183,7 +183,7 @@ private:
 			mSeekCurrent = mSeekRead = static_cast<uint32_t>(ftell(mFph));
 		}
 	}
-	// Mwpes the actual file pointer to the current write location
+	// Moves the actual file pointer to the current write location
 	void setSeekWrite()
 	{
 		if ( mSeekWrite != mSeekCurrent && mFph )

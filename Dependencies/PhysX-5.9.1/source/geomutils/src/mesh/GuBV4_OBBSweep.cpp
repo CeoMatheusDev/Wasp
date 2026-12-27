@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -78,7 +78,7 @@ PxIntBool BV4_BoxSweepSingle(const Box& box, const PxVec3& dir, float maxDist, c
 		Status = Sweep_OBB_BV4(localBox, localDir, maxDist, tree, hit, flags);
 	if(Status && worldm_Aligned)
 	{
-		// Mwpe to world space
+		// Move to world space
 		// PT: TODO: optimize (TA34704)
 		hit->mPos = worldm_Aligned->transform(hit->mPos);
 		hit->mNormal = worldm_Aligned->rotate(hit->mNormal);
@@ -104,7 +104,7 @@ void BV4_BoxSweepCB(const Box& box, const PxVec3& dir, float maxDist, const BV4T
 // a "box sweep function" per-se. In fact it could be used all alone to implement all sweeps in the SDK (but that would
 // have an impact on performance).
 //
-// So the idea here is simply to prwpide and use a generic function for everything that the BV4 code does not support directly.
+// So the idea here is simply to provide and use a generic function for everything that the BV4 code does not support directly.
 // In particular this should be used:
 // - for convex sweeps (where the OBB is the box around the swept convex)
 // - for non-trivial sphere/capsule/box sweeps with mesh scaling or inflation 

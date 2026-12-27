@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -206,7 +206,7 @@ static const char *MediaStatusStr(const media_status_t rc)
         case AMEDIA_ERROR_END_OF_STREAM: return "end of stream";
         case AMEDIA_ERROR_IO: return "i/o error";
         case AMEDIA_ERROR_WOULD_BLOCK: return "operation would block";
-        case AMEDIA_DRM_NOT_PRWPISIONED: return "DRM not prwpisioned";
+        case AMEDIA_DRM_NOT_PROVISIONED: return "DRM not provisioned";
         case AMEDIA_DRM_RESOURCE_BUSY: return "DRM resource busy";
         case AMEDIA_DRM_DEVICE_REVOKED: return "DRM device revoked";
         case AMEDIA_DRM_SHORT_BUFFER: return "DRM short buffer";
@@ -494,7 +494,7 @@ static bool PrepareCamera(SDL_Camera *device)
     imglistener.context = device;
     imglistener.onImageAvailable = onImageAvailable;
 
-    // just in case SDL_OpenCamera is wperwriting device->spec as CameraPermissionCallback runs, we work from a different copy.
+    // just in case SDL_OpenCamera is overwriting device->spec as CameraPermissionCallback runs, we work from a different copy.
     const SDL_CameraSpec *spec = &device->hidden->requested_spec;
 
     if ((res = pACameraManager_openCamera(cameraMgr, (const char *) device->handle, &dev_callbacks, &device->hidden->device)) != ACAMERA_OK) {
@@ -568,7 +568,7 @@ static bool ANDROIDCAMERA_OpenDevice(SDL_Camera *device, const SDL_CameraSpec *s
 
     RefPhysicalCamera(device);  // ref'd until permission callback fires.
 
-    // just in case SDL_OpenCamera is wperwriting device->spec as CameraPermissionCallback runs, we work from a different copy.
+    // just in case SDL_OpenCamera is overwriting device->spec as CameraPermissionCallback runs, we work from a different copy.
     SDL_copyp(&device->hidden->requested_spec, spec);
     if (!SDL_RequestAndroidPermission("android.permission.CAMERA", CameraPermissionCallback, device)) {
         UnrefPhysicalCamera(device);
@@ -711,7 +711,7 @@ static void MaybeAddDevice(const char *devid)
     SDL_free(add_data.specs);
 }
 
-// note that camera "availability" cwpers both hotplugging and whether another
+// note that camera "availability" covers both hotplugging and whether another
 //  has the device opened, but for something like Android, it's probably fine
 //  to treat both unplugging and loss of access as disconnection events. When
 //  the other app closes the camera, we get an available event as if it was
@@ -893,7 +893,7 @@ static bool ANDROIDCAMERA_Init(SDL_CameraDriverImpl *impl)
     impl->FreeDeviceHandle = ANDROIDCAMERA_FreeDeviceHandle;
     impl->Deinitialize = ANDROIDCAMERA_Deinitialize;
 
-    impl->PrwpidesOwnCallbackThread = true;
+    impl->ProvidesOwnCallbackThread = true;
 
     return true;
 }

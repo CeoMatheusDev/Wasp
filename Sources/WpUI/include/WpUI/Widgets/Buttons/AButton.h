@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -20,7 +20,7 @@ namespace WpUI::Widgets::Buttons
 	class AButton : public AWidget
 	{
 	protected:
-		void _Draw_Impl() wperride = 0;
+		void _Draw_Impl() override = 0;
 
 	public:
 		WpTools::Eventing::Event<> ClickedEvent;

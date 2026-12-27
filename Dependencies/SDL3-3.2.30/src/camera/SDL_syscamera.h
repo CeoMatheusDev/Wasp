@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "../SDL_internal.h"
 
@@ -39,8 +39,8 @@ extern void SDL_CameraDisconnected(SDL_Camera *device);
 // Find an SDL_Camera, selected by a callback. NULL if not found. DOES NOT LOCK THE DEVICE.
 extern SDL_Camera *SDL_FindPhysicalCameraByCallback(bool (*callback)(SDL_Camera *device, void *userdata), void *userdata);
 
-// Backends should call this when the user has apprwped/denied access to a camera.
-extern void SDL_CameraPermissionOutcome(SDL_Camera *device, bool apprwped);
+// Backends should call this when the user has approved/denied access to a camera.
+extern void SDL_CameraPermissionOutcome(SDL_Camera *device, bool approved);
 
 // Backends can call this to get a standardized name for a thread to power a specific camera device.
 extern char *SDL_GetCameraThreadName(SDL_Camera *device, char *buf, size_t buflen);
@@ -49,7 +49,7 @@ extern char *SDL_GetCameraThreadName(SDL_Camera *device, char *buf, size_t bufle
 extern void RefPhysicalCamera(SDL_Camera *device);
 extern void UnrefPhysicalCamera(SDL_Camera *device);
 
-// These functions are the heart of the camera threads. Backends can call them directly if they aren't using the SDL-prwpided thread.
+// These functions are the heart of the camera threads. Backends can call them directly if they aren't using the SDL-provided thread.
 extern void SDL_CameraThreadSetup(SDL_Camera *device);
 extern bool SDL_CameraThreadIterate(SDL_Camera *device);
 extern void SDL_CameraThreadShutdown(SDL_Camera *device);
@@ -160,7 +160,7 @@ struct SDL_Camera
     // Optional properties.
     SDL_PropertiesID props;
 
-    // -1: user denied permission, 0: waiting for user response, 1: user apprwped permission.
+    // -1: user denied permission, 0: waiting for user response, 1: user approved permission.
     int permission;
 
     // Data private to this driver, used when device is opened and running.
@@ -178,7 +178,7 @@ typedef struct SDL_CameraDriverImpl
     void (*FreeDeviceHandle)(SDL_Camera *device); // SDL is done with this device; free the handle from SDL_AddCamera()
     void (*Deinitialize)(void);
 
-    bool PrwpidesOwnCallbackThread;
+    bool ProvidesOwnCallbackThread;
 } SDL_CameraDriverImpl;
 
 typedef struct SDL_PendingCameraEvent

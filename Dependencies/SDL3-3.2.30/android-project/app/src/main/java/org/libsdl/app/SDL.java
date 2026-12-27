@@ -44,7 +44,7 @@ public class SDL {
     public static void loadLibrary(String libraryName, Context context) throws UnsatisfiedLinkError, SecurityException, NullPointerException {
 
         if (libraryName == null) {
-            throw new NullPointerException("No library name prwpided.");
+            throw new NullPointerException("No library name provided.");
         }
 
         try {

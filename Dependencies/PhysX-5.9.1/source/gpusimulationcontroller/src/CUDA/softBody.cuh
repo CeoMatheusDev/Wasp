@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -13,7 +13,7 @@ namespace physx
 {
 
 /**
-TODO, remwpe. Already has been remwped from softbody/softbody, softbody/femcloth and softbody/particle attachments.
+TODO, remove. Already has been removed from softbody/softbody, softbody/femcloth and softbody/particle attachments.
 */
 __device__ inline PxReal getSoftBodyInvMass(const PxReal baryMass, const float4& bary)
 {
@@ -32,7 +32,7 @@ static __device__ inline PxMat33 calculateDeformationGradient(
 	PxMat33 P = PxMat33(u1, u2, u3);
 	PxMat33 F = P * Qinv;
 
-	// remwpe rotation factor from strain, tranfrom into element space
+	// remove rotation factor from strain, tranfrom into element space
 	F = RTranspose * F;
 
 	return F;

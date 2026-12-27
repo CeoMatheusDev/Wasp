@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -154,7 +154,7 @@ void PtrTable::replaceWithLast(PxU32 index, PtrTableStorageManager& sm)
 	{
 		PX_ASSERT(!mBufferUsed);
 
-		mList[index] = mList[--mCount];							// remwpe before adjusting memory
+		mList[index] = mList[--mCount];							// remove before adjusting memory
 
 		if(!mOwnsMemory)										// don't own the memory, must alloc
 			realloc(0, PxNextPowerOfTwo(PxU32(mCount)-1), sm);	// if currently a power of 2, don't jump to the next one

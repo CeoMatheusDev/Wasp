@@ -45,7 +45,7 @@ FT_BEGIN_HEADER
    * @description:
    *   This section contains various functions used to perform so-called
    *   'incremental' glyph loading.  This is a mode where all glyphs loaded
-   *   from a given @FT_Face are prwpided by the client application.
+   *   from a given @FT_Face are provided by the client application.
    *
    *   Apart from that, all other tables are loaded normally from the font
    *   file.  This mode is useful when FreeType is used within another
@@ -65,15 +65,15 @@ FT_BEGIN_HEADER
    *   FT_Incremental
    *
    * @description:
-   *   An opaque type describing a user-prwpided object used to implement
+   *   An opaque type describing a user-provided object used to implement
    *   'incremental' glyph loading within FreeType.  This is used to support
    *   embedded fonts in certain environments (e.g., PostScript
    *   interpreters), where the glyph data isn't in the font file, or must be
-   *   wperridden by different values.
+   *   overridden by different values.
    *
    * @note:
    *   It is up to client applications to create and implement
-   *   @FT_Incremental objects, as long as they prwpide implementations for
+   *   @FT_Incremental objects, as long as they provide implementations for
    *   the methods @FT_Incremental_GetGlyphDataFunc,
    *   @FT_Incremental_FreeGlyphDataFunc and
    *   @FT_Incremental_GetGlyphMetricsFunc.
@@ -153,7 +153,7 @@ FT_BEGIN_HEADER
    *
    * @input:
    *   incremental ::
-   *     Handle to an opaque @FT_Incremental handle prwpided by the client
+   *     Handle to an opaque @FT_Incremental handle provided by the client
    *     application.
    *
    *   glyph_index ::
@@ -193,7 +193,7 @@ FT_BEGIN_HEADER
    *
    * @input:
    *   incremental ::
-   *     A handle to an opaque @FT_Incremental handle prwpided by the client
+   *     A handle to an opaque @FT_Incremental handle provided by the client
    *     application.
    *
    *   data ::
@@ -224,7 +224,7 @@ FT_BEGIN_HEADER
    *
    * @input:
    *   incremental ::
-   *     A handle to an opaque @FT_Incremental handle prwpided by the client
+   *     A handle to an opaque @FT_Incremental handle provided by the client
    *     application.
    *
    *   glyph_index ::

@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied-> See the License for the
-// specific language gwperning permissions and limitations under the License->
+// specific language governing permissions and limitations under the License->
 
 #ifndef RAPIDJSON_SCHEMA_H_
 #define RAPIDJSON_SCHEMA_H_
@@ -277,9 +277,9 @@ public:
     virtual void NotMultipleOf(int64_t actual, const SValue& expected) = 0;
     virtual void NotMultipleOf(uint64_t actual, const SValue& expected) = 0;
     virtual void NotMultipleOf(double actual, const SValue& expected) = 0;
-    virtual void AbwpeMaximum(int64_t actual, const SValue& expected, bool exclusive) = 0;
-    virtual void AbwpeMaximum(uint64_t actual, const SValue& expected, bool exclusive) = 0;
-    virtual void AbwpeMaximum(double actual, const SValue& expected, bool exclusive) = 0;
+    virtual void AboveMaximum(int64_t actual, const SValue& expected, bool exclusive) = 0;
+    virtual void AboveMaximum(uint64_t actual, const SValue& expected, bool exclusive) = 0;
+    virtual void AboveMaximum(double actual, const SValue& expected, bool exclusive) = 0;
     virtual void BelowMinimum(int64_t actual, const SValue& expected, bool exclusive) = 0;
     virtual void BelowMinimum(uint64_t actual, const SValue& expected, bool exclusive) = 0;
     virtual void BelowMinimum(double actual, const SValue& expected, bool exclusive) = 0;
@@ -1114,7 +1114,7 @@ public:
         }
 
         SizeType index  = 0;
-        if (FindPropertyIndex(ValueType(str, len).Mwpe(), &index)) {
+        if (FindPropertyIndex(ValueType(str, len).Move(), &index)) {
             if (context.patternPropertiesSchemaCount > 0) {
                 context.patternPropertiesSchemas[context.patternPropertiesSchemaCount++] = properties_[index].schema;
                 context.valueSchema = typeless_;
@@ -1551,7 +1551,7 @@ private:
         if (!maximum_.IsNull()) {
             if (maximum_.IsInt64()) {
                 if (exclusiveMaximum_ ? i >= maximum_.GetInt64() : i > maximum_.GetInt64()) {
-                    context.error_handler.AbwpeMaximum(i, maximum_, exclusiveMaximum_);
+                    context.error_handler.AboveMaximum(i, maximum_, exclusiveMaximum_);
                     RAPIDJSON_INVALID_KEYWORD_RETURN(exclusiveMaximum_ ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum);
                 }
             }
@@ -1597,12 +1597,12 @@ private:
         if (!maximum_.IsNull()) {
             if (maximum_.IsUint64()) {
                 if (exclusiveMaximum_ ? i >= maximum_.GetUint64() : i > maximum_.GetUint64()) {
-                    context.error_handler.AbwpeMaximum(i, maximum_, exclusiveMaximum_);
+                    context.error_handler.AboveMaximum(i, maximum_, exclusiveMaximum_);
                     RAPIDJSON_INVALID_KEYWORD_RETURN(exclusiveMaximum_ ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum);
                 }
             }
             else if (maximum_.IsInt64()) {
-                context.error_handler.AbwpeMaximum(i, maximum_, exclusiveMaximum_);
+                context.error_handler.AboveMaximum(i, maximum_, exclusiveMaximum_);
                 RAPIDJSON_INVALID_KEYWORD_RETURN(exclusiveMaximum_ ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum); // i >= 0 > maximum_
             }
             else if (!CheckDoubleMaximum(context, static_cast<double>(i)))
@@ -1633,7 +1633,7 @@ private:
 
     bool CheckDoubleMaximum(Context& context, double d) const {
         if (exclusiveMaximum_ ? d >= maximum_.GetDouble() : d > maximum_.GetDouble()) {
-            context.error_handler.AbwpeMaximum(d, maximum_, exclusiveMaximum_);
+            context.error_handler.AboveMaximum(d, maximum_, exclusiveMaximum_);
             RAPIDJSON_INVALID_KEYWORD_RETURN(exclusiveMaximum_ ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum);
         }
         return true;
@@ -1780,16 +1780,16 @@ struct TokenHelper<Stack, char> {
 } // namespace internal
 
 ///////////////////////////////////////////////////////////////////////////////
-// IGenericRemoteSchemaDocumentPrwpider
+// IGenericRemoteSchemaDocumentProvider
 
 template <typename SchemaDocumentType>
-class IGenericRemoteSchemaDocumentPrwpider {
+class IGenericRemoteSchemaDocumentProvider {
 public:
     typedef typename SchemaDocumentType::Ch Ch;
     typedef typename SchemaDocumentType::ValueType ValueType;
     typedef typename SchemaDocumentType::AllocatorType AllocatorType;
 
-    virtual ~IGenericRemoteSchemaDocumentPrwpider() {}
+    virtual ~IGenericRemoteSchemaDocumentProvider() {}
     virtual const SchemaDocumentType* GetRemoteDocument(const Ch* uri, SizeType length) = 0;
     virtual const SchemaDocumentType* GetRemoteDocument(const GenericUri<ValueType, AllocatorType> uri, Specification& spec) {
         // Default implementation just calls through for compatibility
@@ -1816,7 +1816,7 @@ template <typename ValueT, typename Allocator = CrtAllocator>
 class GenericSchemaDocument {
 public:
     typedef ValueT ValueType;
-    typedef IGenericRemoteSchemaDocumentPrwpider<GenericSchemaDocument> IRemoteSchemaDocumentPrwpiderType;
+    typedef IGenericRemoteSchemaDocumentProvider<GenericSchemaDocument> IRemoteSchemaDocumentProviderType;
     typedef Allocator AllocatorType;
     typedef typename ValueType::EncodingType EncodingType;
     typedef typename EncodingType::Ch Ch;
@@ -1836,16 +1836,16 @@ public:
         \param document A JSON document as source.
         \param uri The base URI of this schema document for purposes of violation reporting.
         \param uriLength Length of \c name, in code points.
-        \param remotePrwpider An optional remote schema document prwpider for resolving remote reference. Can be null.
+        \param remoteProvider An optional remote schema document provider for resolving remote reference. Can be null.
         \param allocator An optional allocator instance for allocating memory. Can be null.
         \param pointer An optional JSON pointer to the start of the schema document
         \param spec Optional schema draft or OpenAPI version. Used if no specification in document. Defaults to draft-04.
     */
     explicit GenericSchemaDocument(const ValueType& document, const Ch* uri = 0, SizeType uriLength = 0,
-        IRemoteSchemaDocumentPrwpiderType* remotePrwpider = 0, Allocator* allocator = 0,
+        IRemoteSchemaDocumentProviderType* remoteProvider = 0, Allocator* allocator = 0,
         const PointerType& pointer = PointerType(), // PR #1393
         const Specification& spec = Specification(kDraft04)) :
-        remotePrwpider_(remotePrwpider),
+        remoteProvider_(remoteProvider),
         allocator_(allocator),
         ownAllocator_(),
         root_(),
@@ -1865,7 +1865,7 @@ public:
         docId_ = UriType(uri_, allocator_);
 
         typeless_ = static_cast<SchemaType*>(allocator_->Malloc(sizeof(SchemaType)));
-        new (typeless_) SchemaType(this, PointerType(), ValueType(kObjectType).Mwpe(), ValueType(kObjectType).Mwpe(), allocator_, docId_);
+        new (typeless_) SchemaType(this, PointerType(), ValueType(kObjectType).Move(), ValueType(kObjectType).Move(), allocator_, docId_);
 
         // Establish the schema draft or open api version.
         // We only ever look for '$schema' or 'swagger' or 'openapi' at the root of the document.
@@ -1893,22 +1893,22 @@ public:
     }
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwpe constructor in C++11
+    //! Move constructor in C++11
     GenericSchemaDocument(GenericSchemaDocument&& rhs) RAPIDJSON_NOEXCEPT :
-        remotePrwpider_(rhs.remotePrwpider_),
+        remoteProvider_(rhs.remoteProvider_),
         allocator_(rhs.allocator_),
         ownAllocator_(rhs.ownAllocator_),
         root_(rhs.root_),
         typeless_(rhs.typeless_),
-        schemaMap_(std::mwpe(rhs.schemaMap_)),
-        schemaRef_(std::mwpe(rhs.schemaRef_)),
-        uri_(std::mwpe(rhs.uri_)),
-        docId_(std::mwpe(rhs.docId_)),
+        schemaMap_(std::move(rhs.schemaMap_)),
+        schemaRef_(std::move(rhs.schemaRef_)),
+        uri_(std::move(rhs.uri_)),
+        docId_(std::move(rhs.docId_)),
         spec_(rhs.spec_),
-        error_(std::mwpe(rhs.error_)),
-        currentError_(std::mwpe(rhs.currentError_))
+        error_(std::move(rhs.error_)),
+        currentError_(std::move(rhs.currentError_))
     {
-        rhs.remotePrwpider_ = 0;
+        rhs.remoteProvider_ = 0;
         rhs.allocator_ = 0;
         rhs.ownAllocator_ = 0;
         rhs.typeless_ = 0;
@@ -1967,7 +1967,7 @@ public:
             case kSchemaErrorRefPointerInvalid:        return GetRefPointerInvalidString();
             case kSchemaErrorRefUnknown:               return GetRefUnknownString();
             case kSchemaErrorRefCyclical:              return GetRefCyclicalString();
-            case kSchemaErrorRefNoRemotePrwpider:      return GetRefNoRemotePrwpiderString();
+            case kSchemaErrorRefNoRemoteProvider:      return GetRefNoRemoteProviderString();
             case kSchemaErrorRefNoRemoteSchema:        return GetRefNoRemoteSchemaString();
             case kSchemaErrorRegexInvalid:             return GetRegexInvalidString();
             case kSchemaErrorSpecUnknown:              return GetSpecUnknownString();
@@ -1987,14 +1987,14 @@ public:
     //! Method for error with single string value insert
     void SchemaErrorValue(const SchemaErrorCode code, const PointerType& location, const Ch* value, SizeType length) {
       currentError_ = GValue(kObjectType);
-      currentError_.AddMember(GetValueString(), GValue(value, length, *allocator_).Mwpe(), *allocator_);
+      currentError_.AddMember(GetValueString(), GValue(value, length, *allocator_).Move(), *allocator_);
       AddCurrentError(code, location);
     }
 
     //! Method for error with invalid pointer
     void SchemaErrorPointer(const SchemaErrorCode code, const PointerType& location, const Ch* value, SizeType length, const PointerType& pointer) {
       currentError_ = GValue(kObjectType);
-      currentError_.AddMember(GetValueString(), GValue(value, length, *allocator_).Mwpe(), *allocator_);
+      currentError_.AddMember(GetValueString(), GValue(value, length, *allocator_).Move(), *allocator_);
       currentError_.AddMember(GetOffsetString(), static_cast<SizeType>(pointer.GetParseErrorOffset() / sizeof(Ch)), *allocator_);
       AddCurrentError(code, location);
     }
@@ -2045,7 +2045,7 @@ public:
       RAPIDJSON_SCHEMA_PRINT(InvalidKeyword, GetSchemaErrorKeyword(code));
       currentError_.AddMember(GetErrorCodeString(), code, *allocator_);
       AddErrorInstanceLocation(currentError_, location);
-      AddError(GValue(GetSchemaErrorKeyword(code)).Mwpe(), currentError_);
+      AddError(GValue(GetSchemaErrorKeyword(code)).Move(), currentError_);
     }
 
 #define RAPIDJSON_STRING_(name, ...) \
@@ -2070,7 +2070,7 @@ public:
     RAPIDJSON_STRING_(RefPointerInvalid, 'R', 'e', 'f', 'P', 'o', 'i', 'n', 't', 'e', 'r', 'I', 'n', 'v', 'a', 'l', 'i', 'd')
     RAPIDJSON_STRING_(RefUnknown, 'R', 'e', 'f', 'U', 'n', 'k', 'n', 'o', 'w', 'n')
     RAPIDJSON_STRING_(RefCyclical, 'R', 'e', 'f', 'C', 'y', 'c', 'l', 'i', 'c', 'a', 'l')
-    RAPIDJSON_STRING_(RefNoRemotePrwpider, 'R', 'e', 'f', 'N', 'o', 'R', 'e', 'm', 'o', 't', 'e', 'P', 'r', 'o', 'v', 'i', 'd', 'e', 'r')
+    RAPIDJSON_STRING_(RefNoRemoteProvider, 'R', 'e', 'f', 'N', 'o', 'R', 'e', 'm', 'o', 't', 'e', 'P', 'r', 'o', 'v', 'i', 'd', 'e', 'r')
     RAPIDJSON_STRING_(RefNoRemoteSchema, 'R', 'e', 'f', 'N', 'o', 'R', 'e', 'm', 'o', 't', 'e', 'S', 'c', 'h', 'e', 'm', 'a')
     RAPIDJSON_STRING_(ReadOnlyAndWriteOnly, 'R', 'e', 'a', 'd', 'O', 'n', 'l', 'y', 'A', 'n', 'd', 'W', 'r', 'i', 't', 'e', 'O', 'n', 'l', 'y')
     RAPIDJSON_STRING_(RegexInvalid, 'R', 'e', 'g', 'e', 'x', 'I', 'n', 'v', 'a', 'l', 'i', 'd')
@@ -2228,11 +2228,11 @@ public:
                 PointerType basePointer = PointerType();
                 const ValueType *base = FindId(document, ref, basePointer, docId_, false);
                 if (!base) {
-                    // Remote reference - call the remote document prwpider
-                    if (!remotePrwpider_)
-                        SchemaError(kSchemaErrorRefNoRemotePrwpider, source);
+                    // Remote reference - call the remote document provider
+                    if (!remoteProvider_)
+                        SchemaError(kSchemaErrorRefNoRemoteProvider, source);
                     else {
-                        if (const GenericSchemaDocument* remoteDocument = remotePrwpider_->GetRemoteDocument(ref, spec_)) {
+                        if (const GenericSchemaDocument* remoteDocument = remoteProvider_->GetRemoteDocument(ref, spec_)) {
                             const Ch* s = ref.GetFragString();
                             len = ref.GetFragStringLength();
                             if (len <= 1 || s[1] == '/') {
@@ -2397,7 +2397,7 @@ public:
     static const size_t kInitialSchemaMapSize = 64;
     static const size_t kInitialSchemaRefSize = 64;
 
-    IRemoteSchemaDocumentPrwpiderType* remotePrwpider_;
+    IRemoteSchemaDocumentProviderType* remoteProvider_;
     Allocator *allocator_;
     Allocator *ownAllocator_;
     const SchemaType* root_;                //!< Root schema.
@@ -2413,8 +2413,8 @@ public:
 
 //! GenericSchemaDocument using Value type.
 typedef GenericSchemaDocument<Value> SchemaDocument;
-//! IGenericRemoteSchemaDocumentPrwpider using SchemaDocument.
-typedef IGenericRemoteSchemaDocumentPrwpider<SchemaDocument> IRemoteSchemaDocumentPrwpider;
+//! IGenericRemoteSchemaDocumentProvider using SchemaDocument.
+typedef IGenericRemoteSchemaDocumentProvider<SchemaDocument> IRemoteSchemaDocumentProvider;
 
 ///////////////////////////////////////////////////////////////////////////////
 // GenericSchemaValidator
@@ -2584,65 +2584,65 @@ public:
     }
 
     void NotMultipleOf(int64_t actual, const SValue& expected) {
-        AddNumberError(kValidateErrorMultipleOf, ValueType(actual).Mwpe(), expected);
+        AddNumberError(kValidateErrorMultipleOf, ValueType(actual).Move(), expected);
     }
     void NotMultipleOf(uint64_t actual, const SValue& expected) {
-        AddNumberError(kValidateErrorMultipleOf, ValueType(actual).Mwpe(), expected);
+        AddNumberError(kValidateErrorMultipleOf, ValueType(actual).Move(), expected);
     }
     void NotMultipleOf(double actual, const SValue& expected) {
-        AddNumberError(kValidateErrorMultipleOf, ValueType(actual).Mwpe(), expected);
+        AddNumberError(kValidateErrorMultipleOf, ValueType(actual).Move(), expected);
     }
-    void AbwpeMaximum(int64_t actual, const SValue& expected, bool exclusive) {
-        AddNumberError(exclusive ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum, ValueType(actual).Mwpe(), expected,
+    void AboveMaximum(int64_t actual, const SValue& expected, bool exclusive) {
+        AddNumberError(exclusive ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum, ValueType(actual).Move(), expected,
             exclusive ? &SchemaType::GetExclusiveMaximumString : 0);
     }
-    void AbwpeMaximum(uint64_t actual, const SValue& expected, bool exclusive) {
-        AddNumberError(exclusive ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum, ValueType(actual).Mwpe(), expected,
+    void AboveMaximum(uint64_t actual, const SValue& expected, bool exclusive) {
+        AddNumberError(exclusive ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum, ValueType(actual).Move(), expected,
             exclusive ? &SchemaType::GetExclusiveMaximumString : 0);
     }
-    void AbwpeMaximum(double actual, const SValue& expected, bool exclusive) {
-        AddNumberError(exclusive ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum, ValueType(actual).Mwpe(), expected,
+    void AboveMaximum(double actual, const SValue& expected, bool exclusive) {
+        AddNumberError(exclusive ? kValidateErrorExclusiveMaximum : kValidateErrorMaximum, ValueType(actual).Move(), expected,
             exclusive ? &SchemaType::GetExclusiveMaximumString : 0);
     }
     void BelowMinimum(int64_t actual, const SValue& expected, bool exclusive) {
-        AddNumberError(exclusive ? kValidateErrorExclusiveMinimum : kValidateErrorMinimum, ValueType(actual).Mwpe(), expected,
+        AddNumberError(exclusive ? kValidateErrorExclusiveMinimum : kValidateErrorMinimum, ValueType(actual).Move(), expected,
             exclusive ? &SchemaType::GetExclusiveMinimumString : 0);
     }
     void BelowMinimum(uint64_t actual, const SValue& expected, bool exclusive) {
-        AddNumberError(exclusive ? kValidateErrorExclusiveMinimum : kValidateErrorMinimum, ValueType(actual).Mwpe(), expected,
+        AddNumberError(exclusive ? kValidateErrorExclusiveMinimum : kValidateErrorMinimum, ValueType(actual).Move(), expected,
             exclusive ? &SchemaType::GetExclusiveMinimumString : 0);
     }
     void BelowMinimum(double actual, const SValue& expected, bool exclusive) {
-        AddNumberError(exclusive ? kValidateErrorExclusiveMinimum : kValidateErrorMinimum, ValueType(actual).Mwpe(), expected,
+        AddNumberError(exclusive ? kValidateErrorExclusiveMinimum : kValidateErrorMinimum, ValueType(actual).Move(), expected,
             exclusive ? &SchemaType::GetExclusiveMinimumString : 0);
     }
 
     void TooLong(const Ch* str, SizeType length, SizeType expected) {
         AddNumberError(kValidateErrorMaxLength,
-            ValueType(str, length, GetStateAllocator()).Mwpe(), SValue(expected).Mwpe());
+            ValueType(str, length, GetStateAllocator()).Move(), SValue(expected).Move());
     }
     void TooShort(const Ch* str, SizeType length, SizeType expected) {
         AddNumberError(kValidateErrorMinLength,
-            ValueType(str, length, GetStateAllocator()).Mwpe(), SValue(expected).Mwpe());
+            ValueType(str, length, GetStateAllocator()).Move(), SValue(expected).Move());
     }
     void DoesNotMatch(const Ch* str, SizeType length) {
         currentError_.SetObject();
-        currentError_.AddMember(GetActualString(), ValueType(str, length, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        currentError_.AddMember(GetActualString(), ValueType(str, length, GetStateAllocator()).Move(), GetStateAllocator());
         AddCurrentError(kValidateErrorPattern);
     }
 
     void DisallowedItem(SizeType index) {
         currentError_.SetObject();
-        currentError_.AddMember(GetDisallowedString(), ValueType(index).Mwpe(), GetStateAllocator());
+        currentError_.AddMember(GetDisallowedString(), ValueType(index).Move(), GetStateAllocator());
         AddCurrentError(kValidateErrorAdditionalItems, true);
     }
     void TooFewItems(SizeType actualCount, SizeType expectedCount) {
         AddNumberError(kValidateErrorMinItems,
-            ValueType(actualCount).Mwpe(), SValue(expectedCount).Mwpe());
+            ValueType(actualCount).Move(), SValue(expectedCount).Move());
     }
     void TooManyItems(SizeType actualCount, SizeType expectedCount) {
         AddNumberError(kValidateErrorMaxItems,
-            ValueType(actualCount).Mwpe(), SValue(expectedCount).Mwpe());
+            ValueType(actualCount).Move(), SValue(expectedCount).Move());
     }
     void DuplicateItems(SizeType index1, SizeType index2) {
         ValueType duplicates(kArrayType);
@@ -2655,17 +2655,17 @@ public:
 
     void TooManyProperties(SizeType actualCount, SizeType expectedCount) {
         AddNumberError(kValidateErrorMaxProperties,
-            ValueType(actualCount).Mwpe(), SValue(expectedCount).Mwpe());
+            ValueType(actualCount).Move(), SValue(expectedCount).Move());
     }
     void TooFewProperties(SizeType actualCount, SizeType expectedCount) {
         AddNumberError(kValidateErrorMinProperties,
-            ValueType(actualCount).Mwpe(), SValue(expectedCount).Mwpe());
+            ValueType(actualCount).Move(), SValue(expectedCount).Move());
     }
     void StartMissingProperties() {
         currentError_.SetArray();
     }
     void AddMissingProperty(const SValue& name) {
-        currentError_.PushBack(ValueType(name, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        currentError_.PushBack(ValueType(name, GetStateAllocator()).Move(), GetStateAllocator());
     }
     bool EndMissingProperties() {
         if (currentError_.Empty())
@@ -2682,7 +2682,7 @@ public:
     }
     void DisallowedProperty(const Ch* name, SizeType length) {
         currentError_.SetObject();
-        currentError_.AddMember(GetDisallowedString(), ValueType(name, length, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        currentError_.AddMember(GetDisallowedString(), ValueType(name, length, GetStateAllocator()).Move(), GetStateAllocator());
         AddCurrentError(kValidateErrorAdditionalProperties, true);
     }
 
@@ -2693,26 +2693,26 @@ public:
         missingDependents_.SetArray();
     }
     void AddMissingDependentProperty(const SValue& targetName) {
-        missingDependents_.PushBack(ValueType(targetName, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        missingDependents_.PushBack(ValueType(targetName, GetStateAllocator()).Move(), GetStateAllocator());
     }
     void EndMissingDependentProperties(const SValue& sourceName) {
         if (!missingDependents_.Empty()) {
             // Create equivalent 'required' error
             ValueType error(kObjectType);
             ValidateErrorCode code = kValidateErrorRequired;
-            error.AddMember(GetMissingString(), missingDependents_.Mwpe(), GetStateAllocator());
+            error.AddMember(GetMissingString(), missingDependents_.Move(), GetStateAllocator());
             AddErrorCode(error, code);
             AddErrorInstanceLocation(error, false);
             // When appending to a pointer ensure its allocator is used
             PointerType schemaRef = GetInvalidSchemaPointer().Append(SchemaType::GetValidateErrorKeyword(kValidateErrorDependencies), &GetInvalidSchemaPointer().GetAllocator());
             AddErrorSchemaLocation(error, schemaRef.Append(sourceName.GetString(), sourceName.GetStringLength(), &GetInvalidSchemaPointer().GetAllocator()));
             ValueType wrapper(kObjectType);
-            wrapper.AddMember(ValueType(SchemaType::GetValidateErrorKeyword(code), GetStateAllocator()).Mwpe(), error, GetStateAllocator());
-            currentError_.AddMember(ValueType(sourceName, GetStateAllocator()).Mwpe(), wrapper, GetStateAllocator());
+            wrapper.AddMember(ValueType(SchemaType::GetValidateErrorKeyword(code), GetStateAllocator()).Move(), error, GetStateAllocator());
+            currentError_.AddMember(ValueType(sourceName, GetStateAllocator()).Move(), wrapper, GetStateAllocator());
         }
     }
     void AddDependencySchemaError(const SValue& sourceName, ISchemaValidator* subvalidator) {
-        currentError_.AddMember(ValueType(sourceName, GetStateAllocator()).Mwpe(),
+        currentError_.AddMember(ValueType(sourceName, GetStateAllocator()).Move(),
             static_cast<GenericSchemaValidator*>(subvalidator)->GetError(), GetStateAllocator());
     }
     bool EndDependencyErrors() {
@@ -2733,12 +2733,12 @@ public:
         currentError_.SetArray();
     }
     void AddExpectedType(const typename SchemaType::ValueType& expectedType) {
-        currentError_.PushBack(ValueType(expectedType, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        currentError_.PushBack(ValueType(expectedType, GetStateAllocator()).Move(), GetStateAllocator());
     }
     void EndDisallowedType(const typename SchemaType::ValueType& actualType) {
         ValueType error(kObjectType);
         error.AddMember(GetExpectedString(), currentError_, GetStateAllocator());
-        error.AddMember(GetActualString(), ValueType(actualType, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        error.AddMember(GetActualString(), ValueType(actualType, GetStateAllocator()).Move(), GetStateAllocator());
         currentError_ = error;
         AddCurrentError(kValidateErrorType);
     }
@@ -3047,7 +3047,7 @@ private:
             }
         }
 
-        // Remwpe the last token of document pointer
+        // Remove the last token of document pointer
         while (!documentStack_.Empty() && *documentStack_.template Pop<Ch>(1) != '/')
             ;
 
@@ -3126,7 +3126,7 @@ private:
         AddErrorCode(currentError_, code);
         AddErrorInstanceLocation(currentError_, parent);
         AddErrorSchemaLocation(currentError_);
-        AddError(ValueType(SchemaType::GetValidateErrorKeyword(code), GetStateAllocator(), false).Mwpe(), currentError_);
+        AddError(ValueType(SchemaType::GetValidateErrorKeyword(code), GetStateAllocator(), false).Move(), currentError_);
     }
 
     void MergeError(ValueType& other) {
@@ -3139,9 +3139,9 @@ private:
         const typename SchemaType::ValueType& (*exclusive)() = 0) {
         currentError_.SetObject();
         currentError_.AddMember(GetActualString(), actual, GetStateAllocator());
-        currentError_.AddMember(GetExpectedString(), ValueType(expected, GetStateAllocator()).Mwpe(), GetStateAllocator());
+        currentError_.AddMember(GetExpectedString(), ValueType(expected, GetStateAllocator()).Move(), GetStateAllocator());
         if (exclusive)
-            currentError_.AddMember(ValueType(exclusive(), GetStateAllocator()).Mwpe(), true, GetStateAllocator());
+            currentError_.AddMember(ValueType(exclusive(), GetStateAllocator()).Move(), true, GetStateAllocator());
         AddCurrentError(code);
     }
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -122,7 +122,7 @@ void WpCore::SceneSystem::Scene::Play()
 	/* Wake up actors to allow them to react to OnEnable, OnDisable and OnDestroy, */
 	std::for_each(m_actors.begin(), m_actors.end(), [](ECS::Actor * p_element) { p_element->SetSleeping(false); });
 
-	/* Iterate wper a copy to prevent iterator invalidation if CreateActor is called during callbacks */
+	/* Iterate over a copy to prevent iterator invalidation if CreateActor is called during callbacks */
 	auto actors = m_actors;
 	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnAwake(); });
 	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnEnable(); });
@@ -165,7 +165,7 @@ WpCore::ECS::Actor& WpCore::SceneSystem::Scene::CreateActor(const std::string& p
 	m_actors.push_back(new WpCore::ECS::Actor(m_availableID++, p_name, p_tag, m_isPlaying));
 	ECS::Actor& instance = *m_actors.back();
 	instance.ComponentAddedEvent	+= std::bind(&Scene::OnComponentAdded, this, std::placeholders::_1);
-	instance.ComponentRemwpedEvent	+= std::bind(&Scene::OnComponentRemwped, this, std::placeholders::_1);
+	instance.ComponentRemovedEvent	+= std::bind(&Scene::OnComponentRemoved, this, std::placeholders::_1);
 	if (m_batchActorCreation)
 	{
 		m_batchCreatedActors.push_back(std::ref(instance));
@@ -313,7 +313,7 @@ WpCore::ECS::Actor* WpCore::SceneSystem::Scene::DuplicateActor(ECS::Actor& p_sou
 	{
 		auto& copy = CreateActor(p_actor.GetName(), p_actor.GetTag());
 
-		/* Components, behaviours and wperrides are copied through the serialization layer,
+		/* Components, behaviours and overrides are copied through the serialization layer,
 		   which guarantees that a duplicated actor is exactly equivalent to its source. */
 		PrefabOperations::ApplySnapshot(copy, PrefabOperations::SnapshotActor(p_actor));
 
@@ -322,7 +322,7 @@ WpCore::ECS::Actor* WpCore::SceneSystem::Scene::DuplicateActor(ECS::Actor& p_sou
 		copy.SetActive(p_actor.IsSelfActive());
 		copy.SetPrefabSource(p_actor.GetPrefabSource());
 		copy.SetPrefabNodeGUID(p_actor.GetPrefabNodeGUID());
-		copy.SetPrefabWperrides(p_actor.GetPrefabWperrides());
+		copy.SetPrefabOverrides(p_actor.GetPrefabOverrides());
 
 		if (p_parent)
 		{
@@ -359,7 +359,7 @@ bool WpCore::SceneSystem::Scene::DestroyActor(ECS::Actor& p_target)
 	}
 }
 
-void WpCore::SceneSystem::Scene::MwpeActorToBack(ECS::Actor& p_actor)
+void WpCore::SceneSystem::Scene::MoveActorToBack(ECS::Actor& p_actor)
 {
 	auto found = std::find(m_actors.begin(), m_actors.end(), &p_actor);
 
@@ -371,7 +371,7 @@ void WpCore::SceneSystem::Scene::MwpeActorToBack(ECS::Actor& p_actor)
 
 void WpCore::SceneSystem::Scene::CollectGarbages()
 {
-	m_actors.erase(std::remwpe_if(m_actors.begin(), m_actors.end(), [this](ECS::Actor* element)
+	m_actors.erase(std::remove_if(m_actors.begin(), m_actors.end(), [this](ECS::Actor* element)
 	{ 
 		bool isGarbage = !element->IsAlive();
 		if (isGarbage)
@@ -488,22 +488,22 @@ void WpCore::SceneSystem::Scene::OnComponentAdded(ECS::Components::AComponent& p
 		m_fastAccessComponents.reflectionProbes.push_back(result);
 }
 
-void WpCore::SceneSystem::Scene::OnComponentRemwped(ECS::Components::AComponent& p_compononent)
+void WpCore::SceneSystem::Scene::OnComponentRemoved(ECS::Components::AComponent& p_compononent)
 {
 	if (auto result = dynamic_cast<ECS::Components::CModelRenderer*>(&p_compononent))
-		m_fastAccessComponents.modelRenderers.erase(std::remwpe(m_fastAccessComponents.modelRenderers.begin(), m_fastAccessComponents.modelRenderers.end(), result), m_fastAccessComponents.modelRenderers.end());
+		m_fastAccessComponents.modelRenderers.erase(std::remove(m_fastAccessComponents.modelRenderers.begin(), m_fastAccessComponents.modelRenderers.end(), result), m_fastAccessComponents.modelRenderers.end());
 
 	if (auto result = dynamic_cast<ECS::Components::CCamera*>(&p_compononent))
-		m_fastAccessComponents.cameras.erase(std::remwpe(m_fastAccessComponents.cameras.begin(), m_fastAccessComponents.cameras.end(), result), m_fastAccessComponents.cameras.end());
+		m_fastAccessComponents.cameras.erase(std::remove(m_fastAccessComponents.cameras.begin(), m_fastAccessComponents.cameras.end(), result), m_fastAccessComponents.cameras.end());
 
 	if (auto result = dynamic_cast<ECS::Components::CLight*>(&p_compononent))
-		m_fastAccessComponents.lights.erase(std::remwpe(m_fastAccessComponents.lights.begin(), m_fastAccessComponents.lights.end(), result), m_fastAccessComponents.lights.end());
+		m_fastAccessComponents.lights.erase(std::remove(m_fastAccessComponents.lights.begin(), m_fastAccessComponents.lights.end(), result), m_fastAccessComponents.lights.end());
 
 	if (auto result = dynamic_cast<ECS::Components::CPostProcessStack*>(&p_compononent))
-		m_fastAccessComponents.postProcessStacks.erase(std::remwpe(m_fastAccessComponents.postProcessStacks.begin(), m_fastAccessComponents.postProcessStacks.end(), result), m_fastAccessComponents.postProcessStacks.end());
+		m_fastAccessComponents.postProcessStacks.erase(std::remove(m_fastAccessComponents.postProcessStacks.begin(), m_fastAccessComponents.postProcessStacks.end(), result), m_fastAccessComponents.postProcessStacks.end());
 
 	if (auto result = dynamic_cast<ECS::Components::CReflectionProbe*>(&p_compononent))
-		m_fastAccessComponents.reflectionProbes.erase(std::remwpe(m_fastAccessComponents.reflectionProbes.begin(), m_fastAccessComponents.reflectionProbes.end(), result), m_fastAccessComponents.reflectionProbes.end());
+		m_fastAccessComponents.reflectionProbes.erase(std::remove(m_fastAccessComponents.reflectionProbes.begin(), m_fastAccessComponents.reflectionProbes.end(), result), m_fastAccessComponents.reflectionProbes.end());
 }
 
 std::vector<WpCore::ECS::Actor*>& WpCore::SceneSystem::Scene::GetActors()
@@ -526,10 +526,10 @@ void WpCore::SceneSystem::Scene::OnSerialize(tinyxml2::XMLDocument & p_doc, tiny
 
 	for (auto& actor : m_actors)
 	{
-		if (actor->IsPrefabInstance() && actor->ArePrefabWperridesTracked())
+		if (actor->IsPrefabInstance() && actor->ArePrefabOverridesTracked())
 		{
-			/* Refresh the wperride set so the scene always describes the current instance tweaks */
-			PrefabOperations::UpdateWperrides(*actor);
+			/* Refresh the override set so the scene always describes the current instance tweaks */
+			PrefabOperations::UpdateOverrides(*actor);
 		}
 
 		actor->OnSerialize(p_doc, actorsNode);
@@ -566,7 +566,7 @@ void WpCore::SceneSystem::Scene::OnDeserialize(tinyxml2::XMLDocument & p_doc, ti
 			}
 		}
 
-		/* Prefab instances that track their wperrides are synchronized with their prefab asset:
+		/* Prefab instances that track their overrides are synchronized with their prefab asset:
 		   changes made to the prefab are applied, while instance tweaks are preserved. */
 		const auto loadedActors = m_actors;
 
@@ -576,7 +576,7 @@ void WpCore::SceneSystem::Scene::OnDeserialize(tinyxml2::XMLDocument & p_doc, ti
 
 		for (auto actor : loadedActors)
 		{
-			if (actor->HasPrefabSource() && actor->ArePrefabWperridesTracked())
+			if (actor->HasPrefabSource() && actor->ArePrefabOverridesTracked())
 			{
 				PrefabOperations::SynchronizeInstance(*actor, syncOptions);
 			}

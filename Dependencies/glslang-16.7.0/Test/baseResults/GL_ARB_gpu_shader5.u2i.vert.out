@@ -6,11 +6,11 @@ Requested GL_ARB_gpu_shader5
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp uint)
+0:9        move second child to first child ( temp uint)
 0:9          'v' ( temp uint)
 0:9          Constant:
 0:9            0 (const uint)
-0:10      mwpe second child to first child ( temp uint)
+0:10      move second child to first child ( temp uint)
 0:10        'v' ( temp uint)
 0:10        subtract ( temp uint)
 0:10          Convert int to uint ( temp uint)
@@ -35,11 +35,11 @@ Requested GL_ARB_gpu_shader5
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp uint)
+0:9        move second child to first child ( temp uint)
 0:9          'v' ( temp uint)
 0:9          Constant:
 0:9            0 (const uint)
-0:10      mwpe second child to first child ( temp uint)
+0:10      move second child to first child ( temp uint)
 0:10        'v' ( temp uint)
 0:10        subtract ( temp uint)
 0:10          Convert int to uint ( temp uint)

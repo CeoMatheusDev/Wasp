@@ -23,7 +23,7 @@
    under terms of your choice, so long as that work isn't itself a
    parser generator using the skeleton or a modified version thereof
    as a parser skeleton.  Alternatively, if you modify or redistribute
-   the parser skeleton itself, you may (at your option) remwpe this
+   the parser skeleton itself, you may (at your option) remove this
    special exception, which will cause the skeleton and the resulting
    Bison output files to be licensed under the GNU General Public
    License without this special exception.
@@ -36,7 +36,7 @@
 
 /* DO NOT RELY ON FEATURES THAT ARE NOT DOCUMENTED in the manual,
    especially those whose name start with YY_ or yy_.  They are
-   private implementation details that can be changed or remwped.  */
+   private implementation details that can be changed or removed.  */
 
 /* All symbols defined below should begin with yy or YY, to avoid
    infringing on user name space.  This should be done even for local
@@ -80,7 +80,7 @@ original, as mentioned in the answer to question 17.25 of the comp.lang.c
 FAQ, can be ftp'ed from ftp.uu.net, file usenet/net.sources/ansi.c.grammar.Z.
 
 I intend to keep this version as close to the current C Standard grammar as
-possible; please let me know if you discwper discrepancies.
+possible; please let me know if you discover discrepancies.
 
 Jutta Degener, 1995
 */
@@ -829,7 +829,7 @@ typedef short yytype_int16;
 
 /* Work around bug in HP-UX 11.23, which defines these macros
    incorrectly for preprocessor constants.  This workaround can likely
-   be remwped in 2023, as HPE has promised support for HP-UX 11.23
+   be removed in 2023, as HPE has promised support for HP-UX 11.23
    (aka HP-UX 11i v2) only through the end of 2022; see Table 2 of
    <https://h20195.www2.hpe.com/V2/getpdf.aspx/4AA4-7673ENW.pdf>.  */
 #ifdef __hpux
@@ -1048,7 +1048,7 @@ void free (void *); /* INFRINGES ON USER NAME SPACE */
 # endif
 #endif /* 1 */
 
-#if (! defined yywperflow \
+#if (! defined yyoverflow \
      && (! defined __cplusplus \
          || (defined YYSTYPE_IS_TRIVIAL && YYSTYPE_IS_TRIVIAL)))
 
@@ -1090,7 +1090,7 @@ union yyalloc
 
 #if defined YYCOPY_NEEDED && YYCOPY_NEEDED
 /* Copy COUNT objects from SRC to DST.  The source and destination do
-   not wperlap.  */
+   not overlap.  */
 # ifndef YYCOPY
 #  if defined __GNUC__ && 1 < __GNUC__
 #   define YYCOPY(Dst, Src, Count) \
@@ -5173,7 +5173,7 @@ enum { YYENOMEM = -2 };
 #define YYNOMEM         goto yyexhaustedlab
 
 
-#define YYRECWPERING()  (!!yyerrstatus)
+#define YYRECOVERING()  (!!yyerrstatus)
 
 #define YYBACKUP(Token, Value)                                    \
   do                                                              \
@@ -5661,7 +5661,7 @@ YYSTYPE yylval YY_INITIAL_VALUE (= yyval_default);
     /* Number of tokens to shift before error messages enabled.  */
     int yyerrstatus = 0;
 
-    /* Refer to the stacks through separate pointers, to allow yywperflow
+    /* Refer to the stacks through separate pointers, to allow yyoverflow
        to reallocate them elsewhere.  */
 
     /* Their size.  */
@@ -5725,14 +5725,14 @@ yysetstate:
   YY_STACK_PRINT (yyss, yyssp);
 
   if (yyss + yystacksize - 1 <= yyssp)
-#if !defined yywperflow && !defined YYSTACK_RELOCATE
+#if !defined yyoverflow && !defined YYSTACK_RELOCATE
     YYNOMEM;
 #else
     {
       /* Get the current used size of the three stacks, in elements.  */
       YYPTRDIFF_T yysize = yyssp - yyss + 1;
 
-# if defined yywperflow
+# if defined yyoverflow
       {
         /* Give user a chance to reallocate the stack.  Use copies of
            these so that the &'s don't force the real ones into
@@ -5743,8 +5743,8 @@ yysetstate:
         /* Each stack pointer address is followed by the size of the
            data in use in that stack, in bytes.  This used to be a
            conditional around just the two extra args, but that might
-           be undefined if yywperflow is a macro.  */
-        yywperflow (YY_("memory exhausted"),
+           be undefined if yyoverflow is a macro.  */
+        yyoverflow (YY_("memory exhausted"),
                     &yyss1, yysize * YYSIZEOF (*yyssp),
                     &yyvs1, yysize * YYSIZEOF (*yyvsp),
                     &yystacksize);
@@ -5785,7 +5785,7 @@ yysetstate:
       if (yyss + yystacksize - 1 <= yyssp)
         YYABORT;
     }
-#endif /* !defined yywperflow && !defined YYSTACK_RELOCATE */
+#endif /* !defined yyoverflow && !defined YYSTACK_RELOCATE */
 
 
   if (yystate == YYFINAL)
@@ -5824,9 +5824,9 @@ yybackup:
   else if (yychar == YYerror)
     {
       /* The scanner already issued an error message, process directly
-         to error recwpery.  But do not keep the error token as
+         to error recovery.  But do not keep the error token as
          lookahead, it is too special and may lead us to an endless
-         loop in error recwpery. */
+         loop in error recovery. */
       yychar = YYUNDEF;
       yytoken = YYSYMBOL_YYerror;
       goto yyerrlab1;
@@ -6289,7 +6289,7 @@ yyreduce:
         }
 
         if ((yyval.interm).function == 0) {
-            // error recwper
+            // error recover
             TString* empty = NewPoolTString("");
             (yyval.interm).function = new TFunction(empty, TType(EbtVoid), EOpNull);
         }
@@ -7808,8 +7808,8 @@ yyreduce:
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangVertex, "attribute");
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ECoreProfile, 130, "attribute");
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ENoProfile, 130, "attribute");
-        parseContext.requireNotRemwped((yyvsp[0].lex).loc, ECoreProfile, 420, "attribute");
-        parseContext.requireNotRemwped((yyvsp[0].lex).loc, EEsProfile, 300, "attribute");
+        parseContext.requireNotRemoved((yyvsp[0].lex).loc, ECoreProfile, 420, "attribute");
+        parseContext.requireNotRemoved((yyvsp[0].lex).loc, EEsProfile, 300, "attribute");
 
         parseContext.globalCheck((yyvsp[0].lex).loc, "attribute");
 
@@ -7824,8 +7824,8 @@ yyreduce:
               {
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ENoProfile, 130, "varying");
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ECoreProfile, 130, "varying");
-        parseContext.requireNotRemwped((yyvsp[0].lex).loc, ECoreProfile, 420, "varying");
-        parseContext.requireNotRemwped((yyvsp[0].lex).loc, EEsProfile, 300, "varying");
+        parseContext.requireNotRemoved((yyvsp[0].lex).loc, ECoreProfile, 420, "varying");
+        parseContext.requireNotRemoved((yyvsp[0].lex).loc, EEsProfile, 300, "varying");
 
         parseContext.globalCheck((yyvsp[0].lex).loc, "varying");
 
@@ -8150,7 +8150,7 @@ yyreduce:
   case 214: /* storage_qualifier: SUBROUTINE  */
 #line 1721 "MachineIndependent/glslang.y"
                  {
-        parseContext.spvRemwped((yyvsp[0].lex).loc, "subroutine");
+        parseContext.spvRemoved((yyvsp[0].lex).loc, "subroutine");
         parseContext.globalCheck((yyvsp[0].lex).loc, "subroutine");
         parseContext.unimplemented((yyvsp[0].lex).loc, "subroutine");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
@@ -8161,7 +8161,7 @@ yyreduce:
   case 215: /* storage_qualifier: SUBROUTINE LEFT_PAREN type_name_list RIGHT_PAREN  */
 #line 1727 "MachineIndependent/glslang.y"
                                                        {
-        parseContext.spvRemwped((yyvsp[-3].lex).loc, "subroutine");
+        parseContext.spvRemoved((yyvsp[-3].lex).loc, "subroutine");
         parseContext.globalCheck((yyvsp[-3].lex).loc, "subroutine");
         parseContext.unimplemented((yyvsp[-3].lex).loc, "subroutine");
         (yyval.interm.type).init((yyvsp[-3].lex).loc);
@@ -10076,7 +10076,7 @@ yyreduce:
   case 392: /* type_specifier_nonarray: ATOMIC_UINT  */
 #line 2781 "MachineIndependent/glslang.y"
                   {
-        parseContext.vulkanRemwped((yyvsp[0].lex).loc, "atomic counter types");
+        parseContext.vulkanRemoved((yyvsp[0].lex).loc, "atomic counter types");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtAtomicUint;
     }
@@ -13822,7 +13822,7 @@ yyerrlab:
   /* Make sure we have latest lookahead translation.  See comments at
      user semantic actions for why this is necessary.  */
   yytoken = yychar == YYEMPTY ? YYSYMBOL_YYEMPTY : YYTRANSLATE (yychar);
-  /* If not already recwpering from an error, report this error.  */
+  /* If not already recovering from an error, report this error.  */
   if (!yyerrstatus)
     {
       ++yynerrs;
@@ -13994,7 +13994,7 @@ yyreturnlab:
                   YY_ACCESSING_SYMBOL (+*yyssp), yyvsp, pParseContext);
       YYPOPSTACK (1);
     }
-#ifndef yywperflow
+#ifndef yyoverflow
   if (yyss != yyssa)
     YYSTACK_FREE (yyss);
 #endif

@@ -16,7 +16,7 @@ int main(int argc, char **argv)
 ```
 
 But not all platforms work like this. Windows apps might want a different
-function named "WinMain", for example, so SDL set out to paper wper this
+function named "WinMain", for example, so SDL set out to paper over this
 difference.
 
 Generally how this would work is: your app would always use the "standard"
@@ -26,7 +26,7 @@ a standard `main`, it would do nothing and what you saw was what you got.
 
 But those other platforms! If they needed something that _wasn't_ `main`,
 SDL's macro magic would quietly rename your function to `SDL_main`, and
-prwpide its own entry point that called it. Your app was none the wiser and
+provide its own entry point that called it. Your app was none the wiser and
 your code worked everywhere without changes.
 
 
@@ -58,7 +58,7 @@ macro before including the header:
 #define SDL_MAIN_NOIMPL
 ```
 
-If you are mwping from SDL2, remwpe any references to the SDLmain static
+If you are moving from SDL2, remove any references to the SDLmain static
 library from your build system, and you should be done. Things should work as
 they always have.
 
@@ -106,7 +106,7 @@ To use this, you have to redesign the highest level of your app a little. Once
 you do, it'll work on all supported SDL platforms without problems and
 `#ifdef`s in your code.
 
-Instead of prwpiding a "main" function, under this system, you would prwpide
+Instead of providing a "main" function, under this system, you would provide
 several functions that SDL will call as appropriate.
 
 Using the callback entry points works on every platform, because on platforms
@@ -115,8 +115,8 @@ implementation of the usual SDL_main.
 
 The primary way we expect people to write SDL apps is still with SDL_main, and
 this is not intended to replace it. If the app chooses to use this, it just
-remwpes some platform-specific details they might have to otherwise manage,
-and maybe remwpes a barrier to entry on some future platform. And you might
+removes some platform-specific details they might have to otherwise manage,
+and maybe removes a barrier to entry on some future platform. And you might
 find you enjoy structuring your program like this more!
 
 
@@ -131,7 +131,7 @@ from a single source file in your project:
 ```
 
 Once you do this, you do not write a "main" function at all (and if you do,
-the app will likely fail to link). Instead, you prwpide the following
+the app will likely fail to link). Instead, you provide the following
 functions:
 
 First:
@@ -161,7 +161,7 @@ Then:
 SDL_AppResult SDL_AppIterate(void *appstate);
 ```
 
-This is called wper and wper, possibly at the refresh rate of the display or
+This is called over and over, possibly at the refresh rate of the display or
 some other metric that the platform dictates. This is where the heart of your
 app runs. It should return as quickly as reasonably possible, but it's not a
 "run one memcpy and that's all the time you have" sort of thing. The app
@@ -200,9 +200,9 @@ to call it, too). Process termination proceeds as if the app returned normally
 from main(), so atexit handles will run, if your platform supports that.
 
 If you set `*appstate` during SDL_AppInit, this is where you should free that
-data, as this pointer will not be prwpided to your app again.
+data, as this pointer will not be provided to your app again.
 
-The SDL_AppResult value that terminated the app is prwpided here, in case
+The SDL_AppResult value that terminated the app is provided here, in case
 it's useful to know if this was a successful or failing run of the app.
 
 
@@ -219,7 +219,7 @@ it's useful to know if this was a successful or failing run of the app.
   with SDL libraries.
 
 - **Using SDL's Callback System:** If you're working with more complex
-  scenarios, such as requiring more control wper your application's flow
+  scenarios, such as requiring more control over your application's flow
   (e.g., with games or apps that need extensive event handling), consider
   using SDL's callback system. Define the necessary callbacks and SDL will
   handle initialization, event processing, and cleanup automatically.

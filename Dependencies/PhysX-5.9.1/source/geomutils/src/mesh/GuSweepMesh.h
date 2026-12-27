@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@ namespace Gu
 
 		const PxHitFlags	mHitFlags;
 		bool				mStatus;			// Default is false, set to true if a valid hit is found. Stays true once true.
-		bool				mInitialWperlap;	// Default is false, set to true if an initial wperlap hit is found. Reset for each hit.
+		bool				mInitialOverlap;	// Default is false, set to true if an initial overlap hit is found. Reset for each hit.
 		bool				mFlipNormal;		// If negative scale is used we need to flip normal
 		PxReal				mDistCoeff;			// dist coeff from unscaled to scaled distance
 
@@ -43,7 +43,7 @@ namespace Gu
 		SweepCapsuleMeshHitCallback(PxGeomSweepHit& sweepHit, const PxMat34& worldMatrix, PxReal distance, bool meshDoubleSided,
 									const Capsule& capsule, const PxVec3& unitDir, const PxHitFlags& hitFlags, bool flipNormal, float distCoef);
 
-		virtual PxAgain processHit(const PxGeomRaycastHit& aHit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal& shrunkMaxT, const PxU32*) PX_WPERRIDE;
+		virtual PxAgain processHit(const PxGeomRaycastHit& aHit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal& shrunkMaxT, const PxU32*) PX_OVERRIDE;
 
 		// PT: TODO: unify these operators
 		void operator=(const SweepCapsuleMeshHitCallback&) {}
@@ -71,7 +71,7 @@ namespace Gu
 		physx::aos::Vec3V		mMinNormal;
 		physx::aos::Vec3V		mLocalMotionV;
 		PxU32					mMinTriangleIndex;
-		PxVec3					mOneWperDir;
+		PxVec3					mOneOverDir;
 		const bool				mBothTriangleSidesCollide;	// PT: true if PxMeshGeometryFlag::eDOUBLE_SIDED || PxHitFlag::eMESH_BOTH_SIDES
 
 		SweepBoxMeshHitCallback(CallbackMode::Enum mode_, const PxMat34Padded& meshToBox, PxReal distance, bool bothTriangleSidesCollide, 
@@ -80,7 +80,7 @@ namespace Gu
 
 		virtual ~SweepBoxMeshHitCallback() {}
 
-		virtual PxAgain processHit(const PxGeomRaycastHit& meshHit, const PxVec3& lp0, const PxVec3& lp1, const PxVec3& lp2, PxReal& shrinkMaxT, const PxU32*) PX_WPERRIDE;
+		virtual PxAgain processHit(const PxGeomRaycastHit& meshHit, const PxVec3& lp0, const PxVec3& lp1, const PxVec3& lp2, PxReal& shrinkMaxT, const PxU32*) PX_OVERRIDE;
 
 		bool	finalizeHit(	PxGeomSweepHit& sweepHit, const PxTriangleMeshGeometry& triMeshGeom, const PxTransform& pose,
 								const PxTransform& boxTransform, const PxVec3& localDir,
@@ -113,7 +113,7 @@ namespace Gu
 
 		virtual ~SweepConvexMeshHitCallback()	{}
 
-		virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal& shrunkMaxT, const PxU32*) PX_WPERRIDE;
+		virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal& shrunkMaxT, const PxU32*) PX_OVERRIDE;
 
 		bool	finalizeHit(PxGeomSweepHit& sweepHit, const PxTriangleMeshGeometry& meshGeom, const PxTransform& pose,
 							const PxConvexMeshGeometry& convexGeom, const PxTransform& convexPose,

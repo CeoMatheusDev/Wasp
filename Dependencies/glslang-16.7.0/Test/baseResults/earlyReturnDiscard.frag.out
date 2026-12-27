@@ -5,10 +5,10 @@ Shader version: 110
 0:19    Function Parameters: 
 0:21    Sequence
 0:21      Sequence
-0:21        mwpe second child to first child ( temp 4-component vector of float)
+0:21        move second child to first child ( temp 4-component vector of float)
 0:21          'color' ( temp 4-component vector of float)
 0:21          'BaseColor' ( smooth in 4-component vector of float)
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'color2' ( temp 4-component vector of float)
 0:24        'otherColor' ( uniform 4-component vector of float)
 0:26      Test condition and select ( temp void)
@@ -107,7 +107,7 @@ Shader version: 110
 0:56            Branch: Kill
 0:55            false case
 0:58            Branch: Return
-0:101      mwpe second child to first child ( temp 4-component vector of float)
+0:101      move second child to first child ( temp 4-component vector of float)
 0:101        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:101        component-wise multiply ( temp 4-component vector of float)
 0:101          'color' ( temp 4-component vector of float)
@@ -135,10 +135,10 @@ Shader version: 110
 0:19    Function Parameters: 
 0:21    Sequence
 0:21      Sequence
-0:21        mwpe second child to first child ( temp 4-component vector of float)
+0:21        move second child to first child ( temp 4-component vector of float)
 0:21          'color' ( temp 4-component vector of float)
 0:21          'BaseColor' ( smooth in 4-component vector of float)
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'color2' ( temp 4-component vector of float)
 0:24        'otherColor' ( uniform 4-component vector of float)
 0:26      Test condition and select ( temp void)
@@ -237,7 +237,7 @@ Shader version: 110
 0:56            Branch: Kill
 0:55            false case
 0:58            Branch: Return
-0:101      mwpe second child to first child ( temp 4-component vector of float)
+0:101      move second child to first child ( temp 4-component vector of float)
 0:101        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:101        component-wise multiply ( temp 4-component vector of float)
 0:101          'color' ( temp 4-component vector of float)

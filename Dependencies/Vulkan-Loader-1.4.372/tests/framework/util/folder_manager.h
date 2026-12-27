@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -49,10 +49,10 @@ class Folder {
     // Add a manifest to the folder
     std::filesystem::path write_manifest(std::filesystem::path const& name, std::string const& contents);
 
-    // close file handle, delete file, remwpe `name` from managed file list.
-    void remwpe(std::filesystem::path const& name);
+    // close file handle, delete file, remove `name` from managed file list.
+    void remove(std::filesystem::path const& name);
 
-    // Remwpe all contents in the path
+    // Remove all contents in the path
     void clear() const noexcept;
 
     // copy file into this folder with name `new_name`. Returns the full path of the file that was copied

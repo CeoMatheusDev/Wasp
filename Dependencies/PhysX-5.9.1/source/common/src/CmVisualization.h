@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -64,32 +64,32 @@ namespace Cm
 		{
 		}
 
-		virtual void visualizeJointFrames(const PxTransform& parent, const PxTransform& child)	PX_WPERRIDE
+		virtual void visualizeJointFrames(const PxTransform& parent, const PxTransform& child)	PX_OVERRIDE
 		{
 			Cm::visualizeJointFrames(mCmOutput, mFrameScale, parent, child);
 		}
 
-		virtual void visualizeLinearLimit(const PxTransform& t0, const PxTransform& t1, PxReal value)	PX_WPERRIDE
+		virtual void visualizeLinearLimit(const PxTransform& t0, const PxTransform& t1, PxReal value)	PX_OVERRIDE
 		{
 			Cm::visualizeLinearLimit(mCmOutput, mLimitScale, t0, t1, value);
 		}
 
-		virtual void visualizeAngularLimit(const PxTransform& t0, PxReal lower, PxReal upper)	PX_WPERRIDE
+		virtual void visualizeAngularLimit(const PxTransform& t0, PxReal lower, PxReal upper)	PX_OVERRIDE
 		{
 			Cm::visualizeAngularLimit(mCmOutput, mLimitScale, t0, lower, upper);
 		}
 
-		virtual void visualizeLimitCone(const PxTransform& t, PxReal tanQSwingY, PxReal tanQSwingZ)	PX_WPERRIDE
+		virtual void visualizeLimitCone(const PxTransform& t, PxReal tanQSwingY, PxReal tanQSwingZ)	PX_OVERRIDE
 		{
 			Cm::visualizeLimitCone(mCmOutput, mLimitScale, t, tanQSwingY, tanQSwingZ);
 		}
 
-		virtual void visualizeDoubleCone(const PxTransform& t, PxReal angle)	PX_WPERRIDE
+		virtual void visualizeDoubleCone(const PxTransform& t, PxReal angle)	PX_OVERRIDE
 		{
 			Cm::visualizeDoubleCone(mCmOutput, mLimitScale, t, angle);
 		}
 
-		virtual void visualizeLine( const PxVec3& p0, const PxVec3& p1, PxU32 color)	PX_WPERRIDE
+		virtual void visualizeLine( const PxVec3& p0, const PxVec3& p1, PxU32 color)	PX_OVERRIDE
 		{
 			mCmOutput << color;
 			mCmOutput.outputSegment(p0, p1);

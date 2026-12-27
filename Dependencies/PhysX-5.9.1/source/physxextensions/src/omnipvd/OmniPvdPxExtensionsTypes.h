@@ -1,10 +1,10 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 // Declare OMNI_PVD Types and Attributes here!
-// The last two attribute parameters could now be derived from the other data, so could be remwped in a refactor, 
+// The last two attribute parameters could now be derived from the other data, so could be removed in a refactor, 
 // though explicit control may be better.
 // Note that HANDLE attributes have to use (Type const *) style, otherwise it won't compile!
 
@@ -17,7 +17,7 @@ OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eBROKEN)
 OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eCOLLISION_ENABLED)
 OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eVISUALIZATION)
 OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eDRIVE_LIMITS_ARE_FORCES)
-OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eIMPRWPED_SLERP)
+OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eIMPROVED_SLERP)
 OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eDISABLE_PREPROCESSING)
 OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eENABLE_EXTENDED_LIMITS)
 OMNI_PVD_ENUM_VALUE		(PxConstraintFlag,			eGPU_COMPATIBLE)

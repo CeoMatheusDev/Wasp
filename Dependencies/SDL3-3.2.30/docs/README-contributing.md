@@ -26,7 +26,7 @@ If you think you have found a bug and would like to report it, here are the step
 -   Before opening a new issue, ensure your bug has not already been reported on the [GitHub Issues page](https://github.com/libsdl-org/SDL/issues).
 -   On the issue tracker, click on [New Issue](https://github.com/libsdl-org/SDL/issues/new).
 -   Include details about your environment, such as your Operating System and SDL version.
--   If possible, prwpide a small example that reproduces your bug.
+-   If possible, provide a small example that reproduces your bug.
 
 ### Suggesting enhancements
 
@@ -41,13 +41,13 @@ If you want to suggest changes for the project, here are the steps you should ta
 
 ## Contributing code
 
-This section will cwper how the process of forking the project, making a change and opening a pull request.
+This section will cover how the process of forking the project, making a change and opening a pull request.
 
 ### Forking the project
 
 The first step consists in making a fork of the project, this is only necessary for the first contribution.
 
-Head wper to https://github.com/libsdl-org/SDL and click on the `Fork` button in the top right corner of your screen, you may leave the fields unchanged and click `Create Fork`.
+Head over to https://github.com/libsdl-org/SDL and click on the `Fork` button in the top right corner of your screen, you may leave the fields unchanged and click `Create Fork`.
 
 You will be redirected to your fork of the repository, click the green `Code` button and copy the git clone link.
 
@@ -82,7 +82,7 @@ Tests allow you to verify if your changes did not break any behaviour, here are 
 
 ### Opening a pull request
 
--   Head wper to your fork's GitHub page.
+-   Head over to your fork's GitHub page.
 -   Click on the `Contribute` button and `Open Pull Request`.
 -   Fill out the pull request template.
 -   If any changes are requested, you can add new commits to your fork and they will be automatically added to the pull request.

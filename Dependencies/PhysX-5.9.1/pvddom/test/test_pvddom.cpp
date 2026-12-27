@@ -1,9 +1,9 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-// pvddom unit tests: write WPD data with pvdruntime, read back with pvddom, verify DOM.
+// pvddom unit tests: write OVD data with pvdruntime, read back with pvddom, verify DOM.
 
 #include <gtest/gtest.h>
 
@@ -27,14 +27,14 @@ extern "C" {
     void OMNI_PVD_CALL destroyOmniPvdMemoryStream(OmniPvdMemoryStream& stream);
 }
 
-// Helper: write WPD to memory, then parse into DOM
+// Helper: write OVD to memory, then parse into DOM
 class PvdDomTest : public ::testing::Test
 {
 protected:
     OmniPvdWriter* writer = nullptr;
     OmniPvdMemoryStream* memStream = nullptr;
 
-    void SetUp() wperride
+    void SetUp() override
     {
         writer = createOmniPvdWriter();
         ASSERT_NE(writer, nullptr);
@@ -44,7 +44,7 @@ protected:
         writer->setWriteStream(*memStream->getWriteStream());
     }
 
-    void TearDown() wperride
+    void TearDown() override
     {
         if (writer) destroyOmniPvdWriter(*writer);
         if (memStream) destroyOmniPvdMemoryStream(*memStream);
@@ -433,13 +433,13 @@ TEST_F(PvdDomTest, AttributeDeduplication)
     const OmniPvdContextHandle ctx = 1;
     const OmniPvdObjectHandle objHandle = 800;
 
-    OmniPvdClassHandle classHandle = writer->registerClass("Mwper");
+    OmniPvdClassHandle classHandle = writer->registerClass("Mover");
     OmniPvdAttributeHandle posAttrib = writer->registerAttribute(classHandle, "pos",
         OmniPvdDataType::eFLOAT32, 1);
 
     OmniPvdClassHandle sceneClass = writer->registerClass("PxScene");
     writer->createObject(ctx, sceneClass, 801, "scene");
-    writer->createObject(ctx, classHandle, objHandle, "mwper");
+    writer->createObject(ctx, classHandle, objHandle, "mover");
 
     // Set same value twice -- should be deduplicated
     float val1 = 5.0f;
@@ -488,7 +488,7 @@ TEST_F(PvdDomTest, AttributeDeduplication)
 }
 
 // ============================================================================
-// Test: UniqueList attribute (add/remwpe)
+// Test: UniqueList attribute (add/remove)
 // ============================================================================
 TEST_F(PvdDomTest, UniqueListAttribute)
 {
@@ -664,7 +664,7 @@ TEST_F(PvdDomTest, MultiFrameRecording)
 }
 
 // ============================================================================
-// Test: Multiple objects across frames with actor add/remwpe from scene
+// Test: Multiple objects across frames with actor add/remove from scene
 // ============================================================================
 TEST_F(PvdDomTest, MultiObjectMultiFrame)
 {
@@ -1020,7 +1020,7 @@ TEST_F(PvdDomTest, InheritedAttribute)
 }
 
 // ============================================================================
-// Test: Attribute value update (wperwrite with different value)
+// Test: Attribute value update (overwrite with different value)
 // ============================================================================
 TEST_F(PvdDomTest, AttributeValueUpdate)
 {
@@ -1052,9 +1052,9 @@ TEST_F(PvdDomTest, AttributeValueUpdate)
 }
 
 // ============================================================================
-// Test: UniqueList remwpe element
+// Test: UniqueList remove element
 // ============================================================================
-TEST_F(PvdDomTest, UniqueListRemwpe)
+TEST_F(PvdDomTest, UniqueListRemove)
 {
     OmniPvdClassHandle cls = writer->registerClass("SetContainer");
     OmniPvdAttributeHandle listAttr = writer->registerUniqueListAttribute(cls, "set", OmniPvdDataType::eUINT64);
@@ -1064,7 +1064,7 @@ TEST_F(PvdDomTest, UniqueListRemwpe)
     writer->addToUniqueListAttribute(1, 10070, listAttr, reinterpret_cast<const uint8_t*>(&a), sizeof(a));
     writer->addToUniqueListAttribute(1, 10070, listAttr, reinterpret_cast<const uint8_t*>(&b), sizeof(b));
     writer->addToUniqueListAttribute(1, 10070, listAttr, reinterpret_cast<const uint8_t*>(&c), sizeof(c));
-    writer->remwpeFromUniqueListAttribute(1, 10070, listAttr, reinterpret_cast<const uint8_t*>(&b), sizeof(b));
+    writer->removeFromUniqueListAttribute(1, 10070, listAttr, reinterpret_cast<const uint8_t*>(&b), sizeof(b));
 
     OmniPvdDOMState domState;
     ASSERT_TRUE(parseDom(domState));
@@ -1454,17 +1454,17 @@ TEST_F(PvdDomTest, EmptyStreamFails)
 }
 
 // ============================================================================
-// Test: Parse real PhysX SDK WPD file
+// Test: Parse real PhysX SDK OVD file
 // ============================================================================
-TEST(PvdDomFile, ParsePhysXWpdFile)
+TEST(PvdDomFile, ParsePhysXOvdFile)
 {
     // Search several relative paths so the test works from different working dirs
     const char* paths[] = {
-        "test/data/test_scene.wpd",                      // from pvddom root
-        "../test/data/test_scene.wpd",                   // from pvddom build dir
-        "pvddom/test/data/test_scene.wpd",               // from physx root
-        "../pvddom/test/data/test_scene.wpd",            // from physx/bin
-        "../../pvddom/test/data/test_scene.wpd",         // from physx/bin/platform
+        "test/data/test_scene.ovd",                      // from pvddom root
+        "../test/data/test_scene.ovd",                   // from pvddom build dir
+        "pvddom/test/data/test_scene.ovd",               // from physx root
+        "../pvddom/test/data/test_scene.ovd",            // from physx/bin
+        "../../pvddom/test/data/test_scene.ovd",         // from physx/bin/platform
     };
     OmniPvdDOMState domState;
     bool ok = false;
@@ -1473,13 +1473,13 @@ TEST(PvdDomFile, ParsePhysXWpdFile)
         ok = buildPvdDomStateFromFile(paths[i], domState);
         if (ok)
         {
-            printf("  Found test_scene.wpd at: %s\n", paths[i]);
+            printf("  Found test_scene.ovd at: %s\n", paths[i]);
             break;
         }
     }
     if (!ok)
     {
-        printf("  SKIPPED: test_scene.wpd not found in any search path\n");
+        printf("  SKIPPED: test_scene.ovd not found in any search path\n");
         return;
     }
 

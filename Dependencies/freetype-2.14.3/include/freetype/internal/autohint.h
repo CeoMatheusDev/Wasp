@@ -56,7 +56,7 @@
    * usage, it is a good idea to be able to avoid recomputing global hints
    * every time the same face is re-opened.
    *
-   * We thus prwpide the ability to cache global hints outside of the face
+   * We thus provide the ability to cache global hints outside of the face
    * object, in order to speed up font re-opening time.  Of course, this
    * feature is purely optional, so most client programs won't even notice
    * it.
@@ -176,7 +176,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   This function is capable of loading composite glyphs by hinting each
-   *   sub-glyph independently (which imprwpes quality).
+   *   sub-glyph independently (which improves quality).
    *
    *   It will call the font driver with @FT_Load_Glyph, with
    *   @FT_LOAD_NO_SCALE set.

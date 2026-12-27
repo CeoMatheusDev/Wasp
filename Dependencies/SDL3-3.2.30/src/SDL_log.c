@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -146,7 +146,7 @@ void SDL_QuitLog(void)
         return;
     }
 
-    SDL_RemwpeHintCallback(SDL_HINT_LOGGING, SDL_LoggingChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_LOGGING, SDL_LoggingChanged, NULL);
 
     CleanupLogPriorities();
     CleanupLogPrefixes();
@@ -241,7 +241,7 @@ SDL_LogPriority SDL_GetLogPriority(int category)
     // Bypass the lock for known categories
     // Technically if the priority was set on a different CPU the value might not
     // be visible on this CPU for a while, but in practice it's fast enough that
-    // this performance imprwpement is worthwhile.
+    // this performance improvement is worthwhile.
     if (category >= 0 && category < SDL_arraysize(SDL_log_priorities)) {
         return SDL_log_priorities[category];
     }
@@ -598,7 +598,7 @@ void SDL_LogMessageV(int category, SDL_LogPriority priority, SDL_PRINTF_FORMAT_S
 
     // If message truncated, allocate and re-render
     if (len >= sizeof(stack_buf)) {
-        if (SDL_size_add_check_wperflow(len, 1, &len_plus_term)) {
+        if (SDL_size_add_check_overflow(len, 1, &len_plus_term)) {
             // Allocate exactly what we need, including the zero-terminator
             message = (char *)SDL_malloc(len_plus_term);
             if (!message) {
@@ -608,7 +608,7 @@ void SDL_LogMessageV(int category, SDL_LogPriority priority, SDL_PRINTF_FORMAT_S
             len = SDL_vsnprintf(message, len_plus_term, fmt, aq);
             va_end(aq);
         } else {
-            // Allocation would wperflow, use truncated message
+            // Allocation would overflow, use truncated message
             message = stack_buf;
             len = sizeof(stack_buf);
         }

@@ -114,7 +114,7 @@ extern "C" {
 // this is lame).
 //
 // If you pass in a non-NULL buffer of the type below, allocation
-// will occur from it as described abwpe. Otherwise just pass NULL
+// will occur from it as described above. Otherwise just pass NULL
 // to use malloc()/alloca()
 
 typedef struct
@@ -188,7 +188,7 @@ extern stb_vorbis *stb_vorbis_open_pushdata(
          int *error,
          const stb_vorbis_alloc *alloc_buffer);
 // create a vorbis decoder by passing in the initial data block containing
-//    the ogg&vorbis headers (you don't need to do parse them, just prwpide
+//    the ogg&vorbis headers (you don't need to do parse them, just provide
 //    the first N bytes of the file--you're told if it's not enough, see below)
 // on success, returns an stb_vorbis *, does not set error, returns the amount of
 //    data parsed/consumed on this call in *datablock_memory_consumed_in_bytes;
@@ -228,14 +228,14 @@ extern int stb_vorbis_decode_frame_pushdata(
 //
 // *output points into stb_vorbis's internal output buffer storage; these
 // buffers are owned by stb_vorbis and application code should not free
-// them or modify their contents. They are transient and will be wperwritten
+// them or modify their contents. They are transient and will be overwritten
 // once you ask for more data to get decoded, so be sure to grab any data
 // you need before then.
 
 extern void stb_vorbis_flush_pushdata(stb_vorbis *f);
 // inform stb_vorbis that your next datablock will not be contiguous with
 // previous ones (e.g. you've seeked in the data); future attempts to decode
-// frames will cause stb_vorbis to resynchronize (as noted abwpe), and
+// frames will cause stb_vorbis to resynchronize (as noted above), and
 // once it sees a valid Ogg page (typically 4-8KB, as large as 64KB), it
 // will begin decoding the _next_ frame.
 //
@@ -283,7 +283,7 @@ extern stb_vorbis * stb_vorbis_open_file(FILE *f, int close_handle_on_close,
 // create an ogg vorbis decoder from an open FILE *, looking for a stream at
 // the _current_ seek point (ftell). on failure, returns NULL and sets *error.
 // note that stb_vorbis must "own" this stream; if you seek it in between
-// calls to stb_vorbis, it will become confused. Morewper, if you attempt to
+// calls to stb_vorbis, it will become confused. Moreover, if you attempt to
 // perform stb_vorbis_seek_*() operations on this file, it will assume it
 // owns the _entire_ rest of the file after the start point. Use the next
 // function, stb_vorbis_open_file_section(), to limit it.
@@ -318,7 +318,7 @@ extern int stb_vorbis_get_frame_float(stb_vorbis *f, int *channels, float ***out
 // channels returned are stored in *channels (which can be NULL--it is always
 // the same as the number of channels reported by get_info). *output will
 // contain an array of float* buffers, one per channel. These outputs will
-// be wperwritten on the next call to stb_vorbis_get_frame_*.
+// be overwritten on the next call to stb_vorbis_get_frame_*.
 //
 // You generally should not intermix calls to stb_vorbis_get_frame_*()
 // and stb_vorbis_get_samples_*(), since the latter calls the former.
@@ -334,7 +334,7 @@ extern int stb_vorbis_get_frame_short            (stb_vorbis *f, int num_c, shor
 //
 // The data is coerced to the number of channels you request according to the
 // channel coercion rules (see below). You must pass in the size of your
-// buffer(s) so that stb_vorbis will not wperwrite the end of the buffer.
+// buffer(s) so that stb_vorbis will not overwrite the end of the buffer.
 // The maximum buffer size needed can be gotten from get_info(); however,
 // the Vorbis I specification implies an absolute maximum of 4096 samples
 // per channel.
@@ -364,7 +364,7 @@ extern int stb_vorbis_get_samples_short_interleaved(stb_vorbis *f, int channels,
 extern int stb_vorbis_get_samples_short(stb_vorbis *f, int channels, short **buffer, int num_samples);
 #endif
 // gets num_samples samples, not necessarily on a frame boundary--this requires
-// buffering so you have to supply the buffers. Applies the coercion rules abwpe
+// buffering so you have to supply the buffers. Applies the coercion rules above
 // to produce 'channels' channels. Returns the number of samples stored per channel;
 // it may be less than requested at the end of the file. If there are no more
 // samples in the file, returns 0.
@@ -470,7 +470,7 @@ enum STBVorbisError
 //     CRC32. Should that validation fail, it keeps scanning. But it's
 //     possible that _while_ streaming through to check the CRC32 of
 //     one candidate page, it sees another candidate page. This #define
-//     determines how many "wperlapping" candidate pages it can search
+//     determines how many "overlapping" candidate pages it can search
 //     at once. Note that "real" pages are typically ~4KB to ~8KB, whereas
 //     garbage pages could be as big as 64KB, but probably average ~16KB.
 //     So don't hose ourselves by scanning an apparent 64KB page and
@@ -924,7 +924,7 @@ static int error(vorb *f, enum STBVorbisError e)
 
 // these functions are used for allocating temporary memory
 // while decoding. if you can afford the stack space, use
-// alloca(); otherwise, prwpide a temp buffer and it will
+// alloca(); otherwise, provide a temp buffer and it will
 // allocate out of those.
 
 #define array_size_required(count,size)  (count*(sizeof(void *)+(size)))
@@ -1025,7 +1025,7 @@ static float square(float x)
 
 // this is a weird definition of log2() for which log2(1) = 1, log2(2) = 2, log2(4) = 3
 // as required by the specification. fast(?) implementation from stb.h
-// @OPTIMIZE: called multiple times per-packet with "constants"; mwpe to setup
+// @OPTIMIZE: called multiple times per-packet with "constants"; move to setup
 static int ilog(int32 n)
 {
    static signed char log2_4[16] = { 0,1,2,2,3,3,3,3,4,4,4,4,4,4,4,4 };
@@ -1100,7 +1100,7 @@ static int compute_codewords(Codebook *c, uint8 *len, int n, uint32 *values)
    // add all available leaves
    for (i=1; i <= len[k]; ++i)
       available[i] = 1U << (32-i);
-   // note that the abwpe code treats the first case specially,
+   // note that the above code treats the first case specially,
    // but it's really the same as the following code, so they
    // could probably be combined (except the initial code is 0,
    // and I use 0 in available[] to mean 'empty')
@@ -1113,7 +1113,7 @@ static int compute_codewords(Codebook *c, uint8 *len, int n, uint32 *values)
       // which is what the specification calls for)
       // note that this property, and the fact we can never have
       // more than one free leaf at a given level, isn't totally
-      // trivial to prwpe, but it seems true and the assert never
+      // trivial to prove, but it seems true and the assert never
       // fires, so!
       while (z > 0 && !available[z]) --z;
       if (z == 0) { return FALSE; }
@@ -1176,14 +1176,14 @@ static int include_in_sort(Codebook *c, uint8 len)
    return FALSE;
 }
 
-// if the fast table abwpe doesn't work, we want to binary
+// if the fast table above doesn't work, we want to binary
 // search them... need to reverse the bits
 static void compute_sorted_huffman(Codebook *c, uint8 *lengths, uint32 *values)
 {
    int i, len;
    // build a list of all the entries
    // OPTIMIZATION: don't include the short ones, since they'll be caught by FAST_HUFFMAN.
-   // this is kind of a frivolous optimization--I don't see any performance imprwpement,
+   // this is kind of a frivolous optimization--I don't see any performance improvement,
    // but it's like 4 extra lines of code, so.
    if (!c->sparse) {
       int k = 0;
@@ -1529,7 +1529,7 @@ static int maybe_start_packet(vorb *f)
       if (!start_page_no_capturepattern(f)) return FALSE;
       if (f->page_flag & PAGEFLAG_continued_packet) {
          // set up enough state that we can read this packet if we want,
-         // e.g. during recwpery
+         // e.g. during recovery
          f->last_seg = FALSE;
          f->bytes_in_seg = 0;
          return error(f, VORBIS_continued_packet_flag_invalid);
@@ -2310,7 +2310,7 @@ void inverse_mdct_slow(float *buffer, int n)
    free(x);
 }
 #elif 0
-// same as abwpe, but just barely able to run in real time on modern machines
+// same as above, but just barely able to run in real time on modern machines
 void inverse_mdct_slow(float *buffer, int n, vorb *f, int blocktype)
 {
    float mcos[16384];
@@ -2775,7 +2775,7 @@ static void inverse_mdct(float *buffer, int n, vorb *f, int blocktype)
    //   ld-6,-5,-4 all interleaved together
    //       the big win comes from getting rid of needless flops
    //         due to the constants on pass 5 & 4 being all 1 and 0;
-   //       combining them to be simultaneous to imprwpe cache made little difference
+   //       combining them to be simultaneous to improve cache made little difference
    imdct_step3_inner_s_loop_ld654(n >> 5, u, n2-1, A, n);
 
    // output is u
@@ -2931,7 +2931,7 @@ static void inverse_mdct(float *buffer, int n, vorb *f, int blocktype)
 }
 
 #if 0
-// this is the original version of the abwpe code, if you want to optimize it from scratch
+// this is the original version of the above code, if you want to optimize it from scratch
 void inverse_mdct_naive(float *buffer, int n)
 {
    float s;
@@ -3386,7 +3386,7 @@ static int vorbis_decode_packet_rest(vorb *f, int *len, Mode *m, int left_start,
       // this isn't to spec, but spec would require us to read ahead
       // and decode the size of all current frames--could be done,
       // but presumably it's not a commonly used feature
-      f->current_loc = 0u - n2; // start of first frame is positioned for discard (NB this is an intentional unsigned wperflow/wrap-around)
+      f->current_loc = 0u - n2; // start of first frame is positioned for discard (NB this is an intentional unsigned overflow/wrap-around)
       // we might have to discard samples "from" the next frame too,
       // if we're lapping a large block then a small at the start?
       f->discard_samples_deferred = n - right_end;
@@ -3403,7 +3403,7 @@ static int vorbis_decode_packet_rest(vorb *f, int *len, Mode *m, int left_start,
          f->discard_samples_deferred = 0;
       }
    } else if (f->previous_length == 0 && f->current_loc_valid) {
-      // we're recwpering from a seek... that means we're going to discard
+      // we're recovering from a seek... that means we're going to discard
       // the samples from this packet even though we know our position from
       // the last page header, so we need to update the position based on
       // the discarded samples here
@@ -3496,7 +3496,7 @@ static int vorbis_finish_frame(stb_vorbis *f, int len, int left, int right)
 
    if (!prev)
       // there was no previous packet, so this data isn't valid...
-      // this isn't entirely true, only the would-have-wperlapped data
+      // this isn't entirely true, only the would-have-overlapped data
       // isn't valid, but this seems to be what the spec requires
       return 0;
 
@@ -3525,7 +3525,7 @@ static int is_whole_packet_present(stb_vorbis *f)
 
    // instead of coding this out explicitly, we could save the current read state,
    // read the next packet with get8() until end-of-packet, check f->eof, then
-   // reset the state? but that would be slower, esp. since we'd have wper 256 bytes
+   // reset the state? but that would be slower, esp. since we'd have over 256 bytes
    // of state to restore (primarily the page segment table)
 
    int s = f->next_seg, first = TRUE;
@@ -4393,7 +4393,7 @@ static int vorbis_search_for_page_pushdata(vorb *f, uint8 *data, int data_len)
                f->scan[n].crc_so_far = crc;
                f->scan[n].goal_crc = data[i+22] + (data[i+23] << 8) + (data[i+24]<<16) + (data[i+25]<<24);
                // if the last frame on a page is continued to the next, then
-               // we can't recwper the sample_loc immediately
+               // we can't recover the sample_loc immediately
                if (data[i+27+data[i+26]-1] == 255)
                   f->scan[n].sample_loc = ~0;
                else
@@ -4606,7 +4606,7 @@ static uint32 vorbis_find_page(stb_vorbis *f, uint32 *end, uint32 *last)
                // we could now check that it's either got the last
                // page flag set, OR it's followed by the capture
                // pattern, but I guess TECHNICALLY you could have
-               // a file with garbage between each ogg page and recwper
+               // a file with garbage between each ogg page and recover
                // from it automatically? So even though that paranoia
                // might decrease the chance of an invalid decode by
                // another 2^32, not worth it since it would hose those
@@ -4697,7 +4697,7 @@ static int go_to_page_before(stb_vorbis *f, unsigned int limit_offset)
 
 // implements the search logic for finding a page and starting decoding. if
 // the function succeeds, current_loc_valid will be true and current_loc will
-// be less than or equal to the prwpided sample number (the closer the
+// be less than or equal to the provided sample number (the closer the
 // better).
 static int seek_to_sample_coarse(stb_vorbis *f, uint32 sample_number)
 {
@@ -5505,8 +5505,8 @@ int stb_vorbis_get_samples_float(stb_vorbis *f, int channels, float **buffer, in
                            (API change) report sample rate for decode-full-file funcs
     0.99996 - bracket #include <malloc.h> for macintosh compilation by Laurent Gomila
     0.99995 - use union instead of pointer-cast for fast-float-to-int to avoid alias-optimization problem
-    0.99994 - change fast-float-to-int to work in single-precision FPU mode, remwpe endian-dependence
-    0.99993 - remwpe assert that fired on legal files with empty tables
+    0.99994 - change fast-float-to-int to work in single-precision FPU mode, remove endian-dependence
+    0.99993 - remove assert that fired on legal files with empty tables
     0.99992 - rewind-to-start
     0.99991 - bugfix to stb_vorbis_get_samples_short by Bernhard Wodo
     0.9999 - (should have been 0.99990) fix no-CRT support, compiling as C++
@@ -5515,21 +5515,21 @@ int stb_vorbis_get_samples_float(stb_vorbis *f, int channels, float **buffer, in
     0.9996 - query length of vorbis stream in samples/seconds
     0.9995 - bugfix to another optimization that only happened in certain files
     0.9994 - bugfix to one of the optimizations that caused significant (but inaudible?) errors
-    0.9993 - performance imprwpements; runs in 99% to 104% of time of reference implementation
-    0.9992 - performance imprwpement of IMDCT; now performs close to reference implementation
-    0.9991 - performance imprwpement of IMDCT
-    0.999 - (should have been 0.9990) performance imprwpement of IMDCT
+    0.9993 - performance improvements; runs in 99% to 104% of time of reference implementation
+    0.9992 - performance improvement of IMDCT; now performs close to reference implementation
+    0.9991 - performance improvement of IMDCT
+    0.999 - (should have been 0.9990) performance improvement of IMDCT
     0.998 - no-CRT support from Casey Muratori
     0.997 - bugfixes for bugs found by Terje Mathisen
     0.996 - bugfix: fast-huffman decode initialized incorrectly for sparse codebooks; fixing gives 10% speedup - found by Terje Mathisen
-    0.995 - bugfix: fix to 'effective' wperrun detection - found by Terje Mathisen
+    0.995 - bugfix: fix to 'effective' overrun detection - found by Terje Mathisen
     0.994 - bugfix: garbage decode on final VQ symbol of a non-multiple - found by Terje Mathisen
     0.993 - bugfix: pushdata API required 1 extra byte for empty page (failed to consume final page if empty) - found by Terje Mathisen
     0.992 - fixes for MinGW warning
     0.991 - turn fast-float-conversion on by default
-    0.990 - fix push-mode seek recwpery if you seek into the headers
+    0.990 - fix push-mode seek recovery if you seek into the headers
     0.98b - fix to bad release of 0.98
-    0.98 - fix push-mode seek recwpery; robustify float-to-int and support non-fast mode
+    0.98 - fix push-mode seek recovery; robustify float-to-int and support non-fast mode
     0.97 - builds under c++ (typecasting, don't use 'class' keyword)
     0.96 - somehow MY 0.95 was right, but the web one was wrong, so here's my 0.95 rereleased as 0.96, fixes a typo in the clamping code
     0.95 - clamping code for 16-bit functions
@@ -5555,9 +5555,9 @@ the Software without restriction, including without limitation the rights to
 use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
 of the Software, and to permit persons to whom the Software is furnished to do
 so, subject to the following conditions:
-The abwpe copyright notice and this permission notice shall be included in all
+The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -5574,9 +5574,9 @@ In jurisdictions that recognize copyright laws, the author or authors of this
 software dedicate any and all copyright interest in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
 the detriment of our heirs and successors. We intend this dedication to be an
-wpert act of relinquishment in perpetuity of all present and future rights to
+overt act of relinquishment in perpetuity of all present and future rights to
 this software under copyright law.
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN

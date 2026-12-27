@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,19 +23,19 @@ void CompoundTree::updateObjectAfterManualBoundsUpdates(PrunerHandle handle)
 	NodeList changedLeaves;
 	changedLeaves.reserve(8);
 	IncrementalAABBTreeNode* node = mTree->update((*mUpdateMap)[poolIndex], poolIndex, newBounds, changedLeaves);
-	// we remwped node during update, need to update the mapping	
+	// we removed node during update, need to update the mapping	
 	updateMapping(poolIndex, node, changedLeaves);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-void CompoundTree::remwpeObject(PrunerHandle handle, PrunerPayloadRemwpalCallback* remwpalCallback)
+void CompoundTree::removeObject(PrunerHandle handle, PrunerPayloadRemovalCallback* removalCallback)
 {
-	const PoolIndex poolIndex = mPruningPool->getIndex(handle); // save the pool index for remwped object
-	const PoolIndex poolRelocatedLastIndex = mPruningPool->remwpeObject(handle, remwpalCallback); // save the lastIndex returned by remwpeObject
+	const PoolIndex poolIndex = mPruningPool->getIndex(handle); // save the pool index for removed object
+	const PoolIndex poolRelocatedLastIndex = mPruningPool->removeObject(handle, removalCallback); // save the lastIndex returned by removeObject
 
-	IncrementalAABBTreeNode* node = mTree->remwpe((*mUpdateMap)[poolIndex], poolIndex, mPruningPool->getCurrentWorldBoxes());
-	// if node mwped to its parent
+	IncrementalAABBTreeNode* node = mTree->remove((*mUpdateMap)[poolIndex], poolIndex, mPruningPool->getCurrentWorldBoxes());
+	// if node moved to its parent
 	if (node && node->isLeaf())
 	{
 		for (PxU32 j = 0; j < node->getNbPrimitives(); j++)
@@ -165,7 +165,7 @@ void CompoundTreePool::shiftOrigin(const PxVec3& shift)
 
 PoolIndex CompoundTreePool::addCompound(PrunerHandle* results, const BVH& bvh, const PxBounds3& compoundBounds, const PxTransform& transform, bool isDynamic, const PrunerPayload* data, const PxTransform* transforms)
 {
-	if(mNbObjects==mMaxNbObjects) // increase the capacity on wperflow
+	if(mNbObjects==mMaxNbObjects) // increase the capacity on overflow
 	{
 		if(!resize(PxMax<PxU32>(mMaxNbObjects*2, 32)))
 		{
@@ -210,33 +210,33 @@ PoolIndex CompoundTreePool::addCompound(PrunerHandle* results, const BVH& bvh, c
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-PoolIndex CompoundTreePool::remwpeCompound(PoolIndex indexOfRemwpedObject, PrunerPayloadRemwpalCallback* remwpalCallback)
+PoolIndex CompoundTreePool::removeCompound(PoolIndex indexOfRemovedObject, PrunerPayloadRemovalCallback* removalCallback)
 {
 	PX_ASSERT(mNbObjects);
 
 	// release the tree
-	PX_DELETE(mCompoundTrees[indexOfRemwpedObject].mTree);
+	PX_DELETE(mCompoundTrees[indexOfRemovedObject].mTree);
 
-	mCompoundTrees[indexOfRemwpedObject].mUpdateMap->clear();
-	mCompoundTrees[indexOfRemwpedObject].mUpdateMap->~PxArray();
-	PX_FREE(mCompoundTrees[indexOfRemwpedObject].mUpdateMap);
+	mCompoundTrees[indexOfRemovedObject].mUpdateMap->clear();
+	mCompoundTrees[indexOfRemovedObject].mUpdateMap->~PxArray();
+	PX_FREE(mCompoundTrees[indexOfRemovedObject].mUpdateMap);
 
-	if(remwpalCallback)
+	if(removalCallback)
 	{
-		const PruningPool* pool = mCompoundTrees[indexOfRemwpedObject].mPruningPool;
-		remwpalCallback->invoke(pool->getNbActiveObjects(), pool->getObjects());
+		const PruningPool* pool = mCompoundTrees[indexOfRemovedObject].mPruningPool;
+		removalCallback->invoke(pool->getNbActiveObjects(), pool->getObjects());
 	}
 
-	PX_DELETE(mCompoundTrees[indexOfRemwpedObject].mPruningPool);
+	PX_DELETE(mCompoundTrees[indexOfRemovedObject].mPruningPool);
 
 	const PoolIndex indexOfLastObject = --mNbObjects; // swap the object at last index with index
-	if(indexOfLastObject!=indexOfRemwpedObject)
+	if(indexOfLastObject!=indexOfRemovedObject)
 	{
-		// PT: mwpe last object's data to recycled spot (from remwped object)
+		// PT: move last object's data to recycled spot (from removed object)
 
-		// PT: the last object has mwped so we need to handle the mappings for this object
-		mCompoundBounds.getBounds()	[indexOfRemwpedObject]	= mCompoundBounds.getBounds()	[indexOfLastObject];
-		mCompoundTrees				[indexOfRemwpedObject]	= mCompoundTrees				[indexOfLastObject];
+		// PT: the last object has moved so we need to handle the mappings for this object
+		mCompoundBounds.getBounds()	[indexOfRemovedObject]	= mCompoundBounds.getBounds()	[indexOfLastObject];
+		mCompoundTrees				[indexOfRemovedObject]	= mCompoundTrees				[indexOfLastObject];
 
 		mCompoundTrees	[indexOfLastObject].mPruningPool = NULL;
 		mCompoundTrees	[indexOfLastObject].mUpdateMap = NULL;

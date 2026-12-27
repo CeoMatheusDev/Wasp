@@ -30,7 +30,7 @@ Sc::DeformableVolumeSim::~DeformableVolumeSim()
 
 	mScene.destroyLLDeformableVolume(*mLLDeformableVolume);
 
-	mScene.getSimpleIslandManager()->remwpeNode(mNodeIndex);
+	mScene.getSimpleIslandManager()->removeNode(mNodeIndex);
 
 	mCore.setSim(NULL);
 }
@@ -113,7 +113,7 @@ void Sc::DeformableVolumeSim::disableSelfCollision()
 {
 	// Activate body
 	//{
-	//	PX_ASSERT((!isKinematic()) || notInScene() || readInternalFlag(InternalFlags(BF_KINEMATIC_MWPED | BF_KINEMATIC_SURFACE_VELOCITY)));	// kinematics should only get activated when a target is set.
+	//	PX_ASSERT((!isKinematic()) || notInScene() || readInternalFlag(InternalFlags(BF_KINEMATIC_MOVED | BF_KINEMATIC_SURFACE_VELOCITY)));	// kinematics should only get activated when a target is set.
 	//																																		// exception: object gets newly added, then the state change will happen later
 	//	if (!isArticulationLink())
 	//	{
@@ -140,7 +140,7 @@ void Sc::DeformableVolumeSim::deactivate()
 
 	// Deactivate body
 	//{
-	//	PX_ASSERT((!isKinematic()) || notInScene() || !readInternalFlag(BF_KINEMATIC_MWPED));	// kinematics should only get deactivated when no target is set.
+	//	PX_ASSERT((!isKinematic()) || notInScene() || !readInternalFlag(BF_KINEMATIC_MOVED));	// kinematics should only get deactivated when no target is set.
 	//																							// exception: object gets newly added, then the state change will happen later
 	//	BodyCore& core = getBodyCore();
 	//	if (!readInternalFlag(BF_ON_DEATHROW))
@@ -161,7 +161,7 @@ void Sc::DeformableVolumeSim::deactivate()
 	//	if (core.getFlags() & PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW)
 	//	{
 	//		PX_ASSERT(getScene().isInPosePreviewList(*this));
-	//		getScene().remwpeFromPosePreviewList(*this);
+	//		getScene().removeFromPosePreviewList(*this);
 	//	}
 	//	destroySqBounds();
 	//}

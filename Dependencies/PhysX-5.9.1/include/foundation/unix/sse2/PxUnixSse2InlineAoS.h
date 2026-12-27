@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -570,8 +570,8 @@ PX_FORCE_INLINE VecU32V VecU32V_From_BoolV(const BoolVArg a)
 
 PX_FORCE_INLINE VecI32V VecI32V_Merge(const VecI32VArg x, const VecI32VArg y, const VecI32VArg z, const VecI32VArg w)
 {
-	const __m128 xw = _mm_mwpe_ss(internalSimd::m128_I2F(y), internalSimd::m128_I2F(x)); // y, y, y, x
-	const __m128 yz = _mm_mwpe_ss(internalSimd::m128_I2F(z), internalSimd::m128_I2F(w)); // z, z, z, w
+	const __m128 xw = _mm_move_ss(internalSimd::m128_I2F(y), internalSimd::m128_I2F(x)); // y, y, y, x
+	const __m128 yz = _mm_move_ss(internalSimd::m128_I2F(z), internalSimd::m128_I2F(w)); // z, z, z, w
 	return internalSimd::m128_F2I(_mm_shuffle_ps(xw, yz, _MM_SHUFFLE(0, 2, 1, 0)));
 }
 

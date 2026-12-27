@@ -5,22 +5,22 @@ Shader version: 500
 0:2    Function Parameters: 
 0:?     Sequence
 0:3      Sequence
-0:3        mwpe second child to first child ( temp float)
+0:3        move second child to first child ( temp float)
 0:3          'f1' ( temp float)
 0:3          Constant:
 0:3            -1.#INF
 0:4      Sequence
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          'f2' ( temp float)
 0:4          Constant:
 0:4            +1.#INF
 0:5      Sequence
-0:5        mwpe second child to first child ( temp float)
+0:5        move second child to first child ( temp float)
 0:5          'f3' ( temp float)
 0:5          Constant:
 0:5            +1.#INF
 0:6      Sequence
-0:6        mwpe second child to first child ( temp float)
+0:6        move second child to first child ( temp float)
 0:6          'f4' ( temp float)
 0:6          add ( temp float)
 0:6            component-wise multiply ( temp float)
@@ -47,7 +47,7 @@ Shader version: 500
 0:2  Function Definition: main( ( temp void)
 0:2    Function Parameters: 
 0:?     Sequence
-0:2      mwpe second child to first child ( temp 4-component vector of float)
+0:2      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:2        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -63,22 +63,22 @@ Shader version: 500
 0:2    Function Parameters: 
 0:?     Sequence
 0:3      Sequence
-0:3        mwpe second child to first child ( temp float)
+0:3        move second child to first child ( temp float)
 0:3          'f1' ( temp float)
 0:3          Constant:
 0:3            -1.#INF
 0:4      Sequence
-0:4        mwpe second child to first child ( temp float)
+0:4        move second child to first child ( temp float)
 0:4          'f2' ( temp float)
 0:4          Constant:
 0:4            +1.#INF
 0:5      Sequence
-0:5        mwpe second child to first child ( temp float)
+0:5        move second child to first child ( temp float)
 0:5          'f3' ( temp float)
 0:5          Constant:
 0:5            +1.#INF
 0:6      Sequence
-0:6        mwpe second child to first child ( temp float)
+0:6        move second child to first child ( temp float)
 0:6          'f4' ( temp float)
 0:6          add ( temp float)
 0:6            component-wise multiply ( temp float)
@@ -105,7 +105,7 @@ Shader version: 500
 0:2  Function Definition: main( ( temp void)
 0:2    Function Parameters: 
 0:?     Sequence
-0:2      mwpe second child to first child ( temp 4-component vector of float)
+0:2      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:2        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

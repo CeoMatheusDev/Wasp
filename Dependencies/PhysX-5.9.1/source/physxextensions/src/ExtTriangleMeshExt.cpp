@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,22 +18,22 @@
 
 using namespace physx;
 
-PxMeshWperlapUtil::PxMeshWperlapUtil() : mResultsMemory(mResults), mNbResults(0), mMaxNbResults(256)
+PxMeshOverlapUtil::PxMeshOverlapUtil() : mResultsMemory(mResults), mNbResults(0), mMaxNbResults(256)
 {
 }
 
-PxMeshWperlapUtil::~PxMeshWperlapUtil()
+PxMeshOverlapUtil::~PxMeshOverlapUtil()
 {
 	if(mResultsMemory != mResults)
 		PX_FREE(mResultsMemory);
 }
 
-PxU32 PxMeshWperlapUtil::findWperlap(const PxGeometry& geom, const PxTransform& geomPose, const PxTriangleMeshGeometry& meshGeom, const PxTransform& meshPose)
+PxU32 PxMeshOverlapUtil::findOverlap(const PxGeometry& geom, const PxTransform& geomPose, const PxTriangleMeshGeometry& meshGeom, const PxTransform& meshPose)
 {
-	bool wperflow;
-	PxU32 nbTouchedTris = PxMeshQuery::findWperlapTriangleMesh(geom, geomPose, meshGeom, meshPose, mResultsMemory, mMaxNbResults, 0, wperflow);
+	bool overflow;
+	PxU32 nbTouchedTris = PxMeshQuery::findOverlapTriangleMesh(geom, geomPose, meshGeom, meshPose, mResultsMemory, mMaxNbResults, 0, overflow);
 
-	if(wperflow)
+	if(overflow)
 	{
 		const PxU32 maxNbTris = meshGeom.triangleMesh->getNbTriangles();
 		if(!maxNbTris)
@@ -47,23 +47,23 @@ PxU32 PxMeshWperlapUtil::findWperlap(const PxGeometry& geom, const PxTransform& 
 			if(mResultsMemory != mResults)
 				PX_FREE(mResultsMemory);
 
-			mResultsMemory = PX_ALLOCATE(PxU32, maxNbTris, "PxMeshWperlapUtil::findWperlap");
+			mResultsMemory = PX_ALLOCATE(PxU32, maxNbTris, "PxMeshOverlapUtil::findOverlap");
 			mMaxNbResults = maxNbTris;
 		}
-		nbTouchedTris = PxMeshQuery::findWperlapTriangleMesh(geom, geomPose, meshGeom, meshPose, mResultsMemory, mMaxNbResults, 0, wperflow);
+		nbTouchedTris = PxMeshQuery::findOverlapTriangleMesh(geom, geomPose, meshGeom, meshPose, mResultsMemory, mMaxNbResults, 0, overflow);
 		PX_ASSERT(nbTouchedTris);
-		PX_ASSERT(!wperflow);
+		PX_ASSERT(!overflow);
 	}
 	mNbResults = nbTouchedTris;
 	return nbTouchedTris;
 }
 
-PxU32 PxMeshWperlapUtil::findWperlap(const PxGeometry& geom, const PxTransform& geomPose, const PxHeightFieldGeometry& hfGeom, const PxTransform& hfPose)
+PxU32 PxMeshOverlapUtil::findOverlap(const PxGeometry& geom, const PxTransform& geomPose, const PxHeightFieldGeometry& hfGeom, const PxTransform& hfPose)
 {
-	bool wperflow = true;
-	PxU32 nbTouchedTris = PxMeshQuery::findWperlapHeightField(geom, geomPose, hfGeom, hfPose, mResultsMemory, mMaxNbResults, 0, wperflow);
+	bool overflow = true;
+	PxU32 nbTouchedTris = PxMeshQuery::findOverlapHeightField(geom, geomPose, hfGeom, hfPose, mResultsMemory, mMaxNbResults, 0, overflow);
 
-	if(wperflow)
+	if(overflow)
 	{
 		const PxU32 maxNbTris = hfGeom.heightField->getNbRows()*hfGeom.heightField->getNbColumns()*2;
 		if(!maxNbTris)
@@ -77,12 +77,12 @@ PxU32 PxMeshWperlapUtil::findWperlap(const PxGeometry& geom, const PxTransform& 
 			if(mResultsMemory != mResults)
 				PX_FREE(mResultsMemory);
 
-			mResultsMemory = PX_ALLOCATE(PxU32, maxNbTris, "PxMeshWperlapUtil::findWperlap");
+			mResultsMemory = PX_ALLOCATE(PxU32, maxNbTris, "PxMeshOverlapUtil::findOverlap");
 			mMaxNbResults = maxNbTris;
 		}
-		nbTouchedTris = PxMeshQuery::findWperlapHeightField(geom, geomPose, hfGeom, hfPose, mResultsMemory, mMaxNbResults, 0, wperflow);
+		nbTouchedTris = PxMeshQuery::findOverlapHeightField(geom, geomPose, hfGeom, hfPose, mResultsMemory, mMaxNbResults, 0, overflow);
 		PX_ASSERT(nbTouchedTris);
-		PX_ASSERT(!wperflow);
+		PX_ASSERT(!overflow);
 	}
 	mNbResults = nbTouchedTris;
 	return nbTouchedTris;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,7 +25,7 @@ namespace Gu
 		PX_PHYSX_COMMON_API					~ActorShapeMap();
 
 		PX_PHYSX_COMMON_API	bool			add(PxU32 actorIndex, const void* actor, const void* shape, ActorShapeData actorShapeData);
-		PX_PHYSX_COMMON_API	bool			remwpe(PxU32 actorIndex, const void* actor, const void* shape, ActorShapeData* remwped);
+		PX_PHYSX_COMMON_API	bool			remove(PxU32 actorIndex, const void* actor, const void* shape, ActorShapeData* removed);
 		PX_PHYSX_COMMON_API	ActorShapeData	find(PxU32 actorIndex, const void* actor, const void* shape)	const;
 
 			struct ActorShape

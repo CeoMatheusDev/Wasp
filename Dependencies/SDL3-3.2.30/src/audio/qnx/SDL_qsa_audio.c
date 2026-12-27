@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 // !!! FIXME: can this target support hotplugging?
@@ -323,9 +323,9 @@ static void QSA_DetectDevices(SDL_AudioDevice **default_playback, SDL_AudioDevic
     if (!cards) {
         return;  // we're in trouble.
     }
-    int wperflow_cards = 0;
-    const int total_num_cards = snd_cards_list(cards, num_cards, &wperflow_cards);
-    // if wperflow_cards > 0 or total_num_cards > num_cards, it changed at the last moment; oh well, we lost some.
+    int overflow_cards = 0;
+    const int total_num_cards = snd_cards_list(cards, num_cards, &overflow_cards);
+    // if overflow_cards > 0 or total_num_cards > num_cards, it changed at the last moment; oh well, we lost some.
     num_cards = SDL_min(num_cards, total_num_cards);  // ...but make sure it didn't _shrink_.
 
     // If io-audio manager is not running we will get 0 as number of available audio devices

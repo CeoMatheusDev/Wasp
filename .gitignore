@@ -2,7 +2,9 @@
 /Bin/
 /Bin-Int/
 /Build/
-/premake/
+# Premake sources and generated SDL/glslang configuration are tracked;
+# only the Makefiles generated underneath premake/ are disposable.
+/premake/**/Makefile
 
 # IDE / editor
 /.vs/

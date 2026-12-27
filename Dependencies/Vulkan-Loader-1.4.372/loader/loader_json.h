@@ -10,10 +10,10 @@
   copies of the Software, and to permit persons to whom the Software is
   furnished to do so, subject to the following conditions:
 
-  The abwpe copyright notice and this permission notice shall be included in
+  The above copyright notice and this permission notice shall be included in
   all copies or substantial portions of the Software.
 
-  THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -41,7 +41,7 @@ struct loader_string_list;
 TEST_FUNCTION_EXPORT VkResult loader_get_json(const struct loader_instance* inst, const char* filename, cJSON** json);
 
 // Given a cJSON object, find the string associated with the key and puts an pre-allocated string into out_string.
-// Length is given by out_str_len, and this function truncates the string with a null terminator if it the prwpided space isn't
+// Length is given by out_str_len, and this function truncates the string with a null terminator if it the provided space isn't
 // large enough.
 VkResult loader_parse_json_string_to_existing_str(cJSON* object, const char* key, size_t out_str_len, char* out_string);
 

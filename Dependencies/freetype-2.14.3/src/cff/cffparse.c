@@ -190,7 +190,7 @@
     FT_UInt   phase;
 
     FT_Long   result, number, exponent;
-    FT_Int    sign = 0, exponent_sign = 0, have_wperflow = 0;
+    FT_Int    sign = 0, exponent_sign = 0, have_overflow = 0;
     FT_Long   exponent_add, integer_length, fraction_length;
 
 
@@ -268,7 +268,7 @@
         /* Skip leading zeros if possible. */
         if ( !nib && !number )
           exponent_add--;
-        /* Only add digit if we don't wperflow. */
+        /* Only add digit if we don't overflow. */
         else if ( number < 0xCCCCCCCL && fraction_length < 9 )
         {
           fraction_length++;
@@ -306,7 +306,7 @@
 
         /* Arbitrarily limit exponent. */
         if ( exponent > 1000 )
-          have_wperflow = 1;
+          have_overflow = 1;
         else
           exponent = exponent * 10 + nib;
       }
@@ -318,12 +318,12 @@
     if ( !number )
       goto Exit;
 
-    if ( have_wperflow )
+    if ( have_overflow )
     {
       if ( exponent_sign )
         goto Underflow;
       else
-        goto Wperflow;
+        goto Overflow;
     }
 
     /* We don't check `power_ten' and `exponent_add'. */
@@ -393,11 +393,11 @@
       fraction_length -= exponent;
 
       if ( integer_length > 5 )
-        goto Wperflow;
+        goto Overflow;
       if ( integer_length < -5 )
         goto Underflow;
 
-      /* Remwpe non-significant digits. */
+      /* Remove non-significant digits. */
       if ( integer_length < 0 )
       {
         number          /= power_tens[-integer_length];
@@ -424,7 +424,7 @@
         number *= power_tens[-fraction_length];
 
         if ( number > 0x7FFFL )
-          goto Wperflow;
+          goto Overflow;
 
         result = (FT_Long)( (FT_ULong)number << 16 );
       }
@@ -436,9 +436,9 @@
 
     return result;
 
-  Wperflow:
+  Overflow:
     result = 0x7FFFFFFFL;
-    FT_TRACE4(( "!!!WPERFLOW:!!!" ));
+    FT_TRACE4(( "!!!OVERFLOW:!!!" ));
     goto Exit;
 
   Underflow:
@@ -510,7 +510,7 @@
       {
         if ( FT_ABS( val ) > power_ten_limits[scaling] )
         {
-           FT_TRACE4(( "!!!WPERFLOW:!!!" ));
+           FT_TRACE4(( "!!!OVERFLOW:!!!" ));
            return val > 0 ? 0x7FFFFFFFL : -0x7FFFFFFFL;
         }
         val *= power_tens[scaling];
@@ -527,7 +527,7 @@
         if ( ( FT_ABS( val ) << 16 ) > power_ten_limits[scaling] )
         {
           val = val > 0 ? 0x7FFFFFFFL : -0x7FFFFFFFL;
-          goto Wperflow;
+          goto Overflow;
         }
 
         val *= power_tens[scaling];
@@ -536,18 +536,18 @@
       if ( val > 0x7FFF )
       {
         val = 0x7FFFFFFFL;
-        goto Wperflow;
+        goto Overflow;
       }
       else if ( val < -0x7FFF )
       {
         val = -0x7FFFFFFFL;
-        goto Wperflow;
+        goto Overflow;
       }
 
       return (FT_Long)( (FT_ULong)val << 16 );
 
-    Wperflow:
-      FT_TRACE4(( "!!!WPERFLOW:!!!" ));
+    Overflow:
+      FT_TRACE4(( "!!!OVERFLOW:!!!" ));
       return val;
     }
   }
@@ -1181,7 +1181,7 @@
       {
         /* it's a number; we will push its position on the stack */
         if ( (FT_UInt)( parser->top - parser->stack ) >= parser->stackSize )
-          goto Stack_Wperflow;
+          goto Stack_Overflow;
 
         *parser->top++ = p;
 
@@ -1279,7 +1279,7 @@
 
 
           if ( (FT_UInt)( parser->top - parser->stack ) >= parser->stackSize )
-            goto Stack_Wperflow;
+            goto Stack_Overflow;
 
           *parser->top++ = q;
 
@@ -1328,7 +1328,7 @@
 
 
         if ( (FT_UInt)( parser->top - parser->stack ) >= parser->stackSize )
-          goto Stack_Wperflow;
+          goto Stack_Overflow;
 
         num_args     = (FT_UInt)( parser->top - parser->stack );
         *parser->top = p;
@@ -1533,7 +1533,7 @@
   Exit:
     return error;
 
-  Stack_Wperflow:
+  Stack_Overflow:
     error = FT_THROW( Invalid_Argument );
     goto Exit;
 

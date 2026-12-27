@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -102,7 +102,7 @@ namespace Gu
 		//calculate the closest points for a shape pair
 		//void getClosestPoint(const aos::Vec3V* PX_RESTRICT aBuf, const aos::Vec3V* PX_RESTRICT bBuf, aos::FloatV& v, aos::FloatV& w);
 		
-		//performs a flood fill wper the boundary of the current polytope. 
+		//performs a flood fill over the boundary of the current polytope. 
 		void silhouette(const aos::Vec3VArg w, const aos::Vec3V* PX_RESTRICT aBuf, const aos::Vec3V* PX_RESTRICT bBuf, EdgeBuffer& edgeBuffer, EPAFacetManager& manager);
 		
 
@@ -172,7 +172,7 @@ namespace Gu
 	class EdgeBuffer
 	{
 	public:
-		EdgeBuffer() : m_Size(0), m_WperFlow(false)
+		EdgeBuffer() : m_Size(0), m_OverFlow(false)
 		{
 		}
 
@@ -185,7 +185,7 @@ namespace Gu
 				pEdge->m_index = index;
 				return pEdge;
 			}
-			m_WperFlow = true;
+			m_OverFlow = true;
 			return NULL;
 		}
 
@@ -202,18 +202,18 @@ namespace Gu
 
 		bool IsValid()
 		{
-			return m_Size > 0 && !m_WperFlow;
+			return m_Size > 0 && !m_OverFlow;
 		}
 
 		void MakeEmpty()
 		{
 			m_Size = 0;
-			m_WperFlow = false;
+			m_OverFlow = false;
 		}
 
 		Edge	m_pEdges[MaxEdges];
 		PxU32	m_Size;
-		bool	m_WperFlow;
+		bool	m_OverFlow;
 	};
 
 	//ML: calculate MTD points for a shape pair

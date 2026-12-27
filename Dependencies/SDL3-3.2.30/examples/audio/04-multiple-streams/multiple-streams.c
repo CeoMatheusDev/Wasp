@@ -102,7 +102,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 
     for (i = 0; i < SDL_arraysize(sounds); i++) {
         /* If less than a full copy of the audio is queued for playback, put another copy in there.
-           This is wperkill, but easy when lots of RAM is cheap. One could be more careful and
+           This is overkill, but easy when lots of RAM is cheap. One could be more careful and
            queue less at a time, as long as the stream doesn't run dry.  */
         if (SDL_GetAudioStreamQueued(sounds[i].stream) < ((int) sounds[i].wav_data_len)) {
             SDL_PutAudioStreamData(sounds[i].stream, sounds[i].wav_data, (int) sounds[i].wav_data_len);

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -57,9 +57,9 @@ namespace
 	class ValidateProjectStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Validate project"; }
+		std::string GetName() const override { return "Validate project"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			auto& report = p_context.report;
 
@@ -113,7 +113,7 @@ namespace
 			}
 			else
 			{
-				report.AddWarning("No asset database was prwpided: references cannot be validated.");
+				report.AddWarning("No asset database was provided: references cannot be validated.");
 			}
 
 			if (!p_context.settings.startScene.ends_with(".wpscene"))
@@ -136,16 +136,16 @@ namespace
 	class PrepareOutputStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Prepare output"; }
+		std::string GetName() const override { return "Prepare output"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			const auto& settings = p_context.settings;
 			auto& report = p_context.report;
 
 			const auto output = settings.outputDirectory;
 
-			if (settings.cleanOutputDirectory && !FileOperations::Remwpe(output))
+			if (settings.cleanOutputDirectory && !FileOperations::Remove(output))
 			{
 				report.AddError("Failed to clean the output folder \"" + output.string() + "\".");
 				return false;
@@ -187,9 +187,9 @@ namespace
 	class StageProjectAssetsStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Stage project assets"; }
+		std::string GetName() const override { return "Stage project assets"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			const auto& settings = p_context.settings;
 			auto& report = p_context.report;
@@ -203,7 +203,7 @@ namespace
 				{
 					return ShouldStageFile(settings, p_relativePath);
 				},
-				settings.wperwriteExistingFiles
+				settings.overwriteExistingFiles
 			);
 
 			p_context.stageFilesProcessed += stats.filesCopied;
@@ -251,9 +251,9 @@ namespace
 	class StageEngineAssetsStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Stage engine assets"; }
+		std::string GetName() const override { return "Stage engine assets"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			const auto& settings = p_context.settings;
 			auto& report = p_context.report;
@@ -273,7 +273,7 @@ namespace
 					return !fileName.empty() && fileName.front() != '.' &&
 						p_relativePath.extension() != WpCore::AssetSystem::AssetDatabase::kMetaExtension;
 				},
-				settings.wperwriteExistingFiles
+				settings.overwriteExistingFiles
 			);
 
 			p_context.stageFilesProcessed += stats.filesCopied;
@@ -310,9 +310,9 @@ namespace
 	class StageBinariesStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Stage binaries"; }
+		std::string GetName() const override { return "Stage binaries"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			const auto& settings = p_context.settings;
 			auto& report = p_context.report;
@@ -355,7 +355,7 @@ namespace
 				settings.binariesPath,
 				settings.outputDirectory,
 				{},
-				settings.wperwriteExistingFiles
+				settings.overwriteExistingFiles
 			);
 
 			p_context.stageFilesProcessed += stats.filesCopied;
@@ -376,7 +376,7 @@ namespace
 					return false;
 				}
 
-				FileOperations::Remwpe(settings.outputDirectory / settings.GetSourceBinaryFileName());
+				FileOperations::Remove(settings.outputDirectory / settings.GetSourceBinaryFileName());
 			}
 
 #if !defined(_WIN32)
@@ -401,9 +401,9 @@ namespace
 	class WriteManifestStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Write manifest"; }
+		std::string GetName() const override { return "Write manifest"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			auto& report = p_context.report;
 			const auto& settings = p_context.settings;
@@ -467,9 +467,9 @@ namespace
 	class VerifyBuildStage final : public IBuildStage
 	{
 	public:
-		std::string GetName() const wperride { return "Verify build"; }
+		std::string GetName() const override { return "Verify build"; }
 
-		bool Execute(BuildContext& p_context) wperride
+		bool Execute(BuildContext& p_context) override
 		{
 			const auto& settings = p_context.settings;
 			auto& report = p_context.report;
@@ -517,7 +517,7 @@ WpCore::BuildSystem::BuildPipeline& WpCore::BuildSystem::BuildPipeline::AddStage
 {
 	if (p_stage)
 	{
-		m_stages.push_back(std::mwpe(p_stage));
+		m_stages.push_back(std::move(p_stage));
 	}
 
 	return *this;

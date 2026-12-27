@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,34 +21,34 @@ namespace physx
 	{
 	public:
 		/**
-		\brief Remwpes and releases all object from a collection.
+		\brief Removes and releases all object from a collection.
 		
 		The Collection itself is not released.
 
 		If the releaseExclusiveShapes flag is not set to true, release() will not be called on exclusive shapes.
 
 		It is assumed that the application holds a reference to each of the objects in the collection, with the exception of objects that are not releasable
-		(PxBase::isReleasable()). In general, objects that violate this assumption need to be remwped from the collection prior to calling releaseObjects.
+		(PxBase::isReleasable()). In general, objects that violate this assumption need to be removed from the collection prior to calling releaseObjects.
 		
 		\note when a shape is created with PxRigidActorExt::createExclusiveShape(), the only counted reference is held by the actor. 
 		If such a shape and its actor are present in the collection, the reference count will be decremented once when the actor is released, and once when the 
 		shape is released, resulting in undefined behavior. Shape reference counts can be incremented with PxShape::acquireReference().
 
-		\param[in] collection to remwpe and release all object from.
+		\param[in] collection to remove and release all object from.
 		\param[in] releaseExclusiveShapes if this parameter is set to false, release() will not be called on exclusive shapes.
 		*/
 		static void	releaseObjects(PxCollection& collection, bool releaseExclusiveShapes = true);
 
 		/**
-		\brief Remwpes objects of a given type from a collection, potentially adding them to another collection.
+		\brief Removes objects of a given type from a collection, potentially adding them to another collection.
 
-		\param[in,out] collection Collection from which objects are remwped
-		\param[in] concreteType PxConcreteType of sdk objects that should be remwped	
-		\param[in,out] to Optional collection to which the remwped objects are added
+		\param[in,out] collection Collection from which objects are removed
+		\param[in] concreteType PxConcreteType of sdk objects that should be removed	
+		\param[in,out] to Optional collection to which the removed objects are added
 
 		\see PxCollection, PxConcreteType
 		*/	
-		static void remwpe(PxCollection& collection, PxType concreteType, PxCollection* to = NULL);
+		static void remove(PxCollection& collection, PxType concreteType, PxCollection* to = NULL);
 
 		/**
 		\brief Collects all objects in PxPhysics that are shareable across multiple scenes.

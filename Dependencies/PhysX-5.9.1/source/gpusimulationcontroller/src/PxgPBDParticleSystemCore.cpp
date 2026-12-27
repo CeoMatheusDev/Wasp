@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -1031,12 +1031,12 @@ namespace physx
 		* as for any resized particle system, all the buffer flags need to be raised to make sure the data is copied
 		* into the new buffer.
 		*
-		* Luckily, resizing is always connected to a buffer add/remwpe. So this will always trigger the forced update,
+		* Luckily, resizing is always connected to a buffer add/remove. So this will always trigger the forced update,
 		* and thus all the flags will be raised no matter what in any case where resizing would actually be needed. So
 		* we can defer the actual resizing to a time when we know the new particle count.
 		*/
 
-		// if the buffer size changed(add/remwpe buffer, this mParticleBufferUpdate will get raised)
+		// if the buffer size changed(add/remove buffer, this mParticleBufferUpdate will get raised)
 	    bool forceUpdate = false;
 	    if(dyParticleSystemCore.mParticleBufferUpdate)
 	    {

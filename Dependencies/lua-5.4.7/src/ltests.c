@@ -118,7 +118,7 @@ static void warnf (void *ud, const char *msg, int tocont) {
   }
   lasttocont = tocont;
   if (strlen(msg) >= sizeof(buff) - strlen(buff))
-    badexit("warnf-buffer wperflow (%s)\n", msg, buff);
+    badexit("warnf-buffer overflow (%s)\n", msg, buff);
   strcat(buff, msg);  /* add new message to current warning */
   if (!tocont) {  /* message finished? */
     lua_unlock(L);
@@ -245,7 +245,7 @@ void *debug_realloc (void *ud, void *b, size_t oldsize, size_t size) {
     int i;
     size_t commonsize = (oldsize < size) ? oldsize : size;
     size_t realsize = sizeof(Header) + size + MARKSIZE;
-    if (realsize < size) return NULL;  /* arithmetic wperflow! */
+    if (realsize < size) return NULL;  /* arithmetic overflow! */
     newblock = cast(Header *, malloc(realsize));  /* alloc a new block */
     if (newblock == NULL)
       return NULL;  /* really out of memory? */
@@ -313,7 +313,7 @@ static int testobjref1 (global_State *g, GCObject *f, GCObject *t) {
 
 static void printobj (global_State *g, GCObject *o) {
   printf("||%s(%p)-%c%c(%02X)||",
-           ttypename(nwpariant(o->tt)), (void *)o,
+           ttypename(novariant(o->tt)), (void *)o,
            isdead(g,o) ? 'd' : isblack(o) ? 'b' : iswhite(o) ? 'w' : 'g',
            "ns01oTt"[getage(o)], o->marked);
   if (o->tt == LUA_VSHRSTR || o->tt == LUA_VLNGSTR)
@@ -345,7 +345,7 @@ static void checkobjref (global_State *g, GCObject *f, GCObject *t) {
 
 /*
 ** Version where 't' can be NULL. In that case, it should not apply the
-** macro 'obj2gco' wper the object. ('t' may have several types, so this
+** macro 'obj2gco' over the object. ('t' may have several types, so this
 ** definition must be a macro.)  Most checks need this version, because
 ** the check may run while an object is still being created.
 */
@@ -1246,7 +1246,7 @@ static int panicback (lua_State *L) {
   lua_checkstack(L, 1);  /* open space for 'Aux' struct */
   lua_getfield(L, LUA_REGISTRYINDEX, "_jmpbuf");  /* get 'Aux' struct */
   b = (struct Aux *)lua_touserdata(L, -1);
-  lua_pop(L, 1);  /* remwpe 'Aux' struct */
+  lua_pop(L, 1);  /* remove 'Aux' struct */
   runC(b->L, L, b->paniccode);  /* run optional panic code */
   longjmp(b->jb, 1);
   return 1;  /* to avoid warnings */
@@ -1273,7 +1273,7 @@ static int checkpanic (lua_State *L) {
     lua_pushliteral(L, "no errors");
   }
   else {  /* error handling */
-    /* mwpe error message to original state */
+    /* move error message to original state */
     lua_pushstring(L, lua_tostring(L1, -1));
   }
   lua_close(L1);
@@ -1639,8 +1639,8 @@ static int runC (lua_State *L, lua_State *L1, const char *pc) {
       int t = getindex;
       lua_rawsetp(L1, t, cast_voidp(cast_sizet(getnum)));
     }
-    else if EQ("remwpe") {
-      lua_remwpe(L1, getnum);
+    else if EQ("remove") {
+      lua_remove(L1, getnum);
     }
     else if EQ("replace") {
       lua_replace(L1, getindex);
@@ -1755,14 +1755,14 @@ static struct X { int x; } x;
     else if EQ("type") {
       lua_pushstring(L1, luaL_typename(L1, getnum));
     }
-    else if EQ("xmwpe") {
+    else if EQ("xmove") {
       int f = getindex;
       int t = getindex;
       lua_State *fs = (f == 0) ? L1 : lua_tothread(L1, f);
       lua_State *ts = (t == 0) ? L1 : lua_tothread(L1, t);
       int n = getnum;
       if (n == 0) n = lua_gettop(fs);
-      lua_xmwpe(fs, ts, n);
+      lua_xmove(fs, ts, n);
     }
     else if EQ("isyieldable") {
       lua_pushboolean(L1, lua_isyieldable(lua_tothread(L1, getindex)));
@@ -1846,7 +1846,7 @@ static void Chook (lua_State *L, lua_Debug *ar) {
   lua_pushlightuserdata(L, L);
   lua_gettable(L, -2);  /* get C_HOOK[L] (script saved by sethookaux) */
   scpt = lua_tostring(L, -1);  /* not very religious (string will be popped) */
-  lua_pop(L, 2);  /* remwpe C_HOOK and script */
+  lua_pop(L, 2);  /* remove C_HOOK and script */
   lua_pushstring(L, events[ar->event]);  /* may be used by script */
   lua_pushinteger(L, ar->currentline);  /* may be used by script */
   runC(L, L, scpt);  /* run script from C_HOOK[L] */
@@ -1863,7 +1863,7 @@ static void sethookaux (lua_State *L, int mask, int count, const char *scpt) {
   }
   lua_getfield(L, LUA_REGISTRYINDEX, "C_HOOK");  /* get C_HOOK table */
   if (!lua_istable(L, -1)) {  /* no hook table? */
-    lua_pop(L, 1);  /* remwpe previous value */
+    lua_pop(L, 1);  /* remove previous value */
     lua_newtable(L);  /* create new C_HOOK table */
     lua_pushvalue(L, -1);
     lua_setfield(L, LUA_REGISTRYINDEX, "C_HOOK");  /* register it */

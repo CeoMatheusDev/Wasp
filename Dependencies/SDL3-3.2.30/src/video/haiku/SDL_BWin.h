@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #ifndef SDL_BWin_h_
@@ -44,7 +44,7 @@ extern "C" {
 
 enum WinCommands
 {
-    BWIN_MWPE_WINDOW,
+    BWIN_MOVE_WINDOW,
     BWIN_RESIZE_WINDOW,
     BWIN_SHOW_WINDOW,
     BWIN_HIDE_WINDOW,
@@ -125,7 +125,7 @@ class SDL_BWin : public BWindow
             if (SDL_Looper->GetCurrentContext() == _SDL_GLView)
                 SDL_Looper->SetCurrentContext(NULL);
             if (_SDL_GLView == _cur_view)
-                RemwpeChild(_SDL_GLView);
+                RemoveChild(_SDL_GLView);
             _SDL_GLView = NULL;
             // _SDL_GLView deleted by HAIKU_GL_DestroyContext
         }
@@ -144,7 +144,7 @@ class SDL_BWin : public BWindow
     {
         if (_cur_view != view) {
             if (_cur_view != NULL)
-                RemwpeChild(_cur_view);
+                RemoveChild(_cur_view);
             _cur_view = view;
             if (_cur_view != NULL)
                 AddChild(_cur_view);
@@ -176,7 +176,7 @@ class SDL_BWin : public BWindow
         return _SDL_View;
     }
 
-    void RemwpeView()
+    void RemoveView()
     {
         Lock();
         if (_SDL_View != NULL) {
@@ -205,7 +205,7 @@ class SDL_BWin : public BWindow
         return _SDL_GLView;
     }
 
-    void RemwpeGLView()
+    void RemoveGLView()
     {
         Lock();
         if (_SDL_GLView != NULL) {
@@ -226,16 +226,16 @@ class SDL_BWin : public BWindow
 
     /* * * * * Event sending * * * * */
     // Hook functions
-    virtual void FrameMwped(BPoint origin)
+    virtual void FrameMoved(BPoint origin)
     {
         // Post a message to the BApp so that it can handle the window event
-        BMessage msg(BAPP_WINDOW_MWPED);
+        BMessage msg(BAPP_WINDOW_MOVED);
         msg.AddInt32("window-x", (int)origin.x);
         msg.AddInt32("window-y", (int)origin.y);
         _PostWindowEvent(msg);
 
         // Perform normal hook operations
-        BWindow::FrameMwped(origin);
+        BWindow::FrameMoved(origin);
     }
 
     void FrameResized(float width, float height)
@@ -315,7 +315,7 @@ class SDL_BWin : public BWindow
     void ScreenChanged(BRect screenFrame, color_space depth)
     {
         if (_fullscreen) {
-            MwpeTo(screenFrame.left, screenFrame.top);
+            MoveTo(screenFrame.left, screenFrame.top);
             ResizeTo(screenFrame.Width(), screenFrame.Height());
         }
     }
@@ -323,12 +323,12 @@ class SDL_BWin : public BWindow
     // BView message interruption
     void DispatchMessage(BMessage *msg, BHandler *target)
     {
-        BPoint where;  // Used by mouse mwped
+        BPoint where;  // Used by mouse moved
         int32 buttons; // Used for mouse button events
         int32 key;     // Used for key events
 
         switch (msg->what) {
-        case B_MOUSE_MWPED:
+        case B_MOUSE_MOVED:
             int32 transit;
             if (msg->FindPoint("where", &where) == B_OK && msg->FindInt32("be:transit", &transit) == B_OK) {
                 _MouseMotionEvent(where, transit);
@@ -382,7 +382,7 @@ class SDL_BWin : public BWindow
             break;
 
         default:
-            /* mwpe it after switch{} so it's always handled
+            /* move it after switch{} so it's always handled
                that way we keep Haiku features like:
                - CTRL+Q to close window (and other shortcuts)
                - PrintScreen to make screenshot into /boot/home
@@ -402,8 +402,8 @@ class SDL_BWin : public BWindow
         case BWIN_SET_TITLE:
             _SetTitle(message);
             break;
-        case BWIN_MWPE_WINDOW:
-            _MwpeTo(message);
+        case BWIN_MOVE_WINDOW:
+            _MoveTo(message);
             break;
         case BWIN_RESIZE_WINDOW:
             _ResizeTo(message);
@@ -451,7 +451,7 @@ class SDL_BWin : public BWindow
         {
             BMessage *pendingMessage;
             while ((pendingMessage = MessageQueue()->FindMessage(BWIN_UPDATE_FRAMEBUFFER, 0))) {
-                MessageQueue()->RemwpeMessage(pendingMessage);
+                MessageQueue()->RemoveMessage(pendingMessage);
                 delete pendingMessage;
             }
             if (_bitmap != NULL) {
@@ -512,7 +512,7 @@ class SDL_BWin : public BWindow
             if (!_mouse_focused) {
                 _MouseFocusEvent(true);
             }
-            BMessage msg(BAPP_MOUSE_MWPED);
+            BMessage msg(BAPP_MOUSE_MOVED);
             msg.AddInt32("x", (int)where.x);
             msg.AddInt32("y", (int)where.y);
 
@@ -601,7 +601,7 @@ class SDL_BWin : public BWindow
         SetTitle(title);
     }
 
-    void _MwpeTo(BMessage *msg)
+    void _MoveTo(BMessage *msg)
     {
         int32 x, y;
         if (
@@ -612,7 +612,7 @@ class SDL_BWin : public BWindow
         if (_fullscreen)
             _non_fullscreen_frame.OffsetTo(x, y);
         else
-            MwpeTo(x, y);
+            MoveTo(x, y);
     }
 
     void _ResizeTo(BMessage *msg)
@@ -679,7 +679,7 @@ class SDL_BWin : public BWindow
         } else if (_fullscreen) {
 
         } else if (_prev_frame != NULL) { // Zoomed
-            MwpeTo(_prev_frame->left, _prev_frame->top);
+            MoveTo(_prev_frame->left, _prev_frame->top);
             ResizeTo(_prev_frame->Width(), _prev_frame->Height());
         }
     }
@@ -698,12 +698,12 @@ class SDL_BWin : public BWindow
                 _non_fullscreen_frame = Frame();
                 _SetBordered(false);
                 _SetResizable(false);
-                MwpeTo(screenFrame.left, screenFrame.top);
+                MoveTo(screenFrame.left, screenFrame.top);
                 ResizeTo(screenFrame.Width(), screenFrame.Height());
                 _fullscreen = fullscreen;
             } else {
                 _fullscreen = fullscreen;
-                MwpeTo(_non_fullscreen_frame.left, _non_fullscreen_frame.top);
+                MoveTo(_non_fullscreen_frame.left, _non_fullscreen_frame.top);
                 ResizeTo(_non_fullscreen_frame.Width(), _non_fullscreen_frame.Height());
                 _SetBordered(_bordered);
                 _SetResizable(_resizable);
@@ -750,6 +750,6 @@ class SDL_BWin : public BWindow
  * _buffer_dirty -        True if the window should be redrawn.
  * _trash_window_buffer - True if the window buffer needs to be trashed partway
  *                         through a draw cycle.  Occurs when the previous
- *                         buffer prwpided by DirectConnected() is invalidated.
+ *                         buffer provided by DirectConnected() is invalidated.
  */
 #endif // SDL_BWin_h_

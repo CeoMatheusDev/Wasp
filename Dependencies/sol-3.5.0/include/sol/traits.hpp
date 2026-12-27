@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -63,20 +63,20 @@ namespace sol { namespace meta {
 	using unwrap_unqualified_t = typename unwrap_unqualified<T>::type;
 
 	template <typename T>
-	struct remwpe_member_pointer;
+	struct remove_member_pointer;
 
 	template <typename R, typename T>
-	struct remwpe_member_pointer<R T::*> {
+	struct remove_member_pointer<R T::*> {
 		typedef R type;
 	};
 
 	template <typename R, typename T>
-	struct remwpe_member_pointer<R T::*const> {
+	struct remove_member_pointer<R T::*const> {
 		typedef R type;
 	};
 
 	template <typename T>
-	using remwpe_member_pointer_t = remwpe_member_pointer<T>;
+	using remove_member_pointer_t = remove_member_pointer<T>;
 
 	template <typename T, typename...>
 	struct all_same : std::true_type { };
@@ -273,7 +273,7 @@ namespace sol { namespace meta {
 	namespace meta_detail {
 
 		template <typename T, typename = void>
-		struct is_invocable : std::is_function<std::remwpe_pointer_t<T>> { };
+		struct is_invocable : std::is_function<std::remove_pointer_t<T>> { };
 
 		template <typename T>
 		struct is_invocable<T,
@@ -632,14 +632,14 @@ namespace sol { namespace meta {
 	constexpr inline bool is_initializer_list_v = is_initializer_list<T>::value;
 
 	template <typename T, typename CharT = char>
-	using is_string_literal_array_of = boolean<std::is_array_v<T> && std::is_same_v<std::remwpe_all_extents_t<T>, CharT>>;
+	using is_string_literal_array_of = boolean<std::is_array_v<T> && std::is_same_v<std::remove_all_extents_t<T>, CharT>>;
 
 	template <typename T, typename CharT = char>
 	constexpr inline bool is_string_literal_array_of_v = is_string_literal_array_of<T, CharT>::value;
 
 	template <typename T>
 	using is_string_literal_array = boolean<std::is_array_v<T>
-		&& any_same_v<std::remwpe_all_extents_t<T>, char,
+		&& any_same_v<std::remove_all_extents_t<T>, char,
 #if SOL_IS_ON(SOL_CHAR8_T)
 		     char8_t,
 #endif
@@ -714,10 +714,10 @@ namespace sol { namespace meta {
 	constexpr inline bool is_c_str_or_string_v = is_c_str_or_string<T>::value;
 
 	template <typename T>
-	struct is_mwpe_only : all<neg<std::is_reference<T>>, neg<std::is_copy_constructible<unqualified_t<T>>>, std::is_mwpe_constructible<unqualified_t<T>>> { };
+	struct is_move_only : all<neg<std::is_reference<T>>, neg<std::is_copy_constructible<unqualified_t<T>>>, std::is_move_constructible<unqualified_t<T>>> { };
 
 	template <typename T>
-	using is_not_mwpe_only = neg<is_mwpe_only<T>>;
+	using is_not_move_only = neg<is_move_only<T>>;
 
 	namespace meta_detail {
 		template <typename T>

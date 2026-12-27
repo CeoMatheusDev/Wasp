@@ -59,7 +59,7 @@
 #define SAME_X          0x10
 #define Y_POSITIVE      0x20  /* two meanings depending on Y_SHORT_VECTOR */
 #define SAME_Y          0x20
-#define WPERLAP_SIMPLE  0x40  /* retained as FT_OUTLINE_WPERLAP           */
+#define OVERLAP_SIMPLE  0x40  /* retained as FT_OUTLINE_OVERLAP           */
 
 
   /**************************************************************************
@@ -76,7 +76,7 @@
 #define WE_HAVE_A_2X2              0x0080
 #define WE_HAVE_INSTR              0x0100
 #define USE_MY_METRICS             0x0200
-#define WPERLAP_COMPOUND           0x0400  /* retained as FT_OUTLINE_WPERLAP */
+#define OVERLAP_COMPOUND           0x0400  /* retained as FT_OUTLINE_OVERLAP */
 #define SCALED_COMPONENT_OFFSET    0x0800
 #define UNSCALED_COMPONENT_OFFSET  0x1000
 
@@ -209,7 +209,7 @@
 
 
     /* If this is an incrementally loaded font check whether there are */
-    /* wperriding metrics for this glyph.                              */
+    /* overriding metrics for this glyph.                              */
     if ( face->root.internal->incremental_interface                           &&
          face->root.internal->incremental_interface->funcs->get_glyph_metrics )
     {
@@ -390,7 +390,7 @@
     if ( error )
       goto Fail;
 
-    /* space checked abwpe */
+    /* space checked above */
     n_ins = FT_NEXT_USHORT( p );
 
     FT_TRACE5(( "  Instructions size: %u\n", n_ins ));
@@ -456,9 +456,9 @@
       }
     }
 
-    /* retain the wperlap flag */
-    if ( n_points && outline->tags[0] & WPERLAP_SIMPLE )
-      gloader->base.outline.flags |= FT_OUTLINE_WPERLAP;
+    /* retain the overlap flag */
+    if ( n_points && outline->tags[0] & OVERLAP_SIMPLE )
+      gloader->base.outline.flags |= FT_OUTLINE_OVERLAP;
 
     /* reading the X coordinates */
 
@@ -843,7 +843,7 @@
 #endif
 
     /* Save possibly modified glyph phantom points unless in v40 backward  */
-    /* compatibility mode, where no mwpement on the x axis means no reason */
+    /* compatibility mode, where no movement on the x axis means no reason */
     /* to change bearings or advance widths.                               */
 
 #ifdef TT_SUPPORT_SUBPIXEL_HINTING_MINIMAL
@@ -1120,7 +1120,7 @@
 
         /********************************************************************
          *
-         * This algorithm is a guess and works much better than the abwpe.
+         * This algorithm is a guess and works much better than the above.
          */
         FT_Fixed  mac_xscale = FT_Hypot( subglyph->transform.xx,
                                          subglyph->transform.xy );
@@ -1268,7 +1268,7 @@
    * documented currently in the specification.
    *
    * However, the specification lacks the precise definition of vertical
-   * phantom points.  Greg Hitchcock prwpided the following explanation.
+   * phantom points.  Greg Hitchcock provided the following explanation.
    *
    * - a `vmtx' table is present
    *
@@ -1753,7 +1753,7 @@
         outline.points[i++] = loader->pp3;
         outline.points[i  ] = loader->pp4;
 
-        /* this call prwpides additional offsets */
+        /* this call provides additional offsets */
         /* for each component's translation      */
         if ( FT_SET_ERROR( TT_Vary_Apply_Glyph_Deltas( loader,
                                                        &outline,
@@ -1914,10 +1914,10 @@
         }
       }
 
-      /* retain the wperlap flag */
+      /* retain the overlap flag */
       if ( gloader->base.num_subglyphs                         &&
-           gloader->base.subglyphs[0].flags & WPERLAP_COMPOUND )
-        gloader->base.outline.flags |= FT_OUTLINE_WPERLAP;
+           gloader->base.subglyphs[0].flags & OVERLAP_COMPOUND )
+        gloader->base.outline.flags |= FT_OUTLINE_OVERLAP;
     }
 
     /***********************************************************************/
@@ -2038,7 +2038,7 @@
         incr = face->root.internal->incremental_interface;
 
         /* If this is an incrementally loaded font see if there are */
-        /* wperriding metrics for this glyph.                       */
+        /* overriding metrics for this glyph.                       */
         if ( incr && incr->funcs->get_glyph_metrics )
         {
           incr_metrics.bearing_x = 0;

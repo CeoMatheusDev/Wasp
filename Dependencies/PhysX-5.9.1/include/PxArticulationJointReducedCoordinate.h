@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -86,7 +86,7 @@ namespace physx
 		\param[in] jointType The joint type to set.
 
 		\note Setting the joint type is not allowed while the articulation is in a scene.
-		In order to amend the joint type, remwpe and then re-add the articulation to the scene.
+		In order to amend the joint type, remove and then re-add the articulation to the scene.
 
 		<b>Default:</b> PxArticulationJointType::eUNDEFINED
 
@@ -110,7 +110,7 @@ namespace physx
 		\param[in] motion The motion type to set.
 
 		\note Setting the motion of joint axes is not allowed while the articulation is in a scene.
-		In order to set the motion, remwpe and then re-add the articulation to the scene.
+		In order to set the motion, remove and then re-add the articulation to the scene.
 	
 		<b>Default:</b> PxArticulationMotion::eLOCKED
 
@@ -484,7 +484,7 @@ namespace physx
 
 		\return The string name.
 		*/
-		virtual	const char*						getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxArticulationJointReducedCoordinate"; }
+		virtual	const char*						getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxArticulationJointReducedCoordinate"; }
 
 		virtual									~PxArticulationJointReducedCoordinate() {}
 
@@ -518,7 +518,7 @@ namespace physx
 		PX_INLINE			PxArticulationJointReducedCoordinate(PxType concreteType, PxBaseFlags baseFlags) : PxBase(concreteType, baseFlags), userData(NULL)   {}
 		PX_INLINE			PxArticulationJointReducedCoordinate(PxBaseFlags baseFlags) : PxBase(baseFlags) {}
 		
-		virtual	bool		isKindOf(const char* name)	const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxArticulationJointReducedCoordinate", PxBase); }
+		virtual	bool		isKindOf(const char* name)	const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxArticulationJointReducedCoordinate", PxBase); }
 	};
 
 #if !PX_DOXYGEN

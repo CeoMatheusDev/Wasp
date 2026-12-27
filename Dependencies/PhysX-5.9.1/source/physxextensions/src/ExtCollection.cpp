@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -51,13 +51,13 @@ void PxCollectionExt::releaseObjects(PxCollection& collection, bool releaseExclu
 		releasableObjects[i]->release();		
 
 	while (collection.getNbObjects() > 0)
-		collection.remwpe(collection.getObject(0));
+		collection.remove(collection.getObject(0));
 }
 
 
-void PxCollectionExt::remwpe(PxCollection& collection, PxType concreteType, PxCollection* to)
+void PxCollectionExt::remove(PxCollection& collection, PxType concreteType, PxCollection* to)
 {
-	PxArray<PxBase*> remwpeObjects;
+	PxArray<PxBase*> removeObjects;
 	
 	for (PxU32 i = 0; i < collection.getNbObjects(); i++)
 	{
@@ -67,12 +67,12 @@ void PxCollectionExt::remwpe(PxCollection& collection, PxType concreteType, PxCo
 			if(to)
 			   to->add(object);	
 
-			remwpeObjects.pushBack(&object);
+			removeObjects.pushBack(&object);
 		}
 	}
 
-	for (PxU32 i = 0; i < remwpeObjects.size(); ++i)
-		collection.remwpe(*remwpeObjects[i]);
+	for (PxU32 i = 0; i < removeObjects.size(); ++i)
+		collection.remove(*removeObjects[i]);
 }
 
 PxCollection* PxCollectionExt::createCollection(PxPhysics& physics)

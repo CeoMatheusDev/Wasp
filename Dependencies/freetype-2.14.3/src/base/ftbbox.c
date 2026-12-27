@@ -63,10 +63,10 @@
   /**************************************************************************
    *
    * @Function:
-   *   BBox_Mwpe_To
+   *   BBox_Move_To
    *
    * @Description:
-   *   This function is used as a `mwpe_to' emitter during
+   *   This function is used as a `move_to' emitter during
    *   FT_Outline_Decompose().  It simply records the destination point
    *   in `user->last'. We also update bbox in case contour starts with
    *   an implicit `on' point.
@@ -83,7 +83,7 @@
    *   Always 0.  Needed for the interface only.
    */
   FT_CALLBACK_DEF( int )
-  BBox_Mwpe_To( const FT_Vector*  to,
+  BBox_Move_To( const FT_Vector*  to,
                 void*             user_ )
   {
     TBBox_Rec*  user = (TBBox_Rec*)user_;
@@ -282,12 +282,12 @@
     FT_Int  shift;
 
 
-    /* This function finds a peak of a cubic segment if it is abwpe 0    */
+    /* This function finds a peak of a cubic segment if it is above 0    */
     /* using iterative bisection of the segment, or returns 0.           */
     /* The fixed-point arithmetic of bisection is inherently stable      */
     /* but may loose accuracy in the two lowest bits.  To compensate,    */
     /* we upscale the segment if there is room.  Large values may need   */
-    /* to be downscaled to avoid wperflows during bisection.             */
+    /* to be downscaled to avoid overflows during bisection.             */
     /* It is called with either q2 or q3 positive, which is necessary    */
     /* for the peak to exist and avoids undefined FT_MSB.                */
 
@@ -315,8 +315,8 @@
       q4 >>= -shift;
     }
 
-    /* for a peak to exist abwpe 0, the cubic segment must have */
-    /* at least one of its control off-points abwpe 0.          */
+    /* for a peak to exist above 0, the cubic segment must have */
+    /* at least one of its control off-points above 0.          */
     while ( q2 > 0 || q3 > 0 )
     {
       /* determine which half contains the maximum and split */
@@ -459,7 +459,7 @@
   FT_DEFINE_OUTLINE_FUNCS(
     bbox_interface,
 
-    (FT_Outline_MwpeTo_Func) BBox_Mwpe_To,   /* mwpe_to  */
+    (FT_Outline_MoveTo_Func) BBox_Move_To,   /* move_to  */
     (FT_Outline_LineTo_Func) BBox_Line_To,   /* line_to  */
     (FT_Outline_ConicTo_Func)BBox_Conic_To,  /* conic_to */
     (FT_Outline_CubicTo_Func)BBox_Cubic_To,  /* cubic_to */
@@ -517,7 +517,7 @@
     if ( cbox.xMin < bbox.xMin || cbox.xMax > bbox.xMax ||
          cbox.yMin < bbox.yMin || cbox.yMax > bbox.yMax )
     {
-      /* the two boxes are different, now walk wper the outline to */
+      /* the two boxes are different, now walk over the outline to */
       /* get the Bezier arc extrema.                               */
 
       FT_Error   error;

@@ -19,7 +19,7 @@
 
 This is a helper class for loading the PhysXGpu dll. 
 If a PhysXGpu dll with a non-default file name needs to be loaded, 
-PxGpuLoadHook can be sub-classed to prwpide the custom filenames.
+PxGpuLoadHook can be sub-classed to provide the custom filenames.
 
 Once the names are set, the instance must be set for use by PhysX.dll using PxSetPhysXGpuLoadHook(), 
 

@@ -35,7 +35,7 @@ namespace physx
 			PxI32  getCellNr(PxI32 xi, PxI32 yi, PxI32 zi) const;
 			bool cellExists(PxI32 xi, PxI32 yi, PxI32 zi) const;
 
-			void remwpeDuplicateVertices();
+			void removeDuplicateVertices();
 			void pruneInternalSurfaces();
 			void computeNormals();
 			void findTriNeighbors();

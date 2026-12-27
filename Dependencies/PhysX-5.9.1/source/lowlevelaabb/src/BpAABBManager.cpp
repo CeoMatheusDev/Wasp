@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,15 +32,15 @@ using namespace aos;
 
 static const bool gSingleThreaded = false;
 #if PX_INTEL_FAMILY && !defined(PX_SIMD_DISABLED)
-	#define ABP_SIMD_WPERLAP
+	#define ABP_SIMD_OVERLAP
 #endif
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	typedef AABB_YZn	AABB_YZ;
 #else
 	typedef AABB_YZr	AABB_YZ;
 #endif
 
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	static const bool gUseRegularBPKernel = false;	// false to use "version 13" in box pruning series
 	static const bool gUnrollLoop = true;			// true to use "version 14" in box pruning series
 #else
@@ -86,7 +86,7 @@ static PX_FORCE_INLINE bool shouldPairBeDeleted(const PinnableArray<Bp::FilterGr
 		PX_FORCE_INLINE	BoundsIndex						getAggregated(PxU32 i)	const	{ return mAggregated[i];						}
 		PX_FORCE_INLINE	const BoundsIndex*				getIndices()			const	{ return mAggregated.begin();					}
 		PX_FORCE_INLINE	void							addAggregated(BoundsIndex i)	{ mAggregated.pushBack(i);						}
-		PX_FORCE_INLINE	bool							remwpeAggregated(BoundsIndex i)	{ return mAggregated.findAndReplaceWithLast(i);	}	// PT: TODO: optimize?
+		PX_FORCE_INLINE	bool							removeAggregated(BoundsIndex i)	{ return mAggregated.findAndReplaceWithLast(i);	}	// PT: TODO: optimize?
 		PX_FORCE_INLINE	const PxBounds3&				getMergedBounds()		const	{ return mBounds;								}
 
 		PX_FORCE_INLINE	void							resetDirtyState()				{ mDirtyIndex = PX_INVALID_U32;				}
@@ -181,10 +181,10 @@ class PersistentPairs : public PxUserAllocated
 	virtual			bool			update(AABBManager& /*manager*/, BpCacheData* /*data*/ = NULL) { return false; }
 
 	PX_FORCE_INLINE	void			updatePairs(PxU32 timestamp, const PxBounds3* bounds, const float* contactDistances, const Bp::FilterGroup::Enum* groups,
-												const bool* lut, VolumeData* volumeData, PxArray<AABBWperlap>* createdWperlaps, PxArray<AABBWperlap>* destroyedWperlaps);
-					void			outputDeletedWperlaps(PxArray<AABBWperlap>* wperlaps, const VolumeData* volumeData);
+												const bool* lut, VolumeData* volumeData, PxArray<AABBOverlap>* createdOverlaps, PxArray<AABBOverlap>* destroyedOverlaps);
+					void			outputDeletedOverlaps(PxArray<AABBOverlap>* overlaps, const VolumeData* volumeData);
 	private:
-	virtual			void			findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)	= 0;
+	virtual			void			findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)	= 0;
 	protected:
 					PxU32			mTimestamp;
 					MBP_PairManager	mPM;
@@ -260,8 +260,8 @@ class PersistentActorAggregatePair : public PersistentPairs
 								PersistentActorAggregatePair(Aggregate* aggregate, ShapeHandle actorHandle);
 	virtual						~PersistentActorAggregatePair()	{}
 
-	virtual			void		findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut) PX_WPERRIDE;
-	virtual			bool		update(AABBManager& manager, BpCacheData* data) PX_WPERRIDE;
+	virtual			void		findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut) PX_OVERRIDE;
+	virtual			bool		update(AABBManager& manager, BpCacheData* data) PX_OVERRIDE;
 
 					ShapeHandle	mAggregateHandle;
 					ShapeHandle	mActorHandle;
@@ -275,7 +275,7 @@ PersistentActorAggregatePair::PersistentActorAggregatePair(Aggregate* aggregate,
 {
 }
 
-void PersistentActorAggregatePair::findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
+void PersistentActorAggregatePair::findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
 {
 	if(0)
 	{
@@ -351,8 +351,8 @@ class PersistentAggregateAggregatePair : public PersistentPairs
 								PersistentAggregateAggregatePair(Aggregate* aggregate0, Aggregate* aggregate1);
 	virtual						~PersistentAggregateAggregatePair()	{}
 
-	virtual			void		findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut) PX_WPERRIDE;
-	virtual			bool		update(AABBManager& manager, BpCacheData*) PX_WPERRIDE;
+	virtual			void		findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut) PX_OVERRIDE;
+	virtual			bool		update(AABBManager& manager, BpCacheData*) PX_OVERRIDE;
 
 					ShapeHandle	mAggregateHandle0;
 					ShapeHandle	mAggregateHandle1;
@@ -368,7 +368,7 @@ PersistentAggregateAggregatePair::PersistentAggregateAggregatePair(Aggregate* ag
 {
 }
 
-void PersistentAggregateAggregatePair::findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT /*bounds*/, const float* PX_RESTRICT /*contactDistances*/, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
+void PersistentAggregateAggregatePair::findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT /*bounds*/, const float* PX_RESTRICT /*contactDistances*/, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
 {
 	mAggregate0->getSortedMinBounds();
 	mAggregate1->getSortedMinBounds();
@@ -397,7 +397,7 @@ class PersistentSelfCollisionPairs : public PersistentPairs
 						PersistentSelfCollisionPairs(Aggregate* aggregate);
 	virtual				~PersistentSelfCollisionPairs()	{}
 
-	virtual	void		findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut) PX_WPERRIDE;
+	virtual	void		findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT bounds, const float* PX_RESTRICT contactDistances, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut) PX_OVERRIDE;
 
 			Aggregate*	mAggregate;
 };
@@ -407,7 +407,7 @@ PersistentSelfCollisionPairs::PersistentSelfCollisionPairs(Aggregate* aggregate)
 {
 }
 
-void PersistentSelfCollisionPairs::findWperlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT/*bounds*/, const float* PX_RESTRICT/*contactDistances*/, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
+void PersistentSelfCollisionPairs::findOverlaps(MBP_PairManager& pairs, const PxBounds3* PX_RESTRICT/*bounds*/, const float* PX_RESTRICT/*contactDistances*/, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
 {
 	mAggregate->getSortedMinBounds();
 	const PxU32 nb = mAggregate->getNbAggregated();
@@ -692,7 +692,7 @@ void AABBManager::destroy()
 	PX_DELETE_THIS;
 }
 
-static void remwpeAggregateFromDirtyArray(Aggregate* aggregate, PxArray<Aggregate*>& dirtyAggregates)
+static void removeAggregateFromDirtyArray(Aggregate* aggregate, PxArray<Aggregate*>& dirtyAggregates)
 {
 	// PT: TODO: do this lazily like for interactions?
 	if(aggregate->isDirty())
@@ -741,7 +741,7 @@ bool AABBManager::addBounds(BoundsIndex index, PxReal contactDistance, Bp::Filte
 			{
 				if(firstFreeAggregate==aggregateHandle)
 				{
-					PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "AABBManager::destroyAggregate - aggregate has already been remwped\n");
+					PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "AABBManager::destroyAggregate - aggregate has already been removed\n");
 					return BP_INVALID_BP_HANDLE;
 				}
 				firstFreeAggregate = PxU32(size_t(mAggregates[firstFreeAggregate]));
@@ -767,7 +767,7 @@ bool AABBManager::addBounds(BoundsIndex index, PxReal contactDistance, Bp::Filte
 	return true;
 }
 
-bool AABBManager::remwpeBounds(BoundsIndex index)
+bool AABBManager::removeBounds(BoundsIndex index)
 {
 	// PT: TODO: shouldn't it be compared to mUsedSize?
 	PX_ASSERT(index < mVolumeData.size());
@@ -775,7 +775,7 @@ bool AABBManager::remwpeBounds(BoundsIndex index)
 	bool res = false;
 	if(mVolumeData[index].isSingleActor())
 	{
-		res = remwpeBPEntry(index);
+		res = removeBPEntry(index);
 	}
 	else
 	{
@@ -783,18 +783,18 @@ bool AABBManager::remwpeBounds(BoundsIndex index)
 
 		const AggregateHandle aggregateHandle = mVolumeData[index].getAggregateOwner();
 		Aggregate* aggregate = getAggregateFromHandle(aggregateHandle);
-		bool status = aggregate->remwpeAggregated(index);
+		bool status = aggregate->removeAggregated(index);
 		(void)status;
 //		PX_ASSERT(status);	// PT: can be false when >128 shapes
 
-		// PT: remwpe empty aggregates, otherwise the BP will crash with empty bounds
+		// PT: remove empty aggregates, otherwise the BP will crash with empty bounds
 		if(!aggregate->getNbAggregated())
 		{
-			remwpeBPEntry(aggregate->mIndex);
-			remwpeAggregateFromDirtyArray(aggregate, mDirtyAggregates);
+			removeBPEntry(aggregate->mIndex);
+			removeAggregateFromDirtyArray(aggregate, mDirtyAggregates);
 		}
 		else
-			aggregate->markAsDirty(mDirtyAggregates);	// PT: actor remwped from aggregate => mark dirty to recompute bounds later
+			aggregate->markAsDirty(mDirtyAggregates);	// PT: actor removed from aggregate => mark dirty to recompute bounds later
 	}
 
 	resetEntry(index);
@@ -862,7 +862,7 @@ bool AABBManager::destroyAggregate(BoundsIndex& index_, Bp::FilterGroup::Enum& g
 		while(firstFreeAggregate!=PX_INVALID_U32)
 		{
 			if(firstFreeAggregate==aggregateHandle)
-				return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "AABBManager::destroyAggregate - aggregate has already been remwped\n");
+				return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "AABBManager::destroyAggregate - aggregate has already been removed\n");
 
 			firstFreeAggregate = PxU32(size_t(mAggregates[firstFreeAggregate]));
 		}
@@ -873,16 +873,16 @@ bool AABBManager::destroyAggregate(BoundsIndex& index_, Bp::FilterGroup::Enum& g
 
 #if PX_CHECKED
 	if(aggregate->getNbAggregated())
-		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "AABBManager::destroyAggregate - aggregate still has bounds that needs remwped\n");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "AABBManager::destroyAggregate - aggregate still has bounds that needs removed\n");
 #endif
 
 	const BoundsIndex index = aggregate->mIndex;
-	remwpeAggregateFromDirtyArray(aggregate, mDirtyAggregates);
+	removeAggregateFromDirtyArray(aggregate, mDirtyAggregates);
 
 	if(mAddedHandleMap.test(index))			// PT: if object had been added this frame...
 		mAddedHandleMap.reset(index);		// PT: ...then simply revert the previous operation locally (it hasn't been passed to the BP yet).
-	else if(aggregate->getNbAggregated())	// PT: else we need to remwpe it from the BP if it has been added there. If there's no aggregated
-		mRemwpedHandleMap.set(index);		// PT: shapes then the aggregate has never been added, or already remwped.
+	else if(aggregate->getNbAggregated())	// PT: else we need to remove it from the BP if it has been added there. If there's no aggregated
+		mRemovedHandleMap.set(index);		// PT: shapes then the aggregate has never been added, or already removed.
 
 	PX_DELETE(aggregate);
 	mAggregates[aggregateHandle] = reinterpret_cast<Aggregate*>(size_t(mFirstFreeAggregate));
@@ -909,7 +909,7 @@ void AABBManager::handleOriginShift()
 {
 	mOriginShifted = false;
 
-	// PT: TODO: isn't the following loop potentially updating remwped objects?
+	// PT: TODO: isn't the following loop potentially updating removed objects?
 	// PT: TODO: check that aggregates code is correct here
 	for(PxU32 i=0; i<mUsedSize; i++)
 	{
@@ -984,7 +984,7 @@ void AABBManager::startAggregateBoundsComputationTasks(PxU32 nbToGo, PxU32 numCp
 		nbToGo -= nb;
 
 		T->setContinuation(&mPreBpUpdateTask);
-		T->remwpeReference();
+		T->removeReference();
 	}
 }
 
@@ -1031,7 +1031,7 @@ void AABBManager::updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool,
 		if(!mOriginShifted)
 		{
 			// PT: TODO:
-			// - intercept calls marking aggregateD shapes dirty, in order to mark their aggregates dirty at the same time. That way we don't discwper
+			// - intercept calls marking aggregateD shapes dirty, in order to mark their aggregates dirty at the same time. That way we don't discover
 			// them while parsing the map, i.e. the map is already fully complete when the parsing begins (no need to parse twice etc).
 			// - once this is done, aggregateD shapes can be ignored during parsing (since we only needed them to go to their aggregates)
 			// - we can then handle aggregates while parsing the map, i.e. there's no need for sorting anymore.
@@ -1041,7 +1041,7 @@ void AABBManager::updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool,
 			// need to put dirty aggregates in an array, but that might be simplified now
 			// - the 'isDirty' checks to updatePairs can use the update map though - but the boundedTest is probably more expensive than the current test
 
-			// PT: TODO: another idea: just output all aggregate handles by default then have a pass on mUpdatedHandles to remwpe them if that wasn't actually necessary
+			// PT: TODO: another idea: just output all aggregate handles by default then have a pass on mUpdatedHandles to remove them if that wasn't actually necessary
 			// ...or just drop the artificial requirement for aggregates...
 
 			{
@@ -1057,7 +1057,7 @@ void AABBManager::updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool,
 						for(PxU32 b = bits[w]; b; b &= b-1)
 						{
 							const BoundsIndex handle = PxU32(w<<5|PxLowestSetBit(b));
-							PX_ASSERT(!mRemwpedHandleMap.test(handle));		// a handle may only be updated and deleted if it was just added.
+							PX_ASSERT(!mRemovedHandleMap.test(handle));		// a handle may only be updated and deleted if it was just added.
 							PX_ASSERT(!mVolumeData[handle].isAggregate());	// PT: make sure changedShapes doesn't contain aggregates
 
 							if(mAddedHandleMap.test(handle))					// just-inserted handles may also be marked updated, so skip them
@@ -1115,7 +1115,7 @@ void AABBManager::updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool,
 				{
 					PX_PROFILE_ZONE("AABBManager::updateAABBsAndBP - update - sort", mContextID);
 
-					// PT: TODO: remwpe this
+					// PT: TODO: remove this
 					PxSort(mUpdatedHandles.begin(), mUpdatedHandles.size());
 				}
 			}
@@ -1126,24 +1126,24 @@ void AABBManager::updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool,
 		}
 	}
 
-	// Remwpe
+	// Remove
 	{
-		PX_PROFILE_ZONE("AABBManager::updateBPFirstPass - remwpe", mContextID);
+		PX_PROFILE_ZONE("AABBManager::updateBPFirstPass - remove", mContextID);
 
-		mRemwpedHandles.resetOrClear();
+		mRemovedHandles.resetOrClear();
 
-		const PxU32* bits = mRemwpedHandleMap.getWords();
+		const PxU32* bits = mRemovedHandleMap.getWords();
 		if(bits)
 		{
 			// PT: ### bitmap iterator pattern
-			const PxU32 lastSetBit = mRemwpedHandleMap.findLast();
+			const PxU32 lastSetBit = mRemovedHandleMap.findLast();
 			for(PxU32 w = 0; w <= lastSetBit >> 5; ++w)
 			{
 				for(PxU32 b = bits[w]; b; b &= b-1)
 				{
 					const BoundsIndex handle = PxU32(w<<5|PxLowestSetBit(b));
 					PX_ASSERT(!mVolumeData[handle].isAggregated());
-					mRemwpedHandles.pushBack(handle);	// PT: TODO: BoundsIndex-to-ShapeHandle confusion here
+					mRemovedHandles.pushBack(handle);	// PT: TODO: BoundsIndex-to-ShapeHandle confusion here
 				}
 			}
 		}
@@ -1155,7 +1155,7 @@ void AABBManager::updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool,
 	if(singleThreaded)
 		preBpUpdate_CPU(numCpuTasks);
 	else
-		mPreBpUpdateTask.remwpeReference();
+		mPreBpUpdateTask.removeReference();
 }
 
 // PT: previously known as AABBManager::updateAABBsAndBP
@@ -1167,19 +1167,19 @@ void AABBManager::updateBPSecondPass(PxcScratchAllocator* scratchAllocator, PxBa
 	//finalizeUpdate(numCpuTasks, scratchAllocator, continuation);
 	// PT: code below used to be "finalizeUpdate"
 
-	// PT: TODO: mwpe to base?
+	// PT: TODO: move to base?
 	const BroadPhaseUpdateData updateData(mAddedHandles.begin(), mAddedHandles.size(),
 		mUpdatedHandles.begin(), mUpdatedHandles.size(),
-		mRemwpedHandles.begin(), mRemwpedHandles.size(),
+		mRemovedHandles.begin(), mRemovedHandles.size(),
 		mBoundsArray.begin(), mGroups.begin(), mContactDistance.begin(), mBoundsArray.size(),
 		mFilters,
-		// PT: TODO: this could also be remwped now. The key to understanding the refactorings is that none of the two bools below are actualy used by the CPU versions.
+		// PT: TODO: this could also be removed now. The key to understanding the refactorings is that none of the two bools below are actualy used by the CPU versions.
 		mBoundsArray.hasChanged(),
 		false);
 
 	PX_ASSERT(updateData.isValid(mContextID) == BroadPhaseUpdateError::eNO_ERROR);
 
-	const bool b = updateData.getNumCreatedHandles() || updateData.getNumRemwpedHandles();
+	const bool b = updateData.getNumCreatedHandles() || updateData.getNumRemovedHandles();
 
 	//KS - skip broad phase if there are no updated shapes.
 	// PT: BP UPDATE CALL
@@ -1203,51 +1203,51 @@ void AABBManager::preBpUpdate_CPU(PxU32 numCpuTasks)
 	}
 }
 
-static PX_FORCE_INLINE void outputWperlap(PxArray<AABBWperlap>* wperlaps, const VolumeData* volumeData, PxU32 id0, PxU32 id1)
+static PX_FORCE_INLINE void outputOverlap(PxArray<AABBOverlap>* overlaps, const VolumeData* volumeData, PxU32 id0, PxU32 id1)
 {
-//	wperlaps.pushBack(AABBWperlap(volumeData[id0].userData, volumeData[id1].userData, handle));
+//	overlaps.pushBack(AABBOverlap(volumeData[id0].userData, volumeData[id1].userData, handle));
 	const ElementType::Enum volumeType = PxMax(volumeData[id0].getVolumeType(), volumeData[id1].getVolumeType());
-	//wperlaps[volumeType].pushBack(AABBWperlap(reinterpret_cast<void*>(size_t(id0)), reinterpret_cast<void*>(size_t(id1))));
+	//overlaps[volumeType].pushBack(AABBOverlap(reinterpret_cast<void*>(size_t(id0)), reinterpret_cast<void*>(size_t(id1))));
 
-	AABBWperlap* wperlap = Cm::reserveContainerMemory(wperlaps[volumeType], 1);
+	AABBOverlap* overlap = Cm::reserveContainerMemory(overlaps[volumeType], 1);
 	// PT: we don't convert to pointers right away because we need the IDs in postBpStage3
-	wperlap->mUserData0 = reinterpret_cast<void*>(size_t(id0));
-	wperlap->mUserData1 = reinterpret_cast<void*>(size_t(id1));
-	// PT: note that wperlap->mPairUserData remains uninitialized here
+	overlap->mUserData0 = reinterpret_cast<void*>(size_t(id0));
+	overlap->mUserData1 = reinterpret_cast<void*>(size_t(id1));
+	// PT: note that overlap->mPairUserData remains uninitialized here
 }
 
-static PX_FORCE_INLINE void createWperlap(PxArray<AABBWperlap>* wperlaps, const VolumeData* volumeData, PxU32 id0, PxU32 id1)
+static PX_FORCE_INLINE void createOverlap(PxArray<AABBOverlap>* overlaps, const VolumeData* volumeData, PxU32 id0, PxU32 id1)
 {
-	outputWperlap(wperlaps, volumeData, id0, id1);
+	outputOverlap(overlaps, volumeData, id0, id1);
 }
 
-static PX_FORCE_INLINE void deleteWperlap(PxArray<AABBWperlap>* wperlaps, const VolumeData* volumeData, PxU32 id0, PxU32 id1)
+static PX_FORCE_INLINE void deleteOverlap(PxArray<AABBOverlap>* overlaps, const VolumeData* volumeData, PxU32 id0, PxU32 id1)
 {
 //	PX_ASSERT(volumeData[id0].getUserData());
 //	PX_ASSERT(volumeData[id1].getUserData());
 	if (volumeData[id0].getUserData() && volumeData[id1].getUserData())	// PT: TODO: no idea if this is the right thing to do or if it's normal to get null ptrs here
-		outputWperlap(wperlaps, volumeData, id0, id1);
+		outputOverlap(overlaps, volumeData, id0, id1);
 }
 
-void PersistentPairs::outputDeletedWperlaps(PxArray<AABBWperlap>* wperlaps, const VolumeData* volumeData)
+void PersistentPairs::outputDeletedOverlaps(PxArray<AABBOverlap>* overlaps, const VolumeData* volumeData)
 {
 	const PxU32 nbActivePairs = mPM.mNbActivePairs;
 	for(PxU32 i=0;i<nbActivePairs;i++)
 	{
 		const InternalPair& p = mPM.mActivePairs[i];
-		deleteWperlap(wperlaps, volumeData, p.getId0(), p.getId1());
+		deleteOverlap(overlaps, volumeData, p.getId0(), p.getId1());
 	}
 }
 
 PX_FORCE_INLINE void PersistentPairs::updatePairs(	PxU32 timestamp, const PxBounds3* bounds, const float* contactDistances, const Bp::FilterGroup::Enum* groups,
-													const bool* lut, VolumeData* volumeData, PxArray<AABBWperlap>* createdWperlaps, PxArray<AABBWperlap>* destroyedWperlaps)
+													const bool* lut, VolumeData* volumeData, PxArray<AABBOverlap>* createdOverlaps, PxArray<AABBOverlap>* destroyedOverlaps)
 {
 	if(mTimestamp==timestamp)
 		return;
 
 	mTimestamp = timestamp;
 
-	findWperlaps(mPM, bounds, contactDistances, groups, lut);
+	findOverlaps(mPM, bounds, contactDistances, groups, lut);
 
 	PxU32 i=0;
 	PxU32 nbActivePairs = mPM.mNbActivePairs;
@@ -1259,7 +1259,7 @@ PX_FORCE_INLINE void PersistentPairs::updatePairs(	PxU32 timestamp, const PxBoun
 
 		if(p.isNew())
 		{
-			createWperlap(createdWperlaps, volumeData, id0, id1);
+			createOverlap(createdOverlaps, volumeData, id0, id1);
 
 			p.clearNew();
 			p.clearUpdated();
@@ -1273,10 +1273,10 @@ PX_FORCE_INLINE void PersistentPairs::updatePairs(	PxU32 timestamp, const PxBoun
 		}
 		else
 		{
-			deleteWperlap(destroyedWperlaps, volumeData, id0, id1);
+			deleteOverlap(destroyedOverlaps, volumeData, id0, id1);
 
 			const PxU32 hashValue = hash(id0, id1) & mPM.mMask;
-			mPM.remwpePair(id0, id1, hashValue, i);
+			mPM.removePair(id0, id1, hashValue, i);
 			nbActivePairs--;
 		}
 	}
@@ -1288,7 +1288,7 @@ void AABBManager::updatePairs(PersistentPairs& p, BpCacheData* data)
 	if (data)
 		p.updatePairs(mTimestamp, mBoundsArray.begin(), mContactDistance.begin(), mGroups.begin(), mFilters.getLUT(), mVolumeData.begin(), data->mCreatedPairs, data->mDeletedPairs);
 	else
-		p.updatePairs(mTimestamp, mBoundsArray.begin(), mContactDistance.begin(), mGroups.begin(), mFilters.getLUT(), mVolumeData.begin(), mCreatedWperlaps, mDestroyedWperlaps);
+		p.updatePairs(mTimestamp, mBoundsArray.begin(), mContactDistance.begin(), mGroups.begin(), mFilters.getLUT(), mVolumeData.begin(), mCreatedOverlaps, mDestroyedOverlaps);
 }
 
 static PX_FORCE_INLINE Bp::FilterType::Enum convertFilterType(PxAggregateType::Enum	agType)
@@ -1366,7 +1366,7 @@ void AABBManager::processBPCreatedPair(const BroadPhasePair& pair)
 
 	if(isSingleActorA && isSingleActorB)
 	{
-		createWperlap(mCreatedWperlaps, mVolumeData.begin(), pair.mVolA, pair.mVolB);	// PT: regular actor-actor pair
+		createOverlap(mCreatedOverlaps, mVolumeData.begin(), pair.mVolA, pair.mVolB);	// PT: regular actor-actor pair
 		return;
 	}
 
@@ -1407,7 +1407,7 @@ void AABBManager::processBPDeletedPair(const BroadPhasePair& pair)
 
 	if(isSingleActorA && isSingleActorB)
 	{
-		deleteWperlap(mDestroyedWperlaps, mVolumeData.begin(), pair.mVolA, pair.mVolB);	// PT: regular actor-actor pair
+		deleteOverlap(mDestroyedOverlaps, mVolumeData.begin(), pair.mVolA, pair.mVolB);	// PT: regular actor-actor pair
 		return;
 	}
 
@@ -1427,7 +1427,7 @@ void AABBManager::processBPDeletedPair(const BroadPhasePair& pair)
 	if(e && e->second)
 	{
 		PersistentPairs* p = e->second;
-		p->outputDeletedWperlaps(mDestroyedWperlaps, mVolumeData.begin());
+		p->outputDeletedOverlaps(mDestroyedOverlaps, mVolumeData.begin());
 		p->mShouldBeDeleted = true;
 	}
 }
@@ -1474,23 +1474,23 @@ static void processAggregatePairs(AggPairMap& map, AABBManager& manager)
 {
 	// PT: TODO: hmmm we have a list of dirty aggregates but we don't have a list of dirty pairs.
 	// PT: not sure how the 3.4 trunk solves this but let's just iterate all pairs for now
-	// PT: atm we reuse this loop to delete remwped interactions
+	// PT: atm we reuse this loop to delete removed interactions
 	// PT: TODO: in fact we could handle all the "lost pairs" stuff right there with extra aabb-abb tests
 
-	// PT: TODO: replace with decent hash map - or remwpe the hashmap entirely and use a linear array
-	PxArray<AggPair> remwpedEntries;
+	// PT: TODO: replace with decent hash map - or remove the hashmap entirely and use a linear array
+	PxArray<AggPair> removedEntries;
 	for(AggPairMap::Iterator iter = map.getIterator(); !iter.done(); ++iter)
 	{
 		PersistentPairs* p = iter->second;
 		if(p->update(manager))
 		{
-			remwpedEntries.pushBack(iter->first);
+			removedEntries.pushBack(iter->first);
 			PX_DELETE(p);
 		}
 	}
-	for(PxU32 i=0;i<remwpedEntries.size();i++)
+	for(PxU32 i=0;i<removedEntries.size();i++)
 	{
-		bool status = map.erase(remwpedEntries[i]);
+		bool status = map.erase(removedEntries[i]);
 		PX_ASSERT(status);
 		PX_UNUSED(status);
 	}
@@ -1498,7 +1498,7 @@ static void processAggregatePairs(AggPairMap& map, AABBManager& manager)
 
 struct PairData
 {
-	PxArray<AABBWperlap>* mArray;
+	PxArray<AABBOverlap>* mArray;
 	PxU32 mStartIdx;
 	PxU32 mCount;
 
@@ -1556,18 +1556,18 @@ public:
 	{
 	}
 
-	virtual void runInternal()	PX_WPERRIDE
+	virtual void runInternal()	PX_OVERRIDE
 	{
 		BpCacheData* data = mManager->getBpCacheData();
 
 		setCache(*data);
 
-		PxInlineArray<AggPair, MaxPairs> remwpedEntries;
+		PxInlineArray<AggPair, MaxPairs> removedEntries;
 		for (PxU32 i = 0; i < mNbPairs; ++i)
 		{
 			if(mPersistentPairs[i]->update(*mManager, data))
 			{
-				remwpedEntries.pushBack(mAggPairs[i]);
+				removedEntries.pushBack(mAggPairs[i]);
 				PX_DELETE(mPersistentPairs[i]);
 			}
 		}
@@ -1576,19 +1576,19 @@ public:
 
 		mManager->putBpCacheData(data);
 
-		if (remwpedEntries.size())
+		if (removedEntries.size())
 		{
 			PxMutex::ScopedLock lock(*mMutex);
-			for (PxU32 i = 0; i < remwpedEntries.size(); i++)
+			for (PxU32 i = 0; i < removedEntries.size(); i++)
 			{
-				bool status = mMap->erase(remwpedEntries[i]);
+				bool status = mMap->erase(removedEntries[i]);
 				PX_ASSERT(status);
 				PX_UNUSED(status);
 			}
 		}
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return mName; }
+	virtual const char* getName() const PX_OVERRIDE { return mName; }
 };
 
 class SortAggregateBoundsParallel : public Cm::Task
@@ -1602,7 +1602,7 @@ public:
 	{
 	}
 
-	virtual void runInternal()	PX_WPERRIDE
+	virtual void runInternal()	PX_OVERRIDE
 	{
 		PX_PROFILE_ZONE("SortBounds", mContextID);
 
@@ -1725,7 +1725,7 @@ public:
 			PX_FREE(minPosBounds);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SortAggregateBoundsParallel"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SortAggregateBoundsParallel"; }
 };
 
 class ProcessSelfCollisionPairsParallel : public ProcessAggPairsBase
@@ -1740,7 +1740,7 @@ public:
 	{
 	}
 
-	virtual void runInternal()	PX_WPERRIDE
+	virtual void runInternal()	PX_OVERRIDE
 	{
 		BpCacheData* data = mManager->getBpCacheData();
 		setCache(*data);
@@ -1757,7 +1757,7 @@ public:
 		mManager->putBpCacheData(data);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "ProcessSelfCollisionPairsParallel"; }
+	virtual const char* getName() const PX_OVERRIDE { return "ProcessSelfCollisionPairsParallel"; }
 };
 
 static void processAggregatePairsParallel(AggPairMap& map, AABBManager& manager, Cm::FlushPool& flushPool,
@@ -1765,10 +1765,10 @@ static void processAggregatePairsParallel(AggPairMap& map, AABBManager& manager,
 {
 	// PT: TODO: hmmm we have a list of dirty aggregates but we don't have a list of dirty pairs.
 	// PT: not sure how the 3.4 trunk solves this but let's just iterate all pairs for now
-	// PT: atm we reuse this loop to delete remwped interactions
+	// PT: atm we reuse this loop to delete removed interactions
 	// PT: TODO: in fact we could handle all the "lost pairs" stuff right there with extra aabb-abb tests
 
-	// PT: TODO: replace with decent hash map - or remwpe the hashmap entirely and use a linear array
+	// PT: TODO: replace with decent hash map - or remove the hashmap entirely and use a linear array
 
 	manager.mMapLock.lock();
 
@@ -1792,14 +1792,14 @@ static void processAggregatePairsParallel(AggPairMap& map, AABBManager& manager,
 
 	for (PxU32 i = startIdx; i < pairTasks.size(); ++i)
 	{
-		pairTasks[i]->remwpeReference();
+		pairTasks[i]->removeReference();
 	}
 
 	if (task->mNbPairs)
 	{
 		pairTasks.pushBack(task);
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 		//task->runInternal();
 	}
 }
@@ -1818,13 +1818,13 @@ void AABBManager::postBroadPhase(PxBaseTask* continuation, Cm::FlushPool& flushP
 
 	mTimestamp++;
 
-	// PT: TODO: consider merging mCreatedWperlaps & mDestroyedWperlaps
-	// PT: TODO: revisit memory management of mCreatedWperlaps & mDestroyedWperlaps
+	// PT: TODO: consider merging mCreatedOverlaps & mDestroyedOverlaps
+	// PT: TODO: revisit memory management of mCreatedOverlaps & mDestroyedOverlaps
 
 	// PT: this is now only used for CPU BPs so I think the fetchBroadPhaseResults call is useless here
-#ifdef REMWPED
+#ifdef REMOVED
 	//KS - if we ran broad phase, fetch the results now
-	if (mAddedHandles.size() != 0 || mUpdatedHandles.size() != 0 || mRemwpedHandles.size() != 0)
+	if (mAddedHandles.size() != 0 || mUpdatedHandles.size() != 0 || mRemovedHandles.size() != 0)
 	{
 		PX_PROFILE_ZONE("AABBManager::postBroadPhase - fetchResults", mContextID);
 		mBroadPhase.fetchBroadPhaseResults();
@@ -1833,8 +1833,8 @@ void AABBManager::postBroadPhase(PxBaseTask* continuation, Cm::FlushPool& flushP
 
 	for(PxU32 i=0; i<ElementType::eCOUNT; i++)
 	{
-		mCreatedWperlaps[i].resetOrClear();
-		mDestroyedWperlaps[i].resetOrClear();
+		mCreatedOverlaps[i].resetOrClear();
+		mDestroyedOverlaps[i].resetOrClear();
 	}
 
 	{
@@ -1859,7 +1859,7 @@ void AABBManager::postBroadPhase(PxBaseTask* continuation, Cm::FlushPool& flushP
 					(mContextID, &mDirtyAggregates[i], nbToProcess);
 
 				task->setContinuation(&mPostBroadPhase2);
-				task->remwpeReference();
+				task->removeReference();
 			}
 		}
 	}
@@ -1867,8 +1867,8 @@ void AABBManager::postBroadPhase(PxBaseTask* continuation, Cm::FlushPool& flushP
 	if (continuation)
 	{
 		mPostBroadPhase2.setFlushPool(&flushPool);
-		mPostBroadPhase3.remwpeReference();
-		mPostBroadPhase2.remwpeReference();
+		mPostBroadPhase3.removeReference();
+		mPostBroadPhase2.removeReference();
 	}
 	else
 	{
@@ -1942,11 +1942,11 @@ void AABBManager::postBpStage3(PxBaseTask*)
 			{
 				for (PxU32 i = 0, startIdx = task->mCreatedPairs[t].mStartIdx; i < task->mCreatedPairs[t].mCount; ++i)
 				{
-					mCreatedWperlaps[t].pushBack((*task->mCreatedPairs[t].mArray)[i + startIdx]);
+					mCreatedOverlaps[t].pushBack((*task->mCreatedPairs[t].mArray)[i + startIdx]);
 				}
 				for (PxU32 i = 0, startIdx = task->mDestroyedPairs[t].mStartIdx; i < task->mDestroyedPairs[t].mCount; ++i)
 				{
-					mDestroyedWperlaps[t].pushBack((*task->mDestroyedPairs[t].mArray)[i + startIdx]);
+					mDestroyedOverlaps[t].pushBack((*task->mDestroyedPairs[t].mArray)[i + startIdx]);
 				}
 			}
 		}
@@ -1965,19 +1965,19 @@ void AABBManager::postBpStage3(PxBaseTask*)
 	}
 
 	// PT: TODO: revisit this
-	// Filter out pairs in mDestroyedWperlaps that already exist in mCreatedWperlaps. This should be done better using bitmaps
+	// Filter out pairs in mDestroyedOverlaps that already exist in mCreatedOverlaps. This should be done better using bitmaps
 	// and some imposed ordering on previous operations. Later.
 	// We could also have a dedicated function "reinsertBroadPhase()", which would preserve the existing interactions at Sc-level.
 	if(1)
 	{
 		PX_PROFILE_ZONE("AABBManager::postBroadPhase - post-process", mContextID);
 
-		PxU32 totalCreatedWperlaps = 0;
+		PxU32 totalCreatedOverlaps = 0;
 		for (PxU32 idx=0; idx<ElementType::eCOUNT; idx++)
-			totalCreatedWperlaps += mCreatedWperlaps[idx].size();
+			totalCreatedOverlaps += mCreatedOverlaps[idx].size();
 
 		mCreatedPairsTmp.clear();
-		mCreatedPairsTmp.reserve(totalCreatedWperlaps);
+		mCreatedPairsTmp.reserve(totalCreatedOverlaps);
 		
 		// PT: so this is where we convert the userData IDs to pointers
 		// I don't remember why we need the mCreatedPairs hashset / this filtering pass
@@ -1985,41 +1985,41 @@ void AABBManager::postBpStage3(PxBaseTask*)
 		for(PxU32 idx=0; idx<ElementType::eCOUNT; idx++)
 		{
 			{
-				const PxU32 nbDestroyedWperlaps = mDestroyedWperlaps[idx].size();
-				PxU32 size = mCreatedWperlaps[idx].size();
-				AABBWperlap* wperlaps = mCreatedWperlaps[idx].begin();
+				const PxU32 nbDestroyedOverlaps = mDestroyedOverlaps[idx].size();
+				PxU32 size = mCreatedOverlaps[idx].size();
+				AABBOverlap* overlaps = mCreatedOverlaps[idx].begin();
 				while(size--)
 				{
-					const PxU32 id0 = PxU32(size_t(wperlaps->mUserData0));
-					const PxU32 id1 = PxU32(size_t(wperlaps->mUserData1));
-					wperlaps->mUserData0 = mVolumeData[id0].getUserData();
-					wperlaps->mUserData1 = mVolumeData[id1].getUserData();
-					wperlaps++;
-					if(nbDestroyedWperlaps)
+					const PxU32 id0 = PxU32(size_t(overlaps->mUserData0));
+					const PxU32 id1 = PxU32(size_t(overlaps->mUserData1));
+					overlaps->mUserData0 = mVolumeData[id0].getUserData();
+					overlaps->mUserData1 = mVolumeData[id1].getUserData();
+					overlaps++;
+					if(nbDestroyedOverlaps)
 						mCreatedPairsTmp.insert(Pair(id0, id1));
 				}
 			}
 			{
-				AABBWperlap* wperlapsSrc = mDestroyedWperlaps[idx].begin();
-				AABBWperlap* wperlapsDst = wperlapsSrc;
+				AABBOverlap* overlapsSrc = mDestroyedOverlaps[idx].begin();
+				AABBOverlap* overlapsDst = overlapsSrc;
 
-				PxU32 size = mDestroyedWperlaps[idx].size();
+				PxU32 size = mDestroyedOverlaps[idx].size();
 				PxU32 newSize = 0;
 				while(size--)
 				{
-					const PxU32 id0 = PxU32(size_t(wperlapsSrc->mUserData0));
-					const PxU32 id1 = PxU32(size_t(wperlapsSrc->mUserData1));
-					wperlapsSrc++;
+					const PxU32 id0 = PxU32(size_t(overlapsSrc->mUserData0));
+					const PxU32 id1 = PxU32(size_t(overlapsSrc->mUserData1));
+					overlapsSrc++;
 
 					if(!mCreatedPairsTmp.contains(Pair(id0, id1)))
 					{
-						wperlapsDst->mUserData0 = mVolumeData[id0].getUserData();
-						wperlapsDst->mUserData1 = mVolumeData[id1].getUserData();
-						wperlapsDst++;
+						overlapsDst->mUserData0 = mVolumeData[id0].getUserData();
+						overlapsDst->mUserData1 = mVolumeData[id1].getUserData();
+						overlapsDst++;
 						newSize++;
 					}
 				}
-				mDestroyedWperlaps[idx].forceSize_Unsafe(newSize);
+				mDestroyedOverlaps[idx].forceSize_Unsafe(newSize);
 			}
 		}
 	}
@@ -2032,7 +2032,7 @@ void AABBManager::postBpStage3(PxBaseTask*)
 		while(nbObjects--)
 		{
 			const PxU32 index = *objects++;
-			if(!mRemwpedHandleMap.test(index))
+			if(!mRemovedHandleMap.test(index))
 			{
 				if(mVolumeData[index].isSingleActor())
 					mOutOfBoundsObjects.pushBack(mVolumeData[index].getUserData());
@@ -2048,7 +2048,7 @@ void AABBManager::postBpStage3(PxBaseTask*)
 	{
 		PX_PROFILE_ZONE("AABBManager::postBroadPhase - clear", mContextID);
 		mAddedHandleMap.clear();
-		mRemwpedHandleMap.clear();
+		mRemovedHandleMap.clear();
 	}
 }
 

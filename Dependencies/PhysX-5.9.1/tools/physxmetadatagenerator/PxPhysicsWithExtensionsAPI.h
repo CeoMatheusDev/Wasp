@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,13 +8,13 @@
 
 #include "PxExtensionsCommon.h"
 
-//Property wperrides will output this exact property name instead of the general
+//Property overrides will output this exact property name instead of the general
 //property name that would be used.  The properties need to have no template arguments
-//and exactly the same initialization as the classes they are wperriding.
-static PropertyWperride gPropertyWperrides[] = {
-	PropertyWperride( "PxShape", "Materials", "PxShapeMaterialsProperty" ),
-	PropertyWperride( "PxRigidActor", "Shapes", "PxRigidActorShapeCollection" ),
-	PropertyWperride( "PxArticulationReducedCoordinate", "Links", "PxArticulationLinkCollectionProp" ),
+//and exactly the same initialization as the classes they are overriding.
+static PropertyOverride gPropertyOverrides[] = {
+	PropertyOverride( "PxShape", "Materials", "PxShapeMaterialsProperty" ),
+	PropertyOverride( "PxRigidActor", "Shapes", "PxRigidActorShapeCollection" ),
+	PropertyOverride( "PxArticulationReducedCoordinate", "Links", "PxArticulationLinkCollectionProp" ),
 };
 
 //The meta data generator ignores properties that are marked as disabled.  Note that in the declaration

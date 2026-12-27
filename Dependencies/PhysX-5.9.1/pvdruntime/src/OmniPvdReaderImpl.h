@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,42 +15,42 @@ public:
 	OmniPvdReaderImpl();
 	~OmniPvdReaderImpl();
 
-	void OMNI_PVD_CALL setLogFunction(OmniPvdLogFunction logFunction) wperride;
-	void OMNI_PVD_CALL setReadStream(OmniPvdReadStream& stream) wperride;
-	bool OMNI_PVD_CALL startReading(OmniPvdVersionType& majorVersion, OmniPvdVersionType& minorVersion, OmniPvdVersionType& patch) wperride;
-	OmniPvdCommand::Enum OMNI_PVD_CALL getNextCommand() wperride;
+	void OMNI_PVD_CALL setLogFunction(OmniPvdLogFunction logFunction) override;
+	void OMNI_PVD_CALL setReadStream(OmniPvdReadStream& stream) override;
+	bool OMNI_PVD_CALL startReading(OmniPvdVersionType& majorVersion, OmniPvdVersionType& minorVersion, OmniPvdVersionType& patch) override;
+	OmniPvdCommand::Enum OMNI_PVD_CALL getNextCommand() override;
 
-	OmniPvdVersionType OMNI_PVD_CALL getMajorVersion() wperride;
-	OmniPvdVersionType OMNI_PVD_CALL getMinorVersion() wperride;
-	OmniPvdVersionType OMNI_PVD_CALL getPatch() wperride;
+	OmniPvdVersionType OMNI_PVD_CALL getMajorVersion() override;
+	OmniPvdVersionType OMNI_PVD_CALL getMinorVersion() override;
+	OmniPvdVersionType OMNI_PVD_CALL getPatch() override;
 
-	OmniPvdContextHandle OMNI_PVD_CALL getContextHandle() wperride;
-	OmniPvdObjectHandle OMNI_PVD_CALL getObjectHandle() wperride;
+	OmniPvdContextHandle OMNI_PVD_CALL getContextHandle() override;
+	OmniPvdObjectHandle OMNI_PVD_CALL getObjectHandle() override;
 
-	OmniPvdClassHandle OMNI_PVD_CALL getClassHandle() wperride;
-	OmniPvdClassHandle OMNI_PVD_CALL getBaseClassHandle() wperride;
-	OmniPvdAttributeHandle OMNI_PVD_CALL getAttributeHandle() wperride;
+	OmniPvdClassHandle OMNI_PVD_CALL getClassHandle() override;
+	OmniPvdClassHandle OMNI_PVD_CALL getBaseClassHandle() override;
+	OmniPvdAttributeHandle OMNI_PVD_CALL getAttributeHandle() override;
 
-	const char* OMNI_PVD_CALL getClassName() wperride;
-	const char* OMNI_PVD_CALL getAttributeName() wperride;
-	const char* OMNI_PVD_CALL getObjectName() wperride;
+	const char* OMNI_PVD_CALL getClassName() override;
+	const char* OMNI_PVD_CALL getAttributeName() override;
+	const char* OMNI_PVD_CALL getObjectName() override;
 
-	const uint8_t* OMNI_PVD_CALL getAttributeDataPointer() wperride;
-	OmniPvdDataType::Enum OMNI_PVD_CALL getAttributeDataType() wperride;
-	uint32_t OMNI_PVD_CALL getAttributeDataLength() wperride;
-	uint32_t OMNI_PVD_CALL getAttributeNumberElements() wperride;
-	OmniPvdClassHandle OMNI_PVD_CALL getAttributeClassHandle() wperride;
+	const uint8_t* OMNI_PVD_CALL getAttributeDataPointer() override;
+	OmniPvdDataType::Enum OMNI_PVD_CALL getAttributeDataType() override;
+	uint32_t OMNI_PVD_CALL getAttributeDataLength() override;
+	uint32_t OMNI_PVD_CALL getAttributeNumberElements() override;
+	OmniPvdClassHandle OMNI_PVD_CALL getAttributeClassHandle() override;
 	
 	uint8_t OMNI_PVD_CALL getAttributeNumberHandles();
 	OmniPvdAttributeHandle* OMNI_PVD_CALL getAttributeHandles();
 
-	uint64_t OMNI_PVD_CALL getFrameTimeStart() wperride;
-	uint64_t OMNI_PVD_CALL getFrameTimeStop() wperride;
+	uint64_t OMNI_PVD_CALL getFrameTimeStart() override;
+	uint64_t OMNI_PVD_CALL getFrameTimeStop() override;
 
-	bool OMNI_PVD_CALL getMessageData(const char*& message, const char*& file, uint32_t& line, uint32_t& type, OmniPvdClassHandle& handle) wperride;
+	bool OMNI_PVD_CALL getMessageData(const char*& message, const char*& file, uint32_t& line, uint32_t& type, OmniPvdClassHandle& handle) override;
 
-	OmniPvdClassHandle OMNI_PVD_CALL getEnumClassHandle() wperride;
-	uint32_t OMNI_PVD_CALL getEnumValue() wperride;
+	OmniPvdClassHandle OMNI_PVD_CALL getEnumClassHandle() override;
+	uint32_t OMNI_PVD_CALL getEnumValue() override;
 
 	// Internal helper
 	void readLongDataFromStream(uint32_t streamByteLen);

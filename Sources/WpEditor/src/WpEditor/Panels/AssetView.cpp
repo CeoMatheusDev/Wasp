@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -126,7 +126,7 @@ void WpEditor::Panels::AssetView::SetTexture(WpRendering::Resources::Texture& p_
 	m_textureMaterial.SetProperty("u_DiffuseMap", &p_texture);
 	m_materialRenderer->FillWithMaterial(m_textureMaterial);
 
-	m_cameraController.MwpeToTarget(*m_assetActor);
+	m_cameraController.MoveToTarget(*m_assetActor);
 }
 
 void WpEditor::Panels::AssetView::SetModel(WpRendering::Resources::Model& p_model)
@@ -137,7 +137,7 @@ void WpEditor::Panels::AssetView::SetModel(WpRendering::Resources::Model& p_mode
 	m_modelRenderer->SetModel(&p_model);
 	m_materialRenderer->FillWithEmbeddedMaterials(true, &m_defaultMaterial);
 
-	m_cameraController.MwpeToTarget(*m_assetActor);
+	m_cameraController.MoveToTarget(*m_assetActor);
 }
 
 void WpEditor::Panels::AssetView::SetMaterial(WpCore::Resources::Material& p_material)
@@ -148,7 +148,7 @@ void WpEditor::Panels::AssetView::SetMaterial(WpCore::Resources::Material& p_mat
 	m_modelRenderer->SetModel(EDITOR_CONTEXT(editorResources)->GetModel("Sphere"));
 	m_materialRenderer->FillWithMaterial(p_material);
 
-	m_cameraController.MwpeToTarget(*m_assetActor);
+	m_cameraController.MoveToTarget(*m_assetActor);
 }
 
 const WpEditor::Panels::AssetView::ViewableResource& WpEditor::Panels::AssetView::GetResource() const

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -122,7 +122,7 @@ namespace Ext
 
 #if PX_SUPPORT_PVD
 		// PxConstraintConnector
-		virtual bool updatePvdProperties(physx::pvdsdk::PvdDataStream& pvdConnection, const PxConstraint* c, PxPvdUpdateType::Enum updateType) const	PX_WPERRIDE
+		virtual bool updatePvdProperties(physx::pvdsdk::PvdDataStream& pvdConnection, const PxConstraint* c, PxPvdUpdateType::Enum updateType) const	PX_OVERRIDE
 		{
 			if(updateType == PxPvdUpdateType::UPDATE_SIM_PROPERTIES)
 			{
@@ -147,19 +147,19 @@ namespace Ext
 			return false;
 		}
 #else
-		virtual bool updatePvdProperties(physx::pvdsdk::PvdDataStream&, const PxConstraint*, PxPvdUpdateType::Enum) const	PX_WPERRIDE
+		virtual bool updatePvdProperties(physx::pvdsdk::PvdDataStream&, const PxConstraint*, PxPvdUpdateType::Enum) const	PX_OVERRIDE
 		{
 			return false;
 		}
 #endif
 
 		// PxConstraintConnector
-		virtual void updateOmniPvdProperties() const PX_WPERRIDE
+		virtual void updateOmniPvdProperties() const PX_OVERRIDE
 		{
 		}
 
 		// PxJoint
-		virtual void setActors(PxRigidActor* actor0, PxRigidActor* actor1)	PX_WPERRIDE
+		virtual void setActors(PxRigidActor* actor0, PxRigidActor* actor1)	PX_OVERRIDE
 		{
 			//TODO SDK-DEV
 			//You can get the debugger stream from the NpScene
@@ -195,7 +195,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	void getActors(PxRigidActor*& actor0, PxRigidActor*& actor1)	const	PX_WPERRIDE
+		virtual	void getActors(PxRigidActor*& actor0, PxRigidActor*& actor1)	const	PX_OVERRIDE
 		{
 			if(mPxConstraint)
 				mPxConstraint->getActors(actor0,actor1);
@@ -210,7 +210,7 @@ namespace Ext
 		// pose relative to the body
 
 		// PxJoint
-		virtual void setLocalPose(PxJointActorIndex::Enum actor, const PxTransform& pose)	PX_WPERRIDE
+		virtual void setLocalPose(PxJointActorIndex::Enum actor, const PxTransform& pose)	PX_OVERRIDE
 		{
 			PX_CHECK_AND_RETURN(pose.isSane(), "PxJoint::setLocalPose: transform is invalid");
 			const PxTransform p = pose.getNormalized();
@@ -225,7 +225,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxTransform	getLocalPose(PxJointActorIndex::Enum actor) const	PX_WPERRIDE
+		virtual	PxTransform	getLocalPose(PxJointActorIndex::Enum actor) const	PX_OVERRIDE
 		{
 			return mLocalPose[actor];
 		}
@@ -250,7 +250,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxTransform	getRelativeTransform()	const	PX_WPERRIDE
+		virtual	PxTransform	getRelativeTransform()	const	PX_OVERRIDE
 		{
 			PxRigidActor* actor0, * actor1;
 			mPxConstraint->getActors(actor0, actor1);
@@ -260,7 +260,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxVec3	getRelativeLinearVelocity()	const	PX_WPERRIDE
+		virtual	PxVec3	getRelativeLinearVelocity()	const	PX_OVERRIDE
 		{
 			PxRigidActor* actor0, * actor1;
 			PxVec3 l0, a0, l1, a1;
@@ -293,7 +293,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxVec3	getRelativeAngularVelocity()	const	PX_WPERRIDE
+		virtual	PxVec3	getRelativeAngularVelocity()	const	PX_OVERRIDE
 		{
 			PxRigidActor* actor0, * actor1;
 			PxVec3 l0, a0, l1, a1;
@@ -313,7 +313,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	void setBreakForce(PxReal force, PxReal torque)	PX_WPERRIDE
+		virtual	void setBreakForce(PxReal force, PxReal torque)	PX_OVERRIDE
 		{
 			PX_CHECK_AND_RETURN(PxIsFinite(force) && PxIsFinite(torque), "PxJoint::setBreakForce: invalid float");
 			mPxConstraint->setBreakForce(force,torque);
@@ -325,13 +325,13 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	void getBreakForce(PxReal& force, PxReal& torque)	const	PX_WPERRIDE
+		virtual	void getBreakForce(PxReal& force, PxReal& torque)	const	PX_OVERRIDE
 		{
 			mPxConstraint->getBreakForce(force,torque);
 		}
 
 		// PxJoint
-		virtual	void setConstraintFlags(PxConstraintFlags flags)	PX_WPERRIDE
+		virtual	void setConstraintFlags(PxConstraintFlags flags)	PX_OVERRIDE
 		{
 			mPxConstraint->setFlags(flags);
 
@@ -339,7 +339,7 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	void setConstraintFlag(PxConstraintFlag::Enum flag, bool value)	PX_WPERRIDE
+		virtual	void setConstraintFlag(PxConstraintFlag::Enum flag, bool value)	PX_OVERRIDE
 		{
 			mPxConstraint->setFlag(flag, value);
 
@@ -347,13 +347,13 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxConstraintFlags getConstraintFlags()	const	PX_WPERRIDE
+		virtual	PxConstraintFlags getConstraintFlags()	const	PX_OVERRIDE
 		{
 			return mPxConstraint->getFlags();
 		}
 
 		// PxJoint
-		virtual	void setInvMassScale0(PxReal invMassScale)	PX_WPERRIDE
+		virtual	void setInvMassScale0(PxReal invMassScale)	PX_OVERRIDE
 		{
 			PX_CHECK_AND_RETURN(PxIsFinite(invMassScale) && invMassScale>=0, "PxJoint::setInvMassScale0: scale must be non-negative");
 			mData->invMassScale.linear0 = invMassScale;
@@ -363,13 +363,13 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxReal getInvMassScale0() const	PX_WPERRIDE
+		virtual	PxReal getInvMassScale0() const	PX_OVERRIDE
 		{
 			return mData->invMassScale.linear0;
 		}
 
 		// PxJoint
-		virtual	void setInvInertiaScale0(PxReal invInertiaScale)	PX_WPERRIDE
+		virtual	void setInvInertiaScale0(PxReal invInertiaScale)	PX_OVERRIDE
 		{
 			PX_CHECK_AND_RETURN(PxIsFinite(invInertiaScale) && invInertiaScale>=0, "PxJoint::setInvInertiaScale0: scale must be non-negative");
 			mData->invMassScale.angular0 = invInertiaScale;
@@ -379,13 +379,13 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxReal getInvInertiaScale0() const	PX_WPERRIDE
+		virtual	PxReal getInvInertiaScale0() const	PX_OVERRIDE
 		{
 			return mData->invMassScale.angular0;
 		}
 
 		// PxJoint
-		virtual	void setInvMassScale1(PxReal invMassScale)	PX_WPERRIDE
+		virtual	void setInvMassScale1(PxReal invMassScale)	PX_OVERRIDE
 		{
 			PX_CHECK_AND_RETURN(PxIsFinite(invMassScale) && invMassScale>=0, "PxJoint::setInvMassScale1: scale must be non-negative");
 			mData->invMassScale.linear1 = invMassScale;
@@ -395,13 +395,13 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxReal getInvMassScale1() const	PX_WPERRIDE
+		virtual	PxReal getInvMassScale1() const	PX_OVERRIDE
 		{
 			return mData->invMassScale.linear1;
 		}
 
 		// PxJoint
-		virtual	void setInvInertiaScale1(PxReal invInertiaScale)	PX_WPERRIDE
+		virtual	void setInvInertiaScale1(PxReal invInertiaScale)	PX_OVERRIDE
 		{
 			PX_CHECK_AND_RETURN(PxIsFinite(invInertiaScale) && invInertiaScale>=0, "PxJoint::setInvInertiaScale: scale must be non-negative");
 			mData->invMassScale.angular1 = invInertiaScale;
@@ -411,19 +411,19 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	PxReal getInvInertiaScale1() const	PX_WPERRIDE
+		virtual	PxReal getInvInertiaScale1() const	PX_OVERRIDE
 		{
 			return mData->invMassScale.angular1;
 		}
 
 		// PxJoint
-		virtual	PxConstraint* getConstraint()	const	PX_WPERRIDE
+		virtual	PxConstraint* getConstraint()	const	PX_OVERRIDE
 		{
 			return mPxConstraint;
 		}
 
 		// PxJoint
-		virtual	void setName(const char* name)	PX_WPERRIDE
+		virtual	void setName(const char* name)	PX_OVERRIDE
 		{
 			mName = name;
 #if PX_SUPPORT_OMNI_PVD
@@ -434,32 +434,32 @@ namespace Ext
 		}
 
 		// PxJoint
-		virtual	const char* getName()	const	PX_WPERRIDE
+		virtual	const char* getName()	const	PX_OVERRIDE
 		{
 			return mName;
 		}
 
 		// PxJoint
-		virtual	void release()	PX_WPERRIDE
+		virtual	void release()	PX_OVERRIDE
 		{
 			mPxConstraint->release();
 		}
 
 		// PxJoint
-		virtual	PxScene* getScene() const	PX_WPERRIDE
+		virtual	PxScene* getScene() const	PX_OVERRIDE
 		{
 			return mPxConstraint ? mPxConstraint->getScene() : NULL;
 		}
 
 		// PxConstraintConnector
-		virtual	void onComShift(PxU32 actor)	PX_WPERRIDE
+		virtual	void onComShift(PxU32 actor)	PX_OVERRIDE
 		{
 			mData->c2b[actor] = getCom(actor).transformInv(mLocalPose[actor]);
 			markDirty();
 		}
 
 		// PxConstraintConnector
-		virtual	void onOriginShift(const PxVec3& shift)	PX_WPERRIDE
+		virtual	void onOriginShift(const PxVec3& shift)	PX_OVERRIDE
 		{
 			PxRigidActor* a[2];
 			mPxConstraint->getActors(a[0], a[1]);
@@ -479,38 +479,38 @@ namespace Ext
 		}
 
 		// PxConstraintConnector
-		virtual	void* prepareData()	PX_WPERRIDE
+		virtual	void* prepareData()	PX_OVERRIDE
 		{
 			return mData;
 		}
 
 		// PxConstraintConnector
-		virtual	void* getExternalReference(PxU32& typeID)	PX_WPERRIDE
+		virtual	void* getExternalReference(PxU32& typeID)	PX_OVERRIDE
 		{
 			typeID = PxConstraintExtIDs::eJOINT;
 			return static_cast<PxJoint*>( this );
 		}
 
 		// PxConstraintConnector
-		virtual	PxBase* getSerializable()	PX_WPERRIDE
+		virtual	PxBase* getSerializable()	PX_OVERRIDE
 		{
 			return this;
 		}
 
 		// PxConstraintConnector
-		virtual	void onConstraintRelease()	PX_WPERRIDE
+		virtual	void onConstraintRelease()	PX_OVERRIDE
 		{
 			PX_FREE(mData);
 			PX_DELETE_THIS;
 		}
 
 		// PxConstraintConnector
-		virtual const void* getConstantBlock()	const	PX_WPERRIDE
+		virtual const void* getConstantBlock()	const	PX_OVERRIDE
 		{
 			return mData;
 		}
 
-		virtual	void		connectToConstraint(PxConstraint* c)	PX_WPERRIDE
+		virtual	void		connectToConstraint(PxConstraint* c)	PX_OVERRIDE
 		{
 			mPxConstraint = c;
 		}

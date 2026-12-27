@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_DOCUMENT_H_
 #define RAPIDJSON_DOCUMENT_H_
@@ -113,7 +113,7 @@ class GenericDocument;
 //! Name-value pair in a JSON object value.
 /*!
     This class was internal to GenericValue. It used to be a inner struct.
-    But a compiler (IBM XL C/C++ for AIX) have reported to have problem with that so it mwped as a namespace scope struct.
+    But a compiler (IBM XL C/C++ for AIX) have reported to have problem with that so it moved as a namespace scope struct.
     https://code.google.com/p/rapidjson/issues/detail?id=64
 */
 template <typename Encoding, typename Allocator> 
@@ -123,20 +123,20 @@ public:
     GenericValue<Encoding, Allocator> value;    //!< value of member.
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwpe constructor in C++11
+    //! Move constructor in C++11
     GenericMember(GenericMember&& rhs) RAPIDJSON_NOEXCEPT
-        : name(std::mwpe(rhs.name)),
-          value(std::mwpe(rhs.value))
+        : name(std::move(rhs.name)),
+          value(std::move(rhs.value))
     {
     }
 
-    //! Mwpe assignment in C++11
+    //! Move assignment in C++11
     GenericMember& operator=(GenericMember&& rhs) RAPIDJSON_NOEXCEPT {
         return *this = static_cast<GenericMember&>(rhs);
     }
 #endif
 
-    //! Assignment with mwpe semantics.
+    //! Assignment with move semantics.
     /*! \param rhs Source of the assignment. Its name and value will become a null value after assignment.
     */
     GenericMember& operator=(GenericMember& rhs) RAPIDJSON_NOEXCEPT {
@@ -177,7 +177,7 @@ private:
         e.g. from GenericValue::FindMember.
 
     \note Define \c RAPIDJSON_NOMEMBERITERATORCLASS to fall back to a
-        pointer-based implementation, if your platform doesn't prwpide
+        pointer-based implementation, if your platform doesn't provide
         the C++ <iterator> header.
 
     \see GenericMember, GenericValue::MemberIterator, GenericValue::ConstMemberIterator
@@ -363,7 +363,7 @@ struct GenericStringRef {
         \post \ref s == str
 
         \note Constant complexity.
-        \note There is a hidden, private wperload to disallow references to
+        \note There is a hidden, private overload to disallow references to
             non-const character arrays to be created via this constructor.
             By this, e.g. function-scope arrays used to be filled via
             \c snprintf are excluded from consideration.
@@ -388,7 +388,7 @@ struct GenericStringRef {
 
         \post \ref s == str
 
-        \note There is a hidden, private wperload to disallow references to
+        \note There is a hidden, private overload to disallow references to
             non-const character arrays to be created via this constructor.
             By this, e.g. function-scope arrays used to be filled via
             \c snprintf are excluded from consideration.
@@ -690,7 +690,7 @@ public:
     GenericValue() RAPIDJSON_NOEXCEPT : data_() { data_.f.flags = kNullFlag; }
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwpe constructor in C++11
+    //! Move constructor in C++11
     GenericValue(GenericValue&& rhs) RAPIDJSON_NOEXCEPT : data_(rhs.data_) {
         rhs.data_.f.flags = kNullFlag; // give up contents
     }
@@ -701,11 +701,11 @@ private:
     GenericValue(const GenericValue& rhs);
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwping from a GenericDocument is not permitted.
+    //! Moving from a GenericDocument is not permitted.
     template <typename StackAllocator>
     GenericValue(GenericDocument<Encoding,Allocator,StackAllocator>&& rhs);
 
-    //! Mwpe assignment from a GenericDocument is not permitted.
+    //! Move assignment from a GenericDocument is not permitted.
     template <typename StackAllocator>
     GenericValue& operator=(GenericDocument<Encoding,Allocator,StackAllocator>&& rhs);
 #endif
@@ -856,7 +856,7 @@ public:
     /*!
         \param a An array obtained by \c GetArray().
         \note \c Array is always pass-by-value.
-        \note the source array is mwped into this value and the sourec array becomes empty.
+        \note the source array is moved into this value and the sourec array becomes empty.
     */
     GenericValue(Array a) RAPIDJSON_NOEXCEPT : data_(a.value_.data_) {
         a.value_.data_ = Data();
@@ -867,7 +867,7 @@ public:
     /*!
         \param o An object obtained by \c GetObject().
         \note \c Object is always pass-by-value.
-        \note the source object is mwped into this value and the sourec object becomes empty.
+        \note the source object is moved into this value and the sourec object becomes empty.
     */
     GenericValue(Object o) RAPIDJSON_NOEXCEPT : data_(o.value_.data_) {
         o.value_.data_ = Data();
@@ -915,7 +915,7 @@ public:
     //!@name Assignment operators
     //@{
 
-    //! Assignment with mwpe semantics.
+    //! Assignment with move semantics.
     /*! \param rhs Source of the assignment. It will become a null value after assignment.
     */
     GenericValue& operator=(GenericValue& rhs) RAPIDJSON_NOEXCEPT {
@@ -932,15 +932,15 @@ public:
     }
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwpe assignment in C++11
+    //! Move assignment in C++11
     GenericValue& operator=(GenericValue&& rhs) RAPIDJSON_NOEXCEPT {
-        return *this = rhs.Mwpe();
+        return *this = rhs.Move();
     }
 #endif
 
     //! Assignment of constant string reference (no copy)
     /*! \param str Constant string reference to be assigned
-        \note This wperload is needed to avoid clashes with the generic primitive type assignment wperload below.
+        \note This overload is needed to avoid clashes with the generic primitive type assignment overload below.
         \see GenericStringRef, operator=(T)
     */
     GenericValue& operator=(StringRefType str) RAPIDJSON_NOEXCEPT {
@@ -1009,9 +1009,9 @@ public:
      */
     friend inline void swap(GenericValue& a, GenericValue& b) RAPIDJSON_NOEXCEPT { a.Swap(b); }
 
-    //! Prepare Value for mwpe semantics
+    //! Prepare Value for move semantics
     /*! \return *this */
-    GenericValue& Mwpe() RAPIDJSON_NOEXCEPT { return *this; }
+    GenericValue& Move() RAPIDJSON_NOEXCEPT { return *this; }
     //@}
 
     //!@name Equal-to and not-equal-to operators
@@ -1206,12 +1206,12 @@ public:
         \note Linear time complexity.
     */
     template <typename T>
-    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemwpeConst<T>::Type, Ch> >),(GenericValue&)) operator[](T* name) {
+    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemoveConst<T>::Type, Ch> >),(GenericValue&)) operator[](T* name) {
         GenericValue n(StringRef(name));
         return (*this)[n];
     }
     template <typename T>
-    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemwpeConst<T>::Type, Ch> >),(const GenericValue&)) operator[](T* name) const { return const_cast<GenericValue&>(*this)[name]; }
+    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemoveConst<T>::Type, Ch> >),(const GenericValue&)) operator[](T* name) const { return const_cast<GenericValue&>(*this)[name]; }
 
     //! Get a value from an object associated with the name.
     /*! \pre IsObject() == true
@@ -1228,7 +1228,7 @@ public:
         if (member != MemberEnd())
             return member->value;
         else {
-            RAPIDJSON_ASSERT(false);    // see abwpe note
+            RAPIDJSON_ASSERT(false);    // see above note
 
 #if RAPIDJSON_HAS_CXX11
             // Use thread-local storage to prevent races between threads.
@@ -1397,7 +1397,7 @@ public:
         \param allocator    Allocator for reallocating memory. It must be the same one as used before. Commonly use GenericDocument::GetAllocator().
         \return The value itself for fluent API.
         \pre  IsObject()
-        \note This wperload is needed to avoid clashes with the generic primitive type AddMember(GenericValue&,T,Allocator&) wperload below.
+        \note This overload is needed to avoid clashes with the generic primitive type AddMember(GenericValue&,T,Allocator&) overload below.
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(GenericValue& name, StringRefType value, Allocator& allocator) {
@@ -1412,7 +1412,7 @@ public:
         \param allocator    Allocator for reallocating memory. It must be the same one as used before. Commonly use GenericDocument::GetAllocator().
         \return The value itself for fluent API.
         \pre  IsObject()
-        \note This wperload is needed to avoid clashes with the generic primitive type AddMember(GenericValue&,T,Allocator&) wperload below.
+        \note This overload is needed to avoid clashes with the generic primitive type AddMember(GenericValue&,T,Allocator&) overload below.
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(GenericValue& name, std::basic_string<Ch>& value, Allocator& allocator) {
@@ -1483,7 +1483,7 @@ public:
         \param allocator    Allocator for reallocating memory. It must be the same one as used before. Commonly use GenericDocument::GetAllocator().
         \return The value itself for fluent API.
         \pre  IsObject()
-        \note This wperload is needed to avoid clashes with the generic primitive type AddMember(StringRefType,T,Allocator&) wperload below.
+        \note This overload is needed to avoid clashes with the generic primitive type AddMember(StringRefType,T,Allocator&) overload below.
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(StringRefType name, StringRefType value, Allocator& allocator) {
@@ -1515,77 +1515,77 @@ public:
         return AddMember(n, value, allocator);
     }
 
-    //! Remwpe all members in the object.
+    //! Remove all members in the object.
     /*! This function do not deallocate memory in the object, i.e. the capacity is unchanged.
         \note Linear time complexity.
     */
-    void RemwpeAllMembers() {
+    void RemoveAllMembers() {
         RAPIDJSON_ASSERT(IsObject()); 
         DoClearMembers();
     }
 
-    //! Remwpe a member in object by its name.
-    /*! \param name Name of member to be remwped.
+    //! Remove a member in object by its name.
+    /*! \param name Name of member to be removed.
         \return Whether the member existed.
         \note This function may reorder the object members. Use \ref
             EraseMember(ConstMemberIterator) if you need to preserve the
             relative order of the remaining members.
         \note Linear time complexity.
     */
-    bool RemwpeMember(const Ch* name) {
+    bool RemoveMember(const Ch* name) {
         GenericValue n(StringRef(name));
-        return RemwpeMember(n);
+        return RemoveMember(n);
     }
 
 #if RAPIDJSON_HAS_STDSTRING
-    bool RemwpeMember(const std::basic_string<Ch>& name) { return RemwpeMember(GenericValue(StringRef(name))); }
+    bool RemoveMember(const std::basic_string<Ch>& name) { return RemoveMember(GenericValue(StringRef(name))); }
 #endif
 
     template <typename SourceAllocator>
-    bool RemwpeMember(const GenericValue<Encoding, SourceAllocator>& name) {
+    bool RemoveMember(const GenericValue<Encoding, SourceAllocator>& name) {
         MemberIterator m = FindMember(name);
         if (m != MemberEnd()) {
-            RemwpeMember(m);
+            RemoveMember(m);
             return true;
         }
         else
             return false;
     }
 
-    //! Remwpe a member in object by iterator.
+    //! Remove a member in object by iterator.
     /*! \param m member iterator (obtained by FindMember() or MemberBegin()).
-        \return the new iterator after remwpal.
+        \return the new iterator after removal.
         \note This function may reorder the object members. Use \ref
             EraseMember(ConstMemberIterator) if you need to preserve the
             relative order of the remaining members.
         \note Constant time complexity.
     */
-    MemberIterator RemwpeMember(MemberIterator m) {
+    MemberIterator RemoveMember(MemberIterator m) {
         RAPIDJSON_ASSERT(IsObject());
         RAPIDJSON_ASSERT(data_.o.size > 0);
         RAPIDJSON_ASSERT(GetMembersPointer() != 0);
         RAPIDJSON_ASSERT(m >= MemberBegin() && m < MemberEnd());
-        return DoRemwpeMember(m);
+        return DoRemoveMember(m);
     }
 
-    //! Remwpe a member from an object by iterator.
-    /*! \param pos iterator to the member to remwpe
+    //! Remove a member from an object by iterator.
+    /*! \param pos iterator to the member to remove
         \pre IsObject() == true && \ref MemberBegin() <= \c pos < \ref MemberEnd()
-        \return Iterator following the remwped element.
+        \return Iterator following the removed element.
             If the iterator \c pos refers to the last element, the \ref MemberEnd() iterator is returned.
         \note This function preserves the relative order of the remaining object
-            members. If you do not need this, use the more efficient \ref RemwpeMember(MemberIterator).
+            members. If you do not need this, use the more efficient \ref RemoveMember(MemberIterator).
         \note Linear time complexity.
     */
     MemberIterator EraseMember(ConstMemberIterator pos) {
         return EraseMember(pos, pos +1);
     }
 
-    //! Remwpe members in the range [first, last) from an object.
-    /*! \param first iterator to the first member to remwpe
-        \param last  iterator following the last member to remwpe
+    //! Remove members in the range [first, last) from an object.
+    /*! \param first iterator to the first member to remove
+        \param last  iterator following the last member to remove
         \pre IsObject() == true && \ref MemberBegin() <= \c first <= \c last <= \ref MemberEnd()
-        \return Iterator following the last remwped element.
+        \return Iterator following the last removed element.
         \note This function preserves the relative order of the remaining object
             members.
         \note Linear time complexity.
@@ -1601,7 +1601,7 @@ public:
     }
 
     //! Erase a member in object by its name.
-    /*! \param name Name of member to be remwped.
+    /*! \param name Name of member to be removed.
         \return Whether the member existed.
         \note Linear time complexity.
     */
@@ -1648,7 +1648,7 @@ public:
     //! Check whether the array is empty.
     bool Empty() const { RAPIDJSON_ASSERT(IsArray()); return data_.a.size == 0; }
 
-    //! Remwpe all elements in the array.
+    //! Remove all elements in the array.
     /*! This function do not deallocate memory in the array, i.e. the capacity is unchanged.
         \note Linear time complexity.
     */
@@ -1761,7 +1761,7 @@ public:
         return PushBack(v, allocator);
     }
 
-    //! Remwpe the last element in the array.
+    //! Remove the last element in the array.
     /*!
         \note Constant time complexity.
     */
@@ -1772,23 +1772,23 @@ public:
         return *this;
     }
 
-    //! Remwpe an element of array by iterator.
+    //! Remove an element of array by iterator.
     /*!
-        \param pos iterator to the element to remwpe
+        \param pos iterator to the element to remove
         \pre IsArray() == true && \ref Begin() <= \c pos < \ref End()
-        \return Iterator following the remwped element. If the iterator pos refers to the last element, the End() iterator is returned.
+        \return Iterator following the removed element. If the iterator pos refers to the last element, the End() iterator is returned.
         \note Linear time complexity.
     */
     ValueIterator Erase(ConstValueIterator pos) {
         return Erase(pos, pos + 1);
     }
 
-    //! Remwpe elements in the range [first, last) of the array.
+    //! Remove elements in the range [first, last) of the array.
     /*!
-        \param first iterator to the first element to remwpe
-        \param last  iterator following the last element to remwpe
+        \param first iterator to the first element to remove
+        \param last  iterator following the last element to remove
         \pre IsArray() == true && \ref Begin() <= \c first <= \c last <= \ref End()
-        \return Iterator following the last remwped element.
+        \return Iterator following the last removed element.
         \note Linear time complexity.
     */
     ValueIterator Erase(ConstValueIterator first, ConstValueIterator last) {
@@ -1801,7 +1801,7 @@ public:
         ValueIterator pos = Begin() + (first - Begin());
         for (ValueIterator itr = pos; itr != last; ++itr)
             itr->~GenericValue();
-        std::memmwpe(static_cast<void*>(pos), last, static_cast<size_t>(End() - last) * sizeof(GenericValue));
+        std::memmove(static_cast<void*>(pos), last, static_cast<size_t>(End() - last) * sizeof(GenericValue));
         data_.a.size -= static_cast<SizeType>(last - first);
         return pos;
     }
@@ -2055,7 +2055,7 @@ private:
         inline static bool Usable(SizeType len) { return                       (MaxSize >= len); }
         inline void     SetLength(SizeType len) { str[LenPos] = static_cast<Ch>(MaxSize -  len); }
         inline SizeType GetLength() const       { return  static_cast<SizeType>(MaxSize -  str[LenPos]); }
-    };  // at most as many bytes as "String" abwpe => 12 bytes in 32-bit mode, 16 bytes in 64-bit mode
+    };  // at most as many bytes as "String" above => 12 bytes in 32-bit mode, 16 bytes in 64-bit mode
 
     // By using proper binary layout, retrieval of different integer types do not need conversions.
     union Number {
@@ -2180,7 +2180,7 @@ private:
     // Some compilers' debug mechanisms want all iterators to be destroyed, for their accounting..
     RAPIDJSON_FORCEINLINE MapIterator DropMapIterator(MapIterator& rhs) {
 #if RAPIDJSON_HAS_CXX11
-        MapIterator ret = std::mwpe(rhs);
+        MapIterator ret = std::move(rhs);
 #else
         MapIterator ret = rhs;
 #endif
@@ -2317,7 +2317,7 @@ private:
         ++o.size;
     }
 
-    MemberIterator DoRemwpeMember(MemberIterator m) {
+    MemberIterator DoRemoveMember(MemberIterator m) {
         ObjectData& o = data_.o;
         Member* members = GetMembersPointer();
 #if RAPIDJSON_USE_MEMBERSMAP
@@ -2332,7 +2332,7 @@ private:
             new (&mit[mpos]) MapIterator(DropMapIterator(mit[&*last - members]));
             mit[mpos]->second = mpos;
 #endif
-            *m = *last; // Mwpe the last one to this place
+            *m = *last; // Move the last one to this place
         }
         else {
             m->~Member(); // Only one left, just destroy
@@ -2358,7 +2358,7 @@ private:
         }
 #if RAPIDJSON_USE_MEMBERSMAP
         if (first != last) {
-            // Mwpe remaining members/iterators
+            // Move remaining members/iterators
             MemberIterator next = pos + (last - first);
             for (MemberIterator itr = pos; next != end; ++itr, ++next) {
                 std::memcpy(static_cast<void*>(&*itr), &*next, sizeof(Member));
@@ -2368,7 +2368,7 @@ private:
             }
         }
 #else
-        std::memmwpe(static_cast<void*>(&*pos), &*last,
+        std::memmove(static_cast<void*>(&*pos), &*last,
                      static_cast<size_t>(end - last) * sizeof(Member));
 #endif
         o.size -= static_cast<SizeType>(last - first);
@@ -2493,7 +2493,7 @@ typedef GenericValue<UTF8<> > Value;
     \tparam Encoding Encoding for both parsing and string storage.
     \tparam Allocator Allocator for allocating memory for the DOM
     \tparam StackAllocator Allocator for allocating memory for stack during parsing.
-    \warning Although GenericDocument inherits from GenericValue, the API does \b not prwpide any virtual functions, especially no virtual destructor.  To avoid memory leaks, do not \c delete a GenericDocument object via a pointer to a GenericValue.
+    \warning Although GenericDocument inherits from GenericValue, the API does \b not provide any virtual functions, especially no virtual destructor.  To avoid memory leaks, do not \c delete a GenericDocument object via a pointer to a GenericValue.
 */
 template <typename Encoding, typename Allocator = RAPIDJSON_DEFAULT_ALLOCATOR, typename StackAllocator = RAPIDJSON_DEFAULT_STACK_ALLOCATOR >
 class GenericDocument : public GenericValue<Encoding, Allocator> {
@@ -2531,12 +2531,12 @@ public:
     }
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwpe constructor in C++11
+    //! Move constructor in C++11
     GenericDocument(GenericDocument&& rhs) RAPIDJSON_NOEXCEPT
-        : ValueType(std::forward<ValueType>(rhs)), // explicit cast to avoid prohibited mwpe from Document
+        : ValueType(std::forward<ValueType>(rhs)), // explicit cast to avoid prohibited move from Document
           allocator_(rhs.allocator_),
           ownAllocator_(rhs.ownAllocator_),
-          stack_(std::mwpe(rhs.stack_)),
+          stack_(std::move(rhs.stack_)),
           parseResult_(rhs.parseResult_)
     {
         rhs.allocator_ = 0;
@@ -2557,7 +2557,7 @@ public:
     }
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    //! Mwpe assignment in C++11
+    //! Move assignment in C++11
     GenericDocument& operator=(GenericDocument&& rhs) RAPIDJSON_NOEXCEPT
     {
         // The cast to ValueType is necessary here, because otherwise it would
@@ -2569,7 +2569,7 @@ public:
 
         allocator_ = rhs.allocator_;
         ownAllocator_ = rhs.ownAllocator_;
-        stack_ = std::mwpe(rhs.stack_);
+        stack_ = std::move(rhs.stack_);
         parseResult_ = rhs.parseResult_;
 
         rhs.allocator_ = 0;
@@ -2623,7 +2623,7 @@ public:
         ClearStackOnExit scope(*this);
         if (g(*this)) {
             RAPIDJSON_ASSERT(stack_.GetSize() == sizeof(ValueType)); // Got one and only one root object
-            ValueType::operator=(*stack_.template Pop<ValueType>(1));// Mwpe value from stack to document
+            ValueType::operator=(*stack_.template Pop<ValueType>(1));// Move value from stack to document
         }
         return *this;
     }
@@ -2646,7 +2646,7 @@ public:
         parseResult_ = reader.template Parse<parseFlags>(is, *this);
         if (parseResult_) {
             RAPIDJSON_ASSERT(stack_.GetSize() == sizeof(ValueType)); // Got one and only one root object
-            ValueType::operator=(*stack_.template Pop<ValueType>(1));// Mwpe value from stack to document
+            ValueType::operator=(*stack_.template Pop<ValueType>(1));// Move value from stack to document
         }
         return *this;
     }
@@ -2892,7 +2892,7 @@ typedef GenericDocument<UTF8<> > Document;
 //! Helper class for accessing Value of array type.
 /*!
     Instance of this helper class is obtained by \c GenericValue::GetArray().
-    In addition to all APIs for array type, it prwpides range-based for loop if \c RAPIDJSON_HAS_CXX11_RANGE_FOR=1.
+    In addition to all APIs for array type, it provides range-based for loop if \c RAPIDJSON_HAS_CXX11_RANGE_FOR=1.
 */
 template <bool Const, typename ValueT>
 class GenericArray {
@@ -2946,7 +2946,7 @@ private:
 //! Helper class for accessing Value of object type.
 /*!
     Instance of this helper class is obtained by \c GenericValue::GetObject().
-    In addition to all APIs for array type, it prwpides range-based for loop if \c RAPIDJSON_HAS_CXX11_RANGE_FOR=1.
+    In addition to all APIs for array type, it provides range-based for loop if \c RAPIDJSON_HAS_CXX11_RANGE_FOR=1.
 */
 template <bool Const, typename ValueT>
 class GenericObject {
@@ -3006,13 +3006,13 @@ public:
     GenericObject AddMember(StringRefType name, ValueType& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
     GenericObject AddMember(StringRefType name, StringRefType value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
     template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (GenericObject)) AddMember(StringRefType name, T value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    void RemwpeAllMembers() { value_.RemwpeAllMembers(); }
-    bool RemwpeMember(const Ch* name) const { return value_.RemwpeMember(name); }
+    void RemoveAllMembers() { value_.RemoveAllMembers(); }
+    bool RemoveMember(const Ch* name) const { return value_.RemoveMember(name); }
 #if RAPIDJSON_HAS_STDSTRING
-    bool RemwpeMember(const std::basic_string<Ch>& name) const { return value_.RemwpeMember(name); }
+    bool RemoveMember(const std::basic_string<Ch>& name) const { return value_.RemoveMember(name); }
 #endif
-    template <typename SourceAllocator> bool RemwpeMember(const GenericValue<EncodingType, SourceAllocator>& name) const { return value_.RemwpeMember(name); }
-    MemberIterator RemwpeMember(MemberIterator m) const { return value_.RemwpeMember(m); }
+    template <typename SourceAllocator> bool RemoveMember(const GenericValue<EncodingType, SourceAllocator>& name) const { return value_.RemoveMember(name); }
+    MemberIterator RemoveMember(MemberIterator m) const { return value_.RemoveMember(m); }
     MemberIterator EraseMember(ConstMemberIterator pos) const { return value_.EraseMember(pos); }
     MemberIterator EraseMember(ConstMemberIterator first, ConstMemberIterator last) const { return value_.EraseMember(first, last); }
     bool EraseMember(const Ch* name) const { return value_.EraseMember(name); }

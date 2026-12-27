@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -262,7 +262,7 @@ void WpEditor::Panels::MenuBar::CreateToolsMenu()
 {
 // No Tracy profiler (front-end) on non-Windows platforms at the moment.
 // You'll need to build it yourself if you want to use it on other platforms.
-// https://github.com/Wperload-Technologies/Wperload/issues/614
+// https://github.com/WaspEngine-Technologies/WaspEngine/issues/614
 #ifdef _WIN32
 	auto& toolsMenu = CreateWidget<MenuList>("Tools");
 	toolsMenu.CreateWidget<MenuItem>("Open Profiler").ClickedEvent += EDITOR_BIND(OpenProfiler);
@@ -286,7 +286,7 @@ void WpEditor::Panels::MenuBar::CreateLayoutMenu()
 
 void WpEditor::Panels::MenuBar::CreateHelpMenu()
 {
-	const std::string repoURL = "https://github.com/CeoMatheusDev/Wperload";
+	const std::string repoURL = "https://github.com/CeoMatheusDev/WaspEngine";
 
 	auto& helpMenu = CreateWidget<MenuList>("Help");
 	helpMenu.CreateWidget<MenuItem>("GitHub").ClickedEvent += [repoURL] {WpTools::Utils::SystemCalls::OpenURL(repoURL); };

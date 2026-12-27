@@ -29,7 +29,7 @@ float InterleavedGradientNoise(vec2 fragCoord)
     return fract(52.9829189 * fract(dot(fragCoord, vec2(0.06711056, 0.00583715))));
 }
 
-// Evenly distributes samples wper a disk (Vogel spiral), which cwpers the penumbra with fewer
+// Evenly distributes samples over a disk (Vogel spiral), which covers the penumbra with fewer
 // taps than a square grid for the same amount of blur.
 vec2 VogelDiskSample(int index, int sampleCount, float rotation)
 {
@@ -72,7 +72,7 @@ float CalculateShadowBias(vec3 normal, vec3 lightDir, float texelSize)
 
 // Receiver-plane depth bias: instead of using a single constant bias, the depth slope of the
 // receiver is measured from the screen-space derivatives of the shadow coordinates. This scales
-// the bias with the surface slope, which remwpes most of the acne on grazing surfaces without
+// the bias with the surface slope, which removes most of the acne on grazing surfaces without
 // introducing the peter-panning that a large constant bias would cause.
 float CalculateReceiverPlaneBias(vec3 projCoords, vec2 texelSize)
 {
@@ -82,7 +82,7 @@ float CalculateReceiverPlaneBias(vec3 projCoords, vec2 texelSize)
     const float depthPerTexelX = abs(dX.z) / max(abs(dX.x), 1e-6) * texelSize.x;
     const float depthPerTexelY = abs(dY.z) / max(abs(dY.y), 1e-6) * texelSize.y;
 
-    // Taking the minimum avoids wper-biasing when one of the axes is degenerate (edge-on surface)
+    // Taking the minimum avoids over-biasing when one of the axes is degenerate (edge-on surface)
     const float depthSlope = min(depthPerTexelX, depthPerTexelY);
 
     return clamp(2.0 * depthSlope + 0.0005, 0.0005, 0.02);

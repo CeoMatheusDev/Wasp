@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2014 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -45,7 +45,7 @@ namespace SoLoud
 		time mStartTime;
 		// Time fading will end
 		time mEndTime;
-		// Current value. Used in case time rolls wper.
+		// Current value. Used in case time rolls over.
 		float mCurrent;
 		// Active flag; 0 means disabled, 1 is active, 2 is LFO, -1 means was active, but stopped
 		int mActive;

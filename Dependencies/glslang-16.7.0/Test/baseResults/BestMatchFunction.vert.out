@@ -24,7 +24,7 @@ Requested GL_ARB_gpu_shader5
 0:10  Function Definition: main( ( global void)
 0:10    Function Parameters: 
 0:12    Sequence
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:12        'result' ( smooth out 4-component vector of float)
 0:12        Function Call: f(vu4;vu4; ( global 4-component vector of float)
 0:12          Convert int to uint ( temp 4-component vector of uint)
@@ -39,7 +39,7 @@ Requested GL_ARB_gpu_shader5
 0:15            Constant:
 0:15              0 (const int)
 0:?           Sequence
-0:15            mwpe second child to first child ( temp 4-component vector of float)
+0:15            move second child to first child ( temp 4-component vector of float)
 0:15              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:15                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:15                Constant:
@@ -54,7 +54,7 @@ Requested GL_ARB_gpu_shader5
 0:16            Constant:
 0:16              1 (const int)
 0:?           Sequence
-0:16            mwpe second child to first child ( temp 4-component vector of float)
+0:16            move second child to first child ( temp 4-component vector of float)
 0:16              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:16                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:16                Constant:
@@ -69,7 +69,7 @@ Requested GL_ARB_gpu_shader5
 0:17            Constant:
 0:17              2 (const int)
 0:?           Sequence
-0:17            mwpe second child to first child ( temp 4-component vector of float)
+0:17            move second child to first child ( temp 4-component vector of float)
 0:17              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:17                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:17                Constant:
@@ -84,7 +84,7 @@ Requested GL_ARB_gpu_shader5
 0:18            Constant:
 0:18              3 (const int)
 0:?           Sequence
-0:18            mwpe second child to first child ( temp 4-component vector of float)
+0:18            move second child to first child ( temp 4-component vector of float)
 0:18              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:18                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:18                Constant:
@@ -123,7 +123,7 @@ Requested GL_ARB_gpu_shader5
 0:10  Function Definition: main( ( global void)
 0:10    Function Parameters: 
 0:12    Sequence
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:12        'result' ( smooth out 4-component vector of float)
 0:12        Function Call: f(vu4;vu4; ( global 4-component vector of float)
 0:12          Convert int to uint ( temp 4-component vector of uint)
@@ -138,7 +138,7 @@ Requested GL_ARB_gpu_shader5
 0:15            Constant:
 0:15              0 (const int)
 0:?           Sequence
-0:15            mwpe second child to first child ( temp 4-component vector of float)
+0:15            move second child to first child ( temp 4-component vector of float)
 0:15              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:15                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:15                Constant:
@@ -153,7 +153,7 @@ Requested GL_ARB_gpu_shader5
 0:16            Constant:
 0:16              1 (const int)
 0:?           Sequence
-0:16            mwpe second child to first child ( temp 4-component vector of float)
+0:16            move second child to first child ( temp 4-component vector of float)
 0:16              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:16                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:16                Constant:
@@ -168,7 +168,7 @@ Requested GL_ARB_gpu_shader5
 0:17            Constant:
 0:17              2 (const int)
 0:?           Sequence
-0:17            mwpe second child to first child ( temp 4-component vector of float)
+0:17            move second child to first child ( temp 4-component vector of float)
 0:17              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:17                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:17                Constant:
@@ -183,7 +183,7 @@ Requested GL_ARB_gpu_shader5
 0:18            Constant:
 0:18              3 (const int)
 0:?           Sequence
-0:18            mwpe second child to first child ( temp 4-component vector of float)
+0:18            move second child to first child ( temp 4-component vector of float)
 0:18              gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:18                'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:18                Constant:

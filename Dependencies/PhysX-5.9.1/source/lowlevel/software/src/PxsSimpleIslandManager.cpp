@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ void ThirdPassTask::runInternal()
 {
 	PX_PROFILE_ZONE("Basic.thirdPassIslandGen", mContextID);
 
-	mIslandSim.remwpeDestroyedEdges();
+	mIslandSim.removeDestroyedEdges();
 	const bool allowDeactivation = true;
 	mIslandSim.processLostEdges(mIslandManager.mDestroyedNodes, allowDeactivation, allowDeactivation, mIslandManager.mMaxDirtyNodesPerFrame);
 }
@@ -82,7 +82,7 @@ PxNodeIndex SimpleIslandManager::addNode(bool isActive, bool isKinematic, Node::
 	return nodeIndex;
 }
 
-void SimpleIslandManager::remwpeNode(const PxNodeIndex index)
+void SimpleIslandManager::removeNode(const PxNodeIndex index)
 {
 	PX_ASSERT(mNodeHandles.isValidHandle(index.index()));
 	mDestroyedNodes.pushBack(index);
@@ -238,15 +238,15 @@ void SimpleIslandManager::putNodeToSleep(PxNodeIndex index)
 	mSpeculativeIslandManager.putNodeToSleep(index);
 }
 
-void SimpleIslandManager::remwpeConnection(EdgeIndex edgeIndex)
+void SimpleIslandManager::removeConnection(EdgeIndex edgeIndex)
 {
 	if(edgeIndex == IG_INVALID_EDGE)
 		return;
 	mDestroyedEdges.pushBack(edgeIndex);
-	mSpeculativeIslandManager.remwpeConnection(edgeIndex);
+	mSpeculativeIslandManager.removeConnection(edgeIndex);
 	if(mConnectedMap.test(edgeIndex))
 	{
-		mAccurateIslandManager.remwpeConnection(edgeIndex);
+		mAccurateIslandManager.removeConnection(edgeIndex);
 		mConnectedMap.reset(edgeIndex);
 	}
 
@@ -263,7 +263,7 @@ void SimpleIslandManager::firstPassIslandGen()
 	mSpeculativeIslandManager.wakeIslands();
 	mSpeculativeIslandManager.processNewEdges();
 
-	mSpeculativeIslandManager.remwpeDestroyedEdges();
+	mSpeculativeIslandManager.removeDestroyedEdges();
 	mSpeculativeIslandManager.processLostEdges(mDestroyedNodes, false, false, mMaxDirtyNodesPerFrame);
 }
 
@@ -282,7 +282,7 @@ void SimpleIslandManager::secondPassIslandGen()
 
 // PT: first part of secondPassIslandGen().
 // We can put in this function any code that does not modify data we read in PxgIncrementalPartition::processLostFoundPatches(). 
-// The two will wperlap / run in parallel.
+// The two will overlap / run in parallel.
 void SimpleIslandManager::secondPassIslandGenPart1()
 {
 	PX_PROFILE_ZONE("Basic.secondPassIslandGenPart1", mContextID);
@@ -296,8 +296,8 @@ void SimpleIslandManager::secondPassIslandGenPart2()
 {
 	PX_PROFILE_ZONE("Basic.secondPassIslandGenPart2", mContextID);
 	
-	// PT: TODO: analyze remaining code below, maybe we can mwpe more of it to Part1
-	mAccurateIslandManager.remwpeDestroyedEdges();
+	// PT: TODO: analyze remaining code below, maybe we can move more of it to Part1
+	mAccurateIslandManager.removeDestroyedEdges();
 	mAccurateIslandManager.processLostEdges(mDestroyedNodes, false, false, mMaxDirtyNodesPerFrame);
 
 	for(PxU32 a = 0; a < mDestroyedNodes.size(); ++a)
@@ -316,16 +316,16 @@ void SimpleIslandManager::thirdPassIslandGen(PxBaseTask* continuation)
 	mSpeculativeThirdPassTask.setContinuation(&mPostThirdPassTask);
 	mAccurateThirdPassTask.setContinuation(&mPostThirdPassTask);
 
-	mSpeculativeThirdPassTask.remwpeReference();
-	mAccurateThirdPassTask.remwpeReference();
+	mSpeculativeThirdPassTask.removeReference();
+	mAccurateThirdPassTask.removeReference();
 
-	mPostThirdPassTask.remwpeReference();
+	mPostThirdPassTask.removeReference();
 
 	//PX_PROFILE_ZONE("Basic.thirdPassIslandGen", mContextID);
-	//mSpeculativeIslandManager.remwpeDestroyedEdges();
+	//mSpeculativeIslandManager.removeDestroyedEdges();
 	//mSpeculativeIslandManager.processLostEdges(mDestroyedNodes, true, true);
 
-	//mAccurateIslandManager.remwpeDestroyedEdges();
+	//mAccurateIslandManager.removeDestroyedEdges();
 	//mAccurateIslandManager.processLostEdges(mDestroyedNodes, true, true);
 }
 
@@ -369,7 +369,7 @@ void SimpleIslandManager::setEdgeDisconnected(EdgeIndex edgeIndex)
 	if(mConnectedMap.test(edgeIndex))
 	{
 		//PX_ASSERT(!mAccurateIslandManager.getEdge(edgeIndex).isInDirtyList());
-		mAccurateIslandManager.remwpeConnection(edgeIndex);
+		mAccurateIslandManager.removeConnection(edgeIndex);
 		mConnectedMap.reset(edgeIndex);
 	}
 }

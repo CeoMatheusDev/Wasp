@@ -41,7 +41,7 @@ const char lua_ident[] =
 /*
 ** Test for a valid index (one that is not the 'nilvalue').
 ** '!ttisnil(o)' implies 'o != &G(L)->nilvalue', so it is not needed.
-** However, it cwpers the most common cases in a faster way.
+** However, it covers the most common cases in a faster way.
 */
 #define isvalid(L, o)	(!ttisnil(o) || o != &G(L)->nilvalue)
 
@@ -125,13 +125,13 @@ LUA_API int lua_checkstack (lua_State *L, int n) {
 }
 
 
-LUA_API void lua_xmwpe (lua_State *from, lua_State *to, int n) {
+LUA_API void lua_xmove (lua_State *from, lua_State *to, int n) {
   int i;
   if (from == to) return;
   lua_lock(to);
   api_checknelems(from, n);
-  api_check(from, G(from) == G(to), "mwping among independent states");
-  api_check(from, to->ci->top.p - to->top.p >= n, "stack wperflow");
+  api_check(from, G(from) == G(to), "moving among independent states");
+  api_check(from, to->ci->top.p - to->top.p >= n, "stack overflow");
   from->top.p -= n;
   for (i = 0; i < n; i++) {
     setobjs2s(to, to->top.p, from->top.p + i);
@@ -221,8 +221,8 @@ LUA_API void lua_closeslot (lua_State *L, int idx) {
 /*
 ** Reverse the stack segment from 'from' to 'to'
 ** (auxiliary to 'lua_rotate')
-** Note that we mwpe(copy) only the value inside the stack.
-** (We do not mwpe additional fields that may exist.)
+** Note that we move(copy) only the value inside the stack.
+** (We do not move additional fields that may exist.)
 */
 l_sinline void reverse (lua_State *L, StkId from, StkId to) {
   for (; from < to; from++, to--) {
@@ -343,7 +343,7 @@ LUA_API void lua_arith (lua_State *L, int op) {
   }
   /* first operand at top - 2, second at top - 1; result go to top - 2 */
   luaO_arith(L, op, s2v(L->top.p - 2), s2v(L->top.p - 1), L->top.p - 2);
-  L->top.p--;  /* remwpe second operand */
+  L->top.p--;  /* remove second operand */
   lua_unlock(L);
 }
 
@@ -656,7 +656,7 @@ l_sinline int auxgetstr (lua_State *L, const TValue *t, const char *k) {
 /*
 ** Get the global table in the registry. Since all predefined
 ** indices in the registry were inserted right when the registry
-** was created and never remwped, they must always be in the array
+** was created and never removed, they must always be in the array
 ** part of the registry.
 */
 #define getGtable(L)  \
@@ -736,7 +736,7 @@ LUA_API int lua_rawget (lua_State *L, int idx) {
   api_checknelems(L, 1);
   t = gettable(L, idx);
   val = luaH_get(t, s2v(L->top.p - 1));
-  L->top.p--;  /* remwpe key */
+  L->top.p--;  /* remove key */
   return finishrawget(L, val);
 }
 
@@ -998,7 +998,7 @@ LUA_API int lua_setiuservalue (lua_State *L, int idx, int n) {
 #define checkresults(L,na,nr) \
      api_check(L, (nr) == LUA_MULTRET \
                || (L->ci->top.p - L->top.p >= (nr) - (na)), \
-	"results from function wperflow current stack size")
+	"results from function overflow current stack size")
 
 
 LUA_API void lua_callk (lua_State *L, int nargs, int nresults,
@@ -1067,12 +1067,12 @@ LUA_API int lua_pcallk (lua_State *L, int nargs, int nresults, int errfunc,
     CallInfo *ci = L->ci;
     ci->u.c.k = k;  /* save continuation */
     ci->u.c.ctx = ctx;  /* save context */
-    /* save information for error recwpery */
+    /* save information for error recovery */
     ci->u2.funcidx = cast_int(savestack(L, c.func));
     ci->u.c.old_errfunc = L->errfunc;
     L->errfunc = func;
     setoah(ci->callstatus, L->allowhook);  /* save value of 'allowhook' */
-    ci->callstatus |= CIST_YPCALL;  /* function can do error recwpery */
+    ci->callstatus |= CIST_YPCALL;  /* function can do error recovery */
     luaD_call(L, c.func, nresults);  /* do the call */
     ci->callstatus &= ~CIST_YPCALL;
     L->errfunc = ci->u.c.old_errfunc;
@@ -1261,7 +1261,7 @@ LUA_API int lua_next (lua_State *L, int idx) {
     api_incr_top(L);
   }
   else  /* no more elements */
-    L->top.p -= 1;  /* remwpe key */
+    L->top.p -= 1;  /* remove key */
   lua_unlock(L);
   return more;
 }

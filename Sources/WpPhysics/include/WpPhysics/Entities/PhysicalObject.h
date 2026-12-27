@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -155,7 +155,7 @@ namespace WpPhysics::Entities
 		bool IsKinematic() const;
 
 		/**
-		* Returns true if the physical object is static (Infinite mass, never mwpes)
+		* Returns true if the physical object is static (Infinite mass, never moves)
 		*/
 		bool IsStatic() const;
 
@@ -277,10 +277,10 @@ namespace WpPhysics::Entities
 		std::uint32_t AddShape(const Settings::ShapeSettings& p_shapeSettings);
 
 		/**
-		* Remwpes an additional shape of the physical object
+		* Removes an additional shape of the physical object
 		* @param p_shapeId
 		*/
-		void RemwpeShape(std::uint32_t p_shapeId);
+		void RemoveShape(std::uint32_t p_shapeId);
 
 		/**
 		* Defines the settings of an additional shape of the physical object
@@ -396,7 +396,7 @@ namespace WpPhysics::Entities
 		WpTools::Eventing::Event<PhysicalObject&>			CollisionStayEvent;
 		WpTools::Eventing::Event<PhysicalObject&>			CollisionStopEvent;
 
-		/* Same events as abwpe, with the details of the contact (Point, normal and impulse) */
+		/* Same events as above, with the details of the contact (Point, normal and impulse) */
 		WpTools::Eventing::Event<PhysicalObject&, const ContactInfo&>	ContactStartEvent;
 		WpTools::Eventing::Event<PhysicalObject&, const ContactInfo&>	ContactStayEvent;
 		WpTools::Eventing::Event<PhysicalObject&, const ContactInfo&>	ContactStopEvent;
@@ -408,7 +408,7 @@ namespace WpPhysics::Entities
 		/*
 		* Character controllers are not physical objects, and their pairs are never simulated (A
 		* character handles its own collisions through scene queries). The engine therefore
-		* queries the triggers wperlapping a character every step, and reports them here. Those
+		* queries the triggers overlapping a character every step, and reports them here. Those
 		* events are only invoked on triggers, and they respect the collision layers.
 		*/
 		WpTools::Eventing::Event<CharacterController&>		CharacterTriggerStartEvent;

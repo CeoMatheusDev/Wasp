@@ -19,7 +19,7 @@ typedef enum {
 } inflate_mode;
 
 /*
-    State transitions between abwpe modes -
+    State transitions between above modes -
 
     (most modes can go to the BAD mode -- not shown for clarity)
 

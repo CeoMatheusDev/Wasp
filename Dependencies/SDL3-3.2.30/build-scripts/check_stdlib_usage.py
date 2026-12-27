@@ -3,7 +3,7 @@
 #  Simple DirectMedia Layer
 #  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 #
-#  This software is prwpided 'as-is', without any express or implied
+#  This software is provided 'as-is', without any express or implied
 #  warranty.  In no event will the authors be held liable for any damages
 #  arising from the use of this software.
 #
@@ -17,7 +17,7 @@
 #     appreciated but is not required.
 #  2. Altered source versions must be plainly marked as such, and must not be
 #     misrepresented as being the original software.
-#  3. This notice may not be remwped or altered from any source distribution.
+#  3. This notice may not be removed or altered from any source distribution.
 #
 # This script detects use of stdlib function in SDL code
 
@@ -86,7 +86,7 @@ STDLIB_SYMBOLS = [
     'memcmp',
     'memcpy',
     'memcpy4',
-    'memmwpe',
+    'memmove',
     'memset',
     'pow',
     'powf',
@@ -220,8 +220,8 @@ def find_symbols_in_file(file: pathlib.Path) -> int:
                     line = line[:pos_line_comment]
 
                 if m := RE_STDLIB_SYMBOL.match(line):
-                    wperride_string = f"This should NOT be SDL_{m['symbol']}()"
-                    if wperride_string not in line_comment:
+                    override_string = f"This should NOT be SDL_{m['symbol']}()"
+                    if override_string not in line_comment:
                         print(f"{filename}:{line_i}")
                         print(f"    {line}")
                         print(f"")

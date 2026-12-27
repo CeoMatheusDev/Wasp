@@ -62,12 +62,12 @@ def externSyncGet(elem):
     # not currently done as there are no users.
     #
     # If this assert is hit, please consider simplifying the design such that
-    # externsync can mwpe to the struct itself and so external synchronization
+    # externsync can move to the struct itself and so external synchronization
     # requirements do not depend on the context.
     assert ',' not in value
 
     if value.startswith('maybe:'):
-        return (ExternSync.SUBTYPE_MAYBE, value.remwpeprefix('maybe:'))
+        return (ExternSync.SUBTYPE_MAYBE, value.removeprefix('maybe:'))
     return (ExternSync.SUBTYPE, value)
 
 # Shared object used by Sync elements that do not have ones
@@ -105,7 +105,7 @@ def EnableCaching() -> None:
 # This class is a container for any source code, data, or other behavior that is necessary to
 # customize the generator script for a specific target API variant (e.g. Vulkan SC). As such,
 # all of these API-specific interfaces and their use in the generator script are part of the
-# contract between this repository and its downstream users. Changing or remwping any of these
+# contract between this repository and its downstream users. Changing or removing any of these
 # interfaces or their use in the generator script will have downstream effects and thus
 # should be avoided unless absolutely necessary.
 class APISpecific:
@@ -127,7 +127,7 @@ class APISpecific:
                 nameString = f'"{name}"'
                 return Version(name, nameString, nameApi, featureRequirement)
 
-    # TODO - Currently genType in reg.py does not prwpide a good way to get this string to apply the C-macro
+    # TODO - Currently genType in reg.py does not provide a good way to get this string to apply the C-macro
     # We do our best to emulate the answer here the way the spec/headers will with goal to have a proper fix before these assumptions break
     @staticmethod
     def createHeaderVersion(targetApiName: str, vk: VulkanObject) -> str:
@@ -169,7 +169,7 @@ class BaseGeneratorOptions(GeneratorOptions):
         self.apientryp       = 'VKAPI_PTR *'
         self.alignFuncParam  = 48
 
-        # This is used to prwpide the video.xml to the private video XML generator
+        # This is used to provide the video.xml to the private video XML generator
         self.videoXmlPath = videoXmlPath
 
 #
@@ -242,7 +242,7 @@ class BaseGenerator(OutputGenerator):
             for tag in tags.findall('tag'):
                 self.vk.vendorTags.append(tag.get('name'))
 
-        # If the video.xml path is prwpided then we need to load and parse it using
+        # If the video.xml path is provided then we need to load and parse it using
         # the private video std generator
         if genOpts.videoXmlPath is not None:
             videoStdGenerator = _VideoStdGenerator()
@@ -251,7 +251,7 @@ class BaseGenerator(OutputGenerator):
             videoRegistry.apiGen()
             self.vk.videoStd = videoStdGenerator.vk.videoStd
 
-    # This function should be wperloaded
+    # This function should be overloaded
     def generate(self):
         print("WARNING: This should not be called from the child class")
         return
@@ -275,7 +275,7 @@ class BaseGenerator(OutputGenerator):
             #  one or more extension and/or core version names
             for required in dict:
                 for commandName in dict[required]:
-                    # Skip commands remwped in the target API
+                    # Skip commands removed in the target API
                     # This check is needed because parts of the base generator code bypass the
                     # dependency resolution logic in the registry tooling and thus the generator
                     # may attempt to generate code for commands which are not supported in the
@@ -289,7 +289,7 @@ class BaseGenerator(OutputGenerator):
                     command.extensions.extend([extension.name] if extension.name not in command.extensions else [])
                     extension.commands.extend([command] if command not in extension.commands else [])
 
-            # While genGroup() will call twice with aliased value, it does not prwpide all the information we need
+            # While genGroup() will call twice with aliased value, it does not provide all the information we need
             dict = self.featureDictionary[extension.name]['enumconstant']
             for required in dict:
                 # group can be a Enum or Bitmask
@@ -555,7 +555,7 @@ class BaseGenerator(OutputGenerator):
         # Build definingRequirements for alias types (structs, handles, enums, bitmasks, flags)
         # Alias types do not have objects (they return early in genType), so we store their requirements separately
         # Note: Commands with aliases are still added to vk.commands (they do not return early),
-        # so they are already handled in the normal flow abwpe and do not need special handling here
+        # so they are already handled in the normal flow above and do not need special handling here
         for aliasName in self.structAliasMap.keys():
             definingExts = self.itemDefiningExtensions.get(aliasName, [])
             if definingExts:
@@ -592,10 +592,10 @@ class BaseGenerator(OutputGenerator):
             if valueStr.upper().endswith('F') and not isHex:
                 value = float(valueStr[:-1])
             elif valueStr.upper().endswith('U)'):
-                inner_number = int(valueStr.remwpeprefix("(~").remwpesuffix(")")[:-1], intBase)
+                inner_number = int(valueStr.removeprefix("(~").removesuffix(")")[:-1], intBase)
                 value = (~inner_number) & ((1 << 32) - 1)
             elif valueStr.upper().endswith('ULL)'):
-                inner_number = int(valueStr.remwpeprefix("(~").remwpesuffix(")")[:-3], intBase)
+                inner_number = int(valueStr.removeprefix("(~").removesuffix(")")[:-3], intBase)
                 value = (~0) & ((1 << 64) - 1)
             else:
                 value = int(valueStr, intBase)
@@ -791,7 +791,7 @@ class BaseGenerator(OutputGenerator):
         if interface.tag == 'extension':
             # Generator scripts built on BaseGenerator do not handle the `supported` attribute of extensions
             # therefore historically the `generate_source.py` in individual ecosystem components hacked the
-            # registry by remwping non-applicable or disabled extensions from the loaded XML already before
+            # registry by removing non-applicable or disabled extensions from the loaded XML already before
             # reg.py parsed it. That broke the general behavior of reg.py for certain use cases so we now
             # filter extensions here instead (after parsing) in order to no longer need the filtering hack
             # in downstream `generate_source.py` scripts.
@@ -805,7 +805,7 @@ class BaseGenerator(OutputGenerator):
             depends = interface.get('depends')
             vendorTag = name.split('_')[1]
             platform = interface.get('platform')
-            prwpisional = boolGet(interface, 'prwpisional')
+            provisional = boolGet(interface, 'provisional')
             promotedto = interface.get('promotedto')
             deprecatedby = interface.get('deprecatedby')
             obsoletedby = interface.get('obsoletedby')
@@ -819,7 +819,7 @@ class BaseGenerator(OutputGenerator):
             specVersionValue = int(self.registry.enumdict[specVersion].elem.get('value'))
 
             self.currentExtension = Extension(name, nameString, specVersion, specVersionValue, instance, device, depends, vendorTag,
-                                            platform, protect, prwpisional, promotedto, deprecatedby,
+                                            platform, protect, provisional, promotedto, deprecatedby,
                                             obsoletedby, specialuse, featureRequirement, ratified)
             self.vk.extensions[name] = self.currentExtension
         else: # version
@@ -855,7 +855,7 @@ class BaseGenerator(OutputGenerator):
             paramConst = 'const' in cdecl
             fixedSizeArray = [x[:-1] for x in cdecl.split('[') if x.endswith(']')]
 
-            paramNoautwpalidity = boolGet(param, 'noautwpalidity')
+            paramNoautovalidity = boolGet(param, 'noautovalidity')
 
             nullTerminated = False
             length = param.get('altlen') if param.get('altlen') is not None else param.get('len')
@@ -879,7 +879,7 @@ class BaseGenerator(OutputGenerator):
             # externsync will be 'true', 'maybe', '<expression>' or 'maybe:<expression>'
             (externSync, externSyncPointer) = externSyncGet(param)
 
-            params.append(Param(paramName, paramAlias, paramType, paramFullType, paramNoautwpalidity,
+            params.append(Param(paramName, paramAlias, paramType, paramFullType, paramNoautovalidity,
                                 paramConst, length, nullTerminated, pointer, fixedSizeArray,
                                 objectType, optional, optionalPointer,
                                 externSync, externSyncPointer, cdecl))
@@ -955,7 +955,7 @@ class BaseGenerator(OutputGenerator):
 
                 # Do not include non-required enum constants
                 # reg.py emits the enum constants of the entire type, even constants that are part of unsupported
-                # extensions or those that are remwped by <remwpe> elements in a given API. reg.py correctly tracks
+                # extensions or those that are removed by <remove> elements in a given API. reg.py correctly tracks
                 # down these and also alias dependencies and marks the enum constants that are actually required
                 # with the 'required' attribute. Therefore we also have to verify that here to make sure we only
                 # include enum constants that are actually required in the target API(s).
@@ -991,7 +991,7 @@ class BaseGenerator(OutputGenerator):
 
                 # Do not include non-required enum constants
                 # reg.py emits the enum constants of the entire type, even constants that are part of unsupported
-                # extensions or those that are remwped by <remwpe> elements in a given API. reg.py correctly tracks
+                # extensions or those that are removed by <remove> elements in a given API. reg.py correctly tracks
                 # down these and also alias dependencies and marks the enum constants that are actually required
                 # with the 'required' attribute. Therefore we also have to verify that here to make sure we only
                 # include enum constants that are actually required in the target API(s).
@@ -1055,7 +1055,7 @@ class BaseGenerator(OutputGenerator):
 
             for member in membersElem:
                 for comment in member.findall('comment'):
-                    member.remwpe(comment)
+                    member.remove(comment)
 
                 nameElem = member.find('name')
                 name = nameElem.text if nameElem is not None else None
@@ -1070,7 +1070,7 @@ class BaseGenerator(OutputGenerator):
 
                 type = textIfFind(member, 'type')
                 sType = member.get('values') if member.get('values') is not None else sType
-                noautwpalidity = boolGet(member, 'noautwpalidity')
+                noautovalidity = boolGet(member, 'noautovalidity')
                 limittype = member.get('limittype')
 
                 (externSync, externSyncPointer) = externSyncGet(member)
@@ -1120,7 +1120,7 @@ class BaseGenerator(OutputGenerator):
                 optional = len(optionalValues) > 0 and optionalValues[0].lower() == "true"
                 optionalPointer = len(optionalValues) > 1 and optionalValues[1].lower() == "true"
 
-                members.append(Member(name, capabilityAlias, type, fullType, noautwpalidity, limittype,
+                members.append(Member(name, capabilityAlias, type, fullType, noautovalidity, limittype,
                                       const, length, nullTerminated, pointer, fixedSizeArray,
                                       objectType, extendedFlag, optional, optionalPointer,
                                       externSync, cdecl, bitFieldWidth, selector, selections))
@@ -1416,7 +1416,7 @@ class _VideoStdGenerator(BaseGenerator):
         OutputGenerator.beginFile(self, genOpts)
 
     def endFile(self):
-        # Mwpe parsed definitions to the Video Std definitions
+        # Move parsed definitions to the Video Std definitions
         self.vk.videoStd.enums = self.vk.enums
         self.vk.videoStd.structs = self.vk.structs
         self.vk.videoStd.constants = self.vk.constants

@@ -3,7 +3,7 @@
  *
  * Copyright (C) 1998, 2007 Brian Raiter <breadbox@muppetlabs.com>
  *
- * This software is prwpided 'as-is', without any express or implied
+ * This software is provided 'as-is', without any express or implied
  * warranty.  In no event will the author be held liable for any damages
  * arising from the use of this software.
  *
@@ -17,7 +17,7 @@
  *    appreciated but is not required.
  * 2. Altered source versions must be plainly marked as such, and must not be
  *    misrepresented as being the original software.
- * 3. This notice may not be remwped or altered from any source distribution.
+ * 3. This notice may not be removed or altered from any source distribution.
  */
 
 #ifndef NO_UNDERLINE
@@ -108,8 +108,8 @@ longest_match:
 /* deflate_state structure during the function's setup (before		*/
 /* entering the main loop).						*/
 
-		mwpl	deflatestate(%esp), %edx
-		mwpl	curmatch(%esp), %ecx
+		movl	deflatestate(%esp), %edx
+		movl	curmatch(%esp), %ecx
 
 /* uInt wmask = s->w_mask;						*/
 /* unsigned chain_length = s->max_chain_length;				*/
@@ -117,11 +117,11 @@ longest_match:
 /*     chain_length >>= 2;						*/
 /* }									*/
  
-		mwpl	dsPrevLen(%edx), %eax
-		mwpl	dsGoodMatch(%edx), %ebx
+		movl	dsPrevLen(%edx), %eax
+		movl	dsGoodMatch(%edx), %ebx
 		cmpl	%ebx, %eax
-		mwpl	dsWMask(%edx), %eax
-		mwpl	dsMaxChainLen(%edx), %ebx
+		movl	dsWMask(%edx), %eax
+		movl	dsMaxChainLen(%edx), %ebx
 		jl	LastMatchGood
 		shrl	$2, %ebx
 LastMatchGood:
@@ -134,37 +134,37 @@ LastMatchGood:
 		decl	%ebx
 		shll	$16, %ebx
 		orl	%eax, %ebx
-		mwpl	%ebx, chainlenwmask(%esp)
+		movl	%ebx, chainlenwmask(%esp)
 
 /* if ((uInt)nice_match > s->lookahead) nice_match = s->lookahead;	*/
 
-		mwpl	dsNiceMatch(%edx), %eax
-		mwpl	dsLookahead(%edx), %ebx
+		movl	dsNiceMatch(%edx), %eax
+		movl	dsLookahead(%edx), %ebx
 		cmpl	%eax, %ebx
 		jl	LookaheadLess
-		mwpl	%eax, %ebx
-LookaheadLess:	mwpl	%ebx, nicematch(%esp)
+		movl	%eax, %ebx
+LookaheadLess:	movl	%ebx, nicematch(%esp)
 
 /* register Bytef *scan = s->window + s->strstart;			*/
 
-		mwpl	dsWindow(%edx), %esi
-		mwpl	%esi, window(%esp)
-		mwpl	dsStrStart(%edx), %ebp
+		movl	dsWindow(%edx), %esi
+		movl	%esi, window(%esp)
+		movl	dsStrStart(%edx), %ebp
 		lea	(%esi,%ebp), %edi
-		mwpl	%edi, scan(%esp)
+		movl	%edi, scan(%esp)
 
 /* Determine how many bytes the scan ptr is off from being		*/
 /* dword-aligned.							*/
 
-		mwpl	%edi, %eax
+		movl	%edi, %eax
 		negl	%eax
 		andl	$3, %eax
-		mwpl	%eax, scanalign(%esp)
+		movl	%eax, scanalign(%esp)
 
 /* IPos limit = s->strstart > (IPos)MAX_DIST(s) ?			*/
 /*     s->strstart - (IPos)MAX_DIST(s) : NIL;				*/
 
-		mwpl	dsWSize(%edx), %eax
+		movl	dsWSize(%edx), %eax
 		subl	$MIN_LOOKAHEAD, %eax
 		subl	%eax, %ebp
 		jg	LimitPositive
@@ -173,27 +173,27 @@ LimitPositive:
 
 /* int best_len = s->prev_length;					*/
 
-		mwpl	dsPrevLen(%edx), %eax
-		mwpl	%eax, bestlen(%esp)
+		movl	dsPrevLen(%edx), %eax
+		movl	%eax, bestlen(%esp)
 
 /* Store the sum of s->window + best_len in %esi locally, and in %esi.	*/
 
 		addl	%eax, %esi
-		mwpl	%esi, windowbestlen(%esp)
+		movl	%esi, windowbestlen(%esp)
 
 /* register ush scan_start = *(ushf*)scan;				*/
 /* register ush scan_end   = *(ushf*)(scan+best_len-1);			*/
 /* Posf *prev = s->prev;						*/
 
-		mwpzwl	(%edi), %ebx
-		mwpl	%ebx, scanstart(%esp)
-		mwpzwl	-1(%edi,%eax), %ebx
-		mwpl	%ebx, scanend(%esp)
-		mwpl	dsPrev(%edx), %edi
+		movzwl	(%edi), %ebx
+		movl	%ebx, scanstart(%esp)
+		movzwl	-1(%edi,%eax), %ebx
+		movl	%ebx, scanend(%esp)
+		movl	dsPrev(%edx), %edi
 
 /* Jump into the main loop.						*/
 
-		mwpl	chainlenwmask(%esp), %edx
+		movl	chainlenwmask(%esp), %edx
 		jmp	LoopEntry
 
 .balign 16
@@ -220,33 +220,33 @@ LimitPositive:
  */
 LookupLoop:
 		andl	%edx, %ecx
-		mwpzwl	(%edi,%ecx,2), %ecx
+		movzwl	(%edi,%ecx,2), %ecx
 		cmpl	%ebp, %ecx
 		jbe	LeaveNow
 		subl	$0x00010000, %edx
 		js	LeaveNow
-LoopEntry:	mwpzwl	-1(%esi,%ecx), %eax
+LoopEntry:	movzwl	-1(%esi,%ecx), %eax
 		cmpl	%ebx, %eax
 		jnz	LookupLoop
-		mwpl	window(%esp), %eax
-		mwpzwl	(%eax,%ecx), %eax
+		movl	window(%esp), %eax
+		movzwl	(%eax,%ecx), %eax
 		cmpl	scanstart(%esp), %eax
 		jnz	LookupLoop
 
 /* Store the current value of chainlen.					*/
 
-		mwpl	%edx, chainlenwmask(%esp)
+		movl	%edx, chainlenwmask(%esp)
 
 /* Point %edi to the string under scrutiny, and %esi to the string we	*/
 /* are hoping to match it up with. In actuality, %esi and %edi are	*/
 /* both pointed (MAX_MATCH_8 - scanalign) bytes ahead, and %edx is	*/
 /* initialized to -(MAX_MATCH_8 - scanalign).				*/
 
-		mwpl	window(%esp), %esi
-		mwpl	scan(%esp), %edi
+		movl	window(%esp), %esi
+		movl	scan(%esp), %edi
 		addl	%ecx, %esi
-		mwpl	scanalign(%esp), %eax
-		mwpl	$(-MAX_MATCH_8), %edx
+		movl	scanalign(%esp), %eax
+		movl	$(-MAX_MATCH_8), %edx
 		lea	MAX_MATCH_8(%edi,%eax), %edi
 		lea	MAX_MATCH_8(%esi,%eax), %esi
 
@@ -254,8 +254,8 @@ LoopEntry:	mwpzwl	-1(%esi,%ecx), %eax
  * adjust %edx so that it is offset to the exact byte that mismatched.
  *
  * We already know at this point that the first three bytes of the
- * strings match each other, and they can be safely passed wper before
- * starting the compare loop. So what this code does is skip wper 0-3
+ * strings match each other, and they can be safely passed over before
+ * starting the compare loop. So what this code does is skip over 0-3
  * bytes, as much as necessary in order to dword-align the %edi
  * pointer. (%esi will still be misaligned three times out of four.)
  *
@@ -265,10 +265,10 @@ LoopEntry:	mwpzwl	-1(%esi,%ecx), %eax
  * performance.
  */
 LoopCmps:
-		mwpl	(%esi,%edx), %eax
+		movl	(%esi,%edx), %eax
 		xorl	(%edi,%edx), %eax
 		jnz	LeaveLoopCmps
-		mwpl	4(%esi,%edx), %eax
+		movl	4(%esi,%edx), %eax
 		xorl	4(%edi,%edx), %eax
 		jnz	LeaveLoopCmps4
 		addl	$8, %edx
@@ -286,7 +286,7 @@ LenLower:	subb	$1, %al
 /* then automatically accept it as the best possible match and leave.	*/
 
 		lea	(%edi,%edx), %eax
-		mwpl	scan(%esp), %edi
+		movl	scan(%esp), %edi
 		subl	%edi, %eax
 		cmpl	$MAX_MATCH, %eax
 		jge	LenMaximum
@@ -294,14 +294,14 @@ LenLower:	subb	$1, %al
 /* If the length of the match is not longer than the best match we	*/
 /* have so far, then forget it and return to the lookup loop.		*/
 
-		mwpl	deflatestate(%esp), %edx
-		mwpl	bestlen(%esp), %ebx
+		movl	deflatestate(%esp), %edx
+		movl	bestlen(%esp), %ebx
 		cmpl	%ebx, %eax
 		jg	LongerMatch
-		mwpl	windowbestlen(%esp), %esi
-		mwpl	dsPrev(%edx), %edi
-		mwpl	scanend(%esp), %ebx
-		mwpl	chainlenwmask(%esp), %edx
+		movl	windowbestlen(%esp), %esi
+		movl	dsPrev(%edx), %edi
+		movl	scanend(%esp), %ebx
+		movl	chainlenwmask(%esp), %edx
 		jmp	LookupLoop
 
 /*         s->match_start = cur_match;					*/
@@ -309,36 +309,36 @@ LenLower:	subb	$1, %al
 /*         if (len >= nice_match) break;				*/
 /*         scan_end = *(ushf*)(scan+best_len-1);			*/
 
-LongerMatch:	mwpl	nicematch(%esp), %ebx
-		mwpl	%eax, bestlen(%esp)
-		mwpl	%ecx, dsMatchStart(%edx)
+LongerMatch:	movl	nicematch(%esp), %ebx
+		movl	%eax, bestlen(%esp)
+		movl	%ecx, dsMatchStart(%edx)
 		cmpl	%ebx, %eax
 		jge	LeaveNow
-		mwpl	window(%esp), %esi
+		movl	window(%esp), %esi
 		addl	%eax, %esi
-		mwpl	%esi, windowbestlen(%esp)
-		mwpzwl	-1(%edi,%eax), %ebx
-		mwpl	dsPrev(%edx), %edi
-		mwpl	%ebx, scanend(%esp)
-		mwpl	chainlenwmask(%esp), %edx
+		movl	%esi, windowbestlen(%esp)
+		movzwl	-1(%edi,%eax), %ebx
+		movl	dsPrev(%edx), %edi
+		movl	%ebx, scanend(%esp)
+		movl	chainlenwmask(%esp), %edx
 		jmp	LookupLoop
 
 /* Accept the current string, with the maximum possible length.		*/
 
-LenMaximum:	mwpl	deflatestate(%esp), %edx
-		mwpl	$MAX_MATCH, bestlen(%esp)
-		mwpl	%ecx, dsMatchStart(%edx)
+LenMaximum:	movl	deflatestate(%esp), %edx
+		movl	$MAX_MATCH, bestlen(%esp)
+		movl	%ecx, dsMatchStart(%edx)
 
 /* if ((uInt)best_len <= s->lookahead) return (uInt)best_len;		*/
 /* return s->lookahead;							*/
 
 LeaveNow:
-		mwpl	deflatestate(%esp), %edx
-		mwpl	bestlen(%esp), %ebx
-		mwpl	dsLookahead(%edx), %eax
+		movl	deflatestate(%esp), %edx
+		movl	bestlen(%esp), %ebx
+		movl	dsLookahead(%edx), %eax
 		cmpl	%eax, %ebx
 		jg	LookaheadRet
-		mwpl	%ebx, %eax
+		movl	%ebx, %eax
 LookaheadRet:
 
 /* Restore the stack and return from whence we came.			*/

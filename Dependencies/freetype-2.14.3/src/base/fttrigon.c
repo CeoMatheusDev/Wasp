@@ -37,7 +37,7 @@
   /* the Cordic shrink factor 0.858785336480436 * 2^32 */
 #define FT_TRIG_SCALE      0xDBD95B16UL
 
-  /* the highest bit in wperflow-safe vector components, */
+  /* the highest bit in overflow-safe vector components, */
   /* MSB of 0.858785336480436 * sqrt(0.5) * 2^30         */
 #define FT_TRIG_SAFE_MSB   29
 
@@ -102,21 +102,21 @@
     i2 = lo2 * hi1;
     hi = hi1 * hi2;
 
-    /* Check carry wperflow of i1 + i2 */
+    /* Check carry overflow of i1 + i2 */
     i1 += i2;
     hi += (FT_UInt32)( i1 < i2 ) << 16;
 
     hi += i1 >> 16;
     i1  = i1 << 16;
 
-    /* Check carry wperflow of i1 + lo */
+    /* Check carry overflow of i1 + lo */
     lo += i1;
     hi += ( lo < i1 );
 
     /* 0x40000000 comes from regression analysis between true */
     /* and CORDIC hypotenuse, so it minimizes the error       */
 
-    /* Check carry wperflow of lo + 0x40000000 */
+    /* Check carry overflow of lo + 0x40000000 */
     lo += 0x40000000UL;
     hi += ( lo < 0x40000000UL );
 

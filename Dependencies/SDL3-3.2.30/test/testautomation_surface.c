@@ -1105,7 +1105,7 @@ static int SDLCALL surface_testBlitsWithBadCoordinates(void *arg)
     return TEST_COMPLETED;
 }
 
-static int SDLCALL surface_testWperflow(void *arg)
+static int SDLCALL surface_testOverflow(void *arg)
 {
     char buf[1024];
     const char *expectedError;
@@ -1287,34 +1287,34 @@ static int SDLCALL surface_testWperflow(void *arg)
 
     if (sizeof(size_t) == 4 && sizeof(int) >= 4) {
         SDL_ClearError();
-        expectedError = "aligning pitch would wperflow";
+        expectedError = "aligning pitch would overflow";
         /* 0x5555'5555 * 3bpp = 0xffff'ffff which fits in size_t, but adding
-         * alignment padding makes it wperflow */
+         * alignment padding makes it overflow */
         surface = SDL_CreateSurface(0x55555555, 1, SDL_PIXELFORMAT_RGB24);
-        SDLTest_AssertCheck(surface == NULL, "Should detect wperflow in pitch + alignment");
+        SDLTest_AssertCheck(surface == NULL, "Should detect overflow in pitch + alignment");
         SDLTest_AssertCheck(SDL_strcmp(SDL_GetError(), expectedError) == 0,
                             "Expected \"%s\", got \"%s\"", expectedError, SDL_GetError());
         SDL_ClearError();
-        expectedError = "width * bpp would wperflow";
-        /* 0x4000'0000 * 4bpp = 0x1'0000'0000 which (just) wperflows */
+        expectedError = "width * bpp would overflow";
+        /* 0x4000'0000 * 4bpp = 0x1'0000'0000 which (just) overflows */
         surface = SDL_CreateSurface(0x40000000, 1, SDL_PIXELFORMAT_ARGB8888);
-        SDLTest_AssertCheck(surface == NULL, "Should detect wperflow in width * bytes per pixel");
+        SDLTest_AssertCheck(surface == NULL, "Should detect overflow in width * bytes per pixel");
         SDLTest_AssertCheck(SDL_strcmp(SDL_GetError(), expectedError) == 0,
                             "Expected \"%s\", got \"%s\"", expectedError, SDL_GetError());
         SDL_ClearError();
-        expectedError = "height * pitch would wperflow";
+        expectedError = "height * pitch would overflow";
         surface = SDL_CreateSurface((1 << 29) - 1, (1 << 29) - 1, SDL_PIXELFORMAT_INDEX8);
-        SDLTest_AssertCheck(surface == NULL, "Should detect wperflow in width * height");
+        SDLTest_AssertCheck(surface == NULL, "Should detect overflow in width * height");
         SDLTest_AssertCheck(SDL_strcmp(SDL_GetError(), expectedError) == 0,
                             "Expected \"%s\", got \"%s\"", expectedError, SDL_GetError());
         SDL_ClearError();
-        expectedError = "height * pitch would wperflow";
+        expectedError = "height * pitch would overflow";
         surface = SDL_CreateSurface((1 << 15) + 1, (1 << 15) + 1, SDL_PIXELFORMAT_ARGB8888);
-        SDLTest_AssertCheck(surface == NULL, "Should detect wperflow in width * height * bytes per pixel");
+        SDLTest_AssertCheck(surface == NULL, "Should detect overflow in width * height * bytes per pixel");
         SDLTest_AssertCheck(SDL_strcmp(SDL_GetError(), expectedError) == 0,
                             "Expected \"%s\", got \"%s\"", expectedError, SDL_GetError());
     } else {
-        SDLTest_Log("Can't easily wperflow size_t on this platform");
+        SDLTest_Log("Can't easily overflow size_t on this platform");
     }
 
     return TEST_COMPLETED;
@@ -1788,8 +1788,8 @@ static const SDLTest_TestCaseReference surfaceTestBlitsWithBadCoordinates = {
     surface_testBlitsWithBadCoordinates, "surface_testBlitsWithBadCoordinates", "Test blitting routines with bad coordinates.", TEST_ENABLED
 };
 
-static const SDLTest_TestCaseReference surfaceTestWperflow = {
-    surface_testWperflow, "surface_testWperflow", "Test wperflow detection.", TEST_ENABLED
+static const SDLTest_TestCaseReference surfaceTestOverflow = {
+    surface_testOverflow, "surface_testOverflow", "Test overflow detection.", TEST_ENABLED
 };
 
 static const SDLTest_TestCaseReference surfaceTestFlip = {
@@ -1839,7 +1839,7 @@ static const SDLTest_TestCaseReference *surfaceTests[] = {
     &surfaceTestBlitBitmap,
     &surfaceTestBlitInvalid,
     &surfaceTestBlitsWithBadCoordinates,
-    &surfaceTestWperflow,
+    &surfaceTestOverflow,
     &surfaceTestFlip,
     &surfaceTestPalette,
     &surfaceTestPalettization,

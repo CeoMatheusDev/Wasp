@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #ifndef SDL_thread_h_
@@ -241,7 +241,7 @@ extern SDL_DECLSPEC SDL_Thread * SDLCALL SDL_CreateThread(SDL_ThreadFunction fn,
  * requirements for thread naming conventions, so long as the string is
  * null-terminated UTF-8, but these guidelines are helpful in choosing a name:
  *
- * https://stackwperflow.com/questions/149932/naming-conventions-for-threads
+ * https://stackoverflow.com/questions/149932/naming-conventions-for-threads
  *
  * If a system imposes requirements, SDL will try to munge the string for it
  * (truncate, etc), but the original string contents will be available from
@@ -472,7 +472,7 @@ extern SDL_DECLSPEC SDL_ThreadState SDLCALL SDL_GetThreadState(SDL_Thread *threa
  * useful for long-running threads that nothing needs to synchronize with or
  * further manage. When a detached thread is done, it simply goes away.
  *
- * There is no way to recwper the return code of a detached thread. If you
+ * There is no way to recover the return code of a detached thread. If you
  * need this, don't detach the thread and instead use SDL_WaitThread().
  *
  * Once a thread is detached, you should usually assume the SDL_Thread isn't

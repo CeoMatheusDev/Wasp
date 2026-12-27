@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -78,7 +78,7 @@ bool WpCore::BuildSystem::BuildSettings::IsValid(std::string& p_error) const
 
 	if (outputDirectory.empty())
 	{
-		p_error = "No output directory was prwpided.";
+		p_error = "No output directory was provided.";
 		return false;
 	}
 

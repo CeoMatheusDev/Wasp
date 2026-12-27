@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,12 +30,12 @@ namespace WpEditor::Panels
 		* Update the controllable view (Handle inputs)
 		* @param p_deltaTime
 		*/
-		virtual void Update(float p_deltaTime) wperride;
+		virtual void Update(float p_deltaTime) override;
 
 		/**
 		* Prepare the renderer for rendering
 		*/
-		virtual void InitFrame() wperride;
+		virtual void InitFrame() override;
 
 		/**
 		* Reset the camera transform to its initial value
@@ -50,7 +50,7 @@ namespace WpEditor::Panels
 		/**
 		* Returns the camera used by the camera controller
 		*/
-		virtual WpRendering::Entities::Camera* GetCamera() wperride;
+		virtual WpRendering::Entities::Camera* GetCamera() override;
 
 		/**
 		* Returns the grid color of the view

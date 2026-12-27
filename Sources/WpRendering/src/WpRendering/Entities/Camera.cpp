@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -12,7 +12,7 @@
 WpRendering::Entities::Camera::Camera(WpTools::Utils::OptRef<WpMaths::FTransform> p_transform) :
 	Entity{ p_transform },
 	m_projectionMode(Settings::EProjectionMode::PERSPECTIVE),
-	m_fwp(60.0f),
+	m_fov(60.0f),
 	m_size(5.0f),
 	m_near(0.1f),
 	m_far(1000.f),
@@ -67,9 +67,9 @@ const WpMaths::FQuaternion& WpRendering::Entities::Camera::GetRotation() const
 	return transform->GetWorldRotation();
 }
 
-float WpRendering::Entities::Camera::GetFwp() const
+float WpRendering::Entities::Camera::GetFov() const
 {
-	return m_fwp;
+	return m_fov;
 }
 
 float WpRendering::Entities::Camera::GetSize() const
@@ -167,9 +167,9 @@ void WpRendering::Entities::Camera::SetRotation(const WpMaths::FQuaternion& p_ro
 	transform->SetWorldRotation(p_rotation);
 }
 
-void WpRendering::Entities::Camera::SetFwp(float p_value)
+void WpRendering::Entities::Camera::SetFov(float p_value)
 {
-	m_fwp = p_value;
+	m_fov = p_value;
 }
 
 void WpRendering::Entities::Camera::SetSize(float p_value)
@@ -235,7 +235,7 @@ WpMaths::FMatrix4 WpRendering::Entities::Camera::CalculateProjectionMatrix(uint1
         return FMatrix4::CreateOrthographic(m_size, ratio, m_near, m_far);
 
     case EProjectionMode::PERSPECTIVE: 
-        return FMatrix4::CreatePerspective(m_fwp, ratio, m_near, m_far);
+        return FMatrix4::CreatePerspective(m_fov, ratio, m_near, m_far);
 
     default:
         return FMatrix4::Identity;

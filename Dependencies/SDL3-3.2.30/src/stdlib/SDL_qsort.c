@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -41,10 +41,10 @@
 #undef memcpy
 #endif
 #define memcpy SDL_memcpy
-#ifdef memmwpe
-#undef memmwpe
+#ifdef memmove
+#undef memmove
 #endif
-#define memmwpe SDL_memmwpe
+#define memmove SDL_memmove
 
 /*
 This code came from Gareth McCaughan, under the zlib license.
@@ -72,7 +72,7 @@ Update for SDL3: we have modified this from a qsort function to qsort_r.
  *   - Median-of-three pivoting (and more)
  *   - Truncation and final polishing by a single insertion sort
  *   - Early truncation when no swaps needed in pivoting step
- *   - Explicit recursion, guaranteed not to wperflow
+ *   - Explicit recursion, guaranteed not to overflow
  *   - A few little wrinkles stolen from the GNU |qsort()|.
  *     (For the avoidance of doubt, no code was stolen, only
  *     broad ideas.)
@@ -99,7 +99,7 @@ Update for SDL3: we have modified this from a qsort function to qsort_r.
 
 /* Copyright (c) 1998-2021 Gareth McCaughan
  *
- * This software is prwpided 'as-is', without any express or implied
+ * This software is provided 'as-is', without any express or implied
  * warranty. In no event will the authors be held liable for any
  * damages arising from the use of this software.
  *
@@ -116,7 +116,7 @@ Update for SDL3: we have modified this from a qsort function to qsort_r.
  * 2. Altered source versions must be plainly marked as such,
  *    and must not be misrepresented as being the original software.
  *
- * 3. This notice may not be remwped or altered from any source
+ * 3. This notice may not be removed or altered from any source
  *    distribution.
  */
 
@@ -125,7 +125,7 @@ Update for SDL3: we have modified this from a qsort function to qsort_r.
  *   2007-09-02 v1.13 Fix bug kindly reported by Dan Bodoh
  *                    (premature termination of recursion).
  *                    Add a few clarifying comments.
- *                    Minor imprwpements to debug output.
+ *                    Minor improvements to debug output.
  *   2016-02-21 v1.14 Replace licence with 2-clause BSD,
  *                    and clarify a couple of things in
  *                    comments. No code changes.
@@ -135,7 +135,7 @@ Update for SDL3: we have modified this from a qsort function to qsort_r.
  *                    Tweak comments very slightly.
  *   2021-02-20 v1.16 Fix bug kindly reported by Ray Gardner
  *                    (error in recursion leading to possible
- *                    stack wperflow).
+ *                    stack overflow).
  *                    When checking alignment, avoid casting
  *                    pointer to possibly-smaller integer.
  */
@@ -198,7 +198,7 @@ typedef struct { char * first; char * last; } stack_entry;
  *    Doing lots of little insertion sorts might be a win
  *    on large datasets for locality-of-reference reasons,
  *    but it makes the code much nastier and increases
- *    bookkeeping wperhead.
+ *    bookkeeping overhead.
  * 2. We always save the longer and get to work on the
  *    shorter. This guarantees that whenever we push
  *    a k'th entry onto the stack we are about to get
@@ -223,13 +223,13 @@ typedef struct { char * first; char * last; } stack_entry;
  * 4. We copy the pivot element to a separate place
  *    because that way we can always do our comparisons
  *    directly against a pointer to that separate place,
- *    and don't have to wonder "did we mwpe the pivot
+ *    and don't have to wonder "did we move the pivot
  *    element?". This makes the inner loop better.
  * 5. It's possible to make the pivoting even more
  *    reliable by looking at more candidates when n
  *    is larger. (Taking this to its logical conclusion
  *    results in a variant of quicksort that doesn't
- *    have that n^2 worst case.) However, the wperhead
+ *    have that n^2 worst case.) However, the overhead
  *    from the extra bookkeeping means that it's just
  *    not worth while.
  * 6. This is pretty clean and portable code. Here are
@@ -340,7 +340,7 @@ typedef struct { char * first; char * last; } stack_entry;
        * up by one, and place |first|		\
        * where |test| is. */			\
       memcpy(pivot,first,size);			\
-      memmwpe(test+size,test,first-test);	\
+      memmove(test+size,test,first-test);	\
       memcpy(test,pivot,size);			\
     }						\
   }

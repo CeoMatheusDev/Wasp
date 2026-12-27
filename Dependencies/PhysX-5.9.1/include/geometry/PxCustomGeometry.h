@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ namespace physx
 	class PxMassProperties;
 
 	/**
-	\brief Custom geometry class. This class allows user to create custom geometries by prwpiding a set of virtual callback functions.
+	\brief Custom geometry class. This class allows user to create custom geometries by providing a set of virtual callback functions.
 	*/
 	class PxCustomGeometry : public PxGeometry
 	{
@@ -81,7 +81,7 @@ namespace physx
 
 			\return  Unique ID of a custom geometry type.
 
-			\note User should use DECLARE_CUSTOM_GEOMETRY_TYPE and IMPLEMENT_CUSTOM_GEOMETRY_TYPE intead of wperwriting this function.
+			\note User should use DECLARE_CUSTOM_GEOMETRY_TYPE and IMPLEMENT_CUSTOM_GEOMETRY_TYPE intead of overwriting this function.
 			*/
 			virtual Type getCustomType() const = 0;
 
@@ -132,7 +132,7 @@ namespace physx
 				PxReal maxDist, PxHitFlags hitFlags, PxU32 maxHits, PxGeomRaycastHit* rayHits, PxU32 stride, PxRaycastThreadContext* threadContext) const = 0;
 
 			/**
-			\brief Wperlap. Test if geometries wperlap.
+			\brief Overlap. Test if geometries overlap.
 
 			\param[in] geom0			This custom geometry
 			\param[in] pose0			This custom geometry pose
@@ -140,9 +140,9 @@ namespace physx
 			\param[in] pose1			The other geometry pose
 			\param[in] threadContext	Optional user-defined per-thread context.
 
-			\return True if there is wperlap. False otherwise.
+			\return True if there is overlap. False otherwise.
 			*/
-			virtual bool wperlap(const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxWperlapThreadContext* threadContext) const = 0;
+			virtual bool overlap(const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxOverlapThreadContext* threadContext) const = 0;
 
 			/**
 			\brief Sweep. Sweep geom1 against geom0.
@@ -262,14 +262,14 @@ namespace physx
 #endif
 
 /**
-\brief Used in pair with IMPLEMENT_CUSTOM_GEOMETRY_TYPE to wperwrite Callbacks::getCustomType() callback.
+\brief Used in pair with IMPLEMENT_CUSTOM_GEOMETRY_TYPE to overwrite Callbacks::getCustomType() callback.
 */
 #define DECLARE_CUSTOM_GEOMETRY_TYPE								\
 	static ::physx::PxCustomGeometry::Type TYPE();					\
 	virtual ::physx::PxCustomGeometry::Type getCustomType() const;
 
 /**
-\brief Used in pair with DECLARE_CUSTOM_GEOMETRY_TYPE to wperwrite Callbacks::getCustomType() callback.
+\brief Used in pair with DECLARE_CUSTOM_GEOMETRY_TYPE to overwrite Callbacks::getCustomType() callback.
 */
 #define IMPLEMENT_CUSTOM_GEOMETRY_TYPE(CLASS)						\
 ::physx::PxCustomGeometry::Type CLASS::TYPE()						\

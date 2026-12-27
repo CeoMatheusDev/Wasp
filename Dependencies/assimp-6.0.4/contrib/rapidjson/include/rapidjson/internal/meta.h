@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_INTERNAL_META_H_
 #define RAPIDJSON_INTERNAL_META_H_
@@ -70,11 +70,11 @@ template <typename C1, typename C2> struct OrExpr  : OrExprCond<C1::Value, C2::V
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// AddConst, MaybeAddConst, RemwpeConst
+// AddConst, MaybeAddConst, RemoveConst
 template <typename T> struct AddConst { typedef const T Type; };
 template <bool Constify, typename T> struct MaybeAddConst : SelectIfCond<Constify, const T, T> {};
-template <typename T> struct RemwpeConst { typedef T Type; };
-template <typename T> struct RemwpeConst<const T> { typedef T Type; };
+template <typename T> struct RemoveConst { typedef T Type; };
+template <typename T> struct RemoveConst<const T> { typedef T Type; };
 
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -88,7 +88,7 @@ template <typename T> struct IsConst<const T> : TrueType {};
 
 template <typename CT, typename T>
 struct IsMoreConst
-    : AndExpr<IsSame<typename RemwpeConst<CT>::Type, typename RemwpeConst<T>::Type>,
+    : AndExpr<IsSame<typename RemoveConst<CT>::Type, typename RemoveConst<T>::Type>,
               BoolType<IsConst<CT>::Value >= IsConst<T>::Value> >::Type {};
 
 template <typename T> struct IsPointer : FalseType {};
@@ -146,30 +146,30 @@ struct DisableIf : DisableIfCond<Condition::Value, T> {};
 
 // SFINAE helpers
 struct SfinaeTag {};
-template <typename T> struct RemwpeSfinaeTag;
-template <typename T> struct RemwpeSfinaeTag<SfinaeTag&(*)(T)> { typedef T Type; };
+template <typename T> struct RemoveSfinaeTag;
+template <typename T> struct RemoveSfinaeTag<SfinaeTag&(*)(T)> { typedef T Type; };
 
-#define RAPIDJSON_REMWPEFPTR_(type) \
-    typename ::RAPIDJSON_NAMESPACE::internal::RemwpeSfinaeTag \
+#define RAPIDJSON_REMOVEFPTR_(type) \
+    typename ::RAPIDJSON_NAMESPACE::internal::RemoveSfinaeTag \
         < ::RAPIDJSON_NAMESPACE::internal::SfinaeTag&(*) type>::Type
 
 #define RAPIDJSON_ENABLEIF(cond) \
     typename ::RAPIDJSON_NAMESPACE::internal::EnableIf \
-        <RAPIDJSON_REMWPEFPTR_(cond)>::Type * = NULL
+        <RAPIDJSON_REMOVEFPTR_(cond)>::Type * = NULL
 
 #define RAPIDJSON_DISABLEIF(cond) \
     typename ::RAPIDJSON_NAMESPACE::internal::DisableIf \
-        <RAPIDJSON_REMWPEFPTR_(cond)>::Type * = NULL
+        <RAPIDJSON_REMOVEFPTR_(cond)>::Type * = NULL
 
 #define RAPIDJSON_ENABLEIF_RETURN(cond,returntype) \
     typename ::RAPIDJSON_NAMESPACE::internal::EnableIf \
-        <RAPIDJSON_REMWPEFPTR_(cond), \
-         RAPIDJSON_REMWPEFPTR_(returntype)>::Type
+        <RAPIDJSON_REMOVEFPTR_(cond), \
+         RAPIDJSON_REMOVEFPTR_(returntype)>::Type
 
 #define RAPIDJSON_DISABLEIF_RETURN(cond,returntype) \
     typename ::RAPIDJSON_NAMESPACE::internal::DisableIf \
-        <RAPIDJSON_REMWPEFPTR_(cond), \
-         RAPIDJSON_REMWPEFPTR_(returntype)>::Type
+        <RAPIDJSON_REMOVEFPTR_(cond), \
+         RAPIDJSON_REMOVEFPTR_(returntype)>::Type
 
 } // namespace internal
 RAPIDJSON_NAMESPACE_END

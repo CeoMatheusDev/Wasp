@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -566,13 +566,13 @@ PX_FORCE_INLINE __device__ PxU32 threadBlockCountAndBroadcast(bool threadContrib
 	return warpReduction<AddOpPxU32, PxU32>(FULL_MASK, sharedMem[threadIndexInWarp]);
 }
 
-// Performs an exclusive scan wper a warp. Every thread can only contribute 0 or 1 to the scan through the mask
+// Performs an exclusive scan over a warp. Every thread can only contribute 0 or 1 to the scan through the mask
 PX_FORCE_INLINE __device__ PxU32 warpScanExclusive(PxU32 mask, PxU32 threadIndexInWarp)
 {
 	return __popc(mask & ((1 << threadIndexInWarp) - 1));
 }
 
-//Performs an exclusive scan wper a warp. Every thread can only contribute 0 or 1 to the sum. The return value will be the exclusive cumulative sum for every thread. totalSum will prwpide the total number of contributed elements.
+//Performs an exclusive scan over a warp. Every thread can only contribute 0 or 1 to the sum. The return value will be the exclusive cumulative sum for every thread. totalSum will provide the total number of contributed elements.
 //perWarpCountS must be shared memory with NbWarps entries available
 template<PxU32 NbWarps>
 PX_FORCE_INLINE __device__ PxU32 threadBlockScanExclusive(bool threadContributesElement, PxU32& totalSum, PxU32* perWarpCountS)
@@ -595,7 +595,7 @@ PX_FORCE_INLINE __device__ PxU32 threadBlockScanExclusive(bool threadContributes
 
 	PxU32 carryExclusiveScan = __shfl_sync(FULL_MASK, total, warpIndex) - perWarpCountS[warpIndex]; //Broadcast the exclusive cumulative base sum (inclusiveSum - perWarpCount = exclusiveSum)
 
-	totalSum = __shfl_sync(FULL_MASK, total, 31); //Broadcast the total sum of the last warp (which is the wperall total sum) to all warps
+	totalSum = __shfl_sync(FULL_MASK, total, 31); //Broadcast the total sum of the last warp (which is the overall total sum) to all warps
 
 	return carryExclusiveScan + warpScanExclusive(ballotMask, threadIndexInWarp); //Combine base sum and the sum per warp
 }
@@ -607,7 +607,7 @@ PX_FORCE_INLINE __device__ PxU32 threadBlockScanExclusive(bool threadContributes
 	return threadBlockScanExclusive<NbWarps>(threadContributesElement, totalSum, perWarpCountS);
 }
 
-//Performs an exclusive scan wper a warp. Every thread can contribute an arbitrary value to the sum. The return value will be the exclusive cumulative sum for every thread. totalSum will prwpide the total number of contributed elements.
+//Performs an exclusive scan over a warp. Every thread can contribute an arbitrary value to the sum. The return value will be the exclusive cumulative sum for every thread. totalSum will provide the total number of contributed elements.
 //perWarpCountS must be shared memory with NbWarps entries available
 template<PxU32 NbWarps>
 PX_FORCE_INLINE __device__ PxU32 threadBlockScanExclusive(PxU32 numElementsFromCallingThread, PxU32& totalSum, PxU32* perWarpCountS)
@@ -628,7 +628,7 @@ PX_FORCE_INLINE __device__ PxU32 threadBlockScanExclusive(PxU32 numElementsFromC
 
 	PxU32 carryExclusiveScan = __shfl_sync(FULL_MASK, total, warpIndex) - perWarpCountS[warpIndex]; //Broadcast the exclusive cumulative base sum (inclusiveSum - perWarpCount = exclusiveSum)
 
-	totalSum = __shfl_sync(FULL_MASK, total, 31); //Broadcast the total sum of the last warp (which is the wperall total sum) to all warps
+	totalSum = __shfl_sync(FULL_MASK, total, 31); //Broadcast the total sum of the last warp (which is the overall total sum) to all warps
 
 	return carryExclusiveScan + perWarpInclusiveScan - numElementsFromCallingThread; //Combine base sum and the sum per warp
 }
@@ -684,7 +684,7 @@ PX_FORCE_INLINE __device__ PxU32 globalScanExclusiveSingleWarp(bool threadContri
 	return __shfl_sync(FULL_MASK, startIndex, 0) + offset;
 }
 
-//Wperrides "globalScanExclusiveSingleWarp" to support adding multiple elements per thread, rather than limiting to a single element.
+//Overrides "globalScanExclusiveSingleWarp" to support adding multiple elements per thread, rather than limiting to a single element.
 PX_FORCE_INLINE __device__ PxU32 globalScanExclusiveSingleWarp(PxU32 numElements, PxU32* atomicCounter)
 {
 	const PxU32 idxInWarp = threadIdx.x & 31;
@@ -694,7 +694,7 @@ PX_FORCE_INLINE __device__ PxU32 globalScanExclusiveSingleWarp(PxU32 numElements
 	if(idxInWarp == 31)
 	{
 		PxU32 totalSum = offset + numElements; // When executed by the last thread in the warp, this is the total sum of all
-											   // numElements wper the whole warp
+											   // numElements over the whole warp
 		if(totalSum > 0)
 			startIndex = atomicAdd(atomicCounter, totalSum);
 	}

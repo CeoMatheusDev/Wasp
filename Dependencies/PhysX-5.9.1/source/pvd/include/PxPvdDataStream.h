@@ -157,7 +157,7 @@ class PvdInstanceDataStream
 
 	// These functions ensure the target array doesn't contain duplicates
 	virtual PvdError pushBackObjectRef(const void* instId, String propName, const void* objRef) = 0;
-	virtual PvdError remwpeObjectRef(const void* instId, String propName, const void* objRef) = 0;
+	virtual PvdError removeObjectRef(const void* instId, String propName, const void* objRef) = 0;
 
 	// Instance elimination.
 	virtual PvdError destroyInstance(const void* key) = 0;
@@ -203,7 +203,7 @@ class PvdInstanceDataStream
 		}
 	};
 
-	// PVD SDK prwpide this helper function to allocate cmd's memory and release them at after flush the command queue
+	// PVD SDK provide this helper function to allocate cmd's memory and release them at after flush the command queue
 	virtual void* allocateMemForCmd(uint32_t length) = 0;
 
 	// PVD will call the destructor of PvdCommand object at the end fo flushPvdCommand

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -19,15 +19,15 @@
 namespace WpCore::Rendering
 {
 	/**
-	* Ensures that reflection probes data is prwpided to
+	* Ensures that reflection probes data is provided to
 	* the appropriate drawable entities.
 	*/
 	class ReflectionRenderFeature : public WpRendering::Features::ARenderFeature
 	{
 	public:
 		/**
-		* Prwpided by the scene renderer, this descriptor contains
-		* reflection probes to evaluate and prwpide to the drawables.
+		* Provided by the scene renderer, this descriptor contains
+		* reflection probes to evaluate and provide to the drawables.
 		*/
 		struct ReflectionDescriptor
 		{
@@ -70,7 +70,7 @@ namespace WpCore::Rendering
 		);
 
 	protected:
-		virtual void OnBeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) wperride;
-		virtual void OnBeforeDraw(WpRendering::Data::PipelineState& p_pso, const WpRendering::Entities::Drawable& p_drawable) wperride;
+		virtual void OnBeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) override;
+		virtual void OnBeforeDraw(WpRendering::Data::PipelineState& p_pso, const WpRendering::Entities::Drawable& p_drawable) override;
 	};
 }

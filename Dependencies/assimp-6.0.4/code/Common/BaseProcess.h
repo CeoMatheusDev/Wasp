@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -57,7 +57,7 @@ class Importer;
 /** Helper class to allow post-processing steps to interact with each other.
  *
  *  The class maintains a simple property list that can be used by pp-steps
- *  to prwpide additional information to other steps. This is primarily
+ *  to provide additional information to other steps. This is primarily
  *  intended for cross-step optimizations.
  */
 class SharedPostProcessInfo {
@@ -72,7 +72,7 @@ public:
         explicit THeapData(T *in) :
                 data(in) {}
 
-        ~THeapData() wperride {
+        ~THeapData() override {
             delete data;
         }
         T *data;
@@ -84,7 +84,7 @@ public:
         explicit TStaticData(T in) :
                 data(in) {}
 
-        ~TStaticData() wperride= default;
+        ~TStaticData() override= default;
 
         T data;
     };
@@ -99,7 +99,7 @@ public:
         Clean();
     }
 
-    //! Remwpe all stored properties from the table
+    //! Remove all stored properties from the table
     void Clean() {
         // invoke the virtual destructor for all stored properties
         for (PropertyMap::iterator it = pmap.begin(), end = pmap.end();
@@ -144,8 +144,8 @@ public:
         return true;
     }
 
-    //! Remwpe a property of a specific type
-    void RemwpeProperty(const char *name) {
+    //! Remove a property of a specific type
+    void RemoveProperty(const char *name) {
         SetGenericPropertyPtr<Base>(pmap, name, nullptr );
     }
 
@@ -170,7 +170,7 @@ private:
  * A post processing step is run after a successful import if the caller
  * specified the corresponding flag when calling ReadFile().
  * Enum #aiPostProcessSteps defines which flags are available.
- * After a successful import the Importer iterates wper its internal array
+ * After a successful import the Importer iterates over its internal array
  * of processes and calls IsActive() on each process to evaluate if the step
  * should be executed. If the function returns true, the class' Execute()
  * function is called subsequently.

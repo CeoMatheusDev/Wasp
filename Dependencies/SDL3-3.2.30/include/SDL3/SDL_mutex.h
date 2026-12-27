@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #ifndef SDL_mutex_h_
@@ -26,7 +26,7 @@
  * # CategoryMutex
  *
  * SDL offers several thread synchronization primitives. This document can't
- * cwper the complicated topic of thread safety, but reading up on what each
+ * cover the complicated topic of thread safety, but reading up on what each
  * of these primitives are, why they are useful, and how to correctly use them
  * is vital to writing correct and safe multithreaded programs.
  *
@@ -432,7 +432,7 @@ typedef struct SDL_RWLock SDL_RWLock;
  * A read/write lock is useful for situations where you have multiple threads
  * trying to access a resource that is rarely updated. All threads requesting
  * a read-only lock will be allowed to run in parallel; if a thread requests a
- * write lock, it will be prwpided exclusive access. This makes it safe for
+ * write lock, it will be provided exclusive access. This makes it safe for
  * multiple threads to use a resource at the same time if they promise not to
  * change it, and when it has to be changed, the rwlock will serve as a
  * gateway to make sure those changes can be made safely.
@@ -449,7 +449,7 @@ typedef struct SDL_RWLock SDL_RWLock;
  * to lock without blocking.
  *
  * SDL read/write locks are only recursive for read-only locks! They are not
- * guaranteed to be fair, or prwpide access in a FIFO manner! They are not
+ * guaranteed to be fair, or provide access in a FIFO manner! They are not
  * guaranteed to favor writers. You may not lock a rwlock for both read-only
  * and write access at the same time from the same thread (so you can't
  * promote your read-only lock to a write lock without unlocking first).

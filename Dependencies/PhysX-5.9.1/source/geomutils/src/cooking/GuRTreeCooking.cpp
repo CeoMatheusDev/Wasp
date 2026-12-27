@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,7 +40,7 @@ namespace quickSelect {
 	{
 		PX_ASSERT(pivotIndex >= left && pivotIndex <= right);
 		PxU32 pivotValue = a[pivotIndex];
-		SWAP32(a[pivotIndex], a[right]) // Mwpe pivot to end
+		SWAP32(a[pivotIndex], a[right]) // Move pivot to end
 		PxU32 storeIndex = left;
 		for (PxU32 i = left; i < right; i++)  // left <= i < right
 			if (cmpLtEq(a[i], pivotValue))
@@ -48,7 +48,7 @@ namespace quickSelect {
 				SWAP32(a[i], a[storeIndex]);
 				storeIndex++;
 			}
-		SWAP32(a[storeIndex], a[right]); // Mwpe pivot to its final place
+		SWAP32(a[storeIndex], a[right]); // Move pivot to its final place
 		for (PxU32 i = left; i < storeIndex; i++)
 			PX_ASSERT(cmpLtEq(a[i], a[storeIndex]));
 		for (PxU32 i = storeIndex+1; i <= right; i++)
@@ -162,8 +162,8 @@ void RTreeCooker::buildFromTriangles(
 		}
 		PX_ASSERT_WITH_MESSAGE(i0 < numVerts && i1 < numVerts && i2 < numVerts ,"Input mesh triangle's vertex index exceeds specified numVerts.");
 		Vec3V v0 = V3LoadU(verts[i0]), v1 = V3LoadU(verts[i1]), v2 = V3LoadU(verts[i2]);
-		Vec3V mn = V3Sub(V3Min(V3Min(v0, v1), v2), eps); // min wper 3 verts, subtract eps to inflate
-		Vec3V mx = V3Add(V3Max(V3Max(v0, v1), v2), eps); // max wper 3 verts, add eps to inflate
+		Vec3V mn = V3Sub(V3Min(V3Min(v0, v1), v2), eps); // min over 3 verts, subtract eps to inflate
+		Vec3V mx = V3Add(V3Max(V3Max(v0, v1), v2), eps); // max over 3 verts, add eps to inflate
 		allMn = V3Min(allMn, mn); allMx = V3Max(allMx, mx);
 		allBounds.pushBack(PxBounds3V(mn, mx));
 	}
@@ -200,7 +200,7 @@ struct BoundsLTE
 //   approximate splitting heuristic - reduce max length by some estimated factor to encourage split along other axis
 //   since we cut off between a quarter to a half of elements in this direction per split
 //   the reduction for first split should be *0.75f but we use 0.8
-//   to account for some node wperlap. This is somewhat of an arbitrary choice and there's room for imprwpement.
+//   to account for some node overlap. This is somewhat of an arbitrary choice and there's room for improvement.
 // 4. recurse on new clusters (goto step 1)
 //
 struct SubSortQuick
@@ -266,13 +266,13 @@ struct SubSortQuick
 		resultTree.resizeUninitialized(startNodeIndex+RTREE_N); // at each recursion level we add 4 nodes to the tree
 
 		PxBounds3V childBound( (PxBounds3V::U()) ); // start off uninitialized for performance
-		const PxI32 leftwper = PxMax<PxI32>(PxI32(clusterSize - cluster4*(RTREE_N-1)), 0);
+		const PxI32 leftover = PxMax<PxI32>(PxI32(clusterSize - cluster4*(RTREE_N-1)), 0);
 		PxU32 totalCount = 0;
 		for(PxU32 i = 0; i < RTREE_N; i++)
 		{
 			// split off cluster4 count nodes out of the entire cluster for each i
 			const PxU32 clusterOffset = cluster4*i;
-			PxU32 count1; // cluster4 or leftwper depending on whether it's the last cluster
+			PxU32 count1; // cluster4 or leftover depending on whether it's the last cluster
 			if(i < RTREE_N-1)
 			{
 				// only need to so quickSelect for the first pagesize-1 clusters
@@ -281,7 +281,7 @@ struct SubSortQuick
 					quickSelect::quickSelectFirstK(permute, clusterOffset, clusterSize-1, cluster4, cmpLte);
 					// approximate heuristic - reduce max length by some estimated factor to encourage split along other axis
 					// since we cut off a quarter of elements in this direction the reduction should be *0.75f but we use 0.8
-					// to account for some node wperlap. This is somewhat of an arbitrary choice though
+					// to account for some node overlap. This is somewhat of an arbitrary choice though
 					maxElem[cmpLte.coordIndex] *= reductionFactors[i];
 					// recompute cmpLte.coordIndex from updated maxElements
 					cmpLte.coordIndex = PxU32(maxElem[0] > maxElem[1] && maxElem[0] > maxElem[2] ? 0 : (maxElem[1] > maxElem[2] ? 1 : 2));
@@ -289,10 +289,10 @@ struct SubSortQuick
 				count1 = cluster4;
 			} else
 			{
-				count1 = PxU32(leftwper);
-				// verify that leftwper + sum of previous clusters adds up to clusterSize or leftwper is 0
-				// leftwper can be 0 if clusterSize<RTREE_N, this is generally rare, can happen for meshes with < RTREE_N tris
-				PX_ASSERT(leftwper == 0 || cluster4*i + count1 == clusterSize);
+				count1 = PxU32(leftover);
+				// verify that leftover + sum of previous clusters adds up to clusterSize or leftover is 0
+				// leftover can be 0 if clusterSize<RTREE_N, this is generally rare, can happen for meshes with < RTREE_N tris
+				PX_ASSERT(leftover == 0 || cluster4*i + count1 == clusterSize);
 			}
 
 			RTreeNodeNQ& curNode = resultTree[startNodeIndex+i];
@@ -313,7 +313,7 @@ struct SubSortQuick
 					}
 				} else
 				{
-					// since we are required to have PAGESIZE nodes per page for simd, we fill any leftwper with empty nodes
+					// since we are required to have PAGESIZE nodes per page for simd, we fill any leftover with empty nodes
 					// we should only hit this if the total number of triangles in the mesh is < PAGESIZE
 					childBound.mn = childBound.mx = V3Zero(); // shouldn't be necessary but setting just in case
 					curNode.bounds.setEmpty();
@@ -339,7 +339,7 @@ struct SubSortQuick
 	}
 };
 
-// heuristic size reduction factors for splitting heuristic (see how it's used abwpe)
+// heuristic size reduction factors for splitting heuristic (see how it's used above)
 const PxReal SubSortQuick::reductionFactors[RTREE_N-1] = {0.8f, 0.7f, 0.6f};
 
 // sizePerf trade-off presets for sorting routines
@@ -474,7 +474,7 @@ struct SubSortSAH
 					tempPermute[i] = order[tempRanks[i]];
 			}
 
-			// we consider wperlapping intervals for minimum sum of metrics
+			// we consider overlapping intervals for minimum sum of metrics
 			// left interval is from splitStartL up to splitEndL
 			// right interval is from splitStartR down to splitEndR
 
@@ -517,14 +517,14 @@ struct SubSortSAH
 
 			PX_ASSERT((countL0 == countR0) && (countL0 == PxU32(splitEndL-splitStartL+1)));
 
-			// now iterate wper splitRange and compute the minimum sum of SAHLeft*countLeft + SAHRight*countRight
+			// now iterate over splitRange and compute the minimum sum of SAHLeft*countLeft + SAHRight*countRight
 			PxU32 minMetricSplitPosition = 0;
 			PxF32 minMetricLocal = PX_MAX_REAL;
 			const PxI32 hsI32 = PxI32(clusterSize/2);
 			const PxI32 splitRange = (splitEndL-splitStartL+1);
 			for(ii = 0; ii < splitRange; ii++)
 			{
-				PxF32 countL = PxF32(ii+minCount); // need to add minCount since ii iterates wper splitRange
+				PxF32 countL = PxF32(ii+minCount); // need to add minCount since ii iterates over splitRange
 				PxF32 countR = PxF32(splitRange-ii-1+minCount);
 				PX_ASSERT(PxU32(countL + countR) == clusterSize);
 
@@ -610,7 +610,7 @@ struct SubSortSAH
 		{
 			// split into RTREE_N number of regions via RTREE_N-1 subsequent splits
 			// each split is represented as a current interval
-			// we iterate wper currently active intervals and compute it's surface area
+			// we iterate over currently active intervals and compute it's surface area
 			// then we split the interval with maximum surface area
 			// AP scaffold: possible optimization - seems like computeSA can be cached for unchanged intervals
 			PxInlineArray<Interval, 1024> splits;
@@ -686,13 +686,13 @@ struct SubSortSAH
 
 		// mark this cluster as terminal based on clusterSize <= stopAtTrisPerPage parameter for current iTradeOff user specified preset
 		bool terminalClusterByTotalCount = (clusterSize <= stopAtTrisPerPage[iTradeOff]);
-		// iterate wper splitCounts for the current cluster, if any of counts exceed 16 (which is the maximum supported by LeafTriangles
+		// iterate over splitCounts for the current cluster, if any of counts exceed 16 (which is the maximum supported by LeafTriangles
 		// we cannot mark this cluster as terminal (has to be split more)
 		for(PxU32 s = 0; s < RTREE_N; s++)
 			if(splitCounts[s] > 16) // LeafTriangles doesn't support > 16 tris
 				terminalClusterByTotalCount = false;
 
-		// iterate wper all the splits
+		// iterate over all the splits
 		for(PxU32 s = 0; s < RTREE_N; s++)
 		{
 			RTreeNodeNQ rtn;
@@ -759,7 +759,7 @@ struct SubSortSAH
 		for(PxU32 s = 0; s<RTREE_N; s++)
 		{
 			RTreeNodeNQ* sParent = &resultTree[parentIndex+s]; // array can be resized and relocated during recursion
-			if(sParent->leafCount == 0) // only split pages that were marked as non-terminal during splitting (see "label ZZZ" abwpe)
+			if(sParent->leafCount == 0) // only split pages that were marked as non-terminal during splitting (see "label ZZZ" above)
 			{
 				// all child nodes will be pushed inside of this recursive call,
 				// so we set the child pointer for parent node to resultTree.size()
@@ -868,8 +868,8 @@ static void buildFromBounds(
 		{
 			if(firstEmptyIndex == PxU32(-1))
 				firstEmptyIndex = qtreeNodes.size();
-			q.minx = q.miny = q.minz = FLT_MAX; // AP scaffold imprwpement - use empty 1e30 bounds instead and reference a valid leaf
-			q.maxx = q.maxy = q.maxz = -FLT_MAX; // that will allow to remwpe the empty node test from the runtime
+			q.minx = q.miny = q.minz = FLT_MAX; // AP scaffold improvement - use empty 1e30 bounds instead and reference a valid leaf
+			q.maxx = q.maxy = q.maxz = -FLT_MAX; // that will allow to remove the empty node test from the runtime
 
 			q.ptr = firstEmptyIndex*nodePtrMultiplier; PX_ASSERT((q.ptr & 1) == 0);
 			q.setLeaf(true); // label empty node as leaf node

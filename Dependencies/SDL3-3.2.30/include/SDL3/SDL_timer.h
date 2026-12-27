@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #ifndef SDL_timer_h_
@@ -25,13 +25,13 @@
 /**
  * # CategoryTimer
  *
- * SDL prwpides time management functionality. It is useful for dealing with
+ * SDL provides time management functionality. It is useful for dealing with
  * (usually) small durations of time.
  *
  * This is not to be confused with _calendar time_ management, which is
- * prwpided by [CategoryTime](CategoryTime).
+ * provided by [CategoryTime](CategoryTime).
  *
- * This category cwpers measuring time elapsed (SDL_GetTicks(),
+ * This category covers measuring time elapsed (SDL_GetTicks(),
  * SDL_GetPerformanceCounter()), putting a thread to sleep for a certain
  * amount of time (SDL_Delay(), SDL_DelayNS(), SDL_DelayPrecise()), and firing
  * a callback function after a certain amount of time has elasped
@@ -308,9 +308,9 @@ typedef Uint32 SDL_TimerID;
  * next timer interval, in milliseconds. If the returned value is the same as
  * the one passed in, the periodic alarm continues, otherwise a new alarm is
  * scheduled. If the callback returns 0, the periodic alarm is canceled and
- * will be remwped.
+ * will be removed.
  *
- * \param userdata an arbitrary pointer prwpided by the app through
+ * \param userdata an arbitrary pointer provided by the app through
  *                 SDL_AddTimer, for its own use.
  * \param timerID the current timer being processed.
  * \param interval the current callback time interval.
@@ -333,7 +333,7 @@ typedef Uint32 (SDLCALL *SDL_TimerCallback)(void *userdata, SDL_TimerID timerID,
  * The callback function is passed the current timer interval and the user
  * supplied parameter from the SDL_AddTimer() call and should return the next
  * timer interval. If the value returned from the callback is 0, the timer is
- * canceled and will be remwped.
+ * canceled and will be removed.
  *
  * The callback is run on a separate thread, and for short timeouts can
  * potentially be called before this function returns.
@@ -359,7 +359,7 @@ typedef Uint32 (SDLCALL *SDL_TimerCallback)(void *userdata, SDL_TimerID timerID,
  * \since This function is available since SDL 3.2.0.
  *
  * \sa SDL_AddTimerNS
- * \sa SDL_RemwpeTimer
+ * \sa SDL_RemoveTimer
  */
 extern SDL_DECLSPEC SDL_TimerID SDLCALL SDL_AddTimer(Uint32 interval, SDL_TimerCallback callback, void *userdata);
 
@@ -370,9 +370,9 @@ extern SDL_DECLSPEC SDL_TimerID SDLCALL SDL_AddTimer(Uint32 interval, SDL_TimerC
  * next timer interval, in nanoseconds. If the returned value is the same as
  * the one passed in, the periodic alarm continues, otherwise a new alarm is
  * scheduled. If the callback returns 0, the periodic alarm is canceled and
- * will be remwped.
+ * will be removed.
  *
- * \param userdata an arbitrary pointer prwpided by the app through
+ * \param userdata an arbitrary pointer provided by the app through
  *                 SDL_AddTimer, for its own use.
  * \param timerID the current timer being processed.
  * \param interval the current callback time interval.
@@ -395,7 +395,7 @@ typedef Uint64 (SDLCALL *SDL_NSTimerCallback)(void *userdata, SDL_TimerID timerI
  * The callback function is passed the current timer interval and the user
  * supplied parameter from the SDL_AddTimerNS() call and should return the
  * next timer interval. If the value returned from the callback is 0, the
- * timer is canceled and will be remwped.
+ * timer is canceled and will be removed.
  *
  * The callback is run on a separate thread, and for short timeouts can
  * potentially be called before this function returns.
@@ -421,14 +421,14 @@ typedef Uint64 (SDLCALL *SDL_NSTimerCallback)(void *userdata, SDL_TimerID timerI
  * \since This function is available since SDL 3.2.0.
  *
  * \sa SDL_AddTimer
- * \sa SDL_RemwpeTimer
+ * \sa SDL_RemoveTimer
  */
 extern SDL_DECLSPEC SDL_TimerID SDLCALL SDL_AddTimerNS(Uint64 interval, SDL_NSTimerCallback callback, void *userdata);
 
 /**
- * Remwpe a timer created with SDL_AddTimer().
+ * Remove a timer created with SDL_AddTimer().
  *
- * \param id the ID of the timer to remwpe.
+ * \param id the ID of the timer to remove.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *
@@ -438,7 +438,7 @@ extern SDL_DECLSPEC SDL_TimerID SDLCALL SDL_AddTimerNS(Uint64 interval, SDL_NSTi
  *
  * \sa SDL_AddTimer
  */
-extern SDL_DECLSPEC bool SDLCALL SDL_RemwpeTimer(SDL_TimerID id);
+extern SDL_DECLSPEC bool SDLCALL SDL_RemoveTimer(SDL_TimerID id);
 
 
 /* Ends C function definitions when using C++ */

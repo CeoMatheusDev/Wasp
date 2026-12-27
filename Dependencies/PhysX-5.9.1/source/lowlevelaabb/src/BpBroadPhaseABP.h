@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,7 +25,7 @@ namespace Bp
 	{
 											PX_NOCOPY(BroadPhaseABP)
 		public:
-											BroadPhaseABP(	PxU32 maxNbBroadPhaseWperlaps,
+											BroadPhaseABP(	PxU32 maxNbBroadPhaseOverlaps,
 															PxU32 maxNbStaticShapes,
 															PxU32 maxNbDynamicShapes,
 															PxU64 contextID,
@@ -33,27 +33,27 @@ namespace Bp
 		virtual								~BroadPhaseABP();
 
 	// BroadPhase
-		virtual	PxBroadPhaseType::Enum		getType()					const	PX_WPERRIDE	PX_FINAL	{ return mEnableMT ? PxBroadPhaseType::ePABP : PxBroadPhaseType::eABP;	}
-		virtual	void						release()							PX_WPERRIDE	PX_FINAL	{ PX_DELETE_THIS;														}
-		virtual	void						update(PxcScratchAllocator* scratchAllocator, const BroadPhaseUpdateData& updateData, physx::PxBaseTask* continuation)	PX_WPERRIDE;
-		virtual	void						preBroadPhase(const Bp::BroadPhaseUpdateData&) PX_WPERRIDE	PX_FINAL	{}
-		virtual void						fetchBroadPhaseResults()		PX_WPERRIDE	PX_FINAL	{}
-		virtual const BroadPhasePair*		getCreatedPairs(PxU32&)	const	PX_WPERRIDE	PX_FINAL;
-		virtual const BroadPhasePair*		getDeletedPairs(PxU32&)	const	PX_WPERRIDE	PX_FINAL;
-		virtual void						freeBuffers()					PX_WPERRIDE	PX_FINAL;
-		virtual void						shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const PxReal* contactDistances)	PX_WPERRIDE	PX_FINAL;
+		virtual	PxBroadPhaseType::Enum		getType()					const	PX_OVERRIDE	PX_FINAL	{ return mEnableMT ? PxBroadPhaseType::ePABP : PxBroadPhaseType::eABP;	}
+		virtual	void						release()							PX_OVERRIDE	PX_FINAL	{ PX_DELETE_THIS;														}
+		virtual	void						update(PxcScratchAllocator* scratchAllocator, const BroadPhaseUpdateData& updateData, physx::PxBaseTask* continuation)	PX_OVERRIDE;
+		virtual	void						preBroadPhase(const Bp::BroadPhaseUpdateData&) PX_OVERRIDE	PX_FINAL	{}
+		virtual void						fetchBroadPhaseResults()		PX_OVERRIDE	PX_FINAL	{}
+		virtual const BroadPhasePair*		getCreatedPairs(PxU32&)	const	PX_OVERRIDE	PX_FINAL;
+		virtual const BroadPhasePair*		getDeletedPairs(PxU32&)	const	PX_OVERRIDE	PX_FINAL;
+		virtual void						freeBuffers()					PX_OVERRIDE	PX_FINAL;
+		virtual void						shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const PxReal* contactDistances)	PX_OVERRIDE	PX_FINAL;
 #if PX_CHECKED
-		virtual BroadPhaseUpdateError::Enum	isValid(const BroadPhaseUpdateData& updateData)	const	PX_WPERRIDE	PX_FINAL;
+		virtual BroadPhaseUpdateError::Enum	isValid(const BroadPhaseUpdateData& updateData)	const	PX_OVERRIDE	PX_FINAL;
 #endif
 	//~BroadPhase
 
 		internalABP::ABP*					mABP;		// PT: TODO: aggregate
 				PxU32						mNbAdded;
 				PxU32						mNbUpdated;
-				PxU32						mNbRemwped;
+				PxU32						mNbRemoved;
 				const BpHandle*				mCreatedHandles;
 				const BpHandle*				mUpdatedHandles;
-				const BpHandle*				mRemwpedHandles;
+				const BpHandle*				mRemovedHandles;
 				PxArray<BroadPhasePair>		mCreated;
 				PxArray<BroadPhasePair>		mDeleted;
 
@@ -64,7 +64,7 @@ namespace Bp
 				const bool					mEnableMT;
 
 				void						addObjects();
-				void						remwpeObjects();
+				void						removeObjects();
 				void						updateObjects();
 				void						setUpdateData();
 	};

@@ -3,7 +3,7 @@
 
 /* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
 /*                                                       */
-/* Remwpe this source, and replace with your SDL sources */
+/* Remove this source, and replace with your SDL sources */
 /*                                                       */
 /* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
 

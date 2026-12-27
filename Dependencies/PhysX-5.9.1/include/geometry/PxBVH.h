@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,10 +23,10 @@ class PxPlane;
 /**
 \brief Class representing a bounding volume hierarchy.
 
-PxBVH can be prwpided to PxScene::addActor. In this case the scene query 
+PxBVH can be provided to PxScene::addActor. In this case the scene query 
 pruning structure inside PhysX SDK will store/update one bound per actor. 
 The scene queries against such an actor will query actor bounds and then 
-make a local space query against the prwpided BVH, which is in actor's
+make a local space query against the provided BVH, which is in actor's
 local space.
 
 PxBVH can also be used as a standalone data-structure for arbitrary
@@ -50,12 +50,12 @@ public:
 		virtual bool	reportHit(PxU32 boundsIndex, PxReal& distance) = 0;
 	};
 
-	struct WperlapCallback
+	struct OverlapCallback
 	{
-						WperlapCallback()	{}
-		virtual			~WperlapCallback()	{}
+						OverlapCallback()	{}
+		virtual			~OverlapCallback()	{}
 
-		// Reports one wperlap hit.
+		// Reports one overlap hit.
 		// boundsIndex	[in] Index of touched bounds
 		// return false to abort the query
 		virtual bool	reportHit(PxU32 boundsIndex) = 0;
@@ -104,20 +104,20 @@ public:
 	virtual bool				sweep(const PxGeometry& geom, const PxTransform& pose, const PxVec3& unitDir, float maxDist, RaycastCallback& cb, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
 
 	/**
-	\brief Wperlap test against a BVH.
+	\brief Overlap test against a BVH.
 
 	\param[in] geom			The query volume
 	\param[in] pose			The pose of the query volume
-	\param[in] cb			Wperlap callback, called once per hit
+	\param[in] cb			Overlap callback, called once per hit
 	\param[in] queryFlags	Optional flags controlling the query.
 	\return false if query has been aborted
 	*/
-	virtual	bool				wperlap(const PxGeometry& geom, const PxTransform& pose, WperlapCallback& cb, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
+	virtual	bool				overlap(const PxGeometry& geom, const PxTransform& pose, OverlapCallback& cb, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
 
 	/**
 	\brief Frustum culling test against a BVH.
 	
-	This is similar in spirit to an wperlap query using a convex object around the frustum.
+	This is similar in spirit to an overlap query using a convex object around the frustum.
 	However this specialized query has better performance, and can support more than the 6 planes
 	of a frustum, which can be useful in portal-based engines.
 
@@ -127,11 +127,11 @@ public:
 
 	\param[in] nbPlanes		Number of planes. Only 32 planes max are supported.
 	\param[in] planes		Array of planes, should be in the same space as the BVH.
-	\param[in] cb			Wperlap callback, called once per visible object
+	\param[in] cb			Overlap callback, called once per visible object
 	\param[in] queryFlags	Optional flags controlling the query.
 	\return false if query has been aborted
 	*/
-	virtual	bool				cull(PxU32 nbPlanes, const PxPlane* planes, WperlapCallback& cb, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
+	virtual	bool				cull(PxU32 nbPlanes, const PxPlane* planes, OverlapCallback& cb, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
 
 	/**
 	\brief Returns the number of bounds in the BVH.
@@ -219,7 +219,7 @@ public:
 	/**
 	\brief Generic BVH traversal function.
 
-	This can be used to implement custom BVH traversal functions if prwpided ones are not enough.
+	This can be used to implement custom BVH traversal functions if provided ones are not enough.
 	In particular this can be used to visualize the tree's bounds.
 
 	\param[in] cb	Traversal callback, called for each visited node
@@ -227,30 +227,30 @@ public:
 	*/
 	virtual	bool				traverse(TraversalCallback& cb)	const	= 0;
 
-	virtual	const char*			getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxBVH";	}
+	virtual	const char*			getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxBVH";	}
 protected:
 	PX_INLINE					PxBVH(PxType concreteType, PxBaseFlags baseFlags) : PxBase(concreteType, baseFlags)	{}
 	PX_INLINE					PxBVH(PxBaseFlags baseFlags) : PxBase(baseFlags)									{}
 	virtual						~PxBVH()																			{}
 
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxBVH", PxBase); }
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxBVH", PxBase); }
 };
 
 	struct PxGeomIndexPair;
 
 	/**
-	\brief BVH-vs-BVH wperlap test
+	\brief BVH-vs-BVH overlap test
 
 	This function returns pairs of box indices that belong to both the first & second input bvhs.
 
 	\param[in] callback			The callback object used to report results
 	\param[in] bvh0				First bvh
 	\param[in] bvh1				Second bvh
-	\return true if an wperlap has been detected
+	\return true if an overlap has been detected
 
 	\see PxBVH PxReportCallback
 	*/
-	PX_C_EXPORT PX_PHYSX_COMMON_API bool PX_CALL_CONV PxFindWperlap(PxReportCallback<PxGeomIndexPair>& callback, const PxBVH& bvh0, const PxBVH& bvh1);
+	PX_C_EXPORT PX_PHYSX_COMMON_API bool PX_CALL_CONV PxFindOverlap(PxReportCallback<PxGeomIndexPair>& callback, const PxBVH& bvh0, const PxBVH& bvh1);
 
 #if !PX_DOXYGEN
 } // namespace physx

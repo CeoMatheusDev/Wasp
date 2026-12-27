@@ -10,11 +10,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -29,7 +29,7 @@
       decorations.
 
       A window decoration is a set of window controls as deemed appropriate by
-      the party managing them, such as user interface components used to mwpe,
+      the party managing them, such as user interface components used to move,
       resize and change a window's state.
 
       A client can use this protocol to request being decorated by a supporting
@@ -45,7 +45,7 @@
       Backward incompatible changes are done by bumping the version number in
       the protocol and interface names and resetting the interface version.
       Once the protocol is to be declared stable, the 'z' prefix and the
-      version number in the protocol and interface names are remwped and the
+      version number in the protocol and interface names are removed and the
       interface version number is reset.
     </description>
 
@@ -110,7 +110,7 @@
     <request name="set_mode">
       <description summary="set the decoration mode">
         Set the toplevel surface decoration mode. This informs the compositor
-        that the client prefers the prwpided decoration mode.
+        that the client prefers the provided decoration mode.
 
         After requesting a decoration mode, the compositor will respond by
         emitting a xdg_surface.configure event. The client should then update

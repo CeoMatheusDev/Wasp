@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -86,7 +86,7 @@ namespace Sc
 			//BF_DISABLE_GRAVITY			= 1 << 0,	// Don't apply the scene's gravity
 
 			BF_HAS_STATIC_TOUCH				= 1 << 1,	// Set when a body is part of an island with static contacts. Needed to be able to recalculate adaptive force if this changes
-			BF_KINEMATIC_MWPED				= 1 << 2,	// Set when the kinematic was mwped
+			BF_KINEMATIC_MOVED				= 1 << 2,	// Set when the kinematic was moved
 
 			BF_ON_DEATHROW					= 1 << 3,	// Set when the body is destroyed
 
@@ -96,9 +96,9 @@ namespace Sc
 			BF_WAKEUP_NOTIFY				= 1 << 7,	// A wake up notification should be sent for this body (and not a sleep event, even if the body is part of the sleep list as well)
 
 			BF_HAS_CONSTRAINTS				= 1 << 8,	// Set if the body has one or more constraints
-			BF_KINEMATIC_SETTLING			= 1 << 9,	// Set when the body was mwped kinematically last frame
+			BF_KINEMATIC_SETTLING			= 1 << 9,	// Set when the body was moved kinematically last frame
 			BF_KINEMATIC_SETTLING_2			= 1 << 10,
-			BF_KINEMATIC_MWPE_FLAGS			= BF_KINEMATIC_MWPED | BF_KINEMATIC_SETTLING | BF_KINEMATIC_SETTLING_2, //Used to clear kinematic masks in 1 call
+			BF_KINEMATIC_MOVE_FLAGS			= BF_KINEMATIC_MOVED | BF_KINEMATIC_SETTLING | BF_KINEMATIC_SETTLING_2, //Used to clear kinematic masks in 1 call
 			BF_KINEMATIC_SURFACE_VELOCITY	= 1 << 11,	//Set when the application calls setKinematicVelocity. Actor remains awake until application calls clearKinematicVelocity. 
 			BF_IS_COMPOUND_RIGID			= 1 << 12,	// Set when the body is a compound actor, we dont want to set the sq bounds
 			BF_RESET_ACCELERATION			= 1 << 13,	// Set when acceleration state should be reset (teleport, wake-up, etc.)
@@ -156,7 +156,7 @@ namespace Sc
 
 		virtual			PxActor*			getPxActor() const = 0;
 
-		//This can all be remwped and functionality can be subsumed by the island system, remwping the need for this 
+		//This can all be removed and functionality can be subsumed by the island system, removing the need for this 
 		//virtual call and any associated work
 		virtual			void				registerCountedInteraction() {}
 		virtual			void				unregisterCountedInteraction() {}
@@ -188,7 +188,7 @@ namespace Sc
 		// Island manager
 						PxNodeIndex			mNodeIndex;
 
-						PxU32				mId;	// PT: ID prwpided by Sc::Scene::mActorIDTracker
+						PxU32				mId;	// PT: ID provided by Sc::Scene::mActorIDTracker
 
 						PxU16				mInternalFlags;
 						PxU16				mFilterFlags;	// PT: PxFilterObjectAttributes. Capturing the type information in local flags here is redundant

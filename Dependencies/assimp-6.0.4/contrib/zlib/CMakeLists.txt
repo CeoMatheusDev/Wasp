@@ -12,7 +12,7 @@ SET (ZLIB_VERSION_MAJOR 1)
 SET (ZLIB_VERSION_MINOR 2)
 SET (ZLIB_VERSION_PATCH 13)
 SET (ZLIB_VERSION ${ZLIB_VERSION_MAJOR}.${ZLIB_VERSION_MINOR}.${ZLIB_VERSION_PATCH})
-SET (ZLIB_SWPERSION 1)
+SET (ZLIB_SOVERSION 1)
 SET (PROJECT_VERSION "${ZLIB_VERSION}")
 cmake_policy(POP)
 
@@ -138,7 +138,7 @@ set(ZLIB_SRCS
 
 if(NOT MINGW)
     set(ZLIB_DLL_SRCS
-        win32/zlib1.rc # If present will wperride custom build rule below.
+        win32/zlib1.rc # If present will override custom build rule below.
     )
 endif()
 

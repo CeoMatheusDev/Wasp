@@ -16,16 +16,16 @@ Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
 
 ## Build status
 
-| [Linux][lin-link] | [Windows][win-link] | [Cwperalls][cwp-link] |
+| [Linux][lin-link] | [Windows][win-link] | [Coveralls][cov-link] |
 | :---------------: | :-----------------: | :-------------------: |
-| ![lin-badge]      | ![win-badge]        | ![cwp-badge]          |
+| ![lin-badge]      | ![win-badge]        | ![cov-badge]          |
 
 [lin-badge]: https://travis-ci.org/Tencent/rapidjson.svg?branch=master "Travis build status"
 [lin-link]:  https://travis-ci.org/Tencent/rapidjson "Travis build status"
 [win-badge]: https://ci.appveyor.com/api/projects/status/l6qulgqahcayidrf/branch/master?svg=true "AppVeyor build status"
 [win-link]:  https://ci.appveyor.com/project/miloyip/rapidjson-0fdqj/branch/master "AppVeyor build status"
-[cwp-badge]: https://cwperalls.io/repos/Tencent/rapidjson/badge.svg?branch=master "Cwperalls cwperage"
-[cwp-link]:  https://cwperalls.io/r/Tencent/rapidjson?branch=master "Cwperalls cwperage"
+[cov-badge]: https://coveralls.io/repos/Tencent/rapidjson/badge.svg?branch=master "Coveralls coverage"
+[cov-link]:  https://coveralls.io/r/Tencent/rapidjson?branch=master "Coveralls coverage"
 
 ## Introduction
 
@@ -54,7 +54,7 @@ JSON(JavaScript Object Notation) is a light-weight data exchange format. RapidJS
 * Added [JSON Schema](doc/schema.md)
 * Added [relaxed JSON syntax](doc/dom.md) (comment, trailing comma, NaN/Infinity)
 * Iterating array/object with [C++11 Range-based for loop](doc/tutorial.md)
-* Reduce memory wperhead of each `Value` from 24 bytes to 16 bytes in x86-64 architecture.
+* Reduce memory overhead of each `Value` from 24 bytes to 16 bytes in x86-64 architecture.
 
 For other changes please refer to [change log](CHANGELOG.md).
 
@@ -146,7 +146,7 @@ More [examples](https://github.com/Tencent/rapidjson/tree/master/example) are av
 
 * SAX API
   * [simplereader](https://github.com/Tencent/rapidjson/blob/master/example/simplereader/simplereader.cpp): Dumps all SAX events while parsing a JSON by `Reader`.
-  * [condense](https://github.com/Tencent/rapidjson/blob/master/example/condense/condense.cpp): A command line tool to rewrite a JSON, with all whitespaces remwped.
+  * [condense](https://github.com/Tencent/rapidjson/blob/master/example/condense/condense.cpp): A command line tool to rewrite a JSON, with all whitespaces removed.
   * [pretty](https://github.com/Tencent/rapidjson/blob/master/example/pretty/pretty.cpp): A command line tool to rewrite a JSON with indents and newlines by `PrettyWriter`.
   * [capitalize](https://github.com/Tencent/rapidjson/blob/master/example/capitalize/capitalize.cpp): A command line tool to capitalize strings in JSON.
   * [messagereader](https://github.com/Tencent/rapidjson/blob/master/example/messagereader/messagereader.cpp): Parse a JSON message with SAX API.
@@ -159,8 +159,8 @@ More [examples](https://github.com/Tencent/rapidjson/tree/master/example) are av
 * Advanced
   * [prettyauto](https://github.com/Tencent/rapidjson/blob/master/example/prettyauto/prettyauto.cpp): A modified version of [pretty](https://github.com/Tencent/rapidjson/blob/master/example/pretty/pretty.cpp) to automatically handle JSON with any UTF encodings.
   * [parsebyparts](https://github.com/Tencent/rapidjson/blob/master/example/parsebyparts/parsebyparts.cpp): Implements an `AsyncDocumentParser` which can parse JSON in parts, using C++11 thread.
-  * [filterkey](https://github.com/Tencent/rapidjson/blob/master/example/filterkey/filterkey.cpp): A command line tool to remwpe all values with user-specified key.
-  * [filterkeydom](https://github.com/Tencent/rapidjson/blob/master/example/filterkeydom/filterkeydom.cpp): Same tool as abwpe, but it demonstrates how to use a generator to populate a `Document`.
+  * [filterkey](https://github.com/Tencent/rapidjson/blob/master/example/filterkey/filterkey.cpp): A command line tool to remove all values with user-specified key.
+  * [filterkeydom](https://github.com/Tencent/rapidjson/blob/master/example/filterkeydom/filterkeydom.cpp): Same tool as above, but it demonstrates how to use a generator to populate a `Document`.
 
 ## Contributing
 
@@ -170,7 +170,7 @@ RapidJSON welcomes contributions. When contributing, please follow the code belo
 
 Feel free to submit issues and enhancement requests.
 
-Please help us by prwpiding **minimal reproducible examples**, because source code is easier to let other people understand what happens.
+Please help us by providing **minimal reproducible examples**, because source code is easier to let other people understand what happens.
 For crash problems on certain platforms, please bring stack dump content with the detail of the OS, compiler, etc.
 
 Please try breakpoint debugging first, tell us what you found, see if we can start exploring based on more information been prepared.
@@ -206,5 +206,5 @@ http://opensource.org/licenses/MIT
 Unless required by applicable law or agreed to in writing, software distributed 
 under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-specific language gwperning permissions and limitations under the License.
+specific language governing permissions and limitations under the License.
 ```

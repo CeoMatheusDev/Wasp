@@ -12,11 +12,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -31,7 +31,7 @@
 
     A toplevel icon represents the individual toplevel (unlike the application
     or launcher icon, which represents the application as a whole), and may be
-    shown in window switchers, window wperviews and taskbars that list
+    shown in window switchers, window overviews and taskbars that list
     individual windows.
 
     This document adheres to RFC 2119 when using words like "must",
@@ -71,14 +71,14 @@
         This state is double-buffered and is applied on the next
         wl_surface.commit of the toplevel.
 
-        After making this call, the xdg_toplevel_icon_v1 prwpided as 'icon'
+        After making this call, the xdg_toplevel_icon_v1 provided as 'icon'
         can be destroyed by the client without 'toplevel' losing its icon.
         The xdg_toplevel_icon_v1 is immutable from this point, and any
         future attempts to change it must raise the
         'xdg_toplevel_icon_v1.immutable' protocol error.
 
         The compositor must set the toplevel icon from either the pixel data
-        the icon prwpides, or by loading a stock icon using the icon name.
+        the icon provides, or by loading a stock icon using the icon name.
         See the description of 'xdg_toplevel_icon_v1' for details.
 
         If 'icon' is set to null, the icon of the respective toplevel is reset
@@ -131,13 +131,13 @@
 
     <enum name="error">
       <entry name="invalid_buffer"
-             summary="the prwpided buffer does not satisfy requirements"
+             summary="the provided buffer does not satisfy requirements"
 	     value="1"/>
       <entry name="immutable"
              summary="the icon has already been assigned to a toplevel and must not be changed"
 	     value="2"/>
       <entry name="no_buffer"
-             summary="the prwpided buffer has been destroyed before the toplevel icon"
+             summary="the provided buffer has been destroyed before the toplevel icon"
              value="3"/>
     </enum>
 
@@ -152,7 +152,7 @@
     <request name="set_name">
       <description summary="set an icon name">
         This request assigns an icon name to this icon.
-        Any previously set name is wperridden.
+        Any previously set name is overridden.
 
         The compositor must resolve 'icon_name' according to the lookup rules
         described in the XDG icon theme specification[1] using the
@@ -175,7 +175,7 @@
         This request adds pixel data supplied as wl_buffer to the icon.
 
         The client should add pixel data for all icon sizes and scales that
-        it can prwpide, or which are explicitly requested by the compositor
+        it can provide, or which are explicitly requested by the compositor
         via 'icon_size' events on xdg_toplevel_icon_manager_v1.
 
         The wl_buffer supplying pixel data as 'buffer' must be backed by wl_shm
@@ -185,7 +185,7 @@
 
         If this icon instance already has a buffer of the same size and scale
         from a previous 'add_buffer' request, data from the last request
-        wperrides the preexisting pixel data.
+        overrides the preexisting pixel data.
 
         The wl_buffer must be kept alive for as long as the xdg_toplevel_icon
         it is associated with is not destroyed, otherwise a 'no_buffer' error

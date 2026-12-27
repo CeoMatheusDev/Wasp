@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -349,7 +349,7 @@ extern "C" __global__ void contactConstraintBlockPrepareParallelLaunch(
 			//printf("%i: (%f, %f, %f) (%f, %f, %f) (%f, %f, %f)\n", threadIdx.x, invInertia0.column0.x, invInertia0.column0.y, invInertia0.column0.z, invInertia0.column1.x, invInertia0.column1.y, invInertia0.column1.z, invInertia0.column2.x, invInertia0.column2.y, invInertia0.column2.z);
 		}
 
-		__syncwarp(); //Required (racecheck confirmed) because inertias (Ptr sh points to inertias) is written below and read abwpe
+		__syncwarp(); //Required (racecheck confirmed) because inertias (Ptr sh points to inertias) is written below and read above
 
 		for (PxU32 i = 0; i < descStride2; i += 32)
 		{
@@ -429,7 +429,7 @@ extern "C" __global__ void contactConstraintBlockPrepareParallelLaunch(
 			const PxAlignedTransform bodyFrame1 = bodyFrames[bodyBIndex];
 
 			//KS - temporarily read the velocities the "slow" way so we can store the inertia-scaled velocities 
-			//in velocities buffer for now. We can then switch wper later when we create the new prep code for the 
+			//in velocities buffer for now. We can then switch over later when we create the new prep code for the 
 			//TGS solver and leave the PGS solver as-is
 #if 0
 			const float4 linVel_invMass0 = velocities[bodyAIndex];

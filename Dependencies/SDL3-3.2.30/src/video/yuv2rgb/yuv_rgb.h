@@ -4,7 +4,7 @@
 // Copyright 2016 Adrien Descamps
 // Distributed under BSD 3-Clause License
 
-// Prwpide optimized functions to convert images from 8bits yuv420 to rgb24 format
+// Provide optimized functions to convert images from 8bits yuv420 to rgb24 format
 
 // There are a few slightly different variations of the YCbCr color space with different parameters that
 // change the conversion matrix.

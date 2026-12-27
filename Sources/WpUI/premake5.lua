@@ -16,9 +16,9 @@ project "WpUI"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "ImGui/include",
-		dependdir .. "Vulkan-Headers/include",
-		dependdir .. "SDL3/include",
+		dependdir .. "ImGui-1.92.7/include",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
+		dependdir .. "SDL3-3.2.30/include",
 
 		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpRendering/include",

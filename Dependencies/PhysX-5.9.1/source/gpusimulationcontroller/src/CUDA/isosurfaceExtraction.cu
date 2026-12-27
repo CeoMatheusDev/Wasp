@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -297,17 +297,17 @@ __device__ void countCellVertsDC(T& data)
 
 	PxReal* density = getDensity(data);
 
-	/*PxU32 abwpeThresholdCounter = 0;
+	/*PxU32 aboveThresholdCounter = 0;
 	PxU32 belowThresholdCounter = 0;
 	PxU32 counter = 0;
 	for (int x = 0; x <= 1; ++x) for (int y = 0; y <= 1; ++y) for (int z = 0; z <= 1; ++z)
 	{
 		PxReal d = getGridValue(data, density, xyz, x, y, z);
 		if (d >= data.threshold)
-			abwpeThresholdCounter++;
+			aboveThresholdCounter++;
 		if (d <= data.threshold)
 			belowThresholdCounter++;
-		if (abwpeThresholdCounter > 0 && belowThresholdCounter > 0)
+		if (aboveThresholdCounter > 0 && belowThresholdCounter > 0)
 		{
 			counter = 1;
 			break;
@@ -859,7 +859,7 @@ extern "C" __global__ void iso_CreateTriIdsDCSparse(PxSparseIsosurfaceExtraction
 	createTriIdsDC(data, flipTriangleOrientation);
 }
 
-//https://stackwperflow.com/questions/3380628/fast-arc-cos-algorithm
+//https://stackoverflow.com/questions/3380628/fast-arc-cos-algorithm
 PX_FORCE_INLINE __device__ PxReal approxAcos(PxReal x)
 {
 	return PxMax(0.0f, (-0.69813170079773212f * x * x - 0.87266462599716477f) * x + 1.5707963267948966f);

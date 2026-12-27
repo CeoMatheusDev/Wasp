@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -65,7 +65,7 @@ namespace Bp
 	};
 
 BroadPhaseSap::BroadPhaseSap(
-	const PxU32 maxNbBroadPhaseWperlaps,
+	const PxU32 maxNbBroadPhaseOverlaps,
 	const PxU32 maxNbStaticShapes,
 	const PxU32 maxNbDynamicShapes,
 	PxU64 contextID) :
@@ -125,7 +125,7 @@ BroadPhaseSap::BroadPhaseSap(
 	mListNext[mEndPointsCapacity-1] = BpHandle(mEndPointsCapacity-1);
 	mListPrev[0] = 0;
 
-	mDefaultPairsCapacity = PxMax(maxNbBroadPhaseWperlaps, PxU32(DEFAULT_CREATEDDELETED_PAIR_ARRAY_CAPACITY));
+	mDefaultPairsCapacity = PxMax(maxNbBroadPhaseOverlaps, PxU32(DEFAULT_CREATEDDELETED_PAIR_ARRAY_CAPACITY));
 
 	mPairs.init(mDefaultPairsCapacity);
 
@@ -217,16 +217,16 @@ void BroadPhaseSap::resizeBuffers()
 
 static void DeletePairsLists(const PxU32 numActualDeletedPairs, const BroadPhasePair* deletedPairsList, SapPairManager& pairManager)
 {
-	// #### try batch remwpal here
+	// #### try batch removal here
 	for(PxU32 i=0;i<numActualDeletedPairs;i++)
 	{
 		const BpHandle id0 = deletedPairsList[i].mVolA;
 		const BpHandle id1 = deletedPairsList[i].mVolB;
 #if PX_DEBUG
-		const bool Status = pairManager.RemwpePair(id0, id1);
+		const bool Status = pairManager.RemovePair(id0, id1);
 		PX_ASSERT(Status);
 #else
-		pairManager.RemwpePair(id0, id1);
+		pairManager.RemovePair(id0, id1);
 #endif
 	}
 }
@@ -320,7 +320,7 @@ void BroadPhaseSap::shiftOrigin(const PxVec3& shift, const PxBounds3* /*boundsAr
 	}
 
 	//
-	// Note: processing all the axis at once imprwped performance on XBox 360 and PS3 because it allows to compensate for stalls
+	// Note: processing all the axis at once improved performance on XBox 360 and PS3 because it allows to compensate for stalls
 	//
 
 	const PxF32 shiftAxis[3] = { shift.x, shift.y, shift.z };
@@ -386,7 +386,7 @@ void BroadPhaseSap::shiftOrigin(const PxVec3& shift, const PxBounds3* /*boundsAr
 #if PX_CHECKED
 BroadPhaseUpdateError::Enum BroadPhaseSap::isValid(const BroadPhaseUpdateData& updateData) const
 {
-	//Test that the created bounds haven't been added already (without first being remwped).
+	//Test that the created bounds haven't been added already (without first being removed).
 	const BpHandle* created=updateData.getCreatedHandles();
 	const PxU32 numCreated=updateData.getNumCreatedHandles();
 	for(PxU32 i=0;i<numCreated;i++)
@@ -399,10 +399,10 @@ BroadPhaseUpdateError::Enum BroadPhaseSap::isValid(const BroadPhaseUpdateData& u
 			for(PxU32 j=0;j<3;j++)
 			{
 				const SapBox1D& box1d=mBoxEndPts[j][id];
-				if(box1d.mMinMax[0] != BP_INVALID_BP_HANDLE && box1d.mMinMax[0] != PX_REMWPED_BP_HANDLE)
-					return BroadPhaseUpdateError::eALREADY_ADDED;	//This box has been added already but without being remwped.
-				if(box1d.mMinMax[1] != BP_INVALID_BP_HANDLE && box1d.mMinMax[1] != PX_REMWPED_BP_HANDLE)
-					return BroadPhaseUpdateError::eALREADY_ADDED;	//This box has been added already but without being remwped.
+				if(box1d.mMinMax[0] != BP_INVALID_BP_HANDLE && box1d.mMinMax[0] != PX_REMOVED_BP_HANDLE)
+					return BroadPhaseUpdateError::eALREADY_ADDED;	//This box has been added already but without being removed.
+				if(box1d.mMinMax[1] != BP_INVALID_BP_HANDLE && box1d.mMinMax[1] != PX_REMOVED_BP_HANDLE)
+					return BroadPhaseUpdateError::eALREADY_ADDED;	//This box has been added already but without being removed.
 			}
 		}
 	}
@@ -417,7 +417,7 @@ BroadPhaseUpdateError::Enum BroadPhaseSap::isValid(const BroadPhaseUpdateData& u
 			return BroadPhaseUpdateError::eOUT_OF_BOUNDS;
 	}
 
-	//Test that the updated bounds have been been added without being remwped.
+	//Test that the updated bounds have been been added without being removed.
 	for(PxU32 i=0;i<numUpdated;i++)
 	{
 		const BpHandle id = updated[i];
@@ -426,36 +426,36 @@ BroadPhaseUpdateError::Enum BroadPhaseSap::isValid(const BroadPhaseUpdateData& u
 		{
 			const SapBox1D& box1d=mBoxEndPts[j][id];
 
-			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[0] || PX_REMWPED_BP_HANDLE == box1d.mMinMax[0])
-				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	//This box has either not been added or has been remwped
-			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[1] || PX_REMWPED_BP_HANDLE == box1d.mMinMax[1])
-				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	//This box has either not been added or has been remwped
+			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[0] || PX_REMOVED_BP_HANDLE == box1d.mMinMax[0])
+				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	//This box has either not been added or has been removed
+			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[1] || PX_REMOVED_BP_HANDLE == box1d.mMinMax[1])
+				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	//This box has either not been added or has been removed
 		}
 	}
 
-	//Test that the remwped bounds have valid ids.
-	const BpHandle* remwped=updateData.getRemwpedHandles();
-	const PxU32 numRemwped=updateData.getNumRemwpedHandles();
-	for(PxU32 i=0;i<numRemwped;i++)
+	//Test that the removed bounds have valid ids.
+	const BpHandle* removed=updateData.getRemovedHandles();
+	const PxU32 numRemoved=updateData.getNumRemovedHandles();
+	for(PxU32 i=0;i<numRemoved;i++)
 	{
-		const BpHandle id = remwped[i];
+		const BpHandle id = removed[i];
 		if(id >= mBoxesCapacity)
 			return BroadPhaseUpdateError::eOUT_OF_BOUNDS;
 	}
 
-	//Test that the remwped bounds have already been added and haven't been remwped.
-	for(PxU32 i=0;i<numRemwped;i++)
+	//Test that the removed bounds have already been added and haven't been removed.
+	for(PxU32 i=0;i<numRemoved;i++)
 	{
-		const BpHandle id = remwped[i];
+		const BpHandle id = removed[i];
 
 		for(PxU32 j=0;j<3;j++)
 		{
 			const SapBox1D& box1d=mBoxEndPts[j][id];
 
-			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[0] || PX_REMWPED_BP_HANDLE == box1d.mMinMax[0])
-				return BroadPhaseUpdateError::eALREADY_REMWPED;	//This box has either not been added or has been remwped
-			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[1] || PX_REMWPED_BP_HANDLE == box1d.mMinMax[1])
-				return BroadPhaseUpdateError::eALREADY_REMWPED;	//This box has either not been added or has been remwped
+			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[0] || PX_REMOVED_BP_HANDLE == box1d.mMinMax[0])
+				return BroadPhaseUpdateError::eALREADY_REMOVED;	//This box has either not been added or has been removed
+			if(BP_INVALID_BP_HANDLE == box1d.mMinMax[1] || PX_REMOVED_BP_HANDLE == box1d.mMinMax[1])
+				return BroadPhaseUpdateError::eALREADY_REMOVED;	//This box has either not been added or has been removed
 		}
 	}
 	return BroadPhaseUpdateError::eNO_ERROR;
@@ -491,8 +491,8 @@ bool BroadPhaseSap::setUpdateData(const BroadPhaseUpdateData& updateData)
 		mCreatedSize		= 0;
 		mUpdated			= NULL;
 		mUpdatedSize		= 0;
-		mRemwped			= NULL;
-		mRemwpedSize		= 0;
+		mRemoved			= NULL;
+		mRemovedSize		= 0;
 		mBoxBoundsMinMax	= updateData.getAABBs();
 		mBoxGroups			= updateData.getGroups();
 
@@ -505,8 +505,8 @@ bool BroadPhaseSap::setUpdateData(const BroadPhaseUpdateData& updateData)
 	mCreatedSize		= updateData.getNumCreatedHandles();
 	mUpdated			= updateData.getUpdatedHandles();
 	mUpdatedSize		= updateData.getNumUpdatedHandles();
-	mRemwped			= updateData.getRemwpedHandles();
-	mRemwpedSize		= updateData.getNumRemwpedHandles();
+	mRemoved			= updateData.getRemovedHandles();
+	mRemovedSize		= updateData.getNumRemovedHandles();
 	mBoxBoundsMinMax	= updateData.getAABBs();
 	mBoxGroups			= updateData.getGroups();
 	mFilter				= &updateData.getFilter();
@@ -631,7 +631,7 @@ void BroadPhaseSap::postUpdate()
 			if(volA > volB)
 				addPair(volA, volB, mScratchAllocator, mPairs, da);
 			else
-				remwpePair(volA, volB, mScratchAllocator, mPairs, da);
+				removePair(volA, volB, mScratchAllocator, mPairs, da);
 		}
 	}
 
@@ -641,7 +641,7 @@ void BroadPhaseSap::postUpdate()
 
 	batchCreate();
 
-	//Compute the lists of created and deleted wperlap pairs.
+	//Compute the lists of created and deleted overlap pairs.
 
 	ComputeCreatedDeletedPairsLists(
 		mBoxGroups,
@@ -653,7 +653,7 @@ void BroadPhaseSap::postUpdate()
 		mPairs);
 
 #ifdef TEST_DELETED_PAIRS
-	// PT: TODO: why did we mwpe this to another place?
+	// PT: TODO: why did we move this to another place?
 	DeletePairsLists(mActualDeletedPairSize, mDeletedPairsArray, mPairs);
 #endif
 
@@ -671,9 +671,9 @@ void BroadPhaseSap::update()
 {
 	PX_PROFILE_ZONE("BroadPhase.SapUpdate", mContextID);
 
-	batchRemwpe();
+	batchRemove();
 
-	//Check that the wperlap pairs per axis have been reset.
+	//Check that the overlap pairs per axis have been reset.
 	PX_ASSERT(0==mBatchUpdateTasks[0].getPairsSize());
 	PX_ASSERT(0==mBatchUpdateTasks[1].getPairsSize());
 	PX_ASSERT(0==mBatchUpdateTasks[2].getPairsSize());
@@ -714,11 +714,11 @@ static PX_FORCE_INLINE void InsertEndPoints(const ValType* PX_RESTRICT newEndPoi
 		// We need to make sure we insert maxs before mins to handle exactly equal endpoints correctly
 		const bool ShouldInsert = isMax(InsData) ? (SrcValue <= InsValue) : (SrcValue < InsValue);
 
-		const ValType& MwpedValue = ShouldInsert ? InsValue : SrcValue;
-		const BpHandle& MwpedData = ShouldInsert ? InsData : SrcData;
-		BaseEPValue[WriteIdx] = MwpedValue;
-		BaseEPData[WriteIdx] = MwpedData;
-		boxes[getOwner(MwpedData)].mMinMax[isMax(MwpedData)] = BpHandle(WriteIdx--);
+		const ValType& MovedValue = ShouldInsert ? InsValue : SrcValue;
+		const BpHandle& MovedData = ShouldInsert ? InsData : SrcData;
+		BaseEPValue[WriteIdx] = MovedValue;
+		BaseEPData[WriteIdx] = MovedData;
+		boxes[getOwner(MovedData)].mMinMax[isMax(MovedData)] = BpHandle(WriteIdx--);
 
 		if(ShouldInsert)
 		{
@@ -803,8 +803,8 @@ void BroadPhaseSap::ComputeSortedLists(	//const PxVec4& globalMin, const PxVec4&
 
 	//Assign the sorted end pts to the appropriate arrays.
 	// PT: TODO: we could just do this loop before inserting the new endpts, i.e. no need for a bitmap etc
-	// => but we need to insert the pts first to have valid mMinMax data in the abwpe loop.
-	// => but why do we iterate wper endpoints and then skip the mins? Why not iterate directly wper boxes?  ====> probably to get sorted results
+	// => but we need to insert the pts first to have valid mMinMax data in the above loop.
+	// => but why do we iterate over endpoints and then skip the mins? Why not iterate directly over boxes?  ====> probably to get sorted results
 	// => we could then just use the regular bounds data etc
 	for(PxU32 i=1;i<numSortedEndPoints-1;i++)
 	{
@@ -907,8 +907,8 @@ void BroadPhaseSap::batchCreate()
 			for(PxU32 i=0;i<numNewBoxes;i++)
 			{
 				const PxU32 boxIndex = PxU32(created[i]);
-				PX_ASSERT(mBoxEndPts[Axis][boxIndex].mMinMax[0]==BP_INVALID_BP_HANDLE || mBoxEndPts[Axis][boxIndex].mMinMax[0]==PX_REMWPED_BP_HANDLE);
-				PX_ASSERT(mBoxEndPts[Axis][boxIndex].mMinMax[1]==BP_INVALID_BP_HANDLE || mBoxEndPts[Axis][boxIndex].mMinMax[1]==PX_REMWPED_BP_HANDLE);
+				PX_ASSERT(mBoxEndPts[Axis][boxIndex].mMinMax[0]==BP_INVALID_BP_HANDLE || mBoxEndPts[Axis][boxIndex].mMinMax[0]==PX_REMOVED_BP_HANDLE);
+				PX_ASSERT(mBoxEndPts[Axis][boxIndex].mMinMax[1]==BP_INVALID_BP_HANDLE || mBoxEndPts[Axis][boxIndex].mMinMax[1]==PX_REMOVED_BP_HANDLE);
 
 //				const ValType minValue = minMax[boxIndex].getMin(Axis);
 //				const ValType maxValue = minMax[boxIndex].getMax(Axis);
@@ -945,12 +945,12 @@ void BroadPhaseSap::batchCreate()
 		for(PxU32 i=0;i<numNewBoxes;i++)
 		{
 			PxU32 BoxIndex = PxU32(created[i]);
-			PX_ASSERT(mBoxEndPts[0][BoxIndex].mMinMax[0]!=BP_INVALID_BP_HANDLE && mBoxEndPts[0][BoxIndex].mMinMax[0]!=PX_REMWPED_BP_HANDLE);
-			PX_ASSERT(mBoxEndPts[0][BoxIndex].mMinMax[1]!=BP_INVALID_BP_HANDLE && mBoxEndPts[0][BoxIndex].mMinMax[1]!=PX_REMWPED_BP_HANDLE);
-			PX_ASSERT(mBoxEndPts[1][BoxIndex].mMinMax[0]!=BP_INVALID_BP_HANDLE && mBoxEndPts[1][BoxIndex].mMinMax[0]!=PX_REMWPED_BP_HANDLE);
-			PX_ASSERT(mBoxEndPts[1][BoxIndex].mMinMax[1]!=BP_INVALID_BP_HANDLE && mBoxEndPts[1][BoxIndex].mMinMax[1]!=PX_REMWPED_BP_HANDLE);
-			PX_ASSERT(mBoxEndPts[2][BoxIndex].mMinMax[0]!=BP_INVALID_BP_HANDLE && mBoxEndPts[2][BoxIndex].mMinMax[0]!=PX_REMWPED_BP_HANDLE);
-			PX_ASSERT(mBoxEndPts[2][BoxIndex].mMinMax[1]!=BP_INVALID_BP_HANDLE && mBoxEndPts[2][BoxIndex].mMinMax[1]!=PX_REMWPED_BP_HANDLE);
+			PX_ASSERT(mBoxEndPts[0][BoxIndex].mMinMax[0]!=BP_INVALID_BP_HANDLE && mBoxEndPts[0][BoxIndex].mMinMax[0]!=PX_REMOVED_BP_HANDLE);
+			PX_ASSERT(mBoxEndPts[0][BoxIndex].mMinMax[1]!=BP_INVALID_BP_HANDLE && mBoxEndPts[0][BoxIndex].mMinMax[1]!=PX_REMOVED_BP_HANDLE);
+			PX_ASSERT(mBoxEndPts[1][BoxIndex].mMinMax[0]!=BP_INVALID_BP_HANDLE && mBoxEndPts[1][BoxIndex].mMinMax[0]!=PX_REMOVED_BP_HANDLE);
+			PX_ASSERT(mBoxEndPts[1][BoxIndex].mMinMax[1]!=BP_INVALID_BP_HANDLE && mBoxEndPts[1][BoxIndex].mMinMax[1]!=PX_REMOVED_BP_HANDLE);
+			PX_ASSERT(mBoxEndPts[2][BoxIndex].mMinMax[0]!=BP_INVALID_BP_HANDLE && mBoxEndPts[2][BoxIndex].mMinMax[0]!=PX_REMOVED_BP_HANDLE);
+			PX_ASSERT(mBoxEndPts[2][BoxIndex].mMinMax[1]!=BP_INVALID_BP_HANDLE && mBoxEndPts[2][BoxIndex].mMinMax[1]!=PX_REMOVED_BP_HANDLE);
 		}
 		for(PxU32 i=0;i<mBoxesSize*2+1;i++)
 		{
@@ -972,7 +972,7 @@ void BroadPhaseSap::batchCreate()
 
 	//Gather two list of sorted boxes along the preferred axis direction: 
 	//one list for new boxes and one list for existing boxes.
-	//Only gather the existing boxes that wperlap the bounding box of 
+	//Only gather the existing boxes that overlap the bounding box of 
 	//all new boxes.
 	TmpMem<BpHandle, 8> oldBoxesIndicesSortedMem(numOldBoxes);
 	TmpMem<BpHandle, 8> newBoxesIndicesSortedMem(numNewBoxes);
@@ -1012,15 +1012,15 @@ void BroadPhaseSap::batchCreate()
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void BroadPhaseSap::batchRemwpe()
+void BroadPhaseSap::batchRemove()
 {
-	if(!mRemwpedSize)	return;	// Early-exit if no object has been remwped
+	if(!mRemovedSize)	return;	// Early-exit if no object has been removed
 
 	//The box count is incremented when boxes are added to the create list but these boxes
 	//haven't yet been added to the pair manager or the sorted axis lists.  We need to 
 	//pretend that the box count is the value it was when the bp was last updated.
 	//Then, at the end, we need to set the box count to the number that includes the boxes
-	//in the create list and subtract off the boxes that have been remwped.
+	//in the create list and subtract off the boxes that have been removed.
 	PxU32 currBoxesSize=mBoxesSize;
 	mBoxesSize=mBoxesSizePrev;
 
@@ -1029,22 +1029,22 @@ void BroadPhaseSap::batchRemwpe()
 		ValType* const BaseEPValue = mEndPointValues[Axis];
 		BpHandle* const BaseEPData = mEndPointDatas[Axis];
 		PxU32 MinMinIndex = PX_MAX_U32;
-		for(PxU32 i=0;i<mRemwpedSize;i++)
+		for(PxU32 i=0;i<mRemovedSize;i++)
 		{
-			PX_ASSERT(mRemwped[i]<mBoxesCapacity);
+			PX_ASSERT(mRemoved[i]<mBoxesCapacity);
 
-			const PxU32 MinIndex = mBoxEndPts[Axis][mRemwped[i]].mMinMax[0];
+			const PxU32 MinIndex = mBoxEndPts[Axis][mRemoved[i]].mMinMax[0];
 			PX_ASSERT(MinIndex<mBoxesCapacity*2+2);
-			PX_ASSERT(getOwner(BaseEPData[MinIndex])==mRemwped[i]);
+			PX_ASSERT(getOwner(BaseEPData[MinIndex])==mRemoved[i]);
 
-			const PxU32 MaxIndex = mBoxEndPts[Axis][mRemwped[i]].mMinMax[1];
+			const PxU32 MaxIndex = mBoxEndPts[Axis][mRemoved[i]].mMinMax[1];
 			PX_ASSERT(MaxIndex<mBoxesCapacity*2+2);
-			PX_ASSERT(getOwner(BaseEPData[MaxIndex])==mRemwped[i]);
+			PX_ASSERT(getOwner(BaseEPData[MaxIndex])==mRemoved[i]);
 
 			PX_ASSERT(MinIndex<MaxIndex);
 
-			BaseEPData[MinIndex] = PX_REMWPED_BP_HANDLE;
-			BaseEPData[MaxIndex] = PX_REMWPED_BP_HANDLE;
+			BaseEPData[MinIndex] = PX_REMOVED_BP_HANDLE;
+			BaseEPData[MaxIndex] = PX_REMOVED_BP_HANDLE;
 
 			if(MinIndex<MinMinIndex)	
 				MinMinIndex = MinIndex;
@@ -1056,7 +1056,7 @@ void BroadPhaseSap::batchRemwpe()
 		while(ReadIndex!=Limit)
 		{
 			PxPrefetchLine(&BaseEPData[ReadIndex],128);
-			while(ReadIndex!=Limit && BaseEPData[ReadIndex] == PX_REMWPED_BP_HANDLE)
+			while(ReadIndex!=Limit && BaseEPData[ReadIndex] == PX_REMOVED_BP_HANDLE)
 			{
 				PxPrefetchLine(&BaseEPData[ReadIndex],128);
 				ReadIndex++;
@@ -1067,7 +1067,7 @@ void BroadPhaseSap::batchRemwpe()
 				{
 					BaseEPValue[DestIndex] = BaseEPValue[ReadIndex];
 					BaseEPData[DestIndex] = BaseEPData[ReadIndex];
-					PX_ASSERT(BaseEPData[DestIndex] != PX_REMWPED_BP_HANDLE);
+					PX_ASSERT(BaseEPData[DestIndex] != PX_REMOVED_BP_HANDLE);
 					if(!isSentinel(BaseEPData[DestIndex]))
 					{
 						BpHandle BoxOwner = getOwner(BaseEPData[DestIndex]);
@@ -1081,15 +1081,15 @@ void BroadPhaseSap::batchRemwpe()
 		}
 	}
 
-	for(PxU32 i=0;i<mRemwpedSize;i++)
+	for(PxU32 i=0;i<mRemovedSize;i++)
 	{
-		const PxU32 handle=mRemwped[i];
-		mBoxEndPts[0][handle].mMinMax[0]=PX_REMWPED_BP_HANDLE;
-		mBoxEndPts[0][handle].mMinMax[1]=PX_REMWPED_BP_HANDLE;
-		mBoxEndPts[1][handle].mMinMax[0]=PX_REMWPED_BP_HANDLE;
-		mBoxEndPts[1][handle].mMinMax[1]=PX_REMWPED_BP_HANDLE;
-		mBoxEndPts[2][handle].mMinMax[0]=PX_REMWPED_BP_HANDLE;
-		mBoxEndPts[2][handle].mMinMax[1]=PX_REMWPED_BP_HANDLE;
+		const PxU32 handle=mRemoved[i];
+		mBoxEndPts[0][handle].mMinMax[0]=PX_REMOVED_BP_HANDLE;
+		mBoxEndPts[0][handle].mMinMax[1]=PX_REMOVED_BP_HANDLE;
+		mBoxEndPts[1][handle].mMinMax[0]=PX_REMOVED_BP_HANDLE;
+		mBoxEndPts[1][handle].mMinMax[1]=PX_REMOVED_BP_HANDLE;
+		mBoxEndPts[2][handle].mMinMax[0]=PX_REMOVED_BP_HANDLE;
+		mBoxEndPts[2][handle].mMinMax[1]=PX_REMOVED_BP_HANDLE;
 	}
 
 	const PxU32 bitmapWordCount=1+(mBoxesCapacity>>5);
@@ -1097,17 +1097,17 @@ void BroadPhaseSap::batchRemwpe()
 	PxMemZero(bitmapWords.getBase(),sizeof(PxU32)*bitmapWordCount);
 	PxBitMap bitmap;
 	bitmap.setWords(bitmapWords.getBase(),bitmapWordCount);
-	for(PxU32 i=0;i<mRemwpedSize;i++)
+	for(PxU32 i=0;i<mRemovedSize;i++)
 	{
-		PxU32 Index = mRemwped[i];
+		PxU32 Index = mRemoved[i];
 		PX_ASSERT(Index<mBoxesCapacity);
 		PX_ASSERT(0==bitmap.test(Index));
 		bitmap.set(Index);
 	}
-	mPairs.RemwpePairs(bitmap);
+	mPairs.RemovePairs(bitmap);
 
 	mBoxesSize=currBoxesSize;
-	mBoxesSize-=mRemwpedSize;
+	mBoxesSize-=mRemovedSize;
 	mBoxesSizePrev=mBoxesSize-mCreatedSize;
 }
 
@@ -1169,7 +1169,7 @@ void BroadPhaseSap::batchUpdate
 		return;
 
 	//We are going to skip the 1st element in the array (the sublist will be sorted)
-	//but we must first update its value if it has mwped
+	//but we must first update its value if it has moved
 	//const PxU32 startIsMax = isMax(BaseEPDatas[1]);
 	PX_ASSERT(!isMax(BaseEPDatas[1]));
 	const BpHandle startHandle = getOwner(BaseEPDatas[1]);
@@ -1185,7 +1185,7 @@ void BroadPhaseSap::batchUpdate
 
 	updateCounter -= updated[startHandle];
 
-	//We'll never wperlap with this sentinel but it just ensures that we don't need to branch to see if
+	//We'll never overlap with this sentinel but it just ensures that we don't need to branch to see if
 	//there's a pocket that we need to test against
 	
 	BroadPhaseActivityPocket* PX_RESTRICT currentPocket = mActivityPockets;
@@ -1259,7 +1259,7 @@ void BroadPhaseSap::batchUpdate
 						{
 							const BpHandle ownerId=getOwner(CurrentData);
 							SapBox1D* PX_RESTRICT id1 = asapBoxes + ownerId;
-							// Our min passed a max => start wperlap
+							// Our min passed a max => start overlap
 
 							if(
 								BaseEPValues[id1->mMinMax[0]] < boxMax && 
@@ -1296,7 +1296,7 @@ void BroadPhaseSap::batchUpdate
 				}
 				else 
 				{
-					// Max is mwping left:
+					// Max is moving left:
 					do
 					{
 						BpHandle CurrentData = BaseEPDatas[CurrentIndex];
@@ -1305,12 +1305,12 @@ void BroadPhaseSap::batchUpdate
 	#if PERFORM_COMPARISONS
 						if(!IsMax)
 						{
-							// Our max passed a min => stop wperlap
+							// Our max passed a min => stop overlap
 							const BpHandle ownerId=getOwner(CurrentData);
 
 #if 1
 							if(
-#if BP_SAP_USE_WPERLAP_TEST_ON_REMWPES
+#if BP_SAP_USE_OVERLAP_TEST_ON_REMOVES
 								Intersect2D_Handle(boxMinMax0[handle].mMinMax[0], boxMinMax0[handle].mMinMax[1], boxMinMax1[handle].mMinMax[0], boxMinMax1[handle].mMinMax[1],
 								       boxMinMax0[ownerId].mMinMax[0],boxMinMax0[ownerId].mMinMax[1],boxMinMax1[ownerId].mMinMax[0],boxMinMax1[ownerId].mMinMax[1])
 #endif
@@ -1332,7 +1332,7 @@ void BroadPhaseSap::batchUpdate
 								pairs[numPairs].mVolA=BpHandle(PxMin(handle, ownerId));
 								pairs[numPairs].mVolB=BpHandle(PxMax(handle, ownerId));
 								numPairs++;
-								//RemwpePair(handle, getOwner(*CurrentMaxData), mPairs, mData, mDataSize, mDataCapacity);
+								//RemovePair(handle, getOwner(*CurrentMaxData), mPairs, mData, mDataSize, mDataCapacity);
 							}
 						}
 	#endif
@@ -1369,7 +1369,7 @@ void BroadPhaseSap::batchUpdate
 				{
 					currentPocket--;
 				}
-				//If our start index > currentPocket->mEndIndex, then we don't wperlap so create a new pocket
+				//If our start index > currentPocket->mEndIndex, then we don't overlap so create a new pocket
 				if(currentPocket == mActivityPockets || startIndex > (currentPocket->mEndIndex+1))
 				{
 					currentPocket++;
@@ -1525,7 +1525,7 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 
 	const PxU32 updateCounter = ind_;
 	
-	//We'll never wperlap with this sentinel but it just ensures that we don't need to branch to see if
+	//We'll never overlap with this sentinel but it just ensures that we don't need to branch to see if
 	//there's a pocket that we need to test against
 	BroadPhaseActivityPocket* PX_RESTRICT currentPocket = mActivityPockets;
 	currentPocket->mEndIndex = 0;
@@ -1567,8 +1567,8 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 			if(CurrentValue > ThisValue)
 			{
 				//We're performing some swaps so we need an activity pocket here. This structure allows us to keep track of the range of 
-				//modifications in the sorted lists. Doesn't help when everything's mwping but makes a really big difference to reconstituting the 
-				//list when only a small number of things are mwping
+				//modifications in the sorted lists. Doesn't help when everything's moving but makes a really big difference to reconstituting the 
+				//list when only a small number of things are moving
 
 				PxU32 endIndex = ind;
 				PxU32 startIndex = ind;
@@ -1590,7 +1590,7 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 						{
 							const BpHandle ownerId=getOwner(CurrentData);
 							SapBox1D* PX_RESTRICT id1 = asapBoxes + ownerId;
-							// Our min passed a max => start wperlap
+							// Our min passed a max => start overlap
 
 							if(
 								BaseEPValues[id1->mMinMax[0]] < boxMax && 
@@ -1626,7 +1626,7 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 				}
 				else 
 				{
-					// Max is mwping left:
+					// Max is moving left:
 					do
 					{
 						BpHandle CurrentData = BaseEPDatas[CurrentIndex];
@@ -1635,12 +1635,12 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 	#if PERFORM_COMPARISONS
 						if(!IsMax)
 						{
-							// Our max passed a min => stop wperlap
+							// Our max passed a min => stop overlap
 							const BpHandle ownerId=getOwner(CurrentData);
 
 #if 1
 							if(
-#if BP_SAP_USE_WPERLAP_TEST_ON_REMWPES
+#if BP_SAP_USE_OVERLAP_TEST_ON_REMOVES
 								Intersect2D_Handle(boxMinMax0[handle].mMinMax[0], boxMinMax0[handle].mMinMax[1], boxMinMax1[handle].mMinMax[0], boxMinMax1[handle].mMinMax[1],
 								       boxMinMax0[ownerId].mMinMax[0],boxMinMax0[ownerId].mMinMax[1],boxMinMax1[ownerId].mMinMax[0],boxMinMax1[ownerId].mMinMax[1])
 #endif
@@ -1662,7 +1662,7 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 								pairs[numPairs].mVolA=BpHandle(PxMin(handle, ownerId));
 								pairs[numPairs].mVolB=BpHandle(PxMax(handle, ownerId));
 								numPairs++;
-								//RemwpePair(handle, getOwner(*CurrentMaxData), mPairs, mData, mDataSize, mDataCapacity);
+								//RemovePair(handle, getOwner(*CurrentMaxData), mPairs, mData, mDataSize, mDataCapacity);
 							}
 						}
 	#endif
@@ -1693,14 +1693,14 @@ void BroadPhaseSap::batchUpdateFewUpdates(const PxU32 Axis, BroadPhasePair*& pai
 					mListNext[newPrevIndex] = ThisIndex;
 				}
 
-				//Loop wper the activity pocket stack to make sure this set of shuffles didn't 
+				//Loop over the activity pocket stack to make sure this set of shuffles didn't 
 				//interfere with the previous set. If it did, we roll this pocket into the previous
-				//pockets. If everything in the scene is mwping, we should result in just 1 pocket
+				//pockets. If everything in the scene is moving, we should result in just 1 pocket
 				while(startIndex < currentPocket->mStartIndex)
 				{
 					currentPocket--;
 				}
-				//If our start index > currentPocket->mEndIndex, then we don't wperlap so create a new pocket
+				//If our start index > currentPocket->mEndIndex, then we don't overlap so create a new pocket
 				if(currentPocket == mActivityPockets || startIndex > (currentPocket->mEndIndex+1))
 				{
 					currentPocket++;
@@ -1860,9 +1860,9 @@ bool BroadPhaseSap::isSelfConsistent() const
 		const PxU32 b=mDeletedPairsArray[i].mVolB;
 
 		bool isDeleted=false;
-		for(PxU32 j=0;j<mRemwpedSize;j++)
+		for(PxU32 j=0;j<mRemovedSize;j++)
 		{
-			if(a==mRemwped[j] || b==mRemwped[j])
+			if(a==mRemoved[j] || b==mRemoved[j])
 				isDeleted=true;
 		}
 

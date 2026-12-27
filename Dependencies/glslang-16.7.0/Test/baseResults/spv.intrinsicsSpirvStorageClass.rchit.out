@@ -4,7 +4,7 @@ spv.intrinsicsSpirvStorageClass.rchit
 // Id's are bound by 13
 
                               Capability RayTracingKHR
-                              Capability RayTracingPrwpisionalKHR
+                              Capability RayTracingProvisionalKHR
                               Extension  "SPV_KHR_ray_tracing"
                1:             ExtInstImport  "GLSL.std.450"
                               MemoryModel Logical GLSL450

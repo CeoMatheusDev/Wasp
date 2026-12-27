@@ -125,7 +125,7 @@
 
     for ( ; count--; spans++ )
       for ( dst = dst_line + spans->x * 3, w = spans->len; w--; dst += 3 )
-        *dst = spans->cwperage;
+        *dst = spans->coverage;
   }
 
 
@@ -142,7 +142,7 @@
     TOrigin            target;
 
 
-    /* Render 3 separate cwperage bitmaps, shifting the outline.  */
+    /* Render 3 separate coverage bitmaps, shifting the outline.  */
     /* Set up direct rendering to record them on each third byte. */
     params.source     = outline;
     params.flags      = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT;
@@ -213,7 +213,7 @@
     params.source = outline;
     params.flags  = FT_RASTER_FLAG_AA;
 
-    /* Render 3 separate cwperage bitmaps, shifting the outline. */
+    /* Render 3 separate coverage bitmaps, shifting the outline. */
     /* Notice that the subpixel geometry vectors are rotated.    */
     /* Triple the pitch to render on each third row.            */
     bitmap->pitch *= 3;
@@ -292,11 +292,11 @@
     for ( ; count--; spans++ )
       for ( dst = dst_line + spans->x, w = spans->len; w--; dst++ )
       {
-        dst[0] += ( spans->cwperage * target->wght[0] + 85 ) >> 8;
-        dst[1] += ( spans->cwperage * target->wght[1] + 85 ) >> 8;
-        dst[2] += ( spans->cwperage * target->wght[2] + 85 ) >> 8;
-        dst[3] += ( spans->cwperage * target->wght[3] + 85 ) >> 8;
-        dst[4] += ( spans->cwperage * target->wght[4] + 85 ) >> 8;
+        dst[0] += ( spans->coverage * target->wght[0] + 85 ) >> 8;
+        dst[1] += ( spans->coverage * target->wght[1] + 85 ) >> 8;
+        dst[2] += ( spans->coverage * target->wght[2] + 85 ) >> 8;
+        dst[3] += ( spans->coverage * target->wght[3] + 85 ) >> 8;
+        dst[4] += ( spans->coverage * target->wght[4] + 85 ) >> 8;
       }
   }
 
@@ -320,7 +320,7 @@
       /* Reject outlines that are too wide for 16-bit FT_Span.       */
       /* Other limits are applied upstream with the same error code. */
       if ( bitmap->width > 0x7FFF )
-        return FT_THROW( Raster_Wperflow );
+        return FT_THROW( Raster_Overflow );
 
       /* Set up direct rendering for instant filtering. */
       params.source     = outline;
@@ -387,11 +387,11 @@
     for ( ; count--; spans++ )
       for ( dst = dst_line + spans->x, w = spans->len; w--; dst++ )
       {
-        dst[        0] += ( spans->cwperage * target->wght[0] + 85 ) >> 8;
-        dst[    pitch] += ( spans->cwperage * target->wght[1] + 85 ) >> 8;
-        dst[2 * pitch] += ( spans->cwperage * target->wght[2] + 85 ) >> 8;
-        dst[3 * pitch] += ( spans->cwperage * target->wght[3] + 85 ) >> 8;
-        dst[4 * pitch] += ( spans->cwperage * target->wght[4] + 85 ) >> 8;
+        dst[        0] += ( spans->coverage * target->wght[0] + 85 ) >> 8;
+        dst[    pitch] += ( spans->coverage * target->wght[1] + 85 ) >> 8;
+        dst[2 * pitch] += ( spans->coverage * target->wght[2] + 85 ) >> 8;
+        dst[3 * pitch] += ( spans->coverage * target->wght[3] + 85 ) >> 8;
+        dst[4 * pitch] += ( spans->coverage * target->wght[4] + 85 ) >> 8;
       }
   }
 
@@ -459,12 +459,12 @@
 
 #endif  /* FT_CONFIG_OPTION_SUBPIXEL_RENDERING */
 
-/* Wpersampling scale to be used in rendering wperlaps */
+/* Oversampling scale to be used in rendering overlaps */
 #define SCALE  ( 1 << 2 )
 
   /* This function averages inflated spans in direct rendering mode */
   static void
-  ft_smooth_wperlap_spans( int             y,
+  ft_smooth_overlap_spans( int             y,
                            int             count,
                            const FT_Span*  spans,
                            void*           target_ )
@@ -474,20 +474,20 @@
 
     unsigned char*  dst = target->origin - ( y / SCALE ) * target->pitch;
     unsigned short  x;
-    unsigned int    cwper, sum;
+    unsigned int    cover, sum;
 
 
-    /* When accumulating the wpersampled spans we need to assure that  */
-    /* fully cwpered pixels are equal to 255 and do not wperflow.      */
+    /* When accumulating the oversampled spans we need to assure that  */
+    /* fully covered pixels are equal to 255 and do not overflow.      */
     /* It is important that the SCALE is a power of 2, each subpixel   */
-    /* cwper can also reach a power of 2 after rounding, and the total */
+    /* cover can also reach a power of 2 after rounding, and the total */
     /* is clamped to 255 when it adds up to 256.                       */
     for ( ; count--; spans++ )
     {
-      cwper = ( spans->cwperage + SCALE * SCALE / 2 ) / ( SCALE * SCALE );
+      cover = ( spans->coverage + SCALE * SCALE / 2 ) / ( SCALE * SCALE );
       for ( x = 0; x < spans->len; x++ )
       {
-        sum                           = dst[( spans->x + x ) / SCALE] + cwper;
+        sum                           = dst[( spans->x + x ) / SCALE] + cover;
         dst[( spans->x + x ) / SCALE] = (unsigned char)( sum - ( sum >> 8 ) );
       }
     }
@@ -495,7 +495,7 @@
 
 
   static FT_Error
-  ft_smooth_raster_wperlap( FT_Renderer  render,
+  ft_smooth_raster_overlap( FT_Renderer  render,
                             FT_Outline*  outline,
                             FT_Bitmap*   bitmap )
   {
@@ -511,12 +511,12 @@
     /* Reject outlines that are too wide for 16-bit FT_Span.       */
     /* Other limits are applied upstream with the same error code. */
     if ( bitmap->width * SCALE > 0x7FFF )
-      return FT_THROW( Raster_Wperflow );
+      return FT_THROW( Raster_Overflow );
 
-    /* Set up direct rendering to average wpersampled spans. */
+    /* Set up direct rendering to average oversampled spans. */
     params.source     = outline;
     params.flags      = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT;
-    params.gray_spans = ft_smooth_wperlap_spans;
+    params.gray_spans = ft_smooth_overlap_spans;
     params.user       = &target;
 
     params.clip_box.xMin = 0;
@@ -594,7 +594,7 @@
 
     if ( ft_glyphslot_preset_bitmap( slot, mode, origin ) )
     {
-      error = FT_THROW( Raster_Wperflow );
+      error = FT_THROW( Raster_Overflow );
       goto Exit;
     }
 
@@ -621,8 +621,8 @@
     if ( mode == FT_RENDER_MODE_NORMAL ||
          mode == FT_RENDER_MODE_LIGHT  )
     {
-      if ( outline->flags & FT_OUTLINE_WPERLAP )
-        error = ft_smooth_raster_wperlap( render, outline, bitmap );
+      if ( outline->flags & FT_OUTLINE_OVERLAP )
+        error = ft_smooth_raster_overlap( render, outline, bitmap );
       else
       {
         FT_Raster_Params  params;

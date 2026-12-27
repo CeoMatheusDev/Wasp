@@ -115,7 +115,7 @@ ERROR: node is still EOpNull!
 0:27      subgroupBroadcastFirst ( global 4-component vector of float)
 0:27        'f4' ( in 4-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of uint)
+0:28        move second child to first child ( temp 4-component vector of uint)
 0:28          'ballot' ( temp 4-component vector of uint)
 0:28          subgroupBallot ( global 4-component vector of uint)
 0:28            Constant:
@@ -156,7 +156,7 @@ ERROR: node is still EOpNull!
 0:40        'f4' ( in 4-component vector of float)
 0:40        Constant:
 0:40          1 (const uint)
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:42        'result' ( temp 4-component vector of float)
 0:42        subgroupAdd ( global 4-component vector of float)
 0:42          'f4' ( in 4-component vector of float)
@@ -244,33 +244,33 @@ ERROR: node is still EOpNull!
 0:97    Function Parameters: 
 0:99    Sequence
 0:99      Sequence
-0:99        mwpe second child to first child ( temp uint)
+0:99        move second child to first child ( temp uint)
 0:99          'iid' ( temp uint)
 0:99          direct index ( temp uint)
 0:99            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
 0:99            Constant:
 0:99              0 (const int)
 0:100      Sequence
-0:100        mwpe second child to first child ( temp uint)
+0:100        move second child to first child ( temp uint)
 0:100          'gid' ( temp uint)
 0:100          direct index ( temp uint)
 0:100            'gl_WorkGroupID' ( in 3-component vector of uint WorkGroupID)
 0:100            Constant:
 0:100              0 (const int)
 0:101      Sequence
-0:101        mwpe second child to first child ( temp uint)
+0:101        move second child to first child ( temp uint)
 0:101          'vertexCount' ( temp uint)
 0:101          Constant:
 0:101            81 (const uint)
 0:102      Sequence
-0:102        mwpe second child to first child ( temp uint)
+0:102        move second child to first child ( temp uint)
 0:102          'primitiveCount' ( temp uint)
 0:102          Constant:
 0:102            32 (const uint)
 0:103      SetMeshOutputsEXT ( global void)
 0:103        'vertexCount' ( temp uint)
 0:103        'primitiveCount' ( temp uint)
-0:105      mwpe second child to first child ( temp 4-component vector of float)
+0:105      move second child to first child ( temp 4-component vector of float)
 0:105        gl_Position: direct index for structure ( out 4-component vector of float Position)
 0:105          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
 0:105            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -282,7 +282,7 @@ ERROR: node is still EOpNull!
 0:105          1.000000
 0:105          1.000000
 0:105          1.000000
-0:106      mwpe second child to first child ( temp float)
+0:106      move second child to first child ( temp float)
 0:106        gl_PointSize: direct index for structure ( out float PointSize)
 0:106          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
 0:106            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -291,7 +291,7 @@ ERROR: node is still EOpNull!
 0:106            1 (const int)
 0:106        Constant:
 0:106          2.000000
-0:107      mwpe second child to first child ( temp float)
+0:107      move second child to first child ( temp float)
 0:107        direct index ( temp float ClipDistance)
 0:107          gl_ClipDistance: direct index for structure ( out unsized 4-element array of float ClipDistance)
 0:107            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -303,7 +303,7 @@ ERROR: node is still EOpNull!
 0:107            3 (const int)
 0:107        Constant:
 0:107          3.000000
-0:108      mwpe second child to first child ( temp float)
+0:108      move second child to first child ( temp float)
 0:108        direct index ( temp float CullDistance)
 0:108          gl_CullDistance: direct index for structure ( out unsized 3-element array of float CullDistance)
 0:108            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -317,7 +317,7 @@ ERROR: node is still EOpNull!
 0:108          4.000000
 0:110      MemoryBarrierShared ( global void)
 0:110      Barrier ( global void)
-0:112      mwpe second child to first child ( temp 4-component vector of float)
+0:112      move second child to first child ( temp 4-component vector of float)
 0:112        gl_Position: direct index for structure ( out 4-component vector of float Position)
 0:112          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
 0:112            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -333,7 +333,7 @@ ERROR: node is still EOpNull!
 0:112            'iid' ( temp uint)
 0:112          Constant:
 0:112            0 (const int)
-0:113      mwpe second child to first child ( temp float)
+0:113      move second child to first child ( temp float)
 0:113        gl_PointSize: direct index for structure ( out float PointSize)
 0:113          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
 0:113            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -349,7 +349,7 @@ ERROR: node is still EOpNull!
 0:113            'iid' ( temp uint)
 0:113          Constant:
 0:113            1 (const int)
-0:114      mwpe second child to first child ( temp float)
+0:114      move second child to first child ( temp float)
 0:114        direct index ( temp float ClipDistance)
 0:114          gl_ClipDistance: direct index for structure ( out unsized 4-element array of float ClipDistance)
 0:114            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -371,7 +371,7 @@ ERROR: node is still EOpNull!
 0:114              2 (const int)
 0:114          Constant:
 0:114            3 (const int)
-0:115      mwpe second child to first child ( temp float)
+0:115      move second child to first child ( temp float)
 0:115        direct index ( temp float CullDistance)
 0:115          gl_CullDistance: direct index for structure ( out unsized 3-element array of float CullDistance)
 0:115            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out unsized 4-element array of float ClipDistance gl_ClipDistance,  out unsized 3-element array of float CullDistance gl_CullDistance})
@@ -395,7 +395,7 @@ ERROR: node is still EOpNull!
 0:115            2 (const int)
 0:117      MemoryBarrierShared ( global void)
 0:117      Barrier ( global void)
-0:119      mwpe second child to first child ( temp int)
+0:119      move second child to first child ( temp int)
 0:119        gl_PrimitiveID: direct index for structure ( perprimitiveNV out int PrimitiveID)
 0:119          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:119            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -404,7 +404,7 @@ ERROR: node is still EOpNull!
 0:119            0 (const int)
 0:119        Constant:
 0:119          6 (const int)
-0:120      mwpe second child to first child ( temp int)
+0:120      move second child to first child ( temp int)
 0:120        gl_Layer: direct index for structure ( perprimitiveNV out int Layer)
 0:120          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:120            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -413,7 +413,7 @@ ERROR: node is still EOpNull!
 0:120            1 (const int)
 0:120        Constant:
 0:120          7 (const int)
-0:121      mwpe second child to first child ( temp int)
+0:121      move second child to first child ( temp int)
 0:121        gl_ViewportIndex: direct index for structure ( perprimitiveNV out int ViewportIndex)
 0:121          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:121            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -422,7 +422,7 @@ ERROR: node is still EOpNull!
 0:121            2 (const int)
 0:121        Constant:
 0:121          8 (const int)
-0:122      mwpe second child to first child ( temp bool)
+0:122      move second child to first child ( temp bool)
 0:122        gl_CullPrimitiveEXT: direct index for structure ( perprimitiveNV out bool CullPrimitiveEXT)
 0:122          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:122            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -433,7 +433,7 @@ ERROR: node is still EOpNull!
 0:122          false (const bool)
 0:124      MemoryBarrierShared ( global void)
 0:124      Barrier ( global void)
-0:126      mwpe second child to first child ( temp int)
+0:126      move second child to first child ( temp int)
 0:126        gl_PrimitiveID: direct index for structure ( perprimitiveNV out int PrimitiveID)
 0:126          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:126            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -449,7 +449,7 @@ ERROR: node is still EOpNull!
 0:126            'iid' ( temp uint)
 0:126          Constant:
 0:126            0 (const int)
-0:127      mwpe second child to first child ( temp int)
+0:127      move second child to first child ( temp int)
 0:127        gl_Layer: direct index for structure ( perprimitiveNV out int Layer)
 0:127          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:127            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -465,7 +465,7 @@ ERROR: node is still EOpNull!
 0:127            'iid' ( temp uint)
 0:127          Constant:
 0:127            1 (const int)
-0:128      mwpe second child to first child ( temp int)
+0:128      move second child to first child ( temp int)
 0:128        gl_ViewportIndex: direct index for structure ( perprimitiveNV out int ViewportIndex)
 0:128          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:128            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -481,7 +481,7 @@ ERROR: node is still EOpNull!
 0:128            'iid' ( temp uint)
 0:128          Constant:
 0:128            2 (const int)
-0:129      mwpe second child to first child ( temp bool)
+0:129      move second child to first child ( temp bool)
 0:129        gl_CullPrimitiveEXT: direct index for structure ( perprimitiveNV out bool CullPrimitiveEXT)
 0:129          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:129            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -495,7 +495,7 @@ ERROR: node is still EOpNull!
 0:129          false (const bool)
 0:131      MemoryBarrierShared ( global void)
 0:131      Barrier ( global void)
-0:134      mwpe second child to first child ( temp 3-component vector of uint)
+0:134      move second child to first child ( temp 3-component vector of uint)
 0:134        direct index ( temp 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:134          'gl_PrimitiveTriangleIndicesEXT' ( out 96-element array of 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:134          Constant:
@@ -504,7 +504,7 @@ ERROR: node is still EOpNull!
 0:134          1 (const uint)
 0:134          1 (const uint)
 0:134          1 (const uint)
-0:135      mwpe second child to first child ( temp 3-component vector of uint)
+0:135      move second child to first child ( temp 3-component vector of uint)
 0:135        indirect index ( temp 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:135          'gl_PrimitiveTriangleIndicesEXT' ( out 96-element array of 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:135          subtract ( temp uint)
@@ -515,7 +515,7 @@ ERROR: node is still EOpNull!
 0:135          2 (const uint)
 0:135          2 (const uint)
 0:135          2 (const uint)
-0:136      mwpe second child to first child ( temp 3-component vector of uint)
+0:136      move second child to first child ( temp 3-component vector of uint)
 0:136        indirect index ( temp 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:136          'gl_PrimitiveTriangleIndicesEXT' ( out 96-element array of 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:136          'gid' ( temp uint)
@@ -556,7 +556,7 @@ ERROR: node is still EOpNull!
 0:165      subgroupBroadcastFirst ( global 4-component vector of float)
 0:165        'f4' ( in 4-component vector of float)
 0:166      Sequence
-0:166        mwpe second child to first child ( temp 4-component vector of uint)
+0:166        move second child to first child ( temp 4-component vector of uint)
 0:166          'ballot' ( temp 4-component vector of uint)
 0:166          subgroupBallot ( global 4-component vector of uint)
 0:166            Constant:
@@ -664,7 +664,7 @@ ERROR: node is still EOpNull!
 0:222      'f4' ( in 4-component vector of float)
 0:224    Sequence
 0:224      Sequence
-0:224        mwpe second child to first child ( temp 4-component vector of uint)
+0:224        move second child to first child ( temp 4-component vector of uint)
 0:224          'ballot' ( temp 4-component vector of uint)
 0:224          Constant:
 0:224            85 (const uint)
@@ -745,33 +745,33 @@ ERROR: node is still EOpNull!
 0:97    Function Parameters: 
 0:99    Sequence
 0:99      Sequence
-0:99        mwpe second child to first child ( temp uint)
+0:99        move second child to first child ( temp uint)
 0:99          'iid' ( temp uint)
 0:99          direct index ( temp uint)
 0:99            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
 0:99            Constant:
 0:99              0 (const int)
 0:100      Sequence
-0:100        mwpe second child to first child ( temp uint)
+0:100        move second child to first child ( temp uint)
 0:100          'gid' ( temp uint)
 0:100          direct index ( temp uint)
 0:100            'gl_WorkGroupID' ( in 3-component vector of uint WorkGroupID)
 0:100            Constant:
 0:100              0 (const int)
 0:101      Sequence
-0:101        mwpe second child to first child ( temp uint)
+0:101        move second child to first child ( temp uint)
 0:101          'vertexCount' ( temp uint)
 0:101          Constant:
 0:101            81 (const uint)
 0:102      Sequence
-0:102        mwpe second child to first child ( temp uint)
+0:102        move second child to first child ( temp uint)
 0:102          'primitiveCount' ( temp uint)
 0:102          Constant:
 0:102            32 (const uint)
 0:103      SetMeshOutputsEXT ( global void)
 0:103        'vertexCount' ( temp uint)
 0:103        'primitiveCount' ( temp uint)
-0:105      mwpe second child to first child ( temp 4-component vector of float)
+0:105      move second child to first child ( temp 4-component vector of float)
 0:105        gl_Position: direct index for structure ( out 4-component vector of float Position)
 0:105          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
 0:105            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -783,7 +783,7 @@ ERROR: node is still EOpNull!
 0:105          1.000000
 0:105          1.000000
 0:105          1.000000
-0:106      mwpe second child to first child ( temp float)
+0:106      move second child to first child ( temp float)
 0:106        gl_PointSize: direct index for structure ( out float PointSize)
 0:106          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
 0:106            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -792,7 +792,7 @@ ERROR: node is still EOpNull!
 0:106            1 (const int)
 0:106        Constant:
 0:106          2.000000
-0:107      mwpe second child to first child ( temp float)
+0:107      move second child to first child ( temp float)
 0:107        direct index ( temp float ClipDistance)
 0:107          gl_ClipDistance: direct index for structure ( out 4-element array of float ClipDistance)
 0:107            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -804,7 +804,7 @@ ERROR: node is still EOpNull!
 0:107            3 (const int)
 0:107        Constant:
 0:107          3.000000
-0:108      mwpe second child to first child ( temp float)
+0:108      move second child to first child ( temp float)
 0:108        direct index ( temp float CullDistance)
 0:108          gl_CullDistance: direct index for structure ( out 3-element array of float CullDistance)
 0:108            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -818,7 +818,7 @@ ERROR: node is still EOpNull!
 0:108          4.000000
 0:110      MemoryBarrierShared ( global void)
 0:110      Barrier ( global void)
-0:112      mwpe second child to first child ( temp 4-component vector of float)
+0:112      move second child to first child ( temp 4-component vector of float)
 0:112        gl_Position: direct index for structure ( out 4-component vector of float Position)
 0:112          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
 0:112            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -834,7 +834,7 @@ ERROR: node is still EOpNull!
 0:112            'iid' ( temp uint)
 0:112          Constant:
 0:112            0 (const int)
-0:113      mwpe second child to first child ( temp float)
+0:113      move second child to first child ( temp float)
 0:113        gl_PointSize: direct index for structure ( out float PointSize)
 0:113          indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
 0:113            'gl_MeshVerticesEXT' ( out 81-element array of block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -850,7 +850,7 @@ ERROR: node is still EOpNull!
 0:113            'iid' ( temp uint)
 0:113          Constant:
 0:113            1 (const int)
-0:114      mwpe second child to first child ( temp float)
+0:114      move second child to first child ( temp float)
 0:114        direct index ( temp float ClipDistance)
 0:114          gl_ClipDistance: direct index for structure ( out 4-element array of float ClipDistance)
 0:114            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -872,7 +872,7 @@ ERROR: node is still EOpNull!
 0:114              2 (const int)
 0:114          Constant:
 0:114            3 (const int)
-0:115      mwpe second child to first child ( temp float)
+0:115      move second child to first child ( temp float)
 0:115        direct index ( temp float CullDistance)
 0:115          gl_CullDistance: direct index for structure ( out 3-element array of float CullDistance)
 0:115            indirect index ( temp block{ out 4-component vector of float Position gl_Position,  out float PointSize gl_PointSize,  out 4-element array of float ClipDistance gl_ClipDistance,  out 3-element array of float CullDistance gl_CullDistance})
@@ -896,7 +896,7 @@ ERROR: node is still EOpNull!
 0:115            2 (const int)
 0:117      MemoryBarrierShared ( global void)
 0:117      Barrier ( global void)
-0:119      mwpe second child to first child ( temp int)
+0:119      move second child to first child ( temp int)
 0:119        gl_PrimitiveID: direct index for structure ( perprimitiveNV out int PrimitiveID)
 0:119          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:119            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -905,7 +905,7 @@ ERROR: node is still EOpNull!
 0:119            0 (const int)
 0:119        Constant:
 0:119          6 (const int)
-0:120      mwpe second child to first child ( temp int)
+0:120      move second child to first child ( temp int)
 0:120        gl_Layer: direct index for structure ( perprimitiveNV out int Layer)
 0:120          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:120            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -914,7 +914,7 @@ ERROR: node is still EOpNull!
 0:120            1 (const int)
 0:120        Constant:
 0:120          7 (const int)
-0:121      mwpe second child to first child ( temp int)
+0:121      move second child to first child ( temp int)
 0:121        gl_ViewportIndex: direct index for structure ( perprimitiveNV out int ViewportIndex)
 0:121          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:121            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -923,7 +923,7 @@ ERROR: node is still EOpNull!
 0:121            2 (const int)
 0:121        Constant:
 0:121          8 (const int)
-0:122      mwpe second child to first child ( temp bool)
+0:122      move second child to first child ( temp bool)
 0:122        gl_CullPrimitiveEXT: direct index for structure ( perprimitiveNV out bool CullPrimitiveEXT)
 0:122          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:122            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -934,7 +934,7 @@ ERROR: node is still EOpNull!
 0:122          false (const bool)
 0:124      MemoryBarrierShared ( global void)
 0:124      Barrier ( global void)
-0:126      mwpe second child to first child ( temp int)
+0:126      move second child to first child ( temp int)
 0:126        gl_PrimitiveID: direct index for structure ( perprimitiveNV out int PrimitiveID)
 0:126          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:126            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -950,7 +950,7 @@ ERROR: node is still EOpNull!
 0:126            'iid' ( temp uint)
 0:126          Constant:
 0:126            0 (const int)
-0:127      mwpe second child to first child ( temp int)
+0:127      move second child to first child ( temp int)
 0:127        gl_Layer: direct index for structure ( perprimitiveNV out int Layer)
 0:127          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:127            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -966,7 +966,7 @@ ERROR: node is still EOpNull!
 0:127            'iid' ( temp uint)
 0:127          Constant:
 0:127            1 (const int)
-0:128      mwpe second child to first child ( temp int)
+0:128      move second child to first child ( temp int)
 0:128        gl_ViewportIndex: direct index for structure ( perprimitiveNV out int ViewportIndex)
 0:128          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:128            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -982,7 +982,7 @@ ERROR: node is still EOpNull!
 0:128            'iid' ( temp uint)
 0:128          Constant:
 0:128            2 (const int)
-0:129      mwpe second child to first child ( temp bool)
+0:129      move second child to first child ( temp bool)
 0:129        gl_CullPrimitiveEXT: direct index for structure ( perprimitiveNV out bool CullPrimitiveEXT)
 0:129          indirect index ( perprimitiveNV temp block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
 0:129            'gl_MeshPrimitivesEXT' ( perprimitiveNV out 32-element array of block{ perprimitiveNV out int PrimitiveID gl_PrimitiveID,  perprimitiveNV out int Layer gl_Layer,  perprimitiveNV out int ViewportIndex gl_ViewportIndex,  perprimitiveNV out bool CullPrimitiveEXT gl_CullPrimitiveEXT,  perprimitiveNV out int PrimitiveShadingRateKHR gl_PrimitiveShadingRateEXT})
@@ -996,7 +996,7 @@ ERROR: node is still EOpNull!
 0:129          false (const bool)
 0:131      MemoryBarrierShared ( global void)
 0:131      Barrier ( global void)
-0:134      mwpe second child to first child ( temp 3-component vector of uint)
+0:134      move second child to first child ( temp 3-component vector of uint)
 0:134        direct index ( temp 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:134          'gl_PrimitiveTriangleIndicesEXT' ( out 96-element array of 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:134          Constant:
@@ -1005,7 +1005,7 @@ ERROR: node is still EOpNull!
 0:134          1 (const uint)
 0:134          1 (const uint)
 0:134          1 (const uint)
-0:135      mwpe second child to first child ( temp 3-component vector of uint)
+0:135      move second child to first child ( temp 3-component vector of uint)
 0:135        indirect index ( temp 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:135          'gl_PrimitiveTriangleIndicesEXT' ( out 96-element array of 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:135          subtract ( temp uint)
@@ -1016,7 +1016,7 @@ ERROR: node is still EOpNull!
 0:135          2 (const uint)
 0:135          2 (const uint)
 0:135          2 (const uint)
-0:136      mwpe second child to first child ( temp 3-component vector of uint)
+0:136      move second child to first child ( temp 3-component vector of uint)
 0:136        indirect index ( temp 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:136          'gl_PrimitiveTriangleIndicesEXT' ( out 96-element array of 3-component vector of uint PrimitiveTriangleIndicesEXT)
 0:136          'gid' ( temp uint)

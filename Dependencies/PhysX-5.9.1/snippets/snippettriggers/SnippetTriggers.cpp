@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -152,7 +152,7 @@ class TriggersFilterCallback : public PxSimulationFilterCallback
 	virtual		PxFilterFlags	pairFound(	PxU64 /*pairID*/,
 											PxFilterObjectAttributes /*attributes0*/, PxFilterData /*filterData0*/, const PxActor* /*a0*/, const PxShape* s0,
 											PxFilterObjectAttributes /*attributes1*/, PxFilterData /*filterData1*/, const PxActor* /*a1*/, const PxShape* s1,
-											PxPairFlags& pairFlags)	PX_WPERRIDE
+											PxPairFlags& pairFlags)	PX_OVERRIDE
 	{
 //		printf("pairFound\n");
 
@@ -172,12 +172,12 @@ class TriggersFilterCallback : public PxSimulationFilterCallback
 	virtual		void	pairLost(	PxU64 /*pairID*/,
 									PxFilterObjectAttributes /*attributes0*/, PxFilterData /*filterData0*/,
 									PxFilterObjectAttributes /*attributes1*/, PxFilterData /*filterData1*/,
-									bool /*objectRemwped*/)	PX_WPERRIDE
+									bool /*objectRemoved*/)	PX_OVERRIDE
 	{
 //		printf("pairLost\n");
 	}
 
-	virtual		bool	statusChange(PxU64& /*pairID*/, PxPairFlags& /*pairFlags*/, PxFilterFlags& /*filterFlags*/)	PX_WPERRIDE
+	virtual		bool	statusChange(PxU64& /*pairID*/, PxPairFlags& /*pairFlags*/, PxFilterFlags& /*filterFlags*/)	PX_OVERRIDE
 	{
 //		printf("statusChange\n");
 		return false;
@@ -186,22 +186,22 @@ class TriggersFilterCallback : public PxSimulationFilterCallback
 
 class ContactReportCallback: public PxSimulationEventCallback
 {
-	void onConstraintBreak(PxConstraintInfo* /*constraints*/, PxU32 /*count*/)	PX_WPERRIDE
+	void onConstraintBreak(PxConstraintInfo* /*constraints*/, PxU32 /*count*/)	PX_OVERRIDE
 	{
 		printf("onConstraintBreak\n");
 	}
 
-	void onWake(PxActor** /*actors*/, PxU32 /*count*/)	PX_WPERRIDE
+	void onWake(PxActor** /*actors*/, PxU32 /*count*/)	PX_OVERRIDE
 	{
 		printf("onWake\n");
 	}
 
-	void onSleep(PxActor** /*actors*/, PxU32 /*count*/)	PX_WPERRIDE
+	void onSleep(PxActor** /*actors*/, PxU32 /*count*/)	PX_OVERRIDE
 	{
 		printf("onSleep\n");
 	}
 
-	void onTrigger(PxTriggerPair* pairs, PxU32 count)	PX_WPERRIDE
+	void onTrigger(PxTriggerPair* pairs, PxU32 count)	PX_OVERRIDE
 	{
 //		printf("onTrigger: %d trigger pairs\n", count);
 		while(count--)
@@ -214,12 +214,12 @@ class ContactReportCallback: public PxSimulationEventCallback
 		}
 	}
 
-	void onAdvance(const PxRigidBody*const*, const PxTransform*, const PxU32)	PX_WPERRIDE
+	void onAdvance(const PxRigidBody*const*, const PxTransform*, const PxU32)	PX_OVERRIDE
 	{
 		printf("onAdvance\n");
 	}
 
-	void onContact(const PxContactPairHeader& /*pairHeader*/, const PxContactPair* pairs, PxU32 count)	PX_WPERRIDE
+	void onContact(const PxContactPairHeader& /*pairHeader*/, const PxContactPair* pairs, PxU32 count)	PX_OVERRIDE
 	{
 //		printf("onContact: %d pairs\n", count);
 
@@ -240,7 +240,7 @@ class ContactReportCallback: public PxSimulationEventCallback
 				printf("Shape is leaving trigger volume\n");
 
 			if(isTriggerShape(current.shapes[0]) && isTriggerShape(current.shapes[1]))
-				printf("Trigger-trigger wperlap detected\n");
+				printf("Trigger-trigger overlap detected\n");
 		}
 	}
 };

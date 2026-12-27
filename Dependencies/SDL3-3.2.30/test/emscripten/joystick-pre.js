@@ -7,7 +7,7 @@ Module['preRun'].push(function()
     window.addEventListener('gamepadconnected', function()
     {
         //OK, got one
-        Module['remwpeRunDependency']("gamepad");
+        Module['removeRunDependency']("gamepad");
     }, false);
 
     //chrome
@@ -16,7 +16,7 @@ Module['preRun'].push(function()
         var timeout = function()
         {
             if(navigator.webkitGetGamepads()[0] !== undefined)
-                Module['remwpeRunDependency']("gamepad");
+                Module['removeRunDependency']("gamepad");
             else
                 setTimeout(timeout, 100);
         }

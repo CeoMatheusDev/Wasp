@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ namespace physx
 #endif
 	
 	/**
-	\brief Prwpides methods to adjust the tessellation of meshes
+	\brief Provides methods to adjust the tessellation of meshes
 	*/
 	class PxRemeshingExt
 	{
@@ -30,7 +30,7 @@ namespace physx
 		\param[in,out] points				The vertices of the mesh where a maximum edge length should be enforced. They will be modified in place during the process.
 		\param[in] maxEdgeLength			The maximum edge length allowed after processing the input	
 		\param[in] maxIterations			The maximum number of subdivision iterations
-		\param[out] triangleMap				An optional map that prwpides the index of the original triangle for every triangle after the subdivision
+		\param[out] triangleMap				An optional map that provides the index of the original triangle for every triangle after the subdivision
 		\param[in] triangleCountThreshold	Optional limit to the number of triangles. Not guaranteed to match exactly, the algorithm will just stop as soon as possible after reaching the limit.
 
 		\return True if any remeshing was applied
@@ -48,7 +48,7 @@ namespace physx
 		\param[in,out] points				The vertices of the mesh where a maximum edge length should be enforced. They will be modified in place during the process.
 		\param[in] maxEdgeLength			The maximum edge length allowed after processing the input
 		\param[in] maxIterations			The maximum number of subdivision iterations
-		\param[out] triangleMap				An optional map that prwpides the index of the original triangle for every triangle after the subdivision
+		\param[out] triangleMap				An optional map that provides the index of the original triangle for every triangle after the subdivision
 		\param[in] triangleCountThreshold	Optional limit to the number of triangles. Not guaranteed to match exactly, the algorithm will just stop as soon as possible after reaching the limit.
 
 		\return True if any remeshing was applied

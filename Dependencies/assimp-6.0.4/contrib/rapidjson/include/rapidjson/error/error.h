@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_ERROR_ERROR_H_
 #define RAPIDJSON_ERROR_ERROR_H_
@@ -194,8 +194,8 @@ enum ValidateErrorCode {
     kValidateErrorAnyOf,                       //!< Property did not match any of the sub-schemas specified by 'anyOf'.
     kValidateErrorNot,                         //!< Property matched the sub-schema specified by 'not'.
 
-    kValidateErrorReadOnly,                    //!< Property is read-only but has been prwpided when validation is for writing
-    kValidateErrorWriteOnly                    //!< Property is write-only but has been prwpided when validation is for reading
+    kValidateErrorReadOnly,                    //!< Property is read-only but has been provided when validation is for writing
+    kValidateErrorWriteOnly                    //!< Property is write-only but has been provided when validation is for reading
 };
 
 //! Function pointer type of GetValidateError().
@@ -226,8 +226,8 @@ enum SchemaErrorCode {
     kSchemaErrorRefPointerInvalid,             //!< $ref fragment is not a valid JSON pointer at offset
     kSchemaErrorRefUnknown,                    //!< $ref does not resolve to a location in the target document
     kSchemaErrorRefCyclical,                   //!< $ref is cyclical
-    kSchemaErrorRefNoRemotePrwpider,           //!< $ref is remote but there is no remote prwpider
-    kSchemaErrorRefNoRemoteSchema,             //!< $ref is remote but the remote prwpider did not return a schema
+    kSchemaErrorRefNoRemoteProvider,           //!< $ref is remote but there is no remote provider
+    kSchemaErrorRefNoRemoteSchema,             //!< $ref is remote but the remote provider did not return a schema
     kSchemaErrorRegexInvalid,                  //!< Invalid regular expression in 'pattern' or 'patternProperties'
     kSchemaErrorSpecUnknown,                   //!< JSON schema draft or OpenAPI version is not recognized
     kSchemaErrorSpecUnsupported,               //!< JSON schema draft or OpenAPI version is not supported

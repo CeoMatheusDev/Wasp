@@ -10,11 +10,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -24,7 +24,7 @@
   </copyright>
 
   <description summary="Primary selection protocol">
-    This protocol prwpides the ability to have a primary selection device to
+    This protocol provides the ability to have a primary selection device to
     match that of the X server. This primary selection is a shortcut to the
     common clipboard selection, where text just needs to be selected in order
     to allow copying it elsewhere. The de facto way to perform this action
@@ -70,7 +70,7 @@
   <interface name="zwp_primary_selection_device_manager_v1" version="1">
     <description summary="X primary selection emulation">
       The primary selection device manager is a singleton global object that
-      prwpides access to the primary selection. It allows to create
+      provides access to the primary selection. It allows to create
       wp_primary_selection_source objects, as well as retrieving the per-seat
       wp_primary_selection_device objects.
     </description>
@@ -147,7 +147,7 @@
       A wp_primary_selection_offer represents an offer to transfer the contents
       of the primary selection clipboard to the client. Similar to
       wl_data_offer, the offer also describes the mime types that the data can
-      be converted to and prwpides the mechanisms for transferring the data
+      be converted to and provides the mechanisms for transferring the data
       directly to the client.
     </description>
 
@@ -186,7 +186,7 @@
 
   <interface name="zwp_primary_selection_source_v1" version="1">
     <description summary="offer to replace the contents of the primary selection">
-      The source side of a wp_primary_selection_offer, it prwpides a way to
+      The source side of a wp_primary_selection_offer, it provides a way to
       describe the offered data and respond to requests to transfer the
       requested contents of the primary selection clipboard.
     </description>
@@ -208,7 +208,7 @@
     <event name="send">
       <description summary="send the primary selection contents">
         Request for the current primary selection contents from the client.
-        Send the specified mime type wper the passed file descriptor, then
+        Send the specified mime type over the passed file descriptor, then
         close it.
       </description>
       <arg name="mime_type" type="string"/>

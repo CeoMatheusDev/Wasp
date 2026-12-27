@@ -4,7 +4,7 @@ Shader version: 410
 0:8  Function Definition: main( ( global void)
 0:8    Function Parameters: 
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:10          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position})
 0:10          Constant:
@@ -29,7 +29,7 @@ output primitive = triangle_strip
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:13          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:13          Constant:
@@ -42,7 +42,7 @@ output primitive = triangle_strip
 0:13          Constant:
 0:13            0 (const int)
 0:14      EmitVertex ( global void)
-0:16      mwpe second child to first child ( temp 4-component vector of float)
+0:16      move second child to first child ( temp 4-component vector of float)
 0:16        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:16          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:16          Constant:
@@ -55,7 +55,7 @@ output primitive = triangle_strip
 0:16          Constant:
 0:16            0 (const int)
 0:17      EmitVertex ( global void)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:19          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:19          Constant:
@@ -85,7 +85,7 @@ Shader version: 410
 0:8  Function Definition: main( ( global void)
 0:8    Function Parameters: 
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:10          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position})
 0:10          Constant:
@@ -108,7 +108,7 @@ output primitive = triangle_strip
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:13          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance})
 0:13          Constant:
@@ -121,7 +121,7 @@ output primitive = triangle_strip
 0:13          Constant:
 0:13            0 (const int)
 0:14      EmitVertex ( global void)
-0:16      mwpe second child to first child ( temp 4-component vector of float)
+0:16      move second child to first child ( temp 4-component vector of float)
 0:16        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:16          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance})
 0:16          Constant:
@@ -134,7 +134,7 @@ output primitive = triangle_strip
 0:16          Constant:
 0:16            0 (const int)
 0:17      EmitVertex ( global void)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:19          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance})
 0:19          Constant:

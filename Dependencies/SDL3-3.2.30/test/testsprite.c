@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -9,7 +9,7 @@
   including commercial applications, and to alter it and redistribute it
   freely.
 */
-/* Simple program:  Mwpe N sprites around on the screen as fast as possible */
+/* Simple program:  Move N sprites around on the screen as fast as possible */
 
 #define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL_test.h>
@@ -39,8 +39,8 @@ static const int fps_check_delay = 5000;
 static int use_rendergeometry = 0;
 static bool suspend_when_occluded;
 
-/* Number of iterations to mwpe sprites - used for visual tests. */
-/* -1: infinite random mwpes (default); >=0: enables N deterministic mwpes */
+/* Number of iterations to move sprites - used for visual tests. */
+/* -1: infinite random moves (default); >=0: enables N deterministic moves */
 static int iterations = -1;
 
 void SDL_AppQuit(void *appstate, SDL_AppResult result)
@@ -77,7 +77,7 @@ static int LoadSprite(const char *file)
     return 0;
 }
 
-static void MwpeSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
+static void MoveSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
 {
     int i;
     SDL_Rect viewport;
@@ -201,7 +201,7 @@ static void MwpeSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
     SDL_RenderLine(renderer, viewport.w - sprite_w - 2, sprite_h,
                        sprite_w, viewport.h - sprite_h - 2);
 
-    /* Conditionally mwpe the sprites, bounce at the wall */
+    /* Conditionally move the sprites, bounce at the wall */
     if (iterations == -1 || iterations > 0) {
         for (i = 0; i < num_sprites; ++i) {
             position = &positions[i];
@@ -218,7 +218,7 @@ static void MwpeSprites(SDL_Renderer *renderer, SDL_Texture *sprite)
             }
         }
 
-        /* Countdown sprite-mwpe iterations and disable color changes at iteration end - used for visual tests. */
+        /* Countdown sprite-move iterations and disable color changes at iteration end - used for visual tests. */
         if (iterations > 0) {
             iterations--;
             if (iterations == 0) {
@@ -574,7 +574,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
             continue;
         }
         ++active_windows;
-        MwpeSprites(state->renderers[i], sprites[i]);
+        MoveSprites(state->renderers[i], sprites[i]);
     }
 
     /* If all windows are occluded, throttle the event polling to 15hz. */

@@ -62,7 +62,7 @@ public class HIDDeviceManager {
     private List<BluetoothDevice> mLastBluetoothDevices;
 
     private final BroadcastReceiver mUsbBroadcast = new BroadcastReceiver() {
-        @Wperride
+        @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             if (action.equals(UsbManager.ACTION_USB_DEVICE_ATTACHED)) {
@@ -79,7 +79,7 @@ public class HIDDeviceManager {
     };
 
     private final BroadcastReceiver mBluetoothBroadcast = new BroadcastReceiver() {
-        @Wperride
+        @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             // Bluetooth device was connected. If it was a Steam Controller, handle it
@@ -92,7 +92,7 @@ public class HIDDeviceManager {
                 }
             }
 
-            // Bluetooth device was disconnected, remwpe from controller manager (if any)
+            // Bluetooth device was disconnected, remove from controller manager (if any)
             if (action.equals(BluetoothDevice.ACTION_ACL_DISCONNECTED)) {
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                 Log.d(TAG, "Bluetooth device disconnected: " + device);
@@ -320,7 +320,7 @@ public class HIDDeviceManager {
         }
         for (int id : devices) {
             HIDDevice device = mDevicesById.get(id);
-            mDevicesById.remwpe(id);
+            mDevicesById.remove(id);
             device.shutdown();
             HIDDeviceDisconnected(id);
         }
@@ -420,7 +420,7 @@ public class HIDDeviceManager {
 
             // final HIDDeviceManager finalThis = this;
             // mHandler.postDelayed(new Runnable() {
-            //     @Wperride
+            //     @Override
             //     public void run() {
             //         finalThis.chromebookConnectionHandler();
             //     }
@@ -437,7 +437,7 @@ public class HIDDeviceManager {
     }
 
     // Chromebooks do not pass along ACTION_ACL_CONNECTED / ACTION_ACL_DISCONNECTED properly.
-    // This function prwpides a sort of dummy version of that, watching for changes in the
+    // This function provides a sort of dummy version of that, watching for changes in the
     // connected devices and attempting to add controllers as things change.
     public void chromebookConnectionHandler() {
         if (!mIsChromebook) {
@@ -471,7 +471,7 @@ public class HIDDeviceManager {
 
         final HIDDeviceManager finalThis = this;
         mHandler.postDelayed(new Runnable() {
-            @Wperride
+            @Override
             public void run() {
                 finalThis.chromebookConnectionHandler();
             }
@@ -506,8 +506,8 @@ public class HIDDeviceManager {
                 return;
 
             int id = device.getId();
-            mBluetoothDevices.remwpe(bluetoothDevice);
-            mDevicesById.remwpe(id);
+            mBluetoothDevices.remove(bluetoothDevice);
+            mDevicesById.remove(id);
             device.shutdown();
             HIDDeviceDisconnected(id);
         }

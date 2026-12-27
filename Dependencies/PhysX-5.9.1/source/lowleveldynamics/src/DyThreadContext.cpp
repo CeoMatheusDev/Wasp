@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ ThreadContext::ThreadContext(PxcNpMemBlockPool* memBlockPool) :
 	mConstraintBlockStream			(*memBlockPool),
 	mNumDifferentBodyConstraints	(0),
 	mNumStaticConstraints			(0),
-	mHasWperflowPartitions			(false),
+	mHasOverflowPartitions			(false),
 	mNbArticulations				(0),
 	mConstraintsPerPartition		("ThreadContext::mConstraintsPerPartition"),
 	//mPartitionNormalizationBitmap	("ThreadContext::mPartitionNormalizationBitmap"),
@@ -70,7 +70,7 @@ void ThreadContext::resizeArrays(PxU32 articulationCount)
 
 void ThreadContext::reset()
 {
-	// TODO: mwpe these to the PxcNpThreadContext
+	// TODO: move these to the PxcNpThreadContext
 	mFrictionPatchStreamPair.reset();
 	mConstraintBlockStream.reset();
 

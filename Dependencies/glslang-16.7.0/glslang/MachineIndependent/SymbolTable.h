@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -142,7 +142,7 @@ protected:
 
     //
     // N.B.: Non-const functions that will be generally used should assert on this,
-    // to avoid wperwriting shared symbol-table information.
+    // to avoid overwriting shared symbol-table information.
     //
     bool writable;
 };
@@ -274,11 +274,11 @@ public:
         returnType.shallowCopy(retType);
         declaredBuiltIn = retType.getQualifier().builtIn;
     }
-    virtual TFunction* clone() const wperride;
+    virtual TFunction* clone() const override;
     virtual ~TFunction();
 
-    virtual TFunction* getAsFunction() wperride { return this; }
-    virtual const TFunction* getAsFunction() const wperride { return this; }
+    virtual TFunction* getAsFunction() override { return this; }
+    virtual const TFunction* getAsFunction() const override { return this; }
 
     // Install 'p' as the (non-'this') last parameter.
     // Non-'this' parameters are reflected in both the list of parameters and the
@@ -303,22 +303,22 @@ public:
         parameters.insert(parameters.begin(), p);
     }
 
-    virtual void addPrefix(const char* prefix) wperride
+    virtual void addPrefix(const char* prefix) override
     {
         TSymbol::addPrefix(prefix);
         mangledName.insert(0, prefix);
     }
 
-    virtual void remwpePrefix(const TString& prefix)
+    virtual void removePrefix(const TString& prefix)
     {
         assert(mangledName.compare(0, prefix.size(), prefix) == 0);
         mangledName.erase(0, prefix.size());
     }
 
-    virtual const TString& getMangledName() const wperride { return mangledName; }
-    virtual const TType& getType() const wperride { return returnType; }
+    virtual const TString& getMangledName() const override { return mangledName; }
+    virtual const TType& getType() const override { return returnType; }
     virtual TBuiltInVariable getDeclaredBuiltInType() const { return declaredBuiltIn; }
-    virtual TType& getWritableType() wperride { return returnType; }
+    virtual TType& getWritableType() override { return returnType; }
     virtual void relateToOperator(TOperator o) { assert(writable); op = o; }
     virtual TOperator getBuiltInOp() const { return op; }
     virtual void setDefined() { assert(writable); defined = true; }
@@ -355,7 +355,7 @@ public:
     }
     virtual const TSpirvInstruction& getSpirvInstruction() const { return spirvInst; }
 
-    virtual void dump(TInfoSink& infoSink, bool complete = false) const wperride;
+    virtual void dump(TInfoSink& infoSink, bool complete = false) const override;
 
     void setExport() { linkType = ELinkExport; }
     TLinkType getLinkType() const { return linkType; }
@@ -402,37 +402,37 @@ protected:
 class TAnonMember : public TSymbol {
 public:
     TAnonMember(const TString* n, unsigned int m, TVariable& a, int an) : TSymbol(n), anonContainer(a), memberNumber(m), anonId(an) { }
-    virtual TAnonMember* clone() const wperride;
+    virtual TAnonMember* clone() const override;
     virtual ~TAnonMember() { }
 
-    virtual TAnonMember* getAsAnonMember() wperride { return this; }
-    virtual const TAnonMember* getAsAnonMember() const wperride { return this; }
+    virtual TAnonMember* getAsAnonMember() override { return this; }
+    virtual const TAnonMember* getAsAnonMember() const override { return this; }
     virtual TVariable& getAnonContainer() { return anonContainer; }
     virtual const TVariable& getAnonContainer() const { return anonContainer; }
     virtual unsigned int getMemberNumber() const { return memberNumber; }
 
-    virtual const TType& getType() const wperride
+    virtual const TType& getType() const override
     {
         const TTypeList& types = *anonContainer.getType().getStruct();
         return *types[memberNumber].type;
     }
 
-    virtual TType& getWritableType() wperride
+    virtual TType& getWritableType() override
     {
         assert(writable);
         const TTypeList& types = *anonContainer.getType().getStruct();
         return *types[memberNumber].type;
     }
 
-    virtual void setExtensions(int numExts, const char* const exts[]) wperride
+    virtual void setExtensions(int numExts, const char* const exts[]) override
     {
         anonContainer.setMemberExtensions(memberNumber, numExts, exts);
     }
-    virtual int getNumExtensions() const wperride { return anonContainer.getNumMemberExtensions(memberNumber); }
-    virtual const char** getExtensions() const wperride { return anonContainer.getMemberExtensions(memberNumber); }
+    virtual int getNumExtensions() const override { return anonContainer.getNumMemberExtensions(memberNumber); }
+    virtual const char** getExtensions() const override { return anonContainer.getMemberExtensions(memberNumber); }
 
     virtual int getAnonId() const { return anonId; }
-    virtual void dump(TInfoSink& infoSink, bool complete = false) const wperride;
+    virtual void dump(TInfoSink& infoSink, bool complete = false) const override;
 
 protected:
     explicit TAnonMember(const TAnonMember&);
@@ -747,7 +747,7 @@ public:
         if (! separateNameSpaces && ! symbol.getAsFunction() && table[currentLevel()]->hasFunctionName(symbol.getName()))
             return false;
 
-        // check for not wperloading or redefining a built-in function
+        // check for not overloading or redefining a built-in function
         if (noBuiltInRedeclarations) {
             if (atGlobalLevel() && currentLevel() > 0) {
                 if (table[0]->hasFunctionName(symbol.getName()))
@@ -771,7 +771,7 @@ public:
     // Update the level info in symbol's unique ID to current level
     void amendSymbolIdLevel(TSymbol& symbol)
     {
-        // clamp level to avoid wperflow
+        // clamp level to avoid overflow
         uint64_t level = (uint32_t)currentLevel() > MaxLevelInUniqueID ? (uint64_t)MaxLevelInUniqueID : (uint64_t)currentLevel();
         uint64_t symbolId = symbol.getUniqueId();
         symbolId &= uniqueIdMask;
@@ -948,13 +948,13 @@ public:
 
     // Add current level in the high-bits of unique id
     void updateUniqueIdLevelFlag() {
-        // clamp level to avoid wperflow
+        // clamp level to avoid overflow
         uint64_t level = (uint32_t)currentLevel() > MaxLevelInUniqueID ? (uint64_t)MaxLevelInUniqueID : (uint64_t)currentLevel();
         uniqueId &= uniqueIdMask;
         uniqueId |= (level << LevelFlagBitOffset);
     }
 
-    void wperwriteUniqueId(long long id)
+    void overwriteUniqueId(long long id)
     {
         uniqueId = id;
         updateUniqueIdLevelFlag();

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -182,7 +182,7 @@ namespace physx
 		bool getRigidDynamicData(void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) const;
 		bool setRigidDynamicData(const void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent);
 
-		void launchComputeRigidBodyAccelerations(const PxU32 nbBodies, const float oneWperDt);
+		void launchComputeRigidBodyAccelerations(const PxU32 nbBodies, const float oneOverDt);
 		void launchCopyRigidBodyVelocitiesToPrevious(const PxU32 nbBodies);
 
 		void setSoftBodyWakeCounter(const PxU32 remapId, const PxReal wakeCounter, const PxU32 numSoftBodies);
@@ -232,7 +232,7 @@ namespace physx
 		PX_FORCE_INLINE PxgTypedCudaBuffer<PxgConstraintPrePrep>&  getD6ArtiJointPrePreBuffer() { return mArtiJointPrePrepBuffer; }
 		PX_FORCE_INLINE CUstream getStream() { return mStream; }
 
-		bool getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneWperDt, 
+		bool getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneOverDt, 
 			PxU32 directGpuApiIndexMapHostSize, CUevent startEvent, CUevent finishEvent) const;
 			
 
@@ -580,10 +580,10 @@ namespace physx
 		PxArray<PxgFEMCloth>	mClothsToFree;
 #if PX_SUPPORT_OMNI_PVD
 		PxU64 getRigidBodyDataTypeElementSize(PxRigidDynamicGPUAPIWriteType::Enum dataType);
-		void wpdRigidBodyCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements);		
+		void ovdRigidBodyCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements);		
 		
-		Cm::PinnableArray<PxU8>	mWpdDataBuffer;
-		Cm::PinnableArray<PxU8>	mWpdIndexBuffer;
+		Cm::PinnableArray<PxU8>	mOvdDataBuffer;
+		Cm::PinnableArray<PxU8>	mOvdIndexBuffer;
 #endif
 	};
 }

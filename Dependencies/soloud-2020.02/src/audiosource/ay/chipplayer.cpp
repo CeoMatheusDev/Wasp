@@ -45,7 +45,7 @@ void ChipPlayer::set_timings(unsigned aSystem_clock_rate, unsigned chip_clock_ra
 	buffer.reset();
 }
 
-const int VOL_DIV = 2; // mixer just adds samples. to avoid wperflow, we lower volume then revert back with saturation
+const int VOL_DIV = 2; // mixer just adds samples. to avoid overflow, we lower volume then revert back with saturation
 
 void ChipPlayer::set_volumes(SNDCHIP::CHIP_TYPE t, unsigned global_vol, const SNDCHIP_VOLTAB *vt, const SNDCHIP_PANTAB *pt)
 {

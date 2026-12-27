@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,11 +14,11 @@ namespace physx
 namespace Gu
 {
 	// PT: precomputed data for capsule-triangle test. Useful when testing the same capsule vs several triangles.
-	struct CapsuleTriangleWperlapData
+	struct CapsuleTriangleOverlapData
 	{
 		PxVec3		mCapsuleDir;
 		float		mBDotB;
-		float		mOneWperBDotB;
+		float		mOneOverBDotB;
 
 		void		init(const Capsule& capsule)
 		{
@@ -26,11 +26,11 @@ namespace Gu
 			const float BDotB = dir.dot(dir);
 			mCapsuleDir		= dir;
 			mBDotB			= BDotB;
-			mOneWperBDotB	= BDotB!=0.0f ? 1.0f/BDotB : 0.0f;
+			mOneOverBDotB	= BDotB!=0.0f ? 1.0f/BDotB : 0.0f;
 		}
 	};
 
-	// PT: tests if projections of capsule & triangle wperlap on given axis
+	// PT: tests if projections of capsule & triangle overlap on given axis
 	PX_FORCE_INLINE PxU32 testAxis(const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const Capsule& capsule, const PxVec3& axis)
 	{
 		// Project capsule
@@ -64,7 +64,7 @@ namespace Gu
 	// PT: computes shortest vector going from capsule axis to triangle edge
 	PX_FORCE_INLINE PxVec3 computeEdgeAxis(	const PxVec3& p, const PxVec3& a,
 											const PxVec3& q, const PxVec3& b,
-											float BDotB, float oneWperBDotB)	
+											float BDotB, float oneOverBDotB)	
 	{
 		const PxVec3 T = q - p;
 		const float ADotA = a.dot(a);
@@ -77,7 +77,7 @@ namespace Gu
 		float t = denom!=0.0f ? (ADotT*BDotB - BDotT*ADotB) / denom : 0.0f;
 		t = PxClamp(t, 0.0f, 1.0f);
 
-		float u = (t*ADotB - BDotT) * oneWperBDotB;
+		float u = (t*ADotB - BDotT) * oneOverBDotB;
 
 		if(u<0.0f)
 		{
@@ -103,9 +103,9 @@ namespace Gu
 	*	\param		p2		[in] triangle's third point
 	*	\param		capsule	[in] capsule
 	*	\param		params	[in] precomputed capsule params
-	*	\return		true if capsule wperlaps triangle
+	*	\return		true if capsule overlaps triangle
 	*/
-	bool intersectCapsuleTriangle(const PxVec3& normal, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const Gu::Capsule& capsule, const CapsuleTriangleWperlapData& params);
+	bool intersectCapsuleTriangle(const PxVec3& normal, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const Gu::Capsule& capsule, const CapsuleTriangleOverlapData& params);
 }
 }
 

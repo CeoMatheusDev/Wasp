@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,7 +33,7 @@ namespace
 			const physx::PxShape* p_shape,
 			const physx::PxRigidActor* p_actor,
 			physx::PxHitFlags& p_queryFlags
-		) wperride
+		) override
 		{
 			PX_UNUSED(p_actor);
 			PX_UNUSED(p_queryFlags);
@@ -63,7 +63,7 @@ namespace
 			const physx::PxQueryHit& p_hit,
 			const physx::PxShape* p_shape,
 			const physx::PxRigidActor* p_actor
-		) wperride
+		) override
 		{
 			PX_UNUSED(p_filterData);
 			PX_UNUSED(p_hit);
@@ -92,7 +92,7 @@ WpPhysics::Entities::CharacterController::CharacterController(const Settings::Ch
 
 WpPhysics::Entities::CharacterController::~CharacterController()
 {
-	s_controllers.erase(std::remwpe(s_controllers.begin(), s_controllers.end(), this), s_controllers.end());
+	s_controllers.erase(std::remove(s_controllers.begin(), s_controllers.end(), this), s_controllers.end());
 
 	ReleaseController();
 }
@@ -153,7 +153,7 @@ bool WpPhysics::Entities::CharacterController::CreateController()
 }
 
 /*
-* The controller is mwped through scene queries, which do not go through the simulation filter
+* The controller is moved through scene queries, which do not go through the simulation filter
 * shader of the scene, so the collision layer of a character used to only live in its settings.
 * Giving the shape of the controller a real filter data makes it a regular physical object for
 * the queries (Its layer and mask are readable by anything filtering the scene), while the
@@ -228,7 +228,7 @@ void WpPhysics::Entities::CharacterController::RecreateController()
 	m_grounded = wasGrounded;
 }
 
-bool WpPhysics::Entities::CharacterController::Mwpe(const WpMaths::FVector3& p_displacement, float p_deltaTime)
+bool WpPhysics::Entities::CharacterController::Move(const WpMaths::FVector3& p_displacement, float p_deltaTime)
 {
 	if (!m_enabled || !m_controller)
 		return false;
@@ -247,16 +247,16 @@ bool WpPhysics::Entities::CharacterController::Mwpe(const WpMaths::FVector3& p_d
 
 	const float deltaTime = std::max(p_deltaTime, 0.0f);
 
-	/* Gravity (And jumps) are handled by the controller, the caller only drives the horizontal mwpe.
+	/* Gravity (And jumps) are handled by the controller, the caller only drives the horizontal move.
 	 * Gravity is integrated every frame (even while grounded) so a standing character keeps
 	 * pressing against the ground; skipping it while grounded made eCOLLISION_DOWN flicker
-	 * on alternate frames. The grounded reset below zeroes the velocity after the mwpe. */
+	 * on alternate frames. The grounded reset below zeroes the velocity after the move. */
 	m_verticalVelocity += m_settings.gravity * deltaTime;
 
 	physx::PxVec3 displacement = Conversion::ToPxVector3(p_displacement);
 	displacement.y += m_verticalVelocity * deltaTime;
 
-	const physx::PxControllerCollisionFlags flags = m_controller->mwpe
+	const physx::PxControllerCollisionFlags flags = m_controller->move
 	(
 		displacement,
 		0.001f,

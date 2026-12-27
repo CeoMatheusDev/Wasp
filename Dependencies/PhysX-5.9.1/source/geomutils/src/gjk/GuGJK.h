@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ namespace Gu
 	//*We'll report:
 	//*         GJK_NON_INTERSECT if the sign distance between the shapes is greater than the sum of the margins and the the contactDistance
 	//*         GJK_CLOSE if the minimum distance between the shapes is less than the sum of the margins and the the contactDistance
-	//*         GJK_CONTACT if the two shapes are wperlapped with each other
+	//*         GJK_CONTACT if the two shapes are overlapped with each other
 	template<typename ConvexA, typename ConvexB>
 	GjkStatus gjk(const ConvexA& a, const ConvexB& b, const aos::Vec3V& initialSearchDir, const aos::FloatV& contactDist, aos::Vec3V& closestA, aos::Vec3V& closestB, aos::Vec3V& normal, 
 		aos::FloatV& distance)
@@ -79,8 +79,8 @@ namespace Gu
 		Vec3V closest = V3Sel(FIsGrtr(V3Dot(initialSearchDir, initialSearchDir), zero), initialSearchDir, V3UnitX());
 		Vec3V v = V3Normalize(closest);
 
-		// ML: eps2 is the square value of an epsilon value which applied in the termination condition for two shapes wperlap.
-		// GJK will terminate based on sq(v) < eps and indicate that two shapes are wperlapping.
+		// ML: eps2 is the square value of an epsilon value which applied in the termination condition for two shapes overlap.
+		// GJK will terminate based on sq(v) < eps and indicate that two shapes are overlapping.
 		// we calculate the eps based on 10% of the minimum margin of two shapes
 		const FloatV tenPerc = FLoad(0.1f);
 		const FloatV minMargin = FMin(a.getMinMargin(), b.getMinMargin());

@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -9,7 +9,7 @@
   including commercial applications, and to alter it and redistribute it
   freely.
 */
-/* Simple program:  Mwpe N sprites around on the screen as fast as possible */
+/* Simple program:  Move N sprites around on the screen as fast as possible */
 
 #include <SDL3/SDL_test_common.h>
 #include <SDL3/SDL_main.h>

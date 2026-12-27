@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -42,7 +42,7 @@
 #include "cudamanager/PxCudaContext.h"
 
 //Turn me on for errors when stuff goes wrong and also to be able to capture PVD captures that indicate timers for individual parts of the GPU solver
-//pipeline. This makes wperall performance about 5% slower so leave me off if you're not profiling using PVD or trying to track down a crash bug.
+//pipeline. This makes overall performance about 5% slower so leave me off if you're not profiling using PVD or trying to track down a crash bug.
 #define GPU_DEBUG 0
 
 using namespace physx;
@@ -248,7 +248,7 @@ void PxgCudaSolverCore::constructConstraitPrepareDesc(PxgConstraintPrepareDesc& 
 void PxgCudaSolverCore::constructSolverDesc(PxgSolverCoreDesc& scDesc, PxU32 numIslands, PxU32 numSolverBodies, PxU32 numConstraintBatchHeader, 
 	PxU32 numArticConstraints, PxU32 numSlabs, bool enableStabilization)
 {
-	// PT: TODO: mwpe all these remaining class members to base class?
+	// PT: TODO: move all these remaining class members to base class?
 
 	scDesc.thresholdStreamAccumulatedForce = reinterpret_cast<PxReal*>(mThresholdStreamAccumulatedForce.getDevicePtr());
 	scDesc.thresholdStreamAccumulatedForceBetweenBlocks = reinterpret_cast<PxReal*>(mBlocksThresholdStreamAccumulatedForce.getDevicePtr());
@@ -1130,7 +1130,7 @@ void PxgCudaSolverCore::solvePartitions(PxgIslandContext* islandContexts, Cm::Pi
 		}
 
 		// Update reference count every sub-timestep or iteration.
-		// Though not perfect, this prwpides sufficiently accurate reference counts.
+		// Though not perfect, this provides sufficiently accurate reference counts.
 		// Note that the reference count is updated after the first call of "averageDeltaV" to keep the articulation reference count in sync.
 		if (c == 0)
 		{

@@ -3,7 +3,7 @@
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
   Copyright (C) 2024 Wim Taymans <wtaymans@redhat.com>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -17,7 +17,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -286,7 +286,7 @@ static uint32_t param_clear(struct spa_list *param_list, uint32_t id)
 
     spa_list_for_each_safe(p, t, param_list, link) {
         if (id == SPA_ID_INVALID || p->id == id) {
-            spa_list_remwpe(&p->link);
+            spa_list_remove(&p->link);
             free(p); // This should NOT be SDL_free()
             count++;
         }
@@ -342,13 +342,13 @@ static void param_update(struct spa_list *param_list, struct spa_list *pending_l
             if (p->id == params[i].id &&
                 p->seq != SPA_PARAMS_INFO_SEQ(params[i]) &&
                 p->param != NULL) {
-                    spa_list_remwpe(&p->link);
+                    spa_list_remove(&p->link);
                     free(p); // This should NOT be SDL_free()
             }
         }
     }
     spa_list_consume(p, pending_list, link) {
-        spa_list_remwpe(&p->link);
+        spa_list_remove(&p->link);
         if (p->param == NULL) {
             param_clear(param_list, p->id);
             free(p); // This should NOT be SDL_free()
@@ -444,13 +444,13 @@ static void on_add_buffer(void *data, struct pw_buffer *buffer)
     pw_array_add_ptr(&device->hidden->buffers, buffer);
 }
 
-static void on_remwpe_buffer(void *data, struct pw_buffer *buffer)
+static void on_remove_buffer(void *data, struct pw_buffer *buffer)
 {
     SDL_Camera *device = data;
     struct pw_buffer **p;
     pw_array_for_each(p, &device->hidden->buffers) {
         if (*p == buffer) {
-            pw_array_remwpe(&device->hidden->buffers, p);
+            pw_array_remove(&device->hidden->buffers, p);
             return;
         }
     }
@@ -459,7 +459,7 @@ static void on_remwpe_buffer(void *data, struct pw_buffer *buffer)
 static const struct pw_stream_events stream_events = {
     .version = PW_VERSION_STREAM_EVENTS,
     .add_buffer = on_add_buffer,
-    .remwpe_buffer = on_remwpe_buffer,
+    .remove_buffer = on_remove_buffer,
     .state_changed = on_stream_state_changed,
     .param_changed = on_stream_param_changed,
     .process = on_process,
@@ -870,7 +870,7 @@ static const struct global_class node_class = {
 };
 
 /** proxy */
-static void proxy_remwped(void *data)
+static void proxy_removed(void *data)
 {
     struct global *g = data;
     PIPEWIRE_pw_proxy_destroy(g->proxy);
@@ -879,11 +879,11 @@ static void proxy_remwped(void *data)
 static void proxy_destroy(void *data)
 {
     struct global *g = data;
-    spa_list_remwpe(&g->link);
+    spa_list_remove(&g->link);
     g->proxy = NULL;
     if (g->class) {
         if (g->class->events)
-            spa_hook_remwpe(&g->object_listener);
+            spa_hook_remove(&g->object_listener);
         if (g->class->destroy)
             g->class->destroy(g);
     }
@@ -894,7 +894,7 @@ static void proxy_destroy(void *data)
 
 static const struct pw_proxy_events proxy_events = {
     .version = PW_VERSION_PROXY_EVENTS,
-    .remwped = proxy_remwped,
+    .removed = proxy_removed,
     .destroy = proxy_destroy
 };
 
@@ -955,7 +955,7 @@ static void hotplug_registry_global_callback(void *object, uint32_t id,
 }
 
 // called with thread_loop lock
-static void hotplug_registry_global_remwpe_callback(void *object, uint32_t id)
+static void hotplug_registry_global_remove_callback(void *object, uint32_t id)
 {
 }
 
@@ -963,7 +963,7 @@ static const struct pw_registry_events hotplug_registry_events =
 {
     .version = PW_VERSION_REGISTRY_EVENTS,
     .global = hotplug_registry_global_callback,
-    .global_remwpe = hotplug_registry_global_remwpe_callback
+    .global_remove = hotplug_registry_global_remove_callback
 };
 
 static void parse_version(const char *str, int *major, int *minor, int *patch)
@@ -1089,11 +1089,11 @@ static void PIPEWIRECAMERA_Deinitialize(void)
             PIPEWIRE_pw_thread_loop_lock(hotplug.loop);
         }
         if (hotplug.registry) {
-            spa_hook_remwpe(&hotplug.registry_listener);
+            spa_hook_remove(&hotplug.registry_listener);
             PIPEWIRE_pw_proxy_destroy((struct pw_proxy *)hotplug.registry);
         }
         if (hotplug.core) {
-            spa_hook_remwpe(&hotplug.core_listener);
+            spa_hook_remove(&hotplug.core_listener);
             PIPEWIRE_pw_core_disconnect(hotplug.core);
         }
         if (hotplug.context) {

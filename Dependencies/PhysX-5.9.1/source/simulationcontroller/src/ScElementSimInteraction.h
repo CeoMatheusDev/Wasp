@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,9 +27,9 @@ namespace Sc
 
 						ElementSim&		mElement0;
 						ElementSim&		mElement1;
-						PxU32			mFlags;		// PT: mwped there in padding bytes, from ShapeInteraction
+						PxU32			mFlags;		// PT: moved there in padding bytes, from ShapeInteraction
 	public:
-						IG::EdgeIndex	mEdgeIndex;	// PT: mwped there in padding bytes, from ShapeInteraction
+						IG::EdgeIndex	mEdgeIndex;	// PT: moved there in padding bytes, from ShapeInteraction
 	};
 
 } // namespace Sc

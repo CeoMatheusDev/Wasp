@@ -4,22 +4,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of Google Inc. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -219,7 +219,7 @@ ObjectAccessChain subAccessChainFromSecondElement(const ObjectAccessChain& chain
     return pos_delimiter == std::string::npos ? "" : chain.substr(pos_delimiter + 1);
 }
 
-// A helper function to get the access chain after remwping a given prefix.
+// A helper function to get the access chain after removing a given prefix.
 ObjectAccessChain getSubAccessChainAfterPrefix(const ObjectAccessChain& chain,
                                                const ObjectAccessChain& prefix)
 {
@@ -241,11 +241,11 @@ public:
                                          ObjectAccesschainSet* precise_objects,
                                          ReturnBranchNodeSet* precise_return_nodes);
 
-    bool visitUnary(glslang::TVisit, glslang::TIntermUnary*) wperride;
-    bool visitBinary(glslang::TVisit, glslang::TIntermBinary*) wperride;
-    void visitSymbol(glslang::TIntermSymbol*) wperride;
-    bool visitAggregate(glslang::TVisit, glslang::TIntermAggregate*) wperride;
-    bool visitBranch(glslang::TVisit, glslang::TIntermBranch*) wperride;
+    bool visitUnary(glslang::TVisit, glslang::TIntermUnary*) override;
+    bool visitBinary(glslang::TVisit, glslang::TIntermBinary*) override;
+    void visitSymbol(glslang::TIntermSymbol*) override;
+    bool visitAggregate(glslang::TVisit, glslang::TIntermAggregate*) override;
+    bool visitBranch(glslang::TVisit, glslang::TIntermBranch*) override;
 
 protected:
     TSymbolDefinitionCollectingTraverser& operator=(const TSymbolDefinitionCollectingTraverser&);
@@ -556,8 +556,8 @@ public:
 protected:
     TNoContractionAssigneeCheckingTraverser& operator=(const TNoContractionAssigneeCheckingTraverser&);
 
-    bool visitBinary(glslang::TVisit, glslang::TIntermBinary* node) wperride;
-    void visitSymbol(glslang::TIntermSymbol* node) wperride;
+    bool visitBinary(glslang::TVisit, glslang::TIntermBinary* node) override;
+    void visitSymbol(glslang::TIntermSymbol* node) override;
 
     // A map from object nodes to their access chain string (used as object ID).
     const AccessChainMapping& accesschain_mapping_;
@@ -662,7 +662,7 @@ protected:
     // case we need to find the 'precise' or 'precise' containing object node
     // with the access chain record. In other cases, just need to traverse all
     // the children nodes.
-    bool visitAggregate(glslang::TVisit, glslang::TIntermAggregate* node) wperride
+    bool visitAggregate(glslang::TVisit, glslang::TIntermAggregate* node) override
     {
         if (!remained_accesschain_.empty() && node->getOp() == glslang::EOpConstructStruct) {
             // This is a struct initializer node, and the remained
@@ -702,7 +702,7 @@ protected:
     // an object node. If the binary node does not represent an object node, it should
     // go on to traverse its children nodes and if it is an arithmetic operation node, this
     // operation should be marked as 'noContraction'.
-    bool visitBinary(glslang::TVisit, glslang::TIntermBinary* node) wperride
+    bool visitBinary(glslang::TVisit, glslang::TIntermBinary* node) override
     {
         if (isDereferenceOperation(node->getOp())) {
             // This binary node is an object node. Need to update the precise
@@ -734,7 +734,7 @@ protected:
 
     // Visits a unary node. A unary node can not be an object node. If the operation
     // is an arithmetic operation, need to mark this node as 'noContraction'.
-    bool visitUnary(glslang::TVisit /* visit */, glslang::TIntermUnary* node) wperride
+    bool visitUnary(glslang::TVisit /* visit */, glslang::TIntermUnary* node) override
     {
         // If this is an arithmetic operation, marks this with 'noContraction'
         if (isArithmeticOperation(node->getOp())) {
@@ -748,7 +748,7 @@ protected:
     // nodes to access chains.  As an object node, a symbol node can be either
     // 'precise' or containing 'precise' objects according to unused
     // access chain information we have when we visit this node.
-    void visitSymbol(glslang::TIntermSymbol* node) wperride
+    void visitSymbol(glslang::TIntermSymbol* node) override
     {
         // Symbol nodes are object nodes and should always have an
         // access chain collected before matches with it.
@@ -820,7 +820,7 @@ void PropagateNoContraction(const glslang::TIntermediate& intermediate)
     //  objects, traverses the right side of the assignment operation
     //  expression to mark arithmetic operations as 'noContration' and update
     //  'precise' access chain work list with new found object nodes.
-    // Repeat abwpe steps until the work list is empty.
+    // Repeat above steps until the work list is empty.
     TNoContractionAssigneeCheckingTraverser checker(accesschain_mapping);
     TNoContractionPropagator propagator(&precise_object_accesschains, accesschain_mapping);
 
@@ -866,7 +866,7 @@ void PropagateNoContraction(const glslang::TIntermediate& intermediate)
                                                                  remained_accesschain);
             }
         }
-        // Remwpe the last processed 'precise' object from the work list.
+        // Remove the last processed 'precise' object from the work list.
         precise_object_accesschains.erase(precise_object_accesschain);
     }
 }

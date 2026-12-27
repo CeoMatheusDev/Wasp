@@ -1066,11 +1066,11 @@
     __asm
     {
       smull t2, t,  b,  a           /* (lo=t2,hi=t) = a*b */
-      mwp   a,  t,  asr #31         /* a   = (hi >> 31) */
+      mov   a,  t,  asr #31         /* a   = (hi >> 31) */
       add   a,  a,  #0x2000         /* a  += 0x2000 */
       adds  t2, t2, a               /* t2 += a */
       adc   t,  t,  #0              /* t  += carry */
-      mwp   a,  t2, lsr #14         /* a   = t2 >> 14 */
+      mov   a,  t2, lsr #14         /* a   = t2 >> 14 */
       orr   a,  a,  t,  lsl #18     /* a  |= t << 18 */
     }
 
@@ -1078,7 +1078,7 @@
 
     __asm__ __volatile__ (
       "smull  %1, %2, %4, %3\n\t"       /* (lo=%1,hi=%2) = a*b */
-      "mwp    %0, %2, asr #31\n\t"      /* %0  = (hi >> 31) */
+      "mov    %0, %2, asr #31\n\t"      /* %0  = (hi >> 31) */
 #if defined( __clang__ ) && defined( __thumb2__ )
       "add.w  %0, %0, #0x2000\n\t"      /* %0 += 0x2000 */
 #else
@@ -1086,7 +1086,7 @@
 #endif
       "adds   %1, %1, %0\n\t"           /* %1 += %0 */
       "adc    %2, %2, #0\n\t"           /* %2 += carry */
-      "mwp    %0, %1, lsr #14\n\t"      /* %0  = %1 >> 14 */
+      "mov    %0, %1, lsr #14\n\t"      /* %0  = %1 >> 14 */
       "orr    %0, %0, %2, lsl #18\n\t"  /* %0 |= %2 << 18 */
       : "=r"(a), "=&r"(t2), "=&r"(t)
       : "r"(a), "r"(b)
@@ -1113,7 +1113,7 @@
 
     __asm__ __volatile__ (
       "imul  %%edx\n"
-      "mwpl  %%edx, %%ecx\n"
+      "movl  %%edx, %%ecx\n"
       "sarl  $31, %%ecx\n"
       "addl  $0x2000, %%ecx\n"
       "addl  %%ecx, %%eax\n"
@@ -1129,10 +1129,10 @@
 
     __asm
     {
-      mwp eax, a
-      mwp edx, b
+      mov eax, a
+      mov edx, b
       imul edx
-      mwp ecx, edx
+      mov ecx, edx
       sar ecx, 31
       add ecx, 2000h
       add eax, ecx
@@ -1140,7 +1140,7 @@
       shr eax, 14
       shl edx, 18
       add eax, edx
-      mwp result, eax
+      mov result, eax
     }
 
 #endif
@@ -1365,7 +1365,7 @@
 
 
   FT_CALLBACK_DEF( void )
-  Mwpe_CVT( TT_ExecContext  exc,
+  Move_CVT( TT_ExecContext  exc,
             FT_ULong        idx,
             FT_F26Dot6      value )
   {
@@ -1378,7 +1378,7 @@
 
 
   FT_CALLBACK_DEF( void )
-  Mwpe_CVT_Stretched( TT_ExecContext  exc,
+  Move_CVT_Stretched( TT_ExecContext  exc,
                       FT_ULong        idx,
                       FT_F26Dot6      value )
   {
@@ -1437,7 +1437,7 @@
 
     if ( aIP > range->size )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return FAILURE;
     }
 
@@ -1457,7 +1457,7 @@
    *
    *   https://developer.apple.com/fonts/TrueType-Reference-Manual/RM02/Chap2.html#order
    *
-   * gives the following order of operations in instructions that mwpe
+   * gives the following order of operations in instructions that move
    * points.
    *
    *   - check single width cut-in (MIRP, MDRP)
@@ -1470,7 +1470,7 @@
    *
    *   - check minimum distance (MIRP,MDRP)
    *
-   *   - mwpe point (MIRP, MDRP, MIAP, MSIRP, MDAP)
+   *   - move point (MIRP, MDRP, MIAP, MSIRP, MDAP)
    *
    * For rounding instructions, engine compensation happens before rounding.
    *
@@ -1480,15 +1480,15 @@
   /**************************************************************************
    *
    * @Function:
-   *   Direct_Mwpe
+   *   Direct_Move
    *
    * @Description:
-   *   Mwpes a point by a given distance along the freedom vector.  The
+   *   Moves a point by a given distance along the freedom vector.  The
    *   point will be `touched'.
    *
    * @Input:
    *   point ::
-   *     The index of the point to mwpe.
+   *     The index of the point to move.
    *
    *   distance ::
    *     The distance to apply.
@@ -1502,7 +1502,7 @@
    *   `Touches' the point.
    */
   static void
-  Direct_Mwpe( TT_ExecContext  exc,
+  Direct_Move( TT_ExecContext  exc,
                TT_GlyphZone    zone,
                FT_UShort       point,
                FT_F26Dot6      distance )
@@ -1510,12 +1510,12 @@
     FT_Fixed  v;
 
 
-    v = exc->mwpeVector.x;
+    v = exc->moveVector.x;
     if ( v != 0 )
     {
 #ifdef TT_SUPPORT_SUBPIXEL_HINTING_MINIMAL
       /* Exception to the post-IUP curfew: Allow the x component of */
-      /* diagonal mwpes, but only post-IUP.  DejaVu tries to adjust */
+      /* diagonal moves, but only post-IUP.  DejaVu tries to adjust */
       /* diagonal stems like on `Z' and `z' post-IUP.               */
       if ( !exc->backward_compatibility )
 #endif
@@ -1525,7 +1525,7 @@
       zone->tags[point] |= FT_CURVE_TAG_TOUCH_X;
     }
 
-    v = exc->mwpeVector.y;
+    v = exc->moveVector.y;
     if ( v != 0 )
     {
 #ifdef TT_SUPPORT_SUBPIXEL_HINTING_MINIMAL
@@ -1543,15 +1543,15 @@
   /**************************************************************************
    *
    * @Function:
-   *   Direct_Mwpe_Orig
+   *   Direct_Move_Orig
    *
    * @Description:
-   *   Mwpes the *original* position of a point by a given distance along
+   *   Moves the *original* position of a point by a given distance along
    *   the freedom vector.  Obviously, the point will not be `touched'.
    *
    * @Input:
    *   point ::
-   *     The index of the point to mwpe.
+   *     The index of the point to move.
    *
    *   distance ::
    *     The distance to apply.
@@ -1561,7 +1561,7 @@
    *     The affected glyph zone.
    */
   static void
-  Direct_Mwpe_Orig( TT_ExecContext  exc,
+  Direct_Move_Orig( TT_ExecContext  exc,
                     TT_GlyphZone    zone,
                     FT_UShort       point,
                     FT_F26Dot6      distance )
@@ -1569,13 +1569,13 @@
     FT_Fixed  v;
 
 
-    v = exc->mwpeVector.x;
+    v = exc->moveVector.x;
 
     if ( v != 0 )
       zone->org[point].x = ADD_LONG( zone->org[point].x,
                                      FT_MulFix( distance, v ) );
 
-    v = exc->mwpeVector.y;
+    v = exc->moveVector.y;
 
     if ( v != 0 )
       zone->org[point].y = ADD_LONG( zone->org[point].y,
@@ -1585,7 +1585,7 @@
 
   /**************************************************************************
    *
-   * Special versions of Direct_Mwpe()
+   * Special versions of Direct_Move()
    *
    *   The following versions are used whenever both vectors are both
    *   along one of the coordinate unit vectors, i.e. in 90% of the cases.
@@ -1595,7 +1595,7 @@
 
 
   static void
-  Direct_Mwpe_X( TT_ExecContext  exc,
+  Direct_Move_X( TT_ExecContext  exc,
                  TT_GlyphZone    zone,
                  FT_UShort       point,
                  FT_F26Dot6      distance )
@@ -1610,7 +1610,7 @@
 
 
   static void
-  Direct_Mwpe_Y( TT_ExecContext  exc,
+  Direct_Move_Y( TT_ExecContext  exc,
                  TT_GlyphZone    zone,
                  FT_UShort       point,
                  FT_F26Dot6      distance )
@@ -1629,7 +1629,7 @@
 
   /**************************************************************************
    *
-   * Special versions of Direct_Mwpe_Orig()
+   * Special versions of Direct_Move_Orig()
    *
    *   The following versions are used whenever both vectors are both
    *   along one of the coordinate unit vectors, i.e. in 90% of the cases.
@@ -1638,7 +1638,7 @@
 
 
   static void
-  Direct_Mwpe_Orig_X( TT_ExecContext  exc,
+  Direct_Move_Orig_X( TT_ExecContext  exc,
                       TT_GlyphZone    zone,
                       FT_UShort       point,
                       FT_F26Dot6      distance )
@@ -1650,7 +1650,7 @@
 
 
   static void
-  Direct_Mwpe_Orig_Y( TT_ExecContext  exc,
+  Direct_Move_Orig_Y( TT_ExecContext  exc,
                       TT_GlyphZone    zone,
                       FT_UShort       point,
                       FT_F26Dot6      distance )
@@ -2232,7 +2232,7 @@
    *   Compute_Funcs
    *
    * @Description:
-   *   Computes the projection and mwpement function pointers according
+   *   Computes the projection and movement function pointers according
    *   to the current graphics state.
    */
   static void
@@ -2247,35 +2247,35 @@
     if ( F_dot_P >= 0x3FFEL )
     {
       /* commonly collinear */
-      exc->mwpeVector.x = exc->GS.freeVector.x * 4;
-      exc->mwpeVector.y = exc->GS.freeVector.y * 4;
+      exc->moveVector.x = exc->GS.freeVector.x * 4;
+      exc->moveVector.y = exc->GS.freeVector.y * 4;
     }
     else if ( -0x400L < F_dot_P && F_dot_P < 0x400L )
     {
       /* prohibitively orthogonal */
-      exc->mwpeVector.x = 0;
-      exc->mwpeVector.y = 0;
+      exc->moveVector.x = 0;
+      exc->moveVector.y = 0;
     }
     else
     {
-      exc->mwpeVector.x = exc->GS.freeVector.x * 0x10000L / F_dot_P;
-      exc->mwpeVector.y = exc->GS.freeVector.y * 0x10000L / F_dot_P;
+      exc->moveVector.x = exc->GS.freeVector.x * 0x10000L / F_dot_P;
+      exc->moveVector.y = exc->GS.freeVector.y * 0x10000L / F_dot_P;
     }
 
     if ( F_dot_P >= 0x3FFEL && exc->GS.freeVector.x == 0x4000 )
     {
-      exc->func_mwpe      = (TT_Mwpe_Func)Direct_Mwpe_X;
-      exc->func_mwpe_orig = (TT_Mwpe_Func)Direct_Mwpe_Orig_X;
+      exc->func_move      = (TT_Move_Func)Direct_Move_X;
+      exc->func_move_orig = (TT_Move_Func)Direct_Move_Orig_X;
     }
     else if ( F_dot_P >= 0x3FFEL && exc->GS.freeVector.y == 0x4000 )
     {
-      exc->func_mwpe      = (TT_Mwpe_Func)Direct_Mwpe_Y;
-      exc->func_mwpe_orig = (TT_Mwpe_Func)Direct_Mwpe_Orig_Y;
+      exc->func_move      = (TT_Move_Func)Direct_Move_Y;
+      exc->func_move_orig = (TT_Move_Func)Direct_Move_Orig_Y;
     }
     else
     {
-      exc->func_mwpe      = (TT_Mwpe_Func)Direct_Mwpe;
-      exc->func_mwpe_orig = (TT_Mwpe_Func)Direct_Mwpe_Orig;
+      exc->func_move      = (TT_Move_Func)Direct_Move;
+      exc->func_move_orig = (TT_Move_Func)Direct_Move_Orig;
     }
 
     if ( exc->GS.projVector.x == 0x4000 )
@@ -2958,7 +2958,7 @@
 
   /**************************************************************************
    *
-   * MINDEX[]:     Mwpe INDEXed element
+   * MINDEX[]:     Move INDEXed element
    * Opcode range: 0x26
    * Stack:        int32? --> StkElt
    */
@@ -2980,7 +2980,7 @@
     {
       K = args[-L];
 
-      FT_ARRAY_MWPE( args - L, args - L + 1, L - 1 );
+      FT_ARRAY_MOVE( args - L, args - L + 1, L - 1 );
 
       args[-1] = K;
     }
@@ -3075,15 +3075,15 @@
       if ( exc->length < 0 )
       {
         if ( exc->IP + 1 >= exc->codeSize )
-          goto Fail_Wperflow;
+          goto Fail_Overflow;
         exc->length = 2 - exc->length * exc->code[exc->IP + 1];
       }
 
       return SUCCESS;
     }
 
-  Fail_Wperflow:
-    exc->error = FT_THROW( Code_Wperflow );
+  Fail_Overflow:
+    exc->error = FT_THROW( Code_Overflow );
     return FAILURE;
   }
 
@@ -3442,7 +3442,7 @@
     /* check the call stack */
     if ( exc->callTop >= exc->callSize )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -3517,7 +3517,7 @@
     /* check stack */
     if ( exc->callTop >= exc->callSize )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -3648,7 +3648,7 @@
 
     if ( ++IP >= exc->codeSize )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return;
     }
 
@@ -3656,13 +3656,13 @@
 
     if ( IP + L >= exc->codeSize )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return;
     }
 
     if ( BOUNDS( L, exc->stackSize + 1 - exc->top ) )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -3690,7 +3690,7 @@
 
     if ( ++IP >= exc->codeSize )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return;
     }
 
@@ -3698,13 +3698,13 @@
 
     if ( IP + 2 * L >= exc->codeSize )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return;
     }
 
     if ( BOUNDS( L, exc->stackSize + 1 - exc->top ) )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -3735,13 +3735,13 @@
 
     if ( IP + L >= exc->codeSize )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return;
     }
 
     if ( BOUNDS( L, exc->stackSize + 1 - exc->top ) )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -3770,13 +3770,13 @@
 
     if ( IP + 2 * L >= exc->codeSize )
     {
-      exc->error = FT_THROW( Code_Wperflow );
+      exc->error = FT_THROW( Code_Overflow );
       return;
     }
 
     if ( BOUNDS( L, exc->stackSize + 1 - exc->top ) )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -4372,7 +4372,7 @@
 
     K = FAST_PROJECT( &exc->zp2.cur[L] );
 
-    exc->func_mwpe( exc, &exc->zp2, L, SUB_LONG( args[1], K ) );
+    exc->func_move( exc, &exc->zp2, L, SUB_LONG( args[1], K ) );
 
     /* UNDOCUMENTED!  The MS rasterizer does that with */
     /* twilight points (confirmed by Greg Hitchcock)   */
@@ -4955,8 +4955,8 @@
 
     d = PROJECT( zp.cur + p, zp.org + p );
 
-    *x = FT_MulFix( d, exc->mwpeVector.x );
-    *y = FT_MulFix( d, exc->mwpeVector.y );
+    *x = FT_MulFix( d, exc->moveVector.x );
+    *y = FT_MulFix( d, exc->moveVector.y );
 
     return SUCCESS;
   }
@@ -4964,7 +4964,7 @@
 
   /* See `ttinterp.h' for details on backward compatibility mode. */
   static void
-  Mwpe_Zp2_Point( TT_ExecContext  exc,
+  Move_Zp2_Point( TT_ExecContext  exc,
                   FT_UShort       point,
                   FT_F26Dot6      dx,
                   FT_F26Dot6      dy,
@@ -5039,7 +5039,7 @@
         }
       }
       else
-        Mwpe_Zp2_Point( exc, point, dx, dy, TRUE );
+        Move_Zp2_Point( exc, point, dx, dy, TRUE );
     }
 
   Fail:
@@ -5096,7 +5096,7 @@
     for ( i = start; i < limit; i++ )
     {
       if ( zp.cur != exc->zp2.cur || refp != i )
-        Mwpe_Zp2_Point( exc, i, dx, dy, TRUE );
+        Move_Zp2_Point( exc, i, dx, dy, TRUE );
     }
   }
 
@@ -5129,7 +5129,7 @@
     if ( Compute_Point_Displacement( exc, &dx, &dy, &zp, &refp ) )
       return;
 
-    /* XXX: UNDOCUMENTED! SHZ doesn't mwpe the phantom points.     */
+    /* XXX: UNDOCUMENTED! SHZ doesn't move the phantom points.     */
     /*      Twilight zone has no real contours, so use `n_points'. */
     /*      Normal zone's `n_points' includes phantoms, so must    */
     /*      use end of last contour.                               */
@@ -5144,7 +5144,7 @@
     for ( i = 0; i < limit; i++ )
     {
       if ( zp.cur != exc->zp2.cur || refp != i )
-        Mwpe_Zp2_Point( exc, i, dx, dy, FALSE );
+        Move_Zp2_Point( exc, i, dx, dy, FALSE );
     }
   }
 
@@ -5197,7 +5197,7 @@
 #ifdef TT_SUPPORT_SUBPIXEL_HINTING_MINIMAL
       if ( exc->backward_compatibility )
       {
-        /* Special case: allow SHPIX to mwpe points in the twilight zone.  */
+        /* Special case: allow SHPIX to move points in the twilight zone.  */
         /* Otherwise, treat SHPIX the same as DELTAP.  Unbreaks various    */
         /* fonts such as older versions of Rokkitt and DTL Argo T Light    */
         /* that would glitch severely after calling ALIGNRP after a        */
@@ -5206,11 +5206,11 @@
              ( exc->backward_compatibility != 0x7                     &&
                ( ( exc->is_composite && exc->GS.freeVector.y != 0 ) ||
                  ( exc->zp2.tags[point] & FT_CURVE_TAG_TOUCH_Y )    ) ) )
-          Mwpe_Zp2_Point( exc, point, 0, dy, TRUE );
+          Move_Zp2_Point( exc, point, 0, dy, TRUE );
       }
       else
 #endif
-        Mwpe_Zp2_Point( exc, point, dx, dy, TRUE );
+        Move_Zp2_Point( exc, point, dx, dy, TRUE );
     }
 
   Fail:
@@ -5220,7 +5220,7 @@
 
   /**************************************************************************
    *
-   * MSIRP[a]:     Mwpe Stack Indirect Relative Position
+   * MSIRP[a]:     Move Stack Indirect Relative Position
    * Opcode range: 0x3A-0x3B
    * Stack:        f26.6 uint32 -->
    */
@@ -5247,13 +5247,13 @@
     if ( exc->GS.gep1 == 0 )
     {
       exc->zp1.org[point] = exc->zp0.org[exc->GS.rp0];
-      exc->func_mwpe_orig( exc, &exc->zp1, point, args[1] );
+      exc->func_move_orig( exc, &exc->zp1, point, args[1] );
       exc->zp1.cur[point] = exc->zp1.org[point];
     }
 
     distance = PROJECT( exc->zp1.cur + point, exc->zp0.cur + exc->GS.rp0 );
 
-    exc->func_mwpe( exc,
+    exc->func_move( exc,
                     &exc->zp1,
                     point,
                     SUB_LONG( args[1], distance ) );
@@ -5268,7 +5268,7 @@
 
   /**************************************************************************
    *
-   * MDAP[a]:      Mwpe Direct Absolute Point
+   * MDAP[a]:      Move Direct Absolute Point
    * Opcode range: 0x2E-0x2F
    * Stack:        uint32 -->
    */
@@ -5298,7 +5298,7 @@
     else
       distance = 0;
 
-    exc->func_mwpe( exc, &exc->zp0, point, distance );
+    exc->func_move( exc, &exc->zp0, point, distance );
 
     exc->GS.rp0 = point;
     exc->GS.rp1 = point;
@@ -5307,7 +5307,7 @@
 
   /**************************************************************************
    *
-   * MIAP[a]:      Mwpe Indirect Absolute Point
+   * MIAP[a]:      Move Indirect Absolute Point
    * Opcode range: 0x3E-0x3F
    * Stack:        uint32 uint32 -->
    */
@@ -5381,7 +5381,7 @@
       distance = exc->func_round( exc, distance, 0 );
     }
 
-    exc->func_mwpe( exc, &exc->zp0, point, SUB_LONG( distance, org_dist ) );
+    exc->func_move( exc, &exc->zp0, point, SUB_LONG( distance, org_dist ) );
 
   Fail:
     exc->GS.rp0 = point;
@@ -5391,7 +5391,7 @@
 
   /**************************************************************************
    *
-   * MDRP[abcde]:  Mwpe Direct Relative Point
+   * MDRP[abcde]:  Move Direct Relative Point
    * Opcode range: 0xC0-0xDF
    * Stack:        uint32 -->
    */
@@ -5495,11 +5495,11 @@
       }
     }
 
-    /* now mwpe the point */
+    /* now move the point */
 
     org_dist = PROJECT( exc->zp1.cur + point, exc->zp0.cur + exc->GS.rp0 );
 
-    exc->func_mwpe( exc, &exc->zp1, point, SUB_LONG( distance, org_dist ) );
+    exc->func_move( exc, &exc->zp1, point, SUB_LONG( distance, org_dist ) );
 
   Fail:
     exc->GS.rp1 = exc->GS.rp0;
@@ -5512,7 +5512,7 @@
 
   /**************************************************************************
    *
-   * MIRP[abcde]:  Mwpe Indirect Relative Point
+   * MIRP[abcde]:  Move Indirect Relative Point
    * Opcode range: 0xE0-0xFF
    * Stack:        int32? uint32 -->
    */
@@ -5649,7 +5649,7 @@
       }
     }
 
-    exc->func_mwpe( exc,
+    exc->func_move( exc,
                     &exc->zp1,
                     point,
                     SUB_LONG( distance, cur_dist ) );
@@ -5711,7 +5711,7 @@
         distance = PROJECT( exc->zp1.cur + point,
                             exc->zp0.cur + exc->GS.rp0 );
 
-        exc->func_mwpe( exc, &exc->zp1, point, NEG_LONG( distance ) );
+        exc->func_move( exc, &exc->zp1, point, NEG_LONG( distance ) );
       }
     }
 
@@ -5722,7 +5722,7 @@
 
   /**************************************************************************
    *
-   * ISECT[]:      mwpes point to InterSECTion
+   * ISECT[]:      moves point to InterSECTion
    * Opcode range: 0x0F
    * Stack:        5 * uint32 -->
    */
@@ -5779,7 +5779,7 @@
     dotproduct   = ADD_LONG( FT_MulDiv( dax, dbx, 0x40 ),
                              FT_MulDiv( day, dby, 0x40 ) );
 
-    /* The discriminant abwpe is actually a cross product of vectors     */
+    /* The discriminant above is actually a cross product of vectors     */
     /* da and db. Together with the dot product, they can be used as     */
     /* surrogates for sine and cosine of the angle between the vectors.  */
     /* Indeed,                                                           */
@@ -5843,8 +5843,8 @@
 
     distance = PROJECT( exc->zp0.cur + p2, exc->zp1.cur + p1 ) / 2;
 
-    exc->func_mwpe( exc, &exc->zp1, p1, distance );
-    exc->func_mwpe( exc, &exc->zp0, p2, NEG_LONG( distance ) );
+    exc->func_move( exc, &exc->zp1, p1, distance );
+    exc->func_move( exc, &exc->zp0, p2, NEG_LONG( distance ) );
   }
 
 
@@ -5986,7 +5986,7 @@
           /*                                                         */
           /*   delta = org_dist - cur_dist          .                */
           /*                                                         */
-          /* We mwpe `point' by `new_dist - cur_dist' after leaving  */
+          /* We move `point' by `new_dist - cur_dist' after leaving  */
           /* this block, thus we have                                */
           /*                                                         */
           /*   new_dist - cur_dist = delta                   ,       */
@@ -5999,7 +5999,7 @@
       else
         new_dist = 0;
 
-      exc->func_mwpe( exc,
+      exc->func_move( exc,
                       &exc->zp2,
                       (FT_UShort)point,
                       SUB_LONG( new_dist, cur_dist ) );
@@ -6375,11 +6375,11 @@
             if ( exc->backward_compatibility != 0x7                     &&
                  ( ( exc->is_composite && exc->GS.freeVector.y != 0 ) ||
                    ( exc->zp0.tags[A] & FT_CURVE_TAG_TOUCH_Y )        ) )
-              exc->func_mwpe( exc, &exc->zp0, A, B );
+              exc->func_move( exc, &exc->zp0, A, B );
           }
           else
 #endif
-            exc->func_mwpe( exc, &exc->zp0, A, B );
+            exc->func_move( exc, &exc->zp0, A, B );
         }
       }
     }
@@ -6458,7 +6458,7 @@
             B++;
           B *= F;
 
-          exc->func_mwpe_cvt( exc, A, B );
+          exc->func_move_cvt( exc, A, B );
         }
       }
     }
@@ -6617,7 +6617,7 @@
 
     if ( BOUNDS( num_axes, exc->stackSize + 1 - exc->top ) )
     {
-      exc->error = FT_THROW( Stack_Wperflow );
+      exc->error = FT_THROW( Stack_Overflow );
       return;
     }
 
@@ -6670,7 +6670,7 @@
 
         if ( exc->callTop >= exc->callSize )
         {
-          exc->error = FT_THROW( Stack_Wperflow );
+          exc->error = FT_THROW( Stack_Overflow );
           return;
         }
 
@@ -6766,7 +6766,7 @@
       }
 #endif /* FT_DEBUG_LEVEL_TRACE */
 
-      /* First, let's check for empty stack and wperflow */
+      /* First, let's check for empty stack and overflow */
       exc->args = exc->top - ( Pop_Push_Count[exc->opcode] >> 4 );
 
       /* `args' is the top of the stack once arguments have been popped. */
@@ -6795,7 +6795,7 @@
       /* statement.                                                     */
       if ( exc->new_top > exc->stackSize )
       {
-        exc->error = FT_THROW( Stack_Wperflow );
+        exc->error = FT_THROW( Stack_Overflow );
         goto LErrorLabel_;
       }
 
@@ -7393,7 +7393,7 @@
       {
         if ( exc->callTop > 0 )
         {
-          exc->error = FT_THROW( Code_Wperflow );
+          exc->error = FT_THROW( Code_Overflow );
           goto LErrorLabel_;
         }
         else
@@ -7467,8 +7467,8 @@
     /* size of the CVT table or the number of points in the current     */
     /* glyph (if applicable).                                           */
     /*                                                                  */
-    /* The idea is that in real-world bytecode you either iterate wper  */
-    /* all CVT entries (in the `prep' table), or wper all points (or    */
+    /* The idea is that in real-world bytecode you either iterate over  */
+    /* all CVT entries (in the `prep' table), or over all points (or    */
     /* contours, in the `glyf' table) of a glyph, and such iterations   */
     /* don't happen very often.                                         */
     exec->loopcall_counter = 0;
@@ -7503,7 +7503,7 @@
       exec->func_cur_ppem  = Current_Ppem_Stretched;
       exec->func_read_cvt  = Read_CVT_Stretched;
       exec->func_write_cvt = Write_CVT_Stretched;
-      exec->func_mwpe_cvt  = Mwpe_CVT_Stretched;
+      exec->func_move_cvt  = Move_CVT_Stretched;
     }
     else
     {
@@ -7511,7 +7511,7 @@
       exec->func_cur_ppem  = Current_Ppem;
       exec->func_read_cvt  = Read_CVT;
       exec->func_write_cvt = Write_CVT;
-      exec->func_mwpe_cvt  = Mwpe_CVT;
+      exec->func_move_cvt  = Move_CVT;
     }
 
     /* reset graphics state */

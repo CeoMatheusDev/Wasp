@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -73,7 +73,7 @@ namespace
 	float CalculateOneToOneScale(const WpMaths::FVector2& p_windowSize, const WpRendering::Graphics::Texture& p_texture)
 	{
 		constexpr float kPanelImageMarginX = 45.0f;
-		constexpr float kPanelImageMarginY = 120.0f; // Based on the size of the settings abwpe the image
+		constexpr float kPanelImageMarginY = 120.0f; // Based on the size of the settings above the image
 
 		const auto& texDesc = p_texture.GetDesc();
 		float safeSizeX = p_windowSize.x - kPanelImageMarginX;
@@ -169,7 +169,7 @@ namespace WpEditor::Panels
 			}
 		};
 
-		m_destructionListenerID = WpRendering::Utils::ResourceTracking::TextureRemwpedEvent += [this](const auto& p_desc)
+		m_destructionListenerID = WpRendering::Utils::ResourceTracking::TextureRemovedEvent += [this](const auto& p_desc)
 		{
 			if (p_desc.id != 0)
 			{
@@ -220,7 +220,7 @@ namespace WpEditor::Panels
 	TextureDebugger::~TextureDebugger()
 	{
 		WpRendering::Utils::ResourceTracking::TextureAddedEvent -= m_creationListenerID;
-		WpRendering::Utils::ResourceTracking::TextureRemwpedEvent -= m_destructionListenerID;
+		WpRendering::Utils::ResourceTracking::TextureRemovedEvent -= m_destructionListenerID;
 	}
 
 	void TextureDebugger::Update(float p_deltaTime)

@@ -45,7 +45,7 @@ ERROR: node is still EOpNull!
 0:26      body
 0:26        Sequence
 0:28          Sequence
-0:28            mwpe second child to first child ( temp highp float)
+0:28            move second child to first child ( temp highp float)
 0:28              'f' ( temp highp float)
 0:28              sine ( global highp float)
 0:28                'x' ( smooth in highp float)
@@ -53,7 +53,7 @@ ERROR: node is still EOpNull!
 0:29            Constant:
 0:29              2 (const int)
 0:?           Sequence
-0:30            mwpe second child to first child ( temp highp float)
+0:30            move second child to first child ( temp highp float)
 0:30              'f' ( temp highp float)
 0:30              cosine ( global highp float)
 0:30                'x' ( smooth in highp float)
@@ -70,7 +70,7 @@ ERROR: node is still EOpNull!
 0:37            Constant:
 0:37              1 (const int)
 0:?           Sequence
-0:38            mwpe second child to first child ( temp highp float)
+0:38            move second child to first child ( temp highp float)
 0:38              'f' ( temp highp float)
 0:38              sine ( global highp float)
 0:38                'x' ( smooth in highp float)
@@ -79,14 +79,14 @@ ERROR: node is still EOpNull!
 0:40            Constant:
 0:40              2 (const int)
 0:?           Sequence
-0:41            mwpe second child to first child ( temp highp float)
+0:41            move second child to first child ( temp highp float)
 0:41              'f' ( temp highp float)
 0:41              cosine ( global highp float)
 0:41                'x' ( smooth in highp float)
 0:42            Branch: Break
 0:43          default: 
 0:?           Sequence
-0:44            mwpe second child to first child ( temp highp float)
+0:44            move second child to first child ( temp highp float)
 0:44              'f' ( temp highp float)
 0:44              tangent ( global highp float)
 0:44                'x' ( smooth in highp float)
@@ -99,7 +99,7 @@ ERROR: node is still EOpNull!
 0:48            Constant:
 0:48              1 (const int)
 0:?           Sequence
-0:49            mwpe second child to first child ( temp highp float)
+0:49            move second child to first child ( temp highp float)
 0:49              'f' ( temp highp float)
 0:49              sine ( global highp float)
 0:49                'x' ( smooth in highp float)
@@ -117,7 +117,7 @@ ERROR: node is still EOpNull!
 0:53                  Constant:
 0:53                    1 (const int)
 0:?                 Sequence
-0:54                  mwpe second child to first child ( temp highp float)
+0:54                  move second child to first child ( temp highp float)
 0:54                    'f' ( temp highp float)
 0:54                    component-wise multiply ( temp highp float)
 0:54                      component-wise multiply ( temp highp float)
@@ -129,7 +129,7 @@ ERROR: node is still EOpNull!
 0:56                  Constant:
 0:56                    2 (const int)
 0:?                 Sequence
-0:57                  mwpe second child to first child ( temp highp float)
+0:57                  move second child to first child ( temp highp float)
 0:57                    'f' ( temp highp float)
 0:57                    component-wise multiply ( temp highp float)
 0:57                      'x' ( smooth in highp float)
@@ -138,7 +138,7 @@ ERROR: node is still EOpNull!
 0:60            Branch: Break
 0:61          default: 
 0:?           Sequence
-0:62            mwpe second child to first child ( temp highp float)
+0:62            move second child to first child ( temp highp float)
 0:62              'f' ( temp highp float)
 0:62              tangent ( global highp float)
 0:62                'x' ( smooth in highp float)
@@ -165,7 +165,7 @@ ERROR: node is still EOpNull!
 0:72            Constant:
 0:72              1 (const int)
 0:?           Sequence
-0:73            mwpe second child to first child ( temp highp float)
+0:73            move second child to first child ( temp highp float)
 0:73              'f' ( temp highp float)
 0:73              sine ( global highp float)
 0:73                'x' ( smooth in highp float)
@@ -183,7 +183,7 @@ ERROR: node is still EOpNull!
 0:77                  Constant:
 0:77                    1 (const int)
 0:?                 Sequence
-0:78                  mwpe second child to first child ( temp highp float)
+0:78                  move second child to first child ( temp highp float)
 0:78                    'f' ( temp highp float)
 0:78                    component-wise multiply ( temp highp float)
 0:78                      component-wise multiply ( temp highp float)
@@ -195,7 +195,7 @@ ERROR: node is still EOpNull!
 0:80                  Constant:
 0:80                    2 (const int)
 0:?                 Sequence
-0:81                  mwpe second child to first child ( temp highp float)
+0:81                  move second child to first child ( temp highp float)
 0:81                    'f' ( temp highp float)
 0:81                    component-wise multiply ( temp highp float)
 0:81                      'x' ( smooth in highp float)
@@ -204,7 +204,7 @@ ERROR: node is still EOpNull!
 0:84            Branch: Break
 0:85          default: 
 0:?           Sequence
-0:86            mwpe second child to first child ( temp highp float)
+0:86            move second child to first child ( temp highp float)
 0:86              'f' ( temp highp float)
 0:86              tangent ( global highp float)
 0:86                'x' ( smooth in highp float)
@@ -218,7 +218,7 @@ ERROR: node is still EOpNull!
 0:92            Constant:
 0:92              1 (const int)
 0:?           Sequence
-0:93            mwpe second child to first child ( temp highp float)
+0:93            move second child to first child ( temp highp float)
 0:93              'f' ( temp highp float)
 0:93              sine ( global highp float)
 0:93                'x' ( smooth in highp float)
@@ -238,7 +238,7 @@ ERROR: node is still EOpNull!
 0:?                 Sequence
 0:?                   Sequence
 0:100                    Branch: Break
-0:102                  mwpe second child to first child ( temp highp float)
+0:102                  move second child to first child ( temp highp float)
 0:102                    'f' ( temp highp float)
 0:102                    component-wise multiply ( temp highp float)
 0:102                      component-wise multiply ( temp highp float)
@@ -252,7 +252,7 @@ ERROR: node is still EOpNull!
 0:103                      'd' ( uniform mediump int)
 0:103                    true case
 0:?                     Sequence
-0:105                      mwpe second child to first child ( temp highp float)
+0:105                      move second child to first child ( temp highp float)
 0:105                        'f' ( temp highp float)
 0:105                        component-wise multiply ( temp highp float)
 0:105                          'x' ( smooth in highp float)
@@ -269,7 +269,7 @@ ERROR: node is still EOpNull!
 0:112            Constant:
 0:112              4 (const int)
 0:?           Sequence
-0:113            mwpe second child to first child ( temp highp float)
+0:113            move second child to first child ( temp highp float)
 0:113              'f' ( temp highp float)
 0:113              tangent ( global highp float)
 0:113                'x' ( smooth in highp float)
@@ -290,7 +290,7 @@ ERROR: node is still EOpNull!
 0:123          default: 
 0:?           Sequence
 0:124            Sequence
-0:124              mwpe second child to first child ( temp mediump int)
+0:124              move second child to first child ( temp mediump int)
 0:124                'onlyInSwitch' ( temp mediump int)
 0:124                Constant:
 0:124                  0 (const int)
@@ -332,7 +332,7 @@ ERROR: node is still EOpNull!
 0:148              4 (const int)
 0:?           Sequence
 0:149            Sequence
-0:149              mwpe second child to first child ( temp mediump int)
+0:149              move second child to first child ( temp mediump int)
 0:149                'linearY' ( temp mediump int)
 0:149                'linearZ' ( temp mediump int)
 0:150            Branch: Break
@@ -381,7 +381,7 @@ ERROR: node is still EOpNull!
 0:26      body
 0:26        Sequence
 0:28          Sequence
-0:28            mwpe second child to first child ( temp highp float)
+0:28            move second child to first child ( temp highp float)
 0:28              'f' ( temp highp float)
 0:28              sine ( global highp float)
 0:28                'x' ( smooth in highp float)
@@ -389,7 +389,7 @@ ERROR: node is still EOpNull!
 0:29            Constant:
 0:29              2 (const int)
 0:?           Sequence
-0:30            mwpe second child to first child ( temp highp float)
+0:30            move second child to first child ( temp highp float)
 0:30              'f' ( temp highp float)
 0:30              cosine ( global highp float)
 0:30                'x' ( smooth in highp float)
@@ -406,7 +406,7 @@ ERROR: node is still EOpNull!
 0:37            Constant:
 0:37              1 (const int)
 0:?           Sequence
-0:38            mwpe second child to first child ( temp highp float)
+0:38            move second child to first child ( temp highp float)
 0:38              'f' ( temp highp float)
 0:38              sine ( global highp float)
 0:38                'x' ( smooth in highp float)
@@ -415,14 +415,14 @@ ERROR: node is still EOpNull!
 0:40            Constant:
 0:40              2 (const int)
 0:?           Sequence
-0:41            mwpe second child to first child ( temp highp float)
+0:41            move second child to first child ( temp highp float)
 0:41              'f' ( temp highp float)
 0:41              cosine ( global highp float)
 0:41                'x' ( smooth in highp float)
 0:42            Branch: Break
 0:43          default: 
 0:?           Sequence
-0:44            mwpe second child to first child ( temp highp float)
+0:44            move second child to first child ( temp highp float)
 0:44              'f' ( temp highp float)
 0:44              tangent ( global highp float)
 0:44                'x' ( smooth in highp float)
@@ -435,7 +435,7 @@ ERROR: node is still EOpNull!
 0:48            Constant:
 0:48              1 (const int)
 0:?           Sequence
-0:49            mwpe second child to first child ( temp highp float)
+0:49            move second child to first child ( temp highp float)
 0:49              'f' ( temp highp float)
 0:49              sine ( global highp float)
 0:49                'x' ( smooth in highp float)
@@ -453,7 +453,7 @@ ERROR: node is still EOpNull!
 0:53                  Constant:
 0:53                    1 (const int)
 0:?                 Sequence
-0:54                  mwpe second child to first child ( temp highp float)
+0:54                  move second child to first child ( temp highp float)
 0:54                    'f' ( temp highp float)
 0:54                    component-wise multiply ( temp highp float)
 0:54                      component-wise multiply ( temp highp float)
@@ -465,7 +465,7 @@ ERROR: node is still EOpNull!
 0:56                  Constant:
 0:56                    2 (const int)
 0:?                 Sequence
-0:57                  mwpe second child to first child ( temp highp float)
+0:57                  move second child to first child ( temp highp float)
 0:57                    'f' ( temp highp float)
 0:57                    component-wise multiply ( temp highp float)
 0:57                      'x' ( smooth in highp float)
@@ -474,7 +474,7 @@ ERROR: node is still EOpNull!
 0:60            Branch: Break
 0:61          default: 
 0:?           Sequence
-0:62            mwpe second child to first child ( temp highp float)
+0:62            move second child to first child ( temp highp float)
 0:62              'f' ( temp highp float)
 0:62              tangent ( global highp float)
 0:62                'x' ( smooth in highp float)
@@ -501,7 +501,7 @@ ERROR: node is still EOpNull!
 0:72            Constant:
 0:72              1 (const int)
 0:?           Sequence
-0:73            mwpe second child to first child ( temp highp float)
+0:73            move second child to first child ( temp highp float)
 0:73              'f' ( temp highp float)
 0:73              sine ( global highp float)
 0:73                'x' ( smooth in highp float)
@@ -519,7 +519,7 @@ ERROR: node is still EOpNull!
 0:77                  Constant:
 0:77                    1 (const int)
 0:?                 Sequence
-0:78                  mwpe second child to first child ( temp highp float)
+0:78                  move second child to first child ( temp highp float)
 0:78                    'f' ( temp highp float)
 0:78                    component-wise multiply ( temp highp float)
 0:78                      component-wise multiply ( temp highp float)
@@ -531,7 +531,7 @@ ERROR: node is still EOpNull!
 0:80                  Constant:
 0:80                    2 (const int)
 0:?                 Sequence
-0:81                  mwpe second child to first child ( temp highp float)
+0:81                  move second child to first child ( temp highp float)
 0:81                    'f' ( temp highp float)
 0:81                    component-wise multiply ( temp highp float)
 0:81                      'x' ( smooth in highp float)
@@ -540,7 +540,7 @@ ERROR: node is still EOpNull!
 0:84            Branch: Break
 0:85          default: 
 0:?           Sequence
-0:86            mwpe second child to first child ( temp highp float)
+0:86            move second child to first child ( temp highp float)
 0:86              'f' ( temp highp float)
 0:86              tangent ( global highp float)
 0:86                'x' ( smooth in highp float)
@@ -554,7 +554,7 @@ ERROR: node is still EOpNull!
 0:92            Constant:
 0:92              1 (const int)
 0:?           Sequence
-0:93            mwpe second child to first child ( temp highp float)
+0:93            move second child to first child ( temp highp float)
 0:93              'f' ( temp highp float)
 0:93              sine ( global highp float)
 0:93                'x' ( smooth in highp float)
@@ -574,7 +574,7 @@ ERROR: node is still EOpNull!
 0:?                 Sequence
 0:?                   Sequence
 0:100                    Branch: Break
-0:102                  mwpe second child to first child ( temp highp float)
+0:102                  move second child to first child ( temp highp float)
 0:102                    'f' ( temp highp float)
 0:102                    component-wise multiply ( temp highp float)
 0:102                      component-wise multiply ( temp highp float)
@@ -588,7 +588,7 @@ ERROR: node is still EOpNull!
 0:103                      'd' ( uniform mediump int)
 0:103                    true case
 0:?                     Sequence
-0:105                      mwpe second child to first child ( temp highp float)
+0:105                      move second child to first child ( temp highp float)
 0:105                        'f' ( temp highp float)
 0:105                        component-wise multiply ( temp highp float)
 0:105                          'x' ( smooth in highp float)
@@ -605,7 +605,7 @@ ERROR: node is still EOpNull!
 0:112            Constant:
 0:112              4 (const int)
 0:?           Sequence
-0:113            mwpe second child to first child ( temp highp float)
+0:113            move second child to first child ( temp highp float)
 0:113              'f' ( temp highp float)
 0:113              tangent ( global highp float)
 0:113                'x' ( smooth in highp float)
@@ -626,7 +626,7 @@ ERROR: node is still EOpNull!
 0:123          default: 
 0:?           Sequence
 0:124            Sequence
-0:124              mwpe second child to first child ( temp mediump int)
+0:124              move second child to first child ( temp mediump int)
 0:124                'onlyInSwitch' ( temp mediump int)
 0:124                Constant:
 0:124                  0 (const int)
@@ -668,7 +668,7 @@ ERROR: node is still EOpNull!
 0:148              4 (const int)
 0:?           Sequence
 0:149            Sequence
-0:149              mwpe second child to first child ( temp mediump int)
+0:149              move second child to first child ( temp mediump int)
 0:149                'linearY' ( temp mediump int)
 0:149                'linearZ' ( temp mediump int)
 0:150            Branch: Break

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,22 +35,22 @@ namespace WpCore::BuildSystem::FileOperations
 	* @param p_source
 	* @param p_destination
 	* @param p_filter (Optional)
-	* @param p_wperwrite
+	* @param p_overwrite
 	*/
 	CopyStats CopyDirectory(
 		const std::filesystem::path& p_source,
 		const std::filesystem::path& p_destination,
 		const FileFilter& p_filter = {},
-		bool p_wperwrite = true
+		bool p_overwrite = true
 	);
 
 	/**
 	* Copies a single file, creating the destination folder when needed
 	* @param p_source
 	* @param p_destination
-	* @param p_wperwrite
+	* @param p_overwrite
 	*/
-	bool CopyFile(const std::filesystem::path& p_source, const std::filesystem::path& p_destination, bool p_wperwrite = true);
+	bool CopyFile(const std::filesystem::path& p_source, const std::filesystem::path& p_destination, bool p_overwrite = true);
 
 	/**
 	* Returns the total size of the files of a directory (Recursively)
@@ -65,10 +65,10 @@ namespace WpCore::BuildSystem::FileOperations
 	size_t GetFileCount(const std::filesystem::path& p_directory);
 
 	/**
-	* Remwpes a file or a directory (Recursively). Returns true on success.
+	* Removes a file or a directory (Recursively). Returns true on success.
 	* @param p_path
 	*/
-	bool Remwpe(const std::filesystem::path& p_path);
+	bool Remove(const std::filesystem::path& p_path);
 
 	/**
 	* Creates the given directory (And its parents)

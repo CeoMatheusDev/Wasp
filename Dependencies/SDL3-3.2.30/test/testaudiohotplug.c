@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -92,9 +92,9 @@ static void iteration(void)
                     /* !!! FIXME: this is leaking the stream for now. We'll wire it up to a dictionary or whatever later. */
                 }
             }
-        } else if (e.type == SDL_EVENT_AUDIO_DEVICE_REMWPED) {
+        } else if (e.type == SDL_EVENT_AUDIO_DEVICE_REMOVED) {
             dev = e.adevice.which;
-            SDL_Log("%s device %u remwped.", devtypestr(e.adevice.recording), (unsigned int)dev);
+            SDL_Log("%s device %u removed.", devtypestr(e.adevice.recording), (unsigned int)dev);
             /* !!! FIXME: we need to keep track of our streams and destroy them here. */
         }
     }

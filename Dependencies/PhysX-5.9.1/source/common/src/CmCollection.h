@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,23 +40,23 @@ namespace Cm
 		typedef CollectionHashMap<PxBase*, PxSerialObjectId> ObjectToIdMap;
 		typedef CollectionHashMap<PxSerialObjectId, PxBase*> IdToObjectMap;
 					
-		virtual void						add(PxBase& object, PxSerialObjectId ref) PX_WPERRIDE;
-		virtual	void						remwpe(PxBase& object) PX_WPERRIDE;	
-		virtual bool						contains(PxBase& object) const PX_WPERRIDE;
-		virtual void						addId(PxBase& object, PxSerialObjectId id) PX_WPERRIDE;
-		virtual void						remwpeId(PxSerialObjectId id) PX_WPERRIDE;
-		virtual PxBase*						find(PxSerialObjectId ref) const PX_WPERRIDE;
-		virtual void						add(PxCollection& collection) PX_WPERRIDE;
-		virtual void						remwpe(PxCollection& collection) PX_WPERRIDE;		
-		virtual	PxU32						getNbObjects() const PX_WPERRIDE;
-		virtual PxBase&						getObject(PxU32 index) const PX_WPERRIDE;
-		virtual	PxU32						getObjects(PxBase** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const PX_WPERRIDE;
+		virtual void						add(PxBase& object, PxSerialObjectId ref) PX_OVERRIDE;
+		virtual	void						remove(PxBase& object) PX_OVERRIDE;	
+		virtual bool						contains(PxBase& object) const PX_OVERRIDE;
+		virtual void						addId(PxBase& object, PxSerialObjectId id) PX_OVERRIDE;
+		virtual void						removeId(PxSerialObjectId id) PX_OVERRIDE;
+		virtual PxBase*						find(PxSerialObjectId ref) const PX_OVERRIDE;
+		virtual void						add(PxCollection& collection) PX_OVERRIDE;
+		virtual void						remove(PxCollection& collection) PX_OVERRIDE;		
+		virtual	PxU32						getNbObjects() const PX_OVERRIDE;
+		virtual PxBase&						getObject(PxU32 index) const PX_OVERRIDE;
+		virtual	PxU32						getObjects(PxBase** userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const PX_OVERRIDE;
 
-		virtual PxU32						getNbIds() const PX_WPERRIDE;		
-		virtual PxSerialObjectId			getId(const PxBase& object) const PX_WPERRIDE;
-		virtual	PxU32						getIds(PxSerialObjectId* userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const PX_WPERRIDE;
+		virtual PxU32						getNbIds() const PX_OVERRIDE;		
+		virtual PxSerialObjectId			getId(const PxBase& object) const PX_OVERRIDE;
+		virtual	PxU32						getIds(PxSerialObjectId* userBuffer, PxU32 bufferSize, PxU32 startIndex=0) const PX_OVERRIDE;
 
-		virtual	void						release() PX_WPERRIDE	{ PX_DELETE_THIS; }
+		virtual	void						release() PX_OVERRIDE	{ PX_DELETE_THIS; }
 
 		// Only for internal use. Bypasses virtual calls, specialized behaviour.
 		PX_INLINE	void						internalAdd(PxBase* s, PxSerialObjectId id = PX_SERIAL_OBJECT_ID_INVALID)	{ mObjects.insertUnique(s, id);	}

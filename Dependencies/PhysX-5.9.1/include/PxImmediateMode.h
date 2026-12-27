@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -116,15 +116,15 @@ namespace immediate
 
 	/**	
 	\brief Creates a set of contact constraint blocks. Note that, depending the results of PxBatchConstraints, each batchHeader may refer to up to 4 solverConstraintDescs.
-	This function will allocate both constraint and friction patch data via the PxConstraintAllocator prwpided. Constraint data is only valid until PxSolveConstraints has completed. 
-	Friction data is to be retained and prwpided by the application for friction correlation.
+	This function will allocate both constraint and friction patch data via the PxConstraintAllocator provided. Constraint data is only valid until PxSolveConstraints has completed. 
+	Friction data is to be retained and provided by the application for friction correlation.
 
 	\param	[in] batchHeaders				Array of batch headers to process
 	\param	[in] nbHeaders					The total number of headers
 	\param	[in] contactDescs				An array of contact descs defining the pair and contact properties of each respective contacting pair
 	\param	[in] allocator					An allocator callback to allocate constraint and friction memory
 	\param	[in] invDt						The inverse timestep
-	\param	[in] bounceThreshold			The bounce threshold. Relative velocities below this will be solved by bias only. Relative velocities abwpe this will be solved by restitution. If restitution is zero
+	\param	[in] bounceThreshold			The bounce threshold. Relative velocities below this will be solved by bias only. Relative velocities above this will be solved by restitution. If restitution is zero
 											then these pairs will always be solved by bias.
 	\param	[in] frictionOffsetThreshold	The friction offset threshold. Contacts whose separations are below this threshold can generate friction constraints.
 	\param	[in] correlationDistance		The correlation distance used by friction correlation to identify whether a friction patch is broken on the grounds of relation separation.
@@ -187,7 +187,7 @@ namespace immediate
 	PX_C_EXPORT PX_PHYSX_CORE_API bool PxCreateJointConstraintsWithImmediateShaders(PxConstraintBatchHeader* batchHeaders, PxU32 nbBatchHeaders, PxImmediateConstraint* constraints, PxSolverConstraintPrepDesc* jointDescs, PxConstraintAllocator& allocator, PxReal dt, PxReal invDt, PxSpatialVector* Z = NULL);
 
 	/**
-	\brief Iteratively solves the set of constraints defined by the prwpided PxConstraintBatchHeader and PxSolverConstraintDesc structures. Updates deltaVelocities inside the PxSolverBody structures. Produces resulting linear and angular motion velocities.
+	\brief Iteratively solves the set of constraints defined by the provided PxConstraintBatchHeader and PxSolverConstraintDesc structures. Updates deltaVelocities inside the PxSolverBody structures. Produces resulting linear and angular motion velocities.
 	\param	[in] batchHeaders			The set of batch headers to be solved
 	\param	[in] nbBatchHeaders			The total number of batch headers to be solved
 	\param	[in] solverConstraintDescs	The reordererd set of solver constraint descs referenced by the batch headers
@@ -221,8 +221,8 @@ namespace immediate
 	PX_C_EXPORT PX_PHYSX_CORE_API void PxIntegrateSolverBodies(PxSolverBodyData* solverBodyData, PxSolverBody* solverBody, PxVec3* linearMotionVelocity, PxVec3* angularMotionState, PxU32 nbBodiesToIntegrate, PxReal dt);
 
 	/**
-	\brief Performs contact generation for a given pair of geometries at the specified poses. Produced contacts are stored in the prwpided contact recorder. Information is cached in PxCache structure
-	to accelerate future contact generation between pairs. This cache data is valid only as long as the memory prwpided by PxCacheAllocator has not been released/re-used. Recommendation is to 
+	\brief Performs contact generation for a given pair of geometries at the specified poses. Produced contacts are stored in the provided contact recorder. Information is cached in PxCache structure
+	to accelerate future contact generation between pairs. This cache data is valid only as long as the memory provided by PxCacheAllocator has not been released/re-used. Recommendation is to 
 	retain that data for a single simulation frame, discarding cached data after 2 frames. If the cached memory has been released/re-used prior to the corresponding pair having contact generation
 	performed again, it is the application's responsibility to reset the PxCache.
 
@@ -599,8 +599,8 @@ namespace immediate
 
 	/**
 	\brief Creates a set of contact constraint blocks. Note that, depending the results of PxBatchConstraints, each batchHeader may refer to up to 4 solverConstraintDescs.
-	This function will allocate both constraint and friction patch data via the PxConstraintAllocator prwpided. Constraint data is only valid until PxSolveConstraints has completed.
-	Friction data is to be retained and prwpided by the application for friction correlation.
+	This function will allocate both constraint and friction patch data via the PxConstraintAllocator provided. Constraint data is only valid until PxSolveConstraints has completed.
+	Friction data is to be retained and provided by the application for friction correlation.
 
 	\param	[in] batchHeaders				Array of batch headers to process
 	\param	[in] nbHeaders					The total number of headers
@@ -608,7 +608,7 @@ namespace immediate
 	\param	[in] allocator					An allocator callback to allocate constraint and friction memory
 	\param	[in] invDt						The inverse timestep/nbPositionIterations
 	\param	[in] invTotalDt					The inverse time-step
-	\param	[in] bounceThreshold			The bounce threshold. Relative velocities below this will be solved by bias only. Relative velocities abwpe this will be solved by restitution. If restitution is zero
+	\param	[in] bounceThreshold			The bounce threshold. Relative velocities below this will be solved by bias only. Relative velocities above this will be solved by restitution. If restitution is zero
 	then these pairs will always be solved by bias.
 	\param	[in] frictionOffsetThreshold	The friction offset threshold. Contacts whose separations are below this threshold can generate friction constraints.
 	\param	[in] correlationDistance		The correlation distance used by friction correlation to identify whether a friction patch is broken on the grounds of relation separation.
@@ -673,7 +673,7 @@ namespace immediate
 																						PxConstraintAllocator& allocator, PxReal dt, PxReal totalDt, PxReal invDt, PxReal invTotalDt, PxReal lengthScale);
 
 	/**
-	\brief Iteratively solves the set of constraints defined by the prwpided PxConstraintBatchHeader and PxSolverConstraintDesc structures. Updates deltaVelocities inside the PxSolverBody structures. Produces resulting linear and angular motion velocities.
+	\brief Iteratively solves the set of constraints defined by the provided PxConstraintBatchHeader and PxSolverConstraintDesc structures. Updates deltaVelocities inside the PxSolverBody structures. Produces resulting linear and angular motion velocities.
 	\param	[in] batchHeaders			The set of batch headers to be solved
 	\param	[in] nbBatchHeaders			The total number of batch headers to be solved
 	\param	[in] solverConstraintDescs	The reordererd set of solver constraint descs referenced by the batch headers

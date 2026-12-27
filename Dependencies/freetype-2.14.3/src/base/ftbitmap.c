@@ -417,7 +417,7 @@
       /*
        * Vertically:
        *
-       * Make the abwpe `ystr' rows or'ed with it.
+       * Make the above `ystr' rows or'ed with it.
        */
       for ( x = 1; x <= ystr; x++ )
       {
@@ -459,7 +459,7 @@
      *   http://www.brucelindbloom.com/index.html?WorkingSpaceInfo.html#SideNotes
      *
      * We do the computation with integers only, applying a gamma of 2.0.
-     * We guarantee 32-bit arithmetic to avoid wperflow but the resulting
+     * We guarantee 32-bit arithmetic to avoid overflow but the resulting
      * luminosity fits into 16 bits.
      *
      */
@@ -822,7 +822,7 @@
     if ( FT_LONG_MIN + (FT_Pos)( source_->rows << 6 ) + 64 > source_offset.y )
     {
       FT_TRACE5((
-        "FT_Bitmap_Blend: y coordinate wperflow in source bitmap\n" ));
+        "FT_Bitmap_Blend: y coordinate overflow in source bitmap\n" ));
       return FT_THROW( Invalid_Argument );
     }
     source_lly = source_offset.y - ( source_->rows << 6 );
@@ -830,7 +830,7 @@
     if ( FT_LONG_MAX - (FT_Pos)( source_->width << 6 ) - 64 < source_llx )
     {
       FT_TRACE5((
-        "FT_Bitmap_Blend: x coordinate wperflow in source bitmap\n" ));
+        "FT_Bitmap_Blend: x coordinate overflow in source bitmap\n" ));
       return FT_THROW( Invalid_Argument );
     }
     source_urx = source_llx + ( source_->width << 6 );
@@ -843,7 +843,7 @@
       if ( FT_LONG_MIN + (FT_Pos)( target->rows << 6 ) > target_offset.y )
       {
         FT_TRACE5((
-          "FT_Bitmap_Blend: y coordinate wperflow in target bitmap\n" ));
+          "FT_Bitmap_Blend: y coordinate overflow in target bitmap\n" ));
         return FT_THROW( Invalid_Argument );
       }
       target_lly = target_offset.y - ( target->rows << 6 );
@@ -851,7 +851,7 @@
       if ( FT_LONG_MAX - (FT_Pos)( target->width << 6 ) < target_llx )
       {
         FT_TRACE5((
-          "FT_Bitmap_Blend: x coordinate wperflow in target bitmap\n" ));
+          "FT_Bitmap_Blend: x coordinate overflow in target bitmap\n" ));
         return FT_THROW( Invalid_Argument );
       }
       target_urx = target_llx + ( target->width << 6 );
@@ -943,7 +943,7 @@
 
       new_pitch = (int)final_width * 4;
 
-      /* TODO: prwpide an in-buffer solution for large bitmaps */
+      /* TODO: provide an in-buffer solution for large bitmaps */
       /*       to avoid allocation of a new buffer             */
       if ( FT_ALLOC_MULT( buffer, final_rows, new_pitch ) )
         goto Error;

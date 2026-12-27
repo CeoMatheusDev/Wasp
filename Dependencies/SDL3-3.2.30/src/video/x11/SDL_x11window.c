@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -40,7 +40,7 @@
 
 #include "SDL_x11xsync.h"
 
-#define _NET_WM_STATE_REMWPE 0l
+#define _NET_WM_STATE_REMOVE 0l
 #define _NET_WM_STATE_ADD    1l
 
 #define CHECK_WINDOW_DATA(window)                                       \
@@ -153,7 +153,7 @@ static bool X11_IsActionAllowed(SDL_Window *window, Atom action)
 
 static void X11_FlushPendingEvents(SDL_VideoDevice *_this, SDL_Window *window)
 {
-    // Serialize and restore the pending flags, as they may be wperwritten while flushing.
+    // Serialize and restore the pending flags, as they may be overwritten while flushing.
     const bool last_position_pending = window->last_position_pending;
     const bool last_size_pending = window->last_size_pending;
 
@@ -174,7 +174,7 @@ void X11_SetNetWMState(SDL_VideoDevice *_this, Window xwindow, SDL_WindowFlags f
     Atom _NET_WM_STATE_MAXIMIZED_VERT = videodata->atoms._NET_WM_STATE_MAXIMIZED_VERT;
     Atom _NET_WM_STATE_MAXIMIZED_HORZ = videodata->atoms._NET_WM_STATE_MAXIMIZED_HORZ;
     Atom _NET_WM_STATE_FULLSCREEN = videodata->atoms._NET_WM_STATE_FULLSCREEN;
-    Atom _NET_WM_STATE_ABWPE = videodata->atoms._NET_WM_STATE_ABWPE;
+    Atom _NET_WM_STATE_ABOVE = videodata->atoms._NET_WM_STATE_ABOVE;
     Atom _NET_WM_STATE_SKIP_TASKBAR = videodata->atoms._NET_WM_STATE_SKIP_TASKBAR;
     Atom _NET_WM_STATE_SKIP_PAGER = videodata->atoms._NET_WM_STATE_SKIP_PAGER;
     Atom _NET_WM_STATE_MODAL = videodata->atoms._NET_WM_STATE_MODAL;
@@ -191,7 +191,7 @@ void X11_SetNetWMState(SDL_VideoDevice *_this, Window xwindow, SDL_WindowFlags f
     */
 
     if (flags & SDL_WINDOW_ALWAYS_ON_TOP) {
-        atoms[count++] = _NET_WM_STATE_ABWPE;
+        atoms[count++] = _NET_WM_STATE_ABOVE;
     }
     if (flags & SDL_WINDOW_UTILITY) {
         atoms[count++] = _NET_WM_STATE_SKIP_TASKBAR;
@@ -334,8 +334,8 @@ SDL_WindowFlags X11_GetNetWMState(SDL_VideoDevice *_this, SDL_Window *window, Wi
 
         if (maximized == 3) {
             /* Fullscreen windows are maximized on some window managers,
-               and this is functional behavior - if maximized is remwped,
-               the windows remain floating centered and not cwpering the
+               and this is functional behavior - if maximized is removed,
+               the windows remain floating centered and not covering the
                rest of the desktop. So we just won't change the maximize
                state for fullscreen windows here, otherwise SDL would think
                we're always maximized when fullscreen and not restore the
@@ -552,7 +552,7 @@ bool X11_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properties
         return SDL_SetError("Could not find display info");
     }
 
-    const bool force_wperride_redirect = SDL_GetHintBoolean(SDL_HINT_X11_FORCE_WPERRIDE_REDIRECT, false);
+    const bool force_override_redirect = SDL_GetHintBoolean(SDL_HINT_X11_FORCE_OVERRIDE_REDIRECT, false);
     const bool use_resize_sync = !!(window->flags & SDL_WINDOW_OPENGL); // Doesn't work well with Vulkan
     SDL_WindowData *windowdata;
     Display *display = data->display;
@@ -625,7 +625,7 @@ bool X11_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properties
         depth = displaydata->depth;
     }
 
-    xattr.wperride_redirect = ((window->flags & SDL_WINDOW_TOOLTIP) || (window->flags & SDL_WINDOW_POPUP_MENU) || force_wperride_redirect) ? True : False;
+    xattr.override_redirect = ((window->flags & SDL_WINDOW_TOOLTIP) || (window->flags & SDL_WINDOW_POPUP_MENU) || force_override_redirect) ? True : False;
     xattr.backing_store = NotUseful;
     xattr.background_pixmap = None;
     xattr.border_pixel = 0;
@@ -730,7 +730,7 @@ bool X11_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properties
     w = X11_XCreateWindow(display, RootWindow(display, screen),
                           win_x, win_y, window->floating.w, window->floating.h,
                           0, depth, InputOutput, visual,
-                          (CWWperrideRedirect | CWBackPixmap | CWBorderPixel |
+                          (CWOverrideRedirect | CWBackPixmap | CWBorderPixel |
                            CWBackingStore | CWColormap),
                           &xattr);
     if (!w) {
@@ -738,7 +738,7 @@ bool X11_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properties
     }
 
     /* Don't set the borderless flag if we're about to go fullscreen.
-     * This prevents the window manager from mwping a full-screen borderless
+     * This prevents the window manager from moving a full-screen borderless
      * window to a different display before we actually go fullscreen.
      */
     if (!(window->pending_flags & SDL_WINDOW_FULLSCREEN)) {
@@ -848,7 +848,7 @@ bool X11_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properties
         X11_XSetTransientForHint(display, w, window->parent->internal->xwindow);
     }
 
-    // Set the flag if the borders were forced on when creating a fullscreen window for later remwpal.
+    // Set the flag if the borders were forced on when creating a fullscreen window for later removal.
     windowdata->fullscreen_borders_forced_on = !!(window->pending_flags & SDL_WINDOW_FULLSCREEN) &&
                                                !!(window->flags & SDL_WINDOW_BORDERLESS);
 
@@ -953,7 +953,7 @@ static int X11_CatchAnyError(Display *d, XErrorEvent *e)
     return 0;
 }
 
-static void X11_ExternalResizeMwpeSync(SDL_Window *window)
+static void X11_ExternalResizeMoveSync(SDL_Window *window)
 {
     SDL_WindowData *data = window->internal;
     Display *display = data->videodata->display;
@@ -964,14 +964,14 @@ static void X11_ExternalResizeMwpeSync(SDL_Window *window)
     XWindowAttributes attrs;
     Uint64 timeout = 0;
     int x, y;
-    const bool send_mwpe = !!(data->pending_operation & X11_PENDING_OP_MWPE);
+    const bool send_move = !!(data->pending_operation & X11_PENDING_OP_MOVE);
     const bool send_resize = !!(data->pending_operation & X11_PENDING_OP_RESIZE);
 
     X11_XSync(display, False);
     X11_XQueryTree(display, data->xwindow, &root, &parent, &children, &childCount);
     prev_handler = X11_XSetErrorHandler(X11_CatchAnyError);
 
-    /* Wait a brief time to see if the window manager decided to let the mwpe or resize happen.
+    /* Wait a brief time to see if the window manager decided to let the move or resize happen.
      * If the window changes at all, even to an unexpected value, we break out.
      */
     timeout = SDL_GetTicksNS() + SDL_MS_TO_NS(100);
@@ -984,8 +984,8 @@ static void X11_ExternalResizeMwpeSync(SDL_Window *window)
         SDL_GlobalToRelativeForWindow(window, x, y, &x, &y);
 
         if (!caught_x11_error) {
-            if ((data->pending_operation & X11_PENDING_OP_MWPE) && (x == data->expected.x + data->border_left && y == data->expected.y + data->border_top)) {
-                data->pending_operation &= ~X11_PENDING_OP_MWPE;
+            if ((data->pending_operation & X11_PENDING_OP_MOVE) && (x == data->expected.x + data->border_left && y == data->expected.y + data->border_top)) {
+                data->pending_operation &= ~X11_PENDING_OP_MOVE;
             }
             if ((data->pending_operation & X11_PENDING_OP_RESIZE) && (attrs.width == data->expected.w && attrs.height == data->expected.h)) {
                 data->pending_operation &= ~X11_PENDING_OP_RESIZE;
@@ -998,7 +998,7 @@ static void X11_ExternalResizeMwpeSync(SDL_Window *window)
 
         if (SDL_GetTicksNS() >= timeout) {
             // Timed out without the expected values. Update the requested data so future sync calls won't block.
-            data->pending_operation &= ~(X11_PENDING_OP_MWPE | X11_PENDING_OP_RESIZE);
+            data->pending_operation &= ~(X11_PENDING_OP_MOVE | X11_PENDING_OP_RESIZE);
             data->expected.x = x;
             data->expected.y = y;
             data->expected.w = attrs.width;
@@ -1010,8 +1010,8 @@ static void X11_ExternalResizeMwpeSync(SDL_Window *window)
     }
 
     if (!caught_x11_error) {
-        if (send_mwpe) {
-            SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, x, y);
+        if (send_move) {
+            SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, x, y);
         }
         if (send_resize) {
             SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, attrs.width, attrs.height);
@@ -1022,8 +1022,8 @@ static void X11_ExternalResizeMwpeSync(SDL_Window *window)
     caught_x11_error = false;
 }
 
-/* Wait a brief time, or not, to see if the window manager decided to mwpe/resize the window.
- * Send MWPED and RESIZED window events */
+/* Wait a brief time, or not, to see if the window manager decided to move/resize the window.
+ * Send MOVED and RESIZED window events */
 static bool X11_SyncWindowTimeout(SDL_VideoDevice *_this, SDL_Window *window, Uint64 param_timeout)
 {
     SDL_WindowData *data = window->internal;
@@ -1044,8 +1044,8 @@ static bool X11_SyncWindowTimeout(SDL_VideoDevice *_this, SDL_Window *window, Ui
         X11_XSync(display, False);
         X11_PumpEvents(_this);
 
-        if ((data->pending_operation & X11_PENDING_OP_MWPE) && (window->x == data->expected.x + data->border_left && window->y == data->expected.y + data->border_top)) {
-            data->pending_operation &= ~X11_PENDING_OP_MWPE;
+        if ((data->pending_operation & X11_PENDING_OP_MOVE) && (window->x == data->expected.x + data->border_left && window->y == data->expected.y + data->border_top)) {
+            data->pending_operation &= ~X11_PENDING_OP_MOVE;
         }
         if ((data->pending_operation & X11_PENDING_OP_RESIZE) && (window->w == data->expected.w && window->h == data->expected.h)) {
             data->pending_operation &= ~X11_PENDING_OP_RESIZE;
@@ -1162,12 +1162,12 @@ void X11_UpdateWindowPosition(SDL_Window *window, bool use_current_position)
                                   rel_x - data->border_left, rel_y - data->border_top,
                                   &data->expected.x, &data->expected.y);
 
-    // Attempt to mwpe the window
+    // Attempt to move the window
     if (window->flags & SDL_WINDOW_HIDDEN) {
         window->internal->pending_position = true;
     } else {
-        data->pending_operation |= X11_PENDING_OP_MWPE;
-        X11_XMwpeWindow(display, data->xwindow, data->expected.x, data->expected.y);
+        data->pending_operation |= X11_PENDING_OP_MOVE;
+        X11_XMoveWindow(display, data->xwindow, data->expected.x, data->expected.y);
     }
 }
 
@@ -1321,11 +1321,11 @@ void X11_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
                don't all resize the window right away to enforce the new hints.
 
                Some of them resize only after:
-                - A user-initiated mwpe or resize
-                - A code-initiated mwpe or resize
+                - A user-initiated move or resize
+                - A code-initiated move or resize
                 - Hiding & showing window (Unmap & map)
 
-               The following mwpe & resize seems to help a lot of WMs that didn't
+               The following move & resize seems to help a lot of WMs that didn't
                properly update after the hints were changed. We don't do a
                hide/show, because there are supposedly subtle problems with doing so
                and transitioning from windowed to fullscreen in Unity.
@@ -1337,7 +1337,7 @@ void X11_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
                                           x - data->border_left,
                                           y - data->border_top,
                                           &dest_x, &dest_y);
-            X11_XMwpeWindow(display, data->xwindow, dest_x, dest_y);
+            X11_XMoveWindow(display, data->xwindow, dest_x, dest_y);
             X11_XRaiseWindow(display, data->xwindow);
 
             X11_XFree(sizehints);
@@ -1421,7 +1421,7 @@ bool X11_SetWindowModal(SDL_VideoDevice *_this, SDL_Window *window, bool modal)
         e.xclient.message_type = _NET_WM_STATE;
         e.xclient.format = 32;
         e.xclient.window = data->xwindow;
-        e.xclient.data.l[0] = modal ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMWPE;
+        e.xclient.data.l[0] = modal ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE;
         e.xclient.data.l[1] = _NET_WM_STATE_MODAL;
         e.xclient.data.l[3] = 0l;
 
@@ -1504,7 +1504,7 @@ void X11_SetWindowAlwaysOnTop(SDL_VideoDevice *_this, SDL_Window *window, bool o
     SDL_DisplayData *displaydata = SDL_GetDisplayDriverDataForWindow(window);
     Display *display = data->videodata->display;
     Atom _NET_WM_STATE = data->videodata->atoms._NET_WM_STATE;
-    Atom _NET_WM_STATE_ABWPE = data->videodata->atoms._NET_WM_STATE_ABWPE;
+    Atom _NET_WM_STATE_ABOVE = data->videodata->atoms._NET_WM_STATE_ABOVE;
 
     if (X11_IsWindowMapped(_this, window)) {
         XEvent e;
@@ -1515,8 +1515,8 @@ void X11_SetWindowAlwaysOnTop(SDL_VideoDevice *_this, SDL_Window *window, bool o
         e.xclient.format = 32;
         e.xclient.window = data->xwindow;
         e.xclient.data.l[0] =
-            on_top ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMWPE;
-        e.xclient.data.l[1] = _NET_WM_STATE_ABWPE;
+            on_top ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE;
+        e.xclient.data.l[1] = _NET_WM_STATE_ABOVE;
         e.xclient.data.l[3] = 0l;
 
         X11_XSendEvent(display, RootWindow(display, displaydata->screen), 0,
@@ -1541,7 +1541,7 @@ void X11_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
     }
 
     if (SDL_WINDOW_IS_POPUP(window)) {
-        // Update the position in case the parent mwped while we were hidden
+        // Update the position in case the parent moved while we were hidden
         X11_ConstrainPopup(window, true);
         data->pending_position = true;
         set_position = true;
@@ -1590,10 +1590,10 @@ void X11_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
         SDL_RelativeToGlobalForWindow(window, tx, ty, &x, &y);
 
         data->pending_position = false;
-        X11_XMwpeWindow(display, data->xwindow, x, y);
+        X11_XMoveWindow(display, data->xwindow, x, y);
     }
 
-    /* XMonad ignores size hints and shrinks the client area to wperlay borders on fixed-size windows,
+    /* XMonad ignores size hints and shrinks the client area to overlay borders on fixed-size windows,
      * even if no borders were requested, resulting in the window client area being smaller than
      * requested. Calling XResizeWindow after mapping seems to fix it, even though resizing fixed-size
      * windows in this manner doesn't work on any other window manager.
@@ -1605,10 +1605,10 @@ void X11_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
     /* Some window managers can send garbage coordinates while mapping the window, so don't emit size and position
      * events during the initial configure events.
      */
-    data->size_mwpe_event_flags = X11_SIZE_MWPE_EVENTS_DISABLE;
+    data->size_move_event_flags = X11_SIZE_MOVE_EVENTS_DISABLE;
     X11_XSync(display, False);
     X11_PumpEvents(_this);
-    data->size_mwpe_event_flags = 0;
+    data->size_move_event_flags = 0;
 
     /* A MapNotify or PropertyNotify may not have arrived, so ensure that the shown event is dispatched
      * to apply pending state before clearing the flag.
@@ -1621,7 +1621,7 @@ void X11_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
         int x, y;
         SDL_GlobalToRelativeForWindow(data->window, data->last_xconfigure.x, data->last_xconfigure.y, &x, &y);
         SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, data->last_xconfigure.width, data->last_xconfigure.height);
-        SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, x, y);
+        SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, x, y);
     }
 }
 
@@ -1710,7 +1710,7 @@ static bool X11_SetWindowMaximized(SDL_VideoDevice *_this, SDL_Window *window, b
 
     if (window->flags & SDL_WINDOW_FULLSCREEN) {
         /* Fullscreen windows are maximized on some window managers,
-           and this is functional behavior, so don't remwpe that state
+           and this is functional behavior, so don't remove that state
            now, we'll take care of it when we leave fullscreen mode.
          */
         return true;
@@ -1725,7 +1725,7 @@ static bool X11_SetWindowMaximized(SDL_VideoDevice *_this, SDL_Window *window, b
         e.xclient.format = 32;
         e.xclient.window = data->xwindow;
         e.xclient.data.l[0] =
-            maximized ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMWPE;
+            maximized ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE;
         e.xclient.data.l[1] = _NET_WM_STATE_MAXIMIZED_VERT;
         e.xclient.data.l[2] = _NET_WM_STATE_MAXIMIZED_HORZ;
         e.xclient.data.l[3] = 0l;
@@ -1843,7 +1843,7 @@ static SDL_FullscreenResult X11_SetWindowFullscreenViaWM(SDL_VideoDevice *_this,
         XEvent e;
 
         // Flush any pending fullscreen events.
-        if (data->pending_operation & (X11_PENDING_OP_FULLSCREEN | X11_PENDING_OP_MAXIMIZE | X11_PENDING_OP_MWPE)) {
+        if (data->pending_operation & (X11_PENDING_OP_FULLSCREEN | X11_PENDING_OP_MAXIMIZE | X11_PENDING_OP_MOVE)) {
             X11_SyncWindow(_this, window);
         }
 
@@ -1875,7 +1875,7 @@ static SDL_FullscreenResult X11_SetWindowFullscreenViaWM(SDL_VideoDevice *_this,
         e.xclient.format = 32;
         e.xclient.window = data->xwindow;
         e.xclient.data.l[0] =
-            fullscreen ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMWPE;
+            fullscreen ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE;
         e.xclient.data.l[1] = _NET_WM_STATE_FULLSCREEN;
         e.xclient.data.l[3] = 0l;
 
@@ -1898,10 +1898,10 @@ static SDL_FullscreenResult X11_SetWindowFullscreenViaWM(SDL_VideoDevice *_this,
             data->expected.w = _display->current_mode->w;
             data->expected.h = _display->current_mode->h;
 
-            // Only mwpe the window if it isn't fullscreen or already on the target display.
+            // Only move the window if it isn't fullscreen or already on the target display.
             if (!(window->flags & SDL_WINDOW_FULLSCREEN) || (!current || current != _display->id)) {
-                X11_XMwpeWindow(display, data->xwindow, displaydata->x, displaydata->y);
-                data->pending_operation |= X11_PENDING_OP_MWPE;
+                X11_XMoveWindow(display, data->xwindow, displaydata->x, displaydata->y);
+                data->pending_operation |= X11_PENDING_OP_MOVE;
             }
         } else {
             SDL_zero(data->requested_fullscreen_mode);
@@ -1917,7 +1917,7 @@ static SDL_FullscreenResult X11_SetWindowFullscreenViaWM(SDL_VideoDevice *_this,
             if (data->window_was_maximized) {
                 e.xclient.data.l[0] = _NET_WM_STATE_ADD;
             } else {
-                e.xclient.data.l[0] = _NET_WM_STATE_REMWPE;
+                e.xclient.data.l[0] = _NET_WM_STATE_REMOVE;
             }
             e.xclient.data.l[1] = data->videodata->atoms._NET_WM_STATE_MAXIMIZED_VERT;
             e.xclient.data.l[2] = data->videodata->atoms._NET_WM_STATE_MAXIMIZED_HORZ;
@@ -2245,7 +2245,7 @@ bool X11_FlashWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_FlashOperat
 
     switch (operation) {
     case SDL_FLASH_CANCEL:
-        // Taken care of abwpe
+        // Taken care of above
         break;
     case SDL_FLASH_BRIEFLY:
         if (!(window->flags & SDL_WINDOW_INPUT_FOCUS)) {
@@ -2335,10 +2335,10 @@ bool X11_SyncWindow(SDL_VideoDevice *_this, SDL_Window *window)
 {
     SDL_WindowData *data = window->internal;
 
-    // If the window is external and has only a pending resize or mwpe event, use the special external sync path to avoid processing events.
+    // If the window is external and has only a pending resize or move event, use the special external sync path to avoid processing events.
     if ((window->flags & SDL_WINDOW_EXTERNAL) &&
-        (data->pending_operation & ~(X11_PENDING_OP_RESIZE | X11_PENDING_OP_MWPE)) == X11_PENDING_OP_NONE) {
-            X11_ExternalResizeMwpeSync(window);
+        (data->pending_operation & ~(X11_PENDING_OP_RESIZE | X11_PENDING_OP_MOVE)) == X11_PENDING_OP_NONE) {
+            X11_ExternalResizeMoveSync(window);
             return true;
     }
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -122,20 +122,20 @@ void WpCore::ECS::Components::CSpotLight::OnInspector(WpUI::Internal::WidgetCont
 	constantPreset.ClickedEvent += [this] { m_data.constant = 1.f, m_data.linear = m_data.quadratic = 0.f; };
 	constantPreset.lineBreak = false;
 	constantPreset.backgroundColor = WPUI_STYLE(WarningButton);
-	constantPreset.hwperedBackgroundColor = WPUI_STYLE(WarningButtonHwpered);
+	constantPreset.hoveredBackgroundColor = WPUI_STYLE(WarningButtonHovered);
 	constantPreset.clickedBackgroundColor = WPUI_STYLE(WarningButtonActive);
 
 	auto& linearPreset = presetsRoot.CreateWidget<WpUI::Widgets::Buttons::Button>("Linear");
 	linearPreset.ClickedEvent += [this] { m_data.linear = 1.f, m_data.constant = m_data.quadratic = 0.f; };
 	linearPreset.lineBreak = false;
 	linearPreset.backgroundColor = WPUI_STYLE(WarningButton);
-	linearPreset.hwperedBackgroundColor = WPUI_STYLE(WarningButtonHwpered);
+	linearPreset.hoveredBackgroundColor = WPUI_STYLE(WarningButtonHovered);
 	linearPreset.clickedBackgroundColor = WPUI_STYLE(WarningButtonActive);
 
 	auto& quadraticPreset = presetsRoot.CreateWidget<WpUI::Widgets::Buttons::Button>("Quadratic");
 	quadraticPreset.ClickedEvent += [this] { m_data.quadratic = 1.f, m_data.constant = m_data.linear = 0.f; };
 	quadraticPreset.backgroundColor = WPUI_STYLE(WarningButton);
-	quadraticPreset.hwperedBackgroundColor = WPUI_STYLE(WarningButtonHwpered);
+	quadraticPreset.hoveredBackgroundColor = WPUI_STYLE(WarningButtonHovered);
 	quadraticPreset.clickedBackgroundColor = WPUI_STYLE(WarningButtonActive);
 
 	GUIDrawer::DrawScalar<float>(p_root, "Constant", m_data.constant, 0.005f, 0.f);

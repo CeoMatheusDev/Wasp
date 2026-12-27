@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -108,5 +108,5 @@ void WpCore::ECS::Components::CDirectionalLight::OnInspector(WpUI::Internal::Wid
 
 	auto& shadowMapResolutionDispatcher = shadowMapResolution.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
 	shadowMapResolutionDispatcher.RegisterGatherer([this]() { return m_data.shadowMapResolution; });
-	shadowMapResolutionDispatcher.RegisterPrwpider([this](int p_choice) { m_data.shadowMapResolution = p_choice; });
+	shadowMapResolutionDispatcher.RegisterProvider([this](int p_choice) { m_data.shadowMapResolution = p_choice; });
 }

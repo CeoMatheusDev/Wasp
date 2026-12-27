@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@ using namespace aos;
 static bool fullContactsGenerationConvexConvex(const GjkConvex* relativeConvex, const GjkConvex* localConvex, const PxTransformV& transf0, const PxTransformV& transf1, 
 											   bool idtScale0, bool idtScale1, PersistentContact* manifoldContacts, PxContactBuffer& contactBuffer, 
 											   PersistentContactManifold& manifold, Vec3VArg normal, const Vec3VArg closestA, const Vec3VArg closestB,
-											   const FloatVArg contactDist, bool doWperlapTest, PxRenderOutput* renderOutput, PxReal toleranceLength)
+											   const FloatVArg contactDist, bool doOverlapTest, PxRenderOutput* renderOutput, PxReal toleranceLength)
 {
 	PolygonalData polyData0, polyData1;
 	const ConvexHullV& convexHull0 = relativeConvex->getConvex<ConvexHullV>();
@@ -39,7 +39,7 @@ static bool fullContactsGenerationConvexConvex(const GjkConvex* relativeConvex, 
 	PxU32 numContacts = 0;
 
 	if(generateFullContactManifold(polyData0, polyData1, map0, map1, manifoldContacts, numContacts, contactDist, normal, closestA, closestB, convexHull0.getMarginF(), 
-		convexHull1.getMarginF(), doWperlapTest, renderOutput, toleranceLength))
+		convexHull1.getMarginF(), doOverlapTest, renderOutput, toleranceLength))
 	{
 		if(numContacts > 0)
 		{
@@ -57,8 +57,8 @@ static bool fullContactsGenerationConvexConvex(const GjkConvex* relativeConvex, 
 		}
 		else
 		{
-			//if doWperlapTest is true, which means GJK/EPA degenerate so we won't have any contact in the manifoldContacts array
-			if(!doWperlapTest)
+			//if doOverlapTest is true, which means GJK/EPA degenerate so we won't have any contact in the manifoldContacts array
+			if(!doOverlapTest)
 			{
 				const Vec3V worldNormal = manifold.getWorldNormal(transf1);
 
@@ -89,7 +89,7 @@ static bool generateOrProcessContactsConvexConvex(	const GjkConvex* relativeConv
 
 		//addGJKEPAContacts will increase the number of contacts in manifold. If status == EPA_CONTACT, we need to run epa algorithm and generate closest points, normal and
 		//pentration. If epa doesn't degenerate, we will store the contacts information in the manifold. Otherwise, we will return true to do the fallback test
-		const bool doWperlapTest = addGJKEPAContacts(relativeConvex, localConvex, aToB, status, manifoldContacts, replaceBreakingThreshold, FLoad(toleranceLength), output, manifold);
+		const bool doOverlapTest = addGJKEPAContacts(relativeConvex, localConvex, aToB, status, manifoldContacts, replaceBreakingThreshold, FLoad(toleranceLength), output, manifold);
 		
 #if PCM_LOW_LEVEL_DEBUG
 		manifold.drawManifold(*renderOutput, transf0, transf1);
@@ -100,10 +100,10 @@ static bool generateOrProcessContactsConvexConvex(	const GjkConvex* relativeConv
 		//which means we should throw away the existing contacts and do full contact gen
 		const bool fullContactGen = FAllGrtr(FLoad(0.707106781f), V3Dot(localNor, output.normal)) || (manifold.mNumContacts < initialContacts);
 
-		if(fullContactGen || doWperlapTest || initialContacts > 1)
+		if(fullContactGen || doOverlapTest || initialContacts > 1)
 		{
 			return fullContactsGenerationConvexConvex(relativeConvex, localConvex, transf0, transf1, idtScale0, idtScale1, manifoldContacts, contactBuffer,
-				manifold, output.normal, output.closestA, output.closestB, contactDist, doWperlapTest, renderOutput, toleranceLength);
+				manifold, output.normal, output.closestA, output.closestB, contactDist, doOverlapTest, renderOutput, toleranceLength);
 		}
 		else
 		{

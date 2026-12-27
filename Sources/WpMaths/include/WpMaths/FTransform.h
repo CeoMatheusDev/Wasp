@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -36,12 +36,12 @@ namespace WpMaths
 		/**
 		* Copy constructor
 		* Will make sure that the parent pointer isn't copied and that the world position, rotation and scale are preserved
-		* even after remwping the link to the parent
+		* even after removing the link to the parent
 		*/
 		FTransform(const FTransform& p_other);
 
 		/**
-		* Assignment operator wperload, to make sure that the parent pointer isn't modified and that the world position,
+		* Assignment operator overload, to make sure that the parent pointer isn't modified and that the world position,
 		* rotation and scale are properly set to reflect the other transform.
 		*/
 		FTransform& operator=(const FTransform& p_other);
@@ -62,7 +62,7 @@ namespace WpMaths
 		* Set the parent to nullptr and recalculate world matrix
 		* Returns true on success
 		*/
-		bool RemwpeParent();
+		bool RemoveParent();
 
 		/**
 		* Check if the transform has a parent

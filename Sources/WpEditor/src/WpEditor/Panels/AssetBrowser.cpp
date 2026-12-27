@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -82,13 +82,13 @@ namespace
 		}
 	}
 
-	void RemwpeAsset(const std::string& p_toDelete)
+	void RemoveAsset(const std::string& p_toDelete)
 	{
-		std::filesystem::remwpe(p_toDelete);
+		std::filesystem::remove(p_toDelete);
 
 		if (const auto metaPath = GetAssociatedMetaFile(p_toDelete); std::filesystem::exists(metaPath))
 		{
-			std::filesystem::remwpe(metaPath);
+			std::filesystem::remove(metaPath);
 		}
 	}
 
@@ -164,9 +164,9 @@ namespace
 			texture = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::TextureManager>()[p_path];
 		}
 
-		virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) wperride
+		virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) override
 		{
-			if (ImGui::IsItemHwpered())
+			if (ImGui::IsItemHovered())
 			{
 				if (texture)
 				{
@@ -232,7 +232,7 @@ namespace
 						p_newName += filePath.extension().string();
 					}
 
-					// Remwpe non-allowed characters.
+					// Remove non-allowed characters.
 					std::erase_if(p_newName, [](char c) {
 						return kAllowedFilenameChars.find(c) >= kAllowedFilenameChars.size();
 					});
@@ -251,7 +251,7 @@ namespace
 			}
 		}
 
-		virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) wperride
+		virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) override
 		{
 			if (m_widgets.size() > 0)
 			{
@@ -372,7 +372,7 @@ namespace
 			);
 		}
 
-		virtual void CreateList() wperride
+		virtual void CreateList() override
 		{
 			auto& showInExplorer = CreateWidget<WpUI::Widgets::Menu::MenuItem>("Show in explorer");
 			showInExplorer.ClickedEvent += [this]
@@ -536,7 +536,7 @@ namespace
 			}
 		}
 
-		virtual void DeleteItem() wperride
+		virtual void DeleteItem() override
 		{
 			using namespace WpWindowing::Dialogs;
 			MessageBox message(
@@ -554,7 +554,7 @@ namespace
 				if (std::filesystem::exists(filePath) == true)
 				{
 					EDITOR_EXEC(PropagateFolderDestruction(filePath.string()));
-					std::filesystem::remwpe_all(filePath);
+					std::filesystem::remove_all(filePath);
 				}
 				
 				DestroyedEvent.Invoke(filePath);
@@ -570,7 +570,7 @@ namespace
 	public:
 		FileContextualMenu(const std::string& p_filePath, bool p_protected = false) : BrowserItemContextualMenu(p_filePath, p_protected) {}
 
-		virtual void CreateList() wperride
+		virtual void CreateList() override
 		{
 			auto& openAction = CreateWidget<WpUI::Widgets::Menu::MenuItem>("Open");
 
@@ -608,7 +608,7 @@ namespace
 			};
 		}
 
-		virtual void DeleteItem() wperride
+		virtual void DeleteItem() override
 		{
 			using namespace WpWindowing::Dialogs;
 			MessageBox message(
@@ -622,7 +622,7 @@ namespace
 
 			if (message.GetUserAction() == MessageBox::EUserAction::YES)
 			{
-				RemwpeAsset(filePath.string());
+				RemoveAsset(filePath.string());
 				DestroyedEvent.Invoke(filePath);
 				EDITOR_EXEC(PropagateFileRename(filePath.string(), "?"));
 			}
@@ -637,7 +637,7 @@ namespace
 	public:
 		ShaderContextualMenu(const std::string& p_filePath, bool p_protected = false) : FileContextualMenu(p_filePath, p_protected) {}
 
-		virtual void CreateList() wperride
+		virtual void CreateList() override
 		{
 			FileContextualMenu::CreateList();
 
@@ -726,7 +726,7 @@ namespace
 			};
 		}
 
-		virtual void CreateList() wperride
+		virtual void CreateList() override
 		{
 			auto& reloadAction = CreateWidget<WpUI::Widgets::Menu::MenuItem>("Reload");
 
@@ -765,7 +765,7 @@ namespace
 	public:
 		TextureContextualMenu(const std::string& p_filePath, bool p_protected = false) : FileContextualMenu(p_filePath, p_protected) {}
 
-		virtual void CreateList() wperride
+		virtual void CreateList() override
 		{
 			auto& reloadAction = CreateWidget<WpUI::Widgets::Menu::MenuItem>("Reload");
 
@@ -790,7 +790,7 @@ namespace
 	public:
 		MaterialContextualMenu(const std::string& p_filePath, bool p_protected = false) : FileContextualMenu(p_filePath, p_protected) {}
 
-		virtual void CreateList() wperride
+		virtual void CreateList() override
 		{
 			auto& reload = CreateWidget<WpUI::Widgets::Menu::MenuItem>("Reload");
 			reload.ClickedEvent += [this]
@@ -812,7 +812,7 @@ namespace
 	class EmbeddedFileContextualMenu : public WpUI::Plugins::ContextualMenu
 	{
 	public:
-		EmbeddedFileContextualMenu(std::string p_resourcePath) : m_resourcePath(std::mwpe(p_resourcePath)) {}
+		EmbeddedFileContextualMenu(std::string p_resourcePath) : m_resourcePath(std::move(p_resourcePath)) {}
 
 		void CreateList()
 		{
@@ -822,7 +822,7 @@ namespace
 			};
 		}
 
-		virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) wperride
+		virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) override
 		{
 			if (!m_widgets.empty())
 			{
@@ -917,20 +917,20 @@ WpEditor::Panels::AssetBrowser::AssetBrowser
 	refreshButton.ClickedEvent += std::bind(&AssetBrowser::Refresh, this);
 	refreshButton.lineBreak = false;
 	refreshButton.backgroundColor = WPUI_STYLE(SuccessButton);
-	refreshButton.hwperedBackgroundColor = WPUI_STYLE(SuccessButtonHwpered);
+	refreshButton.hoveredBackgroundColor = WPUI_STYLE(SuccessButtonHovered);
 	refreshButton.clickedBackgroundColor = WPUI_STYLE(SuccessButtonActive);
 
 	auto& importButton = CreateWidget<Buttons::Button>("Import Asset");
 	importButton.ClickedEvent += EDITOR_BIND(ImportAsset, EDITOR_CONTEXT(projectAssetsPath).string());
 	importButton.backgroundColor = WPUI_STYLE(WarningButton);
-	importButton.hwperedBackgroundColor = WPUI_STYLE(WarningButtonHwpered);
+	importButton.hoveredBackgroundColor = WPUI_STYLE(WarningButtonHovered);
 	importButton.clickedBackgroundColor = WPUI_STYLE(WarningButtonActive);
 	importButton.lineBreak = false;
 
 	auto& codeEditorButton = CreateWidget<Buttons::Button>("Open Code Editor");
 	codeEditorButton.ClickedEvent += [this] { EDITOR_EXEC(OpenInCodeEditor(EDITOR_CONTEXT(projectFolder))); };
 	codeEditorButton.backgroundColor = WPUI_STYLE(AccentButton);
-	codeEditorButton.hwperedBackgroundColor = WPUI_STYLE(AccentButtonHwpered);
+	codeEditorButton.hoveredBackgroundColor = WPUI_STYLE(AccentButtonHovered);
 	codeEditorButton.clickedBackgroundColor = WPUI_STYLE(AccentButtonActive);
 
 	m_assetList = &CreateWidget<Layout::Group>();
@@ -948,7 +948,7 @@ void WpEditor::Panels::AssetBrowser::Fill()
 
 void WpEditor::Panels::AssetBrowser::Clear()
 {
-	m_assetList->RemwpeAllWidgets();
+	m_assetList->RemoveAllWidgets();
 }
 
 void WpEditor::Panels::AssetBrowser::Refresh()
@@ -1029,7 +1029,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 		
 		if (!p_root)
 		{
-			treeNode.RemwpeAllPlugins();
+			treeNode.RemoveAllPlugins();
 		}
 
 		auto& contextMenu = treeNode.AddPlugin<FolderContextualMenu>(path, protectedItem && resourceFormatPath != "");
@@ -1037,7 +1037,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 
 		contextMenu.ItemAddedEvent += [this, &treeNode, p_isEngineItem] (std::filesystem::path p_path) {
 			treeNode.Open();
-			treeNode.RemwpeAllWidgets();
+			treeNode.RemoveAllWidgets();
 			ParseFolder(
 				treeNode,
 				std::filesystem::directory_entry(p_path.parent_path()),
@@ -1067,7 +1067,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 				{
 					WPLOG_WARNING(
 						std::format(
-							"Cannot mwpe folder \"{}\" to \"{}\" because the destination is inside the source folder.",
+							"Cannot move folder \"{}\" to \"{}\" because the destination is inside the source folder.",
 							prevPath.string(),
 							correctPath.string()
 						)
@@ -1089,7 +1089,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 							}
 
 							treeNode.Open();
-							treeNode.RemwpeAllWidgets();
+							treeNode.RemoveAllWidgets();
 							ParseFolder(treeNode, std::filesystem::directory_entry(correctPath), p_isEngineItem);
 
 							if (!isEngineFolder)
@@ -1102,7 +1102,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 							using namespace WpWindowing::Dialogs;
 							MessageBox errorMessage(
 								"Folder already exists",
-								"You can't mwpe this folder to this location because the name is already taken",
+								"You can't move this folder to this location because the name is already taken",
 								MessageBox::EMessageType::ERROR,
 								MessageBox::EButtonLayout::OK
 							);
@@ -1135,7 +1135,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 							}
 
 							treeNode.Open();
-							treeNode.RemwpeAllWidgets();
+							treeNode.RemoveAllWidgets();
 							ParseFolder(treeNode, std::filesystem::directory_entry(correctPath), p_isEngineItem);
 
 							if (!isEngineFile)
@@ -1149,7 +1149,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 
 							MessageBox errorMessage(
 								"File already exists",
-								"You can't mwpe this file to this location because the name is already taken",
+								"You can't move this file to this location because the name is already taken",
 								MessageBox::EMessageType::ERROR,
 								MessageBox::EButtonLayout::OK
 							);
@@ -1176,7 +1176,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 				EDITOR_EXEC(SaveActorAsPrefab(*p_data.first, prefabPath.string()));
 
 				treeNode.Open();
-				treeNode.RemwpeAllWidgets();
+				treeNode.RemoveAllWidgets();
 				ParseFolder(treeNode, std::filesystem::directory_entry(correctPath), p_isEngineItem);
 			};
 			}
@@ -1197,7 +1197,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 					ddSource.tooltip = WpTools::Utils::PathParser::GetFriendlyPath(data.string());
 					treeNode.name = elementName.string();
 					treeNode.Open();
-					treeNode.RemwpeAllWidgets();
+					treeNode.RemoveAllWidgets();
 					ParseFolder(treeNode, std::filesystem::directory_entry(p_newPath), p_isEngineItem);
 					m_pathUpdate[&treeNode] = p_newPath;
 				}
@@ -1215,7 +1215,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 			};
 
 			contextMenu.ItemAddedEvent += [this, &treeNode, p_isEngineItem](std::filesystem::path p_path) {
-				treeNode.RemwpeAllWidgets();
+				treeNode.RemoveAllWidgets();
 				ParseFolder(
 					treeNode,
 					std::filesystem::directory_entry(p_path.parent_path()),
@@ -1226,7 +1226,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 		contextMenu.CreateList();
 
 		treeNode.OpenedEvent += [this, &treeNode, path, p_isEngineItem] {
-			treeNode.RemwpeAllWidgets();
+			treeNode.RemoveAllWidgets();
 			std::filesystem::path updatedPath = std::filesystem::path{path}.parent_path() / treeNode.name;
 			
 			if (!std::filesystem::exists(updatedPath) || !std::filesystem::is_directory(updatedPath))
@@ -1239,7 +1239,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 		};
 
 		treeNode.ClosedEvent += [this, &treeNode] {
-			treeNode.RemwpeAllWidgets();
+			treeNode.RemoveAllWidgets();
 		};
 	}
 	else
@@ -1320,7 +1320,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 			};
 
 			treeNode.OpenedEvent += [this, &treeNode, &contextMenu, p_isEngineItem] {
-				treeNode.RemwpeAllWidgets();
+				treeNode.RemoveAllWidgets();
 
 				const std::string modelResourcePath = EDITOR_EXEC(GetResourcePath(contextMenu.filePath.string(), p_isEngineItem));
 				const auto* model = WPSERVICE(WpCore::ResourceManagement::ModelManager).GetResource(modelResourcePath);
@@ -1354,7 +1354,7 @@ void WpEditor::Panels::AssetBrowser::ConsiderItem(WpUI::Widgets::Layout::TreeNod
 			};
 
 			treeNode.ClosedEvent += [&treeNode] {
-				treeNode.RemwpeAllWidgets();
+				treeNode.RemoveAllWidgets();
 			};
 		}
 		else

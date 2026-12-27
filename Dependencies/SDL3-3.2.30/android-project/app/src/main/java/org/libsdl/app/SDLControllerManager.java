@@ -26,9 +26,9 @@ public class SDLControllerManager
                                                 int vendor_id, int product_id,
                                                 int button_mask,
                                                 int naxes, int axis_mask, int nhats, boolean can_rumble);
-    public static native void nativeRemwpeJoystick(int device_id);
+    public static native void nativeRemoveJoystick(int device_id);
     public static native void nativeAddHaptic(int device_id, String name);
-    public static native void nativeRemwpeHaptic(int device_id);
+    public static native void nativeRemoveHaptic(int device_id);
     public static native boolean onNativePadDown(int device_id, int keycode);
     public static native boolean onNativePadUp(int device_id, int keycode);
     public static native void onNativeJoy(int device_id, int axis,
@@ -145,7 +145,7 @@ class SDLJoystickHandler {
     }
 
     /**
-     * Handles adding and remwping of input devices.
+     * Handles adding and removing of input devices.
      */
     public void pollInputDevices() {
     }
@@ -162,7 +162,7 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
         public ArrayList<InputDevice.MotionRange> hats;
     }
     static class RangeComparator implements Comparator<InputDevice.MotionRange> {
-        @Wperride
+        @Override
         public int compare(InputDevice.MotionRange arg0, InputDevice.MotionRange arg1) {
             // Some controllers, like the Moga Pro 2, return AXIS_GAS (22) for right trigger and AXIS_BRAKE (23) for left trigger - swap them so they're sorted in the right order for SDL
             int arg0Axis = arg0.getAxis();
@@ -183,7 +183,7 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
             // - AXIS_X + AXIS_Y (left stick).
             // - AXIS_RX, AXIS_RY (sometimes the right stick, sometimes triggers).
             // - AXIS_Z, AXIS_RZ (sometimes the right stick, sometimes triggers).
-            // This sorts the axes in the abwpe order, which tends to be correct
+            // This sorts the axes in the above order, which tends to be correct
             // for Xbox-ish game pads that have the right stick on RX/RY and the
             // triggers on Z/RZ.
             //
@@ -215,7 +215,7 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
         mJoysticks = new ArrayList<SDLJoystick>();
     }
 
-    @Wperride
+    @Override
     public void pollInputDevices() {
         int[] deviceIds = InputDevice.getDeviceIds();
 
@@ -260,8 +260,8 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
             }
         }
 
-        /* Check remwped devices */
-        ArrayList<Integer> remwpedDevices = null;
+        /* Check removed devices */
+        ArrayList<Integer> removedDevices = null;
         for (SDLJoystick joystick : mJoysticks) {
             int device_id = joystick.device_id;
             int i;
@@ -269,19 +269,19 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
                 if (device_id == deviceIds[i]) break;
             }
             if (i == deviceIds.length) {
-                if (remwpedDevices == null) {
-                    remwpedDevices = new ArrayList<Integer>();
+                if (removedDevices == null) {
+                    removedDevices = new ArrayList<Integer>();
                 }
-                remwpedDevices.add(device_id);
+                removedDevices.add(device_id);
             }
         }
 
-        if (remwpedDevices != null) {
-            for (int device_id : remwpedDevices) {
-                SDLControllerManager.nativeRemwpeJoystick(device_id);
+        if (removedDevices != null) {
+            for (int device_id : removedDevices) {
+                SDLControllerManager.nativeRemoveJoystick(device_id);
                 for (int i = 0; i < mJoysticks.size(); i++) {
                     if (mJoysticks.get(i).device_id == device_id) {
-                        mJoysticks.remwpe(i);
+                        mJoysticks.remove(i);
                         break;
                     }
                 }
@@ -298,11 +298,11 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
         return null;
     }
 
-    @Wperride
+    @Override
     public boolean handleMotionEvent(MotionEvent event) {
         int actionPointerIndex = event.getActionIndex();
         int action = event.getActionMasked();
-        if (action == MotionEvent.ACTION_MWPE) {
+        if (action == MotionEvent.ACTION_MOVE) {
             SDLJoystick joystick = getJoystick(event.getDeviceId());
             if (joystick != null) {
                 for (int i = 0; i < joystick.axes.size(); i++) {
@@ -346,17 +346,17 @@ class SDLJoystickHandler_API16 extends SDLJoystickHandler {
 
 class SDLJoystickHandler_API19 extends SDLJoystickHandler_API16 {
 
-    @Wperride
+    @Override
     public int getProductId(InputDevice joystickDevice) {
         return joystickDevice.getProductId();
     }
 
-    @Wperride
+    @Override
     public int getVendorId(InputDevice joystickDevice) {
         return joystickDevice.getVendorId();
     }
 
-    @Wperride
+    @Override
     public int getAxisMask(List<InputDevice.MotionRange> ranges) {
         // For compatibility, keep computing the axis mask like before,
         // only really distinguishing 2, 4 and 6 axes.
@@ -393,7 +393,7 @@ class SDLJoystickHandler_API19 extends SDLJoystickHandler_API16 {
         return axis_mask;
     }
 
-    @Wperride
+    @Override
     public int getButtonMask(InputDevice joystickDevice) {
         int button_mask = 0;
         int[] keys = new int[] {
@@ -490,7 +490,7 @@ class SDLJoystickHandler_API19 extends SDLJoystickHandler_API16 {
 }
 
 class SDLHapticHandler_API31 extends SDLHapticHandler {
-    @Wperride
+    @Override
     public void run(int device_id, float intensity, int length) {
         SDLHaptic haptic = getHaptic(device_id);
         if (haptic != null) {
@@ -498,7 +498,7 @@ class SDLHapticHandler_API31 extends SDLHapticHandler {
         }
     }
 
-    @Wperride
+    @Override
     public void rumble(int device_id, float low_frequency_intensity, float high_frequency_intensity, int length) {
         InputDevice device = InputDevice.getDevice(device_id);
         if (device == null) {
@@ -542,7 +542,7 @@ class SDLHapticHandler_API31 extends SDLHapticHandler {
 }
 
 class SDLHapticHandler_API26 extends SDLHapticHandler {
-    @Wperride
+    @Override
     public void run(int device_id, float intensity, int length) {
         SDLHaptic haptic = getHaptic(device_id);
         if (haptic != null) {
@@ -627,24 +627,24 @@ class SDLHapticHandler {
             }
         }
 
-        /* Check remwped devices */
-        ArrayList<Integer> remwpedDevices = null;
+        /* Check removed devices */
+        ArrayList<Integer> removedDevices = null;
         for (SDLHaptic haptic : mHaptics) {
             int device_id = haptic.device_id;
             if (device_id != deviceId_VIBRATOR_SERVICE || !hasVibratorService) {
-                if (remwpedDevices == null) {
-                    remwpedDevices = new ArrayList<Integer>();
+                if (removedDevices == null) {
+                    removedDevices = new ArrayList<Integer>();
                 }
-                remwpedDevices.add(device_id);
-            }  // else: don't remwpe the vibrator if it is still present
+                removedDevices.add(device_id);
+            }  // else: don't remove the vibrator if it is still present
         }
 
-        if (remwpedDevices != null) {
-            for (int device_id : remwpedDevices) {
-                SDLControllerManager.nativeRemwpeHaptic(device_id);
+        if (removedDevices != null) {
+            for (int device_id : removedDevices) {
+                SDLControllerManager.nativeRemoveHaptic(device_id);
                 for (int i = 0; i < mHaptics.size(); i++) {
                     if (mHaptics.get(i).device_id == device_id) {
-                        mHaptics.remwpe(i);
+                        mHaptics.remove(i);
                         break;
                     }
                 }
@@ -663,8 +663,8 @@ class SDLHapticHandler {
 }
 
 class SDLGenericMotionListener_API14 implements View.OnGenericMotionListener {
-    // Generic Motion (mouse hwper, joystick...) events go here
-    @Wperride
+    // Generic Motion (mouse hover, joystick...) events go here
+    @Override
     public boolean onGenericMotion(View v, MotionEvent event) {
         if (event.getSource() == InputDevice.SOURCE_JOYSTICK)
             return SDLControllerManager.handleJoystickMotionEvent(event);
@@ -686,7 +686,7 @@ class SDLGenericMotionListener_API14 implements View.OnGenericMotionListener {
                         consumed = true;
                         break;
 
-                    case MotionEvent.ACTION_HWPER_MWPE:
+                    case MotionEvent.ACTION_HOVER_MOVE:
                         x = getEventX(event, i);
                         y = getEventY(event, i);
 
@@ -699,9 +699,9 @@ class SDLGenericMotionListener_API14 implements View.OnGenericMotionListener {
                 }
             } else if (toolType == MotionEvent.TOOL_TYPE_STYLUS || toolType == MotionEvent.TOOL_TYPE_ERASER) {
                 switch (action) {
-                    case MotionEvent.ACTION_HWPER_ENTER:
-                    case MotionEvent.ACTION_HWPER_MWPE:
-                    case MotionEvent.ACTION_HWPER_EXIT:
+                    case MotionEvent.ACTION_HOVER_ENTER:
+                    case MotionEvent.ACTION_HOVER_MOVE:
+                    case MotionEvent.ACTION_HOVER_EXIT:
                         x = event.getX(i);
                         y = event.getY(i);
                         float p = event.getPressure(i);
@@ -755,27 +755,27 @@ class SDLGenericMotionListener_API14 implements View.OnGenericMotionListener {
 }
 
 class SDLGenericMotionListener_API24 extends SDLGenericMotionListener_API14 {
-    // Generic Motion (mouse hwper, joystick...) events go here
+    // Generic Motion (mouse hover, joystick...) events go here
 
     private boolean mRelativeModeEnabled;
 
-    @Wperride
+    @Override
     public boolean supportsRelativeMouse() {
         return true;
     }
 
-    @Wperride
+    @Override
     public boolean inRelativeMode() {
         return mRelativeModeEnabled;
     }
 
-    @Wperride
+    @Override
     public boolean setRelativeMouseEnabled(boolean enabled) {
         mRelativeModeEnabled = enabled;
         return true;
     }
 
-    @Wperride
+    @Override
     public float getEventX(MotionEvent event, int pointerIndex) {
         if (mRelativeModeEnabled && event.getToolType(pointerIndex) == MotionEvent.TOOL_TYPE_MOUSE) {
             return event.getAxisValue(MotionEvent.AXIS_RELATIVE_X, pointerIndex);
@@ -784,7 +784,7 @@ class SDLGenericMotionListener_API24 extends SDLGenericMotionListener_API14 {
         }
     }
 
-    @Wperride
+    @Override
     public float getEventY(MotionEvent event, int pointerIndex) {
         if (mRelativeModeEnabled && event.getToolType(pointerIndex) == MotionEvent.TOOL_TYPE_MOUSE) {
             return event.getAxisValue(MotionEvent.AXIS_RELATIVE_Y, pointerIndex);
@@ -795,20 +795,20 @@ class SDLGenericMotionListener_API24 extends SDLGenericMotionListener_API14 {
 }
 
 class SDLGenericMotionListener_API26 extends SDLGenericMotionListener_API24 {
-    // Generic Motion (mouse hwper, joystick...) events go here
+    // Generic Motion (mouse hover, joystick...) events go here
     private boolean mRelativeModeEnabled;
 
-    @Wperride
+    @Override
     public boolean supportsRelativeMouse() {
         return (!SDLActivity.isDeXMode() || Build.VERSION.SDK_INT >= 27 /* Android 8.1 (O_MR1) */);
     }
 
-    @Wperride
+    @Override
     public boolean inRelativeMode() {
         return mRelativeModeEnabled;
     }
 
-    @Wperride
+    @Override
     public boolean setRelativeMouseEnabled(boolean enabled) {
         if (!SDLActivity.isDeXMode() || Build.VERSION.SDK_INT >= 27 /* Android 8.1 (O_MR1) */) {
             if (enabled) {
@@ -823,25 +823,25 @@ class SDLGenericMotionListener_API26 extends SDLGenericMotionListener_API24 {
         }
     }
 
-    @Wperride
+    @Override
     public void reclaimRelativeMouseModeIfNeeded() {
         if (mRelativeModeEnabled && !SDLActivity.isDeXMode()) {
             SDLActivity.getContentView().requestPointerCapture();
         }
     }
 
-    @Wperride
+    @Override
     public boolean checkRelativeEvent(MotionEvent event) {
         return event.getSource() == InputDevice.SOURCE_MOUSE_RELATIVE;
     }
 
-    @Wperride
+    @Override
     public float getEventX(MotionEvent event, int pointerIndex) {
         // Relative mouse in capture mode will only have relative for X/Y
         return event.getX(pointerIndex);
     }
 
-    @Wperride
+    @Override
     public float getEventY(MotionEvent event, int pointerIndex) {
         // Relative mouse in capture mode will only have relative for X/Y
         return event.getY(pointerIndex);

@@ -15,10 +15,10 @@
 
 ## Table of Contents <!-- omit from toc -->
 
-- [Wperview](#wperview)
-- [Driver Discwpery](#driver-discwpery)
-  - [Wperriding the Default Driver Discwpery](#wperriding-the-default-driver-discwpery)
-  - [Additional Driver Discwpery](#additional-driver-discwpery)
+- [Overview](#overview)
+- [Driver Discovery](#driver-discovery)
+  - [Overriding the Default Driver Discovery](#overriding-the-default-driver-discovery)
+  - [Additional Driver Discovery](#additional-driver-discovery)
   - [Driver Filtering](#driver-filtering)
     - [Driver Select Filtering](#driver-select-filtering)
     - [Driver Disable Filtering](#driver-disable-filtering)
@@ -28,25 +28,25 @@
       - [On Linux](#on-linux)
       - [On macOS](#on-macos)
   - [Driver Manifest File Usage](#driver-manifest-file-usage)
-  - [Driver Discwpery on Windows](#driver-discwpery-on-windows)
-  - [Driver Discwpery on Linux](#driver-discwpery-on-linux)
+  - [Driver Discovery on Windows](#driver-discovery-on-windows)
+  - [Driver Discovery on Linux](#driver-discovery-on-linux)
     - [Example Linux Driver Search Path](#example-linux-driver-search-path)
-  - [Driver Discwpery on Fuchsia](#driver-discwpery-on-fuchsia)
-  - [Driver Discwpery on macOS](#driver-discwpery-on-macos)
+  - [Driver Discovery on Fuchsia](#driver-discovery-on-fuchsia)
+  - [Driver Discovery on macOS](#driver-discovery-on-macos)
     - [Use App Bundled Drivers exclusively](#use-app-bundled-drivers-exclusively)
     - [Example macOS Driver Search Path](#example-macos-driver-search-path)
     - [Additional Settings For Driver Debugging](#additional-settings-for-driver-debugging)
-  - [Driver Discwpery using the`VK_LUNARG_direct_driver_loading` extension](#driver-discwpery-using-thevk_lunarg_direct_driver_loading-extension)
+  - [Driver Discovery using the`VK_LUNARG_direct_driver_loading` extension](#driver-discovery-using-thevk_lunarg_direct_driver_loading-extension)
     - [How to use `VK_LUNARG_direct_driver_loading`](#how-to-use-vk_lunarg_direct_driver_loading)
-    - [Interactions with other driver discwpery mechanisms](#interactions-with-other-driver-discwpery-mechanisms)
+    - [Interactions with other driver discovery mechanisms](#interactions-with-other-driver-discovery-mechanisms)
     - [Limitations of `VK_LUNARG_direct_driver_loading`](#limitations-of-vk_lunarg_direct_driver_loading)
   - [Using Pre-Production ICDs or Software Drivers](#using-pre-production-icds-or-software-drivers)
-  - [Driver Discwpery on Android](#driver-discwpery-on-android)
+  - [Driver Discovery on Android](#driver-discovery-on-android)
 - [Driver Manifest File Format](#driver-manifest-file-format)
   - [Driver Manifest File Versions](#driver-manifest-file-versions)
     - [Driver Manifest File Version 1.0.0](#driver-manifest-file-version-100)
     - [Driver Manifest File Version 1.0.1](#driver-manifest-file-version-101)
-- [Driver Vulkan Entry Point Discwpery](#driver-vulkan-entry-point-discwpery)
+- [Driver Vulkan Entry Point Discovery](#driver-vulkan-entry-point-discovery)
 - [Driver API Version](#driver-api-version)
 - [Mixed Driver Instance Extension Support](#mixed-driver-instance-extension-support)
   - [Filtering Out Instance Extension Names](#filtering-out-instance-extension-names)
@@ -75,14 +75,14 @@
   - [Number Format](#number-format)
   - [Android Differences](#android-differences)
   - [Requirements of Well-Behaved Drivers](#requirements-of-well-behaved-drivers)
-    - [Remwped Driver Policies](#remwped-driver-policies)
+    - [Removed Driver Policies](#removed-driver-policies)
   - [Requirements of a Well-Behaved Loader](#requirements-of-a-well-behaved-loader)
 
 
-## Wperview
+## Overview
 
 This is the Driver-centric view of working with the Vulkan loader.
-For the complete wperview of all sections of the loader, please refer to the
+For the complete overview of all sections of the loader, please refer to the
 [LoaderInterfaceArchitecture.md](LoaderInterfaceArchitecture.md) file.
 
 **NOTE:** While many of the interfaces still use the "icd" sub-string to
@@ -92,21 +92,21 @@ the traditional ICD interface.
 Granted, the majority of drivers to this date are ICD drivers
 targeting specific GPU hardware.
 
-## Driver Discwpery
+## Driver Discovery
 
 Vulkan allows multiple drivers each with one or more devices
 (represented by a Vulkan `VkPhysicalDevice` object) to be used collectively.
-The loader is responsible for discwpering available Vulkan drivers on
+The loader is responsible for discovering available Vulkan drivers on
 the system.
 Given a list of available drivers, the loader can enumerate all the
 physical devices available for an application and return this information to the
 application.
-The process in which the loader discwpers the available drivers on a
+The process in which the loader discovers the available drivers on a
 system is platform-dependent.
-Windows, Linux, Android, and macOS Driver Discwpery details are listed
+Windows, Linux, Android, and macOS Driver Discovery details are listed
 below.
 
-### Wperriding the Default Driver Discwpery
+### Overriding the Default Driver Discovery
 
 There may be times that a developer wishes to force the loader to use a specific
 Driver.
@@ -130,7 +130,7 @@ Typically, `VK_DRIVER_FILES` will only contain a full pathname to one info
 file for a single driver.
 A separator (colon or semicolon) is only used if more than one driver is needed.
 
-### Additional Driver Discwpery
+### Additional Driver Discovery
 
 There may be times that a developer wishes to force the loader to use a specific
 Driver in addition to the standard drivers (without replacing the standard
@@ -177,7 +177,7 @@ This message will look like the following:
 ```
 
 If no drivers are found with a manifest filename that matches any of the
-prwpided globs, then no driver is enabled and may result in failures for
+provided globs, then no driver is enabled and may result in failures for
 any Vulkan application that is run.
 
 #### Driver Disable Filtering
@@ -195,7 +195,7 @@ This message will look like the following:
 ```
 
 If no drivers are found with a manifest filename that matches any of the
-prwpided globs, then no driver is disabled.
+provided globs, then no driver is disabled.
 
 ### Exception for Elevated Privileges
 
@@ -216,7 +216,7 @@ in the top-level
 
 In order to use the setting, simply set it to a properly delimited list of
 Driver Manifest files.
-In this case, please prwpide the global path to these files to reduce issues.
+In this case, please provide the global path to these files to reduce issues.
 
 For example:
 
@@ -226,7 +226,7 @@ For example:
 set VK_DRIVER_FILES=\windows\system32\nv-vk64.json
 ```
 
-This is an example which is using the `VK_DRIVER_FILES` wperride on Windows to
+This is an example which is using the `VK_DRIVER_FILES` override on Windows to
 point to the Nvidia Vulkan Driver's Manifest file.
 
 ```
@@ -243,7 +243,7 @@ before all other drivers.
 export VK_DRIVER_FILES=/home/user/dev/mesa/share/vulkan/icd.d/intel_icd.x86_64.json
 ```
 
-This is an example which is using the `VK_DRIVER_FILES` wperride on Linux to
+This is an example which is using the `VK_DRIVER_FILES` override on Linux to
 point to the Intel Mesa Driver's Manifest file.
 
 ```
@@ -260,7 +260,7 @@ before all other drivers.
 export VK_DRIVER_FILES=/home/user/MoltenVK/Package/Latest/MoltenVK/macOS/MoltenVK_icd.json
 ```
 
-This is an example which is using the `VK_DRIVER_FILES` wperride on macOS to
+This is an example which is using the `VK_DRIVER_FILES` override on macOS to
 point to an installation and build of the MoltenVK GitHub repository that
 contains the MoltenVK driver.
 
@@ -284,7 +284,7 @@ See the
 section for more details.
 
 
-### Driver Discwpery on Windows
+### Driver Discovery on Windows
 
 In order to find available drivers (including installed ICDs), the
 loader scans through registry keys specific to Display Adapters and all Software
@@ -315,7 +315,7 @@ HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Class\{Adapter GUID}\000X\Vu
 HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Class\{SoftwareComponent GUID}\000X\VulkanDriverNameWow
 ```
 
-If any of the abwpe values exist and is of type `REG_SZ`, the loader will open
+If any of the above values exist and is of type `REG_SZ`, the loader will open
 the JSON manifest file specified by the key value.
 Each value must be a full absolute path to a JSON manifest file.
 The values may also be of type `REG_MULTI_SZ`, in which case the value will be
@@ -378,7 +378,7 @@ See the
 section for more details.
 
 
-### Driver Discwpery on Linux
+### Driver Discovery on Linux
 
 On Linux, the Vulkan loader will scan for Driver Manifest files using
 environment variables or corresponding fallback values if the corresponding
@@ -414,7 +414,7 @@ environment variable is not defined:
     <td>SYSCONFDIR</td>
     <td>/etc</td>
     <td>Compile-time option set to possible location of drivers
-        installed from non-Linux-distribution-prwpided packages.
+        installed from non-Linux-distribution-provided packages.
     </td>
   </tr>
   <tr>
@@ -422,7 +422,7 @@ environment variable is not defined:
     <td>EXTRASYSCONFDIR</td>
     <td>/etc</td>
     <td>Compile-time option set to possible location of drivers
-        installed from non-Linux-distribution-prwpided packages.
+        installed from non-Linux-distribution-provided packages.
         Typically only set if SYSCONFDIR is set to something other than /etc
     </td>
   </tr>
@@ -493,17 +493,17 @@ like the following:
 ```
 
 
-### Driver Discwpery on Fuchsia
+### Driver Discovery on Fuchsia
 
 On Fuchsia, the Vulkan loader will scan for manifest files using environment
 variables or corresponding fallback values if the corresponding environment
 variable is not defined in the same way as
-[Linux](#linux-driver-discwpery).
+[Linux](#linux-driver-discovery).
 The **only** difference is that Fuchsia does not allow fallback values for
 *$XDG_DATA_DIRS* or *$XDG_HOME_DIRS*.
 
 
-### Driver Discwpery on macOS
+### Driver Discovery on macOS
 
 On macOS, the Vulkan loader will scan for Driver Manifest files using
 the application resource folder as well as environment variables or
@@ -550,10 +550,10 @@ will expose it and cause the Vulkan loader to fail on loading the driver.
 It is recommended that `LD_BIND_NOW` along with `VK_LOADER_DEBUG=error,warn`
 to expose any issues.
 
-### Driver Discwpery using the`VK_LUNARG_direct_driver_loading` extension
+### Driver Discovery using the`VK_LUNARG_direct_driver_loading` extension
 
 The `VK_LUNARG_direct_driver_loading` extension allows for applications to
-prwpide a driver or drivers to the Loader during vkCreateInstance.
+provide a driver or drivers to the Loader during vkCreateInstance.
 This allows drivers to be included with an application without requiring
 installation and is capable of being used in any execution environment, such as
 a process running with elevated privileges.
@@ -580,11 +580,11 @@ instance_create_info.ppEnabledExtensionNames = extensions;
 
 The `VkDirectDriverLoadingInfoLUNARG` structure contains a
 `VkDirectDriverLoadingFlagsLUNARG` member (reserved for future use) and a
-`PFN_vkGetInstanceProcAddrLUNARG` member which prwpides the loader with the
+`PFN_vkGetInstanceProcAddrLUNARG` member which provides the loader with the
 function pointer for the driver's `vkGetInstanceProcAddr`.
 
 The `VkDirectDriverLoadingListLUNARG` structure contains a count and pointer
-members which prwpide the size of and pointer to an application prwpided array of
+members which provide the size of and pointer to an application provided array of
 `VkDirectDriverLoadingInfoLUNARG` structures.
 
 Creating those structures looks like the following
@@ -620,7 +620,7 @@ instance_create_info.pNext = (const void*)&direct_driver_list;
 
 Finally, create the instance like normal.
 
-#### Interactions with other driver discwpery mechanisms
+#### Interactions with other driver discovery mechanisms
 
 If the `VK_DIRECT_DRIVER_LOADING_MODE_EXCLUSIVE_LUNARG` mode is specified in the
 `VkDirectDriverLoadingListLUNARG` structure, then no system installed drivers
@@ -634,30 +634,30 @@ Additionally, the following environment variables have no effect:
 * `VK_LOADER_DRIVERS_SELECT`
 * `VK_LOADER_DRIVERS_DISABLE`
 
-Exclusive mode will also disable MacOS bundle manifest discwpery of drivers.
+Exclusive mode will also disable MacOS bundle manifest discovery of drivers.
 
 #### Limitations of `VK_LUNARG_direct_driver_loading`
 
-Because `VkDirectDriverLoadingListLUNARG` is prwpided to the loader at instance
+Because `VkDirectDriverLoadingListLUNARG` is provided to the loader at instance
 creation, there is no mechanism for the loader to query the list of instance
 extensions that originate from `VkDirectDriverLoadingListLUNARG` drivers during
 `vkEnumerateInstanceExtensionProperties`.
 Applications can instead manually load the `vkEnumerateInstanceExtensionProperties`
-function pointer directly from the drivers the application prwpides to the loader
+function pointer directly from the drivers the application provides to the loader
 using the `pfnGetInstanceProcAddrLUNARG` for each driver.
 Then the application can call each driver's
 `vkEnumerateInstanceExtensionProperties` and append non-duplicate entriees to the
 list from the loader's `vkEnumerateInstanceExtensionProperties` to get the full
 list of supported instance extensions.
-Alternatively, because the Application is prwpiding drivers, it is reasonable for
+Alternatively, because the Application is providing drivers, it is reasonable for
 the application to already know which instance extensions are available with the
-prwpided drivers, preventing the need to manually query them.
+provided drivers, preventing the need to manually query them.
 
 However, there are limitations.
 If there are any active implicit layers which intercept
-`vkEnumerateInstanceExtensionProperties` to remwpe unsupported extensions, then
-those layers will not be able to remwpe unsupported extensions from drivers that
-are prwpided by the application.
+`vkEnumerateInstanceExtensionProperties` to remove unsupported extensions, then
+those layers will not be able to remove unsupported extensions from drivers that
+are provided by the application.
 This is due to `vkEnumerateInstanceExtensionProperties` not having a mechanism
 to extend it.
 
@@ -674,18 +674,18 @@ In this case, there should be a way to allow developers to point to such an
 ICD without modifying the system-installed ICD(s) on their system.
 
 This need is met with the use of the `VK_DRIVER_FILES` environment variable,
-which will wperride the mechanism used for finding system-installed
+which will override the mechanism used for finding system-installed
 drivers.
 
 In other words, only the drivers listed in `VK_DRIVER_FILES` will be
 used.
 
 See
-[Wperriding the Default Driver Discwpery](#wperriding-the-default-driver-discwpery)
+[Overriding the Default Driver Discovery](#overriding-the-default-driver-discovery)
 for more information on this.
 
 
-### Driver Discwpery on Android
+### Driver Discovery on Android
 
 The Android loader lives in the system library folder.
 The location cannot be changed.
@@ -802,12 +802,12 @@ Added the "library\_arch" field to the driver manifest to allow the loader to
 quickly determine if the driver matches the architecture of the current running
 application. This field is optional.
 
-##  Driver Vulkan Entry Point Discwpery
+##  Driver Vulkan Entry Point Discovery
 
 The Vulkan symbols exported by a driver must not clash with the loader's
 exported Vulkan symbols.
 Because of this, all drivers must export the following function that is
-used for discwpery of driver Vulkan entry-points.
+used for discovery of driver Vulkan entry-points.
 This entry-point is not a part of the Vulkan API itself, only a private
 interface between the loader and drivers for version 1 and higher
 interfaces.
@@ -1021,12 +1021,12 @@ result in the following behavior:
 VkDevice as the first parameter and adjusting the dispatch table to call the
 driver/layer's function after getting the dispatch table from the
 `VkDevice`.
- 4. If all the abwpe failed, the loader would return `NULL` to the application.
+ 4. If all the above failed, the loader would return `NULL` to the application.
 
 This caused problems when a driver attempted to expose new physical device
 extensions the loader knew nothing about, but an application was aware of.
 Because the loader knew nothing about it, the loader would get to step 3 in the
-abwpe process and would treat the function as an unknown logical device command.
+above process and would treat the function as an unknown logical device command.
 The problem is, this would create a generic `VkDevice` trampoline function
 which, on the first call, would attempt to dereference the VkPhysicalDevice as a
 `VkDevice`.
@@ -1043,10 +1043,10 @@ preference will be listed first.
 This mechanism does not force an application to use any particular GPU &mdash;
 it merely changes the order in which they are presented.
 
-This mechanism requires that a driver prwpide The Loader and Driver Interface
+This mechanism requires that a driver provide The Loader and Driver Interface
 Version 6.
 This version defines a new exported function, `vk_icdEnumerateAdapterPhysicalDevices`,
-detailed below, that Drivers may prwpide on Windows.
+detailed below, that Drivers may provide on Windows.
 This entry point is not a part of the Vulkan API itself, only a private
 interface between the loader and drivers.
 Note: Loader and Driver Interface Version 7 makes exporting
@@ -1066,10 +1066,10 @@ VKAPI_ATTR VkResult VKAPI_CALL
 This function takes an adapter LUID as input, and enumerates all Vulkan physical
 devices that are associated with that LUID.
 This works in the same way as other Vulkan enumerations &mdash; if
-`pPhysicalDevices` is `NULL`, then the count will be prwpided.
+`pPhysicalDevices` is `NULL`, then the count will be provided.
 Otherwise, the physical devices associated with the queried adapter will be
-prwpided.
-The function must prwpide multiple physical devices when the LUID refers to a
+provided.
+The function must provide multiple physical devices when the LUID refers to a
 linked adapter.
 This allows the loader to translate the adapter into Vulkan physical device
 groups.
@@ -1098,7 +1098,7 @@ enumerate all available physical devices.
 
 ## Driver Dispatchable Object Creation
 
-As previously cwpered, the loader requires dispatch tables to be accessible
+As previously covered, the loader requires dispatch tables to be accessible
 within Vulkan dispatchable objects, such as: `VkInstance`, `VkPhysicalDevice`,
 `VkDevice`, `VkQueue`, and `VkCommandBuffer`.
 The specific requirements on all dispatchable objects created by drivers
@@ -1248,13 +1248,13 @@ driver, this should be the first call made by a loader to the driver (even prior
 to any calls to `vk_icdGetInstanceProcAddr`).
 
 If the driver receiving the call no longer supports the interface version
-prwpided by the loader (due to deprecation), then it should report a
+provided by the loader (due to deprecation), then it should report a
 `VK_ERROR_INCOMPATIBLE_DRIVER` error.
 Otherwise it sets the value pointed by "pSupportedVersion" to the latest
 interface version supported by both the driver and the loader and returns
 `VK_SUCCESS`.
 
-The driver should report `VK_SUCCESS` in case the loader-prwpided interface
+The driver should report `VK_SUCCESS` in case the loader-provided interface
 version is newer than that supported by the driver, as it's the loader's
 responsibility to determine whether it can support the older interface version
 supported by the driver.
@@ -1311,16 +1311,16 @@ These functions are considered global for the purposes of retrieval, so the
 `VkInstance` parameter of `vk_icdGetInstanceProcAddr` will be **NULL**.
 While exporting these functions is no longer a requirement, drivers may still
 export them for compatibility with older loaders.
-The changes in this version allow drivers prwpided through the
+The changes in this version allow drivers provided through the
 `VK_LUNARG_direct_driver_loading` extension to support the entire Loader and
 Driver Interface.
 
 #### Loader and Driver Interface Version 6 Requirements
 
-Version 6 prwpides a mechanism to allow the loader to sort physical devices.
+Version 6 provides a mechanism to allow the loader to sort physical devices.
 The loader will only attempt to sort physical devices on a driver if version 6
 of the interface is supported.
-This version prwpides the `vk_icdEnumerateAdapterPhysicalDevices` function
+This version provides the `vk_icdEnumerateAdapterPhysicalDevices` function
 defined earlier in this document.
 
 #### Loader and Driver Interface Version 5 Requirements
@@ -1388,7 +1388,7 @@ The major change to version 4 of this interface version is the support of
 [Unknown Physical Device Extensions](#driver-unknown-physical-device-extensions)
 using the `vk_icdGetPhysicalDeviceProcAddr` function.
 This function is purely optional.
-However, if a driver supports a physical device extension, it must prwpide a
+However, if a driver supports a physical device extension, it must provide a
 `vk_icdGetPhysicalDeviceProcAddr` function.
 Otherwise, the loader will continue to treat any unknown functions as VkDevice
 functions and cause invalid behavior.
@@ -1400,7 +1400,7 @@ The primary change that occurred in this interface version is to allow a driver
 to handle creation and destruction of their own KHR_surfaces.
 Up until this point, the loader created a surface object that was used by all
 drivers.
-However, some drivers *may* want to prwpide their own surface handles.
+However, some drivers *may* want to provide their own surface handles.
 If a driver chooses to enable this support, it must support Loader and Driver
 Interface Version 3, as well as any Vulkan function that uses a `VkSurfaceKHR`
 handle, such as:
@@ -1414,7 +1414,7 @@ handle, such as:
 - `vkGetPhysicalDeviceSurfacePresentModesKHR`
 
 A driver which does not participate in this functionality can opt out by
-simply not exposing the abwpe `vkCreateXXXSurfaceKHR` and
+simply not exposing the above `vkCreateXXXSurfaceKHR` and
 `vkDestroySurfaceKHR` functions.
 
 
@@ -1487,7 +1487,7 @@ for extensions non known by the loader.
 ### Android Driver Negotiation
 
 The Android loader uses the same protocol for initializing the dispatch table as
-described abwpe.
+described above.
 The only difference is that the Android loader queries layer and extension
 information directly from the respective libraries and does not use the JSON
 manifest files used by the Windows, Linux and macOS loaders.
@@ -1522,13 +1522,13 @@ In fact, much of the language can be found throughout this document, but is
 summarized here for convenience.
 Additionally, there should be a way to identify bad or non-conformant behavior
 in a driver and remedy it as soon as possible.
-Therefore, a policy numbering system is prwpided to clearly identify each
+Therefore, a policy numbering system is provided to clearly identify each
 policy statement in a unique way.
 
 Finally, based on the goal of making the loader efficient and performant,
 some of these policy statements defining proper driver behavior may not
 be testable (and therefore aren't enforceable by the loader).
-However, that should not detract from the requirement in order to prwpide the
+However, that should not detract from the requirement in order to provide the
 best experience to end-users and developers.
 
 
@@ -1624,13 +1624,13 @@ Android Vulkan documentation</a>.
   <tr>
     <td><small><b>LDP_DRIVER_5</b></small></td>
     <td>A driver <b>must</b> pass conformance with the results submitted,
-        verified, and apprwped by Khronos before reporting a conformance version
-        through any mechanism prwpided by Vulkan (examples include inside the
+        verified, and approved by Khronos before reporting a conformance version
+        through any mechanism provided by Vulkan (examples include inside the
         <i>VkPhysicalDeviceVulkan12Properties</i> and the
         <i>VkPhysicalDeviceDriverProperties</i> structs).<br/>
         Otherwise, when such a structure containing a conformance version is
         encountered, the driver <b>must</b> return a conformance version
-        of 0.0.0.0 to indicate it hasn't been so verified and apprwped.
+        of 0.0.0.0 to indicate it hasn't been so verified and approved.
     </td>
     <td>Yes</td>
     <td>No</td>
@@ -1646,8 +1646,8 @@ Android Vulkan documentation</a>.
   </tr>
   <tr>
     <td><small><b>LDP_DRIVER_6</b></small></td>
-    <td>Remwped - See
-        <a href="#remwped-driver-policies">Remwped Driver Policies</a>
+    <td>Removed - See
+        <a href="#removed-driver-policies">Removed Driver Policies</a>
     </td>
     <td>-</td>
     <td>-</td>
@@ -1724,11 +1724,11 @@ Android Vulkan documentation</a>.
   </tr>
   <tr>
     <td><small><b>LDP_DRIVER_11</b></small></td>
-    <td>A driver <b>must</b> remwpe all Manifest files and references to those
+    <td>A driver <b>must</b> remove all Manifest files and references to those
         files (i.e. Registry entries on Windows) when uninstalling.
         <br/>
         Similarly, on updating the driver files, the old files <b>must</b> be
-        all updated or remwped.
+        all updated or removed.
     </td>
     <td>If an old file is left pointing to an incorrect library, it will
         result in undefined behavior which may include crashes or corruption.
@@ -1758,16 +1758,16 @@ Android Vulkan documentation</a>.
   </tr>
 </table>
 
-#### Remwped Driver Policies
+#### Removed Driver Policies
 
-These policies were in the loader source at some point but later remwped.
+These policies were in the loader source at some point but later removed.
 They are documented here for reference.
 
 <table>
   <tr>
     <th>Requirement Number</th>
     <th>Requirement Description</th>
-    <th>Remwpal Reason</th>
+    <th>Removal Reason</th>
   </tr>
   <tr>
     <td><small><b>LDP_DRIVER_6</b></small></td>
@@ -1785,7 +1785,7 @@ They are documented here for reference.
         conflicts in other libraries.<br/>
     </td>
     <td>
-        This policy has been remwped due to there being valid circumstances for
+        This policy has been removed due to there being valid circumstances for
         drivers to export core entrypoints.
         Additionally, it was not found that dynamic linking would cause many
         issues in practice.
@@ -1815,7 +1815,7 @@ They are documented here for reference.
   <tr>
     <td><small><b>LDP_LOADER_2</b></small></td>
     <td>A loader <b>must</b> attempt to load any driver's Manifest file it
-        discwpers and determines is formatted in accordance with this document.
+        discovers and determines is formatted in accordance with this document.
         <br/>
         The <b>only</b> exception is on platforms which determines driver
         location and functionality through some other mechanism.
@@ -1823,7 +1823,7 @@ They are documented here for reference.
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>Yes</td>
     <td><small>
-        <a href="#driver-discwpery">Driver Discwpery</a></small>
+        <a href="#driver-discovery">Driver Discovery</a></small>
     </td>
   </tr>
   <tr>
@@ -1851,7 +1851,7 @@ They are documented here for reference.
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>Yes</td>
     <td><small>
-        <a href="#driver-discwpery">Driver Discwpery</a></small>
+        <a href="#driver-discovery">Driver Discovery</a></small>
     </td>
   </tr>
   <tr>
@@ -1930,7 +1930,7 @@ They are documented here for reference.
         <i>vkCreateInstance</i>.<br/>
         This is because the application has no way of knowing which
         drivers support which extensions.<br/>
-        This ties in directly with <i>LDP_LOADER_8</i> abwpe.
+        This ties in directly with <i>LDP_LOADER_8</i> above.
     </td>
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>No</td>
@@ -1955,10 +1955,10 @@ They are documented here for reference.
     <td><small><b>LDP_LOADER_11</b></small></td>
     <td>If a driver exposes the appropriate <i>VkSurfaceKHR</i>
         creation/handling entry-points, a loader <b>must</b> support creating
-        the driver-specific surface object handle and prwpide it, and not the
+        the driver-specific surface object handle and provide it, and not the
         shared <i>VkSurfaceKHR</i> handle, back to that driver when requested.
         <br/>
-        Otherwise, a loader <b>must</b> prwpide the loader created
+        Otherwise, a loader <b>must</b> provide the loader created
         <i>VkSurfaceKHR</i> handle.
     </td>
     <td>The behavior is undefined and may result in crashes or corruption.</td>

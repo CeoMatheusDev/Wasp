@@ -12,14 +12,14 @@ output primitive = line_strip
 0:?     Sequence
 0:15      Sequence
 0:15        Sequence
-0:15          mwpe second child to first child ( temp float)
+0:15          move second child to first child ( temp float)
 0:?             'OutputStream.clip0' ( out float Position)
 0:15            clip0: direct index for structure ( temp float)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15              Constant:
 0:15                0 (const int)
 0:?           Sequence
-0:15            mwpe second child to first child ( temp float)
+0:15            move second child to first child ( temp float)
 0:15              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip0' ( out 1-element array of float ClipDistance)
 0:15                Constant:
@@ -29,7 +29,7 @@ output primitive = line_strip
 0:15                Constant:
 0:15                  1 (const int)
 0:?           Sequence
-0:15            mwpe second child to first child ( temp float)
+0:15            move second child to first child ( temp float)
 0:15              direct index ( out float CullDistance)
 0:?                 'OutputStream.cull0' ( out 1-element array of float CullDistance)
 0:15                Constant:
@@ -38,19 +38,19 @@ output primitive = line_strip
 0:15                's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15                Constant:
 0:15                  2 (const int)
-0:15          mwpe second child to first child ( temp uint)
+0:15          move second child to first child ( temp uint)
 0:?             'OutputStream.vpai' ( out uint ViewportIndex)
 0:15            vpai: direct index for structure ( temp uint)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15              Constant:
 0:15                3 (const int)
-0:15          mwpe second child to first child ( temp uint)
+0:15          move second child to first child ( temp uint)
 0:?             'OutputStream.rtai' ( out uint Layer)
 0:15            rtai: direct index for structure ( temp uint)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15              Constant:
 0:15                4 (const int)
-0:15          mwpe second child to first child ( temp int)
+0:15          move second child to first child ( temp int)
 0:?             'OutputStream.ii' (layout( location=0) out int)
 0:15            ii: direct index for structure ( temp int)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
@@ -60,7 +60,7 @@ output primitive = line_strip
 0:13  Function Definition: main( ( temp void)
 0:13    Function Parameters: 
 0:?     Sequence
-0:13      mwpe second child to first child ( temp 3-element array of uint)
+0:13      move second child to first child ( temp 3-element array of uint)
 0:?         'VertexID' ( temp 3-element array of uint)
 0:?         'VertexID' (layout( location=0) in 3-element array of uint)
 0:13      Function Call: @main(u1[3];struct-S-f1-f1-f1-u1-u1-i11; ( temp void)
@@ -73,14 +73,14 @@ output primitive = line_strip
 0:?     Sequence
 0:23      Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp float)
+0:23          move second child to first child ( temp float)
 0:?             'OutputStream.clip0' ( out float Position)
 0:23            clip0: direct index for structure ( temp float)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23              Constant:
 0:23                0 (const int)
 0:?           Sequence
-0:23            mwpe second child to first child ( temp float)
+0:23            move second child to first child ( temp float)
 0:23              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip0' ( out 1-element array of float ClipDistance)
 0:23                Constant:
@@ -90,7 +90,7 @@ output primitive = line_strip
 0:23                Constant:
 0:23                  1 (const int)
 0:?           Sequence
-0:23            mwpe second child to first child ( temp float)
+0:23            move second child to first child ( temp float)
 0:23              direct index ( out float CullDistance)
 0:?                 'OutputStream.cull0' ( out 1-element array of float CullDistance)
 0:23                Constant:
@@ -99,19 +99,19 @@ output primitive = line_strip
 0:23                's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23                Constant:
 0:23                  2 (const int)
-0:23          mwpe second child to first child ( temp uint)
+0:23          move second child to first child ( temp uint)
 0:?             'OutputStream.vpai' ( out uint ViewportIndex)
 0:23            vpai: direct index for structure ( temp uint)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23              Constant:
 0:23                3 (const int)
-0:23          mwpe second child to first child ( temp uint)
+0:23          move second child to first child ( temp uint)
 0:?             'OutputStream.rtai' ( out uint Layer)
 0:23            rtai: direct index for structure ( temp uint)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23              Constant:
 0:23                4 (const int)
-0:23          mwpe second child to first child ( temp int)
+0:23          move second child to first child ( temp int)
 0:?             'OutputStream.ii' (layout( location=0) out int)
 0:23            ii: direct index for structure ( temp int)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
@@ -144,14 +144,14 @@ output primitive = line_strip
 0:?     Sequence
 0:15      Sequence
 0:15        Sequence
-0:15          mwpe second child to first child ( temp float)
+0:15          move second child to first child ( temp float)
 0:?             'OutputStream.clip0' ( out float Position)
 0:15            clip0: direct index for structure ( temp float)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15              Constant:
 0:15                0 (const int)
 0:?           Sequence
-0:15            mwpe second child to first child ( temp float)
+0:15            move second child to first child ( temp float)
 0:15              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip0' ( out 1-element array of float ClipDistance)
 0:15                Constant:
@@ -161,7 +161,7 @@ output primitive = line_strip
 0:15                Constant:
 0:15                  1 (const int)
 0:?           Sequence
-0:15            mwpe second child to first child ( temp float)
+0:15            move second child to first child ( temp float)
 0:15              direct index ( out float CullDistance)
 0:?                 'OutputStream.cull0' ( out 1-element array of float CullDistance)
 0:15                Constant:
@@ -170,19 +170,19 @@ output primitive = line_strip
 0:15                's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15                Constant:
 0:15                  2 (const int)
-0:15          mwpe second child to first child ( temp uint)
+0:15          move second child to first child ( temp uint)
 0:?             'OutputStream.vpai' ( out uint ViewportIndex)
 0:15            vpai: direct index for structure ( temp uint)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15              Constant:
 0:15                3 (const int)
-0:15          mwpe second child to first child ( temp uint)
+0:15          move second child to first child ( temp uint)
 0:?             'OutputStream.rtai' ( out uint Layer)
 0:15            rtai: direct index for structure ( temp uint)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:15              Constant:
 0:15                4 (const int)
-0:15          mwpe second child to first child ( temp int)
+0:15          move second child to first child ( temp int)
 0:?             'OutputStream.ii' (layout( location=0) out int)
 0:15            ii: direct index for structure ( temp int)
 0:15              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
@@ -192,7 +192,7 @@ output primitive = line_strip
 0:13  Function Definition: main( ( temp void)
 0:13    Function Parameters: 
 0:?     Sequence
-0:13      mwpe second child to first child ( temp 3-element array of uint)
+0:13      move second child to first child ( temp 3-element array of uint)
 0:?         'VertexID' ( temp 3-element array of uint)
 0:?         'VertexID' (layout( location=0) in 3-element array of uint)
 0:13      Function Call: @main(u1[3];struct-S-f1-f1-f1-u1-u1-i11; ( temp void)
@@ -205,14 +205,14 @@ output primitive = line_strip
 0:?     Sequence
 0:23      Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp float)
+0:23          move second child to first child ( temp float)
 0:?             'OutputStream.clip0' ( out float Position)
 0:23            clip0: direct index for structure ( temp float)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23              Constant:
 0:23                0 (const int)
 0:?           Sequence
-0:23            mwpe second child to first child ( temp float)
+0:23            move second child to first child ( temp float)
 0:23              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip0' ( out 1-element array of float ClipDistance)
 0:23                Constant:
@@ -222,7 +222,7 @@ output primitive = line_strip
 0:23                Constant:
 0:23                  1 (const int)
 0:?           Sequence
-0:23            mwpe second child to first child ( temp float)
+0:23            move second child to first child ( temp float)
 0:23              direct index ( out float CullDistance)
 0:?                 'OutputStream.cull0' ( out 1-element array of float CullDistance)
 0:23                Constant:
@@ -231,19 +231,19 @@ output primitive = line_strip
 0:23                's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23                Constant:
 0:23                  2 (const int)
-0:23          mwpe second child to first child ( temp uint)
+0:23          move second child to first child ( temp uint)
 0:?             'OutputStream.vpai' ( out uint ViewportIndex)
 0:23            vpai: direct index for structure ( temp uint)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23              Constant:
 0:23                3 (const int)
-0:23          mwpe second child to first child ( temp uint)
+0:23          move second child to first child ( temp uint)
 0:?             'OutputStream.rtai' ( out uint Layer)
 0:23            rtai: direct index for structure ( temp uint)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})
 0:23              Constant:
 0:23                4 (const int)
-0:23          mwpe second child to first child ( temp int)
+0:23          move second child to first child ( temp int)
 0:?             'OutputStream.ii' (layout( location=0) out int)
 0:23            ii: direct index for structure ( temp int)
 0:23              's' ( temp structure{ temp float clip0,  temp float clip0,  temp float cull0,  temp uint vpai,  temp uint rtai,  temp int ii})

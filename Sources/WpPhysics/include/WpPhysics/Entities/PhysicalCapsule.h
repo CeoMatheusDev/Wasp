@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -56,8 +56,8 @@ namespace WpPhysics::Entities
 	private:
 		void CreateCollisionShape(float p_radius, float p_height);
 		void RecreateCollisionShape(float p_radius, float p_height);
-		virtual void CreateShape() wperride;
-		virtual void UpdateShapeGeometry() wperride;
+		virtual void CreateShape() override;
+		virtual void UpdateShapeGeometry() override;
 
 	private:
 		float m_radius;

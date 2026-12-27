@@ -83,7 +83,7 @@
 
     for ( nn = 0; nn < num_tables; nn++ )
     {
-      FT_UInt    num_pairs, length, cwperage, format;
+      FT_UInt    num_pairs, length, coverage, format;
       FT_Byte*   p_next;
       FT_UInt32  mask = (FT_UInt32)1UL << nn;
 
@@ -95,7 +95,7 @@
 
       p       += 2; /* skip version */
       length   = FT_NEXT_USHORT( p );
-      cwperage = FT_NEXT_USHORT( p );
+      coverage = FT_NEXT_USHORT( p );
 
       if ( length <= 6 + 8 )
         break;
@@ -105,14 +105,14 @@
       if ( p_next > p_limit )  /* handle broken table */
         p_next = p_limit;
 
-      format = cwperage >> 8;
+      format = coverage >> 8;
 
       /* we currently only support format 0 kerning tables */
       if ( format != 0 )
         goto NextTable;
 
       /* only use horizontal kerning tables */
-      if ( ( cwperage & 3U ) != 0x0001 ||
+      if ( ( coverage & 3U ) != 0x0001 ||
            p + 8 > p_next              )
         goto NextTable;
 
@@ -210,7 +210,7 @@
       FT_Byte* next;
       FT_UInt  version  = FT_NEXT_USHORT( p );
       FT_UInt  length   = FT_NEXT_USHORT( p );
-      FT_UInt  cwperage = FT_NEXT_USHORT( p );
+      FT_UInt  coverage = FT_NEXT_USHORT( p );
       FT_UInt  num_pairs;
       FT_Int   value    = 0;
 
@@ -233,7 +233,7 @@
       if ( ( next - p ) < 6 * (int)num_pairs )  /* handle broken count  */
         num_pairs = (FT_UInt)( ( next - p ) / 6 );
 
-      switch ( cwperage >> 8 )
+      switch ( coverage >> 8 )
       {
       case 0:
         {
@@ -299,7 +299,7 @@
       goto NextTable;
 
     Found:
-      if ( cwperage & 8 ) /* wperride or add */
+      if ( coverage & 8 ) /* override or add */
         result = value;
       else
         result += value;

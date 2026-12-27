@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,7 +33,7 @@ bool immediateCooking::cookBVH(const PxBVHDesc& desc, PxOutputStream& stream)
 	PX_FPU_GUARD;
 
 	BVHData bvhData;
-	if(!buildBVH(desc, bvhData, "Cooking::cookBVH: user-prwpided BVH descriptor is invalid!"))
+	if(!buildBVH(desc, bvhData, "Cooking::cookBVH: user-provided BVH descriptor is invalid!"))
 		return false;
 
 	return bvhData.save(stream, platformMismatch());
@@ -44,7 +44,7 @@ PxBVH* immediateCooking::createBVH(const PxBVHDesc& desc, PxInsertionCallback& i
 	PX_FPU_GUARD;
 
 	BVHData bvhData;
-	if(!buildBVH(desc, bvhData, "Cooking::createBVH: user-prwpided BVH descriptor is invalid!"))
+	if(!buildBVH(desc, bvhData, "Cooking::createBVH: user-provided BVH descriptor is invalid!"))
 		return NULL;
 
 	return static_cast<PxBVH*>(insertionCallback.buildObjectFromData(PxConcreteType::eBVH, &bvhData));

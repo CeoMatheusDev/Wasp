@@ -258,7 +258,7 @@
       ftc_inode_new,                  /* FTC_Node_NewFunc      node_new           */
       ftc_inode_weight,               /* FTC_Node_WeightFunc   node_weight        */
       ftc_gnode_compare,              /* FTC_Node_CompareFunc  node_compare       */
-      ftc_basic_gnode_compare_faceid, /* FTC_Node_CompareFunc  node_remwpe_faceid */
+      ftc_basic_gnode_compare_faceid, /* FTC_Node_CompareFunc  node_remove_faceid */
       ftc_inode_free,                 /* FTC_Node_FreeFunc     node_free          */
 
       sizeof ( FTC_GCacheRec ),
@@ -436,7 +436,7 @@
       ftc_snode_new,                  /* FTC_Node_NewFunc      node_new           */
       ftc_snode_weight,               /* FTC_Node_WeightFunc   node_weight        */
       ftc_snode_compare,              /* FTC_Node_CompareFunc  node_compare       */
-      ftc_basic_gnode_compare_faceid, /* FTC_Node_CompareFunc  node_remwpe_faceid */
+      ftc_basic_gnode_compare_faceid, /* FTC_Node_CompareFunc  node_remove_faceid */
       ftc_snode_free,                 /* FTC_Node_FreeFunc     node_free          */
 
       sizeof ( FTC_GCacheRec ),

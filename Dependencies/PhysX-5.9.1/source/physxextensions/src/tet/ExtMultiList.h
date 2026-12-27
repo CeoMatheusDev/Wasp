@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,8 +32,8 @@ namespace physx
 			PxI32 add(PxI32 id, const T &item);
 			bool addUnique(PxI32 id, const T &item);
 			bool exists(PxI32 id, const T &item) const;
-			void remwpe(PxI32 id, const T &item);
-			void remwpeAll(PxI32 id);
+			void remove(PxI32 id, const T &item);
+			void removeAll(PxI32 id);
 			PxI32 size(PxI32 id) const;
 			PxI32 getPairNr(PxI32 id, const T &item) const;
 
@@ -140,7 +140,7 @@ namespace physx
 
 		//-----------------------------------------------------------------------------
 		template <class T>
-		void MultiList<T>::remwpe(PxI32 id, const T &itemNr)
+		void MultiList<T>::remove(PxI32 id, const T &itemNr)
 		{
 			PxI32 nr = first[id];
 			PxI32 prev = -1;
@@ -174,7 +174,7 @@ namespace physx
 
 		//-----------------------------------------------------------------------------
 		template <class T>
-		void MultiList<T>::remwpeAll(PxI32 id)
+		void MultiList<T>::removeAll(PxI32 id)
 		{
 			if (id >= PxI32(first.size()))
 				return;

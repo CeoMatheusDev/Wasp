@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of Google, Inc., nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -278,7 +278,7 @@ bool HlslGrammar::acceptSamplerDeclarationDX9(TType& /*type*/)
     if (! acceptTokenClass(EHTokSampler))
         return false;
 
-    // TODO: remwpe this when DX9 style declarations are implemented.
+    // TODO: remove this when DX9 style declarations are implemented.
     unimplemented("Direct3D 9 sampler declaration");
 
     // read sampler name
@@ -318,7 +318,7 @@ bool HlslGrammar::acceptSamplerDeclarationDX9(TType& /*type*/)
 //
 // Parsing has to go pretty far in to know whether it's a variable, prototype, or
 // function definition, so the implementation below doesn't perfectly divide up the grammar
-// as abwpe.  (The 'identifier' in the first item in init_declarator list is the
+// as above.  (The 'identifier' in the first item in init_declarator list is the
 // same as 'identifier' for function declarations.)
 //
 // This can generate more than one subtree, one per initializer or a function body.
@@ -4363,7 +4363,7 @@ bool HlslGrammar::acceptPostDecls(TQualifier& qualifier)
             HlslToken idToken;
             if (peekTokenClass(EHTokLayout)) {
                 if (semanticFound) {
-                    // A layout(location) here would wperride the location the semantic assigned.
+                    // A layout(location) here would override the location the semantic assigned.
                     parseContext.error(token.loc, "layout qualifier can't follow a semantic", "layout", "");
                     TQualifier discard = qualifier;
                     acceptLayoutQualifierList(discard);

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,9 +57,9 @@ class PxgFEMCloth
 	float4* mPosition_InvMass;
 	float4* mRestPosition;
 
-	float4* mPrevPositionInContactOffset; // After contact pairs are updated, cloth vertices have mwped by mPosition_InvMass -
+	float4* mPrevPositionInContactOffset; // After contact pairs are updated, cloth vertices have moved by mPosition_InvMass -
 										  // mPrevPositionInContactOffset.
-	float4* mPrevPositionInRestOffset; // After previous "step()", cloth vertices mwped from mPosition_InvMass to mPrevPositionInRestOffset.
+	float4* mPrevPositionInRestOffset; // After previous "step()", cloth vertices moved from mPosition_InvMass to mPrevPositionInRestOffset.
 
 	float* mDynamicFrictions; // dynamic friction per vertex
 	PxU16* mMaterialIndices;
@@ -197,7 +197,7 @@ struct EdgeEncoding
 
 struct EdgeEncodingMask
 {
-	// Type0: minimal triangle set cwpering all edges and vertices (compact encoding)
+	// Type0: minimal triangle set covering all edges and vertices (compact encoding)
 	static constexpr PxU32 TYPE0_AUTH_COUNT_MASK = 0x3 << EdgeEncoding::TYPE0_AUTH_COUNT_POS;
 	static constexpr PxU32 TYPE0_FIRST_EDGE_MASK = 0x3 << EdgeEncoding::TYPE0_FIRST_EDGE_POS;
 	static constexpr PxU32 TYPE0_SECOND_EDGE_MASK = 0x3 << EdgeEncoding::TYPE0_SECOND_EDGE_POS;

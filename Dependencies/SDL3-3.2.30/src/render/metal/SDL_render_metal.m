@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -117,7 +117,7 @@ typedef struct METAL_PipelineCache
 
 /* Each shader combination used by drawing functions has a separate pipeline
  * cache, and we have a separate list of caches for each render target pixel
- * format. This is more efficient than iterating wper a global cache to find
+ * format. This is more efficient than iterating over a global cache to find
  * the pipeline based on the specified shader combination and RT pixel format,
  * since we know what the RT pixel format is when we set the render target, and
  * we know what the shader combination is inside each drawing function's code. */
@@ -777,7 +777,7 @@ static bool METAL_UpdateTextureInternal(SDL_Renderer *renderer, SDL3METAL_Textur
 
     /* If the texture is managed or shared and this is the first upload, we can
      * use replaceRegion to upload to it directly. Otherwise we upload the data
-     * to a staging texture and copy that wper. */
+     * to a staging texture and copy that over. */
     if (!texturedata.hasdata && METAL_GetStorageMode(texture) != MTLStorageModePrivate) {
         METAL_UploadTextureData(texture, rect, slice, pixels, pitch);
         return true;

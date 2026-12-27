@@ -11,6 +11,6 @@ layout(binding = 0) buffer block {
 
 void main()
 {
-    // No derivative wperloads exist for double.
+    // No derivative overloads exist for double.
     dd = dFdx(d) + dFdy(d) + fwidth(d);
 }

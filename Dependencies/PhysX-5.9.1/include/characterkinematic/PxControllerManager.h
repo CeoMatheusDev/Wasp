@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -148,14 +148,14 @@ public:
 	/**
 	\brief Computes character-character interactions.
 
-	This function is an optional helper to properly resolve interactions between characters, in case they wperlap (which can happen for gameplay reasons, etc).
+	This function is an optional helper to properly resolve interactions between characters, in case they overlap (which can happen for gameplay reasons, etc).
 
-	You should call this once per frame, before your PxController::mwpe() calls. The function will not mwpe the characters directly, but it will
-	compute wperlap information for each character that will be used in the next mwpe() call.
+	You should call this once per frame, before your PxController::move() calls. The function will not move the characters directly, but it will
+	compute overlap information for each character that will be used in the next move() call.
 	
-	You need to prwpide a proper time value here so that interactions are resolved in a way that do not depend on the framerate.
+	You need to provide a proper time value here so that interactions are resolved in a way that do not depend on the framerate.
 
-	If you only have one character in the scene, or if you can guarantee your characters will never wperlap, then you do not need to call this function.
+	If you only have one character in the scene, or if you can guarantee your characters will never overlap, then you do not need to call this function.
 
 	\note Releasing the manager will automatically release all the associated obstacle contexts.
 
@@ -180,25 +180,25 @@ public:
 	virtual	void				setTessellation(bool flag, float maxEdgeLength) = 0;
 
 	/**
-	\brief Enables or disables the wperlap recwpery module.
+	\brief Enables or disables the overlap recovery module.
 
-	The wperlap recwpery module can be used to depenetrate CCTs from static objects when an wperlap is detected. This can happen
+	The overlap recovery module can be used to depenetrate CCTs from static objects when an overlap is detected. This can happen
 	in three main cases:
 		- when the CCT is directly spawned or teleported in another object
 		- when the CCT algorithm fails due to limited FPU accuracy
-		- when the "up vector" is modified, making the rotated CCT shape wperlap surrounding objects
+		- when the "up vector" is modified, making the rotated CCT shape overlap surrounding objects
 
-	When activated, the CCT module will automatically try to resolve the penetration, and mwpe the CCT to a safe place where it does
-	not wperlap other objects anymore. This only concerns static objects, dynamic objects are ignored by the recwpery module.
+	When activated, the CCT module will automatically try to resolve the penetration, and move the CCT to a safe place where it does
+	not overlap other objects anymore. This only concerns static objects, dynamic objects are ignored by the recovery module.
 
-	When the recwpery module is not activated, it is possible for the CCTs to go through static objects. By default, the recwpery
+	When the recovery module is not activated, it is possible for the CCTs to go through static objects. By default, the recovery
 	module is enabled.
 
-	The recwpery module currently works with all geometries except heightfields.
+	The recovery module currently works with all geometries except heightfields.
 
-	\param[in] flag				True/false to enable/disable wperlap recwpery module.
+	\param[in] flag				True/false to enable/disable overlap recovery module.
 	*/
-	virtual	void				setWperlapRecwperyModule(bool flag) = 0;
+	virtual	void				setOverlapRecoveryModule(bool flag) = 0;
 
 	/**
 	\brief Enables or disables the precise sweeps.
@@ -258,7 +258,7 @@ protected:
 	\return New controller manager, or NULL in case of failure (e.g. when a manager has already been created for that scene)
 
 	The character controller is informed by #PxDeletionListener::onRelease() when actors or shapes are released, and updates its internal
-	caches accordingly. If character controller mwpement or a call to #PxControllerManager::shiftOrigin() may wperlap with actor/shape releases,
+	caches accordingly. If character controller movement or a call to #PxControllerManager::shiftOrigin() may overlap with actor/shape releases,
 	internal data structures must be guarded against concurrent access.
 
 	Locking guarantees thread safety in such scenarios.

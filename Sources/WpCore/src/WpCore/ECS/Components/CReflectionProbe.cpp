@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -207,7 +207,7 @@ void WpCore::ECS::Components::CReflectionProbe::OnDeserialize(tinyxml2::XMLDocum
 {
 	using namespace WpCore::Helpers;
 
-	// Not ideal, but avoids garbage value from wperriding the current resolution.
+	// Not ideal, but avoids garbage value from overriding the current resolution.
 	if (p_node->FirstChildElement("resolution"))
 	{
 		m_resolution = Serializer::DeserializeInt(p_doc, p_node, "resolution");
@@ -240,7 +240,7 @@ void WpCore::ECS::Components::CReflectionProbe::OnInspector(WpUI::Internal::Widg
 
 	auto& refreshModeDispatcher = refreshMode.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
 	refreshModeDispatcher.RegisterGatherer([this] { return static_cast<int>(GetRefreshMode()); });
-	refreshModeDispatcher.RegisterPrwpider([this](int mode) { SetRefreshMode(static_cast<ERefreshMode>(mode)); });
+	refreshModeDispatcher.RegisterProvider([this](int mode) { SetRefreshMode(static_cast<ERefreshMode>(mode)); });
 
 	Helpers::GUIDrawer::CreateTitle(p_root, "Capture Speed");
 
@@ -254,7 +254,7 @@ void WpCore::ECS::Components::CReflectionProbe::OnInspector(WpUI::Internal::Widg
 
 	auto& progressiveFacesPerFrameDispatcher = progressiveFacesPerFrame.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
 	progressiveFacesPerFrameDispatcher.RegisterGatherer([this] { return static_cast<int>(GetCaptureSpeed()); });
-	progressiveFacesPerFrameDispatcher.RegisterPrwpider([this](int mode) { SetCaptureSpeed(static_cast<ECaptureSpeed>(mode)); });
+	progressiveFacesPerFrameDispatcher.RegisterProvider([this](int mode) { SetCaptureSpeed(static_cast<ECaptureSpeed>(mode)); });
 
 	Helpers::GUIDrawer::CreateTitle(p_root, "Cubemap Resolution");
 
@@ -273,7 +273,7 @@ void WpCore::ECS::Components::CReflectionProbe::OnInspector(WpUI::Internal::Widg
 
 	auto& cubemapResolutionDispatcher = cubemapResolution.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
 	cubemapResolutionDispatcher.RegisterGatherer(std::bind(&CReflectionProbe::GetCubemapResolution, this));
-	cubemapResolutionDispatcher.RegisterPrwpider(std::bind(&CReflectionProbe::SetCubemapResolution, this, std::placeholders::_1));
+	cubemapResolutionDispatcher.RegisterProvider(std::bind(&CReflectionProbe::SetCubemapResolution, this, std::placeholders::_1));
 
 	Helpers::GUIDrawer::DrawVec3(
 		p_root,
@@ -300,7 +300,7 @@ void WpCore::ECS::Components::CReflectionProbe::OnInspector(WpUI::Internal::Widg
 
 	auto& influencePolicyDispatcher = influencePolicy.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
 	influencePolicyDispatcher.RegisterGatherer([this] { return static_cast<int>(m_influencePolicy); });
-	influencePolicyDispatcher.RegisterPrwpider([this](int policy) { m_influencePolicy = static_cast<EInfluencePolicy>(policy); });
+	influencePolicyDispatcher.RegisterProvider([this](int policy) { m_influencePolicy = static_cast<EInfluencePolicy>(policy); });
 
 	Helpers::GUIDrawer::DrawVec3(
 		p_root,

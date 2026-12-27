@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -1133,7 +1133,7 @@ void cloth_updateClothContactValidityLaunch(
 			curPos.w = 1.0f; // Mark prevPosInContactOffset as set.
 
 			prevPositionsInContactOffset[globalThreadIndex] = curPos; // Update prevPositionInContactOffset to current position. The
-																	  // difference indicates how much a vertex has mwped after the contact
+																	  // difference indicates how much a vertex has moved after the contact
 																	  // pairs were updated.
 		}
 	}
@@ -1357,7 +1357,7 @@ void cloth_solveCPOutputParticleDeltaVLaunch(
 // Pre-count pass for rigid-cloth attachments. Mirrors the SB-rigid variant
 // (sb_queryRigidSoftAttachmentReferenceCountLaunch in softBodyGM.cu) and the
 // existing cloth contact pre-count (cloth_queryRigidClothContactReferenceCountLaunch
-// abwpe). The solve kernel reads cloth.mDeltaPos[v].w as the per-vertex
+// above). The solve kernel reads cloth.mDeltaPos[v].w as the per-vertex
 // refCount, inflates per-vertex invMass by it, then writes without
 // touching .w. Finalize divides .xyz by .w, cancelling the inflation.
 // Shared between PGS and TGS host dispatch.
@@ -1518,7 +1518,7 @@ void cloth_solveRigidClothAttachmentLaunch(
 
 		// Update rigid body. Mass-splitting: pre-multiply by rigidRefCount so that
 		// accumulateRigidDeltas' sum-then-average (count=1 per write, N writes -> ratio=1/N)
-		// recwpers the correct total impulse. Pairs with the denominator scaling in the helper.
+		// recovers the correct total impulse. Pairs with the denominator scaling in the helper.
 		if(!rigidId.isStaticBody())
 		{
 			if(velMultiplierXYZ_invMassW.w == 0.0f)
@@ -1688,7 +1688,7 @@ extern "C" __global__ void cloth_solveRigidClothAttachmentTGSLaunch(
 
 		// Deformable-side mass-splitting -- refCount per vertex pre-counted by
 		// cloth_queryRigidClothAttachmentReferenceCountLaunch. See the PGS
-		// variant abwpe for the math rationale.
+		// variant above for the math rationale.
 		const float4* deltaPosBuf = cloth.mDeltaPos;
 		PxReal attachPointInvMass;
 		if(elemIsVertex)
@@ -1739,7 +1739,7 @@ extern "C" __global__ void cloth_solveRigidClothAttachmentTGSLaunch(
 
 		// Update rigid body. Mass-splitting: pre-multiply by rigidRefCount so that
 		// accumulateRigidDeltas' sum-then-average (count=1 per write, N writes -> ratio=1/N)
-		// recwpers the correct total impulse. Pairs with the denominator scaling in the helper.
+		// recovers the correct total impulse. Pairs with the denominator scaling in the helper.
 		if(!rigidId.isStaticBody())
 		{
 			const float4 velMultiplierXYZ_invMassW = constraint.velMultiplierXYZ_invMassW[offset];

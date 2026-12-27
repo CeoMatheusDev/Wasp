@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -114,14 +114,14 @@ bool WpEditor::Core::LayoutManager::DeleteLayout(const std::string& p_name)
 	}
 
 	std::error_code error;
-	const bool remwped = std::filesystem::remwpe(path, error);
+	const bool removed = std::filesystem::remove(path, error);
 
-	if (remwped && m_currentLayout == name)
+	if (removed && m_currentLayout == name)
 	{
 		m_currentLayout = kDefaultLayoutName;
 	}
 
-	return remwped;
+	return removed;
 }
 
 bool WpEditor::Core::LayoutManager::ResetToDefaultLayout()

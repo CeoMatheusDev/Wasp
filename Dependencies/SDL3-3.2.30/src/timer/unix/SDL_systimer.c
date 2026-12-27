@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -33,13 +33,13 @@
 #include <emscripten.h>
 #endif
 
-/* The clock_gettime prwpides monotonous time, so we should use it if
+/* The clock_gettime provides monotonous time, so we should use it if
    it's available. The clock_gettime function is behind ifdef
    for __USE_POSIX199309
    Tommi Kyntola (tommi.kyntola@ray.fi) 27/09/2005
 */
 /* Reworked monotonic clock to not assume the current system has one
-   as not all linux kernels prwpide a monotonic clock (yeah recent ones
+   as not all linux kernels provide a monotonic clock (yeah recent ones
    probably do)
    Also added macOS Monotonic clock support
    Based on work in https://github.com/ThomasHabets/monotonic_clock

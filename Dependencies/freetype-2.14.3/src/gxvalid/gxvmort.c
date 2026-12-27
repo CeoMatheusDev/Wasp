@@ -119,31 +119,31 @@
 
 
   FT_LOCAL_DEF( void )
-  gxv_mort_cwperage_validate( FT_UShort      cwperage,
+  gxv_mort_coverage_validate( FT_UShort      coverage,
                               GXV_Validator  gxvalid )
   {
     FT_UNUSED( gxvalid );
-    FT_UNUSED( cwperage );
+    FT_UNUSED( coverage );
 
 #ifdef FT_DEBUG_LEVEL_TRACE
-    if ( cwperage & 0x8000U )
+    if ( coverage & 0x8000U )
       GXV_TRACE(( " this subtable is for vertical text only\n" ));
     else
       GXV_TRACE(( " this subtable is for horizontal text only\n" ));
 
-    if ( cwperage & 0x4000 )
+    if ( coverage & 0x4000 )
       GXV_TRACE(( " this subtable is applied to glyph array "
                   "in descending order\n" ));
     else
       GXV_TRACE(( " this subtable is applied to glyph array "
                   "in ascending order\n" ));
 
-    if ( cwperage & 0x2000 )
+    if ( coverage & 0x2000 )
       GXV_TRACE(( " this subtable is forcibly applied to "
                   "vertical/horizontal text\n" ));
 
-    if ( cwperage & 0x1FF8 )
-      GXV_TRACE(( " cwperage has non-zero bits in reserved area\n" ));
+    if ( coverage & 0x1FF8 )
+      GXV_TRACE(( " coverage has non-zero bits in reserved area\n" ));
 #endif
   }
 
@@ -177,7 +177,7 @@
       GXV_Validate_Func  func;
 
       FT_UShort  length;
-      FT_UShort  cwperage;
+      FT_UShort  coverage;
 #ifdef GXV_LOAD_UNUSED_VARS
       FT_ULong   subFeatureFlags;
 #endif
@@ -187,7 +187,7 @@
 
       GXV_LIMIT_CHECK( 2 + 2 + 4 );
       length          = FT_NEXT_USHORT( p );
-      cwperage        = FT_NEXT_USHORT( p );
+      coverage        = FT_NEXT_USHORT( p );
 #ifdef GXV_LOAD_UNUSED_VARS
       subFeatureFlags = FT_NEXT_ULONG( p );
 #else
@@ -196,11 +196,11 @@
 
       GXV_TRACE(( "validating chain subtable %d/%d (%d bytes)\n",
                   i + 1, nSubtables, length ));
-      type = cwperage & 0x0007;
+      type = coverage & 0x0007;
       rest = length - ( 2 + 2 + 4 );
 
       GXV_LIMIT_CHECK( rest );
-      gxv_mort_cwperage_validate( cwperage, gxvalid );
+      gxv_mort_coverage_validate( coverage, gxvalid );
 
       if ( type > 5 )
         FT_INVALID_FORMAT;

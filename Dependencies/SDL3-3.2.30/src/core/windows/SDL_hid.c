@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -125,15 +125,15 @@ typedef struct _CM_NOTIFY_FILTER
 typedef enum _CM_NOTIFY_ACTION
 {
     CM_NOTIFY_ACTION_DEVICEINTERFACEARRIVAL = 0,
-    CM_NOTIFY_ACTION_DEVICEINTERFACEREMWPAL,
-    CM_NOTIFY_ACTION_DEVICEQUERYREMWPE,
-    CM_NOTIFY_ACTION_DEVICEQUERYREMWPEFAILED,
-    CM_NOTIFY_ACTION_DEVICEREMWPEPENDING,
-    CM_NOTIFY_ACTION_DEVICEREMWPECOMPLETE,
+    CM_NOTIFY_ACTION_DEVICEINTERFACEREMOVAL,
+    CM_NOTIFY_ACTION_DEVICEQUERYREMOVE,
+    CM_NOTIFY_ACTION_DEVICEQUERYREMOVEFAILED,
+    CM_NOTIFY_ACTION_DEVICEREMOVEPENDING,
+    CM_NOTIFY_ACTION_DEVICEREMOVECOMPLETE,
     CM_NOTIFY_ACTION_DEVICECUSTOMEVENT,
     CM_NOTIFY_ACTION_DEVICEINSTANCEENUMERATED,
     CM_NOTIFY_ACTION_DEVICEINSTANCESTARTED,
-    CM_NOTIFY_ACTION_DEVICEINSTANCEREMWPED,
+    CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED,
     CM_NOTIFY_ACTION_MAX
 } CM_NOTIFY_ACTION, *PCM_NOTIFY_ACTION;
 
@@ -179,7 +179,7 @@ static Uint64 s_LastDeviceNotification = 1;
 static DWORD CALLBACK SDL_DeviceNotificationFunc(HCMNOTIFICATION hNotify, PVOID context, CM_NOTIFY_ACTION action, PCM_NOTIFY_EVENT_DATA eventData, DWORD event_data_size)
 {
     if (action == CM_NOTIFY_ACTION_DEVICEINTERFACEARRIVAL ||
-        action == CM_NOTIFY_ACTION_DEVICEINTERFACEREMWPAL) {
+        action == CM_NOTIFY_ACTION_DEVICEINTERFACEREMOVAL) {
         s_LastDeviceNotification = SDL_GetTicksNS();
     }
     return ERROR_SUCCESS;

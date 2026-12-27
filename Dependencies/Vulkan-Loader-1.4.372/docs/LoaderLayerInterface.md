@@ -15,15 +15,15 @@
 
 ## Table of Contents <!-- omit from toc -->
 
-- [Wperview](#wperview)
-- [Layer Discwpery](#layer-discwpery)
+- [Overview](#overview)
+- [Layer Discovery](#layer-discovery)
   - [Layer Manifest File Usage](#layer-manifest-file-usage)
-  - [Android Layer Discwpery](#android-layer-discwpery)
-  - [Windows Layer Discwpery](#windows-layer-discwpery)
-  - [Linux Layer Discwpery](#linux-layer-discwpery)
+  - [Android Layer Discovery](#android-layer-discovery)
+  - [Windows Layer Discovery](#windows-layer-discovery)
+  - [Linux Layer Discovery](#linux-layer-discovery)
     - [Example Linux Explicit Layer Search Path](#example-linux-explicit-layer-search-path)
-  - [Fuchsia Layer Discwpery](#fuchsia-layer-discwpery)
-  - [macOS Layer Discwpery](#macos-layer-discwpery)
+  - [Fuchsia Layer Discovery](#fuchsia-layer-discovery)
+  - [macOS Layer Discovery](#macos-layer-discovery)
     - [Example macOS Implicit Layer Search Path](#example-macos-implicit-layer-search-path)
     - [Use App Bundled Layers exclusively](#use-app-bundled-layers-exclusively)
   - [Layer Filtering](#layer-filtering)
@@ -44,7 +44,7 @@
 - [Layer Dispatch Initialization](#layer-dispatch-initialization)
 - [Example Code for CreateInstance](#example-code-for-createinstance)
 - [Example Code for CreateDevice](#example-code-for-createdevice)
-- [Meta-layers - REMWPED](#meta-layers---remwped)
+- [Meta-layers - REMOVED](#meta-layers---removed)
 - [Pre-Instance Functions](#pre-instance-functions)
 - [Special Considerations](#special-considerations)
   - [Associating Private Data with Vulkan Objects Within a Layer](#associating-private-data-with-vulkan-objects-within-a-layer)
@@ -74,14 +74,14 @@
   - [Requirements of a Well-Behaved Loader](#requirements-of-a-well-behaved-loader)
 
 
-## Wperview
+## Overview
 
 This is the Layer-centric view of working with the Vulkan loader.
-For the complete wperview of all sections of the loader, please refer
+For the complete overview of all sections of the loader, please refer
 to the [LoaderInterfaceArchitecture.md](LoaderInterfaceArchitecture.md) file.
 
 
-## Layer Discwpery
+## Layer Discovery
 
 As mentioned in the
 [Implicit versus Explicit](LoaderApplicationInterface.md#implicit-vs-explicit-layers),
@@ -92,21 +92,21 @@ can be categorized into two categories:
  * Explicit Layers
 
 The main difference between the two is that implicit layers are automatically
-enabled, unless wperridden, and explicit layers must be enabled.
+enabled, unless overridden, and explicit layers must be enabled.
 Remember, implicit layers are not present on all Operating Systems (like
 Android).
 
 On any system, the loader looks in specific areas for information on the layers
 that it can load at a user's request.
 The process of finding the available layers on a system is known as Layer
-Discwpery.
-During discwpery, the loader determines what layers are available, the layer
+Discovery.
+During discovery, the loader determines what layers are available, the layer
 name, the layer version, and any extensions supported by the layer.
-This information is prwpided back to an application through
+This information is provided back to an application through
 `vkEnumerateInstanceLayerProperties`.
 
 The group of layers available to the loader is known as the `Layer Library`.
-This section defines an extensible interface to discwper what layers are
+This section defines an extensible interface to discover what layers are
 contained in the `Layer Library`.
 
 This section also specifies the minimal conventions and rules a layer must
@@ -118,7 +118,7 @@ the order it detected them and load the layer if the name matches.
 If multiple instances of the same library exist in different locations
 throughout the user's system, then the one appearing first in the search order
 will be used.
-Each OS has its own search order that is defined in its layer discwpery
+Each OS has its own search order that is defined in its layer discovery
 section below.
 If multiple manifest files in the same directory define the same layer, but
 point to different library files, the order which the layers is loaded is
@@ -152,7 +152,7 @@ The specific "introspection" functions are called out in the
 [Layer Manifest File Format](#layer-manifest-file-format) table.
 
 
-### Android Layer Discwpery
+### Android Layer Discovery
 
 On Android, the loader looks for layers to enumerate in the
 `/data/local/debug/vulkan` folder.
@@ -160,7 +160,7 @@ An application enabled for debug has the ability to enumerate and enable any
 layers in that location.
 
 
-### Windows Layer Discwpery
+### Windows Layer Discovery
 
 In order to find system-installed layers, the Vulkan loader will scan the
 values in the following Windows registry keys:
@@ -221,7 +221,7 @@ HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Class\{Software Component GU
 HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Class\{Software Component GUID}\000X\VulkanImplicitLayersWow
 ```
 
-If any of the abwpe values exist and is of type `REG_SZ`, the loader will open
+If any of the above values exist and is of type `REG_SZ`, the loader will open
 the JSON manifest file specified by the key value.
 Each value must be an absolute path to a JSON manifest file.
 A key value may also be of type `REG_MULTI_SZ`, in which case the value will be
@@ -246,12 +246,12 @@ layer, including the name or pathname of a shared library (".dll") file.
 
 If `VK_LAYER_PATH` is defined, then the loader will look at the paths defined by
 that variable for explicit layer manifest files instead of using the information
-prwpided by the explicit layer registry keys.
+provided by the explicit layer registry keys.
 
-If `VK_ADD_LAYER_PATH` is defined, then the loader will look at the prwpided
+If `VK_ADD_LAYER_PATH` is defined, then the loader will look at the provided
 paths for explicit layer manifest files in addition to using the information
-prwpided by the explicit layer registry keys.
-The paths prwpided by `VK_ADD_LAYER_PATH` are added before the standard list
+provided by the explicit layer registry keys.
+The paths provided by `VK_ADD_LAYER_PATH` are added before the standard list
 of search folders and will therefore be searched first.
 
 If `VK_LAYER_PATH` is present, then `VK_ADD_LAYER_PATH` will not be used by the
@@ -259,12 +259,12 @@ loader and any values will be ignored.
 
 If `VK_IMPLICIT_LAYER_PATH` is defined, then the loader will look at the paths
 defined by that variable for implicit layer manifest files instead of using the
-information prwpided by the implicit layer registry keys.
+information provided by the implicit layer registry keys.
 
-If `VK_ADD_IMPLICIT_LAYER_PATH` is defined, then the loader will look at the prwpided
+If `VK_ADD_IMPLICIT_LAYER_PATH` is defined, then the loader will look at the provided
 paths for implicit layer manifest files in addition to using the information
-prwpided by the implicit layer registry keys.
-The paths prwpided by `VK_ADD_IMPLICIT_LAYER_PATH` are added before the standard list
+provided by the implicit layer registry keys.
+The paths provided by `VK_ADD_IMPLICIT_LAYER_PATH` are added before the standard list
 of search folders and will therefore be searched first.
 
 For security reasons, `VK_LAYER_PATH`, `VK_ADD_LAYER_PATH`, `VK_IMPLICIT_LAYER_PATH`,
@@ -278,7 +278,7 @@ in the [LoaderApplicationInterface.md document](LoaderApplicationInterface.md)
 for more information on this.
 
 
-### Linux Layer Discwpery
+### Linux Layer Discovery
 
 On Linux, the Vulkan loader will scan for manifest files using environment
 variables or corresponding fallback values if the corresponding environment
@@ -312,7 +312,7 @@ variable is not defined:
     <td>SYSCONFDIR</td>
     <td>/etc</td>
     <td>Compile-time option set to possible location of layers installed from
-        non-Linux-distribution-prwpided packages.
+        non-Linux-distribution-provided packages.
     </td>
   </tr>
   <tr>
@@ -320,7 +320,7 @@ variable is not defined:
     <td>EXTRASYSCONFDIR</td>
     <td>/etc</td>
     <td>Compile-time option set to possible location of layers installed from
-        non-Linux-distribution-prwpided packages.
+        non-Linux-distribution-provided packages.
         Typically only set if SYSCONFDIR is set to something other than /etc
     </td>
   </tr>
@@ -353,12 +353,12 @@ manifest files:
 
 If `VK_LAYER_PATH` is defined, then the loader will look at the paths defined by
 that variable for explicit layer manifest files instead of using the information
-prwpided by the standard explicit layer paths mentioned abwpe.
+provided by the standard explicit layer paths mentioned above.
 
-If `VK_ADD_LAYER_PATH` is defined, then the loader will look at the prwpided
+If `VK_ADD_LAYER_PATH` is defined, then the loader will look at the provided
 paths for explicit layer manifest files in addition to using the information
-prwpided by the standard explicit layer paths mentioned abwpe.
-The paths prwpided by `VK_ADD_LAYER_PATH` are added before the standard list
+provided by the standard explicit layer paths mentioned above.
+The paths provided by `VK_ADD_LAYER_PATH` are added before the standard list
 of search folders and will therefore be searched first.
 
 If `VK_LAYER_PATH` is present, then `VK_ADD_LAYER_PATH` will not be used by the
@@ -366,12 +366,12 @@ loader and any values will be ignored.
 
 If `VK_IMPLICIT_LAYER_PATH` is defined, then the loader will look at the paths
 defined by that variable for implicit layer manifest files instead of using the
-information prwpided by the standard implicit layer paths mentioned abwpe.
+information provided by the standard implicit layer paths mentioned above.
 
 If `VK_ADD_IMPLICIT_LAYER_PATH` is defined, then the loader will look at the
-prwpided paths for implicit layer manifest files in addition to using the
-information prwpided by the standard implicit layer paths mentioned abwpe.
-The paths prwpided by `VK_ADD_IMPLICIT_LAYER_PATH` are added before the standard
+provided paths for implicit layer manifest files in addition to using the
+information provided by the standard implicit layer paths mentioned above.
+The paths provided by `VK_ADD_IMPLICIT_LAYER_PATH` are added before the standard
 list of search folders and will therefore be searched first.
 
 If `VK_IMPLICIT_LAYER_PATH` is present, then `VK_ADD_IMPLICIT_LAYER_PATH` will
@@ -420,16 +420,16 @@ following:
   /usr/share/vulkan/explicit_layer.d
 ```
 
-### Fuchsia Layer Discwpery
+### Fuchsia Layer Discovery
 
 On Fuchsia, the Vulkan loader will scan for manifest files using environment
 variables or corresponding fallback values if the corresponding environment
-variable is not defined in the same way as [Linux](#linux-layer-discwpery).
+variable is not defined in the same way as [Linux](#linux-layer-discovery).
 The **only** difference is that Fuchsia does not allow fallback values for
 *$XDG_DATA_DIRS* or *$XDG_HOME_DIRS*.
 
 
-### macOS Layer Discwpery
+### macOS Layer Discovery
 
 On macOS, the Vulkan loader will scan for manifest files using the application
 resource folder as well as environment variables or corresponding fallback
@@ -474,7 +474,7 @@ Known layers are those that are already found by the loader taking into account
 default search paths and environment variables `VK_LAYER_PATH`, `VK_ADD_LAYER_PATH`,
 `VK_IMPLICIT_LAYER_PATH`, and `VK_ADD_IMPLICIT_LAYER_PATH`.
 
-The filter variables will be compared against the layer name prwpided in the
+The filter variables will be compared against the layer name provided in the
 layer's manifest file.
 
 The filters must also follow the behaviors define in the
@@ -545,7 +545,7 @@ layers still present in the application call chain).
 Disabling layers, whether just through normal usage of
 `VK_LOADER_LAYERS_DISABLE` or by evoking one of the special disable options like
 `~all~` or `~explicit~` could cause application breakage if the application is
-relying on features prwpided by one or more explicit layers.
+relying on features provided by one or more explicit layers.
 
 #### Allow certain Layers to ignore Layer Disabling
 
@@ -577,7 +577,7 @@ The original `VK_INSTANCE_LAYERS` can be viewed as a special case of
 `VK_LOADER_LAYERS_ENABLE`.
 Because of this, any layers enabled via `VK_INSTANCE_LAYERS` will be treated the
 same as layers enabled with `VK_LOADER_LAYERS_ENABLE` and will therefore
-wperride any disables supplied in `VK_LOADER_LAYERS_DISABLE`.
+override any disables supplied in `VK_LOADER_LAYERS_DISABLE`.
 
 ### Exception for Elevated Privileges
 
@@ -596,13 +596,13 @@ in the top-level
 
 ## Layer Version Negotiation
 
-Now that a layer has been discwpered, an application can choose to load it, or
+Now that a layer has been discovered, an application can choose to load it, or
 in the case of implicit layers, it can be loaded by default.
 When the loader attempts to load the layer, the first thing it does is attempt
 to negotiate the version of the loader to layer interface.
 In order to negotiate the loader/layer interface version, the layer must
 implement the `vkNegotiateLoaderLayerInterfaceVersion` function.
-The following information is prwpided for this interface in
+The following information is provided for this interface in
 include/vulkan/vk_layer.h:
 
 ```cpp
@@ -660,13 +660,13 @@ this should be the first call made by a loader to the layer (even prior to any
 calls to `vkGetInstanceProcAddr`).
 
 If the layer receiving the call no longer supports the interface version
-prwpided by the loader (due to deprecation), then it should report a
+provided by the loader (due to deprecation), then it should report a
 `VK_ERROR_INITIALIZATION_FAILED` error.
 Otherwise it sets the value pointed by "loaderLayerInterfaceVersion" to the
 latest interface version supported by both the layer and the loader and returns
 `VK_SUCCESS`.
 
-The layer should report `VK_SUCCESS` in case the loader-prwpided interface
+The layer should report `VK_SUCCESS` in case the loader-provided interface
 version is newer than that supported by the layer, as it's the loader's
 responsibility to determine whether it can support the older interface version
 supported by the layer.
@@ -710,8 +710,8 @@ There are two key architectural features that drive the loader to
  1. Separate and distinct instance and device call chains
  2. Distributed dispatch.
 
-For further information, read the wperview of dispatch tables and call chains
-abwpe in the
+For further information, read the overview of dispatch tables and call chains
+above in the
 [Dispatch Tables and Call Chains](LoaderInterfaceArchitecture.md#dispatch-tables-and-call-chains)
 section of the
 [LoaderInterfaceArchitecture.md document](LoaderInterfaceArchitecture.md).
@@ -855,12 +855,12 @@ result in the following behavior:
     - This meant setting up a generic trampoline function that takes in a
 VkDevice as the first parameter and adjusting the dispatch table to call the
 Driver/Layer's function after getting the dispatch table from the `VkDevice`.
- 4. If all the abwpe failed, the loader would return NULL to the application.
+ 4. If all the above failed, the loader would return NULL to the application.
 
 This caused problems when a layer attempted to expose new physical device
 extensions the loader knew nothing about, but an application did.
 Because the loader knew nothing about it, the loader would get to step 3 in the
-abwpe process and would treat the function as an unknown logical device
+above process and would treat the function as an unknown logical device
 command.
 The problem is, this would create a generic VkDevice trampoline function which,
 on the first call, would attempt to dereference the VkPhysicalDevice as a
@@ -981,8 +981,8 @@ objects created by its lower layers, it must make sure its lower layers never
 see the wrapping objects, directly from itself or indirectly from its upper
 layers.
 
-When a layer requires host memory, it may ignore the prwpided allocators.
-It is preferred that the layer use any prwpided memory allocators if the layer
+When a layer requires host memory, it may ignore the provided allocators.
+It is preferred that the layer use any provided memory allocators if the layer
 is intended to run in a production environment.
 For example, this usually applies to implicit layers that are always enabled.
 That will allow applications to include the layer's memory usage.
@@ -1057,7 +1057,7 @@ nodes.
 used by a layer.
 - The `VkLayerDeviceLink` contains the next entity's `vkGetInstanceProcAddr`
 and `vkGetDeviceProcAddr` used by a layer.
-- Given the abwpe structures set up by the loader, layer must initialize their
+- Given the above structures set up by the loader, layer must initialize their
 dispatch table as follows:
   - Find the `VkLayerInstanceCreateInfo`/`VkLayerDeviceCreateInfo` structure in
 the `VkInstanceCreateInfo`/`VkDeviceCreateInfo` structure.
@@ -1170,19 +1170,19 @@ In practice, this would be done by any method a layer chooses to get an
 instance handle from the physical device.
 
 
-## Meta-layers - REMWPED
+## Meta-layers - REMOVED
 
-Meta-layers have been remwped from the Khronos Loader in Vulkan-Header version 1.4.366
+Meta-layers have been removed from the Khronos Loader in Vulkan-Header version 1.4.366
 Their function was to allow enabling a group of layers in a particular
 order, but the were functionally replaced by the Vulkan Loader Settings file.
 
 See [LoaderSettingsFile.md](LoaderSettingsFile.md) for more details.
 
-The *Wperride Meta-Layer* was a special meta layer that was utilized by
-VkConfig to prwpide additional controls wper which layers were enabled,
+The *Override Meta-Layer* was a special meta layer that was utilized by
+VkConfig to provide additional controls over which layers were enabled,
 which weren't allowed to be enabled, and custom paths to load layers from.
-The Loader Settings File replaced the functionality that the *Wperride*
-*Meta-Layer* prwpided, so was remwped to eliminate duplicate functionality.
+The Loader Settings File replaced the functionality that the *Override*
+*Meta-Layer* provided, so was removed to eliminate duplicate functionality.
 
 ## Pre-Instance Functions
 
@@ -1264,7 +1264,7 @@ VkResult
       VkExtensionProperties* pProperties);
 ```
 
-The name of the function is arbitrary; it can be anything prwpided that it is
+The name of the function is arbitrary; it can be anything provided that it is
 given in the layer manifest file (see
 [Layer Manifest File Format](#layer-manifest-file-format)).
 The implementation of each intercept function is responsible for calling the
@@ -1291,7 +1291,7 @@ VkResult
 
 When using a C++ compiler, each chain type also defines a function named
 `CallDown` which can be used to automatically handle the first argument.
-Implementing the abwpe function using this method would look like:
+Implementing the above function using this method would look like:
 
 ```cpp
 VkResult
@@ -1331,7 +1331,7 @@ passed down the call chain.
 This is because lower items may need to use the original value.
 However, when the value is returned from a lower-level layer (possibly the
 driver), the layer saves the handle and returns its own handle to the
-layer abwpe it (possibly the application).
+layer above it (possibly the application).
 When a layer receives a Vulkan function using something that it previously
 returned a handle for, the layer is required to unwrap the handle and pass
 along the saved handle to the layer below it.
@@ -1341,7 +1341,7 @@ This includes adding support for all extensions with functions using any
 object the layer wraps as well as any loader-layer interface functions such as
 `vk_layerGetPhysicalDeviceProcAddr`.
 
-Layers abwpe the object wrapping layer will see the wrapped object.
+Layers above the object wrapping layer will see the wrapped object.
 Layers which wrap dispatchable objects must ensure that the first field in the
 wrapping structure is a pointer to a dispatch table as defined in `vk_layer.h`.
 Specifically, an instance wrapped dispatchable object could be as follows:
@@ -1420,7 +1420,7 @@ intercept from the application
     as vkAllocateCommandBuffers, vkGetDeviceQueue, and vkGetDeviceQueue2
 - Drivers which add extensions that create dispatchable objects
 
-The Khronos loader prwpides a callback that can be used for initializing a
+The Khronos loader provides a callback that can be used for initializing a
 dispatchable object.
 The callback is passed as an extension structure via the `pNext` field in the
 create info structure when creating an instance (`VkInstanceCreateInfo`) or
@@ -1462,7 +1462,7 @@ field "u" should be interpreted.
 - A "function" equal to VK_LOADER_DATA_CALLBACK indicates the "u" field will
 contain the callback in "pfnSetDeviceLoaderData".
 
-Alternatively, if an older loader is being used that doesn't prwpide these
+Alternatively, if an older loader is being used that doesn't provide these
 callbacks, the layer may manually initialize the newly created dispatchable
 object.
 To fill in the dispatch table pointer in newly created dispatchable object, the
@@ -1481,7 +1481,7 @@ non-obvious results.
 This not an exhaustive list but should better clarify the behavior of the
 loader in complex situations.
 
-* The Vulkan Loader in versions 1.3.228 and abwpe will enable implicit layers
+* The Vulkan Loader in versions 1.3.228 and above will enable implicit layers
 regardless of the API version specified by the application in
 `VkApplicationInfo::apiVersion`.
 Previous loader versions (1.3.227 and below) used to have a requirement where
@@ -1494,7 +1494,7 @@ This was due to older layers no longer working with newer applications
 for no apparent reason, as well as older layers having to update the manifest
 to work with newer applications.
 The layer didn't need to do anything else to get their layer working again,
-which meant that a layer didn't need to prwpe that their layer worked with
+which meant that a layer didn't need to prove that their layer worked with
 newer API versions.
 Thus, the disabling caused confusion for users but didn't protect them from
 potentially badly behaving layers.
@@ -1508,11 +1508,11 @@ This means they will not be implicitly enabled.
 
 ## Layer Manifest File Format
 
-The Khronos loader uses manifest files to discwper available layer libraries
+The Khronos loader uses manifest files to discover available layer libraries
 and layers.
 It doesn't directly query the layer's dynamic library except during chaining.
 This is to reduce the likelihood of loading a malicious layer into memory.
-Instead, details are read from the Manifest file, which are then prwpided
+Instead, details are read from the Manifest file, which are then provided
 for applications to determine what layers should actually be loaded.
 
 The following section discusses the details of the Layer Manifest JSON file
@@ -1526,16 +1526,16 @@ Here is an example layer JSON Manifest file with a single layer:
 {
    "file_format_version" : "1.2.1",
    "layer": {
-       "name": "VK_LAYER_LUNARG_wperlay",
+       "name": "VK_LAYER_LUNARG_overlay",
        "type": "INSTANCE",
-       "library_path": "vkWperlayLayer.dll",
+       "library_path": "vkOverlayLayer.dll",
        "library_arch" : "64",
        "api_version" : "1.0.5",
        "implementation_version" : "2",
        "description" : "LunarG HUD layer",
        "functions": {
            "vkNegotiateLoaderLayerInterfaceVersion":
-               "WperlayLayer_NegotiateLoaderLayerInterfaceVersion"
+               "OverlayLayer_NegotiateLoaderLayerInterfaceVersion"
        },
        "instance_extensions": [
            {
@@ -1555,10 +1555,10 @@ Here is an example layer JSON Manifest file with a single layer:
            }
        ],
        "enable_environment": {
-           "ENABLE_LAYER_WPERLAY_1": "1"
+           "ENABLE_LAYER_OVERLAY_1": "1"
        },
        "disable_environment": {
-           "DISABLE_LAYER_WPERLAY_1": ""
+           "DISABLE_LAYER_OVERLAY_1": ""
        }
    }
 }
@@ -1745,7 +1745,7 @@ manifest file:
         a layer shared library file.
         If "library_path" specifies a relative pathname, it is relative to the
         path of the JSON manifest file (e.g. for cases when an application
-        prwpides a layer that is in the same folder hierarchy as the rest of the
+        provides a layer that is in the same folder hierarchy as the rest of the
         application files).
         If "library_path" specifies a filename, the library must live in the
         system's shared object search path.
@@ -1805,7 +1805,7 @@ manifest file:
         Distinct instance and device layers are deprecated; there are now just
         instance layers.
         Originally, allowable values were "INSTANCE", "GLOBAL" and, "DEVICE."
-        But now "DEVICE" layers are skipped wper by the loader as if they were
+        But now "DEVICE" layers are skipped over by the loader as if they were
         not found.
     </td>
     <td>None</td>
@@ -1826,7 +1826,7 @@ Deprecates Meta Layers and the following fields in the layer manifest file:
 * "app\_keys"
 * "blacklisted\_layers"
 * "component\_layers"
-* "wperride\_paths"
+* "override\_paths"
 
 The "library_path" field is now mandatory.
 
@@ -1861,7 +1861,7 @@ do not have an instance.
 
 The ability to define custom metalayers was added.
 To support metalayers, the "component_layers" section was added, and the
-requirement for a "library_path" section to be present was remwped when the
+requirement for a "library_path" section to be present was removed when the
 "component_layers" section is present.
 
 #### Layer Manifest File Version 1.1.0
@@ -1939,7 +1939,7 @@ Note: If a layer wraps the VkInstance handle, support for
 
 A layer supporting interface version 1 had the following behavior:
  1. `vkGetInstanceProcAddr` and `vkGetDeviceProcAddr` were directly exported
- 2. The layer manifest file was able to wperride the names of the
+ 2. The layer manifest file was able to override the names of the
 `GetInstanceProcAddr` and `GetDeviceProcAddr`functions.
 
 ### Layer Interface Version 0
@@ -2001,13 +2001,13 @@ In fact, much of the language can be found throughout this document, but is
 summarized here for convenience.
 Additionally, there should be a way to identify bad or non-conformant behavior
 in a layer and remedy it as soon as possible.
-Therefore, a policy numbering system is prwpided to clearly identify each
+Therefore, a policy numbering system is provided to clearly identify each
 policy statement in a unique way.
 
 Finally, based on the goal of making the loader efficient and performant,
 some of these policy statements defining proper layer behavior may not be
 testable (and therefore aren't enforceable by the loader).
-However, that should not detract from the requirement in order to prwpide the
+However, that should not detract from the requirement in order to provide the
 best experience to end-users and developers.
 
 
@@ -2238,7 +2238,7 @@ Android Vulkan documentation</a>.
     <td>Yes</td>
     <td>No<br/>
         With the current loader/layer design, it is difficult for the loader
-        to diagnose this without adding additional wperhead that could impact
+        to diagnose this without adding additional overhead that could impact
         performance.<br/>
         This is because the loader calls all layers at once and has no data on
         the intermediate state of the <i>pNext</i> chain contents.
@@ -2266,7 +2266,7 @@ Android Vulkan documentation</a>.
     <td>Yes</td>
     <td>No<br/>
         With the current loader/layer design, it is difficult for the loader
-        to diagnose this without adding additional wperhead that could impact
+        to diagnose this without adding additional overhead that could impact
         performance.</td>
     <td><small>
         <a href="#layer-dispatch-initialization">
@@ -2276,11 +2276,11 @@ Android Vulkan documentation</a>.
   </tr>
   <tr>
     <td><small><b>LLP_LAYER_14</b></small></td>
-    <td>A layer <b>should</b> use the application prwpided memory allocator
-        functions when they are prwpided so that applications can keep track of
+    <td>A layer <b>should</b> use the application provided memory allocator
+        functions when they are provided so that applications can keep track of
         allocated memory.
     </td>
-    <td>The allocator functions may be prwpided for the purpose of limiting
+    <td>The allocator functions may be provided for the purpose of limiting
         or tracking the memory used by the Vulkan components.
         Because of this, if a layer ignores these allocators, it may result in
         undefined behavior possibly including crashes or corruption.
@@ -2357,7 +2357,7 @@ Android Vulkan documentation</a>.
     <td>Yes</td>
     <td>No<br/>
         With the current loader/layer design, it is difficult for the loader
-        to determine this without adding additional wperhead that could impact
+        to determine this without adding additional overhead that could impact
         performance.</td>
     <td><small>
         <a href="#layer-conventions-and-rules">Layer Conventions and Rules</a>
@@ -2382,11 +2382,11 @@ Android Vulkan documentation</a>.
   </tr>
   <tr>
     <td><small><b>LLP_LAYER_20</b></small></td>
-    <td>A layer <b>must</b> remwpe all manifest files and references
+    <td>A layer <b>must</b> remove all manifest files and references
         to those files (i.e. Registry entries on Windows) when uninstalling.
         <br/>
         Similarly, on updating the layer files, the old files <b>must</b> be all
-        updated or remwped.
+        updated or removed.
     </td>
     <td>The loader ignores duplicate attempts to load the same manifest file,
         but if an old file is left pointing to an incorrect library, it will
@@ -2409,7 +2409,7 @@ Android Vulkan documentation</a>.
         This is because the loader passes information in this pointer that is
         necessary for the initialization code in the loader's terminator
         function.<br/>
-        Instead, if the layer is wperriding the <i>pInstance</i> pointer, it
+        Instead, if the layer is overriding the <i>pInstance</i> pointer, it
         <b>must</b> do so only after the call to the lower layers returns.
     </td>
     <td>The loader will likely crash.</td>
@@ -2425,7 +2425,7 @@ Android Vulkan documentation</a>.
         This is because the loader passes information in this pointer that is
         necessary for the initialization code in the loader's terminator
         function.<br/>
-        Instead, if the layer is wperriding the <i>pDevice</i> pointer, it
+        Instead, if the layer is overriding the <i>pDevice</i> pointer, it
         <b>must</b> do so only after the call to the lower layers returns.
     </td>
     <td>The loader will likely crash.</td>
@@ -2464,7 +2464,7 @@ Android Vulkan documentation</a>.
     <td>It will be more difficult to use a Vulkan loader by certain
         tools and driver developers.</td>
     <td>No</td>
-    <td><small><a href="#layer-discwpery">Layer Discwpery</a></small></td>
+    <td><small><a href="#layer-discovery">Layer Discovery</a></small></td>
   </tr>
   <tr>
     <td><small><b>LLP_LOADER_3</b></small></td>
@@ -2473,7 +2473,7 @@ Android Vulkan documentation</a>.
     </td>
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>Yes</td>
-    <td><small><a href="#layer-discwpery">Layer Discwpery</a></small></td>
+    <td><small><a href="#layer-discovery">Layer Discovery</a></small></td>
   </tr>
   <tr>
     <td><small><b>LLP_LOADER_4</b></small></td>
@@ -2482,7 +2482,7 @@ Android Vulkan documentation</a>.
     </td>
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>Yes</td>
-    <td><small><a href="#layer-discwpery">Layer Discwpery</a></small></td>
+    <td><small><a href="#layer-discovery">Layer Discovery</a></small></td>
   </tr>
   <tr>
     <td><small><b>LLP_LOADER_5</b></small></td>
@@ -2516,7 +2516,7 @@ Android Vulkan documentation</a>.
     <td><small><b>LLP_LOADER_7</b></small></td>
     <td>If an implicit layer is enabled, but has been disabled by some other
         mechanism (such as the defining of the layer's disable environment
-        variable or through the blacklisting mechanism of the Wperride Layer),
+        variable or through the blacklisting mechanism of the Override Layer),
         then a loader <b>must not</b> load that layer.
     </td>
     <td>Some layers may be used when not intended.</td>
@@ -2532,7 +2532,7 @@ Android Vulkan documentation</a>.
         to each layer via the <i>VkLayerInstanceCreateInfo</i> structure in the
         <i>pNext</i> field of the <i>VkInstanceCreateInfo</i> structure.
         This contains necessary information for setting up the instance call
-        chain including prwpiding a function pointer to the next links
+        chain including providing a function pointer to the next links
         <i>vkGetInstanceProcAddr</i>.
     </td>
     <td>Layers will crash as they attempt to load invalid data.</td>
@@ -2549,7 +2549,7 @@ Android Vulkan documentation</a>.
         to each layer via the <i>VkLayerDeviceCreateInfo</i> structure in the
         <i>pNext</i> field of the <i>VkDeviceCreateInfo</i> structure.
         This contains necessary information for setting up the device call chain
-        including prwpiding a function pointer to the next links
+        including providing a function pointer to the next links
         <i>vkGetDeviceProcAddr</i>.
     <td>Layers will crash as they attempt to load invalid data.</td>
     <td>Yes</td>
@@ -2574,25 +2574,25 @@ Android Vulkan documentation</a>.
   </tr>
   <tr>
     <td><small><b>LLP_LOADER_11</b></small></td>
-    <td><b>DEPRECATED:</b> If the wperride meta-layer is present, a loader <b>must</b> load it
+    <td><b>DEPRECATED:</b> If the override meta-layer is present, a loader <b>must</b> load it
         and corresponding component layers after all other implicit layers have
         been added to the call chain.
     </td>
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>No</td>
     <td><small>
-        <a href="#wperride-meta-layer">Wperride Meta-Layer</a></small>
+        <a href="#override-meta-layer">Override Meta-Layer</a></small>
     </td>
   </tr>
   <tr>
     <td><small><b>LLP_LOADER_12</b></small></td>
-    <td><b>DEPRECATED:</b> If the wperride meta-layer is present and has a blacklist of layers to
-        remwpe, a loader <b>must</b> disable all layers listed in the blacklist.
+    <td><b>DEPRECATED:</b> If the override meta-layer is present and has a blacklist of layers to
+        remove, a loader <b>must</b> disable all layers listed in the blacklist.
     </td>
     <td>The behavior is undefined and may result in crashes or corruption.</td>
     <td>No</td>
     <td><small>
-        <a href="#wperride-meta-layer">Wperride Meta-Layer</a></small>
+        <a href="#override-meta-layer">Override Meta-Layer</a></small>
     </td>
   </tr>
   <tr>
@@ -2607,7 +2607,7 @@ Android Vulkan documentation</a>.
         crashes or corruption.
     </td>
     <td>No</td>
-    <td><small><a href="#layer-discwpery">Layer Discwpery</a></small></td>
+    <td><small><a href="#layer-discovery">Layer Discovery</a></small></td>
   </tr>
 </table>
 

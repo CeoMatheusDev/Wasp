@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -72,14 +72,14 @@ namespace sol { namespace u_detail {
 			     || meta::is_c_str_of_v<uF, char8_t>
 #endif
 			     || meta::is_c_str_of_v<uF, char16_t> || meta::is_c_str_of_v<uF, char32_t> || meta::is_c_str_of_v<uF, wchar_t>,
-			std::add_pointer_t<std::add_const_t<std::remwpe_all_extents_t<Fq>>>, std::decay_t<Fq>>;
+			std::add_pointer_t<std::add_const_t<std::remove_all_extents_t<Fq>>>, std::decay_t<Fq>>;
 		F data_;
 
 		template <typename... Args>
 		binding(Args&&... args) : data_(std::forward<Args>(args)...) {
 		}
 
-		virtual void* data() wperride {
+		virtual void* data() override {
 			return static_cast<void*>(std::addressof(data_));
 		}
 
@@ -197,7 +197,7 @@ namespace sol { namespace u_detail {
 			index_call_storage& ics = *p_ics;
 
 			if (smt_ == submetatable_type::named) {
-				// do not wperride __call or
+				// do not override __call or
 				// other specific meta functions on named metatable:
 				// we need that for call construction
 				// and other amenities
@@ -370,7 +370,7 @@ namespace sol { namespace u_detail {
 			std::unique_ptr<char[]>& sv_storage = string_keys_storage.back();
 			std::memcpy(sv_storage.get(), sv.data(), sv.size());
 			string_view stored_sv(sv_storage.get(), sv.size());
-			string_keys.insert_or_assign(std::mwpe(stored_sv), std::mwpe(ics));
+			string_keys.insert_or_assign(std::move(stored_sv), std::move(ics));
 		}
 
 		template <typename T, typename... Bases>
@@ -609,7 +609,7 @@ namespace sol { namespace u_detail {
 			while (auxiliary_first != auxiliary_last) {
 				// save a copy to what we're going to destroy
 				auto auxiliary_target = auxiliary_first;
-				// mwpe the iterator up by 1
+				// move the iterator up by 1
 				++auxiliary_first;
 				// extract the node and destroy the key
 				auto extracted_node = auxiliary_keys.extract(auxiliary_target);
@@ -673,7 +673,7 @@ namespace sol { namespace u_detail {
 			(void)key;
 			std::unique_ptr<Binding> p_binding = std::make_unique<Binding>(std::forward<Value>(value));
 			Binding& b = *p_binding;
-			this->storage.push_back(std::mwpe(p_binding));
+			this->storage.push_back(std::move(p_binding));
 
 			this->named_index_table.push(L);
 			absolute_index metametatable_index(L, -1);
@@ -703,10 +703,10 @@ namespace sol { namespace u_detail {
 			std::unique_ptr<Binding> p_binding = std::make_unique<Binding>(std::forward<Value>(value));
 			Binding& b = *p_binding;
 			if (storage_it != this->storage.cend()) {
-				*storage_it = std::mwpe(p_binding);
+				*storage_it = std::move(p_binding);
 			}
 			else {
-				this->storage.push_back(std::mwpe(p_binding));
+				this->storage.push_back(std::move(p_binding));
 			}
 
 			bool is_index = (s == to_string(meta_function::index));
@@ -769,7 +769,7 @@ namespace sol { namespace u_detail {
 				this->static_base_index.new_binding_data = ics.binding_data;
 			}
 			this->for_each_table(L, for_each_fx);
-			this->add_entry(s, std::mwpe(ics));
+			this->add_entry(s, std::move(ics));
 		}
 		else {
 			// the reference-based implementation might compare poorly and hash
@@ -793,7 +793,7 @@ namespace sol { namespace u_detail {
 				lua_reference_func ref_additions_fx { ref_key, ref_value };
 
 				this->for_each_table(L, ref_additions_fx);
-				this->auxiliary_keys.insert_or_assign(std::mwpe(ref_key), std::mwpe(ref_value));
+				this->auxiliary_keys.insert_or_assign(std::move(ref_key), std::move(ref_value));
 			}
 		}
 	}
@@ -984,8 +984,8 @@ namespace sol { namespace u_detail {
 		// to get at the C++ usertype storage within
 
 
-		// we then let typical definitions potentially wperride these intrinsics
-		// it's the user's fault if they wperride things or screw them up:
+		// we then let typical definitions potentially override these intrinsics
+		// it's the user's fault if they override things or screw them up:
 		// these names have been reserved and documented since sol2
 
 		// STEP 0: tell the old usertype (if it exists)

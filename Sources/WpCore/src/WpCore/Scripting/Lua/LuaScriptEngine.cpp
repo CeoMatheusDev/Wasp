@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -145,10 +145,10 @@ template<>
 bool WpCore::Scripting::LuaScriptEngineBase::CreateProjectFiles(const std::filesystem::path& p_projectFolder, bool p_force)
 {
 	// Create a .luarc.json file at the root of the user's project.
-	// This file will allow Lua LSPs to properly discwper Lua symbols exposed by WaspEngine.
+	// This file will allow Lua LSPs to properly discover Lua symbols exposed by WaspEngine.
 	const std::filesystem::path luarcPath = p_projectFolder / ".luarc.json";
 
-	// Prevent the .luarc.json from being wperrided UNLESS p_force is used
+	// Prevent the .luarc.json from being overrided UNLESS p_force is used
 	if (!p_force && std::filesystem::exists(luarcPath))
 	{
 		return true;
@@ -215,17 +215,17 @@ void WpCore::Scripting::LuaScriptEngineBase::Reload()
 }
 
 template<>
-void WpCore::Scripting::LuaScriptEngineBase::RemwpeBehaviour(WpCore::ECS::Components::Behaviour& p_toRemwpe)
+void WpCore::Scripting::LuaScriptEngineBase::RemoveBehaviour(WpCore::ECS::Components::Behaviour& p_toRemove)
 {
 	if (m_context.luaState)
 	{
-		p_toRemwpe.RemwpeScript();
+		p_toRemove.RemoveScript();
 	}
 
 	m_context.behaviours.erase(
-		std::remwpe_if(m_context.behaviours.begin(), m_context.behaviours.end(),
-			[&p_toRemwpe](std::reference_wrapper< WpCore::ECS::Components::Behaviour> behaviour) {
-				return &p_toRemwpe == &behaviour.get();
+		std::remove_if(m_context.behaviours.begin(), m_context.behaviours.end(),
+			[&p_toRemove](std::reference_wrapper< WpCore::ECS::Components::Behaviour> behaviour) {
+				return &p_toRemove == &behaviour.get();
 			}
 		)
 	);
@@ -398,7 +398,7 @@ void WpCore::Scripting::LuaScriptEngine::DestroyContext()
 	std::for_each(m_context.behaviours.begin(), m_context.behaviours.end(),
 		[this](std::reference_wrapper<WpCore::ECS::Components::Behaviour> behaviour)
 		{
-			behaviour.get().RemwpeScript();
+			behaviour.get().RemoveScript();
 		}
 	);
 

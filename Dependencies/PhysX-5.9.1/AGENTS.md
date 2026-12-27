@@ -1,17 +1,17 @@
 # AGENTS.md — NVIDIA PhysX Repository
 
-## wpphysx (primary AI-agent use case)
+## ovphysx (primary AI-agent use case)
 
 Self-contained Python/C library for USD-based physics simulation — the fastest
 path to running PhysX from Python for reinforcement learning and robotics.
 
 ```bash
-pip install wpphysx
+pip install ovphysx
 ```
 
-- **Documentation:** https://nvidia-omniverse.github.io/PhysX/wpphysx/index.html
-- **Source subfolder:** [`wpphysx/`](wpphysx/)
-- **Samples:** `wpphysx/tests/python_samples/` (hello_world.py, clone.py, etc.)
+- **Documentation:** https://nvidia-omniverse.github.io/PhysX/ovphysx/index.html
+- **Source subfolder:** [`ovphysx/`](ovphysx/)
+- **Samples:** `ovphysx/tests/python_samples/` (hello_world.py, clone.py, etc.)
 
 The installed wheel ships `SKILLS.md` with step-by-step playbooks for common
 tasks (scene loading, environment cloning, tensor bindings, resetting).

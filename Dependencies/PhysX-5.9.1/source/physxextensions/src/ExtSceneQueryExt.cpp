@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -55,7 +55,7 @@ PxI32 PxSceneQueryExt::raycastMultiple(	const PxScene& scene,
 			hitBuffer[buf.nbTouches] = buf.block;
 			return PxI32(buf.nbTouches+1);
 		}
-		else // wperflow, drop the last touch
+		else // overflow, drop the last touch
 		{
 			hitBuffer[hitBufferSize-1] = buf.block;
 			return -1;
@@ -116,7 +116,7 @@ PxI32 PxSceneQueryExt::sweepMultiple(	const PxScene& scene,
 			hitBuffer[buf.nbTouches] = buf.block;
 			return PxI32(buf.nbTouches+1);
 		}
-		else // wperflow, drop the last touch
+		else // overflow, drop the last touch
 		{
 			hitBuffer[hitBufferSize-1] = buf.block;
 			return -1;
@@ -126,16 +126,16 @@ PxI32 PxSceneQueryExt::sweepMultiple(	const PxScene& scene,
 		return PxI32(buf.nbTouches);
 }
 
-PxI32 PxSceneQueryExt::wperlapMultiple(	const PxScene& scene,
+PxI32 PxSceneQueryExt::overlapMultiple(	const PxScene& scene,
 										const PxGeometry& geometry, const PxTransform& pose,
-										PxWperlapHit* hitBuffer, PxU32 hitBufferSize,
+										PxOverlapHit* hitBuffer, PxU32 hitBufferSize,
 										const PxSceneQueryFilterData& filterData,
 										PxSceneQueryFilterCallback* filterCall)
 {
 	PxQueryFilterData fd1 = filterData;
 	fd1.flags |= PxQueryFlag::eNO_BLOCK;
-	PxWperlapBuffer buf(hitBuffer, hitBufferSize);
-	scene.wperlap(geometry, pose, buf, fd1, filterCall);
+	PxOverlapBuffer buf(hitBuffer, hitBufferSize);
+	scene.overlap(geometry, pose, buf, fd1, filterCall);
 	if(buf.hasBlock)
 	{
 		if(buf.nbTouches < hitBufferSize)
@@ -143,7 +143,7 @@ PxI32 PxSceneQueryExt::wperlapMultiple(	const PxScene& scene,
 			hitBuffer[buf.nbTouches] = buf.block;
 			return PxI32(buf.nbTouches+1);
 		}
-		else // wperflow, drop the last touch
+		else // overflow, drop the last touch
 		{
 			hitBuffer[hitBufferSize-1] = buf.block;
 			return -1;
@@ -153,16 +153,16 @@ PxI32 PxSceneQueryExt::wperlapMultiple(	const PxScene& scene,
 		return PxI32(buf.nbTouches);
 }
 
-bool PxSceneQueryExt::wperlapAny(	const PxScene& scene,
+bool PxSceneQueryExt::overlapAny(	const PxScene& scene,
 									const PxGeometry& geometry, const PxTransform& pose,
-									PxWperlapHit& hit,
+									PxOverlapHit& hit,
 									const PxSceneQueryFilterData& filterData,
 									PxSceneQueryFilterCallback* filterCall)
 {
 	PxSceneQueryFilterData fdAny = filterData;
 	fdAny.flags |= (PxQueryFlag::eANY_HIT | PxQueryFlag::eNO_BLOCK);
-	PxWperlapBuffer buf;
-	scene.wperlap(geometry, pose, buf, fdAny, filterCall);
+	PxOverlapBuffer buf;
+	scene.overlap(geometry, pose, buf, fdAny, filterCall);
 	hit = buf.block;
 	return buf.hasBlock;
 }
@@ -189,7 +189,7 @@ namespace
 		const PxQueryCache* cache;
 		PxReal inflation;
 	};
-	struct Wperlap
+	struct Overlap
 	{
 		PxGeometryHolder geometry;
 		PxTransform pose;
@@ -199,16 +199,16 @@ namespace
 }
 
 template<typename HitType>
-struct NpWperflowBuffer : PxHitBuffer<HitType>
+struct NpOverflowBuffer : PxHitBuffer<HitType>
 {
-	bool wperflow;
+	bool overflow;
 	bool processCalled;
 	PxU32 saveNbTouches;
-	NpWperflowBuffer(HitType* hits, PxU32 count) : PxHitBuffer<HitType>(hits, count), wperflow(false), processCalled(false), saveNbTouches(0)
+	NpOverflowBuffer(HitType* hits, PxU32 count) : PxHitBuffer<HitType>(hits, count), overflow(false), processCalled(false), saveNbTouches(0)
 	{
 	}
 
-	virtual PxAgain processTouches(const HitType* /*hits*/, PxU32 /*count*/) PX_WPERRIDE
+	virtual PxAgain processTouches(const HitType* /*hits*/, PxU32 /*count*/) PX_OVERRIDE
 	{
 		if (processCalled)
 			return false;
@@ -217,11 +217,11 @@ struct NpWperflowBuffer : PxHitBuffer<HitType>
 		return true;
 	}
 
-	virtual void finalizeQuery() PX_WPERRIDE
+	virtual void finalizeQuery() PX_OVERRIDE
 	{
 		if (processCalled)
 		{
-			wperflow = (this->nbTouches > 0);
+			overflow = (this->nbTouches > 0);
 			this->nbTouches = saveNbTouches;
 		}
 	}
@@ -238,31 +238,31 @@ public:
 		PxQueryFilterCallback* queryFilterCallback,
 		PxRaycastBuffer* raycastBuffers, Raycast* raycastQueries, const PxU32 maxNbRaycasts, PxRaycastHit* raycastTouches, const PxU32 maxNbRaycastTouches,
 		PxSweepBuffer* sweepBuffers, Sweep* sweepQueries, const PxU32 maxNbSweeps, PxSweepHit* sweepTouches, const PxU32 maxNbSweepTouches,
-		PxWperlapBuffer* wperlapBuffers, Wperlap* wperlapQueries, const PxU32 maxNbWperlaps, PxWperlapHit* wperlapTouches, const PxU32 maxNbWperlapTouches);
+		PxOverlapBuffer* overlapBuffers, Overlap* overlapQueries, const PxU32 maxNbOverlaps, PxOverlapHit* overlapTouches, const PxU32 maxNbOverlapTouches);
 
 	~ExtBatchQuery() {}
 
-	virtual void release() PX_WPERRIDE;
+	virtual void release() PX_OVERRIDE;
 
 	virtual PxRaycastBuffer* raycast(
 		const PxVec3& origin, const PxVec3& unitDir, const PxReal distance, const PxU16 maxNbTouches,
 		PxHitFlags hitFlags = PxHitFlags(PxHitFlag::eDEFAULT),
 		const PxQueryFilterData& filterData = PxQueryFilterData(),
-		const PxQueryCache* cache = NULL) PX_WPERRIDE;
+		const PxQueryCache* cache = NULL) PX_OVERRIDE;
 
 	virtual PxSweepBuffer* sweep(
 		const PxGeometry& geometry, const PxTransform& pose, const PxVec3& unitDir, const PxReal distance, const PxU16 maxNbTouches,
 		PxHitFlags hitFlags = PxHitFlags(PxHitFlag::eDEFAULT),
 		const PxQueryFilterData& filterData = PxQueryFilterData(),
 		const PxQueryCache* cache = NULL,
-		const PxReal inflation = 0.f) PX_WPERRIDE;
+		const PxReal inflation = 0.f) PX_OVERRIDE;
 
-	virtual PxWperlapBuffer* wperlap(
+	virtual PxOverlapBuffer* overlap(
 		const PxGeometry& geometry, const PxTransform& pose, PxU16 maxNbTouches = 0,
 		const PxQueryFilterData& filterData = PxQueryFilterData(),
-		const PxQueryCache* cache = NULL) PX_WPERRIDE;
+		const PxQueryCache* cache = NULL) PX_OVERRIDE;
 
-	virtual void execute() PX_WPERRIDE;
+	virtual void execute() PX_OVERRIDE;
 
 private:
 
@@ -322,7 +322,7 @@ private:
 			return buffer;
 		}
 
-		static void performQuery(const PxScene& scene, const Raycast& query, NpWperflowBuffer<PxRaycastHit>& hitBuffer, PxQueryFilterCallback* qfcb)
+		static void performQuery(const PxScene& scene, const Raycast& query, NpOverflowBuffer<PxRaycastHit>& hitBuffer, PxQueryFilterCallback* qfcb)
 		{
 			scene.raycast(
 				query.origin, query.unitDir, query.distance,
@@ -332,7 +332,7 @@ private:
 				query.cache);
 		}
 
-		static void performQuery(const PxScene& scene, const Sweep& query, NpWperflowBuffer<PxSweepHit>& hitBuffer, PxQueryFilterCallback* qfcb)
+		static void performQuery(const PxScene& scene, const Sweep& query, NpOverflowBuffer<PxSweepHit>& hitBuffer, PxQueryFilterCallback* qfcb)
 		{
 			scene.sweep(
 				query.geometry.any(), query.pose, query.unitDir, query.distance,
@@ -343,9 +343,9 @@ private:
 				query.inflation);
 		}
 
-		static void performQuery(const PxScene& scene, const Wperlap& query, NpWperflowBuffer<PxWperlapHit>& hitBuffer, PxQueryFilterCallback* qfcb)
+		static void performQuery(const PxScene& scene, const Overlap& query, NpOverflowBuffer<PxOverlapHit>& hitBuffer, PxQueryFilterCallback* qfcb)
 		{
-			scene.wperlap(
+			scene.overlap(
 				query.geometry.any(), query.pose,
 				hitBuffer,
 				query.filterData, qfcb,
@@ -385,17 +385,17 @@ private:
 					}
 				}
 
-				bool wperflow = false;
+				bool overflow = false;
 				{
-					PX_ALIGN(16, NpWperflowBuffer<HitType> wperflowBuffer)(mBuffers[i].touches, mBuffers[i].maxNbTouches);
-					performQuery(scene, mQueries[i], wperflowBuffer, qfcb);
-					wperflow = wperflowBuffer.wperflow || noTouchesRemaining;
-					mBuffers[i].hasBlock = wperflowBuffer.hasBlock;
-					mBuffers[i].block = wperflowBuffer.block;
-					mBuffers[i].nbTouches = wperflowBuffer.nbTouches;
+					PX_ALIGN(16, NpOverflowBuffer<HitType> overflowBuffer)(mBuffers[i].touches, mBuffers[i].maxNbTouches);
+					performQuery(scene, mQueries[i], overflowBuffer, qfcb);
+					overflow = overflowBuffer.overflow || noTouchesRemaining;
+					mBuffers[i].hasBlock = overflowBuffer.hasBlock;
+					mBuffers[i].block = overflowBuffer.block;
+					mBuffers[i].nbTouches = overflowBuffer.nbTouches;
 				}
 
-				if(wperflow)
+				if(overflow)
 				{
 					mBuffers[i].maxNbTouches = 0xffffffff;
 				}
@@ -411,7 +411,7 @@ private:
 
 	Query<PxRaycastHit, Raycast> mRaycasts;
 	Query<PxSweepHit, Sweep> mSweeps;
-	Query<PxWperlapHit, Wperlap> mWperlaps;
+	Query<PxOverlapHit, Overlap> mOverlaps;
 };
 
 template<typename HitType>
@@ -503,13 +503,13 @@ template <typename HitType, typename QueryType> PxU8* parseDesc
 
 PxBatchQueryExt* create
 (const PxScene& scene, PxQueryFilterCallback* queryFilterCallback,
- const ExtBatchQueryDesc<PxRaycastHit>& raycastDesc, const ExtBatchQueryDesc<PxSweepHit>& sweepDesc, const ExtBatchQueryDesc<PxWperlapHit>& wperlapDesc)
+ const ExtBatchQueryDesc<PxRaycastHit>& raycastDesc, const ExtBatchQueryDesc<PxSweepHit>& sweepDesc, const ExtBatchQueryDesc<PxOverlapHit>& overlapDesc)
 {
 	const PxU32 byteSize =
 		sizeof(ExtBatchQuery) +
 		computeByteSize<PxRaycastHit, Raycast>(raycastDesc) +
 		computeByteSize<PxSweepHit, Sweep>(sweepDesc) +
-		computeByteSize<PxWperlapHit, Wperlap>(wperlapDesc);
+		computeByteSize<PxOverlapHit, Overlap>(overlapDesc);
 
 	PxAllocatorCallback& allocator = *PxGetAllocatorCallback();
 
@@ -532,12 +532,12 @@ PxBatchQueryExt* create
 	PxU32 maxNbSweepTouches = 0;
 	buf = parseDesc<PxSweepHit, Sweep>(buf, sweepDesc, sweepBuffers, sweepQueries, maxNbSweeps, sweepTouches, maxNbSweepTouches);
 
-	PxHitBuffer<PxWperlapHit>* wperlapBuffers = NULL;
-	Wperlap* wperlapQueries = NULL;
-	PxU32 maxNbWperlaps = 0;
-	PxWperlapHit* wperlapTouches = NULL;
-	PxU32 maxNbWperlapTouches = 0;
-	buf = parseDesc<PxWperlapHit, Wperlap>(buf, wperlapDesc, wperlapBuffers, wperlapQueries, maxNbWperlaps, wperlapTouches, maxNbWperlapTouches);
+	PxHitBuffer<PxOverlapHit>* overlapBuffers = NULL;
+	Overlap* overlapQueries = NULL;
+	PxU32 maxNbOverlaps = 0;
+	PxOverlapHit* overlapTouches = NULL;
+	PxU32 maxNbOverlapTouches = 0;
+	buf = parseDesc<PxOverlapHit, Overlap>(buf, overlapDesc, overlapBuffers, overlapQueries, maxNbOverlaps, overlapTouches, maxNbOverlapTouches);
 
 	PX_ASSERT((reinterpret_cast<PxU8*>(bq) + byteSize) == buf);
 
@@ -545,7 +545,7 @@ PxBatchQueryExt* create
 		scene, queryFilterCallback,
 		raycastBuffers, raycastQueries, maxNbRaycasts, raycastTouches, maxNbRaycastTouches,
 		sweepBuffers, sweepQueries, maxNbSweeps, sweepTouches, maxNbSweepTouches,
-		wperlapBuffers, wperlapQueries, maxNbWperlaps, wperlapTouches, maxNbWperlapTouches);
+		overlapBuffers, overlapQueries, maxNbOverlaps, overlapTouches, maxNbOverlapTouches);
 
 	return bq;
 }
@@ -554,26 +554,26 @@ PxBatchQueryExt* physx::PxCreateBatchQueryExt(
 	const PxScene& scene, PxQueryFilterCallback* queryFilterCallback,
 	const PxU32 maxNbRaycasts, const PxU32 maxNbRaycastTouches,
 	const PxU32 maxNbSweeps, const PxU32 maxNbSweepTouches,
-	const PxU32 maxNbWperlaps, const PxU32 maxNbWperlapTouches)
+	const PxU32 maxNbOverlaps, const PxU32 maxNbOverlapTouches)
 {
 	PX_CHECK_AND_RETURN_NULL(!((0 != maxNbRaycastTouches) && (0 == maxNbRaycasts)),
 		"PxCreateBatchQueryExt - maxNbRaycastTouches is non-zero but maxNbRaycasts is zero");
 	PX_CHECK_AND_RETURN_NULL(!((0 != maxNbSweepTouches) && (0 == maxNbSweeps)),
 		"PxCreateBatchQueryExt - maxNbSweepTouches is non-zero but maxNbSweeps is zero");
-	PX_CHECK_AND_RETURN_NULL(!((0 != maxNbWperlapTouches) && (0 == maxNbWperlaps)),
-		"PxCreateBatchQueryExt - maxNbWperlaps is non-zero but maxNbWperlaps is zero");
+	PX_CHECK_AND_RETURN_NULL(!((0 != maxNbOverlapTouches) && (0 == maxNbOverlaps)),
+		"PxCreateBatchQueryExt - maxNbOverlaps is non-zero but maxNbOverlaps is zero");
 
 	return create(scene, queryFilterCallback,
 		ExtBatchQueryDesc<PxRaycastHit>(maxNbRaycasts, maxNbRaycastTouches),
 		ExtBatchQueryDesc<PxSweepHit>(maxNbSweeps, maxNbSweepTouches),
-		ExtBatchQueryDesc<PxWperlapHit>(maxNbWperlaps, maxNbWperlapTouches));
+		ExtBatchQueryDesc<PxOverlapHit>(maxNbOverlaps, maxNbOverlapTouches));
 }
 
 PxBatchQueryExt* physx::PxCreateBatchQueryExt(
 	const PxScene& scene, PxQueryFilterCallback* queryFilterCallback,
 	PxRaycastBuffer* raycastBuffers, const PxU32 maxNbRaycasts, PxRaycastHit* raycastTouches, const PxU32 maxNbRaycastTouches,
 	PxSweepBuffer* sweepBuffers, const PxU32 maxNbSweeps, PxSweepHit* sweepTouches, const PxU32 maxNbSweepTouches,
-	PxWperlapBuffer* wperlapBuffers, const PxU32 maxNbWperlaps, PxWperlapHit* wperlapTouches, const PxU32 maxNbWperlapTouches)
+	PxOverlapBuffer* overlapBuffers, const PxU32 maxNbOverlaps, PxOverlapHit* overlapTouches, const PxU32 maxNbOverlapTouches)
 {
 	PX_CHECK_AND_RETURN_NULL(!(!raycastTouches && (maxNbRaycastTouches != 0)),
 		"PxCreateBatchQueryExt - maxNbRaycastTouches > 0 but raycastTouches is NULL");
@@ -589,17 +589,17 @@ PxBatchQueryExt* physx::PxCreateBatchQueryExt(
 	PX_CHECK_AND_RETURN_NULL(!(!sweepBuffers && sweepTouches),
 		"PxCreateBatchQueryExt - sweepBuffers is NULL but sweepTouches is non-NULL");
 
-	PX_CHECK_AND_RETURN_NULL(!(!wperlapTouches && (maxNbWperlapTouches != 0)),
-		"PxCreateBatchQueryExt - maxNbWperlapTouches > 0 but wperlapTouches is NULL");
-	PX_CHECK_AND_RETURN_NULL(!(!wperlapBuffers && (maxNbWperlaps != 0)),
-		"PxCreateBatchQueryExt - maxNbWperlaps > 0 but wperlapBuffers is NULL");
-	PX_CHECK_AND_RETURN_NULL(!(!wperlapBuffers && wperlapTouches),
-		"PxCreateBatchQueryExt - wperlapBuffers is NULL but wperlapTouches is non-NULL");
+	PX_CHECK_AND_RETURN_NULL(!(!overlapTouches && (maxNbOverlapTouches != 0)),
+		"PxCreateBatchQueryExt - maxNbOverlapTouches > 0 but overlapTouches is NULL");
+	PX_CHECK_AND_RETURN_NULL(!(!overlapBuffers && (maxNbOverlaps != 0)),
+		"PxCreateBatchQueryExt - maxNbOverlaps > 0 but overlapBuffers is NULL");
+	PX_CHECK_AND_RETURN_NULL(!(!overlapBuffers && overlapTouches),
+		"PxCreateBatchQueryExt - overlapBuffers is NULL but overlapTouches is non-NULL");
 
 	return create(scene, queryFilterCallback, 
 		ExtBatchQueryDesc<PxRaycastHit>(raycastBuffers, maxNbRaycasts, raycastTouches, maxNbRaycastTouches),
 		ExtBatchQueryDesc<PxSweepHit>(sweepBuffers, maxNbSweeps, sweepTouches, maxNbSweepTouches),
-		ExtBatchQueryDesc<PxWperlapHit>(wperlapBuffers, maxNbWperlaps, wperlapTouches, maxNbWperlapTouches));
+		ExtBatchQueryDesc<PxOverlapHit>(overlapBuffers, maxNbOverlaps, overlapTouches, maxNbOverlapTouches));
 }
  
 
@@ -607,16 +607,16 @@ ExtBatchQuery::ExtBatchQuery
 (const PxScene& scene, PxQueryFilterCallback* queryFilterCallback,
  PxRaycastBuffer* raycastBuffers, Raycast* raycastQueries, const PxU32 maxNbRaycasts, PxRaycastHit* raycastTouches, const PxU32 maxNbRaycastTouches,
  PxSweepBuffer* sweepBuffers, Sweep* sweepQueries, const PxU32 maxNbSweeps, PxSweepHit* sweepTouches, const PxU32 maxNbSweepTouches,
- PxWperlapBuffer* wperlapBuffers, Wperlap* wperlapQueries, const PxU32 maxNbWperlaps, PxWperlapHit* wperlapTouches, const PxU32 maxNbWperlapTouches)
+ PxOverlapBuffer* overlapBuffers, Overlap* overlapQueries, const PxU32 maxNbOverlaps, PxOverlapHit* overlapTouches, const PxU32 maxNbOverlapTouches)
 	: mScene(scene),
 	  mQueryFilterCallback(queryFilterCallback)
 {
 	typedef Query<PxRaycastHit, Raycast> QueryRaycast;
 	typedef Query<PxSweepHit, Sweep> QuerySweep;
-	typedef Query<PxWperlapHit, Wperlap> QueryWperlap;
+	typedef Query<PxOverlapHit, Overlap> QueryOverlap;
 	PX_PLACEMENT_NEW(&mRaycasts, QueryRaycast)(raycastBuffers, raycastQueries, maxNbRaycasts, raycastTouches, maxNbRaycastTouches);
 	PX_PLACEMENT_NEW(&mSweeps, QuerySweep)(sweepBuffers, sweepQueries, maxNbSweeps, sweepTouches, maxNbSweepTouches);
-	PX_PLACEMENT_NEW(&mWperlaps, QueryWperlap)(wperlapBuffers, wperlapQueries, maxNbWperlaps, wperlapTouches, maxNbWperlapTouches);
+	PX_PLACEMENT_NEW(&mOverlaps, QueryOverlap)(overlapBuffers, overlapQueries, maxNbOverlaps, overlapTouches, maxNbOverlapTouches);
 }
 
 void ExtBatchQuery::release()
@@ -653,15 +653,15 @@ PxSweepBuffer* ExtBatchQuery::sweep
 	return buffer;
 }
 
-PxWperlapBuffer* ExtBatchQuery::wperlap
+PxOverlapBuffer* ExtBatchQuery::overlap
 (const PxGeometry& geometry, const PxTransform& pose, PxU16 maxNbTouches,
  const PxQueryFilterData& filterData,
  const PxQueryCache* cache)
 {
 	const PxQueryFilterData qfd(filterData.data, filterData.flags | PxQueryFlag::eBATCH_QUERY_LEGACY_BEHAVIOUR);
-	const Wperlap wperlap = { geometry, pose, qfd, cache};
-	PxWperlapBuffer* buffer = mWperlaps.addQuery(wperlap, maxNbTouches);
-	PX_CHECK_MSG(buffer, "PxBatchQueryExt::wperlap - number of wperlap() calls exceeds maxNbWperlaps. query discarded");
+	const Overlap overlap = { geometry, pose, qfd, cache};
+	PxOverlapBuffer* buffer = mOverlaps.addQuery(overlap, maxNbTouches);
+	PX_CHECK_MSG(buffer, "PxBatchQueryExt::overlap - number of overlap() calls exceeds maxNbOverlaps. query discarded");
 	return buffer;
 }
 
@@ -669,5 +669,5 @@ void ExtBatchQuery::execute()
 {
 	mRaycasts.execute(mScene, mQueryFilterCallback);
 	mSweeps.execute(mScene, mQueryFilterCallback);
-	mWperlaps.execute(mScene, mQueryFilterCallback);
+	mOverlaps.execute(mScene, mQueryFilterCallback);
 }

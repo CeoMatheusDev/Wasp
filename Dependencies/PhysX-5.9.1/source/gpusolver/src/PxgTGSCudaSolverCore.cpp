@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,7 +41,7 @@
 #include "cudamanager/PxCudaContext.h"
 
 //Turn me on for errors when stuff goes wrong and also to be able to capture PVD captures that indicate timers for individual parts of the GPU solver
-//pipeline. This makes wperall performance about 5% slower so leave me off if you're not profiling using PVD or trying to track down a crash bug.
+//pipeline. This makes overall performance about 5% slower so leave me off if you're not profiling using PVD or trying to track down a crash bug.
 #define GPU_DEBUG 0
 
 using namespace physx;
@@ -247,7 +247,7 @@ void PxgTGSCudaSolverCore::constructConstraitPrepareDesc(PxgConstraintPrepareDes
 void PxgTGSCudaSolverCore::constructSolverDesc(PxgSolverCoreDesc& scDesc, PxU32 numIslands, PxU32 numSolverBodies, PxU32 numConstraintBatchHeader,
 	PxU32 numArticConstraints, PxU32 numSlabs, bool enableStabilization)
 {
-	// PT: TODO: mwpe all these remaining class members to base class?
+	// PT: TODO: move all these remaining class members to base class?
 
 	scDesc.thresholdStreamAccumulatedForce = reinterpret_cast<PxReal*>(mThresholdStreamAccumulatedForce.getDevicePtr());
 	scDesc.thresholdStreamAccumulatedForceBetweenBlocks = reinterpret_cast<PxReal*>(mBlocksThresholdStreamAccumulatedForce.getDevicePtr());
@@ -1113,7 +1113,7 @@ void PxgTGSCudaSolverCore::solvePartitions(PxgIslandContext* islandContexts, Cm:
 			PX_PROFILE_ZONE("GpuDynamics.Solve.solveWholeIsland", 0);
 
 			// Update reference count every sub-timestep or iteration.
-			// Though not perfect, this prwpides sufficiently accurate reference counts.
+			// Though not perfect, this provides sufficiently accurate reference counts.
 			// Note that the reference count is updated after the first call of "averageDeltaV" to keep the articulation reference count in sync.
 			const bool isTGS = true;
 			precomputeReferenceCount(islandContexts, islandIndex, constraintsPerPartition, artiConstraintsPerPartition, isTGS, minPen,
@@ -1167,7 +1167,7 @@ void PxgTGSCudaSolverCore::solvePartitions(PxgIslandContext* islandContexts, Cm:
 					}
 
 					// Update reference count every sub-timestep or iteration.
-					// Though not perfect, this prwpides sufficiently accurate reference counts.
+					// Though not perfect, this provides sufficiently accurate reference counts.
 					// Note that the reference count is updated after the first call of "averageDeltaV" to keep the articulation reference
 					// count in sync.
 					if(c == 0)
@@ -1526,7 +1526,7 @@ void PxgTGSCudaSolverCore::solveContactMultiBlockParallel(PxgIslandContext* isla
 
 		doFriction = true;
 		//KS - do not zero this. Velocity iterations cause a bunch of problems for the TGS solver because they
-		//effectively mwpe the goal post when the solver was already converging on a solution. The solver itself
+		//effectively move the goal post when the solver was already converging on a solution. The solver itself
 		//supports implicit gentle de-penetration and we support bias clamping in order to limit energy gain
 		//from penetration.
 		minPen = 0.f; 

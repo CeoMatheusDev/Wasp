@@ -15,7 +15,7 @@ ERROR: node is still EOpNull!
 0:8      'stream' ( out 4-component vector of float)
 0:?     Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp structure{ temp 4-component vector of float pos})
+0:9        move second child to first child ( temp structure{ temp 4-component vector of float pos})
 0:9          'o' ( temp structure{ temp 4-component vector of float pos})
 0:9          Constant:
 0:9            0.000000
@@ -28,7 +28,7 @@ ERROR: node is still EOpNull!
 0:8  Function Definition: main( ( temp void)
 0:8    Function Parameters: 
 0:?     Sequence
-0:8      mwpe second child to first child ( temp 3-element array of uint)
+0:8      move second child to first child ( temp 3-element array of uint)
 0:?         'vid' ( temp 3-element array of uint)
 0:?         'vid' (layout( location=0) in 3-element array of uint)
 0:8      Function Call: @main(u1[3];vf4; ( temp void)
@@ -54,7 +54,7 @@ ERROR: node is still EOpNull!
 0:8      'stream' ( out 4-component vector of float)
 0:?     Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp structure{ temp 4-component vector of float pos})
+0:9        move second child to first child ( temp structure{ temp 4-component vector of float pos})
 0:9          'o' ( temp structure{ temp 4-component vector of float pos})
 0:9          Constant:
 0:9            0.000000
@@ -67,7 +67,7 @@ ERROR: node is still EOpNull!
 0:8  Function Definition: main( ( temp void)
 0:8    Function Parameters: 
 0:?     Sequence
-0:8      mwpe second child to first child ( temp 3-element array of uint)
+0:8      move second child to first child ( temp 3-element array of uint)
 0:?         'vid' ( temp 3-element array of uint)
 0:?         'vid' (layout( location=0) in 3-element array of uint)
 0:8      Function Call: @main(u1[3];vf4; ( temp void)

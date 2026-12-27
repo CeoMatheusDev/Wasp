@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,7 +25,7 @@ namespace WpRendering::Data
 		WpTools::Utils::OptRef<Graphics::Framebuffer> outputBuffer;
 
 		/**
-		* Ensures that the data prwpided in the frame descriptor is valid
+		* Ensures that the data provided in the frame descriptor is valid
 		*/
 		bool IsValid() const
 		{

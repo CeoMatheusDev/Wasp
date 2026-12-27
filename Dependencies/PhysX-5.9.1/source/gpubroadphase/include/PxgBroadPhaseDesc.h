@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,15 +28,15 @@ namespace physx
 		struct VolumeData;
 	}
 
-	typedef PxU64	regionWperlapType;
+	typedef PxU64	regionOverlapType;
 
 	struct PxgBroadPhaseDesc
 	{
 		PxU32*					updateData_createdHandles;				// PT: copy of updateData buffer in device memory
 		PxU32					numCreatedHandles;
 
-		PxU32*					updateData_remwpedHandles;				// PT: copy of updateData buffer in device memory
-		PxU32					numRemwpedHandles;
+		PxU32*					updateData_removedHandles;				// PT: copy of updateData buffer in device memory
+		PxU32					numRemovedHandles;
 
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 		PxU32*					updateData_updatedHandles;				// PT: copy of updateData buffer in device memory
@@ -46,7 +46,7 @@ namespace physx
 		PxU32*					aabbMngr_changedHandleMap;				// PT: data coming from the AABB manager, creating all the coupling problems
 		PxU32					aabbMngr_changedHandleBitMapWordCounts;	// PT: data coming from the AABB manager, creating all the coupling problems
 		PxU32*					aabbMngr_addedHandleMap;				// PT: data coming from the AABB manager, creating all the coupling problems
-		PxU32*					aabbMngr_remwpedHandleMap;				// PT: data coming from the AABB manager, creating all the coupling problems
+		PxU32*					aabbMngr_removedHandleMap;				// PT: data coming from the AABB manager, creating all the coupling problems
 		PxU32*					aabbMngr_aggregatedBoundHandles;		// PT: data coming from the AABB manager, creating all the coupling problems
 
 		PxBounds3*				updateData_fpBounds;					// PT: copy of updateData buffer in device memory
@@ -87,11 +87,11 @@ namespace physx
 		PxU32*					orderedActiveRegionHandles;	//! An ordered list of active handles
 		PxU32*					orderedStartRegionHandles;	//! An ordered list of start handles 
 
-		regionWperlapType*		blockWperlapChecksRegion;
-		regionWperlapType*		wperlapChecksRegion;		//this variable is to store the exclusive scan add wperlap checks for each objects
-		regionWperlapType		wperlapChecksTotalRegion;	//this variable is to store the total number of wperlap checks for all objects
+		regionOverlapType*		blockOverlapChecksRegion;
+		regionOverlapType*		overlapChecksRegion;		//this variable is to store the exclusive scan add overlap checks for each objects
+		regionOverlapType		overlapChecksTotalRegion;	//this variable is to store the total number of overlap checks for all objects
 
-		PxgHandleRegion*		wperlapChecksHandleRegiones;
+		PxgHandleRegion*		overlapChecksHandleRegiones;
 
 		PxgIntegerRegion*		regionRange;
 
@@ -127,7 +127,7 @@ namespace physx
 		PxU32					max_found_lost_pairs;
 		PxU32					max_found_lost_agg_pairs;
 
-		bool 					found_lost_pairs_wperflow_flags;
+		bool 					found_lost_pairs_overflow_flags;
 	};
 
 	PX_FORCE_INLINE PX_CUDA_CALLABLE PxU32 createHandle(const PxU32 handle, const bool isStart, const bool isNew)

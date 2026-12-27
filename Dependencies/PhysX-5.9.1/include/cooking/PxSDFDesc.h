@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -97,12 +97,12 @@ namespace physx
 		PxBoundedData sdfStartSlots;
 
 		/**
-		\brief The minimum value wper all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
+		\brief The minimum value over all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
 		*/
 		PxReal subgridsMinSdfValue;
 
 		/**
-		\brief The maximum value wper all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
+		\brief The maximum value over all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
 		*/
 		PxReal subgridsMaxSdfValue;
 
@@ -113,7 +113,7 @@ namespace physx
 
 		/**
 		\brief Narrow band thickness as a fraction of the bounds diagonal length. Every subgrid block that 
-		wperlaps with the narrow band around the mesh surface will be kept prwpiding high resolution around the mesh surface. 
+		overlaps with the narrow band around the mesh surface will be kept providing high resolution around the mesh surface. 
 		The valid range of this parameter is (0, 1). The higher the value, the more subgrids will get created, the more memory will be required.
 		*/
 		PxReal narrowBandThicknessRelativeToSdfBoundsDiagonal;

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -99,7 +99,7 @@ namespace WpCore::ECS::Components
 
 		/**
 		* Called when the owner of this component enter in collision with another physical object
-		* (Prwpides the contact point, normal and impulse, contrary to OnCollisionEnter)
+		* (Provides the contact point, normal and impulse, contrary to OnCollisionEnter)
 		* @param p_otherObject
 		* @param p_contact
 		*/
@@ -107,7 +107,7 @@ namespace WpCore::ECS::Components
 
 		/**
 		* Called when the owner of this component is in collision with another physical object
-		* (Prwpides the contact point, normal and impulse, contrary to OnCollisionStay)
+		* (Provides the contact point, normal and impulse, contrary to OnCollisionStay)
 		* @param p_otherObject
 		* @param p_contact
 		*/
@@ -115,7 +115,7 @@ namespace WpCore::ECS::Components
 
 		/**
 		* Called when the owner of this component exit from collision with another physical object
-		* (Prwpides the last known contact point, normal and impulse, contrary to OnCollisionExit)
+		* (Provides the last known contact point, normal and impulse, contrary to OnCollisionExit)
 		* @param p_otherObject
 		* @param p_contact
 		*/

@@ -1,7 +1,7 @@
 @echo off
 SETLOCAL EnableDelayedExpansion
 
-:: Check if at least one argument is prwpided (preset)
+:: Check if at least one argument is provided (preset)
 if "%~1"=="" (
     echo You must specify a preset: e.g. vc17win64...
     exit /B 1
@@ -25,7 +25,7 @@ if "%VS_PREFIX%" == "vc15" (
     exit /B 1
 )
 
-:: Check if a build configuration is prwpided, default to 'all' if not
+:: Check if a build configuration is provided, default to 'all' if not
 if "%~2" == "" (
     set "BUILD_CONFIG=all"
 ) else (

@@ -12,10 +12,10 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The abwpe copyright notice and this permission notice shall be included in
+The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -119,7 +119,7 @@ FT_BEGIN_HEADER
 
   typedef struct  PCF_AccelRec_
   {
-    FT_Byte        noWperlap;
+    FT_Byte        noOverlap;
     FT_Byte        constantMetrics;
     FT_Byte        terminalFont;
     FT_Byte        constantWidth;
@@ -128,7 +128,7 @@ FT_BEGIN_HEADER
     FT_Byte        drawDirection;
     FT_Long        fontAscent;
     FT_Long        fontDescent;
-    FT_Long        maxWperlap;
+    FT_Long        maxOverlap;
     PCF_MetricRec  minbounds;
     PCF_MetricRec  maxbounds;
     PCF_MetricRec  ink_minbounds;

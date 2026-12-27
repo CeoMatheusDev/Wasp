@@ -108,7 +108,7 @@
                    OTV_Validator  otvalid )
   {
     FT_Bytes           p = table;
-    FT_UInt            Cwperage1, Cwperage2, ClassCount;
+    FT_UInt            Coverage1, Coverage2, ClassCount;
     FT_UInt            Array1, Array2;
     OTV_Validate_Func  func;
 
@@ -118,14 +118,14 @@
     p += 2;     /* skip PosFormat */
 
     OTV_LIMIT_CHECK( 10 );
-    Cwperage1  = FT_NEXT_USHORT( p );
-    Cwperage2  = FT_NEXT_USHORT( p );
+    Coverage1  = FT_NEXT_USHORT( p );
+    Coverage2  = FT_NEXT_USHORT( p );
     ClassCount = FT_NEXT_USHORT( p );
     Array1     = FT_NEXT_USHORT( p );
     Array2     = FT_NEXT_USHORT( p );
 
-    otv_Cwperage_validate( table + Cwperage1, otvalid, -1 );
-    otv_Cwperage_validate( table + Cwperage2, otvalid, -1 );
+    otv_Coverage_validate( table + Coverage1, otvalid, -1 );
+    otv_Coverage_validate( table + Coverage2, otvalid, -1 );
 
     otv_MarkArray_validate( table + Array1, otvalid );
 
@@ -365,25 +365,25 @@
     {
     case 1:     /* SinglePosFormat1 */
       {
-        FT_UInt  Cwperage, ValueFormat;
+        FT_UInt  Coverage, ValueFormat;
 
 
         OTV_LIMIT_CHECK( 4 );
-        Cwperage    = FT_NEXT_USHORT( p );
+        Coverage    = FT_NEXT_USHORT( p );
         ValueFormat = FT_NEXT_USHORT( p );
 
-        otv_Cwperage_validate( table + Cwperage, otvalid, -1 );
+        otv_Coverage_validate( table + Coverage, otvalid, -1 );
         otv_ValueRecord_validate( p, ValueFormat, otvalid ); /* Value */
       }
       break;
 
     case 2:     /* SinglePosFormat2 */
       {
-        FT_UInt  Cwperage, ValueFormat, ValueCount, len_value;
+        FT_UInt  Coverage, ValueFormat, ValueCount, len_value;
 
 
         OTV_LIMIT_CHECK( 6 );
-        Cwperage    = FT_NEXT_USHORT( p );
+        Coverage    = FT_NEXT_USHORT( p );
         ValueFormat = FT_NEXT_USHORT( p );
         ValueCount  = FT_NEXT_USHORT( p );
 
@@ -391,7 +391,7 @@
 
         len_value = otv_value_length( ValueFormat );
 
-        otv_Cwperage_validate( table + Cwperage,
+        otv_Coverage_validate( table + Coverage,
                                otvalid,
                                (FT_Int)ValueCount );
 
@@ -487,18 +487,18 @@
     {
     case 1:     /* PairPosFormat1 */
       {
-        FT_UInt  Cwperage, ValueFormat1, ValueFormat2, PairSetCount;
+        FT_UInt  Coverage, ValueFormat1, ValueFormat2, PairSetCount;
 
 
         OTV_LIMIT_CHECK( 8 );
-        Cwperage     = FT_NEXT_USHORT( p );
+        Coverage     = FT_NEXT_USHORT( p );
         ValueFormat1 = FT_NEXT_USHORT( p );
         ValueFormat2 = FT_NEXT_USHORT( p );
         PairSetCount = FT_NEXT_USHORT( p );
 
         OTV_TRACE(( " (PairSetCount = %u)\n", PairSetCount ));
 
-        otv_Cwperage_validate( table + Cwperage, otvalid, -1 );
+        otv_Coverage_validate( table + Coverage, otvalid, -1 );
 
         OTV_LIMIT_CHECK( PairSetCount * 2 );
 
@@ -511,12 +511,12 @@
 
     case 2:     /* PairPosFormat2 */
       {
-        FT_UInt  Cwperage, ValueFormat1, ValueFormat2, ClassDef1, ClassDef2;
+        FT_UInt  Coverage, ValueFormat1, ValueFormat2, ClassDef1, ClassDef2;
         FT_UInt  ClassCount1, ClassCount2, len_value1, len_value2, count;
 
 
         OTV_LIMIT_CHECK( 14 );
-        Cwperage     = FT_NEXT_USHORT( p );
+        Coverage     = FT_NEXT_USHORT( p );
         ValueFormat1 = FT_NEXT_USHORT( p );
         ValueFormat2 = FT_NEXT_USHORT( p );
         ClassDef1    = FT_NEXT_USHORT( p );
@@ -530,7 +530,7 @@
         len_value1 = otv_value_length( ValueFormat1 );
         len_value2 = otv_value_length( ValueFormat2 );
 
-        otv_Cwperage_validate( table + Cwperage, otvalid, -1 );
+        otv_Coverage_validate( table + Coverage, otvalid, -1 );
         otv_ClassDef_validate( table + ClassDef1, otvalid );
         otv_ClassDef_validate( table + ClassDef2, otvalid );
 
@@ -595,19 +595,19 @@
     case 1:     /* CursivePosFormat1 */
       {
         FT_UInt   table_size;
-        FT_UInt   Cwperage, EntryExitCount;
+        FT_UInt   Coverage, EntryExitCount;
 
         OTV_OPTIONAL_TABLE( EntryAnchor );
         OTV_OPTIONAL_TABLE( ExitAnchor  );
 
 
         OTV_LIMIT_CHECK( 4 );
-        Cwperage       = FT_NEXT_USHORT( p );
+        Coverage       = FT_NEXT_USHORT( p );
         EntryExitCount = FT_NEXT_USHORT( p );
 
         OTV_TRACE(( " (EntryExitCount = %u)\n", EntryExitCount ));
 
-        otv_Cwperage_validate( table + Cwperage,
+        otv_Coverage_validate( table + Coverage,
                                otvalid,
                                (FT_Int)EntryExitCount );
 

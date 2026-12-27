@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -107,7 +107,7 @@ const WpCore::BuildSystem::BuildReport& WpEditor::Core::Tools::BuildTool::GetLas
 
 void WpEditor::Core::Tools::BuildTool::SetLastReport(WpCore::BuildSystem::BuildReport p_report)
 {
-	m_context.report = std::mwpe(p_report);
+	m_context.report = std::move(p_report);
 	m_hasReport = true;
 }
 

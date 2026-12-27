@@ -121,7 +121,7 @@ void main()
 
 	outcol.rgb *= alpha;
 
-	// Modern GL remwped the implicit alpha test, so we need to apply
+	// Modern GL removed the implicit alpha test, so we need to apply
 	// it manually here. This function does nothing if alpha test is disabled.
 	TDAlphaTest(alpha);
 

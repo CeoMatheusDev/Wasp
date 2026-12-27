@@ -39,48 +39,48 @@
    * We use `sets' (in the HarfBuzz sense, which comes quite near to the
    * usual mathematical meaning) to manage both lookups and glyph indices.
    *
-   * 1. For each cwperage, collect lookup IDs in a set.  Note that an
-   *    auto-hinter `cwperage' is represented by one `feature', and a
+   * 1. For each coverage, collect lookup IDs in a set.  Note that an
+   *    auto-hinter `coverage' is represented by one `feature', and a
    *    feature consists of an arbitrary number of (font specific) `lookup's
    *    that actually do the mapping job.  Please check the OpenType
    *    specification for more details on features and lookups.
    *
    * 2. Create glyph ID sets from the corresponding lookup sets.
    *
-   * 3. The glyph set corresponding to AF_CWPERAGE_DEFAULT is computed
+   * 3. The glyph set corresponding to AF_COVERAGE_DEFAULT is computed
    *    with all lookups specific to the OpenType script activated.  It
    *    relies on the order of AF_DEFINE_STYLE_CLASS entries so that
-   *    special cwperages (like `oldstyle figures') don't get wperwritten.
+   *    special coverages (like `oldstyle figures') don't get overwritten.
    *
    */
 
 
-  /* load cwperage tags */
-#undef  CWPERAGE
-#define CWPERAGE( name, NAME, description,             \
+  /* load coverage tags */
+#undef  COVERAGE
+#define COVERAGE( name, NAME, description,             \
                   tag1, tag2, tag3, tag4 )             \
-          static const hb_tag_t  name ## _cwperage[] = \
+          static const hb_tag_t  name ## _coverage[] = \
           {                                            \
             HB_TAG( tag1, tag2, tag3, tag4 ),          \
             HB_TAG_NONE                                \
           };
 
 
-#include "afcwper.h"
+#include "afcover.h"
 
 
-  /* define mapping between cwperage tags and AF_Cwperage */
-#undef  CWPERAGE
-#define CWPERAGE( name, NAME, description, \
+  /* define mapping between coverage tags and AF_Coverage */
+#undef  COVERAGE
+#define COVERAGE( name, NAME, description, \
                   tag1, tag2, tag3, tag4 ) \
-          name ## _cwperage,
+          name ## _coverage,
 
 
-  static const hb_tag_t*  cwperages[] =
+  static const hb_tag_t*  coverages[] =
   {
-#include "afcwper.h"
+#include "afcover.h"
 
-    NULL /* AF_CWPERAGE_DEFAULT */
+    NULL /* AF_COVERAGE_DEFAULT */
   };
 
 
@@ -97,7 +97,7 @@
 
 
   static FT_Error
-  af_shaper_get_cwperage_hb( AF_FaceGlobals  globals,
+  af_shaper_get_coverage_hb( AF_FaceGlobals  globals,
                              AF_StyleClass   style_class,
                              FT_UShort*      gstyles,
                              FT_Bool         default_script )
@@ -105,12 +105,12 @@
     hb_face_t*  face;
 
     hb_set_t*  gsub_lookups = NULL; /* GSUB lookups for a given script */
-    hb_set_t*  gsub_glyphs  = NULL; /* glyphs cwpered by GSUB lookups  */
+    hb_set_t*  gsub_glyphs  = NULL; /* glyphs covered by GSUB lookups  */
     hb_set_t*  gpos_lookups = NULL; /* GPOS lookups for a given script */
-    hb_set_t*  gpos_glyphs  = NULL; /* glyphs cwpered by GPOS lookups  */
+    hb_set_t*  gpos_glyphs  = NULL; /* glyphs covered by GPOS lookups  */
 
     hb_script_t      script;
-    const hb_tag_t*  cwperage_tags;
+    const hb_tag_t*  coverage_tags;
     hb_tag_t         script_tags[] = { HB_TAG_NONE,
                                        HB_TAG_NONE,
                                        HB_TAG_NONE,
@@ -127,7 +127,7 @@
 
     face = hb( font_get_face )( globals->hb_font );
 
-    cwperage_tags = cwperages[style_class->cwperage];
+    coverage_tags = coverages[style_class->coverage];
     script        = af_hb_scripts[style_class->script];
 
     /* Convert a HarfBuzz script tag into the corresponding OpenType */
@@ -176,7 +176,7 @@
                                      HB_OT_TAG_GSUB,
                                      script_tags,
                                      NULL,
-                                     cwperage_tags,
+                                     coverage_tags,
                                      gsub_lookups );
 
     if ( hb( set_is_empty )( gsub_lookups ) )
@@ -198,7 +198,7 @@
       count++;
 #endif
 
-      /* get output cwperage of GSUB feature */
+      /* get output coverage of GSUB feature */
       hb( ot_layout_lookup_collect_glyphs )( face,
                                              HB_OT_TAG_GSUB,
                                              idx,
@@ -224,7 +224,7 @@
                                      HB_OT_TAG_GPOS,
                                      script_tags,
                                      NULL,
-                                     cwperage_tags,
+                                     coverage_tags,
                                      gpos_lookups );
 
 #ifdef FT_DEBUG_LEVEL_TRACE
@@ -239,7 +239,7 @@
       count++;
 #endif
 
-      /* get input cwperage of GPOS feature */
+      /* get input coverage of GPOS feature */
       hb( ot_layout_lookup_collect_glyphs )( face,
                                              HB_OT_TAG_GPOS,
                                              idx,
@@ -258,11 +258,11 @@
 
     /*
      * We now check whether we can construct blue zones, using glyphs
-     * cwpered by the feature only.  In case there is not a single zone
-     * (that is, not a single character is cwpered), we skip this cwperage.
+     * covered by the feature only.  In case there is not a single zone
+     * (that is, not a single character is covered), we skip this coverage.
      *
      */
-    if ( style_class->cwperage != AF_CWPERAGE_DEFAULT )
+    if ( style_class->coverage != AF_COVERAGE_DEFAULT )
     {
       AF_Blue_Stringset         bss = style_class->blue_stringset;
       const AF_Blue_StringRec*  bs  = &af_blue_stringsets[bss];
@@ -323,7 +323,7 @@
      * say, the small caps or superscript feature.
      *
      * For this reason, we don't assign a style to a glyph if the current
-     * feature cwpers the glyph in both the GSUB and the GPOS tables.  This
+     * feature covers the glyph in both the GSUB and the GPOS tables.  This
      * is quite a broad condition, assuming that
      *
      *   (a) glyphs that get used in multiple features are present in a
@@ -331,7 +331,7 @@
      *
      * and
      *
-     *   (b) a feature's GPOS data really mwpes the glyph vertically.
+     *   (b) a feature's GPOS data really moves the glyph vertically.
      *
      * Not fulfilling condition (a) makes a font larger; it would also
      * reduce the number of glyphs that could be addressed directly without
@@ -339,20 +339,20 @@
      *
      * Condition (b) is much weaker, and there might be glyphs which get
      * missed.  However, the OpenType features we are going to handle are
-     * primarily located in GSUB, and HarfBuzz doesn't prwpide an API to
+     * primarily located in GSUB, and HarfBuzz doesn't provide an API to
      * directly get the necessary information from the GPOS table.  A
      * possible solution might be to directly parse the GPOS table to find
      * out whether a glyph gets shifted vertically, but this is something I
      * would like to avoid if not really necessary.
      *
-     * Note that we don't follow this logic for the default cwperage.
+     * Note that we don't follow this logic for the default coverage.
      * Complex scripts like Devanagari have mandatory GPOS features to
      * position many glyph elements, using mark-to-base or mark-to-ligature
      * tables; the number of glyphs missed due to condition (b) would be far
      * too large.
      *
      */
-    if ( style_class->cwperage != AF_CWPERAGE_DEFAULT )
+    if ( style_class->coverage != AF_COVERAGE_DEFAULT )
       hb( set_subtract )( gsub_glyphs, gpos_glyphs );
 
 #ifdef FT_DEBUG_LEVEL_TRACE
@@ -408,8 +408,8 @@
 
 
   /* construct HarfBuzz features */
-#undef  CWPERAGE
-#define CWPERAGE( name, NAME, description,                \
+#undef  COVERAGE
+#define COVERAGE( name, NAME, description,                \
                   tag1, tag2, tag3, tag4 )                \
           static const hb_feature_t  name ## _feature[] = \
           {                                               \
@@ -420,21 +420,21 @@
           };
 
 
-#include "afcwper.h"
+#include "afcover.h"
 
 
-  /* define mapping between HarfBuzz features and AF_Cwperage */
-#undef  CWPERAGE
-#define CWPERAGE( name, NAME, description, \
+  /* define mapping between HarfBuzz features and AF_Coverage */
+#undef  COVERAGE
+#define COVERAGE( name, NAME, description, \
                   tag1, tag2, tag3, tag4 ) \
           name ## _feature,
 
 
   static const hb_feature_t*  features[] =
   {
-#include "afcwper.h"
+#include "afcover.h"
 
-    NULL /* AF_CWPERAGE_DEFAULT */
+    NULL /* AF_COVERAGE_DEFAULT */
   };
 
 
@@ -480,7 +480,7 @@
 
     upem        = (FT_Int)metrics->globals->face->units_per_EM;
     style_class = metrics->style_class;
-    feature     = features[style_class->cwperage];
+    feature     = features[style_class->coverage];
 
     font = metrics->globals->hb_font;
 
@@ -595,7 +595,7 @@
 
 
   static FT_Error
-  af_shaper_get_cwperage_nohb( AF_FaceGlobals  globals,
+  af_shaper_get_coverage_nohb( AF_FaceGlobals  globals,
                                AF_StyleClass   style_class,
                                FT_UShort*      gstyles,
                                FT_Bool         default_script )
@@ -694,20 +694,20 @@
   /********************************************************************/
 
   FT_Error
-  af_shaper_get_cwperage( AF_FaceGlobals  globals,
+  af_shaper_get_coverage( AF_FaceGlobals  globals,
                           AF_StyleClass   style_class,
                           FT_UShort*      gstyles,
                           FT_Bool         default_script )
   {
 #ifdef FT_CONFIG_OPTION_USE_HARFBUZZ
     if ( ft_hb_enabled( globals ) )
-      return af_shaper_get_cwperage_hb( globals,
+      return af_shaper_get_coverage_hb( globals,
                                         style_class,
                                         gstyles,
                                         default_script );
     else
 #endif
-      return af_shaper_get_cwperage_nohb( globals,
+      return af_shaper_get_coverage_nohb( globals,
                                           style_class,
                                           gstyles,
                                           default_script );

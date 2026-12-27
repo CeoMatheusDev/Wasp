@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -97,7 +97,7 @@ typedef void (NTAPI *RtlGetVersion_t)(NT_OSVERSIONINFOW *);
    Additionally, non-fullscreen windows can add:
    - WS_CAPTION: this seems to enable the Windows minimize animation
    - WS_SYSMENU: enables system context menu on task bar
-   This will also cause the task bar to wperlap the window and other windowed behaviors, so only use this for windows that shouldn't appear to be fullscreen
+   This will also cause the task bar to overlap the window and other windowed behaviors, so only use this for windows that shouldn't appear to be fullscreen
    - WS_THICKFRAME: allows hit-testing to resize window (doesn't actually add a frame to a borderless window).
    - WS_MAXIMIZEBOX: window will respond to Windows maximize commands sent to all windows, and the window will fill the usable desktop area rather than the whole screen
  */
@@ -106,7 +106,7 @@ typedef void (NTAPI *RtlGetVersion_t)(NT_OSVERSIONINFOW *);
 #define STYLE_FULLSCREEN          (WS_POPUP | WS_MINIMIZEBOX)
 #define STYLE_BORDERLESS          (WS_POPUP | WS_MINIMIZEBOX)
 #define STYLE_BORDERLESS_WINDOWED (WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX)
-#define STYLE_NORMAL              (WS_WPERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX)
+#define STYLE_NORMAL              (WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX)
 #define STYLE_RESIZABLE           (WS_THICKFRAME | WS_MAXIMIZEBOX)
 #define STYLE_MASK                (STYLE_FULLSCREEN | STYLE_BORDERLESS | STYLE_NORMAL | STYLE_RESIZABLE)
 
@@ -121,7 +121,7 @@ static DWORD GetWindowStyle(SDL_Window *window)
     } else {
         if (window->flags & SDL_WINDOW_BORDERLESS) {
             /* This behavior more closely matches other platform where the window is borderless
-               but still interacts with the window manager (e.g. task bar shows abwpe it, it can
+               but still interacts with the window manager (e.g. task bar shows above it, it can
                be resized to fit within usable desktop area, etc.)
              */
             if (SDL_GetHintBoolean("SDL_BORDERLESS_WINDOWED_STYLE", true)) {
@@ -497,7 +497,7 @@ static bool SetupWindowData(SDL_VideoDevice *_this, SDL_Window *window, HWND hwn
                 window->floating.w = window->windowed.w = window->w = w;
                 window->floating.h = window->windowed.h = window->h = h;
             } else if ((window->windowed.w && window->windowed.w != w) || (window->windowed.h && window->windowed.h != h)) {
-                // We tried to create a window larger than the desktop and Windows didn't allow it.  Wperride!
+                // We tried to create a window larger than the desktop and Windows didn't allow it.  Override!
                 int x, y;
                 // Figure out what the window area will be
                 WIN_AdjustWindowRect(window, &x, &y, &w, &h, SDL_WINDOWRECT_FLOATING);
@@ -607,7 +607,7 @@ static void CleanupWindowData(SDL_VideoDevice *_this, SDL_Window *window)
             UnhookWindowsHookEx(data->keyboard_hook);
         }
         ReleaseDC(data->hwnd, data->hdc);
-        RemwpeProp(data->hwnd, TEXT("SDL_WindowData"));
+        RemoveProp(data->hwnd, TEXT("SDL_WindowData"));
 #endif
         if (!(window->flags & SDL_WINDOW_EXTERNAL)) {
             DestroyWindow(data->hwnd);
@@ -753,7 +753,7 @@ bool WIN_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properties
 #endif
 
         // Inform Windows of the frame change so we can respond to WM_NCCALCSIZE
-        SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOSIZE | SWP_NOMWPE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
+        SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOSIZE | SWP_NOMOVE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
 
         if (window->flags & SDL_WINDOW_MINIMIZED) {
             /* TODO: We have to clear SDL_WINDOW_HIDDEN here to ensure the window flags match the window state. The
@@ -919,7 +919,7 @@ bool WIN_SetWindowIcon(SDL_VideoDevice *_this, SDL_Window *window, SDL_Surface *
 
 bool WIN_SetWindowPosition(SDL_VideoDevice *_this, SDL_Window *window)
 {
-    /* HighDPI support: remwped SWP_NOSIZE. If the mwpe results in a DPI change, we need to allow
+    /* HighDPI support: removed SWP_NOSIZE. If the move results in a DPI change, we need to allow
      * the window to resize (e.g. AdjustWindowRectExForDpi frame sizes are different).
      */
     if (!(window->flags & SDL_WINDOW_FULLSCREEN)) {
@@ -939,7 +939,7 @@ bool WIN_SetWindowPosition(SDL_VideoDevice *_this, SDL_Window *window)
 void WIN_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
 {
     if (!(window->flags & (SDL_WINDOW_FULLSCREEN | SDL_WINDOW_MAXIMIZED))) {
-        WIN_SetWindowPositionInternal(window, window->internal->copybits_flag | SWP_NOMWPE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE, SDL_WINDOWRECT_PENDING);
+        WIN_SetWindowPositionInternal(window, window->internal->copybits_flag | SWP_NOMOVE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE, SDL_WINDOWRECT_PENDING);
     } else {
         // Can't resize the window
         window->last_size_pending = false;
@@ -1041,7 +1041,7 @@ void WIN_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
     bool bActivate = SDL_GetHintBoolean(SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN, true);
 
     if (SDL_WINDOW_IS_POPUP(window)) {
-        // Update our position in case our parent mwped while we were hidden
+        // Update our position in case our parent moved while we were hidden
         WIN_SetWindowPosition(_this, window);
     }
 
@@ -1066,7 +1066,7 @@ void WIN_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
         ShowWindow(hwnd, SW_SHOW);
     } else {
         // Use SetWindowPos instead of ShowWindow to avoid activating the parent window if this is a child window
-        SetWindowPos(hwnd, NULL, 0, 0, 0, 0, window->internal->copybits_flag | SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOMWPE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER);
+        SetWindowPos(hwnd, NULL, 0, 0, 0, 0, window->internal->copybits_flag | SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER);
     }
     data->showing_window = false;
 
@@ -1100,11 +1100,11 @@ void WIN_RaiseWindow(SDL_VideoDevice *_this, SDL_Window *window)
 {
 #if !defined(SDL_PLATFORM_XBOXONE) && !defined(SDL_PLATFORM_XBOXSERIES)
     /* If desired, raise the window more forcefully.
-     * Technique taken from http://stackwperflow.com/questions/916259/ .
-     * Specifically, http://stackwperflow.com/a/34414846 .
+     * Technique taken from http://stackoverflow.com/questions/916259/ .
+     * Specifically, http://stackoverflow.com/a/34414846 .
      *
      * The issue is that Microsoft has gone through a lot of trouble to make it
-     * nearly impossible to programmatically mwpe a window to the foreground,
+     * nearly impossible to programmatically move a window to the foreground,
      * for "security" reasons. Apparently, the following song-and-dance gets
      * around their objections. */
     bool bForce = SDL_GetHintBoolean(SDL_HINT_FORCE_RAISEWINDOW, false);
@@ -1122,9 +1122,9 @@ void WIN_RaiseWindow(SDL_VideoDevice *_this, SDL_Window *window)
         dwCurID = GetWindowThreadProcessId(hCurWnd, NULL);
         ShowWindow(hwnd, SW_RESTORE);
         AttachThreadInput(dwCurID, dwMyID, TRUE);
-        SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMWPE);
+        SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
         if (!SDL_ShouldAllowTopmost() || !(window->flags & SDL_WINDOW_ALWAYS_ON_TOP)) {
-            SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMWPE);
+            SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
         }
     }
     if (bActivate) {
@@ -1133,7 +1133,7 @@ void WIN_RaiseWindow(SDL_VideoDevice *_this, SDL_Window *window)
             WIN_SetKeyboardFocus(window, window->parent == SDL_GetKeyboardFocus());
         }
     } else {
-        SetWindowPos(hwnd, HWND_TOP, 0, 0, 0, 0, data->copybits_flag | SWP_NOMWPE | SWP_NOSIZE | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
+        SetWindowPos(hwnd, HWND_TOP, 0, 0, 0, 0, data->copybits_flag | SWP_NOMOVE | SWP_NOSIZE | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
     }
     if (bForce) {
         AttachThreadInput(dwCurID, dwMyID, FALSE);
@@ -1164,7 +1164,7 @@ void WIN_MaximizeWindow(SDL_VideoDevice *_this, SDL_Window *window)
             WIN_AdjustWindowRect(window, &fx, &fy, &fw, &fh, SDL_WINDOWRECT_WINDOWED);
 
             data->expected_resize = true;
-            SetWindowPos(hwnd, HWND_TOP, fx, fy, fw, fh, data->copybits_flag | SWP_NOMWPE | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
+            SetWindowPos(hwnd, HWND_TOP, fx, fy, fw, fh, data->copybits_flag | SWP_NOMOVE | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
             data->expected_resize = false;
         }
     } else {
@@ -1209,7 +1209,7 @@ void WIN_SetWindowResizable(SDL_VideoDevice *_this, SDL_Window *window, bool res
 
 void WIN_SetWindowAlwaysOnTop(SDL_VideoDevice *_this, SDL_Window *window, bool on_top)
 {
-    WIN_SetWindowPositionInternal(window, SWP_NOMWPE | SWP_NOSIZE | SWP_NOACTIVATE, SDL_WINDOWRECT_CURRENT);
+    WIN_SetWindowPositionInternal(window, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE, SDL_WINDOWRECT_CURRENT);
 }
 
 void WIN_RestoreWindow(SDL_VideoDevice *_this, SDL_Window *window)
@@ -1268,7 +1268,7 @@ SDL_FullscreenResult WIN_SetWindowFullscreen(SDL_VideoDevice *_this, SDL_Window 
 #endif
 
     /* Early out if already not in fullscreen, or the styling on
-     * external windows may end up being wperridden.
+     * external windows may end up being overridden.
      */
     if (!(window->flags & SDL_WINDOW_FULLSCREEN) && !fullscreen) {
         return SDL_FULLSCREEN_SUCCEEDED;
@@ -1326,7 +1326,7 @@ SDL_FullscreenResult WIN_SetWindowFullscreen(SDL_VideoDevice *_this, SDL_Window 
         */
         if (data->windowed_mode_was_maximized && !data->in_window_deactivation) {
             enterMaximized = true;
-            data->disable_mwpe_size_events = true;
+            data->disable_move_size_events = true;
         }
 
         menu = (style & WS_CHILDWINDOW) ? FALSE : (GetMenu(hwnd) != NULL);
@@ -1373,7 +1373,7 @@ SDL_FullscreenResult WIN_SetWindowFullscreen(SDL_VideoDevice *_this, SDL_Window 
     data->expected_resize = true;
     SetWindowPos(hwnd, top, x, y, w, h, data->copybits_flag | SWP_NOACTIVATE);
     data->expected_resize = false;
-    data->disable_mwpe_size_events = false;
+    data->disable_move_size_events = false;
 
     if (enterMaximized) {
         WIN_MaximizeWindow(_this, window);
@@ -1444,7 +1444,7 @@ static void WIN_GrabKeyboard(SDL_Window *window)
 
     /* SetWindowsHookEx() needs to know which module contains the hook we
        want to install. This is complicated by the fact that SDL can be
-       linked statically or dynamically. Fortunately XP and later prwpide
+       linked statically or dynamically. Fortunately XP and later provide
        this nice API that will go through the loaded modules and find the
        one containing our code.
     */
@@ -1554,7 +1554,7 @@ void WIN_UpdateClipCursor(SDL_Window *window)
     // This is verbatim translation of the old logic,
     // but I don't quite get what it's trying to do.
     // A clean-room implementation according to MSDN
-    // documentation of GetClipCursor is prwpided in
+    // documentation of GetClipCursor is provided in
     // a commented-out block below.
     if (!win_have_focus || !cursor_confine) {
         SDL_VideoDevice *videodevice = SDL_GetVideoDevice();
@@ -1613,13 +1613,13 @@ void WIN_UpdateClipCursor(SDL_Window *window)
         target.top    += cy;
         target.bottom += cy;
     } else if (win_mouse_rect) {
-        RECT custom, wperlap;
+        RECT custom, overlap;
         custom.left   = client.left + mouse_rect.x;
         custom.top    = client.top  + mouse_rect.y;
         custom.right  = client.left + mouse_rect.x + mouse_rect.w;
         custom.bottom = client.top  + mouse_rect.y + mouse_rect.h;
-        if (IntersectRect(&wperlap, &client, &custom)) {
-            target = wperlap;
+        if (IntersectRect(&overlap, &client, &custom)) {
+            target = overlap;
         } else if (!win_is_grabbed) {
             WIN_UnclipCursorForWindow(window);
             return;
@@ -1785,21 +1785,21 @@ static STDMETHODIMP SDLDropTarget_DragEnter(SDLDropTarget *target,
     return S_OK;
 }
 
-static STDMETHODIMP SDLDropTarget_DragWper(SDLDropTarget *target,
+static STDMETHODIMP SDLDropTarget_DragOver(SDLDropTarget *target,
                                            DWORD grfKeyState,
                                            POINTL pt, DWORD *pdwEffect)
 {
     SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
-                 ". In DragWper at %ld, %ld", pt.x, pt.y);
+                 ". In DragOver at %ld, %ld", pt.x, pt.y);
     *pdwEffect = DROPEFFECT_COPY;
     POINT pnt = { pt.x, pt.y };
     if (ScreenToClient(target->hwnd, &pnt)) {
         SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
-                     ". In DragWper at %ld, %ld => window %u at %ld, %ld", pt.x, pt.y, target->window->id, pnt.x, pnt.y);
+                     ". In DragOver at %ld, %ld => window %u at %ld, %ld", pt.x, pt.y, target->window->id, pnt.x, pnt.y);
         SDL_SendDropPosition(target->window, pnt.x, pnt.y);
     } else {
         SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
-                     ". In DragWper at %ld, %ld => nil, nil", pt.x, pt.y);
+                     ". In DragOver at %ld, %ld => nil, nil", pt.x, pt.y);
     }
     return S_OK;
 }
@@ -2099,7 +2099,7 @@ static void *vtDropTarget[] = {
     (void *)(SDLDropTarget_AddRef),
     (void *)(SDLDropTarget_Release),
     (void *)(SDLDropTarget_DragEnter),
-    (void *)(SDLDropTarget_DragWper),
+    (void *)(SDLDropTarget_DragOver),
     (void *)(SDLDropTarget_DragLeave),
     (void *)(SDLDropTarget_Drop)
 };

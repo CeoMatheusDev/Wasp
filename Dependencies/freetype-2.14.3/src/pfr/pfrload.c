@@ -27,7 +27,7 @@
 
 
   /*
-   * The wperall structure of a PFR file is as follows.
+   * The overall structure of a PFR file is as follows.
    *
    *   PFR header
    *     58 bytes (contains nPhysFonts)
@@ -301,7 +301,7 @@
     /* - no more than 13106 log fonts                    */
     /* - we need 5 bytes for a log header record         */
     /* - we need at least 18 bytes for a log font record */
-    /* - the wperall size is at least 95 bytes plus the  */
+    /* - the overall size is at least 95 bytes plus the  */
     /*   log header and log font records                 */
     if ( count > ( ( 1 << 16 ) - 2 ) / 5                ||
          2 + count * 5 >= stream->size - section_offset ||

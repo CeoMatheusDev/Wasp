@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@
 // OmniPvdMessage, OmniPvdMessages, gOmniPvdMessages defined in PvdDomParser.h
 OmniPvdMessages gOmniPvdMessages;
 
-static inline bool largerOrEqualWPDIntegversion(uint32_t major, uint32_t minor, uint32_t majorStream, uint32_t minorStream)
+static inline bool largerOrEqualOVDIntegversion(uint32_t major, uint32_t minor, uint32_t majorStream, uint32_t minorStream)
 {
     if (majorStream > major) return true;
     if ((majorStream == major) && (minorStream >= minor)) return true;
@@ -93,7 +93,7 @@ void handleClassRegistration(OmniPvdReader* reader, OmniPvdDOMState* domState)
             omniPvdClass->mIsDefaultParsed = true;
         }
 
-        // Hacky wperride, fix this properly... which also didn't work
+        // Hacky override, fix this properly... which also didn't work
         if (
             //(!omniPvdClass->mClassName.compare("PxGeometry")) ||
             (!omniPvdClass->mClassName.compare("PxCustomGeometryExtConeCallbacks")) ||
@@ -182,7 +182,7 @@ void handleAttributeRegistration(OmniPvdReader* reader, const OmniPvdCommand::En
 
     ////////////////////////////////////////////////////////////////////////////////
     // Does the attribute definition exist already? Skip if that's the case.
-    // WPD re-registrations of an attribute are skipped and issue a warning.
+    // OVD re-registrations of an attribute are skipped and issue a warning.
     ////////////////////////////////////////////////////////////////////////////////
     OmniPvdAttributeHandle attributeHandle = reader->getAttributeHandle();
     OmniPvdAttributeDef *omniPvdAttributeDef = findOmniPvdAttribute(attributeHandle, domState->mAttributeHandleToAttributeMap);
@@ -253,7 +253,7 @@ void handleAttributeRegistration(OmniPvdReader* reader, const OmniPvdCommand::En
 
                         // We are a go, for now
                         // Check that there is no other attribute definition with the same value
-                        bool noWperlap = true;
+                        bool noOverlap = true;
                         const int nbrDef = (int)omniPvdClass->mAttributeDefinitions.size();
                         const uint32_t attributeVal = reader->getEnumValue();
 
@@ -263,7 +263,7 @@ void handleAttributeRegistration(OmniPvdReader* reader, const OmniPvdCommand::En
                             {
                                 if (omniPvdClass->mAttributeDefinitions[defIndex]->mNbrFields == attributeVal)
                                 {
-                                    noWperlap = false;
+                                    noOverlap = false;
                                     break;
                                 }
                             }
@@ -271,7 +271,7 @@ void handleAttributeRegistration(OmniPvdReader* reader, const OmniPvdCommand::En
                         ////////////////////////////////////////////////////////////////////////////////
                         // We ignore any enum values that are the same as the ones we have already registered
                         ////////////////////////////////////////////////////////////////////////////////
-                        if (noWperlap)
+                        if (noOverlap)
                         {
                             ////////////////////////////////////////////////////////////////////////////////
                             // An Enum class with any attribute that does not set exactly one bit -> cannot be a bitField
@@ -285,7 +285,7 @@ void handleAttributeRegistration(OmniPvdReader* reader, const OmniPvdCommand::En
                             omniPvdAttributeDef->mOmniAttributeHandle = attributeHandle;
 
                             omniPvdAttributeDef->mIsUniqueList = 0;
-                            omniPvdAttributeDef->mNbrFields = attributeVal; // Wperride the nbrFields with the value of the enum
+                            omniPvdAttributeDef->mNbrFields = attributeVal; // Override the nbrFields with the value of the enum
 
                             omniPvdAttributeDef->mDataType = attributeDataType;
                             omniPvdAttributeDef->mAttributeName = attribName;
@@ -443,12 +443,12 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                 ////////////////////////////////////////////////////////////////////////////////
                 // Check that:
                 //   setAttribute command is called only on a non Attribute Set attribute
-                //   addToAttributeSet and remwpeFromAttributeSet commands are called only on an Attribute Set attribute
+                //   addToAttributeSet and removeFromAttributeSet commands are called only on an Attribute Set attribute
                 ////////////////////////////////////////////////////////////////////////////////
                 bool validCommandForAttributeType = false;
                 if (omniPvdAttributeDef->mIsUniqueList)
                 {
-                    if ((cmdType == OmniPvdCommand::eADD_TO_UNIQUE_LIST_ATTRIBUTE) || (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE))
+                    if ((cmdType == OmniPvdCommand::eADD_TO_UNIQUE_LIST_ATTRIBUTE) || (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE))
                     {
                         validCommandForAttributeType = true;
                     }
@@ -490,7 +490,7 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                     }
 
                     // Validate the attribute data
-                    // enum single value : is the incoming WPD attribute value registered?
+                    // enum single value : is the incoming OVD attribute value registered?
                     //    if so->then compare to previous and see if same or not
                     //    else ignore it
                     //        enum flag values : bitwise AND with all the registered flags > 0 ?
@@ -531,8 +531,8 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
 
                     ////////////////////////////////////////////////////////////////////////////////
                     // If this is a regular Attribute simply save that data in (eSET_ATTRIBUTE)
-                    // If it's an SetAttribute then we need to differentiate between adding or remwping
-                    // an element in the current set (eADD_TO_UNIQUE_LIST_ATTRIBUTE/eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                    // If it's an SetAttribute then we need to differentiate between adding or removing
+                    // an element in the current set (eADD_TO_UNIQUE_LIST_ATTRIBUTE/eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                     ////////////////////////////////////////////////////////////////////////////////
                     if (cmdType == OmniPvdCommand::eSET_ATTRIBUTE)
                     {
@@ -542,9 +542,9 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                     {
                         ((OmniPvdUniqueList*)attributeInst)->addElement(data, dataLen);
                     }
-                    else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                    else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                     {
-                        ((OmniPvdUniqueList*)attributeInst)->remwpeElement(data, dataLen);
+                        ((OmniPvdUniqueList*)attributeInst)->removeElement(data, dataLen);
                     }
 
                     // This is basically the heart of the lookup of an objectHandlerRegister, yes
@@ -625,7 +625,7 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                                     }
                                 }
                             }
-                            else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                            else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                             {
                                 uint64_t shapeHandle = *((uint64_t*)data);
                                 OmniPvdObject *childObject = findChildObject(&shapeHandle, domState->mExternalToInternalHandleMap, domState->mObjectHandleToObjectMap);
@@ -775,7 +775,7 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                                     }
                                 }
                             }
-                            else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                            else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                             {
                                 uint64_t actorHandle = *((uint64_t*)data);
                                 OmniPvdObject *childObject = findChildObject(&actorHandle, domState->mExternalToInternalHandleMap, domState->mObjectHandleToObjectMap);
@@ -801,7 +801,7 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                                     }
                                 }
                             }
-                            else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                            else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                             {
                                 uint64_t actorHandle = *((uint64_t*)data);
                                 OmniPvdObject *childObject = findChildObject(&actorHandle, domState->mExternalToInternalHandleMap, domState->mObjectHandleToObjectMap);
@@ -818,13 +818,13 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                                 uint64_t constraintHandle = *((uint64_t*)data);
                                 domState->mConstraintToSceneMap[constraintHandle] = omniPvdObject;
                             }
-                            else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                            else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                             {
-                                // Find the joint in the constraint->joint map and remwpe the joint from the scene
+                                // Find the joint in the constraint->joint map and remove the joint from the scene
                                 uint64_t constraintHandle = *((uint64_t*)data);
                                 OmniPvdObject* joint = domState->mConstraintToJointMap[constraintHandle];
                                 if (joint) {
-                                    // remwpe the joint from the scene
+                                    // remove the joint from the scene
                                     joint->mLifeSpans[0].mFrameStop = getFrameIdFromScene(omniPvdObject, domState); // omniPvdObject : PxScene
                                 }
                             }
@@ -885,7 +885,7 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                                     }
                                 }
                             }
-                            else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                            else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                             {
                                 uint64_t shapeHandle = *((uint64_t*)data);
                                 OmniPvdObject *childObject = findChildObject(&shapeHandle, domState->mExternalToInternalHandleMap, domState->mObjectHandleToObjectMap);
@@ -969,7 +969,7 @@ void handleAttributeSetting(OmniPvdReader* reader, const OmniPvdCommand::Enum cm
                                     omniPvdObject->appendChild(childObject);
                                 }
                             }
-                            else if (cmdType == OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE)
+                            else if (cmdType == OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE)
                             {
                                 uint64_t bufferHandle = *((uint64_t*)data);
                                 OmniPvdObject* childObject = findChildObject(&bufferHandle, domState->mExternalToInternalHandleMap, domState->mObjectHandleToObjectMap);
@@ -1216,50 +1216,50 @@ void attachFloatingRootLinksToArticulation(OmniPvdDOMState& domState, OmniPvdObj
 void handleObjectCreation(OmniPvdReader* reader, const OmniPvdCommand::Enum cmdType, OmniPvdDOMState* domState)
 {
     ////////////////////////////////////////////////////////////////////////////////
-    // Here do the version check for the WPD meta data object
-    // mWpdIntegVersionWasChecked is true if the first object if of class type PxOmniPvdMetaData
-    //   and its attribute wpdIntegrationVersionMajor was tested against domState.mWpdIntegrationVersionMajor
-    // mWpdIntegVersionWasChecked is also true if the first object does not contain the attribute wpdIntegrationVersionMajor -> older WPD stream
+    // Here do the version check for the OVD meta data object
+    // mOvdIntegVersionWasChecked is true if the first object if of class type PxOmniPvdMetaData
+    //   and its attribute ovdIntegrationVersionMajor was tested against domState.mOvdIntegrationVersionMajor
+    // mOvdIntegVersionWasChecked is also true if the first object does not contain the attribute ovdIntegrationVersionMajor -> older OVD stream
     ////////////////////////////////////////////////////////////////////////////////
-    if (!domState->mWpdIntegVersionWasChecked)
+    if (!domState->mOvdIntegVersionWasChecked)
     {
         if (domState->mObjectCreations.size()==1)
         {
             ////////////////////////////////////////////////////////////////////////////////
             // This is the second object of the stream, which means that the attributes
-            // of the wpdIntegration meta data have been set
+            // of the ovdIntegration meta data have been set
             ////////////////////////////////////////////////////////////////////////////////
             OmniPvdObject* obj = domState->mObjectCreations.front();
             int32_t attribIndexMajor = -1;
             int32_t classIndex = -1;
-            uint32_t* attribData = (uint32_t*)getAttribData(attribIndexMajor, classIndex, "wpdIntegrationVersionMajor", obj);
+            uint32_t* attribData = (uint32_t*)getAttribData(attribIndexMajor, classIndex, "ovdIntegrationVersionMajor", obj);
             if (attribData)
             {
                 uint32_t versionMajorStream = *attribData;
-                domState->mStreamWpdIntegVersionMajor = versionMajorStream;
+                domState->mStreamOvdIntegVersionMajor = versionMajorStream;
 
-                if (versionMajorStream <=  domState->mWpdIntegrationVersionMajor)
+                if (versionMajorStream <=  domState->mOvdIntegrationVersionMajor)
                 {
-                    domState->mWpdIntegVersionPassed = true;
+                    domState->mOvdIntegVersionPassed = true;
                 }
                 else
                 {
-                    domState->mWpdIntegVersionPassed = false;
-                    PVDDOM_LOG_WARN("   [b2s] Error : PhysX WPD integration version major is too high, not able to parse the WPD object stream confidently");
+                    domState->mOvdIntegVersionPassed = false;
+                    PVDDOM_LOG_WARN("   [b2s] Error : PhysX OVD integration version major is too high, not able to parse the OVD object stream confidently");
                     return;
                 }
             }
             else
             {
-                domState->mWpdIntegVersionPassed = true;
+                domState->mOvdIntegVersionPassed = true;
             }
-            domState->mWpdIntegVersionWasChecked = true;
+            domState->mOvdIntegVersionWasChecked = true;
 
             int32_t attribIndexMinor = -1;
-            attribData = (uint32_t*)getAttribData(attribIndexMinor, classIndex, "wpdIntegrationVersionMinor", obj);
+            attribData = (uint32_t*)getAttribData(attribIndexMinor, classIndex, "ovdIntegrationVersionMinor", obj);
             if (attribData)
             {
-                domState->mStreamWpdIntegVersionMinor = *attribData;
+                domState->mStreamOvdIntegVersionMinor = *attribData;
             }
         }
     }
@@ -1445,7 +1445,7 @@ extern "C" {
 bool buildPvdDomState(OmniPvdReader* reader, OmniPvdDOMState& domState)
 {
     OmniPvdCommand::Enum cmdType;
-    while (((cmdType = reader->getNextCommand()) != OmniPvdCommand::eINVALID) &&  !(domState.mWpdIntegVersionWasChecked && !domState.mWpdIntegVersionPassed))
+    while (((cmdType = reader->getNextCommand()) != OmniPvdCommand::eINVALID) &&  !(domState.mOvdIntegVersionWasChecked && !domState.mOvdIntegVersionPassed))
     {
         switch (cmdType)
         {
@@ -1471,11 +1471,11 @@ bool buildPvdDomState(OmniPvdReader* reader, OmniPvdDOMState& domState)
         }
         break;
         ////////////////////////////////////////////////////////////////////////////////
-        // Object : setAttribute / addToAttributeSet / remwpeFromAttributeSet
+        // Object : setAttribute / addToAttributeSet / removeFromAttributeSet
         ////////////////////////////////////////////////////////////////////////////////
         case OmniPvdCommand::eSET_ATTRIBUTE:
         case OmniPvdCommand::eADD_TO_UNIQUE_LIST_ATTRIBUTE:
-        case OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE:
+        case OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE:
             handleAttributeSetting(reader, cmdType, &domState);
             break;
             ////////////////////////////////////////////////////////////////////////////////
@@ -1512,7 +1512,7 @@ bool buildPvdDomState(OmniPvdReader* reader, OmniPvdDOMState& domState)
             uint64_t contextId = reader->getContextHandle();
             uint64_t frameId = reader->getFrameTimeStart();
 
-            bool contextAwareStartFrameStream = largerOrEqualWPDIntegversion(1, 4, domState.mStreamWpdIntegVersionMajor, domState.mStreamWpdIntegVersionMinor);
+            bool contextAwareStartFrameStream = largerOrEqualOVDIntegversion(1, 4, domState.mStreamOvdIntegVersionMajor, domState.mStreamOvdIntegVersionMinor);
            if (contextAwareStartFrameStream)
             {
                 ////////////////////////////////////////////////////////////////////////////////
@@ -1530,7 +1530,7 @@ bool buildPvdDomState(OmniPvdReader* reader, OmniPvdDOMState& domState)
                 ////////////////////////////////////////////////////////////////////////////////
                 // Non-context aware startFrame command : backwards compatible code path
                 // Set all PxScene's frameId to the current frameId -> allows for all scenes to
-                // be wperlaid. Will break for parallel scenes.
+                // be overlaid. Will break for parallel scenes.
                 ////////////////////////////////////////////////////////////////////////////////
                 std::list<OmniPvdObject*>::iterator it;
                 for (it = domState.mSceneCreations.begin(); it != domState.mSceneCreations.end(); it++)
@@ -1604,7 +1604,7 @@ bool buildPvdDomState(OmniPvdReader* reader, OmniPvdDOMState& domState)
     return (domState.mExternalToInternalHandleMap.size() >= 1);
 }
 
-bool buildPvdDomStateFromFile(const char* wpdFilePath, OmniPvdDOMState& domState)
+bool buildPvdDomStateFromFile(const char* ovdFilePath, OmniPvdDOMState& domState)
 {
     OmniPvdReader* reader = createOmniPvdReader();
     if (!reader) return false;
@@ -1615,7 +1615,7 @@ bool buildPvdDomStateFromFile(const char* wpdFilePath, OmniPvdDOMState& domState
         return false;
     }
 
-    readStream->setFileName(wpdFilePath);
+    readStream->setFileName(ovdFilePath);
     if (!readStream->openFile()) {
         destroyOmniPvdFileReadStream(*readStream);
         destroyOmniPvdReader(*reader);
@@ -1626,7 +1626,7 @@ bool buildPvdDomStateFromFile(const char* wpdFilePath, OmniPvdDOMState& domState
     OmniPvdVersionType majorVersion, minorVersion, patch;
     if (!reader->startReading(majorVersion, minorVersion, patch))
     {
-        PVDDOM_LOG_ERROR("buildPvdDomStateFromFile: reader->startReading failed (malformed or incompatible WPD header): %s", wpdFilePath);
+        PVDDOM_LOG_ERROR("buildPvdDomStateFromFile: reader->startReading failed (malformed or incompatible OVD header): %s", ovdFilePath);
         readStream->closeFile();
         destroyOmniPvdFileReadStream(*readStream);
         destroyOmniPvdReader(*reader);

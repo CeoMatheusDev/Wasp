@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,9 +17,9 @@ bool Gu::sweepSphereCapsule(const Sphere& sphere, const Capsule& lss, const PxVe
 {
 	const PxReal radiusSum = lss.radius + sphere.radius;
 
-	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 	{
-		// PT: test if shapes initially wperlap
+		// PT: test if shapes initially overlap
 		if(distancePointSegmentSquared(lss.p0, lss.p1, sphere.center)<radiusSum*radiusSum)
 		{
 			d	= 0.0f;
@@ -56,12 +56,12 @@ bool Gu::sweepSphereCapsule(const Sphere& sphere, const Capsule& lss, const PxVe
 //			const PxIntBool needsImpactPoint = hitFlags & PxHitFlag::ePOSITION;
 //			if(needsImpactPoint || hitFlags & PxHitFlag::eNORMAL)
 			{
-				// Mwpe capsule against sphere
+				// Move capsule against sphere
 				const PxVec3 tdir = t*dir;
 				Inflated.p0 -= tdir;
 				Inflated.p1 -= tdir;
 
-				// Compute closest point between mwped capsule & sphere
+				// Compute closest point between moved capsule & sphere
 				distancePointSegmentSquared(Inflated, sphere.center, &t);
 				Inflated.computePoint(ip, t);
 

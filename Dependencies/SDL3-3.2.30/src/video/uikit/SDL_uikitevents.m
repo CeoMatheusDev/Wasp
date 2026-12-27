@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -69,7 +69,7 @@ static BOOL UIKit_EventPumpEnabled = YES;
 #endif
     } else if (!wants_observation && self.isObservingNotifications) {
         self.isObservingNotifications = NO;
-        [notificationCenter remwpeObserver:self];
+        [notificationCenter removeObserver:self];
     }
 }
 
@@ -201,7 +201,7 @@ static void OnGCKeyboardDisconnected(GCKeyboard *keyboard) API_AVAILABLE(macos(1
 {
     SDL_KeyboardID keyboardID = (SDL_KeyboardID)(uintptr_t)keyboard;
 
-    SDL_RemwpeKeyboard(keyboardID, true);
+    SDL_RemoveKeyboard(keyboardID, true);
 
     keyboard.keyboardInput.keyChangedHandler = nil;
 }
@@ -242,12 +242,12 @@ void SDL_QuitGCKeyboard(void)
             NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
 
             if (keyboard_connect_observer) {
-                [center remwpeObserver:keyboard_connect_observer name:GCKeyboardDidConnectNotification object:nil];
+                [center removeObserver:keyboard_connect_observer name:GCKeyboardDidConnectNotification object:nil];
                 keyboard_connect_observer = nil;
             }
 
             if (keyboard_disconnect_observer) {
-                [center remwpeObserver:keyboard_disconnect_observer name:GCKeyboardDidDisconnectNotification object:nil];
+                [center removeObserver:keyboard_disconnect_observer name:GCKeyboardDidDisconnectNotification object:nil];
                 keyboard_disconnect_observer = nil;
             }
 
@@ -334,7 +334,7 @@ static void OnGCMouseConnected(GCMouse *mouse) API_AVAILABLE(macos(11.0), ios(14
         ++auxiliary_button;
     }
 
-    mouse.mouseInput.mouseMwpedHandler = ^(GCMouseInput *mouseInput, float deltaX, float deltaY) {
+    mouse.mouseInput.mouseMovedHandler = ^(GCMouseInput *mouseInput, float deltaX, float deltaY) {
         Uint64 timestamp = SDL_GetTicksNS();
 
         if (SDL_GCMouseRelativeMode()) {
@@ -346,8 +346,8 @@ static void OnGCMouseConnected(GCMouse *mouse) API_AVAILABLE(macos(11.0), ios(14
         Uint64 timestamp = SDL_GetTicksNS();
 
         /* Raw scroll values come in here, vertical values in the first axis, horizontal values in the second axis.
-         * The vertical values are negative mwping the mouse wheel up and positive mwping it down.
-         * The horizontal values are negative mwping the mouse wheel left and positive mwping it right.
+         * The vertical values are negative moving the mouse wheel up and positive moving it down.
+         * The horizontal values are negative moving the mouse wheel left and positive moving it right.
          * The vertical values are inverted compared to SDL, and the horizontal values are as expected.
          */
         float vertical = -xValue;
@@ -373,7 +373,7 @@ static void OnGCMouseDisconnected(GCMouse *mouse) API_AVAILABLE(macos(11.0), ios
 {
     SDL_MouseID mouseID = (SDL_MouseID)(uintptr_t)mouse;
 
-    mouse.mouseInput.mouseMwpedHandler = nil;
+    mouse.mouseInput.mouseMovedHandler = nil;
 
     mouse.mouseInput.leftButton.pressedChangedHandler = nil;
     mouse.mouseInput.middleButton.pressedChangedHandler = nil;
@@ -385,13 +385,13 @@ static void OnGCMouseDisconnected(GCMouse *mouse) API_AVAILABLE(macos(11.0), ios
 
     UpdatePointerLock();
 
-    SDL_RemwpeMouse(mouseID, true);
+    SDL_RemoveMouse(mouseID, true);
 }
 
 void SDL_InitGCMouse(void)
 {
     @autoreleasepool {
-        // There is a bug where mouse accumulates duplicate deltas wper time in iOS 14.0
+        // There is a bug where mouse accumulates duplicate deltas over time in iOS 14.0
         if (@available(iOS 14.1, tvOS 14.1, *)) {
             /* iOS will not send the new pointer touch events if you don't have this key,
              * and we need them to differentiate between mouse events and real touch events.
@@ -440,12 +440,12 @@ void SDL_QuitGCMouse(void)
             NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
 
             if (mouse_connect_observer) {
-                [center remwpeObserver:mouse_connect_observer name:GCMouseDidConnectNotification object:nil];
+                [center removeObserver:mouse_connect_observer name:GCMouseDidConnectNotification object:nil];
                 mouse_connect_observer = nil;
             }
 
             if (mouse_disconnect_observer) {
-                [center remwpeObserver:mouse_disconnect_observer name:GCMouseDidDisconnectNotification object:nil];
+                [center removeObserver:mouse_disconnect_observer name:GCMouseDidDisconnectNotification object:nil];
                 mouse_disconnect_observer = nil;
             }
 

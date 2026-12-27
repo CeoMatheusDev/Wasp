@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,18 +27,18 @@ namespace Gu
 		PX_NOCOPY(RaycastCallbackAdapter)
 	};
 
-	struct WperlapCallbackAdapter
+	struct OverlapCallbackAdapter
 	{
-		PX_FORCE_INLINE	WperlapCallbackAdapter(PrunerWperlapCallback& pcb, const PruningPool& pool) : mCallback(pcb), mPool(pool)	{}
+		PX_FORCE_INLINE	OverlapCallbackAdapter(PrunerOverlapCallback& pcb, const PruningPool& pool) : mCallback(pcb), mPool(pool)	{}
 
 		PX_FORCE_INLINE bool	invoke(PxU32 primIndex)
 		{
 			return mCallback.invoke(primIndex, mPool.getObjects(), mPool.getTransforms());
 		}
 
-		PrunerWperlapCallback&	mCallback;
+		PrunerOverlapCallback&	mCallback;
 		const PruningPool&		mPool;
-		PX_NOCOPY(WperlapCallbackAdapter)
+		PX_NOCOPY(OverlapCallbackAdapter)
 	};
 
 }

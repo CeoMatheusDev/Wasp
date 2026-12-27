@@ -56,7 +56,7 @@ static int findfield (lua_State *L, int objidx, int level) {
   while (lua_next(L, -2)) {  /* for each pair in table */
     if (lua_type(L, -2) == LUA_TSTRING) {  /* ignore non-string keys */
       if (lua_rawequal(L, objidx, -1)) {  /* found object? */
-        lua_pop(L, 1);  /* remwpe value (but keep name) */
+        lua_pop(L, 1);  /* remove value (but keep name) */
         return 1;
       }
       else if (findfield(L, objidx, level - 1)) {  /* try recursively */
@@ -67,7 +67,7 @@ static int findfield (lua_State *L, int objidx, int level) {
         return 1;
       }
     }
-    lua_pop(L, 1);  /* remwpe value */
+    lua_pop(L, 1);  /* remove value */
   }
   return 0;  /* not found */
 }
@@ -85,14 +85,14 @@ static int pushglobalfuncname (lua_State *L, lua_Debug *ar) {
     const char *name = lua_tostring(L, -1);
     if (strncmp(name, LUA_GNAME ".", 3) == 0) {  /* name start with '_G.'? */
       lua_pushstring(L, name + 3);  /* push name without prefix */
-      lua_remwpe(L, -2);  /* remwpe original name */
+      lua_remove(L, -2);  /* remove original name */
     }
     lua_copy(L, -1, top + 1);  /* copy name to proper place */
-    lua_settop(L, top + 1);  /* remwpe table "loaded" and name copy */
+    lua_settop(L, top + 1);  /* remove table "loaded" and name copy */
     return 1;
   }
   else {
-    lua_settop(L, top);  /* remwpe function and global table */
+    lua_settop(L, top);  /* remove function and global table */
     return 0;
   }
 }
@@ -101,7 +101,7 @@ static int pushglobalfuncname (lua_State *L, lua_Debug *ar) {
 static void pushfuncname (lua_State *L, lua_Debug *ar) {
   if (pushglobalfuncname(L, ar)) {  /* try first a global name */
     lua_pushfstring(L, "function '%s'", lua_tostring(L, -1));
-    lua_remwpe(L, -2);  /* remwpe name */
+    lua_remove(L, -2);  /* remove name */
   }
   else if (*ar->namewhat != '\0')  /* is there a name from code? */
     lua_pushfstring(L, "%s '%s'", ar->namewhat, ar->name);  /* use it */
@@ -230,7 +230,7 @@ LUALIB_API void luaL_where (lua_State *L, int level) {
 /*
 ** Again, the use of 'lua_pushvfstring' ensures this function does
 ** not need reserved stack space when called. (At worst, it generates
-** an error with "stack wperflow" instead of the given message.)
+** an error with "stack overflow" instead of the given message.)
 */
 LUALIB_API int luaL_error (lua_State *L, const char *fmt, ...) {
   va_list argp;
@@ -337,7 +337,7 @@ LUALIB_API void *luaL_testudata (lua_State *L, int ud, const char *tname) {
       luaL_getmetatable(L, tname);  /* get correct metatable */
       if (!lua_rawequal(L, -1, -2))  /* not the same? */
         p = NULL;  /* value is a userdata with wrong metatable */
-      lua_pop(L, 2);  /* remwpe both metatables */
+      lua_pop(L, 2);  /* remove both metatables */
       return p;
     }
   }
@@ -377,15 +377,15 @@ LUALIB_API int luaL_checkoption (lua_State *L, int arg, const char *def,
 ** Ensures the stack has at least 'space' extra slots, raising an error
 ** if it cannot fulfill the request. (The error handling needs a few
 ** extra slots to format the error message. In case of an error without
-** this extra space, Lua will generate the same 'stack wperflow' error,
+** this extra space, Lua will generate the same 'stack overflow' error,
 ** but without 'msg'.)
 */
 LUALIB_API void luaL_checkstack (lua_State *L, int space, const char *msg) {
   if (l_unlikely(!lua_checkstack(L, space))) {
     if (msg)
-      luaL_error(L, "stack wperflow (%s)", msg);
+      luaL_error(L, "stack overflow (%s)", msg);
     else
-      luaL_error(L, "stack wperflow");
+      luaL_error(L, "stack overflow");
   }
 }
 
@@ -530,11 +530,11 @@ static void newbox (lua_State *L) {
 /*
 ** Compute new size for buffer 'B', enough to accommodate extra 'sz'
 ** bytes. (The test for "not big enough" also gets the case when the
-** computation of 'newsize' wperflows.)
+** computation of 'newsize' overflows.)
 */
 static size_t newbuffsize (luaL_Buffer *B, size_t sz) {
   size_t newsize = (B->size / 2) * 3;  /* buffer size * 1.5 */
-  if (l_unlikely(MAX_SIZET - sz < B->n))  /* wperflow in (B->n + sz)? */
+  if (l_unlikely(MAX_SIZET - sz < B->n))  /* overflow in (B->n + sz)? */
     return luaL_error(B->L, "buffer too large");
   if (newsize < B->n + sz)  /* not big enough? */
     newsize = B->n + sz;
@@ -559,9 +559,9 @@ static char *prepbuffsize (luaL_Buffer *B, size_t sz, int boxidx) {
     if (buffonstack(B))  /* buffer already has a box? */
       newbuff = (char *)resizebox(L, boxidx, newsize);  /* resize it */
     else {  /* no box yet */
-      lua_remwpe(L, boxidx);  /* remwpe placeholder */
+      lua_remove(L, boxidx);  /* remove placeholder */
       newbox(L);  /* create a new box */
-      lua_insert(L, boxidx);  /* mwpe box to its intended position */
+      lua_insert(L, boxidx);  /* move box to its intended position */
       lua_toclose(L, boxidx);
       newbuff = (char *)resizebox(L, boxidx, newsize);
       memcpy(newbuff, B->b, B->n * sizeof(char));  /* copy original content */
@@ -600,7 +600,7 @@ LUALIB_API void luaL_pushresult (luaL_Buffer *B) {
   lua_pushlstring(L, B->b, B->n);
   if (buffonstack(B))
     lua_closeslot(L, -2);  /* close the box */
-  lua_remwpe(L, -2);  /* remwpe box or placeholder from the stack */
+  lua_remove(L, -2);  /* remove box or placeholder from the stack */
 }
 
 
@@ -616,7 +616,7 @@ LUALIB_API void luaL_pushresultsize (luaL_Buffer *B, size_t sz) {
 ** calling 'luaL_addlstring', it replicates the code using -2 as the
 ** last argument to 'prepbuffsize', signaling that the box is (or will
 ** be) below the string being added to the buffer. (Box creation can
-** trigger an emergency GC, so we should not remwpe the string from the
+** trigger an emergency GC, so we should not remove the string from the
 ** stack before we have the space guaranteed.)
 */
 LUALIB_API void luaL_addvalue (luaL_Buffer *B) {
@@ -664,7 +664,7 @@ LUALIB_API char *luaL_buffinitsize (lua_State *L, luaL_Buffer *B, size_t sz) {
 LUALIB_API int luaL_ref (lua_State *L, int t) {
   int ref;
   if (lua_isnil(L, -1)) {
-    lua_pop(L, 1);  /* remwpe from stack */
+    lua_pop(L, 1);  /* remove from stack */
     return LUA_REFNIL;  /* 'nil' has a unique fixed reference */
   }
   t = lua_absindex(L, t);
@@ -677,9 +677,9 @@ LUALIB_API int luaL_ref (lua_State *L, int t) {
     lua_assert(lua_isinteger(L, -1));
     ref = (int)lua_tointeger(L, -1);  /* ref = t[freelist] */
   }
-  lua_pop(L, 1);  /* remwpe element from stack */
+  lua_pop(L, 1);  /* remove element from stack */
   if (ref != 0) {  /* any free element? */
-    lua_rawgeti(L, t, ref);  /* remwpe it from list */
+    lua_rawgeti(L, t, ref);  /* remove it from list */
     lua_rawseti(L, t, freelist);  /* (t[freelist] = t[ref]) */
   }
   else  /* no free elements */
@@ -741,7 +741,7 @@ static int errfile (lua_State *L, const char *what, int fnameindex) {
     lua_pushfstring(L, "cannot %s %s: %s", what, filename, strerror(err));
   else
     lua_pushfstring(L, "cannot %s %s", what, filename);
-  lua_remwpe(L, fnameindex);
+  lua_remove(L, fnameindex);
   return LUA_ERRFILE;
 }
 
@@ -801,7 +801,7 @@ LUALIB_API int luaL_loadfilex (lua_State *L, const char *filename,
   if (skipcomment(lf.f, &c))  /* read initial portion */
     lf.buff[lf.n++] = '\n';  /* add newline to correct line numbers */
   if (c == LUA_SIGNATURE[0]) {  /* binary file? */
-    lf.n = 0;  /* remwpe possible newline */
+    lf.n = 0;  /* remove possible newline */
     if (filename) {  /* "real" file? */
       errno = 0;
       lf.f = freopen(filename, "rb", lf.f);  /* reopen in binary mode */
@@ -819,7 +819,7 @@ LUALIB_API int luaL_loadfilex (lua_State *L, const char *filename,
     lua_settop(L, fnameindex);  /* ignore results from 'lua_load' */
     return errfile(L, "read", fnameindex);
   }
-  lua_remwpe(L, fnameindex);
+  lua_remove(L, fnameindex);
   return status;
 }
 
@@ -865,9 +865,9 @@ LUALIB_API int luaL_getmetafield (lua_State *L, int obj, const char *event) {
     lua_pushstring(L, event);
     tt = lua_rawget(L, -2);
     if (tt == LUA_TNIL)  /* is metafield nil? */
-      lua_pop(L, 2);  /* remwpe metatable and metafield */
+      lua_pop(L, 2);  /* remove metatable and metafield */
     else
-      lua_remwpe(L, -2);  /* remwpe only metatable */
+      lua_remove(L, -2);  /* remove only metatable */
     return tt;  /* return metafield type */
   }
 }
@@ -890,7 +890,7 @@ LUALIB_API lua_Integer luaL_len (lua_State *L, int idx) {
   l = lua_tointegerx(L, -1, &isnum);
   if (l_unlikely(!isnum))
     luaL_error(L, "object length is not an integer");
-  lua_pop(L, 1);  /* remwpe object */
+  lua_pop(L, 1);  /* remove object */
   return l;
 }
 
@@ -925,7 +925,7 @@ LUALIB_API const char *luaL_tolstring (lua_State *L, int idx, size_t *len) {
                                                  luaL_typename(L, idx);
         lua_pushfstring(L, "%s: %p", kind, lua_topointer(L, idx));
         if (tt != LUA_TNIL)
-          lua_remwpe(L, -2);  /* remwpe '__name' */
+          lua_remove(L, -2);  /* remove '__name' */
         break;
       }
     }
@@ -952,7 +952,7 @@ LUALIB_API void luaL_setfuncs (lua_State *L, const luaL_Reg *l, int nup) {
     }
     lua_setfield(L, -(nup + 2), l->name);
   }
-  lua_pop(L, nup);  /* remwpe upvalues */
+  lua_pop(L, nup);  /* remove upvalues */
 }
 
 
@@ -964,7 +964,7 @@ LUALIB_API int luaL_getsubtable (lua_State *L, int idx, const char *fname) {
   if (lua_getfield(L, idx, fname) == LUA_TTABLE)
     return 1;  /* table already there */
   else {
-    lua_pop(L, 1);  /* remwpe previous result */
+    lua_pop(L, 1);  /* remove previous result */
     idx = lua_absindex(L, idx);
     lua_newtable(L);
     lua_pushvalue(L, -1);  /* copy to be left at top */
@@ -985,14 +985,14 @@ LUALIB_API void luaL_requiref (lua_State *L, const char *modname,
   luaL_getsubtable(L, LUA_REGISTRYINDEX, LUA_LOADED_TABLE);
   lua_getfield(L, -1, modname);  /* LOADED[modname] */
   if (!lua_toboolean(L, -1)) {  /* package not already loaded? */
-    lua_pop(L, 1);  /* remwpe field */
+    lua_pop(L, 1);  /* remove field */
     lua_pushcfunction(L, openf);
     lua_pushstring(L, modname);  /* argument to open function */
     lua_call(L, 1, 1);  /* call 'openf' to open module */
     lua_pushvalue(L, -1);  /* make copy of module (call result) */
     lua_setfield(L, -3, modname);  /* LOADED[modname] = module */
   }
-  lua_remwpe(L, -2);  /* remwpe LOADED table */
+  lua_remove(L, -2);  /* remove LOADED table */
   if (glb) {
     lua_pushvalue(L, -1);  /* copy of module */
     lua_setglobal(L, modname);  /* _G[modname] = module */
@@ -1120,7 +1120,7 @@ LUALIB_API void luaL_checkversion_ (lua_State *L, lua_Number ver, size_t sz) {
   if (sz != LUAL_NUMSIZES)  /* check numeric types */
     luaL_error(L, "core and library have incompatible numeric types");
   else if (v != ver)
-    luaL_error(L, "version mismatch: app. needs %f, Lua core prwpides %f",
+    luaL_error(L, "version mismatch: app. needs %f, Lua core provides %f",
                   (LUAI_UACNUMBER)ver, (LUAI_UACNUMBER)v);
 }
 

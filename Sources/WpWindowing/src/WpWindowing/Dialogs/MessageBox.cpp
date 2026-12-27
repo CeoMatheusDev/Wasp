@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -139,7 +139,7 @@ void WpWindowing::Dialogs::MessageBox::Spawn()
 			}
 		}
 		
-		// Remwpe trailing newline
+		// Remove trailing newline
 		if (!result.empty() && result.back() == '\n')
 			result.pop_back();
 		

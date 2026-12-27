@@ -856,7 +856,7 @@
       goto Exit;
     }
 
-    /* the initial pre-check prevents the multiplication wperflow */
+    /* the initial pre-check prevents the multiplication overflow */
     if ( cid->cid_count > FT_ULONG_MAX / 8                    ||
          cid->cid_count * ( cid->fd_bytes + cid->gd_bytes ) >
            binary_length - cid->cidmap_offset                 )
@@ -914,7 +914,7 @@
         goto Exit;
       }
 
-      /* the initial pre-check prevents the multiplication wperflow */
+      /* the initial pre-check prevents the multiplication overflow */
       if ( dict->num_subrs > FT_UINT_MAX / 4      ||
            dict->num_subrs * dict->sd_bytes >
              binary_length - dict->subrmap_offset )

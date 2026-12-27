@@ -667,8 +667,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       bool operator==( H264SpsVuiFlags const & rhs ) const VULKAN_HPP_NOEXCEPT
       {
-        return ( aspect_ratio_info_present_flag == rhs.aspect_ratio_info_present_flag ) && ( wperscan_info_present_flag == rhs.wperscan_info_present_flag ) &&
-               ( wperscan_appropriate_flag == rhs.wperscan_appropriate_flag ) && ( video_signal_type_present_flag == rhs.video_signal_type_present_flag ) &&
+        return ( aspect_ratio_info_present_flag == rhs.aspect_ratio_info_present_flag ) && ( overscan_info_present_flag == rhs.overscan_info_present_flag ) &&
+               ( overscan_appropriate_flag == rhs.overscan_appropriate_flag ) && ( video_signal_type_present_flag == rhs.video_signal_type_present_flag ) &&
                ( video_full_range_flag == rhs.video_full_range_flag ) && ( color_description_present_flag == rhs.color_description_present_flag ) &&
                ( chroma_loc_info_present_flag == rhs.chroma_loc_info_present_flag ) && ( timing_info_present_flag == rhs.timing_info_present_flag ) &&
                ( fixed_frame_rate_flag == rhs.fixed_frame_rate_flag ) && ( bitstream_restriction_flag == rhs.bitstream_restriction_flag ) &&
@@ -683,8 +683,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     public:
       uint32_t aspect_ratio_info_present_flag  : 1;
-      uint32_t wperscan_info_present_flag      : 1;
-      uint32_t wperscan_appropriate_flag       : 1;
+      uint32_t overscan_info_present_flag      : 1;
+      uint32_t overscan_appropriate_flag       : 1;
       uint32_t video_signal_type_present_flag  : 1;
       uint32_t video_full_range_flag           : 1;
       uint32_t color_description_present_flag  : 1;
@@ -725,8 +725,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ( cpb_cnt_minus1 == rhs.cpb_cnt_minus1 ) && ( bit_rate_scale == rhs.bit_rate_scale ) && ( cpb_size_scale == rhs.cpb_size_scale ) &&
                ( reserved1 == rhs.reserved1 ) && ( bit_rate_value_minus1 == rhs.bit_rate_value_minus1 ) &&
                ( cpb_size_value_minus1 == rhs.cpb_size_value_minus1 ) && ( cbr_flag == rhs.cbr_flag ) &&
-               ( initial_cpb_remwpal_delay_length_minus1 == rhs.initial_cpb_remwpal_delay_length_minus1 ) &&
-               ( cpb_remwpal_delay_length_minus1 == rhs.cpb_remwpal_delay_length_minus1 ) &&
+               ( initial_cpb_removal_delay_length_minus1 == rhs.initial_cpb_removal_delay_length_minus1 ) &&
+               ( cpb_removal_delay_length_minus1 == rhs.cpb_removal_delay_length_minus1 ) &&
                ( dpb_output_delay_length_minus1 == rhs.dpb_output_delay_length_minus1 ) && ( time_offset_length == rhs.time_offset_length );
       }
 
@@ -743,8 +743,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       ArrayWrapper1D<uint32_t, STD_VIDEO_H264_CPB_CNT_LIST_SIZE> bit_rate_value_minus1                   = {};
       ArrayWrapper1D<uint32_t, STD_VIDEO_H264_CPB_CNT_LIST_SIZE> cpb_size_value_minus1                   = {};
       ArrayWrapper1D<uint8_t, STD_VIDEO_H264_CPB_CNT_LIST_SIZE>  cbr_flag                                = {};
-      uint32_t                                                   initial_cpb_remwpal_delay_length_minus1 = {};
-      uint32_t                                                   cpb_remwpal_delay_length_minus1         = {};
+      uint32_t                                                   initial_cpb_removal_delay_length_minus1 = {};
+      uint32_t                                                   cpb_removal_delay_length_minus1         = {};
       uint32_t                                                   dpb_output_delay_length_minus1          = {};
       uint32_t                                                   time_offset_length                      = {};
     };
@@ -1395,7 +1395,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       bool operator==( EncodeH264SliceHeaderFlags const & rhs ) const VULKAN_HPP_NOEXCEPT
       {
         return ( direct_spatial_mv_pred_flag == rhs.direct_spatial_mv_pred_flag ) &&
-               ( num_ref_idx_active_wperride_flag == rhs.num_ref_idx_active_wperride_flag ) && ( reserved == rhs.reserved );
+               ( num_ref_idx_active_override_flag == rhs.num_ref_idx_active_override_flag ) && ( reserved == rhs.reserved );
       }
 
       bool operator!=( EncodeH264SliceHeaderFlags const & rhs ) const VULKAN_HPP_NOEXCEPT
@@ -1405,7 +1405,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     public:
       uint32_t direct_spatial_mv_pred_flag      : 1;
-      uint32_t num_ref_idx_active_wperride_flag : 1;
+      uint32_t num_ref_idx_active_override_flag : 1;
       uint32_t reserved                         : 30;
     };
 
@@ -1988,11 +1988,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       bool operator==( H265HrdParameters const & rhs ) const VULKAN_HPP_NOEXCEPT
       {
         return ( flags == rhs.flags ) && ( tick_divisor_minus2 == rhs.tick_divisor_minus2 ) &&
-               ( du_cpb_remwpal_delay_increment_length_minus1 == rhs.du_cpb_remwpal_delay_increment_length_minus1 ) &&
+               ( du_cpb_removal_delay_increment_length_minus1 == rhs.du_cpb_removal_delay_increment_length_minus1 ) &&
                ( dpb_output_delay_du_length_minus1 == rhs.dpb_output_delay_du_length_minus1 ) && ( bit_rate_scale == rhs.bit_rate_scale ) &&
                ( cpb_size_scale == rhs.cpb_size_scale ) && ( cpb_size_du_scale == rhs.cpb_size_du_scale ) &&
-               ( initial_cpb_remwpal_delay_length_minus1 == rhs.initial_cpb_remwpal_delay_length_minus1 ) &&
-               ( au_cpb_remwpal_delay_length_minus1 == rhs.au_cpb_remwpal_delay_length_minus1 ) &&
+               ( initial_cpb_removal_delay_length_minus1 == rhs.initial_cpb_removal_delay_length_minus1 ) &&
+               ( au_cpb_removal_delay_length_minus1 == rhs.au_cpb_removal_delay_length_minus1 ) &&
                ( dpb_output_delay_length_minus1 == rhs.dpb_output_delay_length_minus1 ) && ( cpb_cnt_minus1 == rhs.cpb_cnt_minus1 ) &&
                ( elemental_duration_in_tc_minus1 == rhs.elemental_duration_in_tc_minus1 ) && ( reserved == rhs.reserved ) &&
                ( pSubLayerHrdParametersNal == rhs.pSubLayerHrdParametersNal ) && ( pSubLayerHrdParametersVcl == rhs.pSubLayerHrdParametersVcl );
@@ -2006,13 +2006,13 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     public:
       VULKAN_HPP_NAMESPACE::VULKAN_HPP_VIDEO_NAMESPACE::H265HrdFlags                      flags                                        = {};
       uint8_t                                                                             tick_divisor_minus2                          = {};
-      uint8_t                                                                             du_cpb_remwpal_delay_increment_length_minus1 = {};
+      uint8_t                                                                             du_cpb_removal_delay_increment_length_minus1 = {};
       uint8_t                                                                             dpb_output_delay_du_length_minus1            = {};
       uint8_t                                                                             bit_rate_scale                               = {};
       uint8_t                                                                             cpb_size_scale                               = {};
       uint8_t                                                                             cpb_size_du_scale                            = {};
-      uint8_t                                                                             initial_cpb_remwpal_delay_length_minus1      = {};
-      uint8_t                                                                             au_cpb_remwpal_delay_length_minus1           = {};
+      uint8_t                                                                             initial_cpb_removal_delay_length_minus1      = {};
+      uint8_t                                                                             au_cpb_removal_delay_length_minus1           = {};
       uint8_t                                                                             dpb_output_delay_length_minus1               = {};
       ArrayWrapper1D<uint8_t, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE>                         cpb_cnt_minus1                               = {};
       ArrayWrapper1D<uint16_t, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE>                        elemental_duration_in_tc_minus1              = {};
@@ -2275,8 +2275,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       bool operator==( H265SpsVuiFlags const & rhs ) const VULKAN_HPP_NOEXCEPT
       {
-        return ( aspect_ratio_info_present_flag == rhs.aspect_ratio_info_present_flag ) && ( wperscan_info_present_flag == rhs.wperscan_info_present_flag ) &&
-               ( wperscan_appropriate_flag == rhs.wperscan_appropriate_flag ) && ( video_signal_type_present_flag == rhs.video_signal_type_present_flag ) &&
+        return ( aspect_ratio_info_present_flag == rhs.aspect_ratio_info_present_flag ) && ( overscan_info_present_flag == rhs.overscan_info_present_flag ) &&
+               ( overscan_appropriate_flag == rhs.overscan_appropriate_flag ) && ( video_signal_type_present_flag == rhs.video_signal_type_present_flag ) &&
                ( video_full_range_flag == rhs.video_full_range_flag ) && ( colour_description_present_flag == rhs.colour_description_present_flag ) &&
                ( chroma_loc_info_present_flag == rhs.chroma_loc_info_present_flag ) &&
                ( neutral_chroma_indication_flag == rhs.neutral_chroma_indication_flag ) && ( field_seq_flag == rhs.field_seq_flag ) &&
@@ -2285,7 +2285,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                ( vui_poc_proportional_to_timing_flag == rhs.vui_poc_proportional_to_timing_flag ) &&
                ( vui_hrd_parameters_present_flag == rhs.vui_hrd_parameters_present_flag ) && ( bitstream_restriction_flag == rhs.bitstream_restriction_flag ) &&
                ( tiles_fixed_structure_flag == rhs.tiles_fixed_structure_flag ) &&
-               ( motion_vectors_wper_pic_boundaries_flag == rhs.motion_vectors_wper_pic_boundaries_flag ) &&
+               ( motion_vectors_over_pic_boundaries_flag == rhs.motion_vectors_over_pic_boundaries_flag ) &&
                ( restricted_ref_pic_lists_flag == rhs.restricted_ref_pic_lists_flag );
       }
 
@@ -2296,8 +2296,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     public:
       uint32_t aspect_ratio_info_present_flag          : 1;
-      uint32_t wperscan_info_present_flag              : 1;
-      uint32_t wperscan_appropriate_flag               : 1;
+      uint32_t overscan_info_present_flag              : 1;
+      uint32_t overscan_appropriate_flag               : 1;
       uint32_t video_signal_type_present_flag          : 1;
       uint32_t video_full_range_flag                   : 1;
       uint32_t colour_description_present_flag         : 1;
@@ -2311,7 +2311,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       uint32_t vui_hrd_parameters_present_flag         : 1;
       uint32_t bitstream_restriction_flag              : 1;
       uint32_t tiles_fixed_structure_flag              : 1;
-      uint32_t motion_vectors_wper_pic_boundaries_flag : 1;
+      uint32_t motion_vectors_over_pic_boundaries_flag : 1;
       uint32_t restricted_ref_pic_lists_flag           : 1;
     };
 
@@ -2791,7 +2791,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                ( loop_filter_across_tiles_enabled_flag == rhs.loop_filter_across_tiles_enabled_flag ) &&
                ( pps_loop_filter_across_slices_enabled_flag == rhs.pps_loop_filter_across_slices_enabled_flag ) &&
                ( deblocking_filter_control_present_flag == rhs.deblocking_filter_control_present_flag ) &&
-               ( deblocking_filter_wperride_enabled_flag == rhs.deblocking_filter_wperride_enabled_flag ) &&
+               ( deblocking_filter_override_enabled_flag == rhs.deblocking_filter_override_enabled_flag ) &&
                ( pps_deblocking_filter_disabled_flag == rhs.pps_deblocking_filter_disabled_flag ) &&
                ( pps_scaling_list_data_present_flag == rhs.pps_scaling_list_data_present_flag ) &&
                ( lists_modification_present_flag == rhs.lists_modification_present_flag ) &&
@@ -2829,7 +2829,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       uint32_t loop_filter_across_tiles_enabled_flag           : 1;
       uint32_t pps_loop_filter_across_slices_enabled_flag      : 1;
       uint32_t deblocking_filter_control_present_flag          : 1;
-      uint32_t deblocking_filter_wperride_enabled_flag         : 1;
+      uint32_t deblocking_filter_override_enabled_flag         : 1;
       uint32_t pps_deblocking_filter_disabled_flag             : 1;
       uint32_t pps_scaling_list_data_present_flag              : 1;
       uint32_t lists_modification_present_flag                 : 1;
@@ -3241,10 +3241,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       {
         return ( first_slice_segment_in_pic_flag == rhs.first_slice_segment_in_pic_flag ) &&
                ( dependent_slice_segment_flag == rhs.dependent_slice_segment_flag ) && ( slice_sao_luma_flag == rhs.slice_sao_luma_flag ) &&
-               ( slice_sao_chroma_flag == rhs.slice_sao_chroma_flag ) && ( num_ref_idx_active_wperride_flag == rhs.num_ref_idx_active_wperride_flag ) &&
+               ( slice_sao_chroma_flag == rhs.slice_sao_chroma_flag ) && ( num_ref_idx_active_override_flag == rhs.num_ref_idx_active_override_flag ) &&
                ( mvd_l1_zero_flag == rhs.mvd_l1_zero_flag ) && ( cabac_init_flag == rhs.cabac_init_flag ) &&
                ( cu_chroma_qp_offset_enabled_flag == rhs.cu_chroma_qp_offset_enabled_flag ) &&
-               ( deblocking_filter_wperride_flag == rhs.deblocking_filter_wperride_flag ) &&
+               ( deblocking_filter_override_flag == rhs.deblocking_filter_override_flag ) &&
                ( slice_deblocking_filter_disabled_flag == rhs.slice_deblocking_filter_disabled_flag ) &&
                ( collocated_from_l0_flag == rhs.collocated_from_l0_flag ) &&
                ( slice_loop_filter_across_slices_enabled_flag == rhs.slice_loop_filter_across_slices_enabled_flag ) && ( reserved == rhs.reserved );
@@ -3260,11 +3260,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       uint32_t dependent_slice_segment_flag                 : 1;
       uint32_t slice_sao_luma_flag                          : 1;
       uint32_t slice_sao_chroma_flag                        : 1;
-      uint32_t num_ref_idx_active_wperride_flag             : 1;
+      uint32_t num_ref_idx_active_override_flag             : 1;
       uint32_t mvd_l1_zero_flag                             : 1;
       uint32_t cabac_init_flag                              : 1;
       uint32_t cu_chroma_qp_offset_enabled_flag             : 1;
-      uint32_t deblocking_filter_wperride_flag              : 1;
+      uint32_t deblocking_filter_override_flag              : 1;
       uint32_t slice_deblocking_filter_disabled_flag        : 1;
       uint32_t collocated_from_l0_flag                      : 1;
       uint32_t slice_loop_filter_across_slices_enabled_flag : 1;
@@ -4658,7 +4658,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       bool operator==( AV1FilmGrainFlags const & rhs ) const VULKAN_HPP_NOEXCEPT
       {
-        return ( chroma_scaling_from_luma == rhs.chroma_scaling_from_luma ) && ( wperlap_flag == rhs.wperlap_flag ) &&
+        return ( chroma_scaling_from_luma == rhs.chroma_scaling_from_luma ) && ( overlap_flag == rhs.overlap_flag ) &&
                ( clip_to_restricted_range == rhs.clip_to_restricted_range ) && ( update_grain == rhs.update_grain ) && ( reserved == rhs.reserved );
       }
 
@@ -4669,7 +4669,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     public:
       uint32_t chroma_scaling_from_luma : 1;
-      uint32_t wperlap_flag             : 1;
+      uint32_t overlap_flag             : 1;
       uint32_t clip_to_restricted_range : 1;
       uint32_t update_grain             : 1;
       uint32_t reserved                 : 28;
@@ -4900,8 +4900,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ( error_resilient_mode == rhs.error_resilient_mode ) && ( disable_cdf_update == rhs.disable_cdf_update ) &&
                ( use_superres == rhs.use_superres ) && ( render_and_frame_size_different == rhs.render_and_frame_size_different ) &&
                ( allow_screen_content_tools == rhs.allow_screen_content_tools ) && ( is_filter_switchable == rhs.is_filter_switchable ) &&
-               ( force_integer_mv == rhs.force_integer_mv ) && ( frame_size_wperride_flag == rhs.frame_size_wperride_flag ) &&
-               ( buffer_remwpal_time_present_flag == rhs.buffer_remwpal_time_present_flag ) && ( allow_intrabc == rhs.allow_intrabc ) &&
+               ( force_integer_mv == rhs.force_integer_mv ) && ( frame_size_override_flag == rhs.frame_size_override_flag ) &&
+               ( buffer_removal_time_present_flag == rhs.buffer_removal_time_present_flag ) && ( allow_intrabc == rhs.allow_intrabc ) &&
                ( frame_refs_short_signaling == rhs.frame_refs_short_signaling ) && ( allow_high_precision_mv == rhs.allow_high_precision_mv ) &&
                ( is_motion_mode_switchable == rhs.is_motion_mode_switchable ) && ( use_ref_frame_mvs == rhs.use_ref_frame_mvs ) &&
                ( disable_frame_end_update_cdf == rhs.disable_frame_end_update_cdf ) && ( allow_warped_motion == rhs.allow_warped_motion ) &&
@@ -4925,8 +4925,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       uint32_t allow_screen_content_tools       : 1;
       uint32_t is_filter_switchable             : 1;
       uint32_t force_integer_mv                 : 1;
-      uint32_t frame_size_wperride_flag         : 1;
-      uint32_t buffer_remwpal_time_present_flag : 1;
+      uint32_t frame_size_override_flag         : 1;
+      uint32_t buffer_removal_time_present_flag : 1;
       uint32_t allow_intrabc                    : 1;
       uint32_t frame_refs_short_signaling       : 1;
       uint32_t allow_high_precision_mv          : 1;
@@ -5134,7 +5134,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       bool operator==( EncodeAV1DecoderModelInfo const & rhs ) const VULKAN_HPP_NOEXCEPT
       {
         return ( buffer_delay_length_minus_1 == rhs.buffer_delay_length_minus_1 ) &&
-               ( buffer_remwpal_time_length_minus_1 == rhs.buffer_remwpal_time_length_minus_1 ) &&
+               ( buffer_removal_time_length_minus_1 == rhs.buffer_removal_time_length_minus_1 ) &&
                ( frame_presentation_time_length_minus_1 == rhs.frame_presentation_time_length_minus_1 ) && ( reserved1 == rhs.reserved1 ) &&
                ( num_units_in_decoding_tick == rhs.num_units_in_decoding_tick );
       }
@@ -5146,7 +5146,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     public:
       uint8_t  buffer_delay_length_minus_1            = {};
-      uint8_t  buffer_remwpal_time_length_minus_1     = {};
+      uint8_t  buffer_removal_time_length_minus_1     = {};
       uint8_t  frame_presentation_time_length_minus_1 = {};
       uint8_t  reserved1                              = {};
       uint32_t num_units_in_decoding_tick             = {};
@@ -5308,8 +5308,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ( error_resilient_mode == rhs.error_resilient_mode ) && ( disable_cdf_update == rhs.disable_cdf_update ) &&
                ( use_superres == rhs.use_superres ) && ( render_and_frame_size_different == rhs.render_and_frame_size_different ) &&
                ( allow_screen_content_tools == rhs.allow_screen_content_tools ) && ( is_filter_switchable == rhs.is_filter_switchable ) &&
-               ( force_integer_mv == rhs.force_integer_mv ) && ( frame_size_wperride_flag == rhs.frame_size_wperride_flag ) &&
-               ( buffer_remwpal_time_present_flag == rhs.buffer_remwpal_time_present_flag ) && ( allow_intrabc == rhs.allow_intrabc ) &&
+               ( force_integer_mv == rhs.force_integer_mv ) && ( frame_size_override_flag == rhs.frame_size_override_flag ) &&
+               ( buffer_removal_time_present_flag == rhs.buffer_removal_time_present_flag ) && ( allow_intrabc == rhs.allow_intrabc ) &&
                ( frame_refs_short_signaling == rhs.frame_refs_short_signaling ) && ( allow_high_precision_mv == rhs.allow_high_precision_mv ) &&
                ( is_motion_mode_switchable == rhs.is_motion_mode_switchable ) && ( use_ref_frame_mvs == rhs.use_ref_frame_mvs ) &&
                ( disable_frame_end_update_cdf == rhs.disable_frame_end_update_cdf ) && ( allow_warped_motion == rhs.allow_warped_motion ) &&
@@ -5334,8 +5334,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       uint32_t allow_screen_content_tools       : 1;
       uint32_t is_filter_switchable             : 1;
       uint32_t force_integer_mv                 : 1;
-      uint32_t frame_size_wperride_flag         : 1;
-      uint32_t buffer_remwpal_time_present_flag : 1;
+      uint32_t frame_size_override_flag         : 1;
+      uint32_t buffer_removal_time_present_flag : 1;
       uint32_t allow_intrabc                    : 1;
       uint32_t frame_refs_short_signaling       : 1;
       uint32_t allow_high_precision_mv          : 1;
@@ -5394,7 +5394,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                ( reserved1 == rhs.reserved1 ) && ( delta_frame_id_minus_1 == rhs.delta_frame_id_minus_1 ) && ( pTileInfo == rhs.pTileInfo ) &&
                ( pQuantization == rhs.pQuantization ) && ( pSegmentation == rhs.pSegmentation ) && ( pLoopFilter == rhs.pLoopFilter ) &&
                ( pCDEF == rhs.pCDEF ) && ( pLoopRestoration == rhs.pLoopRestoration ) && ( pGlobalMotion == rhs.pGlobalMotion ) &&
-               ( pExtensionHeader == rhs.pExtensionHeader ) && ( pBufferRemwpalTimes == rhs.pBufferRemwpalTimes );
+               ( pExtensionHeader == rhs.pExtensionHeader ) && ( pBufferRemovalTimes == rhs.pBufferRemovalTimes );
       }
 
       bool operator!=( EncodeAV1PictureInfo const & rhs ) const VULKAN_HPP_NOEXCEPT
@@ -5430,7 +5430,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       VULKAN_HPP_NAMESPACE::VULKAN_HPP_VIDEO_NAMESPACE::AV1LoopRestoration const *       pLoopRestoration    = {};
       VULKAN_HPP_NAMESPACE::VULKAN_HPP_VIDEO_NAMESPACE::AV1GlobalMotion const *          pGlobalMotion       = {};
       VULKAN_HPP_NAMESPACE::VULKAN_HPP_VIDEO_NAMESPACE::EncodeAV1ExtensionHeader const * pExtensionHeader    = {};
-      uint32_t const *                                                                   pBufferRemwpalTimes = {};
+      uint32_t const *                                                                   pBufferRemovalTimes = {};
     };
 
     struct EncodeAV1ReferenceInfoFlags

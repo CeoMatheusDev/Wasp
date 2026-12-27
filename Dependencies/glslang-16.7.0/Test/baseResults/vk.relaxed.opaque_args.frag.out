@@ -72,7 +72,7 @@ gl_FragCoord origin is upper left
 0:38  Function Definition: main( ( global void)
 0:38    Function Parameters: 
 0:39    Sequence
-0:39      mwpe second child to first child ( temp highp 4-component vector of float)
+0:39      move second child to first child ( temp highp 4-component vector of float)
 0:39        'o' ( out highp 4-component vector of float)
 0:39        add ( temp highp 4-component vector of float)
 0:39          add ( temp highp 4-component vector of float)
@@ -185,7 +185,7 @@ gl_FragCoord origin is upper left
 0:38  Function Definition: main( ( global void)
 0:38    Function Parameters: 
 0:39    Sequence
-0:39      mwpe second child to first child ( temp highp 4-component vector of float)
+0:39      move second child to first child ( temp highp 4-component vector of float)
 0:39        'o' ( out highp 4-component vector of float)
 0:39        add ( temp highp 4-component vector of float)
 0:39          add ( temp highp 4-component vector of float)

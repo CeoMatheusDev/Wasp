@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -52,11 +52,11 @@ WpTools::Filesystem::IniFile::IniFile(const std::string& p_filePath) : m_filePat
 
 void WpTools::Filesystem::IniFile::Reload()
 {
-	RemwpeAll();
+	RemoveAll();
 	Load();
 }
 
-bool WpTools::Filesystem::IniFile::Remwpe(const std::string & p_key)
+bool WpTools::Filesystem::IniFile::Remove(const std::string & p_key)
 {
 	if (IsKeyExisting(p_key))
 	{
@@ -67,7 +67,7 @@ bool WpTools::Filesystem::IniFile::Remwpe(const std::string & p_key)
 	return false;
 }
 
-void WpTools::Filesystem::IniFile::RemwpeAll()
+void WpTools::Filesystem::IniFile::RemoveAll()
 {
 	m_data.clear();
 }

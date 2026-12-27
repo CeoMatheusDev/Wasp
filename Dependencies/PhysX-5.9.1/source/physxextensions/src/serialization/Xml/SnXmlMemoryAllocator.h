@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -84,19 +84,19 @@ namespace physx {
 		{
 		}
 		XmlMemoryAllocatorImpl &operator=(const XmlMemoryAllocatorImpl &);
-		virtual PxAllocatorCallback& getAllocator() PX_WPERRIDE
+		virtual PxAllocatorCallback& getAllocator() PX_OVERRIDE
 		{
 			return mManager.getWrapper().getAllocator();
 		}
 		
-		virtual PxU8* allocate(PxU64 inSize ) PX_WPERRIDE
+		virtual PxU8* allocate(PxU64 inSize ) PX_OVERRIDE
 		{
 			if ( !inSize )
 				return NULL;
 
 			return mManager.allocate( inSize );
 		}
-		virtual void deallocate( PxU8* inMem ) PX_WPERRIDE
+		virtual void deallocate( PxU8* inMem ) PX_OVERRIDE
 		{
 			if ( inMem )
 				mManager.deallocate( inMem );

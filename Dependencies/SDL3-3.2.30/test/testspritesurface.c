@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -50,7 +50,7 @@ static SDL_Surface *CreateSurface(unsigned char *data, unsigned int len, int *w,
     return surface;
 }
 
-static void MwpeSprites(void)
+static void MoveSprites(void)
 {
     int i;
     int window_w = WINDOW_WIDTH;
@@ -59,7 +59,7 @@ static void MwpeSprites(void)
     Uint32 background = SDL_MapSurfaceRGB(window_surf, 0xA0, 0xA0, 0xA0);
     SDL_FillSurfaceRect(window_surf, NULL, background);
 
-    /* Mwpe the sprite, bounce at the wall, and draw */
+    /* Move the sprite, bounce at the wall, and draw */
     for (i = 0; i < NUM_SPRITES; ++i) {
         position = &positions[i];
         velocity = &velocities[i];
@@ -92,7 +92,7 @@ static void loop(void)
             done = 1;
         }
     }
-    MwpeSprites();
+    MoveSprites();
 #ifdef SDL_PLATFORM_EMSCRIPTEN
     if (done) {
         emscripten_cancel_main_loop();

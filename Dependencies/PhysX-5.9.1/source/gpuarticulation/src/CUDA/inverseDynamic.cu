@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -126,7 +126,7 @@ extern "C" __global__ void computeArtiDenseJacobians(
 				//const PxU32 parentsFirstDestCol = arti.jointData[parentLinkID].jointOffset + (fixBase ? 0 : 6);
 				const PxU32 parentsLastDestCol = parentLinkID ? arti.jointData[parentLinkID].jointOffset + (fixBase ? 0 : 6) + arti.jointData[parentLinkID].dof : 6;
 
-				// VR: For parentLinkID == 0, it's two unsigned it wperflows, though the result is still correct.
+				// VR: For parentLinkID == 0, it's two unsigned it overflows, though the result is still correct.
 				const PxU32 parentsDestRow = (fixBase ? 0 : 6) + (parentLinkID - 1) * 6;
 
 				// no commonInit, so need to compute the rw vector here
@@ -187,7 +187,7 @@ extern "C" __global__ void computeArtiDenseJacobians(
 				destCol++;
 			}
 
-			//abwpe diagonal block: always zero
+			//above diagonal block: always zero
 			for (PxU32 col = destCol; col < nCols; col++)
 			{
 				jacobian(destRow + 0, col) = 0.0f;
@@ -445,7 +445,7 @@ extern "C" __global__ void computeArtiMassMatrices(
 				}
 			}
 
-			// The calculated force is then propagated inward to calculate the abwpe diagonal terms of the mass matrix
+			// The calculated force is then propagated inward to calculate the above diagonal terms of the mass matrix
 			// This is sufficient as the mass matrix is symmetric
 			PxTransform childBody2World = body2World;
 			PxU32 parentLink = arti.parents[link];
@@ -521,7 +521,7 @@ extern "C" __global__ void computeArtiMassMatrices(
 			for (PxU32 row = 0; row < 6; ++row)
 			{
 				const PxU32 rowSpatialInertia = (row < 3) ? row : row - 3; // Convert to the index of a 3 x 3 matrix
-				// Only process elements abwpe the diagonal as the matrix is symmetric
+				// Only process elements above the diagonal as the matrix is symmetric
 				for (PxU32 col = row; col < 6; ++col)
 				{
 					// This offset is due to how the spatial matrix is indexed and how the linear amd angular components
@@ -885,12 +885,12 @@ extern "C" __global__ void computeArtiCOM(
 
 		if(threadIndex == 0)
 		{
-			// remwpe the total mass from articulationCOM->x
+			// remove the total mass from articulationCOM->x
 			articulationCOM->x -= totalMass;
 
 			*articulationCOM /= totalMass;
 
-			// mwpe to the root frame
+			// move to the root frame
 			if(rootFrame)
 			{
 				*articulationCOM = arti.linkBody2Worlds[0].getInverse().transform(*articulationCOM);

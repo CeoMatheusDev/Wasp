@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -53,13 +53,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 using namespace Assimp;
 
-// Correct node indices to meshes and remwpe references to deleted mesh
+// Correct node indices to meshes and remove references to deleted mesh
 static void updateSceneGraph(aiNode *pNode, const std::unordered_map<unsigned int, unsigned int> &meshMap);
 
 // ------------------------------------------------------------------------------------------------
 // Constructor to be privately used by Importer
 FindDegeneratesProcess::FindDegeneratesProcess() :
-        mConfigRemwpeDegenerates(false),
+        mConfigRemoveDegenerates(false),
         mConfigCheckAreaOfTriangle(false) {
     // empty
 }
@@ -73,8 +73,8 @@ bool FindDegeneratesProcess::IsActive(unsigned int pFlags) const {
 // ------------------------------------------------------------------------------------------------
 // Setup import configuration
 void FindDegeneratesProcess::SetupProperties(const Importer *pImp) {
-    // Get the current value of AI_CONFIG_PP_FD_REMWPE
-    mConfigRemwpeDegenerates = (0 != pImp->GetPropertyInteger(AI_CONFIG_PP_FD_REMWPE, 0));
+    // Get the current value of AI_CONFIG_PP_FD_REMOVE
+    mConfigRemoveDegenerates = (0 != pImp->GetPropertyInteger(AI_CONFIG_PP_FD_REMOVE, 0));
     mConfigCheckAreaOfTriangle = (0 != pImp->GetPropertyInteger(AI_CONFIG_PP_FD_CHECKAREA));
 }
 
@@ -134,9 +134,9 @@ static void updateSceneGraph(aiNode *pNode, const std::unordered_map<unsigned in
 bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
     mesh->mPrimitiveTypes = 0;
 
-    std::vector<bool> remwpe_me;
-    if (mConfigRemwpeDegenerates) {
-        remwpe_me.resize(mesh->mNumFaces, false);
+    std::vector<bool> remove_me;
+    if (mConfigRemoveDegenerates) {
+        remove_me.resize(mesh->mNumFaces, false);
     }
 
     unsigned int deg = 0, limit;
@@ -161,7 +161,7 @@ bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
             for (unsigned int t = i + 1; t < limit; ++t) {
                 if (mesh->mVertices[face.mIndices[i]] == mesh->mVertices[face.mIndices[t]]) {
                     // we have found a matching vertex position
-                    // remwpe the corresponding index from the array
+                    // remove the corresponding index from the array
                     --face.mNumIndices;
                     --limit;
                     for (unsigned int m = t; m < face.mNumIndices; ++m) {
@@ -169,7 +169,7 @@ bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
                     }
                     --t;
 
-                    // NOTE: we set the remwped vertex index to an unique value
+                    // NOTE: we set the removed vertex index to an unique value
                     // to make sure the developer gets notified when his
                     // application attempts to access this data.
                     face.mIndices[face.mNumIndices] = 0xdeadbeef;
@@ -179,8 +179,8 @@ bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
                         first = false;
                     }
 
-                    if (mConfigRemwpeDegenerates) {
-                        remwpe_me[a] = true;
+                    if (mConfigRemoveDegenerates) {
+                        remove_me[a] = true;
                         goto evil_jump_outside; // hrhrhrh ... yeah, this rocks baby!
                     }
                 }
@@ -190,8 +190,8 @@ bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
                 if (face.mNumIndices == 3) {
                     ai_real area = GeometryUtils::calculateAreaOfTriangle(face, mesh);
                     if (area < ai_epsilon) {
-                        if (mConfigRemwpeDegenerates) {
-                            remwpe_me[a] = true;
+                        if (mConfigRemoveDegenerates) {
+                            remove_me[a] = true;
                             ++deg;
                             goto evil_jump_outside;
                         }
@@ -221,12 +221,12 @@ bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
         continue;
     }
 
-    // If AI_CONFIG_PP_FD_REMWPE is true, remwpe degenerated faces from the import
-    if (mConfigRemwpeDegenerates && deg) {
+    // If AI_CONFIG_PP_FD_REMOVE is true, remove degenerated faces from the import
+    if (mConfigRemoveDegenerates && deg) {
         unsigned int n = 0;
         for (unsigned int a = 0; a < mesh->mNumFaces; ++a) {
             aiFace &face_src = mesh->mFaces[a];
-            if (!remwpe_me[a]) {
+            if (!remove_me[a]) {
                 aiFace &face_dest = mesh->mFaces[n++];
 
                 // Do a manual copy, keep the index array
@@ -250,7 +250,7 @@ bool FindDegeneratesProcess::ExecuteOnMesh(aiMesh *mesh) {
         if (!mesh->mNumFaces) {
             // The whole mesh consists of degenerated faces
             // signal upward, that this mesh should be deleted.
-            ASSIMP_LOG_VERBOSE_DEBUG("FindDegeneratesProcess remwped a mesh full of degenerated primitives");
+            ASSIMP_LOG_VERBOSE_DEBUG("FindDegeneratesProcess removed a mesh full of degenerated primitives");
             return true;
         }
     }

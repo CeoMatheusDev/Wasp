@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -127,7 +127,7 @@ static bool local_Subdivide(AABBTreeNode* PX_RESTRICT node, BuildStats& stats, c
 
 #ifndef GU_BV4_FILL_GAPS
 //	// Stop subdividing if we reach a leaf node. This is always performed here,
-//	// else we could end in trouble if user wperrides this.
+//	// else we could end in trouble if user overrides this.
 //	if(nb==1)
 //		return false;
 	if(nb<=params.mLimit)
@@ -240,7 +240,7 @@ static bool local_Subdivide_SAH(AABBTreeNode* PX_RESTRICT node, BuildStats& stat
 
 #ifndef GU_BV4_FILL_GAPS
 //	// Stop subdividing if we reach a leaf node. This is always performed here,
-//	// else we could end in trouble if user wperrides this.
+//	// else we could end in trouble if user overrides this.
 //	if(nb==1)
 //		return false;
 	if(nb<=params.mLimit)

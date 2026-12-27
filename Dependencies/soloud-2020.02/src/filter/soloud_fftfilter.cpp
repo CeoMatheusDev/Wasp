@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -29,9 +29,9 @@ freely, subject to the following restrictions:
 * The Wide Open License (WOL)
 *
 * Permission to use, copy, modify, distribute and sell this software and its
-* documentation for any purpose is hereby granted without fee, prwpided that
-* the abwpe copyright notice and this license appear in all source copies.
-* THIS SOFTWARE IS PRWPIDED "AS IS" WITHOUT EXPRESS OR IMPLIED WARRANTY OF
+* documentation for any purpose is hereby granted without fee, provided that
+* the above copyright notice and this license appear in all source copies.
+* THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT EXPRESS OR IMPLIED WARRANTY OF
 * ANY KIND. See http://www.dspguru.com/wol.htm for more information.
 */
 
@@ -219,7 +219,7 @@ namespace SoLoud
 			/* take osamp into account */
 			freq = (freq / aSamples) * (float)M_PI * 2.0f;
 
-			/* add the wperlap phase advance back in */
+			/* add the overlap phase advance back in */
 			freq += (float)i * expct;
 
 			/* accumulate delta phase to get bin phase */

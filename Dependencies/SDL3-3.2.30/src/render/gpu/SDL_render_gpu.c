@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -250,9 +250,9 @@ static bool GPU_UpdateTexture(SDL_Renderer *renderer, SDL_Texture *texture,
 
     size_t row_size, data_size;
 
-    if (!SDL_size_mul_check_wperflow(rect->w, texturebpp, &row_size) ||
-        !SDL_size_mul_check_wperflow(rect->h, row_size, &data_size)) {
-        return SDL_SetError("update size wperflow");
+    if (!SDL_size_mul_check_overflow(rect->w, texturebpp, &row_size) ||
+        !SDL_size_mul_check_overflow(rect->h, row_size, &data_size)) {
+        return SDL_SetError("update size overflow");
     }
 
     SDL_GPUTransferBufferCreateInfo tbci;
@@ -859,9 +859,9 @@ static SDL_Surface *GPU_RenderReadPixels(SDL_Renderer *renderer, const SDL_Rect 
     Uint32 bpp = SDL_BYTESPERPIXEL(pixfmt);
     size_t row_size, image_size;
 
-    if (!SDL_size_mul_check_wperflow(rect->w, bpp, &row_size) ||
-        !SDL_size_mul_check_wperflow(rect->h, row_size, &image_size)) {
-        SDL_SetError("read size wperflow");
+    if (!SDL_size_mul_check_overflow(rect->w, bpp, &row_size) ||
+        !SDL_size_mul_check_overflow(rect->h, row_size, &image_size)) {
+        SDL_SetError("read size overflow");
         return NULL;
     }
 

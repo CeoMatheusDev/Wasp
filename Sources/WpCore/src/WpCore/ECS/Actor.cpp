@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,7 +11,7 @@
 #include <WpDebug/Logger.h>
 #include <WpCore/ECS/Actor.h>
 #include <WpCore/ECS/ComponentRegistry.h>
-#include <WpCore/ECS/PrefabWperride.h>
+#include <WpCore/ECS/PrefabOverride.h>
 #include <WpCore/ECS/Components/CAmbientBoxLight.h>
 #include <WpCore/ECS/Components/CAmbientSphereLight.h>
 #include <WpCore/ECS/Components/CAudioListener.h>
@@ -69,8 +69,8 @@ WpCore::ECS::Actor::~Actor()
 
 	DetachFromParent();
 
-	std::for_each(m_components.begin(), m_components.end(), [&](std::shared_ptr<Components::AComponent> p_component) { ComponentRemwpedEvent.Invoke(*p_component); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto& p_behaviour) { BehaviourRemwpedEvent.Invoke(std::ref(p_behaviour.second)); });
+	std::for_each(m_components.begin(), m_components.end(), [&](std::shared_ptr<Components::AComponent> p_component) { ComponentRemovedEvent.Invoke(*p_component); });
+	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto& p_behaviour) { BehaviourRemovedEvent.Invoke(std::ref(p_behaviour.second)); });
 	std::for_each(m_children.begin(), m_children.end(),		[](Actor* p_element) { delete p_element; });
 }
 
@@ -176,53 +176,53 @@ bool WpCore::ECS::Actor::IsPrefabInstance() const
 	return HasPrefabSource();
 }
 
-const std::vector<WpCore::ECS::PrefabWperride>& WpCore::ECS::Actor::GetPrefabWperrides() const
+const std::vector<WpCore::ECS::PrefabOverride>& WpCore::ECS::Actor::GetPrefabOverrides() const
 {
-	return m_prefabWperrides;
+	return m_prefabOverrides;
 }
 
-void WpCore::ECS::Actor::SetPrefabWperrides(std::vector<PrefabWperride> p_wperrides)
+void WpCore::ECS::Actor::SetPrefabOverrides(std::vector<PrefabOverride> p_overrides)
 {
-	m_prefabWperrides = std::mwpe(p_wperrides);
-	m_prefabWperridesTracked = true;
+	m_prefabOverrides = std::move(p_overrides);
+	m_prefabOverridesTracked = true;
 }
 
-void WpCore::ECS::Actor::AddPrefabWperride(PrefabWperride p_wperride)
+void WpCore::ECS::Actor::AddPrefabOverride(PrefabOverride p_override)
 {
-	for (auto& existing : m_prefabWperrides)
+	for (auto& existing : m_prefabOverrides)
 	{
-		if (TargetsSameProperty(existing, p_wperride))
+		if (TargetsSameProperty(existing, p_override))
 		{
-			existing.value = std::mwpe(p_wperride.value);
-			existing.type = p_wperride.type;
+			existing.value = std::move(p_override.value);
+			existing.type = p_override.type;
 			return;
 		}
 	}
 
-	m_prefabWperrides.push_back(std::mwpe(p_wperride));
+	m_prefabOverrides.push_back(std::move(p_override));
 }
 
-void WpCore::ECS::Actor::ClearPrefabWperrides()
+void WpCore::ECS::Actor::ClearPrefabOverrides()
 {
-	m_prefabWperrides.clear();
-	m_prefabWperridesTracked = true;
+	m_prefabOverrides.clear();
+	m_prefabOverridesTracked = true;
 }
 
-bool WpCore::ECS::Actor::HasPrefabWperrides() const
+bool WpCore::ECS::Actor::HasPrefabOverrides() const
 {
-	return !m_prefabWperrides.empty();
+	return !m_prefabOverrides.empty();
 }
 
-bool WpCore::ECS::Actor::ArePrefabWperridesTracked() const
+bool WpCore::ECS::Actor::ArePrefabOverridesTracked() const
 {
-	return m_prefabWperridesTracked;
+	return m_prefabOverridesTracked;
 }
 
 void WpCore::ECS::Actor::UnpackPrefab(bool p_recursive)
 {
 	SetPrefabSource({});
 	SetPrefabNodeGUID(0);
-	ClearPrefabWperrides();
+	ClearPrefabOverrides();
 
 	if (p_recursive)
 	{
@@ -262,10 +262,10 @@ void WpCore::ECS::Actor::DetachFromParent()
 {
 	DettachEvent.Invoke(*this);
 
-	/* Remwpe the actor from the parent children list */
+	/* Remove the actor from the parent children list */
 	if (m_parent)
 	{
-		m_parent->m_children.erase(std::remwpe_if(m_parent->m_children.begin(), m_parent->m_children.end(), [this](Actor* p_element)
+		m_parent->m_children.erase(std::remove_if(m_parent->m_children.begin(), m_parent->m_children.end(), [this](Actor* p_element)
 		{
 			return p_element == this;
 		}));
@@ -274,7 +274,7 @@ void WpCore::ECS::Actor::DetachFromParent()
 	m_parent = nullptr;
 	m_parentID = 0;
 
-	transform.RemwpeParent();
+	transform.RemoveParent();
 }
 
 bool WpCore::ECS::Actor::IsDescendantOf(const Actor* p_actor) const
@@ -468,13 +468,13 @@ void WpCore::ECS::Actor::OnTriggerExit(Components::CPhysicalObject& p_otherObjec
 	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerExit(p_otherObject); });
 }
 
-bool WpCore::ECS::Actor::RemwpeComponent(WpCore::ECS::Components::AComponent& p_component)
+bool WpCore::ECS::Actor::RemoveComponent(WpCore::ECS::Components::AComponent& p_component)
 {
 	for (auto it = m_components.begin(); it != m_components.end(); ++it)
 	{
 		if (it->get() == &p_component)
 		{
-			ComponentRemwpedEvent.Invoke(p_component);
+			ComponentRemovedEvent.Invoke(p_component);
 			m_components.erase(it);
 			return true;
 		}
@@ -628,7 +628,7 @@ WpCore::ECS::Components::Behaviour & WpCore::ECS::Actor::AddBehaviour(const std:
 	return newInstance;
 }
 
-bool WpCore::ECS::Actor::RemwpeBehaviour(Components::Behaviour& p_behaviour)
+bool WpCore::ECS::Actor::RemoveBehaviour(Components::Behaviour& p_behaviour)
 {
 	bool found = false;
 
@@ -642,18 +642,18 @@ bool WpCore::ECS::Actor::RemwpeBehaviour(Components::Behaviour& p_behaviour)
 	}
 
 	if (found)
-		return RemwpeBehaviour(p_behaviour.name);
+		return RemoveBehaviour(p_behaviour.name);
 	else
 		return false;
 }
 
-bool WpCore::ECS::Actor::RemwpeBehaviour(const std::string & p_name)
+bool WpCore::ECS::Actor::RemoveBehaviour(const std::string & p_name)
 {
 	Components::Behaviour* found = GetBehaviour(p_name);
 	if (found)
 	{
 		const std::string nameCopy = p_name;
-		BehaviourRemwpedEvent.Invoke(*found);
+		BehaviourRemovedEvent.Invoke(*found);
 		m_behaviours.erase(p_name);
 		auto it = std::find(m_behavioursOrder.begin(), m_behavioursOrder.end(), nameCopy);
 		if (it != m_behavioursOrder.end())
@@ -676,7 +676,7 @@ bool WpCore::ECS::Actor::RenameBehaviour(const std::string& p_previousName, cons
 	if (!found)
 		return false;
 
-	BehaviourRemwpedEvent.Invoke(*found);
+	BehaviourRemovedEvent.Invoke(*found);
 	m_behaviours.erase(p_previousName);
 
 	*orderIt = p_newName;
@@ -725,7 +725,7 @@ void WpCore::ECS::Actor::OnSerialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XM
 	WpCore::Helpers::Serializer::SerializeUInt64(p_doc, actorNode, "prefab_node_guid", m_prefabNodeGUID);
 	WpCore::Helpers::Serializer::SerializeInt64(p_doc, actorNode, "parent", m_parentID);
 
-	SerializePrefabWperrides(m_prefabWperrides, p_doc, *actorNode, IsPrefabInstance());
+	SerializePrefabOverrides(m_prefabOverrides, p_doc, *actorNode, IsPrefabInstance());
 
 	tinyxml2::XMLNode* componentsNode = p_doc.NewElement("components");
 	actorNode->InsertEndChild(componentsNode);
@@ -788,12 +788,12 @@ void WpCore::ECS::Actor::OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::
 	WpCore::Helpers::Serializer::DeserializeInt64(p_doc, p_actorsRoot, "parent", m_parentID);
 
 	{
-		bool wperridesWerePresent = false;
-		m_prefabWperrides = DeserializePrefabWperrides(*p_actorsRoot, &wperridesWerePresent);
+		bool overridesWerePresent = false;
+		m_prefabOverrides = DeserializePrefabOverrides(*p_actorsRoot, &overridesWerePresent);
 
-		if (wperridesWerePresent)
+		if (overridesWerePresent)
 		{
-			m_prefabWperridesTracked = true;
+			m_prefabOverridesTracked = true;
 		}
 	}
 

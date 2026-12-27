@@ -5,7 +5,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, prwpided that this notice
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -48,7 +48,7 @@ double scalbln(double x, long n)
 		return x + x; /* NaN or Inf */
 	k = (int32_t)(k + n);
 	if (k > 0x7fe)
-		return huge * copysign(huge, x); /* wperflow */
+		return huge * copysign(huge, x); /* overflow */
 	if (n < -50000)
 		return tiny * copysign(tiny, x); /* underflow */
 	if (k > 0) { /* normal result */
@@ -56,8 +56,8 @@ double scalbln(double x, long n)
 		return x;
 	}
 	if (k <= -54) {
-		if (n > 50000) /* in case integer wperflow in n+k */
-			return huge * copysign(huge, x); /* wperflow */
+		if (n > 50000) /* in case integer overflow in n+k */
+			return huge * copysign(huge, x); /* overflow */
 		return tiny * copysign(tiny, x); /* underflow */
 	}
 	k += 54; /* subnormal result */

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,17 +16,17 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
  * # CategoryGamepad
  *
- * SDL prwpides a low-level joystick API, which just treats joysticks as an
+ * SDL provides a low-level joystick API, which just treats joysticks as an
  * arbitrary pile of buttons, axes, and hat switches. If you're planning to
  * write your own control configuration screen, this can give you a lot of
  * flexibility, but that's a lot of work, and most things that we consider
- * "joysticks" now are actually console-style gamepads. So SDL prwpides the
+ * "joysticks" now are actually console-style gamepads. So SDL provides the
  * gamepad API on top of the lower-level joystick functionality.
  *
  * The difference between a joystick and a gamepad is that a gamepad tells you
@@ -35,7 +35,7 @@
  * locations: the d-pad, the shoulder buttons, triggers, A/B/X/Y (or
  * X/O/Square/Triangle, if you will).
  *
- * One turns a joystick into a gamepad by prwpiding a magic configuration
+ * One turns a joystick into a gamepad by providing a magic configuration
  * string, which tells SDL the details of a specific device: when you see this
  * specific hardware, if button 2 gets pressed, this is actually D-Pad Up,
  * etc.
@@ -304,7 +304,7 @@ typedef struct SDL_GamepadBinding
  * The mapping string has the format "GUID,name,mapping", where GUID is the
  * string value from SDL_GUIDToString(), name is the human readable string for
  * the device and mappings are gamepad mappings to joystick ones. Under
- * Windows there is a reserved GUID of "xinput" that cwpers all XInput
+ * Windows there is a reserved GUID of "xinput" that covers all XInput
  * devices. The mapping format for joystick is:
  *
  * - `bX`: a joystick button, index X
@@ -347,7 +347,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_AddGamepadMapping(const char *mapping);
  * database files.
  *
  * If a new mapping is loaded for an already known gamepad GUID, the later
- * version will wperwrite the one currently loaded.
+ * version will overwrite the one currently loaded.
  *
  * Any new mappings for already plugged in controllers will generate
  * SDL_EVENT_GAMEPAD_ADDED events.
@@ -387,7 +387,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_AddGamepadMappingsFromIO(SDL_IOStream *src, 
  * database files.
  *
  * If a new mapping is loaded for an already known gamepad GUID, the later
- * version will wperwrite the one currently loaded.
+ * version will overwrite the one currently loaded.
  *
  * Any new mappings for already plugged in controllers will generate
  * SDL_EVENT_GAMEPAD_ADDED events.
@@ -664,7 +664,7 @@ extern SDL_DECLSPEC Uint16 SDLCALL SDL_GetGamepadProductVersionForID(SDL_Joystic
 extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetGamepadTypeForID(SDL_JoystickID instance_id);
 
 /**
- * Get the type of a gamepad, ignoring any mapping wperride.
+ * Get the type of a gamepad, ignoring any mapping override.
  *
  * This can be called before any gamepads are opened.
  *
@@ -739,7 +739,7 @@ extern SDL_DECLSPEC SDL_Gamepad * SDLCALL SDL_GetGamepadFromPlayerIndex(int play
  *
  * These properties are shared with the underlying joystick object.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN`: true if this gamepad has an LED
  *   that has adjustable brightness
@@ -821,7 +821,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_GetGamepadPath(SDL_Gamepad *gamepad
 extern SDL_DECLSPEC SDL_GamepadType SDLCALL SDL_GetGamepadType(SDL_Gamepad *gamepad);
 
 /**
- * Get the type of an opened gamepad, ignoring any mapping wperride.
+ * Get the type of an opened gamepad, ignoring any mapping override.
  *
  * \param gamepad the gamepad object to query.
  * \returns the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
@@ -991,7 +991,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GamepadConnected(SDL_Gamepad *gamepad);
  * This function will give you a SDL_Joystick object, which allows you to use
  * the SDL_Joystick functions with a SDL_Gamepad object. This would be useful
  * for getting a joystick's position at any given time, even if it hasn't
- * mwped (mwping it would produce an event, which would have the axis' value).
+ * moved (moving it would produce an event, which would have the axis' value).
  *
  * The pointer returned is owned by the SDL_Gamepad. You should not call
  * SDL_CloseJoystick() on it, for example, since doing so will likely cause

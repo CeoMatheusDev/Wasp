@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -119,7 +119,7 @@ static bool GuTestAxis(const PxVec3& axis, const Segment& segment, PxReal radius
 	return true;
 }
 
-static bool GuCapsuleOBBWperlap3(const Segment& segment, PxReal radius, const Box& box, PxReal* t=NULL, PxVec3* pp=NULL)
+static bool GuCapsuleOBBOverlap3(const Segment& segment, PxReal radius, const Box& box, PxReal* t=NULL, PxVec3* pp=NULL)
 {
 	PxVec3 Sep(PxReal(0));
 	PxReal PenDepth = PX_MAX_REAL;
@@ -331,7 +331,7 @@ bool Gu::contactCapsuleBox(GU_CONTACT_METHOD_ARGS)
 	const PxCapsuleGeometry& shapeCapsule = checkedCast<PxCapsuleGeometry>(shape0);
 	const PxBoxGeometry& shapeBox = checkedCast<PxBoxGeometry>(shape1);
 
-	// PT: TODO: mwpe computations to local space
+	// PT: TODO: move computations to local space
 
 	// Capsule data
 	Segment worldSegment;
@@ -397,7 +397,7 @@ bool Gu::contactCapsuleBox(GU_CONTACT_METHOD_ARGS)
 		// PT: compute penetration vector (MTD)
 		PxVec3 sepAxis;
 		PxReal depth;
-		if(!GuCapsuleOBBWperlap3(worldSegment, shapeCapsule.radius, worldBox, &depth, &sepAxis)) return false;
+		if(!GuCapsuleOBBOverlap3(worldSegment, shapeCapsule.radius, worldBox, &depth, &sepAxis)) return false;
 
 		// PT: generate VF contacts for segment's vertices vs box
 		GuGenerateVFContacts(contactBuffer, worldSegment, shapeCapsule.radius, worldBox, sepAxis, params.mContactDistance);

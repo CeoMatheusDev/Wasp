@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -32,8 +32,8 @@
 // See Android's MotionEvent class for constants
 #define ACTION_DOWN       0
 #define ACTION_UP         1
-#define ACTION_MWPE       2
-#define ACTION_HWPER_MWPE 7
+#define ACTION_MOVE       2
+#define ACTION_HOVER_MOVE 7
 #define ACTION_SCROLL     8
 #define BUTTON_PRIMARY    1
 #define BUTTON_SECONDARY  2
@@ -233,8 +233,8 @@ void Android_OnMouse(SDL_Window *window, int state, int action, float x, float y
         SDL_SendMouseButton(0, window, SDL_DEFAULT_MOUSE_ID, button, false);
         break;
 
-    case ACTION_MWPE:
-    case ACTION_HWPER_MWPE:
+    case ACTION_MOVE:
+    case ACTION_HOVER_MOVE:
         SDL_SendMouseMotion(0, window, SDL_DEFAULT_MOUSE_ID, relative, x, y);
         break;
 

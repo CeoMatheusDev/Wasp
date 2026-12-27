@@ -10,7 +10,7 @@ ERROR: node is still EOpNull!
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp 3-component vector of float)
+0:13      move second child to first child ( temp 3-component vector of float)
 0:13        'sfoo' ( shared 3-component vector of float)
 0:13        Constant:
 0:13          2.000000
@@ -70,7 +70,7 @@ ERROR: node is still EOpNull!
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp 3-component vector of float)
+0:13      move second child to first child ( temp 3-component vector of float)
 0:13        'sfoo' ( shared 3-component vector of float)
 0:13        Constant:
 0:13          2.000000

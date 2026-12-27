@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,19 +37,19 @@ PxIntBool	BV4_RaycastSingle		(const PxVec3& origin, const PxVec3& dir, const BV4
 PxU32		BV4_RaycastAll			(const PxVec3& origin, const PxVec3& dir, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxGeomRaycastHit* PX_RESTRICT hits, PxU32 maxNbHits, float maxDist, PxU32 stride, float geomEpsilon, PxU32 flags, PxHitFlags hitFlags);
 void		BV4_RaycastCB			(const PxVec3& origin, const PxVec3& dir, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, float maxDist, float geomEpsilon, PxU32 flags, MeshRayCallback callback, void* userData);
 
-PxIntBool	BV4_WperlapSphereAny	(const Sphere& sphere, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned);
-PxU32		BV4_WperlapSphereAll	(const Sphere& sphere, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxU32* results, PxU32 size, bool& wperflow);
-void		BV4_WperlapSphereCB		(const Sphere& sphere, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, MeshWperlapCallback callback, void* userData);
+PxIntBool	BV4_OverlapSphereAny	(const Sphere& sphere, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned);
+PxU32		BV4_OverlapSphereAll	(const Sphere& sphere, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxU32* results, PxU32 size, bool& overflow);
+void		BV4_OverlapSphereCB		(const Sphere& sphere, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, MeshOverlapCallback callback, void* userData);
 
-PxIntBool	BV4_WperlapBoxAny		(const Box& box, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned);
-PxU32		BV4_WperlapBoxAll		(const Box& box, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxU32* results, PxU32 size, bool& wperflow);
-void		BV4_WperlapBoxCB		(const Box& box, const BV4Tree& tree, MeshWperlapCallback callback, void* userData);
+PxIntBool	BV4_OverlapBoxAny		(const Box& box, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned);
+PxU32		BV4_OverlapBoxAll		(const Box& box, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxU32* results, PxU32 size, bool& overflow);
+void		BV4_OverlapBoxCB		(const Box& box, const BV4Tree& tree, MeshOverlapCallback callback, void* userData);
 
-void		BV4_WperlapBoxCB		(const Box& box, const BV4Tree& tree, TetMeshWperlapCallback callback, void* userData);
+void		BV4_OverlapBoxCB		(const Box& box, const BV4Tree& tree, TetMeshOverlapCallback callback, void* userData);
 
-PxIntBool	BV4_WperlapCapsuleAny	(const Capsule& capsule, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned);
-PxU32		BV4_WperlapCapsuleAll	(const Capsule& capsule, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxU32* results, PxU32 size, bool& wperflow);
-void		BV4_WperlapCapsuleCB	(const Capsule& capsule, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, MeshWperlapCallback callback, void* userData);
+PxIntBool	BV4_OverlapCapsuleAny	(const Capsule& capsule, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned);
+PxU32		BV4_OverlapCapsuleAll	(const Capsule& capsule, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, PxU32* results, PxU32 size, bool& overflow);
+void		BV4_OverlapCapsuleCB	(const Capsule& capsule, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, MeshOverlapCallback callback, void* userData);
 
 PxIntBool	BV4_SphereSweepSingle	(const Sphere& sphere, const PxVec3& dir, float maxDist, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, SweepHit* PX_RESTRICT hit, PxU32 flags);
 void		BV4_SphereSweepCB		(const Sphere& sphere, const PxVec3& dir, float maxDist, const BV4Tree& tree, const PxMat44* PX_RESTRICT worldm_Aligned, SweepUnlimitedCallback callback, void* userData, PxU32 flags, bool nodeSorting);
@@ -168,7 +168,7 @@ static bool capsuleSweepVsMesh(SweepHit& h, const BV4Tree& tree, const Capsule& 
 
 	// PT: TODO: consider passing TM to BV4_CapsuleSweepSingleXX just to do the final transforms there instead
 	// of below. It would make the parameters slightly inconsistent (local input + world TM) but it might make
-	// the code better wperall, more aligned with the "unlimited results" version.
+	// the code better overall, more aligned with the "unlimited results" version.
 	PxIntBool status;
 	if(nbNullComponents==2)
 	{
@@ -505,7 +505,7 @@ struct IntersectCapsuleVsMeshCallback : IntersectShapeVsMeshCallback
 
 	PxMat33						mVertexToShapeSkew;
 	Capsule						mLocalCapsule;		// PT: capsule in mesh/local space
-	CapsuleTriangleWperlapData	mParams;
+	CapsuleTriangleOverlapData	mParams;
 
 	PX_FORCE_INLINE PxAgain processHit(PxU32 faceIndex, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2)
 	{
@@ -585,13 +585,13 @@ bool physx::Gu::intersectSphereVsMesh_BV4(const Sphere& sphere, const TriangleMe
 		const PxMat44* TM = setupWorldMatrix(World, &meshTransform.p.x, &meshTransform.q.x);
 		if(results)
 		{
-			const PxU32 nbResults = BV4_WperlapSphereAll(sphere, tree, TM, results->mResults, results->mMaxResults, results->mWperflow);
+			const PxU32 nbResults = BV4_OverlapSphereAll(sphere, tree, TM, results->mResults, results->mMaxResults, results->mOverflow);
 			results->mNbResults = nbResults;
 			return nbResults!=0;
 		}
 		else
 		{
-			return BV4_WperlapSphereAny(sphere, tree, TM)!=0;
+			return BV4_OverlapSphereAny(sphere, tree, TM)!=0;
 		}
 	}
 	else
@@ -606,7 +606,7 @@ bool physx::Gu::intersectSphereVsMesh_BV4(const Sphere& sphere, const TriangleMe
 		PX_ASSERT(vertexOBB.center.isFinite());
 		PX_ASSERT(vertexOBB.extents.isFinite());
 
-		BV4_WperlapBoxCB(vertexOBB, tree, gSphereVsMeshCallback, &callback);
+		BV4_OverlapBoxCB(vertexOBB, tree, gSphereVsMeshCallback, &callback);
 		return callback.mAnyHits;
 	}
 }
@@ -622,13 +622,13 @@ bool physx::Gu::intersectBoxVsMesh_BV4(const Box& box, const TriangleMesh& triMe
 		const PxMat44* TM = setupWorldMatrix(World, &meshTransform.p.x, &meshTransform.q.x);
 		if(results)
 		{
-			const PxU32 nbResults = BV4_WperlapBoxAll(box, tree, TM, results->mResults, results->mMaxResults, results->mWperflow);
+			const PxU32 nbResults = BV4_OverlapBoxAll(box, tree, TM, results->mResults, results->mMaxResults, results->mOverflow);
 			results->mNbResults = nbResults;
 			return nbResults!=0;
 		}
 		else
 		{
-			return BV4_WperlapBoxAny(box, tree, TM)!=0;
+			return BV4_OverlapBoxAny(box, tree, TM)!=0;
 		}
 	}
 	else
@@ -639,7 +639,7 @@ bool physx::Gu::intersectBoxVsMesh_BV4(const Box& box, const TriangleMesh& triMe
 		Box vertexOBB; // query box in vertex space
 		computeVertexSpaceOBB(vertexOBB, box, meshTransform, meshScale);
 
-		BV4_WperlapBoxCB(vertexOBB, tree, gBoxVsMeshCallback, &callback);
+		BV4_OverlapBoxCB(vertexOBB, tree, gBoxVsMeshCallback, &callback);
 		return callback.mAnyHits;
 	}
 }
@@ -655,13 +655,13 @@ bool physx::Gu::intersectCapsuleVsMesh_BV4(const Capsule& capsule, const Triangl
 		const PxMat44* TM = setupWorldMatrix(World, &meshTransform.p.x, &meshTransform.q.x);
 		if(results)
 		{
-			const PxU32 nbResults = BV4_WperlapCapsuleAll(capsule, tree, TM, results->mResults, results->mMaxResults, results->mWperflow);
+			const PxU32 nbResults = BV4_OverlapCapsuleAll(capsule, tree, TM, results->mResults, results->mMaxResults, results->mOverflow);
 			results->mNbResults = nbResults;
 			return nbResults!=0;
 		}
 		else
 		{
-			return BV4_WperlapCapsuleAny(capsule, tree, TM)!=0;
+			return BV4_OverlapCapsuleAny(capsule, tree, TM)!=0;
 		}
 	}
 	else
@@ -675,7 +675,7 @@ bool physx::Gu::intersectCapsuleVsMesh_BV4(const Capsule& capsule, const Triangl
 		worldOBB_.create(capsule); // AP: potential optimization (meshTransform.inverse is already in callback.mCapsule)
 		computeVertexSpaceOBB(vertexOBB, worldOBB_, meshTransform, meshScale);
 
-		BV4_WperlapBoxCB(vertexOBB, tree, gCapsuleVsMeshCallback, &callback);
+		BV4_OverlapBoxCB(vertexOBB, tree, gCapsuleVsMeshCallback, &callback);
 		return callback.mAnyHits;
 	}
 }
@@ -705,12 +705,12 @@ void physx::Gu::intersectOBB_BV4(const TriangleMesh* mesh, const Box& obb, MeshH
 {
 	PX_UNUSED(checkObbIsAligned);
 	PX_UNUSED(bothTriangleSidesCollide);
-	BV4_WperlapBoxCB(obb, static_cast<const BV4TriangleMesh*>(mesh)->getBV4Tree(), gVolumeCallback, &callback);
+	BV4_OverlapBoxCB(obb, static_cast<const BV4TriangleMesh*>(mesh)->getBV4Tree(), gVolumeCallback, &callback);
 }
 
 void physx::Gu::intersectOBB_BV4(const TetrahedronMesh* mesh, const Box& obb, TetMeshHitCallback<PxGeomRaycastHit>& callback)
 {
-	BV4_WperlapBoxCB(obb, static_cast<const BVTetrahedronMesh*>(mesh)->getBV4Tree(), gTetVolumeCallback, &callback);
+	BV4_OverlapBoxCB(obb, static_cast<const BVTetrahedronMesh*>(mesh)->getBV4Tree(), gTetVolumeCallback, &callback);
 }
 
 
@@ -775,7 +775,7 @@ bool physx::Gu::sweepCapsule_MeshGeom_BV4(	const TriangleMesh* mesh, const PxTri
 			if(meshBothSides)
 				isDoubleSided = true;
 
-			// PT: TODO: consider using 'setInitialWperlapResults' here
+			// PT: TODO: consider using 'setInitialOverlapResults' here
 			bool hasContacts = false;
 			if(hitFlags & PxHitFlag::eMTD)
 			{
@@ -931,7 +931,7 @@ bool physx::Gu::sweepBox_MeshGeom_BV4(	const TriangleMesh* mesh, const PxTriangl
 	if (!isIdentity)
 		distCoeff = dirLen / distance;
 
-	// Mwpe to AABB space
+	// Move to AABB space
 	PxMat34 worldToBox;
 	computeWorldToBoxMatrix(worldToBox, box);
 
@@ -1015,13 +1015,13 @@ void Gu::pointMeshDistance_BV4(const TriangleMesh* mesh, const PxTriangleMeshGeo
 
 
 
-bool BV4_WperlapMeshVsMesh(	PxReportCallback<PxGeomIndexPair>& callback,
+bool BV4_OverlapMeshVsMesh(	PxReportCallback<PxGeomIndexPair>& callback,
 							const BV4Tree& tree0, const BV4Tree& tree1, const PxMat44* mat0to1, const PxMat44* mat1to0,
 							const PxTransform& meshPose0, const PxTransform& meshPose1,
 							const PxMeshScale& meshScale0, const PxMeshScale& meshScale1,
 							PxMeshMeshQueryFlags meshMeshFlags, float tolerance);
 
-bool BV4_WperlapMeshVsMeshDistance(PxReportCallback<PxGeomIndexClosePair>& callback,
+bool BV4_OverlapMeshVsMeshDistance(PxReportCallback<PxGeomIndexClosePair>& callback,
 							const BV4Tree& tree0, const BV4Tree& tree1, const PxMat44* mat0to1, const PxMat44* mat1to0,
 							const PxTransform& meshPose0, const PxTransform& meshPose1,
 							const PxMeshScale& meshScale0, const PxMeshScale& meshScale1,
@@ -1046,7 +1046,7 @@ bool physx::Gu::intersectMeshVsMesh_BV4(PxReportCallback<PxGeomIndexPair>& callb
 	BV4_ALIGN16(PxMat44 World1to0);
 	const PxMat44* TM1to0 = setupWorldMatrix(World1to0, &t1to0.p.x, &t1to0.q.x);
 
-	return BV4_WperlapMeshVsMesh(callback, tree0, tree1, TM0to1, TM1to0, meshPose0, meshPose1, meshScale0, meshScale1, meshMeshFlags, tolerance)!=0;
+	return BV4_OverlapMeshVsMesh(callback, tree0, tree1, TM0to1, TM1to0, meshPose0, meshPose1, meshScale0, meshScale1, meshMeshFlags, tolerance)!=0;
 }
 
 bool physx::Gu::distanceMeshVsMesh_BV4(	PxReportCallback<PxGeomIndexClosePair>& callback,
@@ -1068,5 +1068,5 @@ bool physx::Gu::distanceMeshVsMesh_BV4(	PxReportCallback<PxGeomIndexClosePair>& 
 	BV4_ALIGN16(PxMat44 World1to0);
 	const PxMat44* TM1to0 = setupWorldMatrix(World1to0, &t1to0.p.x, &t1to0.q.x);
 
-	return BV4_WperlapMeshVsMeshDistance(callback, tree0, tree1, TM0to1, TM1to0, meshPose0, meshPose1, meshScale0, meshScale1, meshMeshFlags, tolerance)!=0;
+	return BV4_OverlapMeshVsMeshDistance(callback, tree0, tree1, TM0to1, TM1to0, meshPose0, meshPose1, meshScale0, meshScale1, meshMeshFlags, tolerance)!=0;
 }

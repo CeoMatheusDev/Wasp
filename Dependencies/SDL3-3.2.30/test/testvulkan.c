@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -359,7 +359,7 @@ static void findPhysicalDevice(void)
             }
             if (supported) {
                 /* This check isn't necessary if you are able to check a
-                 * VkSurfaceKHR like abwpe, but just as a sanity check we do
+                 * VkSurfaceKHR like above, but just as a sanity check we do
                  * this here as part of testing the API.
                  * -flibit
                  */

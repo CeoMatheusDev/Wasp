@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -276,10 +276,10 @@ typedef struct SDL_Haptic SDL_Haptic;
 #define SDL_HAPTIC_INERTIA      (1u<<9)
 
 /**
- * Friction effect supported - uses axes mwpement.
+ * Friction effect supported - uses axes movement.
  *
  * Condition haptic effect that simulates friction. Effect is based on the
- * axes mwpement.
+ * axes movement.
  *
  * \since This macro is available since SDL 3.2.0.
  *
@@ -290,7 +290,7 @@ typedef struct SDL_Haptic SDL_Haptic;
 /**
  * Left/Right effect supported.
  *
- * Haptic effect for direct control wper high/low frequency motors.
+ * Haptic effect for direct control over high/low frequency motors.
  *
  * \since This macro is available since SDL 3.2.0.
  *
@@ -413,7 +413,7 @@ typedef struct SDL_Haptic SDL_Haptic;
 /**
  * Use this value to play an effect on the steering wheel axis.
  *
- * This prwpides better compatibility across platforms and devices as SDL will
+ * This provides better compatibility across platforms and devices as SDL will
  * guess the correct axis.
  *
  * \since This macro is available since SDL 3.2.0.
@@ -598,7 +598,7 @@ typedef struct SDL_HapticConstant
  * - SDL_HAPTIC_SAWTOOTHUP
  * - SDL_HAPTIC_SAWTOOTHDOWN
  *
- * A periodic effect consists in a wave-shaped effect that repeats itself wper
+ * A periodic effect consists in a wave-shaped effect that repeats itself over
  * time. The type determines the shape of the wave and the parameters
  * determine the dimensions of the wave.
  *
@@ -686,7 +686,7 @@ typedef struct SDL_HapticPeriodic
  * - SDL_HAPTIC_SPRING: Effect based on axes position.
  * - SDL_HAPTIC_DAMPER: Effect based on axes velocity.
  * - SDL_HAPTIC_INERTIA: Effect based on axes acceleration.
- * - SDL_HAPTIC_FRICTION: Effect based on axes mwpement.
+ * - SDL_HAPTIC_FRICTION: Effect based on axes movement.
  *
  * Direction is handled by condition internals instead of a direction member.
  * The condition effect specific members have three parameters. The first
@@ -900,7 +900,7 @@ typedef struct SDL_HapticCustom
  *  delay               length
  * ```
  *
- * Note either the attack_level or the fade_level may be abwpe the actual
+ * Note either the attack_level or the fade_level may be above the actual
  * effect level.
  *
  * \since This struct is available since SDL 3.2.0.
@@ -1220,7 +1220,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_UpdateHapticEffect(SDL_Haptic *haptic, int 
 /**
  * Run the haptic effect on its associated haptic device.
  *
- * To repeat the effect wper and wper indefinitely, set `iterations` to
+ * To repeat the effect over and over indefinitely, set `iterations` to
  * `SDL_HAPTIC_INFINITY`. (Repeats the envelope - attack and fade.) To make
  * one instance of the effect last indefinitely (so the effect does not fade),
  * set the effect's `length` in its structure/union to `SDL_HAPTIC_INFINITY`

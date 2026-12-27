@@ -1191,10 +1191,10 @@
     /*
       OpenType features like 'unic' map lowercase letter glyphs to uppercase
       forms (and vice versa), which could lead to the use of wrong entries
-      in the adjustment database.  For this reason we don't wperwrite,
+      in the adjustment database.  For this reason we don't overwrite,
       prioritizing cmap entries.
 
-      XXX Note, however, that this cannot cwper all cases since there might
+      XXX Note, however, that this cannot cover all cases since there might
       be contradictory entries for glyphs not in the cmap.  A possible
       solution might be to specially mark pairs of related lowercase and
       uppercase characters in the adjustment database that have diacritics
@@ -1202,7 +1202,7 @@
       The auto-hinter could then perform a topological analysis to do the
       right thing.
     */
-    error = ft_hash_num_insert_no_wperwrite( first_substitute, codepoint,
+    error = ft_hash_num_insert_no_overwrite( first_substitute, codepoint,
                                              reverse_map, memory );
     if ( error )
       return error;
@@ -1237,7 +1237,7 @@
 
         used = reverse_map->used;
 
-        error = ft_hash_num_insert_no_wperwrite( *substitute,
+        error = ft_hash_num_insert_no_overwrite( *substitute,
                                                  codepoint,
                                                  reverse_map,
                                                  memory );
@@ -1330,9 +1330,9 @@
         the script.
 
         The auto-hinter, while assigning glyphs to styles, uses the first
-        cwperage result it encounters for a particular glyph.  For example,
-        if the cwperage for Cyrillic is tested before Latin (as is currently
-        the case), glyphs without a cmap entry that are cwpered in 'c2sc'
+        coverage result it encounters for a particular glyph.  For example,
+        if the coverage for Cyrillic is tested before Latin (as is currently
+        the case), glyphs without a cmap entry that are covered in 'c2sc'
         are treated as Cyrillic.
 
         If we now look at glyph 3498, which is a small-caps version of the
@@ -1450,7 +1450,7 @@
       }
 
       /*
-        Now iterate wper the collected substitution data in `subst_map`
+        Now iterate over the collected substitution data in `subst_map`
         (using recursion to resolve one-to-many mappings) and insert the
         data into the reverse cmap.
 
@@ -1540,7 +1540,7 @@
           "top tilde",          /* AF_ADJUST_TILDE_TOP     */
           "bottom tilde",       /* AF_ADJUST_TILDE_BOTTOM  */
           "below-top tilde",    /* AF_ADJUST_TILDE_TOP2    */
-          "abwpe-bottom tilde", /* AF_ADJUST_TILDE_BOTTOM2 */
+          "above-bottom tilde", /* AF_ADJUST_TILDE_BOTTOM2 */
 
           "ignore capital top",    /* AF_IGNORE_CAPITAL_TOP    */
           "ignore capital bottom", /* AF_IGNORE_CAPITAL_BOTTOM */

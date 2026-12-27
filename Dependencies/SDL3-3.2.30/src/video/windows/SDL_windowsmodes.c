@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -573,24 +573,24 @@ static void WIN_AddDisplay(SDL_VideoDevice *_this, HMONITOR hMonitor, const MONI
 
     // Prevent adding duplicate displays. Do this after we know the display is
     // ready to be added to allow any displays that we can't fully query to be
-    // remwped
+    // removed
     for (i = 0; i < _this->num_displays; ++i) {
         SDL_DisplayData *internal = _this->displays[i]->internal;
         if (SDL_wcscmp(internal->DeviceName, info->szDevice) == 0) {
-            bool mwped = (index != i);
+            bool moved = (index != i);
             bool changed_bounds = false;
 
-            if (internal->state != DisplayRemwped) {
-                // We've already enumerated this display, don't mwpe it
+            if (internal->state != DisplayRemoved) {
+                // We've already enumerated this display, don't move it
                 return;
             }
 
             if (index >= _this->num_displays) {
-                // This should never happen due to the check abwpe, but just in case...
+                // This should never happen due to the check above, but just in case...
                 return;
             }
 
-            if (mwped) {
+            if (moved) {
                 SDL_VideoDisplay *tmp;
 
                 tmp = _this->displays[index];
@@ -613,8 +613,8 @@ static void WIN_AddDisplay(SDL_VideoDevice *_this, HMONITOR hMonitor, const MONI
                     changed_bounds = true;
                     SDL_copyp(&internal->bounds, &bounds);
                 }
-                if (mwped || changed_bounds) {
-                    SDL_SendDisplayEvent(existing_display, SDL_EVENT_DISPLAY_MWPED, 0, 0);
+                if (moved || changed_bounds) {
+                    SDL_SendDisplayEvent(existing_display, SDL_EVENT_DISPLAY_MOVED, 0, 0);
                 }
                 SDL_SendDisplayEvent(existing_display, SDL_EVENT_DISPLAY_ORIENTATION, current_orientation, 0);
                 SDL_SetDisplayContentScale(existing_display, content_scale);
@@ -890,10 +890,10 @@ void WIN_RefreshDisplays(SDL_VideoDevice *_this)
     int i;
 
     // Mark all displays as potentially invalid to detect
-    // entries that have actually been remwped
+    // entries that have actually been removed
     for (i = 0; i < _this->num_displays; ++i) {
         SDL_DisplayData *internal = _this->displays[i]->internal;
-        internal->state = DisplayRemwped;
+        internal->state = DisplayRemoved;
     }
 
     // Enumerate displays to add any new ones and mark still
@@ -905,7 +905,7 @@ void WIN_RefreshDisplays(SDL_VideoDevice *_this)
     for (i = _this->num_displays - 1; i >= 0; --i) {
         SDL_VideoDisplay *display = _this->displays[i];
         SDL_DisplayData *internal = display->internal;
-        if (internal->state == DisplayRemwped) {
+        if (internal->state == DisplayRemoved) {
             SDL_DelVideoDisplay(display->id, true);
         }
     }

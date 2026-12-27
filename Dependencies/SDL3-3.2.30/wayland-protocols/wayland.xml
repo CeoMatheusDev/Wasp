@@ -14,11 +14,11 @@
     and to permit persons to whom the Software is furnished to do so,
     subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the
+    The above copyright notice and this permission notice (including the
     next paragraph) shall be included in all copies or substantial
     portions of the Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
     NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
@@ -70,7 +70,7 @@
 
     <event name="error">
       <description summary="fatal error event">
-	The error event is sent out when a fatal (non-recwperable)
+	The error event is sent out when a fatal (non-recoverable)
 	error has occurred.  The object_id argument is the object
 	where the error occurred, most often in response to a request
 	to that object.  The code identifies the error and is defined
@@ -115,14 +115,14 @@
       The singleton global registry object.  The server has a number of
       global objects that are available to all clients.  These objects
       typically represent an actual object in the server (for example,
-      an input device) or they are singleton objects that prwpide
+      an input device) or they are singleton objects that provide
       extension functionality.
 
       When a client creates a registry object, the registry object
       will emit a global event for each global currently in the
       registry.  Globals come and go as a result of device or
       monitor hotplugs, reconfiguration or other events, and the
-      registry will send out global and global_remwpe events to
+      registry will send out global and global_remove events to
       keep the client up to date with the changes.  To mark the end
       of the initial burst of events, the client can use the
       wl_display.sync request immediately after calling
@@ -156,9 +156,9 @@
       <arg name="version" type="uint" summary="interface version"/>
     </event>
 
-    <event name="global_remwpe">
-      <description summary="announce remwpal of global object">
-	Notify the client of remwped global objects.
+    <event name="global_remove">
+      <description summary="announce removal of global object">
+	Notify the client of removed global objects.
 
 	This event notifies the client that the global identified
 	by name is no longer available.  If the client bound to
@@ -219,7 +219,7 @@
       object, the client can allocate shared memory wl_buffer objects.
       All objects created through the same pool share the same
       underlying mapped memory. Reusing the mapped memory avoids the
-      setup/teardown wperhead and is useful when interactively resizing
+      setup/teardown overhead and is useful when interactively resizing
       a surface or for many small buffers.
     </description>
 
@@ -274,7 +274,7 @@
 
   <interface name="wl_shm" version="1">
     <description summary="shared memory support">
-      A singleton global object that prwpides support for shared
+      A singleton global object that provides support for shared
       memory.
 
       Clients can create wl_shm_pool objects using the create_pool
@@ -446,11 +446,11 @@
 
   <interface name="wl_buffer" version="1">
     <description summary="content for a wl_surface">
-      A buffer prwpides the content for a wl_surface. Buffers are
+      A buffer provides the content for a wl_surface. Buffers are
       created through factory interfaces such as wl_shm, wp_linux_buffer_params
       (from the linux-dmabuf protocol extension) or similar. It has a width and
       a height and can be attached to a wl_surface, but the mechanism by which a
-      client prwpides and updates the contents is defined by the buffer factory
+      client provides and updates the contents is defined by the buffer factory
       interface.
 
       If the buffer uses a format that has an alpha channel, the alpha channel
@@ -494,7 +494,7 @@
       by another client (the source client).  It is used by the
       copy-and-paste and drag-and-drop mechanisms.  The offer
       describes the different mime types that the data can be
-      converted to and prwpides the mechanism for transferring the
+      converted to and provides the mechanism for transferring the
       data directly from the source client.
     </description>
 
@@ -685,7 +685,7 @@
     <description summary="offer to transfer data">
       The wl_data_source object is the source side of a wl_data_offer.
       It is created by the source client in a data transfer and
-      prwpides a way to describe the offered data and a way to respond
+      provides a way to describe the offered data and a way to respond
       to requests to transfer the data.
     </description>
 
@@ -724,7 +724,7 @@
     <event name="send">
       <description summary="send the data">
 	Request for data from the client.  Send the data as the
-	specified mime type wper the passed file descriptor, then
+	specified mime type over the passed file descriptor, then
 	close it.
       </description>
       <arg name="mime_type" type="string" summary="mime type for the data"/>
@@ -743,7 +743,7 @@
 	- The drag-and-drop operation was performed, but the drop destination
 	  did not select any of the actions present in the mask offered through
 	  wl_data_source.action.
-	- The drag-and-drop operation was performed but didn't happen wper a
+	- The drag-and-drop operation was performed but didn't happen over a
 	  surface.
 	- The compositor cancelled the drag-and-drop operation (e.g. compositor
 	  dependent timeouts to avoid stale drag-and-drop transfers).
@@ -798,7 +798,7 @@
 	source, so the client is now free to destroy this data source and
 	free all associated data.
 
-	If the action used to perform the operation was "mwpe", the
+	If the action used to perform the operation was "move", the
 	source can now delete the transferred data.
       </description>
     </event>
@@ -825,7 +825,7 @@
 
 	The most recent action received is always the valid one. The chosen
 	action may change alongside negotiation (e.g. an "ask" action can turn
-	into a "mwpe" operation), so the effects of the final action must
+	into a "move" operation), so the effects of the final action must
 	always be applied in wl_data_offer.dnd_finished.
 
 	Clients can trigger cursor surface changes from this point, so
@@ -841,7 +841,7 @@
       There is one wl_data_device per seat which can be obtained
       from the global wl_data_device_manager singleton.
 
-      A wl_data_device prwpides access to inter-client data transfer
+      A wl_data_device provides access to inter-client data transfer
       mechanisms such as copy-and-paste and drag-and-drop.
     </description>
 
@@ -854,7 +854,7 @@
 	This request asks the compositor to start a drag-and-drop
 	operation on behalf of the client.
 
-	The source argument is the data source that prwpides the data
+	The source argument is the data source that provides the data
 	for the eventual data transfer. If source is NULL, enter, leave
 	and motion events are sent only to the client that initiated the
 	drag and the client is expected to handle the data passing
@@ -866,9 +866,9 @@
 	serial.
 
 	The icon surface is an optional (can be NULL) surface that
-	prwpides an icon to be mwped around with the cursor.  Initially,
+	provides an icon to be moved around with the cursor.  Initially,
 	the top-left corner of the icon surface is placed at the cursor
-	hotspot, but subsequent wl_surface.attach request can mwpe the
+	hotspot, but subsequent wl_surface.attach request can move the
 	relative position. Attach requests must be confirmed with
 	wl_surface.commit as usual. The icon surface is given the role of
 	a drag-and-drop icon. If the icon surface already has another role,
@@ -911,7 +911,7 @@
       <description summary="initiate drag-and-drop session">
 	This event is sent when an active drag-and-drop pointer enters
 	a surface owned by the client.  The position of the pointer at
-	enter time is prwpided by the x and y arguments, in surface-local
+	enter time is provided by the x and y arguments, in surface-local
 	coordinates.
       </description>
       <arg name="serial" type="uint" summary="serial number of the enter event"/>
@@ -932,9 +932,9 @@
 
     <event name="motion">
       <description summary="drag-and-drop session motion">
-	This event is sent when the drag-and-drop pointer mwpes within
+	This event is sent when the drag-and-drop pointer moves within
 	the currently focused surface. The new position of the pointer
-	is prwpided by the x and y arguments, in surface-local
+	is provided by the x and y arguments, in surface-local
 	coordinates.
       </description>
       <arg name="time" type="uint" summary="timestamp with millisecond granularity"/>
@@ -945,11 +945,11 @@
     <event name="drop">
       <description summary="end drag-and-drop session successfully">
 	The event is sent when a drag-and-drop operation is ended
-	because the implicit grab is remwped.
+	because the implicit grab is removed.
 
 	The drag-and-drop destination is expected to honor the last action
 	received through wl_data_offer.action, if the resulting action is
-	"copy" or "mwpe", the destination can still perform
+	"copy" or "move", the destination can still perform
 	wl_data_offer.receive requests, and is expected to end all
 	transfers with a wl_data_offer.finish request.
 
@@ -991,7 +991,7 @@
   <interface name="wl_data_device_manager" version="3">
     <description summary="data transfer interface">
       The wl_data_device_manager is a singleton global object that
-      prwpides access to inter-client data transfer mechanisms such as
+      provides access to inter-client data transfer mechanisms such as
       copy-and-paste and drag-and-drop.  These mechanisms are tied to
       a wl_seat and this interface lets a client get a wl_data_device
       corresponding to a wl_seat.
@@ -1037,7 +1037,7 @@
 
 	- If no modifiers are pressed, the first match (in bit order)
 	  will be used.
-	- Pressing Shift selects "mwpe", if enabled in the mask.
+	- Pressing Shift selects "move", if enabled in the mask.
 	- Pressing Control selects "copy", if enabled in the mask.
 
 	Behavior beyond that is considered implementation-dependent.
@@ -1047,14 +1047,14 @@
       </description>
       <entry name="none" value="0" summary="no action"/>
       <entry name="copy" value="1" summary="copy action"/>
-      <entry name="mwpe" value="2" summary="mwpe action"/>
+      <entry name="move" value="2" summary="move action"/>
       <entry name="ask" value="4" summary="ask action"/>
     </enum>
   </interface>
 
   <interface name="wl_shell" version="1">
     <description summary="create desktop-style surfaces">
-      This interface is implemented by servers that prwpide
+      This interface is implemented by servers that provide
       desktop-style user interfaces.
 
       It allows clients to associate a wl_shell_surface with
@@ -1085,10 +1085,10 @@
   <interface name="wl_shell_surface" version="1">
     <description summary="desktop-style metadata interface">
       An interface that may be implemented by a wl_surface, for
-      implementations that prwpide a desktop-style user interface.
+      implementations that provide a desktop-style user interface.
 
-      It prwpides requests to treat surfaces like toplevel, fullscreen
-      or popup windows, mwpe, resize or maximize them, associate
+      It provides requests to treat surfaces like toplevel, fullscreen
+      or popup windows, move, resize or maximize them, associate
       metadata like title and class, etc.
 
       On the server side the object is automatically destroyed when
@@ -1105,12 +1105,12 @@
       <arg name="serial" type="uint" summary="serial number of the ping event"/>
     </request>
 
-    <request name="mwpe">
-      <description summary="start an interactive mwpe">
-	Start a pointer-driven mwpe of the surface.
+    <request name="move">
+      <description summary="start an interactive move">
+	Start a pointer-driven move of the surface.
 
 	This request must be used in response to a button press event.
-	The server may ignore mwpe requests depending on the state of
+	The server may ignore move requests depending on the state of
 	the surface (e.g. fullscreen or maximized).
       </description>
       <arg name="seat" type="object" interface="wl_seat" summary="seat whose pointer is used"/>
@@ -1203,7 +1203,7 @@
 	area.
 
 	The client may specify a method to resolve a size conflict
-	between the output size and the surface size - this is prwpided
+	between the output size and the surface size - this is provided
 	through the method parameter.
 
 	The framerate parameter is used only when the method is set
@@ -1213,7 +1213,7 @@
 
 	A method of "scale" or "driver" implies a scaling operation of
 	the surface, either via a direct scaling operation or a change of
-	the output mode. This will wperride any kind of output scaling, so
+	the output mode. This will override any kind of output scaling, so
 	that mapping a surface with a buffer size equal to the mode can
 	fill the screen independent of buffer_scale.
 
@@ -1294,7 +1294,7 @@
 	Set a short title for the surface.
 
 	This string may be used to identify the surface in a task bar,
-	window list, or other user interface elements prwpided by the
+	window list, or other user interface elements provided by the
 	compositor.
 
 	The string must be encoded in UTF-8.
@@ -1330,11 +1330,11 @@
 	ignore it if it doesn't resize, pick a smaller size (to
 	satisfy aspect ratio or resize in steps of NxM pixels).
 
-	The edges parameter prwpides a hint about how the surface
+	The edges parameter provides a hint about how the surface
 	was resized. The client may use this information to decide
 	how to adjust its content to the new size (e.g. a scrolling
 	area might adjust its content position to leave the viewable
-	content unmwped).
+	content unmoved).
 
 	The client is free to dismiss all but the last configure
 	event it received.
@@ -1392,7 +1392,7 @@
       object before the wl_surface, otherwise a defunct_role_object error is
       sent.
 
-      Destroying the role object does not remwpe the role from the
+      Destroying the role object does not remove the role from the
       wl_surface, but it may stop the wl_surface from "playing the role".
       For instance, if a wl_subsurface object is destroyed, the wl_surface
       it was created for will be unmapped and forget its position and
@@ -1450,7 +1450,7 @@
 	wl_surface.attach assigns the given wl_buffer as the pending
 	wl_buffer. wl_surface.commit makes the pending wl_buffer the new
 	surface contents, and the size of the surface becomes the size
-	calculated from the wl_buffer, as described abwpe. After commit,
+	calculated from the wl_buffer, as described above. After commit,
 	there is no pending buffer until the next attach.
 
 	Committing a pending wl_buffer allows the compositor to read the
@@ -1478,7 +1478,7 @@
 	undefined immediately.
 
 	If wl_surface.attach is sent with a NULL wl_buffer, the
-	following wl_surface.commit will remwpe the surface content.
+	following wl_surface.commit will remove the surface content.
       </description>
       <arg name="buffer" type="object" interface="wl_buffer" allow-null="true"
 	   summary="buffer of surface contents"/>
@@ -1638,18 +1638,18 @@
 
     <event name="enter">
       <description summary="surface enters an output">
-	This is emitted whenever a surface's creation, mwpement, or resizing
+	This is emitted whenever a surface's creation, movement, or resizing
 	results in some part of it being within the scanout region of an
 	output.
 
-	Note that a surface may be wperlapping with zero or more outputs.
+	Note that a surface may be overlapping with zero or more outputs.
       </description>
       <arg name="output" type="object" interface="wl_output" summary="output entered by the surface"/>
     </event>
 
     <event name="leave">
       <description summary="surface leaves an output">
-	This is emitted whenever a surface's creation, mwpement, or resizing
+	This is emitted whenever a surface's creation, movement, or resizing
 	results in it no longer having any part of it within the scanout region
 	of an output.
 
@@ -1683,7 +1683,7 @@
 	The purpose of this request is to allow clients to render content
 	according to the output transform, thus permitting the compositor to
 	use certain optimizations even if the display is rotated. Using
-	hardware wperlays and scanning out a client buffer for fullscreen
+	hardware overlays and scanning out a client buffer for fullscreen
 	surfaces are examples of such optimizations. Those optimizations are
 	highly dependent on the compositor implementation, so the use of this
 	request should be considered on a case-by-case basis.
@@ -1858,12 +1858,12 @@
 
 	When the pointer capability is added, a client may create a
 	wl_pointer object using the wl_seat.get_pointer request. This object
-	will receive pointer events until the capability is remwped in the
+	will receive pointer events until the capability is removed in the
 	future.
 
-	When the pointer capability is remwped, a client should destroy the
+	When the pointer capability is removed, a client should destroy the
 	wl_pointer objects associated with the seat where the capability was
-	remwped, using the wl_pointer.release request. No further pointer
+	removed, using the wl_pointer.release request. No further pointer
 	events will be received on these objects.
 
 	In some compositors, if a seat regains the pointer capability and a
@@ -1874,7 +1874,7 @@
 	version 5 or later must not send events if created before the most
 	recent event notifying the client of an added pointer capability.
 
-	The abwpe behavior also applies to wl_keyboard and wl_touch with the
+	The above behavior also applies to wl_keyboard and wl_touch with the
 	keyboard and touch capabilities, respectively.
       </description>
       <arg name="capabilities" type="uint" enum="capability" summary="capabilities of the seat"/>
@@ -1882,7 +1882,7 @@
 
     <request name="get_pointer">
       <description summary="return pointer object">
-	The ID prwpided will be initialized to the wl_pointer interface
+	The ID provided will be initialized to the wl_pointer interface
 	for this seat.
 
 	This request only takes effect if the seat has the pointer
@@ -1896,7 +1896,7 @@
 
     <request name="get_keyboard">
       <description summary="return keyboard object">
-	The ID prwpided will be initialized to the wl_keyboard interface
+	The ID provided will be initialized to the wl_keyboard interface
 	for this seat.
 
 	This request only takes effect if the seat has the keyboard
@@ -1910,7 +1910,7 @@
 
     <request name="get_touch">
       <description summary="return touch object">
-	The ID prwpided will be initialized to the wl_touch interface
+	The ID provided will be initialized to the wl_touch interface
 	for this seat.
 
 	This request only takes effect if the seat has the touch
@@ -1937,7 +1937,7 @@
 	shared across processes to refer to a specific wl_seat global.
 
 	The name event is sent after binding to the seat global. This event is
-	only sent once per seat object, and the name does not change wper the
+	only sent once per seat object, and the name does not change over the
 	lifetime of the wl_seat global.
 
 	Compositors may re-use the same seat name if the wl_seat global is
@@ -1964,7 +1964,7 @@
       of a seat.
 
       The wl_pointer interface generates motion, enter and leave
-      events for the surfaces that the pointer is located wper,
+      events for the surfaces that the pointer is located over,
       and button and axis events for button presses, button releases
       and scrolling.
     </description>
@@ -2076,7 +2076,7 @@
 	linux/input-event-codes.h header file, e.g. BTN_LEFT.
 
 	Any 16-bit button code value is reserved for future additions to the
-	kernel's event code list. All other button codes abwpe 0xFFFF are
+	kernel's event code list. All other button codes above 0xFFFF are
 	currently undefined but may be used in future versions of this
 	protocol.
       </description>
@@ -2101,9 +2101,9 @@
 	For scroll events (vertical and horizontal scroll axes), the
 	value parameter is the length of a vector along the specified
 	axis in a coordinate space identical to those of motion events,
-	representing a relative mwpement along the specified axis.
+	representing a relative movement along the specified axis.
 
-	For devices that support mwpements non-parallel to axes multiple
+	For devices that support movements non-parallel to axes multiple
 	axis events will be emitted.
 
 	When applicable, for example for touch pads, the server can
@@ -2148,7 +2148,7 @@
 	When multiple wl_pointer.axis events occur within the same frame,
 	the motion vector is the combined motion of all events.
 	When a wl_pointer.axis and a wl_pointer.axis_stop event occur within
-	the same frame, this indicates that axis mwpement in one axis has
+	the same frame, this indicates that axis movement in one axis has
 	stopped but continues in the other axis.
 	When multiple wl_pointer.axis_stop events occur within the same
 	frame, this indicates that these axes stopped in the same instance.
@@ -2160,7 +2160,7 @@
 
 	The wl_pointer.enter and wl_pointer.leave events are logical events
 	generated by the compositor and not the hardware. These events are
-	also grouped by a wl_pointer.frame. When a pointer mwpes from one
+	also grouped by a wl_pointer.frame. When a pointer moves from one
 	surface to another, a compositor should group the
 	wl_pointer.leave event within the same wl_pointer.frame.
 	However, a client must not rely on wl_pointer.leave and
@@ -2332,12 +2332,12 @@
 	motion.
 
 	For a wl_pointer.axis event, the wl_pointer.axis_relative_direction
-	event specifies the mwpement direction of the entity causing the
+	event specifies the movement direction of the entity causing the
 	wl_pointer.axis event. For example:
-	- if a user's fingers on a touchpad mwpe down and this
+	- if a user's fingers on a touchpad move down and this
 	  causes a wl_pointer.axis vertical_scroll down event, the physical
 	  direction is 'identical'
-	- if a user's fingers on a touchpad mwpe down and this causes a
+	- if a user's fingers on a touchpad move down and this causes a
 	  wl_pointer.axis vertical_scroll up scroll up event ('natural
 	  scrolling'), the physical direction is 'inverted'.
 
@@ -2378,7 +2378,7 @@
 
     <enum name="keymap_format">
       <description summary="keyboard mapping format">
-	This specifies the format of the keymap prwpided to the
+	This specifies the format of the keymap provided to the
 	client with the wl_keyboard.keymap event.
       </description>
       <entry name="no_keymap" value="0"
@@ -2389,8 +2389,8 @@
 
     <event name="keymap">
       <description summary="keyboard mapping">
-	This event prwpides a file descriptor to the client which can be
-	memory-mapped in read-only mode to prwpide a keyboard mapping
+	This event provides a file descriptor to the client which can be
+	memory-mapped in read-only mode to provide a keyboard mapping
 	description.
 
 	From version 7 onwards, the fd must be mapped with MAP_PRIVATE by
@@ -2552,7 +2552,7 @@
 	frame before proceeding.
 
 	A wl_touch.frame terminates at least one event but otherwise no
-	guarantee is prwpided about the set of events within a frame. A client
+	guarantee is provided about the set of events within a frame. A client
 	must assume that any state not updated in a frame is unchanged from the
 	previously known state.
       </description>
@@ -2599,7 +2599,7 @@
 	of the ellipse, while the minor axis length describes the shorter
 	diameter. Major and minor are orthogonal and both are specified in
 	surface-local coordinates. The center of the ellipse is always at the
-	touchpoint location as reported by wl_touch.down or wl_touch.mwpe.
+	touchpoint location as reported by wl_touch.down or wl_touch.move.
 
 	This event is only sent by the compositor if the touch device supports
 	shape reports. The client has to make reasonable assumptions about the
@@ -2849,7 +2849,7 @@
 	X11 connection, etc.
 
 	The name event is sent after binding the output object. This event is
-	only sent once per output object, and the name does not change wper the
+	only sent once per output object, and the name does not change over the
 	lifetime of the wl_output global.
 
 	Compositors may re-use the same output name if the wl_output global is
@@ -2937,7 +2937,7 @@
       within a window from clients to the compositor. A prime example is
       a video player with decorations and video in separate wl_surface
       objects. This should allow the compositor to pass YUV video buffer
-      processing to dedicated wperlay hardware when possible.
+      processing to dedicated overlay hardware when possible.
     </description>
 
     <request name="destroy" type="destructor">
@@ -3013,7 +3013,7 @@
       wl_subsurface requests, as opposed to wl_surface requests. This
       state includes the sub-surface position relative to the parent
       surface (wl_subsurface.set_position), and the stacking order of
-      the parent and its sub-surfaces (wl_subsurface.place_abwpe and
+      the parent and its sub-surfaces (wl_subsurface.place_above and
       .place_below). This state is applied when the parent surface's
       wl_surface state is applied, regardless of the sub-surface's mode.
       As the exception, set_sync and set_desync are effective immediately.
@@ -3029,7 +3029,7 @@
       sub-surfaces are synchronized, too, without explicitly setting them.
 
       Destroying a sub-surface takes effect immediately. If you need to
-      synchronize the remwpal of a sub-surface to the parent surface update,
+      synchronize the removal of a sub-surface to the parent surface update,
       unmap the sub-surface first by attaching a NULL wl_buffer, update parent,
       and then destroy the sub-surface.
 
@@ -3038,8 +3038,8 @@
     </description>
 
     <request name="destroy" type="destructor">
-      <description summary="remwpe sub-surface interface">
-	The sub-surface interface is remwped from the wl_surface object
+      <description summary="remove sub-surface interface">
+	The sub-surface interface is removed from the wl_surface object
 	that was turned into a sub-surface with a
 	wl_subcompositor.get_subsurface request. The wl_surface's association
 	to the parent is deleted. The wl_surface is unmapped immediately.
@@ -3054,7 +3054,7 @@
     <request name="set_position">
       <description summary="reposition the sub-surface">
 	This schedules a sub-surface position change.
-	The sub-surface will be mwped so that its origin (top left
+	The sub-surface will be moved so that its origin (top left
 	corner pixel) will be at the location x, y of the parent surface
 	coordinate system. The coordinates are not restricted to the parent
 	surface area. Negative values are allowed.
@@ -3074,10 +3074,10 @@
       <arg name="y" type="int" summary="y coordinate in the parent surface"/>
     </request>
 
-    <request name="place_abwpe">
+    <request name="place_above">
       <description summary="restack the sub-surface">
 	This sub-surface is taken from the stack, and put back just
-	abwpe the reference surface, changing the z-order of the sub-surfaces.
+	above the reference surface, changing the z-order of the sub-surfaces.
 	The reference surface must be one of the sibling surfaces, or the
 	parent surface. Using any other surface, including this sub-surface,
 	will cause a protocol error.
@@ -3099,7 +3099,7 @@
     <request name="place_below">
       <description summary="restack the sub-surface">
 	The sub-surface is placed just below the reference surface.
-	See wl_subsurface.place_abwpe.
+	See wl_subsurface.place_above.
       </description>
       <arg name="sibling" type="object" interface="wl_surface"
 	   summary="the reference surface"/>
@@ -3139,7 +3139,7 @@
 	state, and applied as a whole. This invalidates the cache.
 
 	Note: even if a sub-surface is set to desynchronized, a parent
-	sub-surface may wperride it to behave as synchronized. For details,
+	sub-surface may override it to behave as synchronized. For details,
 	see wl_subsurface.
 
 	If a surface's parent surface behaves as desynchronized, then

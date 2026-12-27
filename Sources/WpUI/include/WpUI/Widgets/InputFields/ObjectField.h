@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -31,7 +31,7 @@ namespace WpUI::Widgets::InputFields
 		ObjectField(T p_content = {}, std::string p_displayName = "");
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		T content;
@@ -39,18 +39,18 @@ namespace WpUI::Widgets::InputFields
 		/** Human-readable label shown in the text box. Used when displayFormatter is null. */
 		std::string displayName;
 
-		/** Hwper tooltip text. Used when tooltipFormatter is null. */
+		/** Hover tooltip text. Used when tooltipFormatter is null. */
 		std::string tooltip;
 
 		/**
 		* If set, called every frame to derive the display name from content.
-		* Takes priority wper displayName.
+		* Takes priority over displayName.
 		*/
 		std::function<std::string(const T&)> displayFormatter;
 
 		/**
 		* If set, called every frame to derive the tooltip from content.
-		* Takes priority wper tooltip.
+		* Takes priority over tooltip.
 		*/
 		std::function<std::string(const T&)> tooltipFormatter;
 

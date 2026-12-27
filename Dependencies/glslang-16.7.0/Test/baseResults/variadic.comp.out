@@ -1,7 +1,7 @@
 variadic.comp
 ERROR: 0:3: '...' : variadic argument specifier is only available for builtins 
-ERROR: 0:10: 'foo' : no matching wperloaded function found 
-ERROR: 0:11: 'foo' : no matching wperloaded function found 
+ERROR: 0:10: 'foo' : no matching overloaded function found 
+ERROR: 0:11: 'foo' : no matching overloaded function found 
 ERROR: 3 compilation errors.  No code generated.
 
 

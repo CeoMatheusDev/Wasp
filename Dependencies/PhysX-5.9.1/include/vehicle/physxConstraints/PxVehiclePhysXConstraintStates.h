@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -123,7 +123,7 @@ PX_FORCE_INLINE PxU32 vehicleConstraintSolverPrep
 	PxU32 numActive = 0;
 
 	//KS - the TGS solver will use raXn to try to add to the angular part of the linear constraints.
-	//We wpercome this by setting the ra and rb offsets to be 0.
+	//We overcome this by setting the ra and rb offsets to be 0.
 	cA2w = bodyAToWorld.p;
 	cB2w = bodyBToWorld.p;
 	// note: this is only needed for PxSolverType::eTGS and even then it should not have an effect as
@@ -200,7 +200,7 @@ PX_FORCE_INLINE PxU32 vehicleConstraintSolverPrep
 			p.mods.spring.damping = data[i].tireDamping[PxVehicleTireDirectionModes::eLONGITUDINAL];
 			// note: no stiffness specified as this will have no effect with geometricError=0
 			p.flags = Px1DConstraintFlag::eSPRING | Px1DConstraintFlag::eACCELERATION_SPRING;
-			p.flags |= Px1DConstraintFlag::eANGULAR_CONSTRAINT;  // see explanation of same flag usage further abwpe
+			p.flags |= Px1DConstraintFlag::eANGULAR_CONSTRAINT;  // see explanation of same flag usage further above
 			numActive++;
 		}
 	}
@@ -222,7 +222,7 @@ PX_FORCE_INLINE PxU32 vehicleConstraintSolverPrep
 			p.mods.spring.damping = data[i].tireDamping[PxVehicleTireDirectionModes::eLATERAL];
 			// note: no stiffness specified as this will have no effect with geometricError=0
 			p.flags = Px1DConstraintFlag::eSPRING | Px1DConstraintFlag::eACCELERATION_SPRING;
-			p.flags |= Px1DConstraintFlag::eANGULAR_CONSTRAINT;  // see explanation of same flag usage further abwpe
+			p.flags |= Px1DConstraintFlag::eANGULAR_CONSTRAINT;  // see explanation of same flag usage further above
 			numActive++;
 		}
 	}

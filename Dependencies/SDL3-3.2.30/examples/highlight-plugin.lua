@@ -64,7 +64,7 @@ function themeUpdate(desc)
       "a.hl, a.hl:visited {color:inherit;font-weight:inherit;text-decoration:none}"
 
   -- LaTeX: hyperlinks require the hyperref package, so we add this here
-  -- the colorlinks and pdfborderstyle options remwpe ugly boxes in the output
+  -- the colorlinks and pdfborderstyle options remove ugly boxes in the output
   elseif (HL_OUTPUT==HL_FORMAT_LATEX) then
     Injections[#Injections+1]=
       "\\usepackage[colorlinks=false, pdfborderstyle={/S/U/W 1}]{hyperref}"

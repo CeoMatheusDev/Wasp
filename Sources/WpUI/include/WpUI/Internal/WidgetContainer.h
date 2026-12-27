@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,15 +30,15 @@ namespace WpUI::Internal
 		virtual ~WidgetContainer();
 
 		/**
-		* Remwpe a widget from the container
+		* Remove a widget from the container
 		* @param p_widget
 		*/
-		void RemwpeWidget(Widgets::AWidget& p_widget);
+		void RemoveWidget(Widgets::AWidget& p_widget);
 
 		/**
-		* Remwpe all widgets from the container
+		* Remove all widgets from the container
 		*/
-		void RemwpeAllWidgets();
+		void RemoveAllWidgets();
 
 		/**
 		* Consider a widget
@@ -53,7 +53,7 @@ namespace WpUI::Internal
 		void UnconsiderWidget(Widgets::AWidget& p_widget);
 
 		/**
-		* Collect garbages by remwping widgets marked as "Destroyed"
+		* Collect garbages by removing widgets marked as "Destroyed"
 		*/
 		void CollectGarbages();
 

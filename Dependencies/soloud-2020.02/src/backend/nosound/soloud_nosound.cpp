@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -62,11 +62,11 @@ namespace SoLoud
     {
         SoLoudNosoundData *data = static_cast<SoLoudNosoundData*>(aParam);
 		int delay = (1000 * data->mSamples) / data->mSamplerate;
-		int wperflow = 0;
+		int overflow = 0;
         while (data->mRunning) 
         {			
 			data->mSoloud->mix(data->mBuffer.mData, data->mSamples);            
-			int startwait = Thread::getTimeMillis() - wperflow;
+			int startwait = Thread::getTimeMillis() - overflow;
 			int t;
 			do
 			{
@@ -74,7 +74,7 @@ namespace SoLoud
 				t = Thread::getTimeMillis() - startwait;
 			} 
 			while (t < delay);
-			wperflow = t - delay;
+			overflow = t - delay;
         }
     }
 

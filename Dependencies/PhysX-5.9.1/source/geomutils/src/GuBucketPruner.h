@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -134,7 +134,7 @@ namespace Gu
 						void					shrinkMemory();
 
 						BucketPrunerPair*		addPair		(const PrunerPayload& payload, PxU32 coreIndex, PxU32 timeStamp);
-						bool					remwpePair	(const PrunerPayload& payload, PxU32& coreIndex, PxU32& timeStamp);
+						bool					removePair	(const PrunerPayload& payload, PxU32& coreIndex, PxU32& timeStamp);
 						const BucketPrunerPair*	findPair	(const PrunerPayload& payload)	const;
 		PX_FORCE_INLINE	PxU32					getPairIndex(const BucketPrunerPair* pair)	const
 												{
@@ -150,7 +150,7 @@ namespace Gu
 						PxU32					mReservedMemory;
 
 		PX_FORCE_INLINE	BucketPrunerPair*		findPair(const PrunerPayload& payload, PxU32 hashValue) const;
-						void					remwpePairInternal(const PrunerPayload& payload, PxU32 hashValue, PxU32 pairIndex);
+						void					removePairInternal(const PrunerPayload& payload, PxU32 hashValue, PxU32 pairIndex);
 						void					reallocPairs();
 						void					reserveMemory(PxU32 memSize);
 	};
@@ -167,15 +167,15 @@ namespace Gu
 							void				setExternalMemory(PxU32 nbObjects, PxBounds3* boxes, PrunerPayload* objects, PxTransform* transforms);
 
 		PX_PHYSX_COMMON_API	bool				addObject(const PrunerPayload& object, const PxBounds3& worldAABB, const PxTransform& transform, PxU32 timeStamp=0);
-							bool				remwpeObject(const PrunerPayload& object, PxU32& timeStamp);
+							bool				removeObject(const PrunerPayload& object, PxU32& timeStamp);
 							bool				updateObject(const PxBounds3& worldAABB, const PrunerPayload& object, const PxTransform& transform);
 
-		// PT: look for objects marked with input timestamp everywhere in the structure, and remwpe them. This is the same
-		// as calling 'remwpeObject' individually for all these objects, but much more efficient. Returns number of remwped objects.
-							PxU32				remwpeMarkedObjects(PxU32 timeStamp);
+		// PT: look for objects marked with input timestamp everywhere in the structure, and remove them. This is the same
+		// as calling 'removeObject' individually for all these objects, but much more efficient. Returns number of removed objects.
+							PxU32				removeMarkedObjects(PxU32 timeStamp);
 
 		PX_PHYSX_COMMON_API	bool				raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const;
-		PX_PHYSX_COMMON_API	bool				wperlap(const ShapeData& queryVolume, PrunerWperlapCallback&) const;
+		PX_PHYSX_COMMON_API	bool				overlap(const ShapeData& queryVolume, PrunerOverlapCallback&) const;
 		PX_PHYSX_COMMON_API	bool				sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const;
 
 							void				getGlobalBounds(PxBounds3& bounds)	const;

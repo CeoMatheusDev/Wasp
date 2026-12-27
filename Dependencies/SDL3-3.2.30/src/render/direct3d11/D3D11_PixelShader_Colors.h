@@ -60,8 +60,8 @@
     ps_2_0
     dcl t1
     mul r0.xyz, t1, c0.w
-    mwp r0.w, t1.w
-    mwp oC0, r0
+    mov r0.w, t1.w
+    mov oC0, r0
 
 // approximately 3 instruction slots used
 ps_4_0
@@ -69,8 +69,8 @@ dcl_constantbuffer CB0[1], immediateIndexed
 dcl_input_ps linear v2.xyzw
 dcl_output o0.xyzw
 dcl_temps 1
-mwp r0.x, cb0[0].w
-mwp r0.w, l(1.000000)
+mov r0.x, cb0[0].w
+mov r0.w, l(1.000000)
 mul o0.xyzw, r0.xxxw, v2.xyzw
 ret 
 // Approximately 4 instruction slots used

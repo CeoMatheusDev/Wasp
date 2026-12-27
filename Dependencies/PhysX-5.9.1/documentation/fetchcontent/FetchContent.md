@@ -57,7 +57,7 @@ FetchContent_MakeAvailable(physx_lib)
 
 ### Available Presets
 
-PhysX prwpides pre-configured build presets for common platforms and use cases:
+PhysX provides pre-configured build presets for common platforms and use cases:
 
 #### Windows (Visual Studio)
 
@@ -175,7 +175,7 @@ When PhysX is included via FetchContent, it sets `CMAKE_CONFIGURATION_TYPES` to 
 cmake -DCMAKE_BUILD_TYPE=release ../physx
 ```
 
-### What the `physx_lib` target prwpides
+### What the `physx_lib` target provides
 
 `FetchContent_MakeAvailable(physx_lib)` creates an INTERFACE target named `physx_lib`. It is an INTERFACE target (not STATIC/SHARED) because PhysX can be built as either — the INTERFACE target abstracts this away. It aggregates:
 
@@ -214,7 +214,7 @@ Configure with:
 cmake -B build -DCMAKE_PREFIX_PATH=/opt/physx
 ```
 
-The installed package prwpides both legacy variables (`PhysX_LIBRARIES`, `PhysX_INCLUDE_DIRS`) and modern namespaced targets (`PhysX::PhysX`, `PhysX::PhysXCommon`, etc.).
+The installed package provides both legacy variables (`PhysX_LIBRARIES`, `PhysX_INCLUDE_DIRS`) and modern namespaced targets (`PhysX::PhysX`, `PhysX::PhysXCommon`, etc.).
 
 ### Debug and development options
 ```cmake

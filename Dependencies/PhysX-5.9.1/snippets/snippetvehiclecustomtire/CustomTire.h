@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -49,7 +49,7 @@ typedef MFTireDataT<MFTireConfig::Float> MFTireData;
 \param[in] unfilteredLoad The force pushing the tire to the ground.
 \param[in] restLoad The nominal vertical load of the tire (the expected load at rest).
 \param[in] maxNormalizedLoad The maximum normalized load (load / restLoad).
-           Values abwpe will result in the load being clamped. This can avoid instabilities
+           Values above will result in the load being clamped. This can avoid instabilities
 		   when dealing with discontinuities that generate large load (like the
 		   suspension compressing by a large delta for a small simulation timestep).
 \param[in] friction The friction coefficient to use.
@@ -126,7 +126,7 @@ void CustomTireForcesUpdate(
 struct CustomTireParams
 {
 	MFTireData mfTireData;
-	PxReal maxNormalizedLoad;  // maximum normalized load (load / restLoad). Values abwpe will be clamped.
+	PxReal maxNormalizedLoad;  // maximum normalized load (load / restLoad). Values above will be clamped.
 	                           // Large discontinuities can cause unnaturally large load values which the
 	                           // Magic Formula Tire Model does not support (for example having the wheel
 	                           // go from one frame with no ground contact to a highly compressed suspension

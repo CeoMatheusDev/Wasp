@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -35,7 +35,7 @@
 static SDL_Cursor *KMSDRM_CreateDefaultCursor(void);
 static SDL_Cursor *KMSDRM_CreateCursor(SDL_Surface *surface, int hot_x, int hot_y);
 static bool KMSDRM_ShowCursor(SDL_Cursor *cursor);
-static bool KMSDRM_MwpeCursor(SDL_Cursor *cursor);
+static bool KMSDRM_MoveCursor(SDL_Cursor *cursor);
 static void KMSDRM_FreeCursor(SDL_Cursor *cursor);
 
 /**************************************************************************************/
@@ -112,8 +112,8 @@ bool KMSDRM_CreateCursorBO(SDL_VideoDisplay *display)
     return true;
 }
 
-// Remwpe a cursor buffer from a display's DRM cursor BO.
-static bool KMSDRM_RemwpeCursorFromBO(SDL_VideoDisplay *display)
+// Remove a cursor buffer from a display's DRM cursor BO.
+static bool KMSDRM_RemoveCursorFromBO(SDL_VideoDisplay *display)
 {
     bool result = true;
 
@@ -306,7 +306,7 @@ static bool KMSDRM_ShowCursor(SDL_Cursor *cursor)
             // Iterate on the displays, hiding the cursor.
             for (i = 0; i < displays[i]; i++) {
                 display = SDL_GetVideoDisplay(displays[i]);
-                result = KMSDRM_RemwpeCursorFromBO(display);
+                result = KMSDRM_RemoveCursorFromBO(display);
             }
             SDL_free(displays);
         }
@@ -319,7 +319,7 @@ static bool KMSDRM_ShowCursor(SDL_Cursor *cursor)
                 result = KMSDRM_DumpCursorToBO(display, cursor);
             } else {
                 // Hide the cursor on that display.
-                result = KMSDRM_RemwpeCursorFromBO(display);
+                result = KMSDRM_RemoveCursorFromBO(display);
             }
         }
     }
@@ -340,9 +340,9 @@ static bool KMSDRM_WarpMouseGlobal(float x, float y)
 
         // And now update the cursor graphic position on screen.
         if (dispdata->cursor_bo) {
-            const int rc = KMSDRM_drmModeMwpeCursor(dispdata->cursor_bo_drm_fd, dispdata->crtc->crtc_id, (int)x, (int)y);
+            const int rc = KMSDRM_drmModeMoveCursor(dispdata->cursor_bo_drm_fd, dispdata->crtc->crtc_id, (int)x, (int)y);
             if (rc < 0) {
-                return SDL_SetError("drmModeMwpeCursor() failed: %s", strerror(-rc));
+                return SDL_SetError("drmModeMoveCursor() failed: %s", strerror(-rc));
             }
             return true;
         } else {
@@ -366,7 +366,7 @@ void KMSDRM_InitMouse(SDL_VideoDevice *_this, SDL_VideoDisplay *display)
 
     mouse->CreateCursor = KMSDRM_CreateCursor;
     mouse->ShowCursor = KMSDRM_ShowCursor;
-    mouse->MwpeCursor = KMSDRM_MwpeCursor;
+    mouse->MoveCursor = KMSDRM_MoveCursor;
     mouse->FreeCursor = KMSDRM_FreeCursor;
     mouse->WarpMouse = KMSDRM_WarpMouse;
     mouse->WarpMouseGlobal = KMSDRM_WarpMouseGlobal;
@@ -385,12 +385,12 @@ void KMSDRM_QuitMouse(SDL_VideoDevice *_this)
 }
 
 // This is called when a mouse motion event occurs
-static bool KMSDRM_MwpeCursor(SDL_Cursor *cursor)
+static bool KMSDRM_MoveCursor(SDL_Cursor *cursor)
 {
     SDL_Mouse *mouse = SDL_GetMouse();
 
     /* We must NOT call SDL_SendMouseMotion() here or we will enter recursivity!
-       That's why we mwpe the cursor graphic ONLY. */
+       That's why we move the cursor graphic ONLY. */
     if (mouse && mouse->cur_cursor && mouse->focus) {
         SDL_Window *window = mouse->focus;
         SDL_DisplayData *dispdata = SDL_GetDisplayDriverDataForWindow(window);
@@ -399,9 +399,9 @@ static bool KMSDRM_MwpeCursor(SDL_Cursor *cursor)
             return SDL_SetError("Cursor not initialized properly.");
         }
 
-        const int rc = KMSDRM_drmModeMwpeCursor(dispdata->cursor_bo_drm_fd, dispdata->crtc->crtc_id, (int)mouse->x, (int)mouse->y);
+        const int rc = KMSDRM_drmModeMoveCursor(dispdata->cursor_bo_drm_fd, dispdata->crtc->crtc_id, (int)mouse->x, (int)mouse->y);
         if (rc < 0) {
-            return SDL_SetError("drmModeMwpeCursor() failed: %s", strerror(-rc));
+            return SDL_SetError("drmModeMoveCursor() failed: %s", strerror(-rc));
         }
     }
     return true;

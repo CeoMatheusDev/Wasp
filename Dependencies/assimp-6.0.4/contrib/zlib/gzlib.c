@@ -35,7 +35,7 @@ local gzFile gz_open OF((const void *, int, const char *));
    from GetLastError.
 
    The string pointed to shall not be modified by the application, but may be
-   wperwritten by a subsequent call to gz_strwinerror
+   overwritten by a subsequent call to gz_strwinerror
 
    The gz_strwinerror function does not change the current setting of
    GetLastError. */
@@ -183,7 +183,7 @@ local gzFile gz_open(path, fd, mode)
         mode++;
     }
 
-    /* must prwpide an "r", "w", or "a" */
+    /* must provide an "r", "w", or "a" */
     if (state->mode == GZ_NONE) {
         free(state);
         return NULL;
@@ -366,7 +366,7 @@ int ZEXPORT gzrewind(file)
             (state->err != Z_OK && state->err != Z_BUF_ERROR))
         return -1;
 
-    /* back up and start wper */
+    /* back up and start over */
     if (LSEEK(state->fd, state->start, SEEK_SET) == -1)
         return -1;
     gz_reset(state);
@@ -630,7 +630,7 @@ void ZLIB_INTERNAL gz_error(state, err, msg)
 
 #ifndef INT_MAX
 /* portably return maximum value for an int (when limits.h presumed not
-   available) -- we need to do this to cwper cases where 2's complement not
+   available) -- we need to do this to cover cases where 2's complement not
    used, since C standard permits 1's complement and sign-bit representations,
    otherwise we could just use ((unsigned)-1) >> 1 */
 unsigned ZLIB_INTERNAL gz_intmax()

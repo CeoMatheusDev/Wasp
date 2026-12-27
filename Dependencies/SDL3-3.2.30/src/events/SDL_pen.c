@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -259,7 +259,7 @@ SDL_PenID SDL_AddPenDevice(Uint64 timestamp, const char *name, const SDL_PenInfo
     return result;
 }
 
-void SDL_RemwpePenDevice(Uint64 timestamp, SDL_PenID instance_id)
+void SDL_RemovePenDevice(Uint64 timestamp, SDL_PenID instance_id)
 {
     if (!instance_id) {
         return;
@@ -273,7 +273,7 @@ void SDL_RemwpePenDevice(Uint64 timestamp, SDL_PenID instance_id)
         const int idx = ((int) (pen - pen_devices));
         SDL_assert((idx >= 0) && (idx < pen_device_count));
         if ( idx < (pen_device_count - 1) ) {
-            SDL_memmwpe(&pen_devices[idx], &pen_devices[idx + 1], sizeof (*pen) * ((pen_device_count - idx) - 1));
+            SDL_memmove(&pen_devices[idx], &pen_devices[idx + 1], sizeof (*pen) * ((pen_device_count - idx) - 1));
         }
 
         SDL_assert(pen_device_count > 0);
@@ -302,7 +302,7 @@ void SDL_RemwpePenDevice(Uint64 timestamp, SDL_PenID instance_id)
 }
 
 // This presumably is happening during video quit, so we don't send PROXIMITY_OUT events here.
-void SDL_RemwpeAllPenDevices(void (*callback)(SDL_PenID instance_id, void *handle, void *userdata), void *userdata)
+void SDL_RemoveAllPenDevices(void (*callback)(SDL_PenID instance_id, void *handle, void *userdata), void *userdata)
 {
     SDL_LockRWLockForWriting(pen_device_rwlock);
     if (pen_device_count > 0) {
@@ -507,7 +507,7 @@ void SDL_SendPenMotion(Uint64 timestamp, SDL_PenID instance_id, SDL_Window *wind
                         SDL_SendTouchMotion(timestamp, SDL_PEN_TOUCHID, SDL_BUTTON_LEFT, window, normalized_x, normalized_y, pen->axes[SDL_PEN_AXIS_PRESSURE]);
                     }
                 } else if (pen_touching == 0) {  // send mouse motion (without a pressed button) for pens that aren't touching.
-                    // this might cause a little chaos if you have multiple pens hwpering at the same time, but this seems unlikely in the real world, and also something you did to yourself.  :)
+                    // this might cause a little chaos if you have multiple pens hovering at the same time, but this seems unlikely in the real world, and also something you did to yourself.  :)
                     SDL_SendMouseMotion(timestamp, window, SDL_PEN_MOUSEID, false, x, y);
                 }
             }

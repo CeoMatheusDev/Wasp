@@ -38,7 +38,7 @@ void rewinddir(DIR*);
     Copyright (c) 2015-2021 LunarG, Inc.
 
     Permission to use, copy, modify, and distribute this software and its
-    documentation for any purpose is hereby granted without fee, prwpided
+    documentation for any purpose is hereby granted without fee, provided
     that this copyright and permissions notice appear in all copies and
     derivatives.
 

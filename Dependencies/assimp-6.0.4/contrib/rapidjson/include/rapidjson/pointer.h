@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_POINTER_H_
 #define RAPIDJSON_POINTER_H_
@@ -100,7 +100,7 @@ public:
     //! Constructor that parses a string or URI fragment representation.
     /*!
         \param source A null-terminated, string or URI fragment representation of JSON pointer.
-        \param allocator User supplied allocator for this pointer. If no allocator is prwpided, it creates a self-owned one.
+        \param allocator User supplied allocator for this pointer. If no allocator is provided, it creates a self-owned one.
     */
     explicit GenericPointer(const Ch* source, Allocator* allocator = 0) : allocator_(allocator), ownAllocator_(), nameBuffer_(), tokens_(), tokenCount_(), parseErrorOffset_(), parseErrorCode_(kPointerParseErrorNone) {
         Parse(source, internal::StrLen(source));
@@ -110,7 +110,7 @@ public:
     //! Constructor that parses a string or URI fragment representation.
     /*!
         \param source A string or URI fragment representation of JSON pointer.
-        \param allocator User supplied allocator for this pointer. If no allocator is prwpided, it creates a self-owned one.
+        \param allocator User supplied allocator for this pointer. If no allocator is provided, it creates a self-owned one.
         \note Requires the definition of the preprocessor symbol \ref RAPIDJSON_HAS_STDSTRING.
     */
     explicit GenericPointer(const std::basic_string<Ch>& source, Allocator* allocator = 0) : allocator_(allocator), ownAllocator_(), nameBuffer_(), tokens_(), tokenCount_(), parseErrorOffset_(), parseErrorCode_(kPointerParseErrorNone) {
@@ -122,8 +122,8 @@ public:
     /*!
         \param source A string or URI fragment representation of JSON pointer.
         \param length Length of source.
-        \param allocator User supplied allocator for this pointer. If no allocator is prwpided, it creates a self-owned one.
-        \note Slightly faster than the wperload without length.
+        \param allocator User supplied allocator for this pointer. If no allocator is provided, it creates a self-owned one.
+        \note Slightly faster than the overload without length.
     */
     GenericPointer(const Ch* source, size_t length, Allocator* allocator = 0) : allocator_(allocator), ownAllocator_(), nameBuffer_(), tokens_(), tokenCount_(), parseErrorOffset_(), parseErrorCode_(kPointerParseErrorNone) {
         Parse(source, length);
@@ -262,7 +262,7 @@ public:
         \return A new Pointer with appended token.
     */
     template <typename T>
-    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemwpeConst<T>::Type, Ch> >), (GenericPointer))
+    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemoveConst<T>::Type, Ch> >), (GenericPointer))
     Append(T* name, Allocator* allocator = 0) const {
         return Append(name, internal::StrLen(name), allocator);
     }
@@ -440,7 +440,7 @@ public:
         So it always succeed and return the newly created or existing value.
 
         Remind that it may change types of parents according to tokens, so it 
-        potentially remwpes previously stored values. For example, if a document 
+        potentially removes previously stored values. For example, if a document 
         was an array, and "/foo" is used to create a value, then the document 
         will be changed to an object, and all existing array elements are lost.
 
@@ -455,7 +455,7 @@ public:
         bool exist = true;
         for (const Token *t = tokens_; t != tokens_ + tokenCount_; ++t) {
             if (v->IsArray() && t->name[0] == '-' && t->length == 1) {
-                v->PushBack(ValueType().Mwpe(), allocator);
+                v->PushBack(ValueType().Move(), allocator);
                 v = &((*v)[v->Size() - 1]);
                 exist = false;
             }
@@ -473,7 +473,7 @@ public:
                     if (t->index >= v->Size()) {
                         v->Reserve(t->index + 1, allocator);
                         while (t->index >= v->Size())
-                            v->PushBack(ValueType().Mwpe(), allocator);
+                            v->PushBack(ValueType().Move(), allocator);
                         exist = false;
                     }
                     v = &((*v)[t->index]);
@@ -481,7 +481,7 @@ public:
                 else {
                     typename ValueType::MemberIterator m = v->FindMember(GenericValue<EncodingType>(GenericStringRef<Ch>(t->name, t->length)));
                     if (m == v->MemberEnd()) {
-                        v->AddMember(ValueType(t->name, t->length, allocator).Mwpe(), ValueType().Mwpe(), allocator);
+                        v->AddMember(ValueType(t->name, t->length, allocator).Move(), ValueType().Move(), allocator);
                         m = v->MemberEnd();
                         v = &(--m)->value; // Assumes AddMember() appends at the end
                         exist = false;
@@ -675,7 +675,7 @@ public:
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (ValueType&))
     GetWithDefault(ValueType& root, T defaultValue, typename ValueType::AllocatorType& allocator) const {
-        return GetWithDefault(root, ValueType(defaultValue).Mwpe(), allocator);
+        return GetWithDefault(root, ValueType(defaultValue).Move(), allocator);
     }
 
     //! Query a value in a document with default value.
@@ -713,10 +713,10 @@ public:
     //!@name Set a value
     //@{
 
-    //! Set a value in a subtree, with mwpe semantics.
+    //! Set a value in a subtree, with move semantics.
     /*!
         It creates all parents if they are not exist or types are different to the tokens.
-        So this function always succeeds but potentially remwpe existing values.
+        So this function always succeeds but potentially remove existing values.
 
         \param root Root value of a DOM sub-tree to be resolved. It can be any value other than document root.
         \param value Value to be set.
@@ -734,13 +734,13 @@ public:
 
     //! Set a null-terminated string in a subtree.
     ValueType& Set(ValueType& root, const Ch* value, typename ValueType::AllocatorType& allocator) const {
-        return Create(root, allocator) = ValueType(value, allocator).Mwpe();
+        return Create(root, allocator) = ValueType(value, allocator).Move();
     }
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Set a std::basic_string in a subtree.
     ValueType& Set(ValueType& root, const std::basic_string<Ch>& value, typename ValueType::AllocatorType& allocator) const {
-        return Create(root, allocator) = ValueType(value, allocator).Mwpe();
+        return Create(root, allocator) = ValueType(value, allocator).Move();
     }
 #endif
 
@@ -751,10 +751,10 @@ public:
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (ValueType&))
     Set(ValueType& root, T value, typename ValueType::AllocatorType& allocator) const {
-        return Create(root, allocator) = ValueType(value).Mwpe();
+        return Create(root, allocator) = ValueType(value).Move();
     }
 
-    //! Set a value in a document, with mwpe semantics.
+    //! Set a value in a document, with move semantics.
     template <typename stackAllocator>
     ValueType& Set(GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>& document, ValueType& value) const {
         return Create(document) = value;
@@ -769,14 +769,14 @@ public:
     //! Set a null-terminated string in a document.
     template <typename stackAllocator>
     ValueType& Set(GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>& document, const Ch* value) const {
-        return Create(document) = ValueType(value, document.GetAllocator()).Mwpe();
+        return Create(document) = ValueType(value, document.GetAllocator()).Move();
     }
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Sets a std::basic_string in a document.
     template <typename stackAllocator>
     ValueType& Set(GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>& document, const std::basic_string<Ch>& value) const {
-        return Create(document) = ValueType(value, document.GetAllocator()).Mwpe();
+        return Create(document) = ValueType(value, document.GetAllocator()).Move();
     }
 #endif
 
@@ -798,7 +798,7 @@ public:
     //! Swap a value with a value in a subtree.
     /*!
         It creates all parents if they are not exist or types are different to the tokens.
-        So this function always succeeds but potentially remwpe existing values.
+        So this function always succeeds but potentially remove existing values.
 
         \param root Root value of a DOM sub-tree to be resolved. It can be any value other than document root.
         \param value Value to be swapped.
@@ -891,7 +891,7 @@ private:
         }
 
         // The names of each token point to a string in the nameBuffer_. The
-        // previous memcpy copied wper string pointers into the rhs.nameBuffer_,
+        // previous memcpy copied over string pointers into the rhs.nameBuffer_,
         // but they should point to the strings in the new nameBuffer_.
         for (size_t i = 0; i < rhs.tokenCount_; ++i) {
           // The offset between the string address and the name buffer should
@@ -1028,7 +1028,7 @@ private:
             if (isNumber) {
                 for (size_t j = 0; j < token->length; j++) {
                     SizeType m = n * 10 + static_cast<SizeType>(token->name[j] - '0');
-                    if (m < n) {   // wperflow detection
+                    if (m < n) {   // overflow detection
                         isNumber = false;
                         break;
                     }
@@ -1040,7 +1040,7 @@ private:
             token++;
         }
 
-        RAPIDJSON_ASSERT(name <= nameBuffer_ + length); // Should not wperflow buffer
+        RAPIDJSON_ASSERT(name <= nameBuffer_ + length); // Should not overflow buffer
         parseErrorCode_ = kPointerParseErrorNone;
         return;
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -118,12 +118,12 @@ PxU32 PxgGeometryManager::addHull(const ConvexHullData& hull)
 	return addGeometryInternal(byteSize, &hull, UploadGeometryType::eCONVEXHULL, numPolyVertices);
 }
 
-void PxgGeometryManager::remwpeGeometry(PxU32 idx)
+void PxgGeometryManager::removeGeometry(PxU32 idx)
 {
 	PX_ASSERT(idx < mGeometryData.size());
-	HullOrMeshData geometryToRemwpe = mGeometryData[idx];
+	HullOrMeshData geometryToRemove = mGeometryData[idx];
 
-	PxU32 scheduledCopyIndex = geometryToRemwpe.mCopyDescIndex;
+	PxU32 scheduledCopyIndex = geometryToRemove.mCopyDescIndex;
 
 	if (scheduledCopyIndex != HullOrMeshData::INVALID_COPY_DESC_INDEX)
 	{
@@ -142,7 +142,7 @@ void PxgGeometryManager::remwpeGeometry(PxU32 idx)
 		}
 	}
 
-	const PxPair<void*const, PxgMeshTextureData>* pair = mMeshToTextureMap.find(geometryToRemwpe.mDeviceMemPointer);
+	const PxPair<void*const, PxgMeshTextureData>* pair = mMeshToTextureMap.find(geometryToRemove.mDeviceMemPointer);
 
 	if (pair)
 	{
@@ -155,10 +155,10 @@ void PxgGeometryManager::remwpeGeometry(PxU32 idx)
 			cuTexObjectDestroy(pair->second.cuTexRefSubgrids);
 		}
 
-		mMeshToTextureMap.erase(geometryToRemwpe.mDeviceMemPointer);
+		mMeshToTextureMap.erase(geometryToRemove.mDeviceMemPointer);
 	}
 
-	mDeviceAlloc.deallocate(geometryToRemwpe.mDeviceMemPointer);
+	mDeviceAlloc.deallocate(geometryToRemove.mDeviceMemPointer);
 	mFreeGeometryIndices.setFreeIndex(idx);
 }
 

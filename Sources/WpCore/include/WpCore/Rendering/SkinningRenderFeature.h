@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -42,9 +42,9 @@ namespace WpCore::Rendering
 		uint32_t GetBufferBindingPoint() const;
 
 	protected:
-		virtual void OnBeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) wperride;
-		virtual void OnEndFrame() wperride;
-		virtual void OnBeforeDraw(WpRendering::Data::PipelineState& p_pso, const WpRendering::Entities::Drawable& p_drawable) wperride;
+		virtual void OnBeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) override;
+		virtual void OnEndFrame() override;
+		virtual void OnBeforeDraw(WpRendering::Data::PipelineState& p_pso, const WpRendering::Entities::Drawable& p_drawable) override;
 
 	private:
 		void BindIdentityPalette() const;

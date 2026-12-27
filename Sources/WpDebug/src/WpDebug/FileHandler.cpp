@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -19,7 +19,7 @@ std::string const WpDebug::FileHandler::__INFO_HEADER		= "[INFO] ";
 std::string const WpDebug::FileHandler::__WARNING_HEADER	= "[WARNING] ";
 std::string const WpDebug::FileHandler::__ERROR_HEADER		= "[ERROR] ";
 std::string WpDebug::FileHandler::__APP_LAUNCH_DATE			= WpTools::Time::Date::GetDateAsString();
-std::string const WpDebug::FileHandler::__LOG_EXTENSION		= ".wplog";
+std::string const WpDebug::FileHandler::__LOG_EXTENSION		= ".ovlog";
 
 std::ofstream WpDebug::FileHandler::OUTPUT_FILE;
 std::string WpDebug::FileHandler::LOG_FILE_PATH = WpTools::Utils::SystemCalls::GetPathToAppdata() + std::string("\\WaspEngine\\Wasp\\Log\\") + __APP_LAUNCH_DATE + __LOG_EXTENSION;

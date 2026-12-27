@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -88,7 +88,7 @@ PX_FORCE_INLINE PxReal PxVehicleEngineDriveTorqueCompute
 }
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute the contribution that each wheel makes to the averaged wheel speed at the clutch plate connected to the wheels driven by 
 the differential.
@@ -104,7 +104,7 @@ void PX_DEPRECATED PxVehicleLegacyDifferentialWheelSpeedContributionsCompute
  const PxU32 nbWheels, PxReal* diffAveWheelSpeedContributions);
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute the fraction of available torque that is delivered to each wheel through the differential.
 \param[in] diffParams describes the wheels coupled to the differential and the operation of the torque split at the differential.

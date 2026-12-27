@@ -9,7 +9,7 @@
 :: Unless required by applicable law or agreed to in writing, software
 :: distributed under the License is distributed on an "AS IS" BASIS,
 :: WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-:: See the License for the specific language gwperning permissions and
+:: See the License for the specific language governing permissions and
 :: limitations under the License.
 
 @echo off
@@ -22,7 +22,7 @@ if not defined PYTHONNOUSERSITE (
     set PYTHONNOUSERSITE=1
 )
 
-REM For performance, default to unbuffered; however, allow wperriding via
+REM For performance, default to unbuffered; however, allow overriding via
 REM PYTHONUNBUFFERED=0 since PYTHONUNBUFFERED on windows can truncate output
 REM when printing long strings
 if not defined PYTHONUNBUFFERED (

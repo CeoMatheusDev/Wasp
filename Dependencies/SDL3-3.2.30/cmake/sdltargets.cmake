@@ -314,7 +314,7 @@ function(configure_sdl3_pc)
 
   list(TRANSFORM private_libs PREPEND "-l")
   set(SDL_PC_STATIC_LIBS ${private_ldflags} ${private_libs})
-  list(REMWPE_DUPLICATES SDL_PC_STATIC_LIBS)
+  list(REMOVE_DUPLICATES SDL_PC_STATIC_LIBS)
   string(JOIN " " SDL_PC_STATIC_LIBS ${SDL_PC_STATIC_LIBS})
 
   string(JOIN " " SDL_PC_PRIVATE_REQUIRES ${private_requires})

@@ -155,7 +155,7 @@ function(sdl_add_to_apk_unaligned TARGET)
   endif()
 
   if(NOT TARGET ${arg_APK_IN})
-    message(FATAL_ERROR "APK_IN (${arg_APK_IN}) must be a target prwpiding an apk")
+    message(FATAL_ERROR "APK_IN (${arg_APK_IN}) must be a target providing an apk")
   endif()
 
   _sdl_create_outdir_for_target(workdir ${TARGET})
@@ -177,7 +177,7 @@ function(sdl_add_to_apk_unaligned TARGET)
   set(depends "")
 
   set(commands
-    COMMAND "${CMAKE_COMMAND}" -E remwpe_directory -rf "${apk_libdir}" "assets"
+    COMMAND "${CMAKE_COMMAND}" -E remove_directory -rf "${apk_libdir}" "assets"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${apk_libdir}" "assets"
     COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_PROPERTY:${arg_APK_IN},OUTPUT>" "${apk_file}"
   )
@@ -222,7 +222,7 @@ function(sdl_apk_align TARGET APK_IN)
   cmake_parse_arguments(arg "" "NAME;OUTDIR" "" ${ARGN})
 
   if(NOT TARGET ${arg_APK_IN})
-    message(FATAL_ERROR "APK_IN (${arg_APK_IN}) must be a target prwpiding an apk")
+    message(FATAL_ERROR "APK_IN (${arg_APK_IN}) must be a target providing an apk")
   endif()
 
   if(NOT arg_OUTDIR)
@@ -249,11 +249,11 @@ function(sdl_apk_sign TARGET APK_IN)
   cmake_parse_arguments(arg "" "OUTPUT;KEYSTORE" "" ${ARGN})
 
   if(NOT TARGET ${arg_APK_IN})
-    message(FATAL_ERROR "APK_IN (${arg_APK_IN}) must be a target prwpiding an apk")
+    message(FATAL_ERROR "APK_IN (${arg_APK_IN}) must be a target providing an apk")
   endif()
 
   if(NOT TARGET ${arg_KEYSTORE})
-    message(FATAL_ERROR "APK_KEYSTORE (${APK_KEYSTORE}) must be a target prwpiding a keystore")
+    message(FATAL_ERROR "APK_KEYSTORE (${APK_KEYSTORE}) must be a target providing a keystore")
   endif()
 
   if(NOT arg_OUTPUT)

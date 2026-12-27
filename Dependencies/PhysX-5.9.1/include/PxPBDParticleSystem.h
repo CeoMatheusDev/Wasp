@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -95,19 +95,19 @@ private:
 public:
 	PxMultiCallback() : mCallbacks(0) {}
 
-	virtual void onPostSolve(const PxGpuMirroredPointer<PxGpuParticleSystem>& gpuParticleSystem, CUstream stream) PX_WPERRIDE
+	virtual void onPostSolve(const PxGpuMirroredPointer<PxGpuParticleSystem>& gpuParticleSystem, CUstream stream) PX_OVERRIDE
 	{
 		for (PxU32 i = 0; i < mCallbacks.size(); ++i)
 			mCallbacks[i]->onPostSolve(gpuParticleSystem, stream);
 	}
 
-	virtual void onBegin(const PxGpuMirroredPointer<PxGpuParticleSystem>& gpuParticleSystem, CUstream stream) PX_WPERRIDE
+	virtual void onBegin(const PxGpuMirroredPointer<PxGpuParticleSystem>& gpuParticleSystem, CUstream stream) PX_OVERRIDE
 	{
 		for (PxU32 i = 0; i < mCallbacks.size(); ++i)
 			mCallbacks[i]->onBegin(gpuParticleSystem, stream);
 	}
 
-	virtual void onAdvance(const PxGpuMirroredPointer<PxGpuParticleSystem>& gpuParticleSystem, CUstream stream) PX_WPERRIDE
+	virtual void onAdvance(const PxGpuMirroredPointer<PxGpuParticleSystem>& gpuParticleSystem, CUstream stream) PX_OVERRIDE
 	{
 		for (PxU32 i = 0; i < mCallbacks.size(); ++i)
 			mCallbacks[i]->onAdvance(gpuParticleSystem, stream);
@@ -128,18 +128,18 @@ public:
 	}
 
 	/**
-	\brief Remwpes a callback
+	\brief Removes a callback
 
-	\param[in] callback The callback to remwpe
-	\return True if the callback was remwped
+	\param[in] callback The callback to remove
+	\return True if the callback was removed
 	*/
-	bool remwpeCallback(const PxParticleSystemCallback* callback)
+	bool removeCallback(const PxParticleSystemCallback* callback)
 	{
 		for (PxU32 i = 0; i < mCallbacks.size(); ++i)
 		{
 			if (mCallbacks[i] == callback)
 			{
-				mCallbacks.remwpe(i);
+				mCallbacks.remove(i);
 				return true;
 			}
 		}
@@ -166,7 +166,7 @@ struct PxParticleFlag
 typedef PxFlags<PxParticleFlag::Enum, PxU32> PxParticleFlags;
 
 /**
-\brief Collection of flags prwpiding a mechanism to lock motion along a specific axis.
+\brief Collection of flags providing a mechanism to lock motion along a specific axis.
 
 \see PxParticleSystem.setParticleLockFlag(), PxParticleSystem.getParticleLockFlags()
 */
@@ -201,7 +201,7 @@ public:
 
 	The solver iteration count determines how accurately joints and contacts are resolved.
 	If you are having trouble with jointed bodies oscillating and behaving erratically, then
-	setting a higher position iteration count may imprwpe their stability.
+	setting a higher position iteration count may improve their stability.
 
 	If intersecting bodies are being depenetrated too violently, increase the number of velocity
 	iterations. More velocity iterations will drive the relative exit velocity of the intersecting
@@ -284,7 +284,7 @@ public:
 	/**
 	\brief Set the maximal linear velocity particles can reach.
 
-	Allows to limit the particles' maximal velocity to control the maximal distance a particle can mwpe per frame.
+	Allows to limit the particles' maximal velocity to control the maximal distance a particle can move per frame.
 
 	<b>Default:</b> PX_MAX_F32
 
@@ -474,12 +474,12 @@ public:
 	virtual     void					addParticleBuffer(PxParticleBuffer* particleBuffer) = 0;
 
 	/**
-	\brief Remwpe particle buffer from the particle system.
+	\brief Remove particle buffer from the particle system.
 	\param[in] particleBuffer a PxParticleBuffer*.
 
 	See #PxParticleBuffer.
 	*/
-	virtual     void					remwpeParticleBuffer(PxParticleBuffer* particleBuffer) = 0;
+	virtual     void					removeParticleBuffer(PxParticleBuffer* particleBuffer) = 0;
 
 	/**
 	\brief Returns the GPU particle system index.
@@ -581,12 +581,12 @@ public:
 	virtual     PxU32                    getGridSizeZ() const = 0;
 
 
-	virtual     const char*             getConcreteTypeName() const PX_WPERRIDE	PX_FINAL { return "PxPBDParticleSystem"; }
+	virtual     const char*             getConcreteTypeName() const PX_OVERRIDE	PX_FINAL { return "PxPBDParticleSystem"; }
 
 protected:
 	PX_INLINE                           PxPBDParticleSystem(PxType concreteType, PxBaseFlags baseFlags) : PxActor(concreteType, baseFlags) {}
 	PX_INLINE                           PxPBDParticleSystem(PxBaseFlags baseFlags) : PxActor(baseFlags) {}
-	virtual     bool                    isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxPBDParticleSystem", PxActor); }
+	virtual     bool                    isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxPBDParticleSystem", PxActor); }
 };
 
 #if PX_VC

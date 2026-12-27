@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ using namespace Cm;
 
 #if PX_X86 && !PX_OSX
 
-	// Some float optimizations ported wper from nwpodex.
+	// Some float optimizations ported over from novodex.
 
 	//returns non zero if the value is negative.
 	#define PXC_IS_NEGATIVE(x) (((PxU32&)(x)) & 0x80000000)
@@ -254,7 +254,7 @@ static PxI32 generateContacts(//PxVec3 ctcPts[], PxReal depths[],
 				if(p1->pos.y > p2->pos.y)		{ const VertexInfo* tmp=p1; p1=p2; p2=tmp; }
 				// Impact on the +Y1 edge of the quad
 				if(p1->pos.y < +y1 && p2->pos.y >= +y1)	
-					// => a point under Y1, the other abwpe
+					// => a point under Y1, the other above
 				{
 					// Case 1
 					PxReal a = (+y1 - p1->pos.y)/(p2->pos.y - p1->pos.y);
@@ -389,7 +389,7 @@ static PxI32 doBoxBoxContactGeneration(PxContactBuffer& contactBuffer,
 	PxReal afAD[3];			// Dot(A_i,D)
 
 	PxReal d1[6];
-	PxReal wperlap[6];
+	PxReal overlap[6];
 
 	PxVec3 kD = transform1.p - transform0.p;
 
@@ -411,8 +411,8 @@ static PxI32 doBoxBoxContactGeneration(PxContactBuffer& contactBuffer,
 	aafAbsC[0][2] = 1e-6f + PxAbs(aafC[0][2]);
 	d1[AXIS_A0] = afAD[0];
 	PxReal d0 = extents0.x + extents1.x*aafAbsC[0][0] + extents1.y*aafAbsC[0][1] + extents1.z*aafAbsC[0][2];
-	wperlap[AXIS_A0] = d0 - PxAbs(d1[AXIS_A0]) + contactDistance;
-	if(PXC_IS_NEGATIVE(wperlap[AXIS_A0]))		return 0;
+	overlap[AXIS_A0] = d0 - PxAbs(d1[AXIS_A0]) + contactDistance;
+	if(PXC_IS_NEGATIVE(overlap[AXIS_A0]))		return 0;
 
 	aafC[1][0]	= axis01.dot(axis10);
 	aafC[1][1]	= axis01.dot(axis11);
@@ -423,8 +423,8 @@ static PxI32 doBoxBoxContactGeneration(PxContactBuffer& contactBuffer,
 	aafAbsC[1][2] = 1e-6f + PxAbs(aafC[1][2]);
 	d1[AXIS_A1] = afAD[1];
 	d0 = extents0.y + extents1.x*aafAbsC[1][0] + extents1.y*aafAbsC[1][1] + extents1.z*aafAbsC[1][2];
-	wperlap[AXIS_A1] = d0 - PxAbs(d1[AXIS_A1]) + contactDistance;
-	if(PXC_IS_NEGATIVE(wperlap[AXIS_A1]))		return 0;
+	overlap[AXIS_A1] = d0 - PxAbs(d1[AXIS_A1]) + contactDistance;
+	if(PXC_IS_NEGATIVE(overlap[AXIS_A1]))		return 0;
 
 	aafC[2][0]	= axis02.dot(axis10);
 	aafC[2][1]	= axis02.dot(axis11);
@@ -435,25 +435,25 @@ static PxI32 doBoxBoxContactGeneration(PxContactBuffer& contactBuffer,
 	aafAbsC[2][2] = 1e-6f + PxAbs(aafC[2][2]);
 	d1[AXIS_A2] = afAD[2];
 	d0 = extents0.z + extents1.x*aafAbsC[2][0] + extents1.y*aafAbsC[2][1] + extents1.z*aafAbsC[2][2];
-	wperlap[AXIS_A2] = d0 - PxAbs(d1[AXIS_A2]) + contactDistance;
-	if(PXC_IS_NEGATIVE(wperlap[AXIS_A2]))		return 0;
+	overlap[AXIS_A2] = d0 - PxAbs(d1[AXIS_A2]) + contactDistance;
+	if(PXC_IS_NEGATIVE(overlap[AXIS_A2]))		return 0;
 
 	// Perform Class II tests
 
 	d1[AXIS_B0] = axis10.dot(kD);
 	d0 = extents1.x + extents0.x*aafAbsC[0][0] + extents0.y*aafAbsC[1][0] + extents0.z*aafAbsC[2][0];
-	wperlap[AXIS_B0] = d0 - PxAbs(d1[AXIS_B0]) + contactDistance;
-	if(PXC_IS_NEGATIVE(wperlap[AXIS_B0]))		return 0;
+	overlap[AXIS_B0] = d0 - PxAbs(d1[AXIS_B0]) + contactDistance;
+	if(PXC_IS_NEGATIVE(overlap[AXIS_B0]))		return 0;
 
 	d1[AXIS_B1] = axis11.dot(kD);
 	d0 = extents1.y + extents0.x*aafAbsC[0][1] + extents0.y*aafAbsC[1][1] + extents0.z*aafAbsC[2][1];
-	wperlap[AXIS_B1] = d0 - PxAbs(d1[AXIS_B1]) + contactDistance;
-	if(PXC_IS_NEGATIVE(wperlap[AXIS_B1]))		return 0;
+	overlap[AXIS_B1] = d0 - PxAbs(d1[AXIS_B1]) + contactDistance;
+	if(PXC_IS_NEGATIVE(overlap[AXIS_B1]))		return 0;
 
 	d1[AXIS_B2] = axis12.dot(kD);
 	d0 = extents1.z + extents0.x*aafAbsC[0][2] + extents0.y*aafAbsC[1][2] + extents0.z*aafAbsC[2][2];
-	wperlap[AXIS_B2] = d0 - PxAbs(d1[AXIS_B2]) + contactDistance;
-	if(PXC_IS_NEGATIVE(wperlap[AXIS_B2]))		return 0;
+	overlap[AXIS_B2] = d0 - PxAbs(d1[AXIS_B2]) + contactDistance;
+	if(PXC_IS_NEGATIVE(overlap[AXIS_B2]))		return 0;
 
 	// Perform Class III tests - we don't need to store distances for those ones.
 	// We only test those axes when objects are likely to be separated, i.e. when they where previously non-colliding. For stacks, we'll have
@@ -503,19 +503,19 @@ static PxI32 doBoxBoxContactGeneration(PxContactBuffer& contactBuffer,
 
 	PT:	right! At first tempUserData wasn't ever supposed to be zero, but then I used that
 	value to mark separation of boxes, and forgot to update the code below. Now I think
-	the test is redundant with the one performed abwpe, and the line could eventually
-	be merged in the previous block. I'll do that later when remwping all the #defines.
+	the test is redundant with the one performed above, and the line could eventually
+	be merged in the previous block. I'll do that later when removing all the #defines.
 	*/
 	// NB: the "16" here has nothing to do with MAX_NB_CTCS. Don't touch.
 	if(collisionData) // if initialized & not previously separated
-		wperlap[collisionData-1] *= 0.999f;	 // Favorise previous axis  .999 is too little.
+		overlap[collisionData-1] *= 0.999f;	 // Favorise previous axis  .999 is too little.
 
 	PxReal	minimum = PX_MAX_REAL;
 	PxI32	minIndex = 0;
 
 	for(PxU32 i=AXIS_A0; i<6; i++)
 	{
-		PxReal d = wperlap[i];
+		PxReal d = overlap[i];
 
 		if(d>=0.0f && d<minimum)	{ minimum=d; minIndex=PxI32(i); }		// >=0 !!  otherwise bug at sep = 0
 	}

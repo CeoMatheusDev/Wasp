@@ -130,7 +130,7 @@ GENERATED += $(OBJDIR)/GeometryUtils.o
 GENERATED += $(OBJDIR)/IOSystem.o
 GENERATED += $(OBJDIR)/Importer.o
 GENERATED += $(OBJDIR)/ImporterRegistry.o
-GENERATED += $(OBJDIR)/ImprwpeCacheLocality.o
+GENERATED += $(OBJDIR)/ImproveCacheLocality.o
 GENERATED += $(OBJDIR)/JoinVerticesProcess.o
 GENERATED += $(OBJDIR)/LimitBoneWeightsProcess.o
 GENERATED += $(OBJDIR)/MakeVerboseFormat.o
@@ -144,9 +144,9 @@ GENERATED += $(OBJDIR)/OptimizeMeshes.o
 GENERATED += $(OBJDIR)/PostStepRegistry.o
 GENERATED += $(OBJDIR)/PretransformVertices.o
 GENERATED += $(OBJDIR)/ProcessHelper.o
-GENERATED += $(OBJDIR)/RemwpeComments.o
-GENERATED += $(OBJDIR)/RemwpeRedundantMaterials.o
-GENERATED += $(OBJDIR)/RemwpeVCProcess.o
+GENERATED += $(OBJDIR)/RemoveComments.o
+GENERATED += $(OBJDIR)/RemoveRedundantMaterials.o
+GENERATED += $(OBJDIR)/RemoveVCProcess.o
 GENERATED += $(OBJDIR)/SGSpatialSort.o
 GENERATED += $(OBJDIR)/ScaleProcess.o
 GENERATED += $(OBJDIR)/SceneCombiner.o
@@ -241,7 +241,7 @@ OBJECTS += $(OBJDIR)/GeometryUtils.o
 OBJECTS += $(OBJDIR)/IOSystem.o
 OBJECTS += $(OBJDIR)/Importer.o
 OBJECTS += $(OBJDIR)/ImporterRegistry.o
-OBJECTS += $(OBJDIR)/ImprwpeCacheLocality.o
+OBJECTS += $(OBJDIR)/ImproveCacheLocality.o
 OBJECTS += $(OBJDIR)/JoinVerticesProcess.o
 OBJECTS += $(OBJDIR)/LimitBoneWeightsProcess.o
 OBJECTS += $(OBJDIR)/MakeVerboseFormat.o
@@ -255,9 +255,9 @@ OBJECTS += $(OBJDIR)/OptimizeMeshes.o
 OBJECTS += $(OBJDIR)/PostStepRegistry.o
 OBJECTS += $(OBJDIR)/PretransformVertices.o
 OBJECTS += $(OBJDIR)/ProcessHelper.o
-OBJECTS += $(OBJDIR)/RemwpeComments.o
-OBJECTS += $(OBJDIR)/RemwpeRedundantMaterials.o
-OBJECTS += $(OBJDIR)/RemwpeVCProcess.o
+OBJECTS += $(OBJDIR)/RemoveComments.o
+OBJECTS += $(OBJDIR)/RemoveRedundantMaterials.o
+OBJECTS += $(OBJDIR)/RemoveVCProcess.o
 OBJECTS += $(OBJDIR)/SGSpatialSort.o
 OBJECTS += $(OBJDIR)/ScaleProcess.o
 OBJECTS += $(OBJDIR)/SceneCombiner.o
@@ -319,7 +319,7 @@ $(TARGETDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(TARGETDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR))
+	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR)) 2>nul || if exist $(subst /,\\,$(TARGETDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 $(OBJDIR):
@@ -327,7 +327,7 @@ $(OBJDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(OBJDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(OBJDIR))
+	$(SILENT) mkdir $(subst /,\\,$(OBJDIR)) 2>nul || if exist $(subst /,\\,$(OBJDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 clean:
@@ -338,7 +338,7 @@ ifeq (posix,$(SHELLTYPE))
 	$(SILENT) rm -rf $(OBJDIR)
 else
 	$(SILENT) if exist $(subst /,\\,$(TARGET)) del $(subst /,\\,$(TARGET))
-	$(SILENT) if exist $(subst /,\\,$(GENERATED)) del /s /q $(subst /,\\,$(GENERATED))
+	$(SILENT) $(foreach f,$(subst /,\\,$(GENERATED)),if exist $(f) del /s /q $(f) >nul &)
 	$(SILENT) if exist $(subst /,\\,$(OBJDIR)) rmdir /s /q $(subst /,\\,$(OBJDIR))
 endif
 
@@ -502,7 +502,7 @@ $(OBJDIR)/ImporterRegistry.o: code/Common/ImporterRegistry.cpp
 $(OBJDIR)/PostStepRegistry.o: code/Common/PostStepRegistry.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/RemwpeComments.o: code/Common/RemwpeComments.cpp
+$(OBJDIR)/RemoveComments.o: code/Common/RemoveComments.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/SGSpatialSort.o: code/Common/SGSpatialSort.cpp
@@ -595,7 +595,7 @@ $(OBJDIR)/GenFaceNormalsProcess.o: code/PostProcessing/GenFaceNormalsProcess.cpp
 $(OBJDIR)/GenVertexNormalsProcess.o: code/PostProcessing/GenVertexNormalsProcess.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/ImprwpeCacheLocality.o: code/PostProcessing/ImprwpeCacheLocality.cpp
+$(OBJDIR)/ImproveCacheLocality.o: code/PostProcessing/ImproveCacheLocality.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/JoinVerticesProcess.o: code/PostProcessing/JoinVerticesProcess.cpp
@@ -619,10 +619,10 @@ $(OBJDIR)/PretransformVertices.o: code/PostProcessing/PretransformVertices.cpp
 $(OBJDIR)/ProcessHelper.o: code/PostProcessing/ProcessHelper.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/RemwpeRedundantMaterials.o: code/PostProcessing/RemwpeRedundantMaterials.cpp
+$(OBJDIR)/RemoveRedundantMaterials.o: code/PostProcessing/RemoveRedundantMaterials.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/RemwpeVCProcess.o: code/PostProcessing/RemwpeVCProcess.cpp
+$(OBJDIR)/RemoveVCProcess.o: code/PostProcessing/RemoveVCProcess.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/ScaleProcess.o: code/PostProcessing/ScaleProcess.cpp

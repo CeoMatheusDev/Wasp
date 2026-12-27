@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -88,7 +88,7 @@ public:
 			{
 				if (auto* target = GetTargetActor())
 				{
-					EDITOR_EXEC(MwpeToTarget(*target));
+					EDITOR_EXEC(MoveToTarget(*target));
 				}
 			};
 
@@ -131,7 +131,7 @@ public:
 				WpWindowing::Dialogs::SaveFileDialog dialog("Save Prefab");
 				dialog.SetInitialDirectory(EDITOR_CONTEXT(projectAssetsPath).string());
 				dialog.SetInitialFilename(target->GetName());
-				dialog.DefineExtension("Wperload Prefab", ".wpprefab");
+				dialog.DefineExtension("WaspEngine Prefab", ".wpprefab");
 				dialog.Show();
 
 				if (!dialog.HasSucceeded())
@@ -143,7 +143,7 @@ public:
 				{
 					WpWindowing::Dialogs::MessageBox message(
 						"File already exists!",
-						"The file \"" + dialog.GetSelectedFileName() + "\" already exists.\n\nWperwriting this file will replace the previous prefab content.\n\nAre you ok with that?",
+						"The file \"" + dialog.GetSelectedFileName() + "\" already exists.\n\nOverwriting this file will replace the previous prefab content.\n\nAre you ok with that?",
 						WpWindowing::Dialogs::MessageBox::EMessageType::WARNING,
 						WpWindowing::Dialogs::MessageBox::EButtonLayout::YES_NO,
 						true
@@ -233,7 +233,7 @@ public:
 		);
 	}
 
-	virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) wperride
+	virtual void Execute(WpUI::Plugins::EPluginExecutionContext p_context) override
 	{
 		if (m_applyToPrefabButton || m_revertToPrefabButton)
 		{
@@ -397,7 +397,7 @@ WpEditor::Panels::Hierarchy::Hierarchy
 
 		p_element.first->DetachFromParent();
 
-		EDITOR_CONTEXT(sceneManager).GetCurrentScene()->MwpeActorToBack(*p_element.first);
+		EDITOR_CONTEXT(sceneManager).GetCurrentScene()->MoveActorToBack(*p_element.first);
 	};
 
 	AddPlugin<ActorContextualMenu>(nullptr, nullptr);
@@ -416,7 +416,7 @@ void WpEditor::Panels::Hierarchy::Clear()
 {
 	EDITOR_EXEC(UnselectActor());
 
-	m_actors.RemwpeAllWidgets();
+	m_actors.RemoveAllWidgets();
 	m_widgetActorLink.clear();
 }
 
@@ -543,7 +543,7 @@ void WpEditor::Panels::Hierarchy::AddActorByInstance(WpCore::ECS::Actor & p_acto
 
 		p_element.first->SetParent(p_actor);
 
-		EDITOR_CONTEXT(sceneManager).GetCurrentScene()->MwpeActorToBack(*p_element.first);
+		EDITOR_CONTEXT(sceneManager).GetCurrentScene()->MoveActorToBack(*p_element.first);
 	};
 	auto& dispatcher = textSelectable.AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>();
 
@@ -563,5 +563,5 @@ void WpEditor::Panels::Hierarchy::AddActorByInstance(WpCore::ECS::Actor & p_acto
 	m_widgetActorLink[targetPtr] = &textSelectable;
 
 	textSelectable.ClickedEvent += EDITOR_BIND(SelectActor, std::ref(p_actor));
-	textSelectable.DoubleClickedEvent += EDITOR_BIND(MwpeToTarget, std::ref(p_actor));
+	textSelectable.DoubleClickedEvent += EDITOR_BIND(MoveToTarget, std::ref(p_actor));
 }

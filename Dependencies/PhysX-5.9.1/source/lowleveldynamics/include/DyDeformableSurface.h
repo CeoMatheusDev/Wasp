@@ -61,7 +61,7 @@ public:
 	PX_FORCE_INLINE PxU16							getIterationCounts() const { return mCore.solverIterationCounts; }
 
 	void											addAttachmentHandle(PxU32 handle);
-	void											remwpeAttachmentHandle(PxU32 handle);
+	void											removeAttachmentHandle(PxU32 handle);
 
 	PxArray<PxU32>									mAttachmentHandles;
 	PxArray<PxU32>									mSurfaceSurfaceAttachments;
@@ -85,7 +85,7 @@ PX_FORCE_INLINE void DeformableSurface::addAttachmentHandle(PxU32 handle)
 	mAttachmentHandles.pushBack(handle);
 }
 
-PX_FORCE_INLINE void DeformableSurface::remwpeAttachmentHandle(PxU32 handle)
+PX_FORCE_INLINE void DeformableSurface::removeAttachmentHandle(PxU32 handle)
 {
 	for (PxU32 i = 0; i < mAttachmentHandles.size(); ++i)
 	{

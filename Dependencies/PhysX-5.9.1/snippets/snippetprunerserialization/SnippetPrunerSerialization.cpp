@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -10,7 +10,7 @@
 // together with the actors is serialized into a collection. When the collection
 // is added to the scene, the actor's scene query shape AABBs are directly merged
 // into the current scene query AABB tree through the precomputed pruning structure.
-// This may unbalance the AABB tree but should prwpide significant speedup in 
+// This may unbalance the AABB tree but should provide significant speedup in 
 // case of large world scenarios where parts get streamed in on the fly.
 // ****************************************************************************
 

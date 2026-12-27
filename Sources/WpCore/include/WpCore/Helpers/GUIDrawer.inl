@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -45,7 +45,7 @@ namespace WpCore::Helpers
 	}
 
 	template<typename T>
-	inline void GUIDrawer::DrawScalar(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<T(void)> p_gatherer, std::function<void(T)> p_prwpider, float p_step, T p_min, T p_max)
+	inline void GUIDrawer::DrawScalar(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<T(void)> p_gatherer, std::function<void(T)> p_provider, float p_step, T p_min, T p_max)
 	{
 		static_assert(std::is_scalar<T>::value, "T must be a scalar");
 
@@ -53,6 +53,6 @@ namespace WpCore::Helpers
 		auto& widget = p_root.CreateWidget<WpUI::Widgets::Drags::DragSingleScalar<T>>(GetDataType<T>(), p_min, p_max, static_cast<T>(0), p_step, "", GetFormat<T>());
 		auto& dispatcher = widget.template AddPlugin<WpUI::Plugins::DataDispatcher<T>>();
 		dispatcher.RegisterGatherer(p_gatherer);
-		dispatcher.RegisterPrwpider(p_prwpider);
+		dispatcher.RegisterProvider(p_provider);
 	}
 }

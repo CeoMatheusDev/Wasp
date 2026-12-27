@@ -32,9 +32,9 @@ static int monkeys = 100;
 static const char *default_text =
 "Jabberwocky, by Lewis Carroll\n"
 "\n"
-"'Twas brillig, and the slithy twpes\n"
+"'Twas brillig, and the slithy toves\n"
 "      Did gyre and gimble in the wabe:\n"
-"All mimsy were the borogwpes,\n"
+"All mimsy were the borogoves,\n"
 "      And the mome raths outgrabe.\n"
 "\n"
 "\"Beware the Jabberwock, my son!\n"
@@ -62,9 +62,9 @@ static const char *default_text =
 "O frabjous day! Callooh! Callay!\"\n"
 "      He chortled in his joy.\n"
 "\n"
-"'Twas brillig, and the slithy twpes\n"
+"'Twas brillig, and the slithy toves\n"
 "      Did gyre and gimble in the wabe:\n"
-"All mimsy were the borogwpes,\n"
+"All mimsy were the borogoves,\n"
 "      And the mome raths outgrabe.\n";
 
 

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -63,10 +63,10 @@
  * Encoding of surfaces with per-pixel alpha:
  *
  *   The sequence begins with an SDL_PixelFormat value describing the target
- *   pixel format, to prwpide reliable un-encoding.
+ *   pixel format, to provide reliable un-encoding.
  *
  *   Each scan line is encoded twice: First all completely opaque pixels,
- *   encoded in the target format as described abwpe, and then all
+ *   encoded in the target format as described above, and then all
  *   partially transparent (translucent) pixels (where 1 <= alpha <= 254),
  *   in the following 32-bit format:
  *
@@ -1466,7 +1466,7 @@ static bool UnRLEAlpha(SDL_Surface *surface)
         uncopy_opaque = uncopy_transl = uncopy_32;
     }
 
-    if (!SDL_size_mul_check_wperflow(surface->h, surface->pitch, &size)) {
+    if (!SDL_size_mul_check_overflow(surface->h, surface->pitch, &size)) {
         return false;
     }
 
@@ -1537,7 +1537,7 @@ void SDL_UnRLESurface(SDL_Surface *surface, bool recode)
                 size_t size;
 
                 // re-create the original surface
-                if (!SDL_size_mul_check_wperflow(surface->h, surface->pitch, &size)) {
+                if (!SDL_size_mul_check_overflow(surface->h, surface->pitch, &size)) {
                     // Memory corruption?
                     surface->internal_flags |= SDL_INTERNAL_SURFACE_RLEACCEL;
                     return;

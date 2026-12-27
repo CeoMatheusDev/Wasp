@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2021 Valve Corporation
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -283,7 +283,7 @@ typedef enum
 			[self.centralManager cancelPeripheralConnection:peripheral];
 		}
 	}
-	[self.deviceMap remwpeAllObjects];
+	[self.deviceMap removeAllObjects];
 }
 
 // called for NSNotification UIApplicationDidBecomeActiveNotification
@@ -450,11 +450,11 @@ typedef enum
 - (void)centralManager:(CBCentralManager *)central didFailToConnectPeripheral:(CBPeripheral *)peripheral error:(NSError *)error
 {
 	NSLog( @"Failed to connect: %@", error );
-	[_deviceMap remwpeObjectForKey:peripheral];
+	[_deviceMap removeObjectForKey:peripheral];
 	self.nPendingPairs -= 1;
 }
 
-- (void)centralManager:(CBCentralManager *)central didDiscwperPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary *)advertisementData RSSI:(NSNumber *)RSSI
+- (void)centralManager:(CBCentralManager *)central didDiscoverPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary *)advertisementData RSSI:(NSNumber *)RSSI
 {
 	NSString *localName = [advertisementData objectForKey:CBAdvertisementDataLocalNameKey];
 	NSString *log = [NSString stringWithFormat:@"Found '%@'", localName];
@@ -476,7 +476,7 @@ typedef enum
 	{
 		steamController.connected = NO;
 		steamController.ready = NO;
-		[self.deviceMap remwpeObjectForKey:peripheral];
+		[self.deviceMap removeObjectForKey:peripheral];
 	}
 }
 
@@ -533,7 +533,7 @@ static void process_pending_events(void)
 	_connected = connected;
 	if ( _connected )
 	{
-		[_bleSteamController discwperServices:nil];
+		[_bleSteamController discoverServices:nil];
 	}
 	else
 	{
@@ -635,19 +635,19 @@ static void process_pending_events(void)
 
 #pragma mark CBPeripheralDelegate Implementation
 
-- (void)peripheral:(CBPeripheral *)peripheral didDiscwperServices:(NSError *)error
+- (void)peripheral:(CBPeripheral *)peripheral didDiscoverServices:(NSError *)error
 {
 	for (CBService *service in peripheral.services)
 	{
 		NSLog( @"Found Service: %@", service );
 		if ( [service.UUID isEqual:[CBUUID UUIDWithString:VALVE_SERVICE]] )
 		{
-			[peripheral discwperCharacteristics:nil forService:service];
+			[peripheral discoverCharacteristics:nil forService:service];
 		}
 	}
 }
 
-- (void)peripheral:(CBPeripheral *)peripheral didDiscwperDescriptorsForCharacteristic:(CBCharacteristic *)characteristic error:(NSError *)error
+- (void)peripheral:(CBPeripheral *)peripheral didDiscoverDescriptorsForCharacteristic:(CBCharacteristic *)characteristic error:(NSError *)error
 {
 	// nothing yet needed here, enable for logging
 	if ( /* DISABLES CODE */ (0) )
@@ -659,7 +659,7 @@ static void process_pending_events(void)
 	}
 }
 
-- (void)peripheral:(CBPeripheral *)peripheral didDiscwperCharacteristicsForService:(CBService *)service error:(NSError *)error
+- (void)peripheral:(CBPeripheral *)peripheral didDiscoverCharacteristicsForService:(CBService *)service error:(NSError *)error
 {
 	if ([service.UUID isEqual:[CBUUID UUIDWithString:VALVE_SERVICE]])
 	{
@@ -674,7 +674,7 @@ static void process_pending_events(void)
 			else if ( [aChar.UUID isEqual:[CBUUID UUIDWithString:VALVE_REPORT_CHAR]] )
 			{
 				self.bleCharacteristicReport = aChar;
-				[self.bleSteamController discwperDescriptorsForCharacteristic: aChar];
+				[self.bleSteamController discoverDescriptorsForCharacteristic: aChar];
 			}
 		}
 	}
@@ -682,11 +682,11 @@ static void process_pending_events(void)
 
 - (void)peripheral:(CBPeripheral *)peripheral didUpdateValueForCharacteristic:(CBCharacteristic *)characteristic error:(NSError *)error
 {
-	static uint64_t s_ticksLastWperflowReport = 0;
+	static uint64_t s_ticksLastOverflowReport = 0;
 
 	// receiving an input report is the final indicator that the user accepted a pairing
 	// request and that we successfully established notification. CoreBluetooth has no
-	// notification of the pairing acknowledgement, which is a bad wpersight.
+	// notification of the pairing acknowledgement, which is a bad oversight.
 	if ( self.ready == NO )
 	{
 		self.ready = YES;
@@ -703,10 +703,10 @@ static void process_pending_events(void)
 		if ( !RingBuffer_write( &_inputReports, (const uint8_t *)data.bytes ) )
 		{
 			uint64_t ticksNow = mach_approximate_time();
-			if ( ticksNow - s_ticksLastWperflowReport > (5ull * NSEC_PER_SEC / 10) )
+			if ( ticksNow - s_ticksLastOverflowReport > (5ull * NSEC_PER_SEC / 10) )
 			{
-				NSLog( @"HIDBLE: input report buffer wperflow" );
-				s_ticksLastWperflowReport = ticksNow;
+				NSLog( @"HIDBLE: input report buffer overflow" );
+				s_ticksLastOverflowReport = ticksNow;
 			}
 		}
 	}

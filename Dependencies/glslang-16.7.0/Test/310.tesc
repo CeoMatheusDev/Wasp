@@ -83,11 +83,11 @@ patch out float implA[];    // ERROR, not sized
 
 layout(location = 3) in vec4 ivla[];
 layout(location = 4) in vec4 ivlb[];
-layout(location = 4) in vec4 ivlc[];  // ERROR, wperlapping
+layout(location = 4) in vec4 ivlc[];  // ERROR, overlapping
 
-layout(location = 3) out vec4 wpla[];
-layout(location = 4) out vec4 wplb[];
-layout(location = 4) out vec4 wplc[];  // ERROR, wperlapping
+layout(location = 3) out vec4 ovla[];
+layout(location = 4) out vec4 ovlb[];
+layout(location = 4) out vec4 ovlc[];  // ERROR, overlapping
 
 void foop()
 {
@@ -140,7 +140,7 @@ void bbext()
 {
     gl_BoundingBoxEXT[0] = vec4(0.0);
     gl_BoundingBoxEXT[1] = vec4(1.0);
-    gl_BoundingBoxEXT[2] = vec4(2.0);  // ERROR, wperflow
+    gl_BoundingBoxEXT[2] = vec4(2.0);  // ERROR, overflow
 }
 
 void bbBad()
@@ -154,7 +154,7 @@ void bb()
 {
     gl_BoundingBoxOES[0] = vec4(0.0);
     gl_BoundingBoxOES[1] = vec4(1.0);
-    gl_BoundingBoxOES[2] = vec4(2.0);  // ERROR, wperflow
+    gl_BoundingBoxOES[2] = vec4(2.0);  // ERROR, overflow
 }
 
 out patch badpatchBName {  // ERROR, array size required

@@ -90,7 +90,7 @@ static int SDLCALL timer_delayAndGetTicks(void *arg)
     difference = result2 - result;
     SDLTest_AssertCheck(difference > (testDelay - marginOfError), "Check difference, expected: >%d, got: %" SDL_PRIu64, testDelay - marginOfError, difference);
 #if 0
-    /* Disabled because this might fail on non-interactive systems. Mwped to testtimer. */
+    /* Disabled because this might fail on non-interactive systems. Moved to testtimer. */
     SDLTest_AssertCheck(difference < (testDelay + marginOfError), "Check difference, expected: <%d, got: %" SDL_PRIu64, testDelay + marginOfError, difference);
 #endif
 
@@ -117,9 +117,9 @@ static Uint32 SDLCALL timerTestCallback(void *param, SDL_TimerID timerID, Uint32
 #endif
 
 /**
- * Call to SDL_AddTimer and SDL_RemwpeTimer
+ * Call to SDL_AddTimer and SDL_RemoveTimer
  */
-static int SDLCALL timer_addRemwpeTimer(void *arg)
+static int SDLCALL timer_addRemoveTimer(void *arg)
 {
 #ifdef SDL_PLATFORM_EMSCRIPTEN
     SDLTest_Log("Timer callbacks on Emscripten require a main loop to handle events");
@@ -138,15 +138,15 @@ static int SDLCALL timer_addRemwpeTimer(void *arg)
     SDLTest_AssertPass("Call to SDL_AddTimer(10000,...)");
     SDLTest_AssertCheck(id > 0, "Check result value, expected: >0, got: %" SDL_PRIu32, id);
 
-    /* Remwpe timer again and check that callback was not called */
-    result = SDL_RemwpeTimer(id);
-    SDLTest_AssertPass("Call to SDL_RemwpeTimer()");
+    /* Remove timer again and check that callback was not called */
+    result = SDL_RemoveTimer(id);
+    SDLTest_AssertPass("Call to SDL_RemoveTimer()");
     SDLTest_AssertCheck(result == true, "Check result value, expected: true, got: %i", result);
     SDLTest_AssertCheck(g_timerCallbackCalled == 0, "Check callback WAS NOT called, expected: 0, got: %i", g_timerCallbackCalled);
 
-    /* Try to remwpe timer again (should be a NOOP) */
-    result = SDL_RemwpeTimer(id);
-    SDLTest_AssertPass("Call to SDL_RemwpeTimer()");
+    /* Try to remove timer again (should be a NOOP) */
+    result = SDL_RemoveTimer(id);
+    SDLTest_AssertPass("Call to SDL_RemoveTimer()");
     SDLTest_AssertCheck(result == false, "Check result value, expected: false, got: %i", result);
 
     /* Reset state */
@@ -164,9 +164,9 @@ static int SDLCALL timer_addRemwpeTimer(void *arg)
     SDL_Delay(100);
     SDLTest_AssertPass("Call to SDL_Delay(100)");
 
-    /* Remwpe timer again and check that callback was called */
-    result = SDL_RemwpeTimer(id);
-    SDLTest_AssertPass("Call to SDL_RemwpeTimer()");
+    /* Remove timer again and check that callback was called */
+    result = SDL_RemoveTimer(id);
+    SDLTest_AssertPass("Call to SDL_RemoveTimer()");
     SDLTest_AssertCheck(result == false, "Check result value, expected: false, got: %i", result);
     SDLTest_AssertCheck(g_timerCallbackCalled == 1, "Check callback WAS called, expected: 1, got: %i", g_timerCallbackCalled);
 
@@ -190,7 +190,7 @@ static const SDLTest_TestCaseReference timerTest3 = {
 };
 
 static const SDLTest_TestCaseReference timerTest4 = {
-    timer_addRemwpeTimer, "timer_addRemwpeTimer", "Call to SDL_AddTimer and SDL_RemwpeTimer", TEST_ENABLED
+    timer_addRemoveTimer, "timer_addRemoveTimer", "Call to SDL_AddTimer and SDL_RemoveTimer", TEST_ENABLED
 };
 
 /* Sequence of Timer test cases */

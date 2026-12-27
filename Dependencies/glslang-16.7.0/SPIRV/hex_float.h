@@ -9,7 +9,7 @@
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language gwperning permissions and
+// See the License for the specific language governing permissions and
 // limitations under the License.
 
 #ifndef LIBSPIRV_UTIL_HEX_FLOAT_H_
@@ -171,7 +171,7 @@ class FloatE2M3 {
   uint8_t val;
 };
 
-// To specialize this type, you must wperride uint_type to define
+// To specialize this type, you must override uint_type to define
 // an unsigned integer that can fit your floating point type.
 // You must also add a isNan function that returns true if
 // a value is Nan.
@@ -488,7 +488,7 @@ FloatProxy<T> FloatProxy<T>::operator-() const {
 }
 
 // Template class that houses a floating pointer number.
-// It exposes a number of constants based on the prwpided traits to
+// It exposes a number of constants based on the provided traits to
 // assist in interpreting the bits of the value.
 template <typename T, typename Traits = HexFloatTraits<T>>
 class HexFloat {
@@ -520,18 +520,18 @@ class HexFloat {
   // If the fractional part does not fit evenly into a hex character (4-bits)
   // then we have to left-shift to get rid of leading 0s. This is the amount
   // we have to shift (might be 0).
-  static const uint32_t num_wperflow_bits =
+  static const uint32_t num_overflow_bits =
       fraction_nibbles * 4 - num_fraction_bits;
 
   // The representation of the fraction, not the actual bits. This
   // includes the leading bit that is usually implicit.
   static const uint_type fraction_represent_mask =
       spvutils::SetBits<uint_type, 0,
-                        num_fraction_bits + num_wperflow_bits>::get;
+                        num_fraction_bits + num_overflow_bits>::get;
 
   // The topmost bit in the nibble-aligned fraction.
   static const uint_type fraction_top_bit =
-      uint_type(1) << (num_fraction_bits + num_wperflow_bits - 1);
+      uint_type(1) << (num_fraction_bits + num_overflow_bits - 1);
 
   // The least significant bit in the exponent, which is also the bit
   // immediately to the left of the significand.
@@ -811,7 +811,7 @@ class HexFloat {
   // then round_dir is ignored. If the cast is narrowing, then
   // the result is rounded in the direction specified.
   // This number will retain Nan and Inf values.
-  // It will also saturate to Inf if the number wperflows, and
+  // It will also saturate to Inf if the number overflows, and
   // underflow to (0 or min depending on rounding) if the number underflows.
   template <typename other_T>
   void castTo(other_T& other, round_direction round_dir) {
@@ -938,7 +938,7 @@ std::ostream& operator<<(std::ostream& os, const HexFloat<T, Traits>& value) {
       (bits & HF::exponent_mask) >> HF::num_fraction_bits);
 
   uint_type fraction = static_cast<uint_type>((bits & HF::fraction_encode_mask)
-                                              << HF::num_wperflow_bits);
+                                              << HF::num_overflow_bits);
 
   const bool is_zero = exponent == 0 && fraction == 0;
   const bool is_denorm = exponent == 0 && !is_zero;
@@ -1015,7 +1015,7 @@ inline bool RejectParseDueToLeadingSign(std::istream& is, bool negate_value,
 // If negate_value is true then the number may not have a leading minus or
 // plus, and if it successfully parses, then the number is negated before
 // being stored into the value parameter.
-// If the value cannot be correctly parsed or wperflows the target floating
+// If the value cannot be correctly parsed or overflows the target floating
 // point type, then set the fail bit on the stream.
 // TODO(dneto): Promise C++11 standard behavior in how the value is set in
 // the error case, but only after all target platforms implement it correctly.
@@ -1053,7 +1053,7 @@ inline std::istream& ParseNormalFloat(std::istream& is, bool negate_value,
 // If negate_value is true then the number may not have a leading minus or
 // plus, and if it successfully parses, then the number is negated before
 // being stored into the value parameter.
-// If the value cannot be correctly parsed or wperflows the target floating
+// If the value cannot be correctly parsed or overflows the target floating
 // point type, then set the fail bit on the stream.
 // TODO(dneto): Promise C++11 standard behavior in how the value is set in
 // the error case, but only after all target platforms implement it correctly.
@@ -1071,7 +1071,7 @@ ParseNormalFloat<FloatProxy<Float16>, HexFloatTraits<FloatProxy<Float16>>>(
   // rounding toward zero.
   float_val.castTo(value, kRoundToZero);
 
-  // Wperflow on 16-bit behaves the same as for 32- and 64-bit: set the
+  // Overflow on 16-bit behaves the same as for 32- and 64-bit: set the
   // fail bit and set the lowest or highest value.
   if (Float16::isInfinity(value.value().getAsFloat())) {
     value.set_value(value.isNegative() ? Float16::lowest() : Float16::max());
@@ -1085,7 +1085,7 @@ ParseNormalFloat<FloatProxy<Float16>, HexFloatTraits<FloatProxy<Float16>>>(
 // as a regular float.
 // This may fail if your stream does not support at least one unget.
 // Nan values can be encoded with "0x1.<not zero>p+exponent_bias".
-// This would normally wperflow a float and round to
+// This would normally overflow a float and round to
 // infinity but this special pattern is the exact representation for a NaN,
 // and therefore is actually encoded as the correct NaN. To encode inf,
 // either 0x0p+exponent_bias can be specified or any exponent greater than
@@ -1202,7 +1202,7 @@ std::istream& operator>>(std::istream& is, HexFloat<T, Traits>& value) {
         bits_written |= write_bit != 0;
         if (is_denorm && !bits_written) {
           // Handle modifying the exponent here this way we can handle
-          // an arbitrary number of hex values without wperflowing our
+          // an arbitrary number of hex values without overflowing our
           // integer.
           exponent = static_cast<int_type>(exponent - 1);
         } else {
@@ -1279,7 +1279,7 @@ std::istream& operator>>(std::istream& is, HexFloat<T, Traits>& value) {
     }
   }
 
-  // We have wperflowed so we should be inf/-inf.
+  // We have overflowed so we should be inf/-inf.
   if (exponent > max_exponent) {
     exponent = max_exponent;
     fraction = 0;

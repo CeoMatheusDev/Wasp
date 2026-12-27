@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -56,10 +56,10 @@ static DIOBJECTDATAFORMAT dfDIJoystick2[] = {
     { &GUID_RzAxis, DIJOFS_RZ, DIDFT_OPTIONAL | DIDFT_AXIS | DIDFT_ANYINSTANCE, DIDOI_ASPECTPOSITION },
     { &GUID_Slider, DIJOFS_SLIDER(0), DIDFT_OPTIONAL | DIDFT_AXIS | DIDFT_ANYINSTANCE, DIDOI_ASPECTPOSITION },
     { &GUID_Slider, DIJOFS_SLIDER(1), DIDFT_OPTIONAL | DIDFT_AXIS | DIDFT_ANYINSTANCE, DIDOI_ASPECTPOSITION },
-    { &GUID_PWP, DIJOFS_PWP(0), DIDFT_OPTIONAL | DIDFT_PWP | DIDFT_ANYINSTANCE, 0 },
-    { &GUID_PWP, DIJOFS_PWP(1), DIDFT_OPTIONAL | DIDFT_PWP | DIDFT_ANYINSTANCE, 0 },
-    { &GUID_PWP, DIJOFS_PWP(2), DIDFT_OPTIONAL | DIDFT_PWP | DIDFT_ANYINSTANCE, 0 },
-    { &GUID_PWP, DIJOFS_PWP(3), DIDFT_OPTIONAL | DIDFT_PWP | DIDFT_ANYINSTANCE, 0 },
+    { &GUID_POV, DIJOFS_POV(0), DIDFT_OPTIONAL | DIDFT_POV | DIDFT_ANYINSTANCE, 0 },
+    { &GUID_POV, DIJOFS_POV(1), DIDFT_OPTIONAL | DIDFT_POV | DIDFT_ANYINSTANCE, 0 },
+    { &GUID_POV, DIJOFS_POV(2), DIDFT_OPTIONAL | DIDFT_POV | DIDFT_ANYINSTANCE, 0 },
+    { &GUID_POV, DIJOFS_POV(3), DIDFT_OPTIONAL | DIDFT_POV | DIDFT_ANYINSTANCE, 0 },
     { NULL, DIJOFS_BUTTON(0), DIDFT_OPTIONAL | DIDFT_BUTTON | DIDFT_ANYINSTANCE, 0 },
     { NULL, DIJOFS_BUTTON(1), DIDFT_OPTIONAL | DIDFT_BUTTON | DIDFT_ANYINSTANCE, 0 },
     { NULL, DIJOFS_BUTTON(2), DIDFT_OPTIONAL | DIDFT_BUTTON | DIDFT_ANYINSTANCE, 0 },
@@ -619,10 +619,10 @@ static BOOL CALLBACK EnumDevObjectsCallback(LPCDIDEVICEOBJECTINSTANCE pDeviceObj
         in->num = (Uint8)joystick->nbuttons;
         in->ofs = DIJOFS_BUTTON(in->num);
         joystick->nbuttons++;
-    } else if (pDeviceObject->dwType & DIDFT_PWP) {
+    } else if (pDeviceObject->dwType & DIDFT_POV) {
         in->type = HAT;
         in->num = (Uint8)joystick->nhats;
-        in->ofs = DIJOFS_PWP(in->num);
+        in->ofs = DIJOFS_POV(in->num);
         joystick->nhats++;
     } else if (pDeviceObject->dwType & DIDFT_AXIS) {
         DIPROPRANGE diprg;
@@ -832,7 +832,7 @@ bool SDL_DINPUT_JoystickOpen(SDL_Joystick *joystick, JoyStick_DeviceData *joysti
     // What buttons and axes does it have?
     IDirectInputDevice8_EnumObjects(joystick->hwdata->InputDevice,
                                     EnumDevObjectsCallback, joystick,
-                                    DIDFT_BUTTON | DIDFT_AXIS | DIDFT_PWP);
+                                    DIDFT_BUTTON | DIDFT_AXIS | DIDFT_POV);
 
     /* Reorder the input objects. Some devices do not report the X axis as
      * the first axis, for example. */
@@ -947,7 +947,7 @@ bool SDL_DINPUT_JoystickRumble(SDL_Joystick *joystick, Uint16 low_frequency_rumb
     return true;
 }
 
-static Uint8 TranslatePWP(DWORD value)
+static Uint8 TranslatePOV(DWORD value)
 {
     const Uint8 HAT_VALS[] = {
         SDL_HAT_UP,
@@ -1002,7 +1002,7 @@ static void UpdateDINPUTJoystickState_Polled(SDL_Joystick *joystick)
         return;
     }
 
-    // Set each known axis, button and PWP.
+    // Set each known axis, button and POV.
     for (i = 0; i < joystick->hwdata->NumInputs; ++i) {
         const input_t *in = &joystick->hwdata->Inputs[i];
 
@@ -1042,7 +1042,7 @@ static void UpdateDINPUTJoystickState_Polled(SDL_Joystick *joystick)
             break;
         case HAT:
         {
-            Uint8 pos = TranslatePWP(state.rgdwPWP[in->ofs - DIJOFS_PWP(0)]);
+            Uint8 pos = TranslatePOV(state.rgdwPOV[in->ofs - DIJOFS_POV(0)]);
             SDL_SendJoystickHat(timestamp, joystick, in->num, pos);
             break;
         }
@@ -1096,14 +1096,14 @@ static void UpdateDINPUTJoystickState_Buffered(SDL_Joystick *joystick)
                 break;
             case HAT:
             {
-                Uint8 pos = TranslatePWP(evtbuf[i].dwData);
+                Uint8 pos = TranslatePOV(evtbuf[i].dwData);
                 SDL_SendJoystickHat(timestamp, joystick, in->num, pos);
             } break;
             }
         }
     }
 
-    if (result == DI_BUFFERWPERFLOW) {
+    if (result == DI_BUFFEROVERFLOW) {
         /* Our buffer wasn't big enough to hold all the queued events,
          * so poll the device to make sure we have the complete state.
          */

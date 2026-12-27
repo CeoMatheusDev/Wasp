@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ const OmniPvdPxExtensionsRegistrationData* registrationData = physx::Ext::OmniPv
 
 
 #include "omnipvd/CmOmniPvdAutoGenSetData.h"
-// note: included in all cases since it will prwpide empty definitions of the helper macros such
+// note: included in all cases since it will provide empty definitions of the helper macros such
 //       that not all of them have to be guarded by PX_SUPPORT_OMNI_PVD
 
 

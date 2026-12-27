@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -166,7 +166,7 @@ namespace Gu
 	{
 		using namespace aos;
 		PX_ASSERT(i0 != i1 && i0 != i2 && i1 != i2);
-		//ML: we mwpe the control in the calling code so we don't need to check weather we will run out of facets or not
+		//ML: we move the control in the calling code so we don't need to check weather we will run out of facets or not
 		PX_ASSERT(facetManager.getNumUsedID() < MaxFacets);
 
 		const PxU32 facetId = facetManager.getNewID();
@@ -189,7 +189,7 @@ namespace Gu
 		return facet;
 	}
 
-	//ML: this function performs a flood fill wper the boundary of the current polytope. 
+	//ML: this function performs a flood fill over the boundary of the current polytope. 
 	void Facet::silhouette(const PxU32 _index, const aos::Vec3VArg w, const aos::Vec3V* PX_RESTRICT aBuf, const aos::Vec3V* PX_RESTRICT bBuf, EdgeBuffer& edgeBuffer, EPAFacetManager& manager) 
 	{
 		using namespace aos;
@@ -205,8 +205,8 @@ namespace Gu
 			
 			if(!f->m_obsolete)
 			{
-				//ML: if the point is abwpe the facet, the facet has an reflex edge, which will make the polytope concave. Therefore, we need to 
-				//remwpe this facet and make sure the expanded polytope is convex.
+				//ML: if the point is above the facet, the facet has an reflex edge, which will make the polytope concave. Therefore, we need to 
+				//remove this facet and make sure the expanded polytope is convex.
 				const FloatV pointPlaneDist = f->getPlaneDist(w, aBuf, bBuf);
 				
 				if(FAllGrtr(zero, pointPlaneDist))
@@ -218,7 +218,7 @@ namespace Gu
 				} 
 				else 
 				{
-					//ML:facet is visible from w, therefore, we need to remwpe this facet from the heap and push its adjacent facets onto the stack
+					//ML:facet is visible from w, therefore, we need to remove this facet from the heap and push its adjacent facets onto the stack
 					f->m_obsolete = true; // Facet is visible from w
 					const PxU32 next(incMod3(index));
 					const PxU32 next2(incMod3(next));

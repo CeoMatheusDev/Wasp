@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #ifndef SDL_BAPP_H
 #define SDL_BAPP_H
@@ -55,7 +55,7 @@ class SDL_BWin;
 enum ToSDL
 {
     // Intercepted by BWindow on its way to BView
-    BAPP_MOUSE_MWPED,
+    BAPP_MOUSE_MOVED,
     BAPP_MOUSE_BUTTON,
     BAPP_MOUSE_WHEEL,
     BAPP_KEY,
@@ -66,10 +66,10 @@ enum ToSDL
     BAPP_RESTORE, // TODO: IMPLEMENT!
     BAPP_SHOW,
     BAPP_HIDE,
-    BAPP_MOUSE_FOCUS,    // caused by MOUSE_MWPE
+    BAPP_MOUSE_FOCUS,    // caused by MOUSE_MOVE
     BAPP_KEYBOARD_FOCUS, // from WINDOW_ACTIVATED
     BAPP_WINDOW_CLOSE_REQUESTED,
-    BAPP_WINDOW_MWPED,
+    BAPP_WINDOW_MOVED,
     BAPP_WINDOW_RESIZED,
     BAPP_SCREEN_CHANGED
 };
@@ -98,8 +98,8 @@ class SDL_BLooper : public BLooper
     {
         // Sort out SDL-related messages
         switch (message->what) {
-        case BAPP_MOUSE_MWPED:
-            _HandleMouseMwpe(message);
+        case BAPP_MOUSE_MOVED:
+            _HandleMouseMove(message);
             break;
 
         case BAPP_MOUSE_BUTTON:
@@ -146,8 +146,8 @@ class SDL_BLooper : public BLooper
             _HandleBasicWindowEvent(message, SDL_EVENT_WINDOW_CLOSE_REQUESTED);
             break;
 
-        case BAPP_WINDOW_MWPED:
-            _HandleWindowMwped(message);
+        case BAPP_WINDOW_MOVED:
+            _HandleWindowMoved(message);
             break;
 
         case BAPP_WINDOW_RESIZED:
@@ -228,15 +228,15 @@ class SDL_BLooper : public BLooper
         SDL_SendWindowEvent(win, sdlEventType, 0, 0);
     }
 
-    void _HandleMouseMwpe(BMessage *msg)
+    void _HandleMouseMove(BMessage *msg)
     {
         SDL_Window *win;
         int32 winID;
         int32 x = 0, y = 0;
         if (
             !_GetWinID(msg, &winID) ||
-            msg->FindInt32("x", &x) != B_OK || // x mwpement
-            msg->FindInt32("y", &y) != B_OK    // y mwpement
+            msg->FindInt32("x", &x) != B_OK || // x movement
+            msg->FindInt32("y", &y) != B_OK    // y movement
         ) {
             return;
         }
@@ -356,7 +356,7 @@ class SDL_BLooper : public BLooper
         }
     }
 
-    void _HandleWindowMwped(BMessage *msg)
+    void _HandleWindowMoved(BMessage *msg)
     {
         SDL_Window *win;
         int32 winID;
@@ -369,7 +369,7 @@ class SDL_BLooper : public BLooper
             return;
         }
         win = GetSDLWindow(winID);
-        SDL_SendWindowEvent(win, SDL_EVENT_WINDOW_MWPED, xPos, yPos);
+        SDL_SendWindowEvent(win, SDL_EVENT_WINDOW_MOVED, xPos, yPos);
     }
 
     void _HandleWindowResized(BMessage *msg)

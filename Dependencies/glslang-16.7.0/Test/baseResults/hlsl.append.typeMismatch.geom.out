@@ -16,7 +16,7 @@ ERROR: node is still EOpNull!
 0:14      'stream' ( out structure{ temp 4-component vector of float pos,  temp 4-component vector of float color})
 0:?     Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp structure{ temp 4-component vector of float pos})
+0:15        move second child to first child ( temp structure{ temp 4-component vector of float pos})
 0:15          'o' ( temp structure{ temp 4-component vector of float pos})
 0:15          Constant:
 0:15            0.000000
@@ -33,7 +33,7 @@ ERROR: node is still EOpNull!
 0:14  Function Definition: main( ( temp void)
 0:14    Function Parameters: 
 0:?     Sequence
-0:14      mwpe second child to first child ( temp 3-element array of uint)
+0:14      move second child to first child ( temp 3-element array of uint)
 0:?         'vid' ( temp 3-element array of uint)
 0:?         'vid' (layout( location=0) in 3-element array of uint)
 0:14      Function Call: @main(u1[3];struct-PSInput-vf4-vf41; ( temp void)
@@ -60,7 +60,7 @@ ERROR: node is still EOpNull!
 0:14      'stream' ( out structure{ temp 4-component vector of float pos,  temp 4-component vector of float color})
 0:?     Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp structure{ temp 4-component vector of float pos})
+0:15        move second child to first child ( temp structure{ temp 4-component vector of float pos})
 0:15          'o' ( temp structure{ temp 4-component vector of float pos})
 0:15          Constant:
 0:15            0.000000
@@ -77,7 +77,7 @@ ERROR: node is still EOpNull!
 0:14  Function Definition: main( ( temp void)
 0:14    Function Parameters: 
 0:?     Sequence
-0:14      mwpe second child to first child ( temp 3-element array of uint)
+0:14      move second child to first child ( temp 3-element array of uint)
 0:?         'vid' ( temp 3-element array of uint)
 0:?         'vid' (layout( location=0) in 3-element array of uint)
 0:14      Function Call: @main(u1[3];struct-PSInput-vf4-vf41; ( temp void)

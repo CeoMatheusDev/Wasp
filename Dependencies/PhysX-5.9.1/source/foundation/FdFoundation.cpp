@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,19 +22,19 @@ class PX_FOUNDATION_API Foundation : public PxFoundation, public PxUserAllocated
 
   public:
 	// PxFoundation
-	virtual	void					release()								PX_WPERRIDE;
-	virtual PxErrorCallback&		getErrorCallback()						PX_WPERRIDE	{ return mErrorCallback;			}
-	virtual void					setErrorLevel(PxErrorCode::Enum mask)	PX_WPERRIDE	{ mErrorMask = mask;				}
-	virtual	PxErrorCode::Enum		getErrorLevel() const					PX_WPERRIDE	{ return mErrorMask;				}
-	virtual PxAllocatorCallback&	getAllocatorCallback()					PX_WPERRIDE	{ return mAllocatorCallback;		}
-	virtual bool					getReportAllocationNames() const		PX_WPERRIDE	{ return mReportAllocationNames;	}
-	virtual void					setReportAllocationNames(bool value)	PX_WPERRIDE	{ mReportAllocationNames = value;	}
-	virtual void					registerAllocationListener(physx::PxAllocationListener& listener)	PX_WPERRIDE;
-	virtual void					deregisterAllocationListener(physx::PxAllocationListener& listener)	PX_WPERRIDE;
-	virtual void					registerErrorCallback(PxErrorCallback& listener)	PX_WPERRIDE;
-	virtual void					deregisterErrorCallback(PxErrorCallback& listener)	PX_WPERRIDE;
-	virtual bool					error(PxErrorCode::Enum, const char* file, int line, const char* messageFmt, ...)		PX_WPERRIDE;
-	virtual bool					error(PxErrorCode::Enum, const char* file, int line, const char* messageFmt, va_list)	PX_WPERRIDE;
+	virtual	void					release()								PX_OVERRIDE;
+	virtual PxErrorCallback&		getErrorCallback()						PX_OVERRIDE	{ return mErrorCallback;			}
+	virtual void					setErrorLevel(PxErrorCode::Enum mask)	PX_OVERRIDE	{ mErrorMask = mask;				}
+	virtual	PxErrorCode::Enum		getErrorLevel() const					PX_OVERRIDE	{ return mErrorMask;				}
+	virtual PxAllocatorCallback&	getAllocatorCallback()					PX_OVERRIDE	{ return mAllocatorCallback;		}
+	virtual bool					getReportAllocationNames() const		PX_OVERRIDE	{ return mReportAllocationNames;	}
+	virtual void					setReportAllocationNames(bool value)	PX_OVERRIDE	{ mReportAllocationNames = value;	}
+	virtual void					registerAllocationListener(physx::PxAllocationListener& listener)	PX_OVERRIDE;
+	virtual void					deregisterAllocationListener(physx::PxAllocationListener& listener)	PX_OVERRIDE;
+	virtual void					registerErrorCallback(PxErrorCallback& listener)	PX_OVERRIDE;
+	virtual void					deregisterErrorCallback(PxErrorCallback& listener)	PX_OVERRIDE;
+	virtual bool					error(PxErrorCode::Enum, const char* file, int line, const char* messageFmt, ...)		PX_OVERRIDE;
+	virtual bool					error(PxErrorCode::Enum, const char* file, int line, const char* messageFmt, va_list)	PX_OVERRIDE;
 	//~PxFoundation
 
 	Foundation(PxErrorCallback& errc, PxAllocatorCallback& alloc);
@@ -71,14 +71,14 @@ using namespace physx;
 static PxProfilerCallback* gProfilerCallback = NULL;
 static Foundation* gInstance = NULL;
 
-// PT: not in header so that people don't use it, only for temp allocator, will be remwped
+// PT: not in header so that people don't use it, only for temp allocator, will be removed
 AllocFreeTable& getTempAllocFreeTable()
 {
 	PX_ASSERT(gInstance);
 	return gInstance->mTempAllocFreeTable;
 }
 
-// PT: not in header so that people don't use it, only for temp allocator, will be remwped
+// PT: not in header so that people don't use it, only for temp allocator, will be removed
 Mutex& getTempAllocMutex()
 {
 	PX_ASSERT(gInstance);

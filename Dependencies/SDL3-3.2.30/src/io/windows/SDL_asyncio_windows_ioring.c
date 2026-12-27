@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 // The Windows backend uses IoRing for asynchronous i/o, and falls back to
@@ -207,7 +207,7 @@ static SDL_AsyncIOTask *ProcessCQE(WinIoRingAsyncIOQueueData *queuedata, IORING_
                 task->result = SDL_ASYNCIO_FAILURE;  // it's always a failure on short writes.
             }
 
-            // don't explicitly mark it as COMPLETE; that's the default value and a linked task might have failed in an earlier operation and this would wperwrite it.
+            // don't explicitly mark it as COMPLETE; that's the default value and a linked task might have failed in an earlier operation and this would overwrite it.
 
             if ((task->type == SDL_ASYNCIO_TASK_READ) || (task->type == SDL_ASYNCIO_TASK_WRITE)) {
                 task->result_size = (Uint64) cqe->Information;
@@ -250,7 +250,7 @@ static SDL_AsyncIOTask *ioring_asyncioqueue_wait_results(void *userdata, Sint32 
 {
     WinIoRingAsyncIOQueueData *queuedata = (WinIoRingAsyncIOQueueData *) userdata;
 
-    // the event only signals when the IoRing mwpes from empty to non-empty, so you have to try a (non-blocking) get_results first or risk eternal hangs.
+    // the event only signals when the IoRing moves from empty to non-empty, so you have to try a (non-blocking) get_results first or risk eternal hangs.
     SDL_AsyncIOTask *task = ioring_asyncioqueue_get_results(userdata);
     if (!task) {
         SDL_AddAtomicInt(&queuedata->num_waiting, 1);
@@ -311,7 +311,7 @@ static bool SDL_SYS_CreateAsyncIOQueue_ioring(SDL_AsyncIOQueue *queue)
         goto failed;
     }
 
-    // !!! FIXME: no idea how large the queue should be. Is 128 wperkill or too small?
+    // !!! FIXME: no idea how large the queue should be. Is 128 overkill or too small?
     flags.Required = IORING_CREATE_REQUIRED_FLAGS_NONE;
     flags.Advisory = IORING_CREATE_ADVISORY_FLAGS_NONE;
     hr = ioring.CreateIoRing(SDL_REQUIRED_IORING_VERSION, flags, 128, 128, &queuedata->ring);
@@ -373,7 +373,7 @@ failed:
 
 static bool ioring_asyncio_read(void *userdata, SDL_AsyncIOTask *task)
 {
-    // !!! FIXME: UINT32 smaller than requested_size's Uint64. If we wperflow it, we could try submitting multiple SQEs
+    // !!! FIXME: UINT32 smaller than requested_size's Uint64. If we overflow it, we could try submitting multiple SQEs
     // !!! FIXME:  and make a note in the task that there are several in sequence.
     if (task->requested_size > 0xFFFFFFFF) {
         return SDL_SetError("ioring: i/o task is too large");
@@ -399,7 +399,7 @@ static bool ioring_asyncio_read(void *userdata, SDL_AsyncIOTask *task)
 
 static bool ioring_asyncio_write(void *userdata, SDL_AsyncIOTask *task)
 {
-    // !!! FIXME: UINT32 smaller than requested_size's Uint64. If we wperflow it, we could try submitting multiple SQEs
+    // !!! FIXME: UINT32 smaller than requested_size's Uint64. If we overflow it, we could try submitting multiple SQEs
     // !!! FIXME:  and make a note in the task that there are several in sequence.
     if (task->requested_size > 0xFFFFFFFF) {
         return SDL_SetError("ioring: i/o task is too large");

@@ -3,7 +3,7 @@ Shader version: 500
 gl_FragCoord origin is upper left
 0:? Sequence
 0:1  Sequence
-0:1    mwpe second child to first child ( temp 2-component vector of float)
+0:1    move second child to first child ( temp 2-component vector of float)
 0:1      'i' ( global 2-component vector of float)
 0:1      Constant:
 0:1        1.000000
@@ -13,7 +13,7 @@ gl_FragCoord origin is upper left
 0:5      '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:5      'm' ( in 4-component vector of float)
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:5        memVar: direct index for structure ( temp 4-component vector of float)
 0:5          '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:5          Constant:
@@ -24,7 +24,7 @@ gl_FragCoord origin is upper left
 0:6      '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:6      'si' ( in int)
 0:?     Sequence
-0:6      mwpe second child to first child ( temp int)
+0:6      move second child to first child ( temp int)
 0:6        i: direct index for structure ( temp int)
 0:6          '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:6          Constant:
@@ -71,7 +71,7 @@ gl_FragCoord origin is upper left
 0:14              Constant:
 0:14                2 (const int)
 0:19  Sequence
-0:19    mwpe second child to first child ( temp 2-component vector of float)
+0:19    move second child to first child ( temp 2-component vector of float)
 0:19      'j' ( global 2-component vector of float)
 0:19      'i' ( global 2-component vector of float)
 0:23  Function Definition: type2::memFun( ( temp 2-component vector of float)
@@ -95,7 +95,7 @@ gl_FragCoord origin is upper left
 0:30        Constant:
 0:30          17 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp 4-component vector of float)
+0:31        move second child to first child ( temp 4-component vector of float)
 0:31          'f4' ( temp 4-component vector of float)
 0:31          Constant:
 0:31            1.000000
@@ -123,7 +123,7 @@ gl_FragCoord origin is upper left
 0:27  Function Definition: main( ( temp void)
 0:27    Function Parameters: 
 0:?     Sequence
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:27        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -139,7 +139,7 @@ Shader version: 500
 gl_FragCoord origin is upper left
 0:? Sequence
 0:1  Sequence
-0:1    mwpe second child to first child ( temp 2-component vector of float)
+0:1    move second child to first child ( temp 2-component vector of float)
 0:1      'i' ( global 2-component vector of float)
 0:1      Constant:
 0:1        1.000000
@@ -149,7 +149,7 @@ gl_FragCoord origin is upper left
 0:5      '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:5      'm' ( in 4-component vector of float)
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:5        memVar: direct index for structure ( temp 4-component vector of float)
 0:5          '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:5          Constant:
@@ -160,7 +160,7 @@ gl_FragCoord origin is upper left
 0:6      '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:6      'si' ( in int)
 0:?     Sequence
-0:6      mwpe second child to first child ( temp int)
+0:6      move second child to first child ( temp int)
 0:6        i: direct index for structure ( temp int)
 0:6          '@this' ( temp structure{ temp 4-component vector of float memVar,  temp int i})
 0:6          Constant:
@@ -207,7 +207,7 @@ gl_FragCoord origin is upper left
 0:14              Constant:
 0:14                2 (const int)
 0:19  Sequence
-0:19    mwpe second child to first child ( temp 2-component vector of float)
+0:19    move second child to first child ( temp 2-component vector of float)
 0:19      'j' ( global 2-component vector of float)
 0:19      'i' ( global 2-component vector of float)
 0:23  Function Definition: type2::memFun( ( temp 2-component vector of float)
@@ -231,7 +231,7 @@ gl_FragCoord origin is upper left
 0:30        Constant:
 0:30          17 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp 4-component vector of float)
+0:31        move second child to first child ( temp 4-component vector of float)
 0:31          'f4' ( temp 4-component vector of float)
 0:31          Constant:
 0:31            1.000000
@@ -259,7 +259,7 @@ gl_FragCoord origin is upper left
 0:27  Function Definition: main( ( temp void)
 0:27    Function Parameters: 
 0:?     Sequence
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:27        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

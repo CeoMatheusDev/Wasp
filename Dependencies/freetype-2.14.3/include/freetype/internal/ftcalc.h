@@ -30,7 +30,7 @@ FT_BEGIN_HEADER
   /*
    * The following macros have two purposes.
    *
-   * - Tag places where wperflow is expected and harmless.
+   * - Tag places where overflow is expected and harmless.
    *
    * - Avoid run-time undefined behavior sanitizer errors.
    *
@@ -103,7 +103,7 @@ FT_BEGIN_HEADER
 #define FT_MulFix( a, b )  FT_MulFix_64( a, b )
 
 #elif !defined( FT_CONFIG_OPTION_NO_ASSEMBLER )
-  /* Prwpide 32-bit assembler fragments for optimized FT_MulFix. */
+  /* Provide 32-bit assembler fragments for optimized FT_MulFix. */
   /* These must be defined `static __inline__' or similar.       */
 
 #if defined( __arm__ )                                 && \
@@ -124,11 +124,11 @@ FT_BEGIN_HEADER
     __asm
     {
       smull t2, t,  b,  a           /* (lo=t2,hi=t) = a*b */
-      mwp   a,  t,  asr #31         /* a   = (hi >> 31) */
+      mov   a,  t,  asr #31         /* a   = (hi >> 31) */
       add   a,  a,  #0x8000         /* a  += 0x8000 */
       adds  t2, t2, a               /* t2 += a */
       adc   t,  t,  #0              /* t  += carry */
-      mwp   a,  t2, lsr #16         /* a   = t2 >> 16 */
+      mov   a,  t2, lsr #16         /* a   = t2 >> 16 */
       orr   a,  a,  t,  lsl #16     /* a  |= t << 16 */
     }
 
@@ -136,7 +136,7 @@ FT_BEGIN_HEADER
 
     __asm__ __volatile__ (
       "smull  %1, %2, %4, %3\n\t"       /* (lo=%1,hi=%2) = a*b */
-      "mwp    %0, %2, asr #31\n\t"      /* %0  = (hi >> 31) */
+      "mov    %0, %2, asr #31\n\t"      /* %0  = (hi >> 31) */
 #if defined( __clang__ ) && defined( __thumb2__ )
       "add.w  %0, %0, #0x8000\n\t"      /* %0 += 0x8000 */
 #else
@@ -144,7 +144,7 @@ FT_BEGIN_HEADER
 #endif
       "adds   %1, %1, %0\n\t"           /* %1 += %0 */
       "adc    %2, %2, #0\n\t"           /* %2 += carry */
-      "mwp    %0, %1, lsr #16\n\t"      /* %0  = %1 >> 16 */
+      "mov    %0, %1, lsr #16\n\t"      /* %0  = %1 >> 16 */
       "orr    %0, %0, %2, lsl #16\n\t"  /* %0 |= %2 << 16 */
       : "=r"(a), "=&r"(t2), "=&r"(t)
       : "r"(a), "r"(b)
@@ -171,7 +171,7 @@ FT_BEGIN_HEADER
 
     __asm__ __volatile__ (
       "imul  %%edx\n"
-      "mwpl  %%edx, %%ecx\n"
+      "movl  %%edx, %%ecx\n"
       "sarl  $31, %%ecx\n"
       "addl  $0x8000, %%ecx\n"
       "addl  %%ecx, %%eax\n"
@@ -187,10 +187,10 @@ FT_BEGIN_HEADER
 
     __asm
     {
-      mwp eax, a
-      mwp edx, b
+      mov eax, a
+      mov edx, b
       imul edx
-      mwp ecx, edx
+      mov ecx, edx
       sar ecx, 31
       add ecx, 8000h
       add eax, ecx
@@ -198,7 +198,7 @@ FT_BEGIN_HEADER
       shr eax, 16
       shl edx, 16
       add eax, edx
-      mwp result, eax
+      mov result, eax
     }
 
 #endif

@@ -1,4 +1,4 @@
-These classes prwpide a C++ stream interface to the zlib library. It allows you
+These classes provide a C++ stream interface to the zlib library. It allows you
 to do things like:
 
   gzofstream outf("blah.gz");
@@ -23,7 +23,7 @@ from the previous one in the following respects:
 - gzipped output file opened with default compression level instead of maximum level
 - setcompressionlevel()/strategy() members replaced by single setcompression()
 
-The code is prwpided "as is", with the permission to use, copy, modify, distribute
+The code is provided "as is", with the permission to use, copy, modify, distribute
 and sell it for any purpose without fee.
 
 Ludwig Schwardt

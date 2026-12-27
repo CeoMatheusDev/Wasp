@@ -12,9 +12,9 @@ if __name__ == '__main__':
                 formatter_class=argparse.RawDescriptionHelpFormatter,
                 description='''\
 Filters out elements with non-matching explicit 'api' attributes from API XML.
-To remwpe Vulkan SC-only elements from the combined API XML:
+To remove Vulkan SC-only elements from the combined API XML:
     python3 scripts/stripAPI.py -input xml/vk.xml -output vulkan-only.xml -keepAPI vulkan
-To remwpe Vulkan-only elements:
+To remove Vulkan-only elements:
     python3 scripts/stripAPI.py -input xml/vk.xml -output vulkansc-only.xml -keepAPI vulkansc
 If you are parsing the XML yourself but using the xml.etree package, the
 equivalent runtime code is:

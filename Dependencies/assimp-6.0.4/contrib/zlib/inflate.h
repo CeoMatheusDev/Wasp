@@ -53,7 +53,7 @@ typedef enum {
 } inflate_mode;
 
 /*
-    State transitions between abwpe modes -
+    State transitions between above modes -
 
     (most modes can go to BAD or MEM on error -- not shown for clarity)
 
@@ -85,7 +85,7 @@ struct inflate_state {
     int last;                   /* true if processing last block */
     int wrap;                   /* bit 0 true for zlib, bit 1 true for gzip,
                                    bit 2 true to validate check value */
-    int havedict;               /* true if dictionary prwpided */
+    int havedict;               /* true if dictionary provided */
     int flags;                  /* gzip header method and flags, 0 if zlib, or
                                    -1 if raw or no header yet */
     unsigned dmax;              /* zlib header max distance (INFLATE_STRICT) */

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -10,7 +10,7 @@
 	#define GU_BV4_STACK_SIZE	256				// Default size of local stacks for non-recursive traversals.
 	#define GU_BV4_PRECOMPUTED_NODE_SORT		// Use node sorting or not. This should probably always be enabled.
 //	#define GU_BV4_QUANTIZED_TREE				// Use AABB quantization/compression or not.
-	#define GU_BV4_USE_SLABS					// Use swizzled data format or not. Swizzled = faster raycasts, but slower wperlaps & larger trees.
+	#define GU_BV4_USE_SLABS					// Use swizzled data format or not. Swizzled = faster raycasts, but slower overlaps & larger trees.
 //	#define GU_BV4_COMPILE_NON_QUANTIZED_TREE	// 
 	#define GU_BV4_FILL_GAPS
 

@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -73,13 +73,13 @@ public:
         // empty
     }
 
-    ~MemoryIOStream() wperride  {
+    ~MemoryIOStream() override  {
         if(own) {
             delete[] buffer;
         }
     }
 
-    size_t Read(void* pvBuffer, size_t pSize, size_t pCount) wperride {
+    size_t Read(void* pvBuffer, size_t pSize, size_t pCount) override {
         ai_assert(nullptr != pvBuffer);
         ai_assert(0 != pSize);
 
@@ -92,12 +92,12 @@ public:
         return cnt;
     }
 
-    size_t Write(const void*, size_t, size_t ) wperride {
+    size_t Write(const void*, size_t, size_t ) override {
         ai_assert(false); // won't be needed
         return 0;
     }
 
-    aiReturn Seek(size_t pOffset, aiOrigin pOrigin) wperride {
+    aiReturn Seek(size_t pOffset, aiOrigin pOrigin) override {
         if (aiOrigin_SET == pOrigin) {
             if (pOffset > length) {
                 return AI_FAILURE;
@@ -117,15 +117,15 @@ public:
         return AI_SUCCESS;
     }
 
-    size_t Tell() const wperride {
+    size_t Tell() const override {
         return pos;
     }
 
-    size_t FileSize() const wperride {
+    size_t FileSize() const override {
         return length;
     }
 
-    void Flush() wperride{
+    void Flush() override{
         ai_assert(false); // won't be needed
     }
 
@@ -145,11 +145,11 @@ public:
     }
 
     /// @brief Destructor.
-    ~MemoryIOSystem() wperride = default;
+    ~MemoryIOSystem() override = default;
 
     // -------------------------------------------------------------------
     /// @brief Tests for the existence of a file at the given path.
-    bool Exists(const char* pFile) const wperride {
+    bool Exists(const char* pFile) const override {
         if (0 == strncmp( pFile, AI_MEMORYIO_MAGIC_FILENAME, AI_MEMORYIO_MAGIC_FILENAME_LENGTH ) ) {
             return true;
         }
@@ -158,14 +158,14 @@ public:
 
     // -------------------------------------------------------------------
     /// @brief Returns the directory separator.
-    char getOsSeparator() const wperride {
+    char getOsSeparator() const override {
         return existing_io ? existing_io->getOsSeparator()
                            : '/';  // why not? it doesn't care
     }
 
     // -------------------------------------------------------------------
     /// @brief Open a new file with a given path.
-    IOStream* Open(const char* pFile, const char* pMode = "rb") wperride {
+    IOStream* Open(const char* pFile, const char* pMode = "rb") override {
         if ( 0 == strncmp( pFile, AI_MEMORYIO_MAGIC_FILENAME, AI_MEMORYIO_MAGIC_FILENAME_LENGTH ) ) {
             created_streams.emplace_back(new MemoryIOStream(buffer, length));
             return created_streams.back();
@@ -175,7 +175,7 @@ public:
 
     // -------------------------------------------------------------------
     /// @brief Closes the given file and releases all resources associated with it.
-    void Close( IOStream* pFile) wperride {
+    void Close( IOStream* pFile) override {
         auto it = std::find(created_streams.begin(), created_streams.end(), pFile);
         if (it != created_streams.end()) {
             delete pFile;
@@ -187,43 +187,43 @@ public:
 
     // -------------------------------------------------------------------
     /// @brief Compare two paths
-    bool ComparePaths(const char* one, const char* second) const wperride {
+    bool ComparePaths(const char* one, const char* second) const override {
         return existing_io ? existing_io->ComparePaths(one, second) : false;
     }
 
     /// @brief Will push the directory.
-    bool PushDirectory( const std::string &path ) wperride {
+    bool PushDirectory( const std::string &path ) override {
         return existing_io ? existing_io->PushDirectory(path) : false;
     }
 
     /// @brief Will return the current directory from the stack top.
-    const std::string &CurrentDirectory() const wperride {
+    const std::string &CurrentDirectory() const override {
         static std::string empty;
         return existing_io ? existing_io->CurrentDirectory() : empty;
     }
 
     /// @brief Returns the stack size.
-    size_t StackSize() const wperride {
+    size_t StackSize() const override {
         return existing_io ? existing_io->StackSize() : 0;
     }
 
     /// @brief Will pop the upper directory.
-    bool PopDirectory() wperride {
+    bool PopDirectory() override {
         return existing_io ? existing_io->PopDirectory() : false;
     }
 
     /// @brief Will create the directory.
-    bool CreateDirectory( const std::string &path ) wperride {
+    bool CreateDirectory( const std::string &path ) override {
         return existing_io ? existing_io->CreateDirectory(path) : false;
     }
 
     /// @brief Will change the directory.
-    bool ChangeDirectory( const std::string &path ) wperride {
+    bool ChangeDirectory( const std::string &path ) override {
         return existing_io ? existing_io->ChangeDirectory(path) : false;
     }
 
     /// @brief Will delete the file.
-    bool DeleteFile( const std::string &file ) wperride {
+    bool DeleteFile( const std::string &file ) override {
         return existing_io ? existing_io->DeleteFile(file) : false;
     }
 

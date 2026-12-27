@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -137,7 +137,7 @@ namespace physx
 		}
 		else
 		{
-			PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PxPBDParticleSystem:createPhase(): the prwpided material is not supported by this type of particle system.");
+			PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PxPBDParticleSystem:createPhase(): the provided material is not supported by this type of particle system.");
 			return 0;
 		}
 	}
@@ -163,8 +163,8 @@ namespace physx
 
 		if (npScene)
 		{
-			npScene->scRemwpeParticleSystem(*this);
-			npScene->remwpeFromParticleSystemList(*this);
+			npScene->scRemoveParticleSystem(*this);
+			npScene->removeFromParticleSystemList(*this);
 		}
 
 		PX_ASSERT(!isAPIWriteForbidden());
@@ -219,13 +219,13 @@ namespace physx
 		}
 
 		template<class NpBufferType>
-		bool remwpeParticleBufferT(NpPBDParticleSystem* npPS, PxArray<NpBufferType*>& npBuffers,
+		bool removeParticleBufferT(NpPBDParticleSystem* npPS, PxArray<NpBufferType*>& npBuffers,
 			PxArray<PxsParticleBuffer*>& pxsBuffers, bool& updateFlag, PxParticleBuffer* pxBuffer)
 		{
 			PX_UNUSED(npPS);
 			NpBufferType* npBuffer = static_cast<NpBufferType*>(pxBuffer);
 			PX_CHECK_AND_RETURN_VAL(npBuffer->mParticleSystem == npPS,
-				"NpPBDParticleSystem::remwpeParticleBuffer: buffer was not added to this particle system!",
+				"NpPBDParticleSystem::removeParticleBuffer: buffer was not added to this particle system!",
 				false);
 			PX_ASSERT(npBuffer->mBufferIndex != 0xffffffff);
 			const PxU32 index = npBuffer->mBufferIndex;
@@ -236,8 +236,8 @@ namespace physx
 				pxsBuffers.replaceWithLast(index);
 				if (npBuffers.size() > index)
 				{
-					NpBufferType& mwpedNpBuffer = static_cast<NpBufferType&>(*npBuffers[index]);
-					mwpedNpBuffer.mBufferIndex = index;
+					NpBufferType& movedNpBuffer = static_cast<NpBufferType&>(*npBuffers[index]);
+					movedNpBuffer.mBufferIndex = index;
 				}
 				npBuffer->mBufferIndex = 0xffffffff;
 				npBuffer->mParticleSystem = NULL;
@@ -284,36 +284,36 @@ namespace physx
 		}
 	}
 
-	void NpPBDParticleSystem::remwpeParticleBuffer(PxParticleBuffer* particleBuffer)
+	void NpPBDParticleSystem::removeParticleBuffer(PxParticleBuffer* particleBuffer)
 	{
-		PX_CHECK_AND_RETURN(particleBuffer != NULL, "NpPBDParticleSystem::remwpeParticleBuffer: particle buffer is NULL!");
+		PX_CHECK_AND_RETURN(particleBuffer != NULL, "NpPBDParticleSystem::removeParticleBuffer: particle buffer is NULL!");
 
 		Dy::ParticleSystemCore& llCore = mCore.getShapeCore().getLLCore();
-		bool remwped = false;
+		bool removed = false;
 		switch (particleBuffer->getConcreteType())
 		{
 			case (PxConcreteType::ePARTICLE_BUFFER):
 			{
-				remwped = remwpeParticleBufferT<NpParticleBuffer>(this, mParticleBuffers, 
+				removed = removeParticleBufferT<NpParticleBuffer>(this, mParticleBuffers, 
 					llCore.mParticleBuffers, llCore.mParticleBufferUpdate, particleBuffer);
 				break;
 			}
 			case (PxConcreteType::ePARTICLE_DIFFUSE_BUFFER):
 			{
-				remwped = remwpeParticleBufferT<NpParticleAndDiffuseBuffer>(this, mParticleDiffuseBuffers, 
+				removed = removeParticleBufferT<NpParticleAndDiffuseBuffer>(this, mParticleDiffuseBuffers, 
 					llCore.mParticleDiffuseBuffers, llCore.mParticleDiffuseBufferUpdate, particleBuffer);
 				break;
 			}
 			default:
 			{
-				PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "NpPBDParticleSystem::remwpeParticleBuffer: Error, this buffer does not have a valid type!");
+				PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "NpPBDParticleSystem::removeParticleBuffer: Error, this buffer does not have a valid type!");
 				break;
 			}
 		}
 
-		if (remwped)
+		if (removed)
 		{
-			OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPBDParticleSystem, particleBuffers,
+			OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPBDParticleSystem, particleBuffers,
 				static_cast<const PxPBDParticleSystem&>(*this), *particleBuffer);
 		}
 	}

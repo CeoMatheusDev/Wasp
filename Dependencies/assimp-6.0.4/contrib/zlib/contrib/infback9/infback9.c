@@ -11,7 +11,7 @@
 #define WSIZE 65536UL
 
 /*
-   strm prwpides memory allocation functions in zalloc and zfree, or
+   strm provides memory allocation functions in zalloc and zfree, or
    Z_NULL to use the library memory allocation functions.
 
    window is a user-supplied window and output buffer that is 64K bytes.
@@ -157,14 +157,14 @@ void makefixed9(void)
 #define BITS(n) \
     ((unsigned)hold & ((1U << (n)) - 1))
 
-/* Remwpe n bits from the bit accumulator */
+/* Remove n bits from the bit accumulator */
 #define DROPBITS(n) \
     do { \
         hold >>= (n); \
         bits -= (unsigned)(n); \
     } while (0)
 
-/* Remwpe zero to seven bits as needed to go to a byte boundary */
+/* Remove zero to seven bits as needed to go to a byte boundary */
 #define BYTEBITS() \
     do { \
         hold >>= bits & 7; \
@@ -188,20 +188,20 @@ void makefixed9(void)
     } while (0)
 
 /*
-   strm prwpides the memory allocation functions and window buffer on input,
-   and prwpides information on the unused input on return.  For Z_DATA_ERROR
-   returns, strm will also prwpide an error message.
+   strm provides the memory allocation functions and window buffer on input,
+   and provides information on the unused input on return.  For Z_DATA_ERROR
+   returns, strm will also provide an error message.
 
    in() and out() are the call-back input and output functions.  When
    inflateBack() needs more input, it calls in().  When inflateBack() has
    filled the window with output, or when it completes with data in the
    window, it calls out() to write out the data.  The application must not
-   change the prwpided input until in() is called again or inflateBack()
+   change the provided input until in() is called again or inflateBack()
    returns.  The application must not change the window/output buffer until
    inflateBack() returns.
 
-   in() and out() are called with a descriptor parameter prwpided in the
-   inflateBack() call.  This parameter can be a structure that prwpides the
+   in() and out() are called with a descriptor parameter provided in the
+   inflateBack() call.  This parameter can be a structure that provides the
    information required to do the read or write, as well as accumulated
    information on the input and output such as totals and check values.
 
@@ -579,7 +579,7 @@ void FAR *out_desc;
             break;
 
         case DONE:
-            /* inflate stream terminated properly -- write leftwper output */
+            /* inflate stream terminated properly -- write leftover output */
             ret = Z_STREAM_END;
             if (left < WSIZE) {
                 if (out(out_desc, window, (unsigned)(WSIZE - left)))

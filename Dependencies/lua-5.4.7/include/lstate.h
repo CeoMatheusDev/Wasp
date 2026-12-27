@@ -46,9 +46,9 @@ typedef struct CallInfo CallInfo;
 ** 'finobjrold' -> NULL: really old       """".
 **
 ** All lists can contain elements older than their main ages, due
-** to 'luaC_checkfinalizer' and 'udata2finalize', which mwpe
+** to 'luaC_checkfinalizer' and 'udata2finalize', which move
 ** objects between the normal lists and the "marked for finalization"
-** lists. Morewper, barriers can age young objects in young lists as
+** lists. Moreover, barriers can age young objects in young lists as
 ** OLD0, which then become OLD1. However, a list never contains
 ** elements younger than their main ages.
 **
@@ -63,7 +63,7 @@ typedef struct CallInfo CallInfo;
 */
 
 /*
-** Morewper, there is another set of lists that control gray objects.
+** Moreover, there is another set of lists that control gray objects.
 ** These lists are linked by fields 'gclist'. (All objects that
 ** can become gray have such a field. The field is not the same
 ** in all objects, but it always has this name.)  Any gray object
@@ -84,7 +84,7 @@ typedef struct CallInfo CallInfo;
 ** - TOUCHED2 objects in generational mode stay in a gray list (because
 ** they must be visited again at the end of the cycle), but they are
 ** marked black because assignments to them must activate barriers (to
-** mwpe them back to TOUCHED1).
+** move them back to TOUCHED1).
 ** - Open upvales are kept gray to avoid barriers, but they stay out
 ** of gray lists. (They don't even have a 'gclist' field.)
 */
@@ -225,7 +225,7 @@ struct CallInfo {
 
 
 /*
-** Field CIST_RECST stores the "recwper status", used to keep the error
+** Field CIST_RECST stores the "recover status", used to keep the error
 ** status while closing to-be-closed variables in coroutines, so that
 ** Lua can correctly resume after an yield from a __close method called
 ** because of an error.  (Three bits are enough for error status.)
@@ -320,7 +320,7 @@ struct lua_State {
   StkIdRel tbclist;  /* list of to-be-closed variables */
   GCObject *gclist;
   struct lua_State *twups;  /* list of threads with open upvalues */
-  struct lua_longjmp *errorJmp;  /* current error recwper point */
+  struct lua_longjmp *errorJmp;  /* current error recover point */
   CallInfo base_ci;  /* CallInfo for first level (C calling Lua) */
   volatile lua_Hook hook;
   ptrdiff_t errfunc;  /* current error handling function (stack index) */
@@ -371,12 +371,12 @@ union GCUnion {
 
 /* macros to convert a GCObject into a specific value */
 #define gco2ts(o)  \
-	check_exp(nwpariant((o)->tt) == LUA_TSTRING, &((cast_u(o))->ts))
+	check_exp(novariant((o)->tt) == LUA_TSTRING, &((cast_u(o))->ts))
 #define gco2u(o)  check_exp((o)->tt == LUA_VUSERDATA, &((cast_u(o))->u))
 #define gco2lcl(o)  check_exp((o)->tt == LUA_VLCL, &((cast_u(o))->cl.l))
 #define gco2ccl(o)  check_exp((o)->tt == LUA_VCCL, &((cast_u(o))->cl.c))
 #define gco2cl(o)  \
-	check_exp(nwpariant((o)->tt) == LUA_TFUNCTION, &((cast_u(o))->cl))
+	check_exp(novariant((o)->tt) == LUA_TFUNCTION, &((cast_u(o))->cl))
 #define gco2t(o)  check_exp((o)->tt == LUA_VTABLE, &((cast_u(o))->h))
 #define gco2p(o)  check_exp((o)->tt == LUA_VPROTO, &((cast_u(o))->p))
 #define gco2th(o)  check_exp((o)->tt == LUA_VTHREAD, &((cast_u(o))->th))

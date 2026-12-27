@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -21,7 +21,7 @@ namespace WpCore::Rendering
 {
 	/**
 	* Ensures drawable are properly setup to receive shadows by
-	* prwpiding them with the shadow map and light-space matrix.
+	* providing them with the shadow map and light-space matrix.
 	*/
 	class ShadowRenderFeature : public WpRendering::Features::ARenderFeature
 	{

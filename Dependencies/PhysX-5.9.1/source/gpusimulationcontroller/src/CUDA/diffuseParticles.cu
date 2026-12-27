@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -181,7 +181,7 @@ extern "C" __global__ void ps_diffuseParticleUpdatePBF(
 
 		float4* PX_RESTRICT diffusePositions = reinterpret_cast<float4*>(shParticleSystem.mDiffuseSortedPos_LifeTime);
 
-		//Wperloading this buffer to store the new velocity...
+		//Overloading this buffer to store the new velocity...
 		float4* PX_RESTRICT newVel = reinterpret_cast<float4*>(shParticleSystem.mDiffuseSortedOriginPos_LifeTime);
 
 		// get elements
@@ -198,7 +198,7 @@ extern "C" __global__ void ps_diffuseParticleUpdatePBF(
 		const int3 gridPos = calcGridPos(xi4, cellWidth);
 		const uint3 gridSize = make_uint3(shParticleSystem.mCommonData.mGridSizeX, shParticleSystem.mCommonData.mGridSizeY, shParticleSystem.mCommonData.mGridSizeZ);
 
-		// Iterate wper cell
+		// Iterate over cell
 		PxReal weightSum = 0.0f;
 		PxVec3 velocitySum(0.f);
 

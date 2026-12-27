@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpCore::SceneSystem
 	*
 	* Nodes can point to another prefab (Nested prefabs), which is how complex assets are composed.
 	* The asset knows how to load itself, save itself, validate its structure and produce
-	* snapshots used to compute wperrides.
+	* snapshots used to compute overrides.
 	*/
 	class PrefabAsset
 	{

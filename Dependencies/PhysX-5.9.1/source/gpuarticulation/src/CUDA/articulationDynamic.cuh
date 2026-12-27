@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,9 +17,9 @@ namespace physx
 class WriteToDeferredQstZ
 {
 public:
-	static __device__ void writeQstZ(PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal QstZ, const PxReal* prwpidedQstZ) 
+	static __device__ void writeQstZ(PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal QstZ, const PxReal* providedQstZ) 
 	{
-		PX_UNUSED(prwpidedQstZ);
+		PX_UNUSED(providedQstZ);
 		dofData[ind].mDeferredQstZ[threadIndexInWarp] += QstZ;
 	}
 };
@@ -27,31 +27,31 @@ public:
 class WriteToTempQstZ
 {
 public:
-	static __device__ void writeQstZ(PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal QstZ, const PxReal* prwpidedQstZ) 
+	static __device__ void writeQstZ(PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal QstZ, const PxReal* providedQstZ) 
 	{
-		PX_UNUSED(prwpidedQstZ);
+		PX_UNUSED(providedQstZ);
 		dofData[ind].mTmpQstZ[threadIndexInWarp] += QstZ;
 	}
 };
 
-class WriteToPrwpidedQstZ
+class WriteToProvidedQstZ
 {
 public:
-	static __device__ void writeQstZ(PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal QstZ, PxReal* prwpidedQstZ) 
+	static __device__ void writeQstZ(PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal QstZ, PxReal* providedQstZ) 
 	{
 		PX_UNUSED(dofData);
 		PX_UNUSED(threadIndexInWarp);
-		if(prwpidedQstZ)
-			prwpidedQstZ[ind] += QstZ;
+		if(providedQstZ)
+			providedQstZ[ind] += QstZ;
 	}
 };
 
 class ReadFromDeferredQstZ
 {
 public:
-	static __device__ PxReal readFromQstZ(const PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal* prwpidedQstZ)
+	static __device__ PxReal readFromQstZ(const PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal* providedQstZ)
 	{
-		PX_UNUSED(prwpidedQstZ);
+		PX_UNUSED(providedQstZ);
 		return dofData[ind].mDeferredQstZ[threadIndexInWarp];
 	}
 };
@@ -59,21 +59,21 @@ public:
 class ReadFromTempQstZ
 {
 public:
-	static __device__ PxReal readFromQstZ(const PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal* prwpidedQstZ)
+	static __device__ PxReal readFromQstZ(const PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal* providedQstZ)
 	{
-		PX_UNUSED(prwpidedQstZ);
+		PX_UNUSED(providedQstZ);
 		return dofData[ind].mTmpQstZ[threadIndexInWarp];
 	}
 };
 
-class ReadFromPrwpidedQstZ
+class ReadFromProvidedQstZ
 {
 public:
-	static __device__ PxReal readFromQstZ(const PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal* prwpidedQstZ)
+	static __device__ PxReal readFromQstZ(const PxgArticulationBlockDofData* PX_RESTRICT dofData, const PxU32 ind, const PxU32 threadIndexInWarp, const PxReal* providedQstZ)
 	{
 		PX_UNUSED(dofData);
 		PX_UNUSED(threadIndexInWarp);
-		return prwpidedQstZ[ind];
+		return providedQstZ[ind];
 	}
 };
 
@@ -97,12 +97,12 @@ If NULL is chosen, the jonit forces are assumed to be zero.
 \param[in] jointForceMultiplier is a multiplier to be applied to each element of jointForce. This is useful when applying a force for a finite timestep
 with the jointForceMultiplier acting as the duration of the timestep. A value of 1.0 for jointForceMultiplier corresponds to jointForceMultiplier representing 
 an array of dof impulses.
-\param[in] prwpidedQstZ is an optional array that accumulates (Q - s^T * ZChildW) for the child link's inbound joint.
-\note prwpidedQstZ is ignored unless WriteToPrwpidedQstZ is specified as the template parameter.
+\param[in] providedQstZ is an optional array that accumulates (Q - s^T * ZChildW) for the child link's inbound joint.
+\note providedQstZ is ignored unless WriteToProvidedQstZ is specified as the template parameter.
 \note If WriteToDeferredQstZ is the template parameter, the array PxgArticulationBlockDofData::mDeferredQstZ will be used to accumulate (Q - s^T * ZChildW)
 \note If WriteToTempQstZ is the template parameter, the array PxgArticulationBlockDofData::mTempQstZ will be used to accumulate (Q - s^T * ZChildW)
-\note If WriteToPrwpidedQstZ is the template parameter, the array prwpidedQstZ will be used to accumulate (Q - s^T * ZChildW). The array prwpidedQstZ is permitted to be NULL.
-\note jointForce and prwpidedQstZ are either NULL or have dofCount entries ie one entry for each dof of the joint.
+\note If WriteToProvidedQstZ is the template parameter, the array providedQstZ will be used to accumulate (Q - s^T * ZChildW). The array providedQstZ is permitted to be NULL.
+\note jointForce and providedQstZ are either NULL or have dofCount entries ie one entry for each dof of the joint.
 \return The propagated spatial impulse in the world frame.
 */
 template<class WriteQstZ>
@@ -110,7 +110,7 @@ __device__ PX_FORCE_INLINE Cm::UnAlignedSpatialVector propagateImpulseW(const Px
 	PxgArticulationBlockDofData* PX_RESTRICT dofData, const Cm::UnAlignedSpatialVector& Z,
 	const PxU32 dofCount, const PxU32 threadIndexInWarp,
 	const PxReal* PX_RESTRICT jointForce = NULL, const PxReal jointForceMultiplier = 1.0f,
-	PxReal* prwpidedQstZ = NULL)
+	PxReal* providedQstZ = NULL)
 {
 	Cm::UnAlignedSpatialVector temp = Z;
 
@@ -122,7 +122,7 @@ __device__ PX_FORCE_INLINE Cm::UnAlignedSpatialVector propagateImpulseW(const Px
 			Cm::UnAlignedSpatialVector isInvD = loadSpatialVector(dofData[ind].mIsInvDW, threadIndexInWarp);
 			const PxReal jf = (jointForce ? jointForce[ind] * jointForceMultiplier : 0.0f);
 			const PxReal stZ = jf - sas.innerProduct(Z);
-			WriteQstZ::writeQstZ(dofData, ind, threadIndexInWarp, stZ, prwpidedQstZ);
+			WriteQstZ::writeQstZ(dofData, ind, threadIndexInWarp, stZ, providedQstZ);
 			temp += isInvD * stZ;
 		}
 	}
@@ -137,7 +137,7 @@ __device__ PX_FORCE_INLINE Cm::UnAlignedSpatialVector propagateImpulseW(const Px
 \note This function performs the same role as propagateImpulseW but with the following differences:
 1. The attributes isInvD and motionMatrix required for the computation are preloaded. 
 2. It is assumed that zero force/impulse is applied to the joint dofs.
-3. The optionally prwpided array qstZ will accumulate (Q - s^T * ZChildW)
+3. The optionally provided array qstZ will accumulate (Q - s^T * ZChildW)
 \note: This function is particularly useful when computing the link impulse response matrix because we propagate 6 orthogonal impulses to the
 same link, thereby reusing the same motionMatrix etc 6 times. 
 \note When computing the link impulse response matrix there is no need to accumulate (Q - s^T * ZChildW) 
@@ -181,7 +181,7 @@ param[in] parentLinkAccelerationW is the parent link acceleration (or velocity) 
 \note This function is particularly useful when computing the link impulse response matrix because we propagate 6 orthogonal impulses to the
 same link, thereby reusing the same motionMatrix etc 6 times.
 \note This function is the companion of propagateImpulseW_everythingPreLoaded
-\note Call this function if 1) all necessary attributes are already loaded 2) Q-stZ is prwpided by the user.
+\note Call this function if 1) all necessary attributes are already loaded 2) Q-stZ is provided by the user.
 */
 static __device__ Cm::UnAlignedSpatialVector propagateAccelerationW_everythingPreLoaded(const PxVec3& parentToChild, const float3* invStISW,
 	const Cm::UnAlignedSpatialVector* motionMatrix, const Cm::UnAlignedSpatialVector& parentLinkAccelerationW, const PxU32 dofCount,
@@ -226,18 +226,18 @@ static __device__ Cm::UnAlignedSpatialVector propagateAccelerationW_everythingPr
 \note This function performs the same role as propagateAccelerationW_everythingPreLoaded but with the following differences:
 1) The parameters invStISW and motionMatrixW have not been preloaded and therefore will be loaded afresh by this function.
 2) The accumulated QMinusSTZ may be read from PxgArticulationBlockDofData::mDeferredQstZ or PxgArticulationBlockDofData::mTmpQstZ
-or prwpidedQMinusSTZ by selecting the corresponding template parameter.
-3) The delta to the joint dof speeds arising may be optionally recorded in the prwpided array jointDeltaDofSpeeds.
+or providedQMinusSTZ by selecting the corresponding template parameter.
+3) The delta to the joint dof speeds arising may be optionally recorded in the provided array jointDeltaDofSpeeds.
 \note Call this function if
 1) parentToChild is already loaded but all other necessary attributes still need to be loaded.
-) Q-stZ is to be loaded from either mDeferredQstZ, mTmpQstZ or user-prwpided array prwpidedQstZ.
+) Q-stZ is to be loaded from either mDeferredQstZ, mTmpQstZ or user-provided array providedQstZ.
 3) It is required that PxgArticulationBlockDofData::mJointVelocities is *not* to be modified as a consequence of the propagation.
 */
 template<class ReadFromQstZ>
 static __device__ Cm::UnAlignedSpatialVector propagateAccelerationW_child2ParentPreLoaded(const PxVec3& parentToChild,
 	const PxgArticulationBlockDofData* PX_RESTRICT dofData,
 	const Cm::UnAlignedSpatialVector& parentLinkAccelerationW,
-	const PxU32 dofCount, const PxU32 threadIndexInWarp, const PxReal* prwpidedQMinusSTZ, PxReal* jointDeltaDofSpeeds)
+	const PxU32 dofCount, const PxU32 threadIndexInWarp, const PxReal* providedQMinusSTZ, PxReal* jointDeltaDofSpeeds)
 {
 	const Cm::UnAlignedSpatialVector pDeltaV = Dy::FeatherstoneArticulation::translateSpatialVector(-parentToChild, parentLinkAccelerationW); //parent velocity change
 
@@ -253,7 +253,7 @@ static __device__ Cm::UnAlignedSpatialVector propagateAccelerationW_child2Parent
 			//stI * pAcceleration
 			const PxReal temp = IsW.innerProduct(pDeltaV);
 
-			QSTZMinusISDotTranslatedParentDeltaV[ind] = ReadFromQstZ::readFromQstZ(dofData, ind, threadIndexInWarp, prwpidedQMinusSTZ)  - temp;
+			QSTZMinusISDotTranslatedParentDeltaV[ind] = ReadFromQstZ::readFromQstZ(dofData, ind, threadIndexInWarp, providedQMinusSTZ)  - temp;
 		}
 	}
 
@@ -298,7 +298,7 @@ static __device__ Cm::UnAlignedSpatialVector propagateAccelerationW_child2Parent
 \note This function performs the same role as propagateAccelerationW_everythingPreLoaded but with the following differences:
 1) None of the necessary parameters have been pre-loaded (including parentToChild) and will therefore be loaded afresh by this function.
 2) The accumulated QMinusSTZ will be read from PxgArticulationBlockDofData::mDeferredQstZ
-3) PxgArticulationBlockDofData::mJointVelocities will be wperwritten with the delta to the joint dof velocities.
+3) PxgArticulationBlockDofData::mJointVelocities will be overwritten with the delta to the joint dof velocities.
 \note Call this function if 
 1) none of the necessary link and dof attributes are loaded.
 2) it is required that PxgArticulationBlockDofData::mJointVelocities is to be updated with the speed deltas of the joint dofs arising 

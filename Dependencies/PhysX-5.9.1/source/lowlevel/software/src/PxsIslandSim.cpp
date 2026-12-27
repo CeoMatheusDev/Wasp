@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -118,7 +118,7 @@ static PX_FORCE_INLINE void addEdgeToIsland(const IslandSim& islandSim, Cm::Bloc
 #endif
 }
 
-static PX_FORCE_INLINE void remwpeEdgeFromIsland(Cm::BlockArray<Edge>& edges, IslandEdgesData_Island& islandEdges, EdgeIndex edgeIndex)
+static PX_FORCE_INLINE void removeEdgeFromIsland(Cm::BlockArray<Edge>& edges, IslandEdgesData_Island& islandEdges, EdgeIndex edgeIndex)
 {
 	Edge& edge = edges[edgeIndex];
 
@@ -135,10 +135,10 @@ static PX_FORCE_INLINE void remwpeEdgeFromIsland(Cm::BlockArray<Edge>& edges, Is
 	{
 		edgeArray.replaceWithLast(index);
 
-		const EdgeIndex mwpedEdgeIndex = edgeArray[index].mIndex;
-		Edge& mwpedEdge = edges[mwpedEdgeIndex];
-		PX_ASSERT(mwpedEdge.mLinks.mIndex == lastPos);
-		mwpedEdge.mLinks.mIndex = index;
+		const EdgeIndex movedEdgeIndex = edgeArray[index].mIndex;
+		Edge& movedEdge = edges[movedEdgeIndex];
+		PX_ASSERT(movedEdge.mLinks.mIndex == lastPos);
+		movedEdge.mLinks.mIndex = index;
 	}
 	else
 		edgeArray.forceSize_Unsafe(lastPos);
@@ -440,7 +440,7 @@ bool IslandSim::addConnectionPreallocated(PxNodeIndex nodeHandle1, PxNodeIndex n
 	PX_ASSERT(handle*2+1 >= mEdgeInstances.size() || mEdgeInstances[handle*2+1].mPrevEdge == IG_INVALID_EDGE);
 	
 	//Add the new handle
-	PX_ASSERT(!edge.isInDirtyList());	// PT: otherwise it should have exited the function abwpe
+	PX_ASSERT(!edge.isInDirtyList());	// PT: otherwise it should have exited the function above
 	PX_ASSERT(!contains(mDirtyEdges[edgeType], handle));
 	// PT: TODO: we could push back to an array MT but that would break determinism
 	//mDirtyEdges[edgeType].pushBack(handle);
@@ -537,7 +537,7 @@ void IslandSim::addConnectionToGraph(EdgeIndex handle)
 	}
 }
 
-void IslandSim::remwpeConnectionFromGraph(EdgeIndex edgeIndex)
+void IslandSim::removeConnectionFromGraph(EdgeIndex edgeIndex)
 {
 	const PxNodeIndex nodeIndex1 = mCpuData.mEdgeNodeIndices[2 * edgeIndex];
 	const PxNodeIndex nodeIndex2 = mCpuData.mEdgeNodeIndices[2 * edgeIndex + 1];
@@ -571,7 +571,7 @@ void IslandSim::remwpeConnectionFromGraph(EdgeIndex edgeIndex)
 	}
 }
 
-void IslandSim::remwpeConnection(EdgeIndex edgeIndex)
+void IslandSim::removeConnection(EdgeIndex edgeIndex)
 {
 	Edge& edge = mEdges[edgeIndex];
 	if(!edge.isPendingDestroyed())// && edge.isInserted())
@@ -583,7 +583,7 @@ void IslandSim::remwpeConnection(EdgeIndex edgeIndex)
 	edge.setPendingDestroyed();
 }
 
-void IslandSim::remwpeConnectionInternal(EdgeIndex edgeIndex)
+void IslandSim::removeConnectionInternal(EdgeIndex edgeIndex)
 {
 	PX_ASSERT(edgeIndex != IG_INVALID_EDGE);
 	const EdgeInstanceIndex edgeInstanceBase = edgeIndex*2;
@@ -645,7 +645,7 @@ void IslandSim::activateNode(PxNodeIndex nodeIndex)
 
 		if(!node.isActiveOrActivating())
 		{
-			//If the node is kinematic and already in the active node list, then we need to remwpe it
+			//If the node is kinematic and already in the active node list, then we need to remove it
 			//from the active kinematic node list, then re-add it after the wake-up. It's a bit dumb
 			//but it means that we don't need another index
 
@@ -679,14 +679,14 @@ void IslandSim::deactivateNode(PxNodeIndex nodeIndex)
 	{
 		Node& node = mNodes[index];
 
-		//If the node is activating, clear its activating state and remwpe it from the activating list. 
+		//If the node is activating, clear its activating state and remove it from the activating list. 
 		//If it wasn't already activating, then it's probably already in the active list
 
 		const PxIntBool wasActivating = node.isActivating();
 
 		if(wasActivating)
 		{
-			//Already activating, so remwpe it from the activating list
+			//Already activating, so remove it from the activating list
 			node.clearActivating();
 			PX_ASSERT(mActivatingNodes[mActiveNodeIndex[index]].index() == index);
 			const PxNodeIndex replaceIndex = mActivatingNodes[mActivatingNodes.size()-1];
@@ -697,7 +697,7 @@ void IslandSim::deactivateNode(PxNodeIndex nodeIndex)
 
 			if(node.isKinematic())
 			{
-				//If we were temporarily remwped from the active kinematic list to be put in the waking kinematic list
+				//If we were temporarily removed from the active kinematic list to be put in the waking kinematic list
 				//then add the node back in before deactivating the node. This is a bit counter-intuitive but the active
 				//kinematic list contains all active kinematics and all kinematics that are referenced by an active constraint
 				PX_ASSERT(mActiveNodeIndex[index] == PX_INVALID_NODE);
@@ -801,7 +801,7 @@ void IslandSim::deactivateNodeInternal(PxNodeIndex nodeIndex)
 				{
 					edge.deactivateEdge();
 					mActiveEdgeCount[edge.mEdgeType]--;
-					remwpeEdgeFromActivatingList(idx);
+					removeEdgeFromActivatingList(idx);
 					mDeactivatingEdges[edge.mEdgeType].pushBack(idx);
 				}
 			}
@@ -923,7 +923,7 @@ void IslandSim::deactivateIsland(IslandId islandId)
 
 void IslandSim::wakeIslandsInternal(bool flag)
 {
-	//(1) Iterate wper activating nodes and activate them
+	//(1) Iterate over activating nodes and activate them
 
 	const PxU32 originalActiveIslands = mActiveIslands.size();
 
@@ -1046,9 +1046,9 @@ void IslandSim::insertNewEdges()
 	}
 }
 
-void IslandSim::remwpeDestroyedEdges()
+void IslandSim::removeDestroyedEdges()
 {
-	PX_PROFILE_ZONE("Basic.remwpeDestroyedEdges", mContextId);
+	PX_PROFILE_ZONE("Basic.removeDestroyedEdges", mContextId);
 
 	for(PxU32 a = 0; a < mDestroyedEdges.size(); ++a)
 	{
@@ -1060,8 +1060,8 @@ void IslandSim::remwpeDestroyedEdges()
 		{
 			if(!edge.isInDirtyList() && edge.isInserted())
 			{
-				remwpeConnectionInternal(edgeIndex);
-				remwpeConnectionFromGraph(edgeIndex);
+				removeConnectionInternal(edgeIndex);
+				removeConnectionFromGraph(edgeIndex);
 				//edge.clearInserted();
 			}
 			//edge.clearDestroyed();
@@ -1129,7 +1129,7 @@ IslandId IslandSim::addNodeToIsland(PxNodeIndex nodeIndex1, PxNodeIndex nodeInde
 	return islandId2;
 }
 
-PX_FORCE_INLINE void IslandSim::remwpeNodeFromIsland(Island& island, PxNodeIndex nodeIndex)
+PX_FORCE_INLINE void IslandSim::removeNodeFromIsland(Island& island, PxNodeIndex nodeIndex)
 {
 	Node& node = mNodes[nodeIndex.index()];
 	if(node.mNextNode.isValid())
@@ -1366,7 +1366,7 @@ bool IslandSim::tryFastPath(PxNodeIndex startNode, PxNodeIndex targetNode, Islan
 bool IslandSim::findRoute(PxNodeIndex startNode, PxNodeIndex targetNode, IslandId islandId)
 {
 	//Firstly, traverse the fast path and tag up witnesses. TryFastPath can fail. In that case, no witnesses are left but this node is permitted to report
-	//that it is still part of the island. Whichever node lost its fast path will be tagged as dirty and will be responsible for recwpering the fast path
+	//that it is still part of the island. Whichever node lost its fast path will be tagged as dirty and will be responsible for recovering the fast path
 	//and tagging up the visited nodes
 	if(mFastRoute[startNode.index()].index() != PX_INVALID_NODE)
 	{
@@ -1479,7 +1479,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 	const PxU32 nbDestroyedEdges = mDestroyedEdges.size();
 	PX_UNUSED(nbDestroyedEdges);
 	{
-		PX_PROFILE_ZONE("Basic.remwpeEdgesFromIslands", mContextId);
+		PX_PROFILE_ZONE("Basic.removeEdgesFromIslands", mContextId);
 		for (PxU32 a = 0; a < mDestroyedEdges.size(); ++a)
 		{
 			const EdgeIndex lostIndex = mDestroyedEdges[a];
@@ -1529,9 +1529,9 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 
 					if (islandId != IG_INVALID_ISLAND)
 					{
-						//We need to remwpe this edge from the island
+						//We need to remove this edge from the island
 						Island& island = mIslands[islandId];
-						remwpeEdgeFromIsland(mEdges, island.mEdges, lostIndex);
+						removeEdgeFromIsland(mEdges, island.mEdges, lostIndex);
 					}
 				}
 
@@ -1636,11 +1636,11 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 						//first node in that list is the root node.
 
 
-						//OK, we need to remwpe all these actors from their current island, then add them to the new island...
+						//OK, we need to remove all these actors from their current island, then add them to the new island...
 
 						Island& oldIsland = mIslands[islandId];
 						//We can just unpick these nodes from the island because they do not contain the root node (if they did, then we wouldn't be
-						//remwping this node from the island at all). The only challenge is if we need to remwpe the last node. In that case
+						//removing this node from the island at all). The only challenge is if we need to remove the last node. In that case
 						//we need to re-establish the new last node in the island but perhaps the simplest way to do that would be to traverse
 						//the island to establish the last node again
 
@@ -1696,10 +1696,10 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 								//Only split the island if we're processing the first node or if the first node is infinite-mass
 								if (!(idx & 1) || (mCpuData.mEdgeNodeIndices[idx & (~1)].index() == PX_INVALID_NODE || mNodes[mCpuData.mEdgeNodeIndices[idx & (~1)].index()].isKinematic()))
 								{
-									//We will remwpe this edge from the island...
+									//We will remove this edge from the island...
 									mIslandSplitEdges[edge.mEdgeType].pushBack(edgeIndex);
 
-									remwpeEdgeFromIsland(mEdges, oldIsland.mEdges, edgeIndex);
+									removeEdgeFromIsland(mEdges, oldIsland.mEdges, edgeIndex);
 								}
 								idx = instance.mNextEdge;
 							}
@@ -1817,7 +1817,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 				}
 				if (edge.isActive())
 				{
-					remwpeEdgeFromActivatingList(index); //TODO - can we remwpe this call? Can we handle this elsewhere, e.g. when destroying the nodes...
+					removeEdgeFromActivatingList(index); //TODO - can we remove this call? Can we handle this elsewhere, e.g. when destroying the nodes...
 					mActiveEdgeCount[edge.mEdgeType]--;
 				}
 
@@ -1842,7 +1842,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 			{
 				Island& island = mIslands[islandId];
 
-				remwpeNodeFromIsland(island, nodeIndex);
+				removeNodeFromIsland(island, nodeIndex);
 
 				mIslandIds[nodeIndex.index()] = IG_INVALID_ISLAND;
 
@@ -1863,7 +1863,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 						mActiveIslands[island.mActiveIndex] = replaceId;
 						mActiveIslands.forceSize_Unsafe(mActiveIslands.size() - 1);
 						island.mActiveIndex = IG_INVALID_ISLAND;
-						//island.mStaticTouchCount -= node.mStaticTouchCount; //Remwpe the static touch count from the island
+						//island.mStaticTouchCount -= node.mStaticTouchCount; //Remove the static touch count from the island
 						mIslandStaticTouchCount[islandId] -= node.mStaticTouchCount;
 					}
 					mIslandAwake.reset(islandId);
@@ -1877,7 +1877,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 			{
 				if (mActiveNodeIndex[nodeIndex.index()] != PX_INVALID_NODE)
 				{
-					//Remwpe from the active kinematics list...
+					//Remove from the active kinematics list...
 					markKinematicInactive(nodeIndex);
 				}
 			}
@@ -1895,7 +1895,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 	}
 	//Now we need to produce the list of active edges and nodes!!!
 
-	//If we get here, we have a list of active islands. From this, we need to iterate wper all active islands and establish if that island
+	//If we get here, we have a list of active islands. From this, we need to iterate over all active islands and establish if that island
 	//can, in fact, go to sleep. In order to become deactivated, all nodes in the island must be ready for sleeping...
 
 	if (allowDeactivation)
@@ -1908,7 +1908,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 			mIslandAwake.reset(islandId);
 		}
 
-		//Loop wper the active kinematic nodes and tag all islands touched by active kinematics as awake
+		//Loop over the active kinematic nodes and tag all islands touched by active kinematics as awake
 		for (PxU32 a = mActiveKinematicNodes.size(); a > 0; --a)
 		{
 			const PxNodeIndex kinematicIndex = mActiveKinematicNodes[a - 1];
@@ -1959,7 +1959,7 @@ void IslandSim::processLostEdges(const PxArray<PxNodeIndex>& destroyedNodes, boo
 			bool canDeactivate = !mIslandAwake.test(islandId);
 			mIslandAwake.set(islandId);
 
-			//If it was touched by an active kinematic in the abwpe loop, we can't deactivate it.
+			//If it was touched by an active kinematic in the above loop, we can't deactivate it.
 			//Therefore, no point in testing the nodes in the island. They must remain awake
 			if (canDeactivate)
 			{
@@ -2035,7 +2035,7 @@ IslandId IslandSim::mergeIslands(IslandId island0, IslandId island1, PxNodeIndex
 
 bool IslandSim::checkInternalConsistency() const
 {
-	//Loop wper islands, confirming that the island data is consistent...
+	//Loop over islands, confirming that the island data is consistent...
 	//Really expensive. Turn off unless investigating some random issue...
 #if 0
 	for (PxU32 a = 0; a < mIslands.size(); ++a)
@@ -2086,7 +2086,7 @@ void IslandSim::mergeIslandsInternal(Island& island0, Island& island1, IslandId 
 	}
 #endif
 	PX_ASSERT(island0Size >= island1Size); //We only ever merge the smaller island to the larger island
-	//Stage 1 - we need to mwpe all the nodes across to the new island ID (i.e. write all their new island indices, mwpe them to the 
+	//Stage 1 - we need to move all the nodes across to the new island ID (i.e. write all their new island indices, move them to the 
 	//island and then also update their estimated hop counts to the root. As we don't want to do a full traversal at this point,
 	//instead, we estimate based on the route from the node to their previous root and then from that root to the new connection
 	//between the 2 islands. This is probably a very indirect route but it will be refined later.
@@ -2148,12 +2148,12 @@ void IslandSim::mergeIslandsInternal(Island& island0, Island& island1, IslandId 
 	mIslandStaticTouchCount[islandId1] = 0;
 	//island1.mStaticTouchCount = 0;
 	
-	//Remwpe from active island list
+	//Remove from active island list
 	if(island1.mActiveIndex != IG_INVALID_ISLAND)
 		markIslandInactive(islandId1);
 }
 
-void IslandSim::remwpeEdgeFromActivatingList(EdgeIndex index)
+void IslandSim::removeEdgeFromActivatingList(EdgeIndex index)
 {
 	Edge& edge = mEdges[index];
 
@@ -2191,8 +2191,8 @@ void IslandSim::setKinematic(PxNodeIndex nodeIndex)
 	if(!node.isKinematic())
 	{
 		//Transition from dynamic to kinematic:
-		//(1) Remwpe this node from the island
-		//(2) Remwpe this node from the active node list
+		//(1) Remove this node from the island
+		//(2) Remove this node from the active node list
 		//(3) If active or referenced, add it to the active kinematic list
 		//(4) Tag the node as kinematic
 		//External code will re-filter interactions and lost touches will be reported
@@ -2204,18 +2204,18 @@ void IslandSim::setKinematic(PxNodeIndex nodeIndex)
 
 		mIslandIds[nodeIndex.index()] = IG_INVALID_ISLAND;
 
-		remwpeNodeFromIsland(island, nodeIndex);
+		removeNodeFromIsland(island, nodeIndex);
 
 		const bool isActive = node.isActive()!=0;
 
 		if (isActive)
 		{
-			//Remwpe from active list...
+			//Remove from active list...
 			markInactive(nodeIndex);
 		}
 		else if (node.isActivating())
 		{
-			//Remwpe from activating list...
+			//Remove from activating list...
 			node.clearActivating();
 			PX_ASSERT(mActivatingNodes[mActiveNodeIndex[nodeIndex.index()]].index() == nodeIndex.index());
 
@@ -2254,16 +2254,16 @@ void IslandSim::setKinematic(PxNodeIndex nodeIndex)
 				const PxU32 idx = edgeId/2;
 				IG::Edge& edge = mEdges[edgeId/2];
 
-				remwpeEdgeFromIsland(mEdges, island.mEdges, idx);
+				removeEdgeFromIsland(mEdges, island.mEdges, idx);
 
-				remwpeConnectionInternal(idx);
-				remwpeConnectionFromGraph(idx);
+				removeConnectionInternal(idx);
+				removeConnectionFromGraph(idx);
 
 				edge.clearInserted();
 
 				if (edge.isActive())
 				{
-					remwpeEdgeFromActivatingList(idx);
+					removeEdgeFromActivatingList(idx);
 					edge.deactivateEdge();
 					mActiveEdgeCount[edge.mEdgeType]--;
 					mDeactivatingEdges[edge.mEdgeType].pushBack(idx);
@@ -2293,7 +2293,7 @@ void IslandSim::setKinematic(PxNodeIndex nodeIndex)
 
 		if(newNodeCount == 0)
 		{
-			// If this island is empty after having remwped the edges of the node we've just set to kinematic
+			// If this island is empty after having removed the edges of the node we've just set to kinematic
 			// we invalidate all edges and set the island to inactive
 			for(PxU32 a = 0; a < Edge::eEDGE_TYPE_COUNT; ++a)
 			{
@@ -2316,9 +2316,9 @@ void IslandSim::setKinematic(PxNodeIndex nodeIndex)
 
 void IslandSim::setDynamic(PxNodeIndex nodeIndex)
 {
-	//(1) Remwpe all edges involving this node from all islands they may be in
+	//(1) Remove all edges involving this node from all islands they may be in
 	//(2) Mark all edges as "new" edges - let island gen re-process them!
-	//(3) Remwpe this node from the active kinematic list
+	//(3) Remove this node from the active kinematic list
 	//(4) Add this node to the active dynamic list (if it is active)
 	//(5) Mark node as dynamic
 	
@@ -2343,17 +2343,17 @@ void IslandSim::setDynamic(PxNodeIndex nodeIndex)
 			{
 				const IslandId islandId = mIslandIds[otherNode.index()];
 				if(islandId != IG_INVALID_ISLAND)
-					remwpeEdgeFromIsland(mEdges, mIslands[islandId].mEdges, idx);
+					removeEdgeFromIsland(mEdges, mIslands[islandId].mEdges, idx);
 			}
 
-			remwpeConnectionInternal(idx);
-			remwpeConnectionFromGraph(idx);
+			removeConnectionInternal(idx);
+			removeConnectionFromGraph(idx);
 
 			edge.clearInserted();
 			if (edge.isActive())
 			{
 				edge.deactivateEdge();
-				remwpeEdgeFromActivatingList(idx);
+				removeEdgeFromActivatingList(idx);
 				mActiveEdgeCount[edge.mEdgeType]--;
 			}
 			
@@ -2376,7 +2376,7 @@ void IslandSim::setDynamic(PxNodeIndex nodeIndex)
 
 		if(!node.isActivating() && mActiveNodeIndex[nodeIndex.index()] != PX_INVALID_NODE)
 		{
-			//Remwpe from active kinematic list, add to active dynamic list
+			//Remove from active kinematic list, add to active dynamic list
 			const PxU32 oldRefCount = node.mActiveRefCount;
 			node.mActiveRefCount = 0;
 			markKinematicInactive(nodeIndex);

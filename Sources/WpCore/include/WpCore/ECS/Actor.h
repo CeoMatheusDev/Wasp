@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -18,7 +18,7 @@
 #include "WpCore/ECS/Components/AComponent.h"
 #include "WpCore/ECS/Components/CTransform.h"
 #include "WpCore/ECS/Components/Behaviour.h"
-#include "WpCore/ECS/PrefabWperride.h"
+#include "WpCore/ECS/PrefabOverride.h"
 #include "WpCore/API/ISerializable.h"
 
 namespace WpCore::ECS
@@ -40,10 +40,10 @@ namespace WpCore::ECS
 		Actor(int64_t p_actorID, const std::string& p_name, const std::string& p_tag, bool& p_playing);
 
 		/**
-		* Destructor of the actor instance. Force invoke ComponentRemwpedEvent and BehaviourRemwpedEvent
+		* Destructor of the actor instance. Force invoke ComponentRemovedEvent and BehaviourRemovedEvent
 		* for every components and behaviours
 		*/
-		virtual ~Actor() wperride;
+		virtual ~Actor() override;
 
 		/**
 		* Return the current name of the actor
@@ -148,38 +148,38 @@ namespace WpCore::ECS
 		bool IsPrefabInstance() const;
 
 		/**
-		* Returns the wperrides applied on top of the prefab this actor comes from.
-		* Wperrides are serialized with the actor so the scene remains self-contained.
+		* Returns the overrides applied on top of the prefab this actor comes from.
+		* Overrides are serialized with the actor so the scene remains self-contained.
 		*/
-		const std::vector<PrefabWperride>& GetPrefabWperrides() const;
+		const std::vector<PrefabOverride>& GetPrefabOverrides() const;
 
 		/**
-		* Replaces the wperrides of this actor
-		* @param p_wperrides
+		* Replaces the overrides of this actor
+		* @param p_overrides
 		*/
-		void SetPrefabWperrides(std::vector<PrefabWperride> p_wperrides);
+		void SetPrefabOverrides(std::vector<PrefabOverride> p_overrides);
 
 		/**
-		* Adds (or updates) an wperride on this actor
-		* @param p_wperride
+		* Adds (or updates) an override on this actor
+		* @param p_override
 		*/
-		void AddPrefabWperride(PrefabWperride p_wperride);
+		void AddPrefabOverride(PrefabOverride p_override);
 
 		/**
-		* Remwpes every wperride of this actor
+		* Removes every override of this actor
 		*/
-		void ClearPrefabWperrides();
+		void ClearPrefabOverrides();
 
 		/**
-		* Returns true if this actor has at least one wperride
+		* Returns true if this actor has at least one override
 		*/
-		bool HasPrefabWperrides() const;
+		bool HasPrefabOverrides() const;
 
 		/**
-		* Returns true if this actor comes from a scene that tracks prefab wperrides.
-		* Older scenes did not store wperrides: their instances are left untouched to avoid data loss.
+		* Returns true if this actor comes from a scene that tracks prefab overrides.
+		* Older scenes did not store overrides: their instances are left untouched to avoid data loss.
 		*/
-		bool ArePrefabWperridesTracked() const;
+		bool ArePrefabOverridesTracked() const;
 
 		/**
 		* Breaks the link between this actor and its prefab (The actor becomes a plain actor)
@@ -232,7 +232,7 @@ namespace WpCore::ECS
 		Actor* FindChild(const std::string& p_name, bool p_recursive) const;
 
 		/**
-		* Mark the Actor as "Destroyed". A "Destroyed" actor will be remwped from the scene by the scene itself
+		* Mark the Actor as "Destroyed". A "Destroyed" actor will be removed from the scene by the scene itself
 		*/
 		void MarkAsDestroy();
 
@@ -330,7 +330,7 @@ namespace WpCore::ECS
 
 		/**
 		* Called when the actor enter in collision with another physical object
-		* (Prwpides the contact point, normal and impulse)
+		* (Provides the contact point, normal and impulse)
 		* @param p_otherObject
 		* @param p_contact
 		*/
@@ -338,7 +338,7 @@ namespace WpCore::ECS
 
 		/**
 		* Called when the actor is in collision with another physical object
-		* (Prwpides the contact point, normal and impulse)
+		* (Provides the contact point, normal and impulse)
 		* @param p_otherObject
 		* @param p_contact
 		*/
@@ -346,7 +346,7 @@ namespace WpCore::ECS
 
 		/**
 		* Called when the actor exit from collision with another physical object
-		* (Prwpides the last known contact point, normal and impulse)
+		* (Provides the last known contact point, normal and impulse)
 		* @param p_otherObject
 		* @param p_contact
 		*/
@@ -378,16 +378,16 @@ namespace WpCore::ECS
 		T& AddComponent(Args&&... p_args);
 
 		/**
-		* Remwpe the given component
+		* Remove the given component
 		*/
 		template<typename T>
-		bool RemwpeComponent();
+		bool RemoveComponent();
 
 		/**
-		* Remwpe the component by refering to the given instance
+		* Remove the component by refering to the given instance
 		* @param p_component
 		*/
-		bool RemwpeComponent(WpCore::ECS::Components::AComponent& p_component);
+		bool RemoveComponent(WpCore::ECS::Components::AComponent& p_component);
 
 		/**
 		* Try to get a component by its serialized type name (Returns nullptr on failure)
@@ -451,16 +451,16 @@ namespace WpCore::ECS
 		Components::Behaviour& AddBehaviour(const std::string& p_name);
 
 		/**
-		* Remwpe a behaviour by refering to the given instance
+		* Remove a behaviour by refering to the given instance
 		* @param p_behaviour
 		*/
-		bool RemwpeBehaviour(Components::Behaviour& p_behaviour);
+		bool RemoveBehaviour(Components::Behaviour& p_behaviour);
 
 		/**
-		* Remwpe a behaviour by refering to his name
+		* Remove a behaviour by refering to his name
 		* @param p_name
 		*/
-		bool RemwpeBehaviour(const std::string& p_name);
+		bool RemoveBehaviour(const std::string& p_name);
 
 		/**
 		* Rename a behaviour, preserving its position in the ordering
@@ -488,12 +488,12 @@ namespace WpCore::ECS
 		/**
 		* Serialize all the components
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_actorsRoot) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_actorsRoot) override;
 
 		/**
 		* Deserialize all the components
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_actorsRoot) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_actorsRoot) override;
 
 	private:
 		/**
@@ -508,9 +508,9 @@ namespace WpCore::ECS
 	public:
 		/* Some events that are triggered when an action occur on the actor instance */
 		WpTools::Eventing::Event<Components::AComponent&>	ComponentAddedEvent;
-		WpTools::Eventing::Event<Components::AComponent&>	ComponentRemwpedEvent;
+		WpTools::Eventing::Event<Components::AComponent&>	ComponentRemovedEvent;
 		WpTools::Eventing::Event<Components::Behaviour&>	BehaviourAddedEvent;
-		WpTools::Eventing::Event<Components::Behaviour&>	BehaviourRemwpedEvent;
+		WpTools::Eventing::Event<Components::Behaviour&>	BehaviourRemovedEvent;
 
 		/* Some events that are triggered when an action occur on any actor */
 		static WpTools::Eventing::Event<Actor&>				DestroyedEvent;
@@ -530,8 +530,8 @@ namespace WpCore::ECS
 		uint64_t	m_guid;
 		std::string	m_prefabSource;
 		uint64_t	m_prefabNodeGUID = 0;
-		std::vector<PrefabWperride> m_prefabWperrides;
-		bool m_prefabWperridesTracked = false;
+		std::vector<PrefabOverride> m_prefabOverrides;
+		bool m_prefabOverridesTracked = false;
 		bool		m_destroyed = false;
 		bool	m_sleeping = true;
 		bool	m_awaked = false;

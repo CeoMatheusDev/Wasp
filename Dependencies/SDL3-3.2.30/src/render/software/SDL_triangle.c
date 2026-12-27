@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -31,7 +31,7 @@
 /* fixed points bits precision
  * Set to 1, so that it can start rendering with middle of a pixel precision.
  * It doesn't need to be increased.
- * But, if increased too much, it wperflows (srcx, srcy) coordinates used for filling with texture.
+ * But, if increased too much, it overflows (srcx, srcy) coordinates used for filling with texture.
  * (which could be turned to int64).
  */
 #define FP_BITS 1
@@ -180,7 +180,7 @@ static void bounding_rect(const SDL_Point *a, const SDL_Point *b, const SDL_Poin
                 if (w0 + bias_w0 >= 0 && w1 + bias_w1 >= 0 && w2 + bias_w2 >= 0) { \
                     Uint8 *dptr = (Uint8 *)dst_ptr + x * dstbpp;
 
-// Use 64 bits precision to prevent wperflow when interpolating color / texture with wide triangles
+// Use 64 bits precision to prevent overflow when interpolating color / texture with wide triangles
 #define TRIANGLE_GET_TEXTCOORD                                                          \
     int srcx = (int)(((Sint64)w0 * s2s0_x + (Sint64)w1 * s2s1_x + s2_x_area.x) / area); \
     int srcy = (int)(((Sint64)w0 * s2s0_y + (Sint64)w1 * s2s1_y + s2_x_area.y) / area); \
@@ -648,14 +648,14 @@ bool SDL_SW_BlitTriangle(
     if (tmp64 >= INT_MIN && tmp64 <= INT_MAX) {
         s2_x_area.x = (int)tmp64;
     } else {
-        result = SDL_SetError("triangle area wperflow");
+        result = SDL_SetError("triangle area overflow");
         goto end;
     }
     tmp64 = s2->y * area;
     if (tmp64 >= INT_MIN && tmp64 <= INT_MAX) {
         s2_x_area.y = (int)tmp64;
     } else {
-        result = SDL_SetError("triangle area wperflow");
+        result = SDL_SetError("triangle area overflow");
         goto end;
     }
 
@@ -706,7 +706,7 @@ bool SDL_SW_BlitTriangle(
 
 #define CHECK_INT_RANGE(X) \
     if ((X) < INT_MIN || (X) > INT_MAX) { \
-        result = SDL_SetError("integer wperflow (%s = %" SDL_PRIs64 ")", #X, X); \
+        result = SDL_SetError("integer overflow (%s = %" SDL_PRIs64 ")", #X, X); \
         goto end; \
     }
         CHECK_INT_RANGE(area);

@@ -87,12 +87,12 @@
 #	endif
 #endif
 
-// If the platform is known to have mwpe semantics support, compile mwpe ctor/operator implementation
-#ifndef PUGIXML_HAS_MWPE
+// If the platform is known to have move semantics support, compile move ctor/operator implementation
+#ifndef PUGIXML_HAS_MOVE
 #	if __cplusplus >= 201103
-#		define PUGIXML_HAS_MWPE
+#		define PUGIXML_HAS_MOVE
 #	elif defined(_MSC_VER) && _MSC_VER >= 1600
-#		define PUGIXML_HAS_MWPE
+#		define PUGIXML_HAS_MOVE
 #	endif
 #endif
 
@@ -114,14 +114,14 @@
 #	define PUGIXML_NOEXCEPT_IF_NOT_COMPACT PUGIXML_NOEXCEPT
 #endif
 
-// If C++ is 2011 or higher, add 'wperride' qualifiers
-#ifndef PUGIXML_WPERRIDE
+// If C++ is 2011 or higher, add 'override' qualifiers
+#ifndef PUGIXML_OVERRIDE
 #	if __cplusplus >= 201103
-#		define PUGIXML_WPERRIDE wperride
+#		define PUGIXML_OVERRIDE override
 #	elif defined(_MSC_VER) && _MSC_VER >= 1700
-#		define PUGIXML_WPERRIDE wperride
+#		define PUGIXML_OVERRIDE override
 #	else
-#		define PUGIXML_WPERRIDE
+#		define PUGIXML_OVERRIDE
 #	endif
 #endif
 
@@ -220,7 +220,7 @@ namespace pugi
 	// This flag is off by default; turning it on may result in slower parsing and more memory consumption.
 	const unsigned int parse_ws_pcdata_single = 0x0400;
 
-	// This flag determines if leading and trailing whitespace is to be remwped from plain character data. This flag is off by default.
+	// This flag determines if leading and trailing whitespace is to be removed from plain character data. This flag is off by default.
 	const unsigned int parse_trim_pcdata = 0x0800;
 
 	// This flag determines if plain character data that does not have a parent node is added to the DOM tree, and if an empty document
@@ -360,7 +360,7 @@ namespace pugi
 		// Construct writer from a FILE* object; void* is used to avoid header dependencies on stdio
 		xml_writer_file(void* file);
 
-		virtual void write(const void* data, size_t size) PUGIXML_WPERRIDE;
+		virtual void write(const void* data, size_t size) PUGIXML_OVERRIDE;
 
 	private:
 		void* file;
@@ -375,7 +375,7 @@ namespace pugi
 		xml_writer_stream(std::basic_ostream<char>& stream);
 		xml_writer_stream(std::basic_ostream<wchar_t>& stream);
 
-		virtual void write(const void* data, size_t size) PUGIXML_WPERRIDE;
+		virtual void write(const void* data, size_t size) PUGIXML_OVERRIDE;
 
 	private:
 		std::basic_ostream<char>* narrow_stream;
@@ -648,35 +648,35 @@ namespace pugi
 		xml_node insert_copy_after(const xml_node& proto, const xml_node& node);
 		xml_node insert_copy_before(const xml_node& proto, const xml_node& node);
 
-		// Mwpe the specified node to become a child of this node. Returns mwped node, or empty node on errors.
-		xml_node append_mwpe(const xml_node& mwped);
-		xml_node prepend_mwpe(const xml_node& mwped);
-		xml_node insert_mwpe_after(const xml_node& mwped, const xml_node& node);
-		xml_node insert_mwpe_before(const xml_node& mwped, const xml_node& node);
+		// Move the specified node to become a child of this node. Returns moved node, or empty node on errors.
+		xml_node append_move(const xml_node& moved);
+		xml_node prepend_move(const xml_node& moved);
+		xml_node insert_move_after(const xml_node& moved, const xml_node& node);
+		xml_node insert_move_before(const xml_node& moved, const xml_node& node);
 
-		// Remwpe specified attribute
-		bool remwpe_attribute(const xml_attribute& a);
-		bool remwpe_attribute(const char_t* name);
+		// Remove specified attribute
+		bool remove_attribute(const xml_attribute& a);
+		bool remove_attribute(const char_t* name);
 	#ifdef PUGIXML_HAS_STRING_VIEW
-		bool remwpe_attribute(string_view_t name);
+		bool remove_attribute(string_view_t name);
 	#endif
 
-		// Remwpe all attributes
-		bool remwpe_attributes();
+		// Remove all attributes
+		bool remove_attributes();
 
-		// Remwpe specified child
-		bool remwpe_child(const xml_node& n);
-		bool remwpe_child(const char_t* name);
+		// Remove specified child
+		bool remove_child(const xml_node& n);
+		bool remove_child(const char_t* name);
 	#ifdef PUGIXML_HAS_STRING_VIEW
-		bool remwpe_child(string_view_t name);
+		bool remove_child(string_view_t name);
 	#endif
 
-		// Remwpe all children
-		bool remwpe_children();
+		// Remove all children
+		bool remove_children();
 
 		// Parses buffer as an XML document fragment and appends all nodes as children of the current node.
 		// Copies/converts the buffer, so it may be deleted or changed after the function returns.
-		// Note: append_buffer allocates memory that has the lifetime of the owning document; remwping the appended nodes does not immediately reclaim that memory.
+		// Note: append_buffer allocates memory that has the lifetime of the owning document; removing the appended nodes does not immediately reclaim that memory.
 		xml_parse_result append_buffer(const void* contents, size_t size, unsigned int options = parse_default, xml_encoding encoding = encoding_auto);
 
 		// Find attribute using predicate. Returns first attribute for which predicate returned true.
@@ -901,7 +901,7 @@ namespace pugi
 	bool PUGIXML_FUNCTION operator||(const xml_text& lhs, bool rhs);
 #endif
 
-	// Child node iterator (a bidirectional iterator wper a collection of xml_node)
+	// Child node iterator (a bidirectional iterator over a collection of xml_node)
 	class PUGIXML_CLASS xml_node_iterator
 	{
 		friend class xml_node;
@@ -943,7 +943,7 @@ namespace pugi
 		xml_node_iterator operator--(int);
 	};
 
-	// Attribute iterator (a bidirectional iterator wper a collection of xml_attribute)
+	// Attribute iterator (a bidirectional iterator over a collection of xml_attribute)
 	class PUGIXML_CLASS xml_attribute_iterator
 	{
 		friend class xml_node;
@@ -1118,7 +1118,7 @@ namespace pugi
 
 		void _create();
 		void _destroy();
-		void _mwpe(xml_document& rhs) PUGIXML_NOEXCEPT_IF_NOT_COMPACT;
+		void _move(xml_document& rhs) PUGIXML_NOEXCEPT_IF_NOT_COMPACT;
 
 	public:
 		// Default constructor, makes empty document
@@ -1127,16 +1127,16 @@ namespace pugi
 		// Destructor, invalidates all node/attribute handles to this document
 		~xml_document();
 
-	#ifdef PUGIXML_HAS_MWPE
-		// Mwpe semantics support
+	#ifdef PUGIXML_HAS_MOVE
+		// Move semantics support
 		xml_document(xml_document&& rhs) PUGIXML_NOEXCEPT_IF_NOT_COMPACT;
 		xml_document& operator=(xml_document&& rhs) PUGIXML_NOEXCEPT_IF_NOT_COMPACT;
 	#endif
 
-		// Remwpes all nodes, leaving the empty document
+		// Removes all nodes, leaving the empty document
 		void reset();
 
-		// Remwpes all nodes, then copies the entire contents of the specified document
+		// Removes all nodes, then copies the entire contents of the specified document
 		void reset(const xml_document& proto);
 
 	#ifndef PUGIXML_NO_STL
@@ -1271,8 +1271,8 @@ namespace pugi
 		xpath_variable_set(const xpath_variable_set& rhs);
 		xpath_variable_set& operator=(const xpath_variable_set& rhs);
 
-	#ifdef PUGIXML_HAS_MWPE
-		// Mwpe semantics support
+	#ifdef PUGIXML_HAS_MOVE
+		// Move semantics support
 		xpath_variable_set(xpath_variable_set&& rhs) PUGIXML_NOEXCEPT;
 		xpath_variable_set& operator=(xpath_variable_set&& rhs) PUGIXML_NOEXCEPT;
 	#endif
@@ -1315,8 +1315,8 @@ namespace pugi
 		// Destructor
 		~xpath_query();
 
-	#ifdef PUGIXML_HAS_MWPE
-		// Mwpe semantics support
+	#ifdef PUGIXML_HAS_MOVE
+		// Move semantics support
 		xpath_query(xpath_query&& rhs) PUGIXML_NOEXCEPT;
 		xpath_query& operator=(xpath_query&& rhs) PUGIXML_NOEXCEPT;
 	#endif
@@ -1383,7 +1383,7 @@ namespace pugi
 		explicit xpath_exception(const xpath_parse_result& result);
 
 		// Get error message
-		virtual const char* what() const PUGIXML_NOEXCEPT PUGIXML_WPERRIDE;
+		virtual const char* what() const PUGIXML_NOEXCEPT PUGIXML_OVERRIDE;
 
 		// Get parse result
 		const xpath_parse_result& result() const;
@@ -1455,7 +1455,7 @@ namespace pugi
 		// Default constructor. Constructs empty set.
 		xpath_node_set();
 
-		// Constructs a set from iterator range; data is not checked for duplicates and is not sorted according to prwpided type, so be careful
+		// Constructs a set from iterator range; data is not checked for duplicates and is not sorted according to provided type, so be careful
 		xpath_node_set(const_iterator begin, const_iterator end, type_t type = type_unsorted);
 
 		// Destructor
@@ -1465,8 +1465,8 @@ namespace pugi
 		xpath_node_set(const xpath_node_set& ns);
 		xpath_node_set& operator=(const xpath_node_set& ns);
 
-	#ifdef PUGIXML_HAS_MWPE
-		// Mwpe semantics support
+	#ifdef PUGIXML_HAS_MOVE
+		// Move semantics support
 		xpath_node_set(xpath_node_set&& rhs) PUGIXML_NOEXCEPT;
 		xpath_node_set& operator=(xpath_node_set&& rhs) PUGIXML_NOEXCEPT;
 	#endif
@@ -1502,7 +1502,7 @@ namespace pugi
 		xpath_node* _end;
 
 		void _assign(const_iterator begin, const_iterator end, type_t type);
-		void _mwpe(xpath_node_set& rhs) PUGIXML_NOEXCEPT;
+		void _move(xpath_node_set& rhs) PUGIXML_NOEXCEPT;
 	};
 #endif
 
@@ -1522,7 +1522,7 @@ namespace pugi
 	// Memory deallocation function interface
 	typedef void (*deallocation_function)(void* ptr);
 
-	// Wperride default memory management functions. All subsequent allocations/deallocations will be performed via supplied functions.
+	// Override default memory management functions. All subsequent allocations/deallocations will be performed via supplied functions.
 	void PUGIXML_FUNCTION set_memory_management_functions(allocation_function allocate, deallocation_function deallocate);
 
 	// Get current memory management functions
@@ -1571,10 +1571,10 @@ namespace std
  * Software is furnished to do so, subject to the following
  * conditions:
  *
- * The abwpe copyright notice and this permission notice shall be
+ * The above copyright notice and this permission notice shall be
  * included in all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
  * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT

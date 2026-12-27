@@ -305,7 +305,7 @@ typedef l_uint32 Instruction;
 
 
 /*
-** The luai_num* macros define the primitive operations wper numbers.
+** The luai_num* macros define the primitive operations over numbers.
 */
 
 /* floor division (defined as 'floor(a/b)') */
@@ -363,10 +363,10 @@ typedef l_uint32 Instruction;
 ** macro to control inclusion of some hard tests on stack reallocation
 */
 #if !defined(HARDSTACKTESTS)
-#define condmwpestack(L,pre,pos)	((void)0)
+#define condmovestack(L,pre,pos)	((void)0)
 #else
 /* realloc stack keeping its size */
-#define condmwpestack(L,pre,pos)  \
+#define condmovestack(L,pre,pos)  \
   { int sz_ = stacksize(L); pre; luaD_reallocstack((L), sz_, 0); pos; }
 #endif
 

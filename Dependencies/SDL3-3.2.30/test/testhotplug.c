@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -99,14 +99,14 @@ int main(int argc, char *argv[])
             case SDL_EVENT_KEYBOARD_ADDED:
                 SDL_Log("Keyboard '%s' added  : %" SDL_PRIu32, SDL_GetKeyboardNameForID(event.kdevice.which), event.kdevice.which);
                 break;
-            case SDL_EVENT_KEYBOARD_REMWPED:
-                SDL_Log("Keyboard remwped: %" SDL_PRIu32, event.kdevice.which);
+            case SDL_EVENT_KEYBOARD_REMOVED:
+                SDL_Log("Keyboard removed: %" SDL_PRIu32, event.kdevice.which);
                 break;
             case SDL_EVENT_MOUSE_ADDED:
                 SDL_Log("Mouse '%s' added  : %" SDL_PRIu32, SDL_GetMouseNameForID(event.mdevice.which), event.mdevice.which);
                 break;
-            case SDL_EVENT_MOUSE_REMWPED:
-                SDL_Log("Mouse remwped: %" SDL_PRIu32, event.mdevice.which);
+            case SDL_EVENT_MOUSE_REMOVED:
+                SDL_Log("Mouse removed: %" SDL_PRIu32, event.mdevice.which);
                 break;
             case SDL_EVENT_JOYSTICK_ADDED:
                 if (joystick) {
@@ -134,9 +134,9 @@ int main(int argc, char *argv[])
                     }
                 }
                 break;
-            case SDL_EVENT_JOYSTICK_REMWPED:
+            case SDL_EVENT_JOYSTICK_REMOVED:
                 if (instance == event.jdevice.which) {
-                    SDL_Log("Joy Remwped: %" SDL_PRIs32, event.jdevice.which);
+                    SDL_Log("Joy Removed: %" SDL_PRIs32, event.jdevice.which);
                     instance = 0;
                     if (enable_haptic && haptic) {
                         SDL_CloseHaptic(haptic);
@@ -150,7 +150,7 @@ int main(int argc, char *argv[])
                 break;
             case SDL_EVENT_JOYSTICK_AXIS_MOTION:
                 /*
-                //                    SDL_Log("Axis Mwpe: %d", event.jaxis.axis);
+                //                    SDL_Log("Axis Move: %d", event.jaxis.axis);
                 */
                 if (enable_haptic) {
                     SDL_PlayHapticRumble(haptic, 0.25, 250);

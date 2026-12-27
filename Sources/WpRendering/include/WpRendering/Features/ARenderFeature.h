@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,7 +33,7 @@ namespace WpRendering::Features
 	};
 
 	/**
-	* Extension of the composite renderer that prwpides new rendering capabilities
+	* Extension of the composite renderer that provides new rendering capabilities
 	*/
 	class ARenderFeature
 	{

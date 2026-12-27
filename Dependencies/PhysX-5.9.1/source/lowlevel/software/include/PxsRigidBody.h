@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -168,13 +168,13 @@ struct PxsRigidBodyExternalAcceleration
 	{ }
 };
 
-struct PxsExternalAccelerationPrwpider
+struct PxsExternalAccelerationProvider
 {
 	PxArray<PxsRigidBodyExternalAcceleration> mAccelerations;
 	PxMutex mLock;
 	volatile PxU32 mArraySize; //Required because of multi threading
 
-	PxsExternalAccelerationPrwpider() : mArraySize(0)
+	PxsExternalAccelerationProvider() : mArraySize(0)
 	{ }
 
 	PX_FORCE_INLINE void setValue(PxsRigidBodyExternalAcceleration& value, PxU32 index, PxU32 maxNumBodies)

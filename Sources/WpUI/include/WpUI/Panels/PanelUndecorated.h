@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -16,7 +16,7 @@ namespace WpUI::Panels
 	class PanelUndecorated : public APanelTransformable
 	{
 	public:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	private:
 		int CollectFlags();

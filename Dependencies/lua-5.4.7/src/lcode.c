@@ -44,7 +44,7 @@ static int codesJ (FuncState *fs, OpCode o, int sj, int k);
 
 /* semantic error */
 l_noret luaK_semerror (LexState *ls, const char *msg) {
-  ls->t.token = 0;  /* remwpe "near <token>" from final message */
+  ls->t.token = 0;  /* remove "near <token>" from final message */
   luaX_syntaxerror(ls, msg);
 }
 
@@ -274,7 +274,7 @@ static int patchtestreg (FuncState *fs, int node, int reg) {
 /*
 ** Traverse a list of tests ensuring no one produces a value
 */
-static void remwpevalues (FuncState *fs, int list) {
+static void removevalues (FuncState *fs, int list) {
   for (; list != NO_JUMP; list = getjump(fs, list))
       patchtestreg(fs, list, NO_REG);
 }
@@ -345,12 +345,12 @@ static void savelineinfo (FuncState *fs, Proto *f, int line) {
 
 
 /*
-** Remwpe line information from the last instruction.
+** Remove line information from the last instruction.
 ** If line information for that instruction is absolute, set 'iwthabs'
-** abwpe its max to force the new (replacing) instruction to have
+** above its max to force the new (replacing) instruction to have
 ** absolute line info, too.
 */
-static void remwpelastlineinfo (FuncState *fs) {
+static void removelastlineinfo (FuncState *fs) {
   Proto *f = fs->f;
   int pc = fs->pc - 1;  /* last instruction coded */
   if (f->lineinfo[pc] != ABSLINEINFO) {  /* relative line info? */
@@ -359,18 +359,18 @@ static void remwpelastlineinfo (FuncState *fs) {
   }
   else {  /* absolute line information */
     lua_assert(f->abslineinfo[fs->nabslineinfo - 1].pc == pc);
-    fs->nabslineinfo--;  /* remwpe it */
+    fs->nabslineinfo--;  /* remove it */
     fs->iwthabs = MAXIWTHABS + 1;  /* force next line info to be absolute */
   }
 }
 
 
 /*
-** Remwpe the last instruction created, correcting line information
+** Remove the last instruction created, correcting line information
 ** accordingly.
 */
-static void remwpelastinstruction (FuncState *fs) {
-  remwpelastlineinfo(fs);
+static void removelastinstruction (FuncState *fs) {
+  removelastlineinfo(fs);
   fs->pc--;
 }
 
@@ -536,7 +536,7 @@ static void freeexps (FuncState *fs, expdesc *e1, expdesc *e2) {
 ** Use scanner's table to cache position of constants in constant list
 ** and try to reuse constants. Because some values should not be used
 ** as keys (nil cannot be a key, integer keys can collapse with float
-** keys), the caller must prwpide a useful 'key' for indexing the cache.
+** keys), the caller must provide a useful 'key' for indexing the cache.
 ** Note that all functions share the same table, so entering or exiting
 ** a function can make some indices wrong.
 */
@@ -654,7 +654,7 @@ static int nilK (FuncState *fs) {
 /*
 ** Check whether 'i' can be stored in an 'sC' operand. Equivalent to
 ** (0 <= int2sC(i) && int2sC(i) <= MAXARG_C) but without risk of
-** wperflows in the hidden addition inside 'int2sC'.
+** overflows in the hidden addition inside 'int2sC'.
 */
 static int fitsC (lua_Integer i) {
   return (l_castS2U(i) + OFFSET_sC <= cast_uint(MAXARG_C));
@@ -777,11 +777,11 @@ void luaK_dischargevars (FuncState *fs, expdesc *e) {
     }
     case VLOCAL: {  /* already in a register */
       int temp = e->u.var.ridx;
-      e->u.info = temp;  /* (can't do a direct assignment; values wperlap) */
+      e->u.info = temp;  /* (can't do a direct assignment; values overlap) */
       e->k = VNONRELOC;  /* becomes a non-relocatable value */
       break;
     }
-    case VUPVAL: {  /* mwpe value to some (pending) register */
+    case VUPVAL: {  /* move value to some (pending) register */
       e->u.info = luaK_codeABC(fs, OP_GETUPVAL, 0, e->u.info, 0);
       e->k = VRELOC;
       break;
@@ -860,7 +860,7 @@ static void discharge2reg (FuncState *fs, expdesc *e, int reg) {
     }
     case VNONRELOC: {
       if (reg != e->u.info)
-        luaK_codeABC(fs, OP_MWPE, reg, e->u.info, 0);
+        luaK_codeABC(fs, OP_MOVE, reg, e->u.info, 0);
       break;
     }
     default: {
@@ -999,7 +999,7 @@ void luaK_exp2val (FuncState *fs, expdesc *e) {
 static int luaK_exp2K (FuncState *fs, expdesc *e) {
   if (!hasjumps(e)) {
     int info;
-    switch (e->k) {  /* mwpe constants to 'k' */
+    switch (e->k) {  /* move constants to 'k' */
       case VTRUE: info = boolT(fs); break;
       case VFALSE: info = boolF(fs); break;
       case VNIL: info = nilK(fs); break;
@@ -1111,13 +1111,13 @@ static void negatecondition (FuncState *fs, expdesc *e) {
 ** Emit instruction to jump if 'e' is 'cond' (that is, if 'cond'
 ** is true, code will jump if 'e' is true.) Return jump position.
 ** Optimize when 'e' is 'not' something, inverting the condition
-** and remwping the 'not'.
+** and removing the 'not'.
 */
 static int jumponcond (FuncState *fs, expdesc *e, int cond) {
   if (e->k == VRELOC) {
     Instruction ie = getinstruction(fs, e);
     if (GET_OPCODE(ie) == OP_NOT) {
-      remwpelastinstruction(fs);  /* remwpe previous OP_NOT */
+      removelastinstruction(fs);  /* remove previous OP_NOT */
       return condjump(fs, OP_TEST, GETARG_B(ie), 0, 0, !cond);
     }
     /* else go through */
@@ -1210,8 +1210,8 @@ static void codenot (FuncState *fs, expdesc *e) {
   }
   /* interchange true and false lists */
   { int temp = e->f; e->f = e->t; e->t = temp; }
-  remwpevalues(fs, e->f);  /* values are useless when negated */
-  remwpevalues(fs, e->t);
+  removevalues(fs, e->f);  /* values are useless when negated */
+  removevalues(fs, e->t);
 }
 
 
@@ -1286,7 +1286,7 @@ void luaK_indexed (FuncState *fs, expdesc *t, expdesc *k) {
   if (t->k == VUPVAL) {
     int temp = t->u.info;  /* upvalue index */
     lua_assert(isKstr(fs, k));
-    t->u.ind.t = temp;  /* (can't do a direct assignment; values wperlap) */
+    t->u.ind.t = temp;  /* (can't do a direct assignment; values overlap) */
     t->u.ind.idx = k->u.info;  /* literal short string */
     t->k = VINDEXUP;
   }
@@ -1418,7 +1418,7 @@ static void finishbinexpval (FuncState *fs, expdesc *e1, expdesc *e2,
 
 
 /*
-** Emit code for binary expressions that "produce values" wper
+** Emit code for binary expressions that "produce values" over
 ** two registers.
 */
 static void codebinexpval (FuncState *fs, BinOpr opr,
@@ -1780,11 +1780,11 @@ void luaK_posfix (FuncState *fs, BinOpr opr,
 
 
 /*
-** Change line information associated with current position, by remwping
+** Change line information associated with current position, by removing
 ** previous info and adding it again with new line.
 */
 void luaK_fixline (FuncState *fs, int line) {
-  remwpelastlineinfo(fs);
+  removelastlineinfo(fs);
   savelineinfo(fs, fs->f, line);
 }
 
@@ -1840,7 +1840,7 @@ static int finaltarget (Instruction *code, int i) {
 
 
 /*
-** Do a final pass wper the code of a function, doing small peephole
+** Do a final pass over the code of a function, doing small peephole
 ** optimizations and adjustments.
 */
 void luaK_finish (FuncState *fs) {

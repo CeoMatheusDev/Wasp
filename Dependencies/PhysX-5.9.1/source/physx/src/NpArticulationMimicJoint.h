@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -42,23 +42,23 @@ public:
 	virtual ~NpArticulationMimicJoint() {}
 
 	// PxBase
-	virtual void release() PX_WPERRIDE PX_FINAL;
+	virtual void release() PX_OVERRIDE PX_FINAL;
 	//~PxBase
 
 	// PxArticulationMimicJoint
-	virtual PxArticulationReducedCoordinate& getArticulation() const PX_WPERRIDE PX_FINAL;
-	virtual PxReal getGearRatio() const PX_WPERRIDE PX_FINAL;
-	virtual void setGearRatio(PxReal gearRatio) PX_WPERRIDE PX_FINAL;
-	virtual PxReal getOffset() const PX_WPERRIDE PX_FINAL;
-	virtual void setOffset(PxReal offset) PX_WPERRIDE PX_FINAL;
-	virtual PxReal getNaturalFrequency() const PX_WPERRIDE PX_FINAL;
-	virtual void setNaturalFrequency(PxReal naturalFrequency) PX_WPERRIDE PX_FINAL;
-	virtual PxReal getDampingRatio() const PX_WPERRIDE PX_FINAL;
-	virtual void setDampingRatio(PxReal dampingRatio)  PX_WPERRIDE PX_FINAL;
-	virtual PxArticulationJointReducedCoordinate& getJointA() const PX_WPERRIDE PX_FINAL;
-	virtual PxArticulationJointReducedCoordinate& getJointB() const PX_WPERRIDE PX_FINAL;
-	virtual PxArticulationAxis::Enum getAxisA() const PX_WPERRIDE PX_FINAL;
-	virtual PxArticulationAxis::Enum getAxisB() const PX_WPERRIDE PX_FINAL;
+	virtual PxArticulationReducedCoordinate& getArticulation() const PX_OVERRIDE PX_FINAL;
+	virtual PxReal getGearRatio() const PX_OVERRIDE PX_FINAL;
+	virtual void setGearRatio(PxReal gearRatio) PX_OVERRIDE PX_FINAL;
+	virtual PxReal getOffset() const PX_OVERRIDE PX_FINAL;
+	virtual void setOffset(PxReal offset) PX_OVERRIDE PX_FINAL;
+	virtual PxReal getNaturalFrequency() const PX_OVERRIDE PX_FINAL;
+	virtual void setNaturalFrequency(PxReal naturalFrequency) PX_OVERRIDE PX_FINAL;
+	virtual PxReal getDampingRatio() const PX_OVERRIDE PX_FINAL;
+	virtual void setDampingRatio(PxReal dampingRatio)  PX_OVERRIDE PX_FINAL;
+	virtual PxArticulationJointReducedCoordinate& getJointA() const PX_OVERRIDE PX_FINAL;
+	virtual PxArticulationJointReducedCoordinate& getJointB() const PX_OVERRIDE PX_FINAL;
+	virtual PxArticulationAxis::Enum getAxisA() const PX_OVERRIDE PX_FINAL;
+	virtual PxArticulationAxis::Enum getAxisB() const PX_OVERRIDE PX_FINAL;
 
 	//~PxArticulationMimicJoint
 

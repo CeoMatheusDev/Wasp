@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -13,7 +13,7 @@
 using namespace physx;
 using namespace Gu;
 
-// PT: mwped these functions to same file for imprwping code locality and easily reusing code (calling smaller functions from larger ones, see below)
+// PT: moved these functions to same file for improving code locality and easily reusing code (calling smaller functions from larger ones, see below)
 
 ///////////////////////////////////////////////////////////////////////////////
 

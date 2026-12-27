@@ -4,22 +4,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -164,7 +164,7 @@ void SpirvStream::validate()
         Kill(out, "bad schema, must be 0");
 }
 
-// Loop wper all the instructions, in order, processing each.
+// Loop over all the instructions, in order, processing each.
 // Boiler plate for each is handled here directly, the rest is dispatched.
 void SpirvStream::processInstructions()
 {
@@ -611,7 +611,7 @@ void SpirvStream::disassembleInstruction(Id resultId, Id /*typeId*/, Op opCode, 
                            strcmp(spv::E_SPV_AMD_shader_explicit_vertex_parameter, name) == 0 ||
                            strcmp(spv::E_SPV_AMD_gcn_shader, name) == 0) {
                     extInstSet = GLSLextAMDInst;
-                } else if (strcmp(spv::E_SPV_NV_sample_mask_wperride_cwperage, name) == 0 ||
+                } else if (strcmp(spv::E_SPV_NV_sample_mask_override_coverage, name) == 0 ||
                           strcmp(spv::E_SPV_NV_geometry_shader_passthrough, name) == 0 ||
                           strcmp(spv::E_SPV_NV_viewport_array2, name) == 0 ||
                           strcmp(spv::E_SPV_NVX_multiview_per_view_attributes, name) == 0 ||
@@ -829,7 +829,7 @@ static const char* GLSLextAMDGetDebugNames(const char* name, unsigned entrypoint
 
 static const char* GLSLextNVGetDebugNames(const char* name, unsigned entrypoint)
 {
-    if (strcmp(name, spv::E_SPV_NV_sample_mask_wperride_cwperage) == 0 ||
+    if (strcmp(name, spv::E_SPV_NV_sample_mask_override_coverage) == 0 ||
         strcmp(name, spv::E_SPV_NV_geometry_shader_passthrough) == 0 ||
         strcmp(name, spv::E_ARB_shader_viewport_layer_array) == 0 ||
         strcmp(name, spv::E_SPV_NV_viewport_array2) == 0 ||
@@ -863,10 +863,10 @@ static const char* GLSLextNVGetDebugNames(const char* name, unsigned entrypoint)
         case (unsigned)Capability::FragmentBarycentricNV:       return "FragmentBarycentricNV";
         case (unsigned)Capability::MeshShadingNV:               return "MeshShadingNV";
         case (unsigned)Capability::ImageFootprintNV:            return "ImageFootprintNV";
-        case (unsigned)Capability::SampleMaskWperrideCwperageNV:return "SampleMaskWperrideCwperageNV";
+        case (unsigned)Capability::SampleMaskOverrideCoverageNV:return "SampleMaskOverrideCoverageNV";
 
         // NV Decorations
-        case (unsigned)Decoration::WperrideCwperageNV:          return "WperrideCwperageNV";
+        case (unsigned)Decoration::OverrideCoverageNV:          return "OverrideCoverageNV";
         case (unsigned)Decoration::PassthroughNV:               return "PassthroughNV";
         case (unsigned)Decoration::ViewportRelativeNV:          return "ViewportRelativeNV";
         case (unsigned)Decoration::SecondaryViewportRelativeNV: return "SecondaryViewportRelativeNV";

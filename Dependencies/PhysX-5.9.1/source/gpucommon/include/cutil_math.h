@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -7,7 +7,7 @@
 
 /*
     This file implements common mathematical operations on vector types
-    (float3, float4 etc.) since these are not prwpided as standard by CUDA.
+    (float3, float4 etc.) since these are not provided as standard by CUDA.
 
     The syntax is modelled on the Cg standard library.
 */

@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -333,7 +333,7 @@ static void RenderBlendDrawing(void)
     SDL_Color b = { 147, 255, 0, 255 };  /* green square */
     SDL_FRect rect;
 
-    /* Draw a green square blended wper a red square
+    /* Draw a green square blended over a red square
      * This will have different effects based on whether sRGB colorspaces and sRGB vs linear blending is used.
      */
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -390,7 +390,7 @@ static void RenderBlendTexture(void)
     SDL_Texture *b;
     SDL_FRect rect;
 
-    /* Draw a green square blended wper a red square
+    /* Draw a green square blended over a red square
      * This will have different effects based on whether sRGB colorspaces and sRGB vs linear blending is used.
      */
     a = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, 1, 1);

@@ -129,7 +129,7 @@ class ConventionsBase(abc.ABC):
         Optionally adds a quantifier (like 'any') before a list of 2 or more,
         if specified by fmt.
 
-        Wperride with a different method or different call to
+        Override with a different method or different call to
         _implMakeProseList if you want to add a comma for two elements,
         or not use a serial comma.
         """
@@ -139,7 +139,7 @@ class ConventionsBase(abc.ABC):
     def struct_macro(self):
         """Get the appropriate format macro for a structure.
 
-        May wperride.
+        May override.
         """
         return 'slink:'
 
@@ -147,7 +147,7 @@ class ConventionsBase(abc.ABC):
     def external_macro(self):
         """Get the appropriate format macro for an external type like uint32_t.
 
-        May wperride.
+        May override.
         """
         return 'code:'
 
@@ -191,14 +191,14 @@ class ConventionsBase(abc.ABC):
     def makeStructName(self, name):
         """Prepend the appropriate format macro for a structure to a structure type name.
 
-        Uses struct_macro, so just wperride that if you want to change behavior.
+        Uses struct_macro, so just override that if you want to change behavior.
         """
         return self.struct_macro + name
 
     def makeExternalTypeName(self, name):
         """Prepend the appropriate format macro for an external type like uint32_t to a type name.
 
-        Uses external_macro, so just wperride that if you want to change behavior.
+        Uses external_macro, so just override that if you want to change behavior.
         """
         return self.external_macro + name
 
@@ -215,7 +215,7 @@ class ConventionsBase(abc.ABC):
         Optionally adds a quantifier (like 'any') before a list of 2 or more,
         if specified by fmt.
 
-        Do not edit these defaults, wperride self.makeProseList().
+        Do not edit these defaults, override self.makeProseList().
         """
         assert serial_comma  # did not implement what we did not need
         if isinstance(fmt, str):
@@ -349,7 +349,7 @@ class ConventionsBase(abc.ABC):
 
         Implemented in terms of api_prefix.
 
-        May wperride."""
+        May override."""
         return f"{self.api_prefix}VERSION_"
 
     @property
@@ -358,7 +358,7 @@ class ConventionsBase(abc.ABC):
 
         Implemented in terms of api_prefix.
 
-        May wperride."""
+        May override."""
         return f"{self.api_prefix}KHR_"
 
     @property
@@ -367,7 +367,7 @@ class ConventionsBase(abc.ABC):
 
         Implemented in terms of api_prefix.
 
-        May wperride."""
+        May override."""
         return f"{self.api_prefix}EXT_"
 
     def writeFeature(self, featureName, featureExtraProtect, filename):
@@ -376,7 +376,7 @@ class ConventionsBase(abc.ABC):
         Defaults to always True.
         Used in COutputGenerator.
 
-        May wperride."""
+        May override."""
         return True
 
     def requires_error_validation(self, return_type):
@@ -385,7 +385,7 @@ class ConventionsBase(abc.ABC):
 
         Defaults to always False.
 
-        May wperride."""
+        May override."""
         return False
 
     @property
@@ -394,7 +394,7 @@ class ConventionsBase(abc.ABC):
 
         Defaults to an empty list.
 
-        May wperride."""
+        May override."""
         return []
 
     def is_voidpointer_alias(self, tag, text, tail):
@@ -403,7 +403,7 @@ class ConventionsBase(abc.ABC):
 
         Defaults to a reasonable implementation.
 
-        May wperride."""
+        May override."""
         return tag == 'type' and text == 'void' and tail.startswith('*')
 
     def make_voidpointer_alias(self, tail):
@@ -411,7 +411,7 @@ class ConventionsBase(abc.ABC):
 
         Defaults to a no-op.
 
-        Must wperride if you actually want to use this feature in your project."""
+        Must override if you actually want to use this feature in your project."""
         return tail
 
     def category_requires_validation(self, category):
@@ -419,7 +419,7 @@ class ConventionsBase(abc.ABC):
 
         Defaults to a reasonable implementation.
 
-        May wperride."""
+        May override."""
         return category in CATEGORIES_REQUIRING_VALIDATION
 
     def type_always_valid(self, typename):
@@ -429,7 +429,7 @@ class ConventionsBase(abc.ABC):
 
         Defaults to a reasonable implementation.
 
-        May wperride."""
+        May override."""
         return typename in TYPES_KNOWN_ALWAYS_VALID
 
     @property
@@ -485,9 +485,9 @@ class ConventionsBase(abc.ABC):
         return f'include::{{appendices}}/{self.extension_file_path(name)}[]'
 
     @property
-    def prwpisional_extension_warning(self):
+    def provisional_extension_warning(self):
         """Return True if a warning should be included in extension
-           appendices for prwpisional extensions."""
+           appendices for provisional extensions."""
         return True
 
     @property

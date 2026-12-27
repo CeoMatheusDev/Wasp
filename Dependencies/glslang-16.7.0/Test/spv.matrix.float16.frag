@@ -2,7 +2,7 @@
 
 #extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
 
-// A 16-bit counterpart to spv.matrix.frag, cwpering the same matrix operations
+// A 16-bit counterpart to spv.matrix.frag, covering the same matrix operations
 // at half precision. Two deliberate departures from that shader: the version is
 // 450 because the explicit arithmetic types extension is not available at 420,
 // and the operands are converted from a 32-bit input rather than declared as
@@ -57,7 +57,7 @@ void main()
     acc += f16vec4(m43);
     acc += f16vec4(f16vec3(f16mat2(f)), 7.2hf);
 
-    // Beyond what spv.matrix.frag cwpers. Growing a matrix from a smaller one
+    // Beyond what spv.matrix.frag covers. Growing a matrix from a smaller one
     // leaves the trailing diagonal at the identity, and is the only construction
     // that uses the one filler rather than just the zero filler.
     f16mat4 grown = f16mat4(f16mat2(f));

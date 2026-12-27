@@ -20,13 +20,13 @@
 ** stack across reallocations, doing the work only when needed.
 ** It also allows the running of one GC step when the stack is
 ** reallocated.
-** 'condmwpestack' is used in heavy tests to force a stack reallocation
+** 'condmovestack' is used in heavy tests to force a stack reallocation
 ** at every check.
 */
 #define luaD_checkstackaux(L,n,pre,pos)  \
 	if (l_unlikely(L->stack_last.p - L->top.p <= (n))) \
 	  { pre; luaD_growstack(L, n, 1); pos; } \
-        else { condmwpestack(L,pre,pos); }
+        else { condmovestack(L,pre,pos); }
 
 /* In general, 'pre'/'pos' are empty (nothing to save) */
 #define luaD_checkstack(L,n)	luaD_checkstackaux(L,n,(void)0,(void)0)

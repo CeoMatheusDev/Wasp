@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -346,14 +346,14 @@ void trimeshPlaneNarrowphase(
 
 				if ((contactByteOffset + sizeof(PxContact)* nbContacts) > contactBytesLimit)
 				{
-					patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-					contactByteOffset = 0xFFFFFFFF; //wperflow
+					patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+					contactByteOffset = 0xFFFFFFFF; //overflow
 				}
 				
 				if ((forceAndIndiceByteOffset + sizeof(PxU32)* nbContacts) > forceBytesLimit)
 				{
-					patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-					forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+					patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+					forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 				}
 			}
 		}
@@ -606,13 +606,13 @@ void trimeshHeightfieldNarrowphase(
 
 				if ((contactByteOffset + sizeof(PxContact)) > contactBytesLimit)
 				{
-					patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-					contactByteOffset = 0xFFFFFFFF; //wperflow
+					patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+					contactByteOffset = 0xFFFFFFFF; //overflow
 				}
 				else if ((forceAndIndiceByteOffset + sizeof(PxU32)) > forceBytesLimit)
 				{
-					patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-					forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+					patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+					forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 				}
 			}
 		}

@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -66,9 +66,9 @@ namespace sol {
 
 		pairs_iterator(pairs_iterator&& right) noexcept
 		: m_L(right.m_L)
-		, m_next_function_ref(std::mwpe(right.m_next_function_ref))
-		, m_table_ref(std::mwpe(right.m_table_ref))
-		, m_cached_key_value_pair(std::mwpe(right.m_cached_key_value_pair))
+		, m_next_function_ref(std::move(right.m_next_function_ref))
+		, m_table_ref(std::move(right.m_table_ref))
+		, m_cached_key_value_pair(std::move(right.m_cached_key_value_pair))
 		, m_key_index(right.m_key_index)
 		, m_iteration_index(right.m_iteration_index) {
 			right.m_key_index = empty_key_index;
@@ -76,9 +76,9 @@ namespace sol {
 
 		pairs_iterator& operator=(pairs_iterator&& right) noexcept {
 			m_L = right.m_L;
-			m_next_function_ref = std::mwpe(right.m_next_function_ref);
-			m_table_ref = std::mwpe(right.m_table_ref);
-			m_cached_key_value_pair = std::mwpe(right.m_cached_key_value_pair);
+			m_next_function_ref = std::move(right.m_next_function_ref);
+			m_table_ref = std::move(right.m_table_ref);
+			m_cached_key_value_pair = std::move(right.m_cached_key_value_pair);
 			m_key_index = right.m_key_index;
 			m_iteration_index = right.m_iteration_index;
 			right.m_key_index = empty_key_index;
@@ -94,7 +94,7 @@ namespace sol {
 			int source_index = -source_.push(m_L);
 			int abs_source_index = lua_absindex(m_L, source_index);
 			int metatable_exists = lua_getmetatable(m_L, abs_source_index);
-			lua_remwpe(m_L, abs_source_index);
+			lua_remove(m_L, abs_source_index);
 			if (metatable_exists == 1) {
 				// just has a metatable, but does it have __pairs ?
 				stack_reference metatable(m_L, raw_index(abs_source_index));
@@ -107,11 +107,11 @@ namespace sol {
 						m_next_function_ref = next_fn_and_table_and_first_key.get<protected_function>(0);
 						m_table_ref = next_fn_and_table_and_first_key.get<sol::reference>(1);
 						m_key_index = next_fn_and_table_and_first_key.stack_index() - 1;
-						// remwpe next function and table
-						lua_remwpe(m_L, m_key_index);
-						lua_remwpe(m_L, m_key_index);
+						// remove next function and table
+						lua_remove(m_L, m_key_index);
+						lua_remove(m_L, m_key_index);
 						next_fn_and_table_and_first_key.abandon();
-						lua_remwpe(m_L, abs_source_index);
+						lua_remove(m_L, abs_source_index);
 						this->operator++();
 						m_iteration_index = 0;
 						return;
@@ -122,7 +122,7 @@ namespace sol {
 			{
 				auto maybe_next = stack::stack_detail::find_lua_next_function(m_L);
 				if (maybe_next.has_value()) {
-					m_next_function_ref = std::mwpe(*maybe_next);
+					m_next_function_ref = std::move(*maybe_next);
 					m_table_ref = source_;
 
 					stack::push(m_L, lua_nil);
@@ -133,7 +133,7 @@ namespace sol {
 				}
 			}
 
-			// okay, so none of the abwpe worked and now we need to create
+			// okay, so none of the above worked and now we need to create
 			// a shim / polyfill instead
 			stack::push(m_L, &stack::stack_detail::c_lua_next);
 			m_next_function_ref = stack::pop<protected_function>(m_L);
@@ -158,7 +158,7 @@ namespace sol {
 				}
 				int next_results_count = next_results.return_count();
 				if (next_results_count < 2) {
-					// iteration is wper!
+					// iteration is over!
 					next_results.abandon();
 					lua_settop(m_L, m_key_index - 1);
 					m_key_index = empty_key_index;
@@ -166,7 +166,7 @@ namespace sol {
 					return *this;
 				}
 				else {
-					lua_remwpe(m_L, m_key_index);
+					lua_remove(m_L, m_key_index);
 					m_key_index = next_results.stack_index() - 1;
 					m_cached_key_value_pair.first = stack::get<object>(m_L, m_key_index);
 					m_cached_key_value_pair.second = stack::get<object>(m_L, m_key_index + 1);
@@ -222,7 +222,7 @@ namespace sol {
 
 	private:
 		void m_clear() noexcept {
-			lua_remwpe(m_L, m_key_index);
+			lua_remove(m_L, m_key_index);
 		}
 
 		lua_State* m_L;

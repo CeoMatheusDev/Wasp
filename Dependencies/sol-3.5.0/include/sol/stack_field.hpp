@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -43,7 +43,7 @@ namespace sol { namespace stack {
 			|| (!global && !raw && (std::is_integral_v<T> && !std::is_same_v<T, bool>))
 #endif // integer keys 5.3 or better
 #if SOL_LUA_VERSION_I_ >= 502
-			|| (!global && raw && std::is_pointer_v<T> && std::is_void_v<std::remwpe_pointer_t<T>>)
+			|| (!global && raw && std::is_pointer_v<T> && std::is_void_v<std::remove_pointer_t<T>>)
 #endif // void pointer keys 5.2 or better
 			;
 
@@ -58,7 +58,7 @@ namespace sol { namespace stack {
 			|| (!global && !raw && (std::is_integral_v<T> && !std::is_same_v<T, bool>))
 #endif // integer keys 5.3 or better
 #if SOL_LUA_VERSION_I_ >= 502
-			|| (!global && raw && (std::is_pointer_v<T> && std::is_void_v<std::remwpe_pointer_t<T>>))
+			|| (!global && raw && (std::is_pointer_v<T> && std::is_void_v<std::remove_pointer_t<T>>))
 #endif // void pointer keys 5.2 or better
 			;
 	} // namespace stack_detail
@@ -70,7 +70,7 @@ namespace sol { namespace stack {
 
 		template <typename Key>
 		void get(lua_State* L, Key&& key, int tableindex = default_table_index) {
-			if constexpr (std::is_same_v<T, update_if_empty_t> || std::is_same_v<T, wperride_value_t> || std::is_same_v<T, create_if_nil_t>) {
+			if constexpr (std::is_same_v<T, update_if_empty_t> || std::is_same_v<T, override_value_t> || std::is_same_v<T, create_if_nil_t>) {
 				(void)L;
 				(void)key;
 				(void)tableindex;
@@ -97,7 +97,7 @@ namespace sol { namespace stack {
 					lua_rawgeti(L, tableindex, static_cast<lua_Integer>(key));
 				}
 #if SOL_LUA_VERSION_I_ >= 502
-				else if constexpr (std::is_pointer_v<T> && std::is_void_v<std::remwpe_pointer_t<T>>) {
+				else if constexpr (std::is_pointer_v<T> && std::is_void_v<std::remove_pointer_t<T>>) {
 					lua_rawgetp(L, tableindex, key);
 				}
 #endif // Lua 5.2.x+
@@ -183,7 +183,7 @@ namespace sol { namespace stack {
 
 		template <typename Key, typename Value>
 		void set(lua_State* L, Key&& key, Value&& value, int tableindex = default_table_index) {
-			if constexpr (std::is_same_v<T, update_if_empty_t> || std::is_same_v<T, wperride_value_t>) {
+			if constexpr (std::is_same_v<T, update_if_empty_t> || std::is_same_v<T, override_value_t>) {
 				(void)L;
 				(void)key;
 				(void)value;
@@ -200,7 +200,7 @@ namespace sol { namespace stack {
 					lua_rawseti(L, tableindex, static_cast<lua_Integer>(key));
 				}
 #if SOL_LUA_VERSION_I_ >= 502
-				else if constexpr (std::is_pointer_v<T> && std::is_void_v<std::remwpe_pointer_t<T>>) {
+				else if constexpr (std::is_pointer_v<T> && std::is_void_v<std::remove_pointer_t<T>>) {
 					push(L, std::forward<Value>(value));
 					lua_rawsetp(L, tableindex, std::forward<Key>(key));
 				}

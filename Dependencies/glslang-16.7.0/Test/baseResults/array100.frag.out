@@ -11,7 +11,7 @@ ERROR: 0:25: 'array assignment' : not supported for this version or the enabled 
 ERROR: 0:25: 'assign' :  cannot convert from ' global 4-element array of mediump float' to ' global 5-element array of mediump float'
 ERROR: 0:26: 'array assignment' : not supported for this version or the enabled extensions 
 ERROR: 0:26: 'assign' :  cannot convert from ' global 4-element array of mediump float' to ' global unsized 1-element array of mediump float'
-ERROR: 0:28: 'foo' : no matching wperloaded function found 
+ERROR: 0:28: 'foo' : no matching overloaded function found 
 ERROR: 0:31: 'arrayed constructor' : not supported for this version or the enabled extensions 
 ERROR: 0:31: 'array comparison' : not supported for this version or the enabled extensions 
 ERROR: 0:35: '[' :  array index out of range '5'
@@ -55,14 +55,14 @@ ERROR: node is still EOpNull!
 0:16    Function Parameters: 
 0:?     Sequence
 0:?       Sequence
-0:21        mwpe second child to first child ( temp mediump float)
+0:21        move second child to first child ( temp mediump float)
 0:21          direct index ( temp mediump float)
 0:21            'gu' ( temp 2-element array of mediump float)
 0:21            Constant:
 0:21              2 (const int)
 0:21          Constant:
 0:21            4.000000
-0:24      mwpe second child to first child ( temp 4-element array of mediump float)
+0:24      move second child to first child ( temp 4-element array of mediump float)
 0:24        'g4' ( global 4-element array of mediump float)
 0:24        Function Call: foo(f1[5]; ( global 4-element array of mediump float)
 0:24          'g5' ( global 5-element array of mediump float)
@@ -82,14 +82,14 @@ ERROR: node is still EOpNull!
 0:31            4.000000
 0:31          'g4' ( global 4-element array of mediump float)
 0:31        true case
-0:32        mwpe second child to first child ( temp mediump float)
+0:32        move second child to first child ( temp mediump float)
 0:32          direct index ( temp mediump float)
 0:32            'gu' ( global unsized 1-element array of mediump float)
 0:32            Constant:
 0:32              0 (const int)
 0:32          Constant:
 0:32            2.000000
-0:35      mwpe second child to first child ( temp mediump float)
+0:35      move second child to first child ( temp mediump float)
 0:35        direct index ( temp mediump float)
 0:35          'u' ( temp 5-element array of mediump float)
 0:35          Constant:
@@ -98,7 +98,7 @@ ERROR: node is still EOpNull!
 0:35          5.000000
 0:36      Function Call: foo(f1[5]; ( global 4-element array of mediump float)
 0:36        'u' ( temp 5-element array of mediump float)
-0:38      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:38      move second child to first child ( temp mediump 4-component vector of float)
 0:38        direct index ( temp mediump 4-component vector of float FragData)
 0:38          'gl_FragData' ( fragColor 32-element array of mediump 4-component vector of float FragData)
 0:38          Constant:
@@ -108,7 +108,7 @@ ERROR: node is still EOpNull!
 0:38          1.000000
 0:38          1.000000
 0:38          1.000000
-0:39      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:39      move second child to first child ( temp mediump 4-component vector of float)
 0:39        direct index ( temp mediump 4-component vector of float FragData)
 0:39          'gl_FragData' ( fragColor 32-element array of mediump 4-component vector of float FragData)
 0:39          Constant:
@@ -118,7 +118,7 @@ ERROR: node is still EOpNull!
 0:39          1.000000
 0:39          1.000000
 0:39          1.000000
-0:40      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:40      move second child to first child ( temp mediump 4-component vector of float)
 0:40        direct index ( temp mediump 4-component vector of float FragData)
 0:40          'gl_FragData' ( fragColor 32-element array of mediump 4-component vector of float FragData)
 0:40          Constant:
@@ -139,16 +139,16 @@ ERROR: node is still EOpNull!
 0:63  Function Definition: bar11( ( global void)
 0:63    Function Parameters: 
 0:?     Sequence
-0:66      mwpe second child to first child ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
+0:66      move second child to first child ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:66        's1' ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:66        's2' ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:67      Function Call: bar10(struct-SB-vf4-struct-SA-vf3-vf2[4]11; ( global void)
 0:67        's1' ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
-0:68      mwpe second child to first child ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
+0:68      move second child to first child ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:68        's2' ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:68        Function Call: bar9( ( global structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:69      Sequence
-0:69        mwpe second child to first child ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
+0:69        move second child to first child ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:69          'initSb' ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:69          's1' ( temp structure{ global mediump 4-component vector of float v4,  global structure{ global mediump 3-component vector of float v3,  global 4-element array of mediump 2-component vector of float v2} sa})
 0:?   Linker Objects
@@ -192,14 +192,14 @@ ERROR: node is still EOpNull!
 0:16    Function Parameters: 
 0:?     Sequence
 0:?       Sequence
-0:21        mwpe second child to first child ( temp mediump float)
+0:21        move second child to first child ( temp mediump float)
 0:21          direct index ( temp mediump float)
 0:21            'gu' ( temp 2-element array of mediump float)
 0:21            Constant:
 0:21              2 (const int)
 0:21          Constant:
 0:21            4.000000
-0:24      mwpe second child to first child ( temp 4-element array of mediump float)
+0:24      move second child to first child ( temp 4-element array of mediump float)
 0:24        'g4' ( global 4-element array of mediump float)
 0:24        Function Call: foo(f1[5]; ( global 4-element array of mediump float)
 0:24          'g5' ( global 5-element array of mediump float)
@@ -219,14 +219,14 @@ ERROR: node is still EOpNull!
 0:31            4.000000
 0:31          'g4' ( global 4-element array of mediump float)
 0:31        true case
-0:32        mwpe second child to first child ( temp mediump float)
+0:32        move second child to first child ( temp mediump float)
 0:32          direct index ( temp mediump float)
 0:32            'gu' ( global 1-element array of mediump float)
 0:32            Constant:
 0:32              0 (const int)
 0:32          Constant:
 0:32            2.000000
-0:35      mwpe second child to first child ( temp mediump float)
+0:35      move second child to first child ( temp mediump float)
 0:35        direct index ( temp mediump float)
 0:35          'u' ( temp 5-element array of mediump float)
 0:35          Constant:
@@ -235,7 +235,7 @@ ERROR: node is still EOpNull!
 0:35          5.000000
 0:36      Function Call: foo(f1[5]; ( global 4-element array of mediump float)
 0:36        'u' ( temp 5-element array of mediump float)
-0:38      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:38      move second child to first child ( temp mediump 4-component vector of float)
 0:38        direct index ( temp mediump 4-component vector of float FragData)
 0:38          'gl_FragData' ( fragColor 32-element array of mediump 4-component vector of float FragData)
 0:38          Constant:
@@ -245,7 +245,7 @@ ERROR: node is still EOpNull!
 0:38          1.000000
 0:38          1.000000
 0:38          1.000000
-0:39      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:39      move second child to first child ( temp mediump 4-component vector of float)
 0:39        direct index ( temp mediump 4-component vector of float FragData)
 0:39          'gl_FragData' ( fragColor 32-element array of mediump 4-component vector of float FragData)
 0:39          Constant:
@@ -255,7 +255,7 @@ ERROR: node is still EOpNull!
 0:39          1.000000
 0:39          1.000000
 0:39          1.000000
-0:40      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:40      move second child to first child ( temp mediump 4-component vector of float)
 0:40        direct index ( temp mediump 4-component vector of float FragData)
 0:40          'gl_FragData' ( fragColor 32-element array of mediump 4-component vector of float FragData)
 0:40          Constant:

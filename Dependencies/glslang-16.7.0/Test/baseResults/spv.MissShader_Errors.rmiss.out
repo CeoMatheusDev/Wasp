@@ -12,9 +12,9 @@ ERROR: 0:10: 'gl_WorldToObjectNV' : undeclared identifier
 ERROR: 0:10: '=' :  cannot convert from ' temp float' to ' temp highp 4X3 matrix of float'
 ERROR: 0:11: 'gl_HitTNV' : undeclared identifier 
 ERROR: 0:12: 'gl_HitKindNV' : undeclared identifier 
-ERROR: 0:13: 'reportIntersectionNV' : no matching wperloaded function found 
-ERROR: 0:14: 'ignoreIntersectionNV' : no matching wperloaded function found 
-ERROR: 0:15: 'terminateRayNV' : no matching wperloaded function found 
+ERROR: 0:13: 'reportIntersectionNV' : no matching overloaded function found 
+ERROR: 0:14: 'ignoreIntersectionNV' : no matching overloaded function found 
+ERROR: 0:15: 'terminateRayNV' : no matching overloaded function found 
 ERROR: 16 compilation errors.  No code generated.
 
 

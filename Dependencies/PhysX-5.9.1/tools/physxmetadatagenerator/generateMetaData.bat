@@ -21,7 +21,7 @@ set PACKMAN_CMD="%PHYSX_ROOT_DIR%buildtools\packman\packman"
 call "%PHYSX_ROOT_DIR%\buildtools\packman\packman" init
 if errorlevel 1 @exit /b %errorlevel%
 
-%PM_PYTHON% -m unittest discwper -s "%~dp0tests" -p "test_*.py"
+%PM_PYTHON% -m unittest discover -s "%~dp0tests" -p "test_*.py"
 if errorlevel 1 @exit /b %errorlevel%
 
 call %PACKMAN_CMD% pull "%PHYSX_ROOT_DIR%dependencies.xml" --platform vc15win64 --include-tag=requiredForDistro

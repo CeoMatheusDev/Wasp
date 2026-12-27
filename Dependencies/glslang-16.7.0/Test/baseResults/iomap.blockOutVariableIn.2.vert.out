@@ -4,7 +4,7 @@ Shader version: 440
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        a1: direct index for structure ( out 4-component vector of float)
 0:11          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:11          Constant:
@@ -14,7 +14,7 @@ Shader version: 440
 0:11          1.000000
 0:11          1.000000
 0:11          1.000000
-0:12      mwpe second child to first child ( temp 2-component vector of float)
+0:12      move second child to first child ( temp 2-component vector of float)
 0:12        a2: direct index for structure ( out 2-component vector of float)
 0:12          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:12          Constant:
@@ -22,7 +22,7 @@ Shader version: 440
 0:12        Constant:
 0:12          0.500000
 0:12          0.500000
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:13          'anon@1' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:13          Constant:
@@ -48,19 +48,19 @@ output primitive = triangle_strip
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp 4-component vector of float)
+0:14      move second child to first child ( temp 4-component vector of float)
 0:14        'a1' (layout( location=0 stream=0) out 4-component vector of float)
 0:14        direct index (layout( location=0) temp 4-component vector of float)
 0:14          'in_a1' (layout( location=0) in 3-element array of 4-component vector of float)
 0:14          Constant:
 0:14            0 (const int)
-0:15      mwpe second child to first child ( temp 2-component vector of float)
+0:15      move second child to first child ( temp 2-component vector of float)
 0:15        'a2' (layout( location=1 stream=0) out 2-component vector of float)
 0:15        direct index (layout( location=1) temp 2-component vector of float)
 0:15          'in_a2' (layout( location=1) in 3-element array of 2-component vector of float)
 0:15          Constant:
 0:15            0 (const int)
-0:16      mwpe second child to first child ( temp 4-component vector of float)
+0:16      move second child to first child ( temp 4-component vector of float)
 0:16        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:16          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:16          Constant:
@@ -71,19 +71,19 @@ output primitive = triangle_strip
 0:16          1.000000
 0:16          1.000000
 0:17      EmitVertex ( global void)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        'a1' (layout( location=0 stream=0) out 4-component vector of float)
 0:19        direct index (layout( location=0) temp 4-component vector of float)
 0:19          'in_a1' (layout( location=0) in 3-element array of 4-component vector of float)
 0:19          Constant:
 0:19            1 (const int)
-0:20      mwpe second child to first child ( temp 2-component vector of float)
+0:20      move second child to first child ( temp 2-component vector of float)
 0:20        'a2' (layout( location=1 stream=0) out 2-component vector of float)
 0:20        direct index (layout( location=1) temp 2-component vector of float)
 0:20          'in_a2' (layout( location=1) in 3-element array of 2-component vector of float)
 0:20          Constant:
 0:20            1 (const int)
-0:21      mwpe second child to first child ( temp 4-component vector of float)
+0:21      move second child to first child ( temp 4-component vector of float)
 0:21        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:21          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:21          Constant:
@@ -94,19 +94,19 @@ output primitive = triangle_strip
 0:21          1.000000
 0:21          1.000000
 0:22      EmitVertex ( global void)
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'a1' (layout( location=0 stream=0) out 4-component vector of float)
 0:24        direct index (layout( location=0) temp 4-component vector of float)
 0:24          'in_a1' (layout( location=0) in 3-element array of 4-component vector of float)
 0:24          Constant:
 0:24            2 (const int)
-0:25      mwpe second child to first child ( temp 2-component vector of float)
+0:25      move second child to first child ( temp 2-component vector of float)
 0:25        'a2' (layout( location=1 stream=0) out 2-component vector of float)
 0:25        direct index (layout( location=1) temp 2-component vector of float)
 0:25          'in_a2' (layout( location=1) in 3-element array of 2-component vector of float)
 0:25          Constant:
 0:25            2 (const int)
-0:26      mwpe second child to first child ( temp 4-component vector of float)
+0:26      move second child to first child ( temp 4-component vector of float)
 0:26        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:26          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:26          Constant:
@@ -136,7 +136,7 @@ Shader version: 440
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        a1: direct index for structure ( out 4-component vector of float)
 0:11          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:11          Constant:
@@ -146,7 +146,7 @@ Shader version: 440
 0:11          1.000000
 0:11          1.000000
 0:11          1.000000
-0:12      mwpe second child to first child ( temp 2-component vector of float)
+0:12      move second child to first child ( temp 2-component vector of float)
 0:12        a2: direct index for structure ( out 2-component vector of float)
 0:12          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:12          Constant:
@@ -154,7 +154,7 @@ Shader version: 440
 0:12        Constant:
 0:12          0.500000
 0:12          0.500000
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:13          'anon@1' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:13          Constant:
@@ -178,19 +178,19 @@ output primitive = triangle_strip
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp 4-component vector of float)
+0:14      move second child to first child ( temp 4-component vector of float)
 0:14        'a1' (layout( location=0 stream=0) out 4-component vector of float)
 0:14        direct index (layout( location=0) temp 4-component vector of float)
 0:14          'in_a1' (layout( location=0) in 3-element array of 4-component vector of float)
 0:14          Constant:
 0:14            0 (const int)
-0:15      mwpe second child to first child ( temp 2-component vector of float)
+0:15      move second child to first child ( temp 2-component vector of float)
 0:15        'a2' (layout( location=1 stream=0) out 2-component vector of float)
 0:15        direct index (layout( location=1) temp 2-component vector of float)
 0:15          'in_a2' (layout( location=1) in 3-element array of 2-component vector of float)
 0:15          Constant:
 0:15            0 (const int)
-0:16      mwpe second child to first child ( temp 4-component vector of float)
+0:16      move second child to first child ( temp 4-component vector of float)
 0:16        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:16          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance})
 0:16          Constant:
@@ -201,19 +201,19 @@ output primitive = triangle_strip
 0:16          1.000000
 0:16          1.000000
 0:17      EmitVertex ( global void)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        'a1' (layout( location=0 stream=0) out 4-component vector of float)
 0:19        direct index (layout( location=0) temp 4-component vector of float)
 0:19          'in_a1' (layout( location=0) in 3-element array of 4-component vector of float)
 0:19          Constant:
 0:19            1 (const int)
-0:20      mwpe second child to first child ( temp 2-component vector of float)
+0:20      move second child to first child ( temp 2-component vector of float)
 0:20        'a2' (layout( location=1 stream=0) out 2-component vector of float)
 0:20        direct index (layout( location=1) temp 2-component vector of float)
 0:20          'in_a2' (layout( location=1) in 3-element array of 2-component vector of float)
 0:20          Constant:
 0:20            1 (const int)
-0:21      mwpe second child to first child ( temp 4-component vector of float)
+0:21      move second child to first child ( temp 4-component vector of float)
 0:21        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:21          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance})
 0:21          Constant:
@@ -224,19 +224,19 @@ output primitive = triangle_strip
 0:21          1.000000
 0:21          1.000000
 0:22      EmitVertex ( global void)
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'a1' (layout( location=0 stream=0) out 4-component vector of float)
 0:24        direct index (layout( location=0) temp 4-component vector of float)
 0:24          'in_a1' (layout( location=0) in 3-element array of 4-component vector of float)
 0:24          Constant:
 0:24            2 (const int)
-0:25      mwpe second child to first child ( temp 2-component vector of float)
+0:25      move second child to first child ( temp 2-component vector of float)
 0:25        'a2' (layout( location=1 stream=0) out 2-component vector of float)
 0:25        direct index (layout( location=1) temp 2-component vector of float)
 0:25          'in_a2' (layout( location=1) in 3-element array of 2-component vector of float)
 0:25          Constant:
 0:25            2 (const int)
-0:26      mwpe second child to first child ( temp 4-component vector of float)
+0:26      move second child to first child ( temp 4-component vector of float)
 0:26        gl_Position: direct index for structure (layout( stream=0) gl_Position 4-component vector of float Position)
 0:26          'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize float PointSize gl_PointSize, layout( stream=0) out 1-element array of float ClipDistance gl_ClipDistance})
 0:26          Constant:

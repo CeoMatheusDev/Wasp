@@ -5,7 +5,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, prwpided that this notice
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -22,7 +22,7 @@
 /*
  * Table of constants for 2/pi, 396 Hex digits (476 decimal) of 2/pi
  */
-static const int32_t two_wper_pi[] = {
+static const int32_t two_over_pi[] = {
 0xA2F983, 0x6E4E44, 0x1529FC, 0x2757D1, 0xF534DD, 0xC0DB62,
 0x95993C, 0x439041, 0xFE5163, 0xABDEBB, 0xC561B7, 0x246E3A,
 0x424DD2, 0xE00649, 0x2EEA09, 0xD1921C, 0xFE1DEB, 0x1CB129,
@@ -126,7 +126,7 @@ int32_t attribute_hidden __ieee754_rem_pio2(double x, double *y)
 		    GET_HIGH_WORD(high,y[0]);
 		    i = j-((high>>20)&0x7ff);
 		    if(i>49)  {	/* 3rd iteration need, 151 bits acc */
-		    	t  = r;	/* will cwper all possible cases */
+		    	t  = r;	/* will cover all possible cases */
 		    	w  = fn*pio2_3;
 		    	r  = t-w;
 		    	w  = fn*pio2_3t-((t-r)-w);
@@ -156,7 +156,7 @@ int32_t attribute_hidden __ieee754_rem_pio2(double x, double *y)
 	tx[2] = z;
 	nx = 3;
 	while((nx > 0) && tx[nx-1]==zero) nx--;	/* skip zero term */
-	n  =  __kernel_rem_pio2(tx,y,e0,nx,2,two_wper_pi);
+	n  =  __kernel_rem_pio2(tx,y,e0,nx,2,two_over_pi);
 	if(hx<0) {y[0] = -y[0]; y[1] = -y[1]; return -n;}
 	return n;
 }

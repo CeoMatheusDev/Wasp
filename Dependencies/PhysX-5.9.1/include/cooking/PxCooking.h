@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,7 +57,7 @@ struct PxConvexMeshCookingResult
 		ePOLYGONS_LIMIT_REACHED,
 
 		/**
-		\brief Something unrecwperable happened. Check the error stream to find out what.
+		\brief Something unrecoverable happened. Check the error stream to find out what.
 		*/
 		eFAILURE,
 
@@ -102,12 +102,12 @@ struct PxTriangleMeshCookingResult
 		eLARGE_TRIANGLE,
 
 		/**
-		\brief The mesh cleaning operation remwped all triangles, resulting in an empty mesh.
+		\brief The mesh cleaning operation removed all triangles, resulting in an empty mesh.
 		*/
 		eEMPTY_MESH,
 
 		/**
-		\brief Something unrecwperable happened. Check the error stream to find out what.
+		\brief Something unrecoverable happened. Check the error stream to find out what.
 		*/
 		eFAILURE
 	};
@@ -214,7 +214,7 @@ struct PxCookingParams
 
 	/**
 	\brief When true, the face remap table is not created.  This saves a significant amount of memory, but the SDK will
-		not be able to prwpide the remap information for internal mesh triangles returned by collisions, 
+		not be able to provide the remap information for internal mesh triangles returned by collisions, 
 		sweeps or raycasts hits.
 
 	<b>Default value:</b> false
@@ -254,7 +254,7 @@ struct PxCookingParams
 
 	/**
 	\brief Mesh weld tolerance. If mesh welding is enabled, this controls the distance at which vertices are welded.
-	If mesh welding is not enabled, this value defines the acceptance distance for mesh validation. Prwpided no two vertices are within this distance, the mesh is considered to be
+	If mesh welding is not enabled, this value defines the acceptance distance for mesh validation. Provided no two vertices are within this distance, the mesh is considered to be
 	clean. If not, a warning will be emitted. Having a clean, welded mesh is required to achieve the best possible performance.
 
 	The default vertex welding uses a snap-to-grid approach. This approach effectively truncates each vertex to integer values using meshWeldTolerance.
@@ -274,10 +274,10 @@ struct PxCookingParams
 
 	This is similar to areaTestEpsilon, but for the mesh cleaning operation. 
 
-	If the area of a triangle is below this value, the triangle will be remwped. This is only done when mesh cleaning is enabled,
+	If the area of a triangle is below this value, the triangle will be removed. This is only done when mesh cleaning is enabled,
 	i.e. when PxMeshPreprocessingFlag::eDISABLE_CLEAN_MESH is not set.
 
-	Default value is 0.0f to be consistent with previous PhysX versions, which only remwped triangles whose area
+	Default value is 0.0f to be consistent with previous PhysX versions, which only removed triangles whose area
 	was exactly zero.
 
 	\see PxMeshPreprocessingFlag::eDISABLE_CLEAN_MESH
@@ -291,8 +291,8 @@ struct PxCookingParams
 	/**
 	\brief Maximum edge length.
 
-	If an edge of a triangle is abwpe this value, a warning is sent to the error stream. This is only a check,
-	corresponding triangles are not remwped.
+	If an edge of a triangle is above this value, a warning is sent to the error stream. This is only a check,
+	corresponding triangles are not removed.
 	
 	This is only done when mesh cleaning is enabled, i.e. when PxMeshPreprocessingFlag::eDISABLE_CLEAN_MESH is not set.
 
@@ -472,7 +472,7 @@ PxCookConvexMesh() allows a mesh description to be cooked into a binary stream
 suitable for loading and performing collision detection at runtime.
 
 \note The number of vertices and the number of convex polygons in a cooked convex mesh is limited to 255.
-\note If those limits are exceeded in either the user-prwpided data or the final cooked mesh, an error is reported.
+\note If those limits are exceeded in either the user-provided data or the final cooked mesh, an error is reported.
 
 \param[in] params		The cooking parameters
 \param[in] desc			The convex mesh descriptor to read the mesh from.
@@ -525,7 +525,7 @@ PX_FORCE_INLINE	physx::PxConvexMesh* PxCreateConvexMesh(const physx::PxCookingPa
 /**
 \brief Verifies if the convex mesh is valid. Prints an error message for each inconsistency found.
 
-The convex mesh descriptor must contain an already created convex mesh - the vertices, indices and polygons must be prwpided.	
+The convex mesh descriptor must contain an already created convex mesh - the vertices, indices and polygons must be provided.	
 
 \note This function should be used if PxConvexFlag::eDISABLE_MESH_VALIDATION is planned to be used in release builds.
 
@@ -541,10 +541,10 @@ PX_C_EXPORT PX_PHYSX_COOKING_API	bool PxValidateConvexMesh(const physx::PxCookin
 /**
 \brief Compute hull polygons from given vertices and triangles. Polygons are needed for PxConvexMeshDesc rather than triangles.
 
-Please note that the resulting polygons may have different number of vertices. Some vertices may be remwped. 
+Please note that the resulting polygons may have different number of vertices. Some vertices may be removed. 
 The output vertices, indices and polygons must be used to construct a hull.
 
-The prwpided PxAllocatorCallback does allocate the out arrays. It is the user responsibility to deallocated those arrays.
+The provided PxAllocatorCallback does allocate the out arrays. It is the user responsibility to deallocated those arrays.
 
 \param[in] params			The cooking parameters
 \param[in] mesh				Simple triangle mesh containing vertices and triangles used to compute polygons.
@@ -774,7 +774,7 @@ This method computes that embedding information.
 \param[in] collisionMesh	A tetrahedral mesh that defines the shape of the collision mesh which is used for collision detection
 \param[in] collisionData	A data container that contains acceleration structures and surface information of the collision mesh
 \param[in] vertexToTet		Optional indices (array of integers) that specifies the index of the tetrahedron in the simulation mesh that 
-	contains a collision mesh vertex. If not prwpided, the embedding will be computed internally. If the simulation mesh is obtained from 
+	contains a collision mesh vertex. If not provided, the embedding will be computed internally. If the simulation mesh is obtained from 
 	PxTetMaker::createVoxelTetrahedronMesh, then the vertexToTet map createVoxelTetrahedronMesh returned should be used here.
 \return PxCollisionMeshMappingData pointer that describes how the collision mesh is embedded into the simulation mesh
 
@@ -811,7 +811,7 @@ PX_C_EXPORT PX_PHYSX_COOKING_API	physx::PxSimulationTetrahedronMeshData* PxCompu
 /**
 \brief Bundles all data required for deformable volume simulation
 
-Creates a container that prwpides everything to create a PxDeformableVolume
+Creates a container that provides everything to create a PxDeformableVolume
 
 \param[in] simulationMesh		The geometry (tetrahedral mesh) to be used as simulation mesh
 \param[in] simulationData		Additional non-tetmesh data that contains mass information etc. for the simulation mesh 

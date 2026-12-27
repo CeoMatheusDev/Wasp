@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -407,7 +407,11 @@ namespace WpRendering::Context
 		std::vector<VkImage> m_swapchainImages;
 		std::vector<VkImageView> m_swapchainImageViews;
 		std::vector<VkFramebuffer> m_backbufferFramebuffers;
-		VkImageLayout m_swapchainLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+		/* Tracked layout of each swapchain image (same order as
+		 * m_swapchainImages). Images are acquired in varying order, so a
+		 * single tracked layout would describe the wrong image after a
+		 * present: barriers must use the layout of the image they target. */
+		std::vector<VkImageLayout> m_swapchainLayouts;
 		VkRenderPass m_backbufferRenderPass = VK_NULL_HANDLE;
 
 		VkCommandPool m_commandPool = VK_NULL_HANDLE;

@@ -281,7 +281,7 @@ static int get_usage(uint8_t *report_descriptor, size_t size,
 		if (usage_page_found && usage_found)
 			return 0; /* success */
 
-		/* Skip wper this key and it's associated data */
+		/* Skip over this key and it's associated data */
 		i += data_len + key_size;
 	}
 
@@ -399,7 +399,7 @@ static wchar_t *get_usb_string(libusb_device_handle *dev, uint8_t idx)
 	   and will incorrectly convert any code points which require more
 	   than one UTF-16 character.
 
-	   Skip wper the first character (2-bytes).  */
+	   Skip over the first character (2-bytes).  */
 	len -= 2;
 	str = (wchar_t*) malloc((len / 2 + 1) * sizeof(wchar_t));
 	int i;
@@ -574,8 +574,8 @@ static void get_path(char (*result)[64], libusb_device *dev, int config_number, 
 		str[n] = '\0';
 	} else {
 		/* Likely impossible, but check: USB3.0 specs limit number of ports to 7 and buffer size here is 8 */
-		if (num_ports == LIBUSB_ERROR_WPERFLOW) {
-			LOG("make_path() failed. buffer wperflow error\n");
+		if (num_ports == LIBUSB_ERROR_OVERFLOW) {
+			LOG("make_path() failed. buffer overflow error\n");
 		} else {
 			LOG("make_path() failed. unknown error\n");
 		}
@@ -814,7 +814,7 @@ static uint16_t get_report_descriptor_size_from_interface_descriptors(const stru
 			break;
 		}
 
-		/* Iterate wper to the next Descriptor */
+		/* Iterate over to the next Descriptor */
 		extra_length -= extra[0];
 		extra += extra[0];
 	}
@@ -1016,7 +1016,7 @@ struct hid_device_info  HID_API_EXPORT *hid_enumerate(unsigned short vendor_id, 
 							/* TODO: have a runtime check for this section. */
 
 							/*
-							This section is remwped because it is too
+							This section is removed because it is too
 							invasive on the system. Getting a Usage Page
 							and Usage requires parsing the HID Report
 							descriptor. Getting a HID Report descriptor
@@ -1222,7 +1222,7 @@ static void *read_thread(void *param)
 			/* Break out of this loop only on fatal error.*/
 			if (res != LIBUSB_ERROR_BUSY &&
 			    res != LIBUSB_ERROR_TIMEOUT &&
-			    res != LIBUSB_ERROR_WPERFLOW &&
+			    res != LIBUSB_ERROR_OVERFLOW &&
 			    res != LIBUSB_ERROR_INTERRUPTED) {
 				dev->shutdown_thread = 1;
 				break;
@@ -2052,15 +2052,15 @@ static struct lang_map_entry lang_map[] = {
 	LANG("Portuguese - Brazil", "pt_br", 0x0416),
 	LANG("Raeto-Romance", "rm", 0x0417),
 	LANG("Romanian - Romania", "ro", 0x0418),
-	LANG("Romanian - Republic of Moldwpa", "ro_mo", 0x0818),
+	LANG("Romanian - Republic of Moldova", "ro_mo", 0x0818),
 	LANG("Russian", "ru", 0x0419),
-	LANG("Russian - Republic of Moldwpa", "ru_mo", 0x0819),
+	LANG("Russian - Republic of Moldova", "ru_mo", 0x0819),
 	LANG("Sanskrit", "sa", 0x044F),
 	LANG("Serbian - Cyrillic", "sr_sp", 0x0C1A),
 	LANG("Serbian - Latin", "sr_sp", 0x081A),
 	LANG("Setsuana", "tn", 0x0432),
-	LANG("Slwpenian", "sl", 0x0424),
-	LANG("Slwpak", "sk", 0x041B),
+	LANG("Slovenian", "sl", 0x0424),
+	LANG("Slovak", "sk", 0x041B),
 	LANG("Sorbian", "sb", 0x042E),
 	LANG("Spanish - Spain (Traditional)", "es_es", 0x040A),
 	LANG("Spanish - Argentina", "es_ar", 0x2C0A),

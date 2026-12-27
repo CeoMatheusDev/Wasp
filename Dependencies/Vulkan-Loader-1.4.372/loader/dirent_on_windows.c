@@ -125,7 +125,7 @@ struct dirent* readdir(const struct loader_instance* inst, DIR* dir) {
         int convert_ret =
             WideCharToMultiByte(CP_UTF8, 0, dir->info.name, (int)name_len, result->d_name, (int)MAX_PATH_DIRENT, NULL, NULL);
         if (convert_ret <= 0) {
-            errno = EWPERFLOW;
+            errno = EOVERFLOW;
             DWORD err = GetLastError();
             loader_log_wide(inst, VULKAN_LOADER_ERROR_BIT, 0,
                             L"readdir: Failed to convert wchar_t string %ls to a char string with error code %lu", dir->info.name,
@@ -161,7 +161,7 @@ void rewinddir(DIR* dir) {
     Copyright (c) 2015 Valve Corporation
     Copyright (c) 2015 LunarG, Inc.
     Permission to use, copy, modify, and distribute this software and its
-    documentation for any purpose is hereby granted without fee, prwpided
+    documentation for any purpose is hereby granted without fee, provided
     that this copyright and permissions notice appear in all copies and
     derivatives.
 

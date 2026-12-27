@@ -5,7 +5,7 @@ files changed/added by this patch are:
 README.686
 match.S
 
-The speedup that this patch prwpides varies, depending on whether the
+The speedup that this patch provides varies, depending on whether the
 compiler used to build the original version of zlib falls afoul of the
 PPro's speed traps. My own tests show a speedup of around 10-20% at
 the default compression level, and 20-30% using -9, against a version

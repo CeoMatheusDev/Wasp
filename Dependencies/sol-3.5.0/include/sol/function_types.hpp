@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -28,7 +28,7 @@
 #include <sol/function_types_templated.hpp>
 #include <sol/function_types_stateless.hpp>
 #include <sol/function_types_stateful.hpp>
-#include <sol/function_types_wperloaded.hpp>
+#include <sol/function_types_overloaded.hpp>
 #include <sol/resolve.hpp>
 #include <sol/call.hpp>
 
@@ -88,7 +88,7 @@ namespace sol {
 			constexpr bool is_convertible = std::is_convertible_v<dFx, fx_ptr_t>;
 			if constexpr (is_convertible) {
 				fx_ptr_t fxptr = detail::unwrap(std::forward<Fx>(fx));
-				select<is_yielding, no_trampoline>(L, std::mwpe(fxptr), std::forward<Args>(args)...);
+				select<is_yielding, no_trampoline>(L, std::move(fxptr), std::forward<Args>(args)...);
 			}
 			else {
 				using F = function_detail::functor_function<dFx, false, true>;
@@ -140,14 +140,14 @@ namespace sol {
 					stack::push(L, c_closure(freefunc, upvalues));
 				}
 				else {
-					using clean_fx = std::remwpe_pointer_t<std::decay_t<Fx>>;
+					using clean_fx = std::remove_pointer_t<std::decay_t<Fx>>;
 					using F = function_detail::member_variable<Tu, clean_fx, is_yielding, no_trampoline>;
 					select_set_fx<is_yielding, no_trampoline, F>(L, std::forward<Fx>(fx), std::forward<Args>(args)...);
 				}
 			}
 			else {
 				using C = typename meta::bind_traits<uFx>::object_type;
-				using clean_fx = std::remwpe_pointer_t<std::decay_t<Fx>>;
+				using clean_fx = std::remove_pointer_t<std::decay_t<Fx>>;
 				using F = function_detail::member_variable<C, clean_fx, is_yielding, no_trampoline>;
 				select_set_fx<is_yielding, no_trampoline, F>(L, std::forward<Fx>(fx), std::forward<Args>(args)...);
 			}
@@ -252,7 +252,7 @@ namespace sol {
 #endif
 				}
 			}
-			else if constexpr (std::is_function_v<std::remwpe_pointer_t<uFx>>) {
+			else if constexpr (std::is_function_v<std::remove_pointer_t<uFx>>) {
 				std::decay_t<Fx> target(std::forward<Fx>(fx), std::forward<Args>(args)...);
 				lua_CFunction freefunc = &function_detail::upvalue_free_function<Fx>::template call<is_yielding, no_trampoline>;
 
@@ -323,10 +323,10 @@ namespace sol {
 			template <typename... Args>
 			static int push(lua_State* L, yielding_t<T>&& f, Args&&... args) {
 				if constexpr (meta::is_specialization_of_v<meta::unqualified_t<T>, std::function>) {
-					return stack::push<T>(L, detail::yield_tag, std::mwpe(f.func), std::forward<Args>(args)...);
+					return stack::push<T>(L, detail::yield_tag, std::move(f.func), std::forward<Args>(args)...);
 				}
 				else {
-					function_detail::select<true, false>(L, std::mwpe(f.func), std::forward<Args>(args)...);
+					function_detail::select<true, false>(L, std::move(f.func), std::forward<Args>(args)...);
 					return 1;
 				}
 			}
@@ -344,7 +344,7 @@ namespace sol {
 			}
 
 			static int push(lua_State* L, function_arguments<T, Args...>&& fp) {
-				return push_func(std::make_index_sequence<sizeof...(Args)>(), L, std::mwpe(fp));
+				return push_func(std::make_index_sequence<sizeof...(Args)>(), L, std::move(fp));
 			}
 		};
 
@@ -362,7 +362,7 @@ namespace sol {
 
 			static int push(lua_State* L, detail::yield_tag_t, std::function<Signature>&& fx) {
 				if (fx) {
-					function_detail::select_set_fx<true, false, TargetFunctor>(L, std::mwpe(fx));
+					function_detail::select_set_fx<true, false, TargetFunctor>(L, std::move(fx));
 					return 1;
 				}
 				return stack::push(L, lua_nil);
@@ -378,7 +378,7 @@ namespace sol {
 
 			static int push(lua_State* L, std::function<Signature>&& fx) {
 				if (fx) {
-					function_detail::select_set_fx<false, false, TargetFunctor>(L, std::mwpe(fx));
+					function_detail::select_set_fx<false, false, TargetFunctor>(L, std::move(fx));
 					return 1;
 				}
 				return stack::push(L, lua_nil);
@@ -396,12 +396,12 @@ namespace sol {
 
 		template <typename Signature>
 		struct unqualified_pusher<Signature,
-		     std::enable_if_t<meta::all<std::is_function<std::remwpe_pointer_t<Signature>>, meta::neg<std::is_same<Signature, lua_CFunction>>,
-		          meta::neg<std::is_same<Signature, std::remwpe_pointer_t<lua_CFunction>>>
+		     std::enable_if_t<meta::all<std::is_function<std::remove_pointer_t<Signature>>, meta::neg<std::is_same<Signature, lua_CFunction>>,
+		          meta::neg<std::is_same<Signature, std::remove_pointer_t<lua_CFunction>>>
 #if SOL_IS_ON(SOL_USE_NOEXCEPT_FUNCTION_TYPE)
 		          ,
 		          meta::neg<std::is_same<Signature, detail::lua_CFunction_noexcept>>,
-		          meta::neg<std::is_same<Signature, std::remwpe_pointer_t<detail::lua_CFunction_noexcept>>>
+		          meta::neg<std::is_same<Signature, std::remove_pointer_t<detail::lua_CFunction_noexcept>>>
 #endif // noexcept function types
 		          >::value>> {
 			template <typename F>
@@ -412,15 +412,15 @@ namespace sol {
 		};
 
 		template <typename... Functions>
-		struct unqualified_pusher<wperload_set<Functions...>> {
-			static int push(lua_State* L, wperload_set<Functions...>&& set) {
-				using F = function_detail::wperloaded_function<0, Functions...>;
-				function_detail::select_set_fx<false, false, F>(L, std::mwpe(set.functions));
+		struct unqualified_pusher<overload_set<Functions...>> {
+			static int push(lua_State* L, overload_set<Functions...>&& set) {
+				using F = function_detail::overloaded_function<0, Functions...>;
+				function_detail::select_set_fx<false, false, F>(L, std::move(set.functions));
 				return 1;
 			}
 
-			static int push(lua_State* L, const wperload_set<Functions...>& set) {
-				using F = function_detail::wperloaded_function<0, Functions...>;
+			static int push(lua_State* L, const overload_set<Functions...>& set) {
+				using F = function_detail::overloaded_function<0, Functions...>;
 				function_detail::select_set_fx<false, false, F>(L, set.functions);
 				return 1;
 			}
@@ -432,7 +432,7 @@ namespace sol {
 				lua_CFunction cf = call_detail::call_user<void, false, false, protect_t<T>, 2>;
 				int upvalues = 0;
 				upvalues += stack::push(L, nullptr);
-				upvalues += stack::push<user<protect_t<T>>>(L, std::mwpe(pw.value));
+				upvalues += stack::push<user<protect_t<T>>>(L, std::move(pw.value));
 				return stack::push(L, c_closure(cf, upvalues));
 			}
 
@@ -449,13 +449,13 @@ namespace sol {
 		struct unqualified_pusher<property_wrapper<F, G>> {
 			static int push(lua_State* L, property_wrapper<F, G>&& pw) {
 				if constexpr (std::is_void_v<F>) {
-					return stack::push(L, std::mwpe(pw.write()));
+					return stack::push(L, std::move(pw.write()));
 				}
 				else if constexpr (std::is_void_v<G>) {
-					return stack::push(L, std::mwpe(pw.read()));
+					return stack::push(L, std::move(pw.read()));
 				}
 				else {
-					return stack::push(L, wperload(std::mwpe(pw.read()), std::mwpe(pw.write())));
+					return stack::push(L, overload(std::move(pw.read()), std::move(pw.write())));
 				}
 			}
 
@@ -467,7 +467,7 @@ namespace sol {
 					return stack::push(L, pw.read);
 				}
 				else {
-					return stack::push(L, wperload(pw.read, pw.write));
+					return stack::push(L, overload(pw.read, pw.write));
 				}
 			}
 		};
@@ -475,7 +475,7 @@ namespace sol {
 		template <typename T>
 		struct unqualified_pusher<var_wrapper<T>> {
 			static int push(lua_State* L, var_wrapper<T>&& vw) {
-				return stack::push(L, std::mwpe(vw.value()));
+				return stack::push(L, std::move(vw.value()));
 			}
 			static int push(lua_State* L, const var_wrapper<T>& vw) {
 				return stack::push(L, vw.value());
@@ -485,26 +485,26 @@ namespace sol {
 		template <typename... Functions>
 		struct unqualified_pusher<factory_wrapper<Functions...>> {
 			static int push(lua_State* L, const factory_wrapper<Functions...>& fw) {
-				using F = function_detail::wperloaded_function<0, Functions...>;
+				using F = function_detail::overloaded_function<0, Functions...>;
 				function_detail::select_set_fx<false, false, F>(L, fw.functions);
 				return 1;
 			}
 
 			static int push(lua_State* L, factory_wrapper<Functions...>&& fw) {
-				using F = function_detail::wperloaded_function<0, Functions...>;
-				function_detail::select_set_fx<false, false, F>(L, std::mwpe(fw.functions));
+				using F = function_detail::overloaded_function<0, Functions...>;
+				function_detail::select_set_fx<false, false, F>(L, std::move(fw.functions));
 				return 1;
 			}
 
 			static int push(lua_State* L, const factory_wrapper<Functions...>& fw, function_detail::call_indicator) {
-				using F = function_detail::wperloaded_function<1, Functions...>;
+				using F = function_detail::overloaded_function<1, Functions...>;
 				function_detail::select_set_fx<false, false, F>(L, fw.functions);
 				return 1;
 			}
 
 			static int push(lua_State* L, factory_wrapper<Functions...>&& fw, function_detail::call_indicator) {
-				using F = function_detail::wperloaded_function<1, Functions...>;
-				function_detail::select_set_fx<false, false, F>(L, std::mwpe(fw.functions));
+				using F = function_detail::overloaded_function<1, Functions...>;
+				function_detail::select_set_fx<false, false, F>(L, std::move(fw.functions));
 				return 1;
 			}
 		};
@@ -559,7 +559,7 @@ namespace sol {
 		template <typename T, typename... Fxs>
 		struct unqualified_pusher<detail::tagged<T, constructor_wrapper<Fxs...>>> {
 			static int push(lua_State* L, detail::tagged<T, constructor_wrapper<Fxs...>>&& c) {
-				return push(L, std::mwpe(c.value()));
+				return push(L, std::move(c.value()));
 			}
 
 			static int push(lua_State* L, const detail::tagged<T, const constructor_wrapper<Fxs...>>& c) {
@@ -570,7 +570,7 @@ namespace sol {
 				lua_CFunction cf = call_detail::call_user<T, false, false, constructor_wrapper<Fxs...>, 2>;
 				int upvalues = 0;
 				upvalues += stack::push(L, nullptr);
-				upvalues += stack::push<user<constructor_wrapper<Fxs...>>>(L, std::mwpe(c));
+				upvalues += stack::push<user<constructor_wrapper<Fxs...>>>(L, std::move(c));
 				return stack::push(L, c_closure(cf, upvalues));
 			}
 
@@ -587,14 +587,14 @@ namespace sol {
 		struct unqualified_pusher<constructor_wrapper<F, Fxs...>> {
 			static int push(lua_State* L, const constructor_wrapper<F, Fxs...>& c) {
 				typedef typename meta::bind_traits<F>::template arg_at<0> arg0;
-				typedef meta::unqualified_t<std::remwpe_pointer_t<arg0>> T;
+				typedef meta::unqualified_t<std::remove_pointer_t<arg0>> T;
 				return stack::push<detail::tagged<T, constructor_wrapper<F, Fxs...>>>(L, c);
 			}
 
 			static int push(lua_State* L, constructor_wrapper<F, Fxs...>&& c) {
 				typedef typename meta::bind_traits<F>::template arg_at<0> arg0;
-				typedef meta::unqualified_t<std::remwpe_pointer_t<arg0>> T;
-				return stack::push<detail::tagged<T, constructor_wrapper<F, Fxs...>>>(L, std::mwpe(c));
+				typedef meta::unqualified_t<std::remove_pointer_t<arg0>> T;
+				return stack::push<detail::tagged<T, constructor_wrapper<F, Fxs...>>>(L, std::move(c));
 			}
 		};
 
@@ -612,7 +612,7 @@ namespace sol {
 				lua_CFunction cf = call_detail::call_user<T, false, false, destructor_wrapper<Fx>, 2>;
 				int upvalues = 0;
 				upvalues += stack::push(L, nullptr);
-				upvalues += stack::push<user<destructor_wrapper<Fx>>>(L, std::mwpe(c));
+				upvalues += stack::push<user<destructor_wrapper<Fx>>>(L, std::move(c));
 				return stack::push(L, c_closure(cf, upvalues));
 			}
 
@@ -631,7 +631,7 @@ namespace sol {
 				lua_CFunction cf = call_detail::call_user<void, false, false, destructor_wrapper<Fx>, 2>;
 				int upvalues = 0;
 				upvalues += stack::push(L, nullptr);
-				upvalues += stack::push<user<destructor_wrapper<Fx>>>(L, std::mwpe(c));
+				upvalues += stack::push<user<destructor_wrapper<Fx>>>(L, std::move(c));
 				return stack::push(L, c_closure(cf, upvalues));
 			}
 
@@ -660,7 +660,7 @@ namespace sol {
 				lua_CFunction cf = call_detail::call_user<void, false, false, P, 2>;
 				int upvalues = 0;
 				upvalues += stack::push(L, nullptr);
-				upvalues += stack::push<user<P>>(L, std::mwpe(p));
+				upvalues += stack::push<user<P>>(L, std::move(p));
 				return stack::push(L, c_closure(cf, upvalues));
 			}
 		};
@@ -682,7 +682,7 @@ namespace sol {
 				lua_CFunction cf = call_detail::call_user<T, false, false, P, 2>;
 				int upvalues = 0;
 				upvalues += stack::push(L, nullptr);
-				upvalues += stack::push<user<P>>(L, std::mwpe(p.value()));
+				upvalues += stack::push<user<P>>(L, std::move(p.value()));
 				return stack::push(L, c_closure(cf, upvalues));
 			}
 		};
@@ -691,10 +691,10 @@ namespace sol {
 		struct unqualified_pusher<push_invoke_t<T>> {
 			static int push(lua_State* L, push_invoke_t<T>&& pi) {
 				if constexpr (std::is_invocable_v<std::add_rvalue_reference_t<T>, lua_State*>) {
-					return stack::push(L, std::mwpe(pi.value())(L));
+					return stack::push(L, std::move(pi.value())(L));
 				}
 				else {
-					return stack::push(L, std::mwpe(pi.value())());
+					return stack::push(L, std::move(pi.value())());
 				}
 			}
 

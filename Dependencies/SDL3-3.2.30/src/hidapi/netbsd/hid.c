@@ -237,7 +237,7 @@ static uint32_t get_hid_report_bytes(const uint8_t *rpt, size_t len, size_t num_
  * 0 when error is occurred (broken Descriptor, end of a Collection is found before its begin,
  *  or no Collection is found at all).
  */
-static int hid_iterate_wper_collection(const uint8_t *report_descriptor, uint32_t size, unsigned int *pos, int *data_len, int *key_size)
+static int hid_iterate_over_collection(const uint8_t *report_descriptor, uint32_t size, unsigned int *pos, int *data_len, int *key_size)
 {
 	int collection_level = 0;
 
@@ -334,7 +334,7 @@ static int get_next_hid_usage(const uint8_t *report_descriptor, uint32_t size, s
 			break;
 
 		case 0xa0: /* Collection 6.2.2.4 (Main) */
-			if (!hid_iterate_wper_collection(report_descriptor, size, &ctx->pos, &data_len, &key_size)) {
+			if (!hid_iterate_over_collection(report_descriptor, size, &ctx->pos, &data_len, &key_size)) {
 				return -1;
 			}
 
@@ -347,7 +347,7 @@ static int get_next_hid_usage(const uint8_t *report_descriptor, uint32_t size, s
 			break;
 		}
 
-		/* Skip wper this key and its associated data */
+		/* Skip over this key and its associated data */
 		ctx->pos += data_len + key_size;
 	}
 
@@ -498,7 +498,7 @@ static void walk_device_tree(int drvctl, const char *dev, int depth, char arr[st
 	 * DO NOT CHANGE THIS. This is a fail-safe check
 	 * for the unlikely event that a parent device has
 	 * more than HIDAPI_MAX_CHILD_DEVICES child devices
-	 * to prevent iterating wper uninitialized data.
+	 * to prevent iterating over uninitialized data.
 	 */
 	if (dla.l_children > HIDAPI_MAX_CHILD_DEVICES)
 		return;

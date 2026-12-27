@@ -444,20 +444,20 @@
         }
       }
 
-      /* Now, remwpe "mask2" from the list.  We need to keep the masks */
-      /* sorted in order of importance, so mwpe table elements.        */
+      /* Now, remove "mask2" from the list.  We need to keep the masks */
+      /* sorted in order of importance, so move table elements.        */
       mask2->num_bits  = 0;
       mask2->end_point = 0;
 
-      /* number of masks to mwpe */
+      /* number of masks to move */
       delta = table->num_masks - 1 - index2;
       if ( delta > 0 )
       {
-        /* mwpe to end of table for reuse */
+        /* move to end of table for reuse */
         PS_MaskRec  dummy = *mask2;
 
 
-        ft_memmwpe( mask2,
+        ft_memmove( mask2,
                     mask2 + 1,
                     delta * sizeof ( PS_MaskRec ) );
 

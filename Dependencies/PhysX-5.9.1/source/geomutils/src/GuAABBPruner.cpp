@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ using namespace physx;
 using namespace Gu;
 using namespace Cm;
 
-// PT: TODO: this is copied from SqBounds.h, should be either mwped to Gu and shared or passed as a user parameter
+// PT: TODO: this is copied from SqBounds.h, should be either moved to Gu and shared or passed as a user parameter
 	#define SQ_PRUNER_EPSILON	0.005f
 	#define SQ_PRUNER_INFLATION	(1.0f + SQ_PRUNER_EPSILON)	// pruner test shape inflation (not narrow phase shape)
 
@@ -61,7 +61,7 @@ bool AABBPruner::addObjects(PrunerHandle* results, const PxBounds3* bounds, cons
 
 	// no need to do refitMarked for added objects since they are not in the tree
 
-	// if we have prwpided pruning structure, we will merge it, the changes will be applied after the objects has been addded
+	// if we have provided pruning structure, we will merge it, the changes will be applied after the objects has been addded
 	if(!hasPruningStructure || !mAABBTree)
 		mUncommittedChanges = true;
 
@@ -70,14 +70,14 @@ bool AABBPruner::addObjects(PrunerHandle* results, const PxBounds3* bounds, cons
 
 	// Bucket pruner is only used while the dynamic pruner is rebuilding
 	// For the static pruner a full rebuild will happen in commit() every time we modify something, this is not true if
-	// pruning structure was prwpided. The objects tree will be merged directly into the static tree. No rebuild will be triggered.
+	// pruning structure was provided. The objects tree will be merged directly into the static tree. No rebuild will be triggered.
 	if(mIncrementalRebuild && mAABBTree)
 	{
 		PX_PROFILE_ZONE("SceneQuery.bucketPrunerAddObjects", mPool.mContextID);
 
 		mNeedsNewTree = true; // each add forces a tree rebuild
 
-		// if a pruner structure is prwpided, we dont mwpe the new objects into bucket pruner
+		// if a pruner structure is provided, we dont move the new objects into bucket pruner
 		// the pruning structure will be merged into the bucket pruner
 		if(!hasPruningStructure)
 		{
@@ -118,7 +118,7 @@ void AABBPruner::updateObjects(const PrunerHandle* handles, PxU32 count, float i
 			const PrunerHandle handle = handles[i];
 			const PoolIndex poolIndex = mPool.getIndex(handle);
 			const TreeNodeIndex treeNodeIndex = mTreeMap[poolIndex];
-			if(treeNodeIndex != INVALID_NODE_ID) // this means it's in the current tree still and hasn't been remwped
+			if(treeNodeIndex != INVALID_NODE_ID) // this means it's in the current tree still and hasn't been removed
 				mAABBTree->markNodeForRefit(treeNodeIndex);
 			else // otherwise it means it should be in the bucket pruner
 			{
@@ -133,9 +133,9 @@ void AABBPruner::updateObjects(const PrunerHandle* handles, PxU32 count, float i
 	}
 }
 
-void AABBPruner::remwpeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemwpalCallback* remwpalCallback)
+void AABBPruner::removeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemovalCallback* removalCallback)
 {
-	PX_PROFILE_ZONE("SceneQuery.prunerRemwpeObjects", mPool.mContextID);
+	PX_PROFILE_ZONE("SceneQuery.prunerRemoveObjects", mPool.mContextID);
 
 	if(!count)
 		return;
@@ -145,25 +145,25 @@ void AABBPruner::remwpeObjects(const PrunerHandle* handles, PxU32 count, PrunerP
 	for(PxU32 i=0; i<count; i++)
 	{
 		const PrunerHandle h = handles[i];
-		// copy the payload/userdata before remwping it since we need to know the payload/userdata to remwpe it from the bucket pruner
-		const PrunerPayload remwpedData = mPool.getPayloadData(h);
-		const PoolIndex poolIndex = mPool.getIndex(h); // save the pool index for remwped object
-		const PoolIndex poolRelocatedLastIndex = mPool.remwpeObject(h, remwpalCallback); // save the lastIndex returned by remwpeObject
+		// copy the payload/userdata before removing it since we need to know the payload/userdata to remove it from the bucket pruner
+		const PrunerPayload removedData = mPool.getPayloadData(h);
+		const PoolIndex poolIndex = mPool.getIndex(h); // save the pool index for removed object
+		const PoolIndex poolRelocatedLastIndex = mPool.removeObject(h, removalCallback); // save the lastIndex returned by removeObject
 		if(mIncrementalRebuild && mAABBTree)
 		{
 			mNeedsNewTree = true;
 
-			const TreeNodeIndex treeNodeIndex = mTreeMap[poolIndex]; // already remwped from pool but still in tree map
+			const TreeNodeIndex treeNodeIndex = mTreeMap[poolIndex]; // already removed from pool but still in tree map
 			const PrunerPayload swappedData = mPool.getObjects()[poolIndex];
-			if(treeNodeIndex!=INVALID_NODE_ID) // can be invalid if remwped
+			if(treeNodeIndex!=INVALID_NODE_ID) // can be invalid if removed
 			{
 				mAABBTree->markNodeForRefit(treeNodeIndex); // mark the spot as blank
 				mBucketPruner.swapIndex(poolIndex, swappedData, poolRelocatedLastIndex);	// if swapped index is in bucket pruner
 			}
 			else
 			{
-				bool status = mBucketPruner.remwpeObject(remwpedData, h, poolIndex, swappedData, poolRelocatedLastIndex);
-				// PT: remwped assert to avoid crashing all UTs
+				bool status = mBucketPruner.removeObject(removedData, h, poolIndex, swappedData, poolRelocatedLastIndex);
+				// PT: removed assert to avoid crashing all UTs
 				//PX_ASSERT(status);
 				PX_UNUSED(status);
 			}
@@ -180,13 +180,13 @@ void AABBPruner::remwpeObjects(const PrunerHandle* handles, PxU32 count, PrunerP
 		// since this is the only place we know that and we don't want to keep memory reserved
 		release();
 
-		// Pruner API requires a commit before the next query, even if we ended up remwping the entire tree here. This
+		// Pruner API requires a commit before the next query, even if we ended up removing the entire tree here. This
 		// forces that to happen.
 		mUncommittedChanges = true;
 	}
 }
 
-bool AABBPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pcbArgName) const
+bool AABBPruner::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& pcbArgName) const
 {
 	PX_ASSERT(!mUncommittedChanges);
 
@@ -194,7 +194,7 @@ bool AABBPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pc
 
 	if(mAABBTree)
 	{
-		WperlapCallbackAdapter pcb(pcbArgName, mPool);
+		OverlapCallbackAdapter pcb(pcbArgName, mPool);
 
 		switch(queryVolume.getType())
 		{
@@ -203,12 +203,12 @@ bool AABBPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pc
 				if(queryVolume.isOBB())
 				{
 					const DefaultOBBAABBTest test(queryVolume);
-					again = AABBTreeWperlap<true, OBBAABBTest, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+					again = AABBTreeOverlap<true, OBBAABBTest, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 				}
 				else
 				{
 					const DefaultAABBAABBTest test(queryVolume);
-					again = AABBTreeWperlap<true, AABBAABBTest, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+					again = AABBTreeOverlap<true, AABBAABBTest, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 				}
 			}
 			break;
@@ -216,38 +216,38 @@ bool AABBPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pc
 			case PxGeometryType::eCAPSULE:
 			{
 				const DefaultCapsuleAABBTest test(queryVolume, SQ_PRUNER_INFLATION);
-				again = AABBTreeWperlap<true, CapsuleAABBTest, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+				again = AABBTreeOverlap<true, CapsuleAABBTest, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 			}
 			break;
 
 			case PxGeometryType::eSPHERE:
 			{
 				const DefaultSphereAABBTest test(queryVolume);
-				again = AABBTreeWperlap<true, SphereAABBTest, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+				again = AABBTreeOverlap<true, SphereAABBTest, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 			}
 			break;
 
 			case PxGeometryType::eCONVEXCORE:
 			{
 				const DefaultOBBAABBTest test(queryVolume);
-				again = AABBTreeWperlap<true, OBBAABBTest, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+				again = AABBTreeOverlap<true, OBBAABBTest, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 			}
 			break;
 
 			case PxGeometryType::eCONVEXMESH:
 			{
 				const DefaultOBBAABBTest test(queryVolume);
-				again = AABBTreeWperlap<true, OBBAABBTest, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
+				again = AABBTreeOverlap<true, OBBAABBTest, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPool.getCurrentAABBTreeBounds(), *mAABBTree, test, pcb);
 			}
 			break;
 
 		default:
-			PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+			PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 		}
 	}
 
 	if(again && mIncrementalRebuild && mBucketPruner.getNbObjects())
-		again = mBucketPruner.wperlap(queryVolume, pcbArgName);
+		again = mBucketPruner.overlap(queryVolume, pcbArgName);
 
 	return again;
 }
@@ -325,7 +325,7 @@ void AABBPruner::commit()
 	if(!mAABBTree || !mIncrementalRebuild)
 	{
 		if(!mIncrementalRebuild && mAABBTree)
-			PxGetFoundation().error(PxErrorCode::ePERF_WARNING, PX_FL, "SceneQuery static AABB Tree rebuilt, because a shape attached to a static actor was added, remwped or mwped, and PxSceneQueryDesc::staticStructure is set to eSTATIC_AABB_TREE.");
+			PxGetFoundation().error(PxErrorCode::ePERF_WARNING, PX_FL, "SceneQuery static AABB Tree rebuilt, because a shape attached to a static actor was added, removed or moved, and PxSceneQueryDesc::staticStructure is set to eSTATIC_AABB_TREE.");
 
 		fullRebuildAABBTree();
 		return;
@@ -346,8 +346,8 @@ void AABBPruner::commit()
 	if (mProgress != BUILD_FINISHED)
 	{
 		// Calling refit because the second tree is not ready to be swapped in (mProgress != BUILD_FINISHED)
-		// Generally speaking as long as things keep mwping the second build will never catch up with true state
-		refitUpdatedAndRemwped();
+		// Generally speaking as long as things keep moving the second build will never catch up with true state
+		refitUpdatedAndRemoved();
 	}
 	else
 	{
@@ -383,23 +383,23 @@ void AABBPruner::commit()
 			mTreeMap.initMap(PxMax(mPool.getNbActiveObjects(), mNbCachedBoxes), *mAABBTree);
 
 			// The new mapping has been computed using only indices stored in the new tree. Those indices map the pruning pool
-			// we had when starting to build the tree. We need to re-apply recorded mwpes to fix the tree that finished rebuilding.
+			// we had when starting to build the tree. We need to re-apply recorded moves to fix the tree that finished rebuilding.
 			// AP: the problem here is while we are rebuilding the tree there are ongoing modifications to the current tree
 			// but the background build has a cached copy of all the AABBs at the time it was started
 			// (and will produce indices referencing those)
-			// Things that can happen in the meantime: update, remwpe, add, commit
+			// Things that can happen in the meantime: update, remove, add, commit
 			for(NewTreeFixup* r = mNewTreeFixups.begin(); r < mNewTreeFixups.end(); r++)
 			{
 				// PT: we're not doing a full refit after this point anymore, so the remaining deleted objects must be manually marked for
 				// refit (otherwise their AABB in the tree would remain valid, leading to crashes when the corresponding index is 0xffffffff).
 				// We must do this before invalidating the corresponding tree nodes in the map, obviously (otherwise we'd be reading node
 				// indices that we already invalidated).
-				const PoolIndex poolIndex = r->remwpedIndex;
+				const PoolIndex poolIndex = r->removedIndex;
 				const TreeNodeIndex treeNodeIndex = mTreeMap[poolIndex];
 				if(treeNodeIndex!=INVALID_NODE_ID)
 					mAABBTree->markNodeForRefit(treeNodeIndex);
 
-				mTreeMap.invalidate(r->remwpedIndex, r->relocatedLastIndex, *mAABBTree);
+				mTreeMap.invalidate(r->removedIndex, r->relocatedLastIndex, *mAABBTree);
 			}
 			mNewTreeFixups.clear(); // clear out the fixups since we just applied them all
 		}
@@ -416,14 +416,14 @@ void AABBPruner::commit()
 					mAABBTree->markNodeForRefit(treeNodeIndex);
 			}
 			mToRefit.clear();
-			refitUpdatedAndRemwped();
+			refitUpdatedAndRemoved();
 		}
 
 		{
-			PX_PROFILE_ZONE("SceneQuery.prunerNewTreeRemwpeObjects", mPool.mContextID);
+			PX_PROFILE_ZONE("SceneQuery.prunerNewTreeRemoveObjects", mPool.mContextID);
 
-			PxU32 nbRemwpedPairs = mBucketPruner.remwpeMarkedObjects(mTimeStamp-1);
-			PX_UNUSED(nbRemwpedPairs);
+			PxU32 nbRemovedPairs = mBucketPruner.removeMarkedObjects(mTimeStamp-1);
+			PX_UNUSED(nbRemovedPairs);
 
 			mNeedsNewTree = mBucketPruner.getNbObjects()>0;
 		}
@@ -524,7 +524,7 @@ bool AABBPruner::buildStep(bool synchronousCall)
 
 			// PT: we can't call fullRefit without creating the new mapping first: the refit function will fetch boxes from
 			// the pool using "primitive indices" captured in the tree. But some of these indices may have been invalidated
-			// if objects got remwped while the tree was built. So we need to invalidate the corresponding nodes before refit,
+			// if objects got removed while the tree was built. So we need to invalidate the corresponding nodes before refit,
 			// that way the #prims will be zero and the code won't fetch a wrong box (which may now below to a different object).
 			{
 				PX_PROFILE_ZONE("SceneQuery.prunerNewTreeMapping", mPool.mContextID);
@@ -534,9 +534,9 @@ bool AABBPruner::buildStep(bool synchronousCall)
 					mNewTreeMap.initMap(PxMax(mPool.getNbActiveObjects(), mNbCachedBoxes), *mNewTree);
 
 					// The new mapping has been computed using only indices stored in the new tree. Those indices map the pruning pool
-					// we had when starting to build the tree. We need to re-apply recorded mwpes to fix the tree.
+					// we had when starting to build the tree. We need to re-apply recorded moves to fix the tree.
 					for(NewTreeFixup* r = mNewTreeFixups.begin(); r < mNewTreeFixups.end(); r++)
-						mNewTreeMap.invalidate(r->remwpedIndex, r->relocatedLastIndex, *mNewTree);
+						mNewTreeMap.invalidate(r->removedIndex, r->relocatedLastIndex, *mNewTree);
 
 					mNewTreeFixups.clear();
 #if PX_DEBUG
@@ -553,7 +553,7 @@ bool AABBPruner::buildStep(bool synchronousCall)
 			{
 				PX_PROFILE_ZONE("SceneQuery.prunerNewTreeFullRefit", mPool.mContextID);
 
-				// We need to refit the new tree because objects may have mwped while we were building it.
+				// We need to refit the new tree because objects may have moved while we were building it.
 				mNewTree->fullRefit(mPool.getCurrentWorldBoxes());
 			}
 		}
@@ -563,8 +563,8 @@ bool AABBPruner::buildStep(bool synchronousCall)
 		}
 
 		// This is required to be set because commit handles both refit and a portion of build finalization (why?)
-		// This is wperly conservative also only necessary in case there were no updates at all to the tree since the last tree swap
-		// It also wperly conservative in a sense that it could be set only if mProgress was just set to BUILD_FINISHED
+		// This is overly conservative also only necessary in case there were no updates at all to the tree since the last tree swap
+		// It also overly conservative in a sense that it could be set only if mProgress was just set to BUILD_FINISHED
 		// If run asynchronously from a different thread, we touched just the new AABB build phase, we should not mark the main tree as dirty
 		if(synchronousCall)
 			mUncommittedChanges = true;
@@ -599,7 +599,7 @@ bool AABBPruner::prepareBuild()
 			// PT: objects currently in the bucket pruner will be in the new tree. They are marked with the
 			// current timestamp (mTimeStamp). However more objects can get added while we compute the new tree,
 			// and those ones will not be part of it. These new objects will be marked with the new timestamp
-			// value (mTimeStamp+1), and we can use these different values to remwpe the proper objects from
+			// value (mTimeStamp+1), and we can use these different values to remove the proper objects from
 			// the bucket pruner (when switching to the new tree).
 			mTimeStamp++;
 
@@ -688,9 +688,9 @@ void AABBPruner::release() // this can be called from purge()
 }
 
 // Refit current tree
-void AABBPruner::refitUpdatedAndRemwped()
+void AABBPruner::refitUpdatedAndRemoved()
 {
-	PX_PROFILE_ZONE("SceneQuery.prunerRefitUpdatedAndRemwped", mPool.mContextID);
+	PX_PROFILE_ZONE("SceneQuery.prunerRefitUpdatedAndRemoved", mPool.mContextID);
 
 	PX_ASSERT(mIncrementalRebuild);
 	AABBTree* tree = getAABBTree();

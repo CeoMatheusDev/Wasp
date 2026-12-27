@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -24,7 +24,7 @@ namespace WpCore::ECS
 	/**
 	* Central registry of every component type the engine knows about.
 	*
-	* The registry remwpes the need for hardcoded type comparisons when deserializing an actor:
+	* The registry removes the need for hardcoded type comparisons when deserializing an actor:
 	* any component type can be registered once (at startup, or by a plugin) and will then be
 	* creatable from its serialized name, listed in editor menus and validated on load.
 	*/
@@ -63,7 +63,7 @@ namespace WpCore::ECS
 		);
 
 		/**
-		* Remwpes a component type from the registry
+		* Removes a component type from the registry
 		* @param p_typeName
 		*/
 		static bool Unregister(const std::string& p_typeName);

@@ -48,7 +48,7 @@
               OTV_Validator  otvalid )
   {
     FT_Bytes           p = table;
-    FT_Bytes           Cwperage;
+    FT_Bytes           Coverage;
     FT_UInt            GlyphCount;
     OTV_Validate_Func  func;
 
@@ -56,13 +56,13 @@
     OTV_ENTER;
 
     OTV_LIMIT_CHECK( 4 );
-    Cwperage   = table + FT_NEXT_USHORT( p );
+    Coverage   = table + FT_NEXT_USHORT( p );
     GlyphCount = FT_NEXT_USHORT( p );
 
     OTV_TRACE(( " (GlyphCount = %u)\n", GlyphCount ));
 
-    otv_Cwperage_validate( Cwperage, otvalid, (FT_Int)GlyphCount );
-    if ( GlyphCount != otv_Cwperage_get_count( Cwperage ) )
+    otv_Coverage_validate( Coverage, otvalid, (FT_Int)GlyphCount );
+    if ( GlyphCount != otv_Coverage_get_count( Coverage ) )
       FT_INVALID_DATA;
 
     OTV_LIMIT_CHECK( GlyphCount * 2 );
@@ -158,10 +158,10 @@
 
     OTV_TRACE(( " (MarkGlyphSetCount = %u)\n", MarkGlyphSetCount ));
 
-    OTV_LIMIT_CHECK( MarkGlyphSetCount * 4 );      /* CwperageOffsets */
+    OTV_LIMIT_CHECK( MarkGlyphSetCount * 4 );      /* CoverageOffsets */
 
     for ( ; MarkGlyphSetCount > 0; MarkGlyphSetCount-- )
-      otv_Cwperage_validate( table + FT_NEXT_ULONG( p ), otvalid, -1 );
+      otv_Coverage_validate( table + FT_NEXT_ULONG( p ), otvalid, -1 );
 
     OTV_EXIT;
   }

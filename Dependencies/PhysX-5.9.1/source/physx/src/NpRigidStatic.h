@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ public:
 // PX_SERIALIZATION
 											NpRigidStatic(PxBaseFlags baseFlags) : NpRigidStaticT(baseFlags), mCore(PxEmpty) {}
 					void					preExportDataReset() { NpRigidStaticT::preExportDataReset(); }
-	virtual			void					requiresObjects(PxProcessPxBaseCallback& c) PX_WPERRIDE;
+	virtual			void					requiresObjects(PxProcessPxBaseCallback& c) PX_OVERRIDE;
 	static			NpRigidStatic*			createObject(PxU8*& address, PxDeserializationContext& context);
 //~PX_SERIALIZATION
 
@@ -28,19 +28,19 @@ public:
 	virtual									~NpRigidStatic();
 
 	// PxActor
-	virtual			void					release()	PX_WPERRIDE PX_FINAL;
-	virtual			PxActorType::Enum		getType() const PX_WPERRIDE PX_FINAL	{ return PxActorType::eRIGID_STATIC; }
+	virtual			void					release()	PX_OVERRIDE PX_FINAL;
+	virtual			PxActorType::Enum		getType() const PX_OVERRIDE PX_FINAL	{ return PxActorType::eRIGID_STATIC; }
 	//~PxActor
 
 	// PxRigidActor
-	virtual			void 					setGlobalPose(const PxTransform& pose, bool wake)	PX_WPERRIDE PX_FINAL;
-	virtual			PxTransform				getGlobalPose() const	PX_WPERRIDE PX_FINAL;
+	virtual			void 					setGlobalPose(const PxTransform& pose, bool wake)	PX_OVERRIDE PX_FINAL;
+	virtual			PxTransform				getGlobalPose() const	PX_OVERRIDE PX_FINAL;
 	//~PxRigidActor
 
 	// PT: I think these come from NpRigidActorTemplate
 	// PT: TODO: drop them eventually, they all re-route to NpActor now
-	virtual			void					switchToNoSim()	PX_WPERRIDE PX_FINAL;
-	virtual			void					switchFromNoSim()	PX_WPERRIDE PX_FINAL;
+	virtual			void					switchToNoSim()	PX_OVERRIDE PX_FINAL;
+	virtual			void					switchFromNoSim()	PX_OVERRIDE PX_FINAL;
 
 #if PX_CHECKED
 					bool					checkConstraintValidity() const;

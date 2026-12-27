@@ -149,7 +149,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             "VK_NV_clip_space_w_scaling",
                                                             "VK_EXT_display_control",
                                                             "VK_GOOGLE_display_timing",
-                                                            "VK_NV_sample_mask_wperride_cwperage",
+                                                            "VK_NV_sample_mask_override_coverage",
                                                             "VK_NV_geometry_shader_passthrough",
                                                             "VK_NV_viewport_array2",
                                                             "VK_NVX_multiview_per_view_attributes",
@@ -194,14 +194,14 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             "VK_KHR_get_memory_requirements2",
                                                             "VK_KHR_image_format_list",
                                                             "VK_EXT_blend_operation_advanced",
-                                                            "VK_NV_fragment_cwperage_to_color",
+                                                            "VK_NV_fragment_coverage_to_color",
                                                             "VK_KHR_acceleration_structure",
                                                             "VK_KHR_ray_tracing_pipeline",
                                                             "VK_KHR_ray_query",
                                                             "VK_NV_framebuffer_mixed_samples",
                                                             "VK_NV_fill_rectangle",
                                                             "VK_NV_shader_sm_builtins",
-                                                            "VK_EXT_post_depth_cwperage",
+                                                            "VK_EXT_post_depth_coverage",
                                                             "VK_KHR_sampler_ycbcr_conversion",
                                                             "VK_KHR_bind_memory2",
                                                             "VK_EXT_image_drm_format_modifier",
@@ -229,7 +229,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             "VK_AMD_shader_core_properties",
                                                             "VK_KHR_video_decode_h265",
                                                             "VK_KHR_global_priority",
-                                                            "VK_AMD_memory_wperallocation_behavior",
+                                                            "VK_AMD_memory_overallocation_behavior",
                                                             "VK_EXT_vertex_attribute_divisor",
 #if defined( VK_USE_PLATFORM_GGP )
                                                             "VK_GGP_frame_token",
@@ -277,11 +277,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             "VK_EXT_separate_stencil_usage",
                                                             "VK_KHR_present_wait",
                                                             "VK_NV_cooperative_matrix",
-                                                            "VK_NV_cwperage_reduction_mode",
+                                                            "VK_NV_coverage_reduction_mode",
                                                             "VK_EXT_fragment_shader_interlock",
                                                             "VK_EXT_ycbcr_image_arrays",
                                                             "VK_KHR_uniform_buffer_standard_layout",
-                                                            "VK_EXT_prwpoking_vertex",
+                                                            "VK_EXT_provoking_vertex",
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
                                                             "VK_EXT_full_screen_exclusive",
 #endif /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -481,7 +481,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                                             "VK_KHR_calibrated_timestamps",
                                                             "VK_KHR_shader_expect_assume",
                                                             "VK_KHR_maintenance6",
-                                                            "VK_NV_descriptor_pool_wperallocation",
+                                                            "VK_NV_descriptor_pool_overallocation",
                                                             "VK_QCOM_tile_memory_heap",
                                                             "VK_KHR_copy_memory_indirect",
                                                             "VK_EXT_memory_decompression",
@@ -1639,7 +1639,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
               "VK_KHR_get_physical_device_properties2",
             } } },
           { "VK_VERSION_1_1", { {} } } } },
-      { "VK_NV_cwperage_reduction_mode",
+      { "VK_NV_coverage_reduction_mode",
         { { "VK_VERSION_1_0",
             { {
               "VK_KHR_get_physical_device_properties2",
@@ -1667,7 +1667,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
               "VK_KHR_get_physical_device_properties2",
             } } },
           { "VK_VERSION_1_1", { {} } } } },
-      { "VK_EXT_prwpoking_vertex",
+      { "VK_EXT_provoking_vertex",
         { { "VK_VERSION_1_0",
             { {
               "VK_KHR_get_physical_device_properties2",
@@ -2891,7 +2891,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
             } } },
           { "VK_VERSION_1_1", { {} } } } },
       { "VK_KHR_maintenance6", { { "VK_VERSION_1_1", { {} } } } },
-      { "VK_NV_descriptor_pool_wperallocation", { { "VK_VERSION_1_1", { {} } } } },
+      { "VK_NV_descriptor_pool_overallocation", { { "VK_VERSION_1_1", { {} } } } },
       { "VK_QCOM_tile_memory_heap",
         { { "VK_VERSION_1_0",
             { {
@@ -4225,7 +4225,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         || ( extension == "VK_KHR_external_semaphore_fd" ) || ( extension == "VK_KHR_push_descriptor" ) || ( extension == "VK_EXT_conditional_rendering" ) ||
            ( extension == "VK_KHR_shader_float16_int8" ) || ( extension == "VK_KHR_16bit_storage" ) || ( extension == "VK_KHR_incremental_present" ) ||
            ( extension == "VK_KHR_descriptor_update_template" ) || ( extension == "VK_NV_clip_space_w_scaling" ) || ( extension == "VK_EXT_display_control" ) ||
-           ( extension == "VK_GOOGLE_display_timing" ) || ( extension == "VK_NV_sample_mask_wperride_cwperage" ) ||
+           ( extension == "VK_GOOGLE_display_timing" ) || ( extension == "VK_NV_sample_mask_override_coverage" ) ||
            ( extension == "VK_NV_geometry_shader_passthrough" ) || ( extension == "VK_NV_viewport_array2" ) ||
            ( extension == "VK_NVX_multiview_per_view_attributes" ) || ( extension == "VK_NV_viewport_swizzle" ) ||
            ( extension == "VK_EXT_discard_rectangles" ) || ( extension == "VK_EXT_conservative_rasterization" ) ||
@@ -4250,9 +4250,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
            ( extension == "VK_EXT_inline_uniform_block" ) || ( extension == "VK_EXT_shader_stencil_export" ) || ( extension == "VK_KHR_shader_bfloat16" ) ||
            ( extension == "VK_EXT_sample_locations" ) || ( extension == "VK_KHR_relaxed_block_layout" ) || ( extension == "VK_KHR_get_memory_requirements2" ) ||
            ( extension == "VK_KHR_image_format_list" ) || ( extension == "VK_EXT_blend_operation_advanced" ) ||
-           ( extension == "VK_NV_fragment_cwperage_to_color" ) || ( extension == "VK_KHR_acceleration_structure" ) ||
+           ( extension == "VK_NV_fragment_coverage_to_color" ) || ( extension == "VK_KHR_acceleration_structure" ) ||
            ( extension == "VK_KHR_ray_tracing_pipeline" ) || ( extension == "VK_KHR_ray_query" ) || ( extension == "VK_NV_framebuffer_mixed_samples" ) ||
-           ( extension == "VK_NV_fill_rectangle" ) || ( extension == "VK_NV_shader_sm_builtins" ) || ( extension == "VK_EXT_post_depth_cwperage" ) ||
+           ( extension == "VK_NV_fill_rectangle" ) || ( extension == "VK_NV_shader_sm_builtins" ) || ( extension == "VK_EXT_post_depth_coverage" ) ||
            ( extension == "VK_KHR_sampler_ycbcr_conversion" ) || ( extension == "VK_KHR_bind_memory2" ) ||
            ( extension == "VK_EXT_image_drm_format_modifier" ) || ( extension == "VK_EXT_validation_cache" ) || ( extension == "VK_EXT_descriptor_indexing" ) ||
            ( extension == "VK_EXT_shader_viewport_index_layer" ) || ( extension == "VK_NV_shading_rate_image" ) || ( extension == "VK_NV_ray_tracing" ) ||
@@ -4263,7 +4263,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
            ( extension == "VK_EXT_external_memory_host" ) || ( extension == "VK_AMD_buffer_marker" ) || ( extension == "VK_KHR_shader_atomic_int64" ) ||
            ( extension == "VK_KHR_shader_clock" ) || ( extension == "VK_AMD_pipeline_compiler_control" ) || ( extension == "VK_EXT_calibrated_timestamps" ) ||
            ( extension == "VK_AMD_shader_core_properties" ) || ( extension == "VK_KHR_video_decode_h265" ) || ( extension == "VK_KHR_global_priority" ) ||
-           ( extension == "VK_AMD_memory_wperallocation_behavior" ) || ( extension == "VK_EXT_vertex_attribute_divisor" )
+           ( extension == "VK_AMD_memory_overallocation_behavior" ) || ( extension == "VK_EXT_vertex_attribute_divisor" )
 #if defined( VK_USE_PLATFORM_GGP )
         || ( extension == "VK_GGP_frame_token" )
 #endif /*VK_USE_PLATFORM_GGP*/
@@ -4285,9 +4285,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
            ( extension == "VK_EXT_memory_budget" ) || ( extension == "VK_EXT_memory_priority" ) ||
            ( extension == "VK_NV_dedicated_allocation_image_aliasing" ) || ( extension == "VK_KHR_separate_depth_stencil_layouts" ) ||
            ( extension == "VK_EXT_buffer_device_address" ) || ( extension == "VK_EXT_tooling_info" ) || ( extension == "VK_EXT_separate_stencil_usage" ) ||
-           ( extension == "VK_KHR_present_wait" ) || ( extension == "VK_NV_cooperative_matrix" ) || ( extension == "VK_NV_cwperage_reduction_mode" ) ||
+           ( extension == "VK_KHR_present_wait" ) || ( extension == "VK_NV_cooperative_matrix" ) || ( extension == "VK_NV_coverage_reduction_mode" ) ||
            ( extension == "VK_EXT_fragment_shader_interlock" ) || ( extension == "VK_EXT_ycbcr_image_arrays" ) ||
-           ( extension == "VK_KHR_uniform_buffer_standard_layout" ) || ( extension == "VK_EXT_prwpoking_vertex" )
+           ( extension == "VK_KHR_uniform_buffer_standard_layout" ) || ( extension == "VK_EXT_provoking_vertex" )
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
         || ( extension == "VK_EXT_full_screen_exclusive" )
 #endif /*VK_USE_PLATFORM_WIN32_KHR*/
@@ -4390,7 +4390,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 #endif /*VK_USE_PLATFORM_SCREEN_QNX*/
         || ( extension == "VK_MSFT_layered_driver" ) || ( extension == "VK_KHR_index_type_uint8" ) || ( extension == "VK_KHR_line_rasterization" ) ||
            ( extension == "VK_KHR_calibrated_timestamps" ) || ( extension == "VK_KHR_shader_expect_assume" ) || ( extension == "VK_KHR_maintenance6" ) ||
-           ( extension == "VK_NV_descriptor_pool_wperallocation" ) || ( extension == "VK_QCOM_tile_memory_heap" ) ||
+           ( extension == "VK_NV_descriptor_pool_overallocation" ) || ( extension == "VK_QCOM_tile_memory_heap" ) ||
            ( extension == "VK_KHR_copy_memory_indirect" ) || ( extension == "VK_EXT_memory_decompression" ) ||
            ( extension == "VK_KHR_video_encode_intra_refresh" ) || ( extension == "VK_KHR_video_encode_quantization_map" ) ||
            ( extension == "VK_NV_raw_access_chains" ) || ( extension == "VK_NV_external_compute_queue" ) ||

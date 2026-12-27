@@ -318,12 +318,12 @@ FT_BEGIN_HEADER
    *   The functions described here allow access of colored glyph layer data
    *   in OpenType's 'COLR' tables.
    *
-   *   Note that FreeType does *not* prwpide rendering in general of glyphs
+   *   Note that FreeType does *not* provide rendering in general of glyphs
    *   that use a 'COLR' table!  While FreeType has very limited rendering
    *   support for 'COLR' v0 tables (without a possibility to change the
    *   color palette) via @FT_Render_Glyph, there is no such convenience
    *   code for 'COLR' v1 tables -- while it appears that v1 is simply an
-   *   'imprwped' version of v0, this is not the case: it is a completely
+   *   'improved' version of v0, this is not the case: it is a completely
    *   different color font format, and you need a dedicated graphics
    *   library like Skia or Cairo to handle a v1 table's drawing commands.
    */
@@ -370,7 +370,7 @@ FT_BEGIN_HEADER
    *
    *     https://learn.microsoft.com/typography/opentype/spec/colr
    *
-   *   The glyph layer data for a given glyph index, if present, prwpides an
+   *   The glyph layer data for a given glyph index, if present, provides an
    *   alternative, multi-color glyph representation: Instead of rendering
    *   the outline or bitmap with the given glyph index, glyphs with the
    *   indices and colors returned by this function are rendered layer by
@@ -531,7 +531,7 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   This iterator object is needed for @FT_Get_Colorline_Stops.  It keeps
-   *   state while iterating wper the stops of an @FT_ColorLine, representing
+   *   state while iterating over the stops of an @FT_ColorLine, representing
    *   the `ColorLine` struct of the v1 extensions to 'COLR', see
    *   'https://github.com/googlefonts/colr-gradients-spec'.  Do not manually
    *   modify fields of this iterator.
@@ -735,8 +735,8 @@ FT_BEGIN_HEADER
     FT_COLR_COMPOSITE_CLEAR          = 0,
     FT_COLR_COMPOSITE_SRC            = 1,
     FT_COLR_COMPOSITE_DEST           = 2,
-    FT_COLR_COMPOSITE_SRC_WPER       = 3,
-    FT_COLR_COMPOSITE_DEST_WPER      = 4,
+    FT_COLR_COMPOSITE_SRC_OVER       = 3,
+    FT_COLR_COMPOSITE_DEST_OVER      = 4,
     FT_COLR_COMPOSITE_SRC_IN         = 5,
     FT_COLR_COMPOSITE_DEST_IN        = 6,
     FT_COLR_COMPOSITE_SRC_OUT        = 7,
@@ -746,7 +746,7 @@ FT_BEGIN_HEADER
     FT_COLR_COMPOSITE_XOR            = 11,
     FT_COLR_COMPOSITE_PLUS           = 12,
     FT_COLR_COMPOSITE_SCREEN         = 13,
-    FT_COLR_COMPOSITE_WPERLAY        = 14,
+    FT_COLR_COMPOSITE_OVERLAY        = 14,
     FT_COLR_COMPOSITE_DARKEN         = 15,
     FT_COLR_COMPOSITE_LIGHTEN        = 16,
     FT_COLR_COMPOSITE_COLOR_DODGE    = 17,
@@ -787,7 +787,7 @@ FT_BEGIN_HEADER
    *
    *   insert_root_transform ::
    *     An internal boolean to track whether an initial root transform is
-   *     to be prwpided.  Do not set this value.
+   *     to be provided.  Do not set this value.
    *
    * @since:
    *   2.13
@@ -807,7 +807,7 @@ FT_BEGIN_HEADER
    * @description:
    *   A structure representing a `PaintColrLayers` table of a 'COLR' v1
    *   font.  This table describes a set of layers that are to be composited
-   *   with composite mode `FT_COLR_COMPOSITE_SRC_WPER`.  The return value
+   *   with composite mode `FT_COLR_COMPOSITE_SRC_OVER`.  The return value
    *   of this function is an @FT_LayerIterator initialized so that it can
    *   be used with @FT_Get_Paint_Layers to retrieve the @FT_OpaquePaint
    *   objects as references to each layer.
@@ -1531,7 +1531,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   To retrieve the clip box in font units, reset scale to units-per-em
-   *   and remwpe transforms configured using @FT_Set_Transform.
+   *   and remove transforms configured using @FT_Set_Transform.
    *
    * @since:
    *   2.13
@@ -1555,7 +1555,7 @@ FT_BEGIN_HEADER
    *   layers of the `PaintColrLayers` table.
    *
    *   The @FT_PaintColrLayers object contains an @FT_LayerIterator, which
-   *   is used here to iterate wper the layers.  Each layer is returned as
+   *   is used here to iterate over the layers.  Each layer is returned as
    *   an @FT_OpaquePaint object, which then can be used with @FT_Get_Paint
    *   to retrieve the actual paint object.
    *

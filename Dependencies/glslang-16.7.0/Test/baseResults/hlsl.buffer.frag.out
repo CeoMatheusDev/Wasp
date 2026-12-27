@@ -12,7 +12,7 @@ gl_FragCoord origin is upper left
 0:43    Function Parameters: 
 0:43      'input' ( in 4-component vector of float)
 0:?     Sequence
-0:45      mwpe second child to first child ( temp 4-component vector of float)
+0:45      move second child to first child ( temp 4-component vector of float)
 0:45        a: direct index for structure ( temp 4-component vector of float)
 0:45          'ret' ( temp structure{ temp 4-component vector of float a})
 0:45          Constant:
@@ -50,11 +50,11 @@ gl_FragCoord origin is upper left
 0:43  Function Definition: PixelShaderFunction( ( temp void)
 0:43    Function Parameters: 
 0:?     Sequence
-0:43      mwpe second child to first child ( temp 4-component vector of float)
+0:43      move second child to first child ( temp 4-component vector of float)
 0:?         'input' ( temp 4-component vector of float)
 0:?         'input' ( in 4-component vector of float FragCoord)
 0:43      Sequence
-0:43        mwpe second child to first child ( temp 4-component vector of float)
+0:43        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.a' (layout( location=0) out 4-component vector of float)
 0:43          a: direct index for structure ( temp 4-component vector of float)
 0:43            Function Call: @PixelShaderFunction(vf4; ( temp structure{ temp 4-component vector of float a})
@@ -87,7 +87,7 @@ gl_FragCoord origin is upper left
 0:43    Function Parameters: 
 0:43      'input' ( in 4-component vector of float)
 0:?     Sequence
-0:45      mwpe second child to first child ( temp 4-component vector of float)
+0:45      move second child to first child ( temp 4-component vector of float)
 0:45        a: direct index for structure ( temp 4-component vector of float)
 0:45          'ret' ( temp structure{ temp 4-component vector of float a})
 0:45          Constant:
@@ -125,11 +125,11 @@ gl_FragCoord origin is upper left
 0:43  Function Definition: PixelShaderFunction( ( temp void)
 0:43    Function Parameters: 
 0:?     Sequence
-0:43      mwpe second child to first child ( temp 4-component vector of float)
+0:43      move second child to first child ( temp 4-component vector of float)
 0:?         'input' ( temp 4-component vector of float)
 0:?         'input' ( in 4-component vector of float FragCoord)
 0:43      Sequence
-0:43        mwpe second child to first child ( temp 4-component vector of float)
+0:43        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.a' (layout( location=0) out 4-component vector of float)
 0:43          a: direct index for structure ( temp 4-component vector of float)
 0:43            Function Call: @PixelShaderFunction(vf4; ( temp structure{ temp 4-component vector of float a})

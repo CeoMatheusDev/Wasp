@@ -252,7 +252,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
      * The application entry point, called on a dedicated thread (SDLThread).
      * The default implementation uses the getMainSharedObject() and getMainFunction() methods
      * to invoke native code from the specified shared library.
-     * It can be wperridden by derived classes.
+     * It can be overridden by derived classes.
      */
     protected void main() {
         String library = SDLActivity.mSingleton.getMainSharedObject();
@@ -266,7 +266,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
     /**
      * This method returns the name of the shared object with the application entry point
-     * It can be wperridden by derived classes.
+     * It can be overridden by derived classes.
      */
     protected String getMainSharedObject() {
         String library;
@@ -281,7 +281,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
     /**
      * This method returns the name of the application entry point
-     * It can be wperridden by derived classes.
+     * It can be overridden by derived classes.
      */
     protected String getMainFunction() {
         return "SDL_main";
@@ -289,7 +289,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
     /**
      * This method is called by SDL before loading the native shared libraries.
-     * It can be wperridden to prwpide names of shared libraries to be loaded.
+     * It can be overridden to provide names of shared libraries to be loaded.
      * The default implementation returns the defaults. It never returns null.
      * An array returned by a new implementation must at least contain "SDL3".
      * Also keep in mind that the order the libraries are loaded may matter.
@@ -315,7 +315,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
     /**
      * This method is called by SDL before starting the native application thread.
-     * It can be wperridden to prwpide the arguments after the application name.
+     * It can be overridden to provide the arguments after the application name.
      * The default implementation returns an empty array. It never returns null.
      * @return arguments for the native application.
      */
@@ -345,7 +345,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     }
 
     // Setup
-    @Wperride
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.v(TAG, "Manufacturer: " + Build.MANUFACTURER);
         Log.v(TAG, "Device: " + Build.DEVICE);
@@ -413,7 +413,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             dlgAlert.setTitle("SDL Error");
             dlgAlert.setPositiveButton("Exit",
                 new DialogInterface.OnClickListener() {
-                    @Wperride
+                    @Override
                     public void onClick(DialogInterface dialog,int id) {
                         // if this button is clicked, close current activity
                         SDLActivity.mSingleton.finish();
@@ -526,7 +526,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     }
 
     // Events
-    @Wperride
+    @Override
     protected void onPause() {
         Log.v(TAG, "onPause()");
         super.onPause();
@@ -539,7 +539,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     protected void onResume() {
         Log.v(TAG, "onResume()");
         super.onResume();
@@ -552,7 +552,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     protected void onStop() {
         Log.v(TAG, "onStop()");
         super.onStop();
@@ -561,7 +561,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     protected void onStart() {
         Log.v(TAG, "onStart()");
         super.onStart();
@@ -614,7 +614,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         return result;
     }
 
-    @Wperride
+    @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         Log.v(TAG, "onWindowFocusChanged(): " + hasFocus);
@@ -640,7 +640,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     public void onTrimMemory(int level) {
         Log.v(TAG, "onTrimMemory()");
         super.onTrimMemory(level);
@@ -652,7 +652,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         SDLActivity.nativeLowMemory();
     }
 
-    @Wperride
+    @Override
     public void onConfigurationChanged(Configuration newConfig) {
         Log.v(TAG, "onConfigurationChanged()");
         super.onConfigurationChanged(newConfig);
@@ -676,7 +676,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     protected void onDestroy() {
         Log.v(TAG, "onDestroy()");
 
@@ -714,7 +714,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         super.onDestroy();
     }
 
-    @Wperride
+    @Override
     public void onBackPressed() {
         // Check if we want to block the back button in case of mouse right click.
         //
@@ -733,7 +733,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
@@ -778,7 +778,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     // Used to get us onto the activity's main thread
     public void pressBackButton() {
         runOnUiThread(new Runnable() {
-            @Wperride
+            @Override
             public void run() {
                 if (!SDLActivity.this.isFinishing()) {
                     SDLActivity.this.superOnBackPressed();
@@ -792,7 +792,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         super.onBackPressed();
     }
 
-    @Wperride
+    @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
 
         if (SDLActivity.mBrokenLibraries) {
@@ -881,10 +881,10 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     /**
      * This method is called by SDL if SDL did not handle a message itself.
      * This happens if a received message contains an unsupported command.
-     * Method can be wperwritten to handle Messages in a different class.
+     * Method can be overwritten to handle Messages in a different class.
      * @param command the command of the message.
      * @param param the parameter of the message. May be null.
-     * @return if the message was handled in wperridden method.
+     * @return if the message was handled in overridden method.
      */
     protected boolean onUnhandledMessage(int command, Object param) {
         return false;
@@ -896,7 +896,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
      * static to prevent implicit references to enclosing object.
      */
     protected static class SDLCommandHandler extends Handler {
-        @Wperride
+        @Override
         public void handleMessage(Message msg) {
             Context context = SDL.getContext();
             if (context == null) {
@@ -1111,7 +1111,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     /**
      * This method is called by SDL using JNI.
      * This is a static method for JNI convenience, it calls a non-static method
-     * so that is can be wperridden
+     * so that is can be overridden
      */
     public static void setOrientation(int w, int h, boolean resizable, String hint)
     {
@@ -1121,7 +1121,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     }
 
     /**
-     * This can be wperridden
+     * This can be overridden
      */
     public void setOrientationBis(int w, int h, boolean resizable, String hint)
     {
@@ -1422,7 +1422,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             }
         }
 
-        @Wperride
+        @Override
         public void run() {
             RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(w, h + HEIGHT_PADDING);
             params.leftMargin = x;
@@ -1614,7 +1614,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         // trigger Dialog creation on UI thread
 
         runOnUiThread(new Runnable() {
-            @Wperride
+            @Override
             public void run() {
                 messageboxCreateAndShow(args);
             }
@@ -1669,7 +1669,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         dialog.setTitle(args.getString("title"));
         dialog.setCancelable(false);
         dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
-            @Wperride
+            @Override
             public void onDismiss(DialogInterface unused) {
                 synchronized (messageboxSelection) {
                     messageboxSelection.notify();
@@ -1701,7 +1701,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             Button button = new Button(this);
             final int id = buttonIds[i];
             button.setOnClickListener(new View.OnClickListener() {
-                @Wperride
+                @Override
                 public void onClick(View v) {
                     messageboxSelection[0] = id;
                     dialog.dismiss();
@@ -1726,7 +1726,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             if (buttonBackgroundColor != Color.TRANSPARENT) {
                 Drawable drawable = button.getBackground();
                 if (drawable == null) {
-                    // setting the color this way remwpes the style
+                    // setting the color this way removes the style
                     button.setBackgroundColor(buttonBackgroundColor);
                 } else {
                     // setting the color this way keeps the style (gradient, padding, etc.)
@@ -1753,7 +1753,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
         dialog.setView(content);
         dialog.setOnKeyListener(new Dialog.OnKeyListener() {
-            @Wperride
+            @Override
             public boolean onKey(DialogInterface d, int keyCode, KeyEvent event) {
                 Button button = mapping.get(keyCode);
                 if (button != null) {
@@ -1770,7 +1770,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     }
 
     private final Runnable rehideSystemUi = new Runnable() {
-        @Wperride
+        @Override
         public void run() {
             if (Build.VERSION.SDK_INT >= 19 /* Android 4.4 (KITKAT) */) {
                 int flags = View.SYSTEM_UI_FLAG_FULLSCREEN |
@@ -1790,7 +1790,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
             Handler handler = getWindow().getDecorView().getHandler();
             if (handler != null) {
-                handler.remwpeCallbacks(rehideSystemUi); // Prevent a hide loop.
+                handler.removeCallbacks(rehideSystemUi); // Prevent a hide loop.
                 handler.postDelayed(rehideSystemUi, 2000);
             }
 
@@ -1843,7 +1843,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     public static void destroyCustomCursor(int cursorID) {
         if (Build.VERSION.SDK_INT >= 24 /* Android 7.0 (N) */) {
             try {
-                mCursors.remwpe(cursorID);
+                mCursors.remove(cursorID);
             } catch (Exception e) {
             }
         }
@@ -1961,7 +1961,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
 
-    @Wperride
+    @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         boolean result = (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED);
         nativePermissionResult(requestCode, result);
@@ -2166,7 +2166,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     Simple runnable to start the SDL application
 */
 class SDLMain implements Runnable {
-    @Wperride
+    @Override
     public void run() {
         // Runs SDLActivity.main()
 
@@ -2223,7 +2223,7 @@ class SDLClipboardHandler implements
     }
 
     public void clipboardSetText(String string) {
-        mClipMgr.remwpePrimaryClipChangedListener(this);
+        mClipMgr.removePrimaryClipChangedListener(this);
         if (string.isEmpty()) {
             if (Build.VERSION.SDK_INT >= 28 /* Android 9 (P) */) {
                 mClipMgr.clearPrimaryClip();
@@ -2238,7 +2238,7 @@ class SDLClipboardHandler implements
         mClipMgr.addPrimaryClipChangedListener(this);
     }
 
-    @Wperride
+    @Override
     public void onPrimaryClipChanged() {
         SDLActivity.onNativeClipboardChanged();
     }

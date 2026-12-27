@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -50,13 +50,13 @@ public:
 	if no collision shapes are found, the inertia tensor is set to (1,1,1) and the mass to 1
 
 	if massLocalPose is non-NULL, the rigid body's center of mass parameter  will be set 
-	to the user prwpided value (massLocalPose) and the inertia tensor will be resolved at that point.
+	to the user provided value (massLocalPose) and the inertia tensor will be resolved at that point.
 
-	\note If all shapes of the actor have the same density then the wperloaded method updateMassAndInertia() with a single density parameter can be used instead.
+	\note If all shapes of the actor have the same density then the overloaded method updateMassAndInertia() with a single density parameter can be used instead.
 
 	\param[in,out] body The rigid body.
 	\param[in] shapeDensities The per shape densities. There must be one entry for each shape which has the PxShapeFlag::eSIMULATION_SHAPE set (or for all shapes if includeNonSimShapes is set to true). Other shapes are ignored. The density values must be greater than 0.
-	\param[in] shapeDensityCount The number of prwpided density values.
+	\param[in] shapeDensityCount The number of provided density values.
 	\param[in] massLocalPose The center of mass relative to the actor frame.  If set to null then (0,0,0) is assumed.
 	\param[in] includeNonSimShapes True if all kind of shapes (PxShapeFlag::eSCENE_QUERY_SHAPE, PxShapeFlag::eTRIGGER_SHAPE) should be taken into account.
 	\return Boolean. True on success else false.
@@ -88,13 +88,13 @@ public:
 
 	If no collision shapes are found, the inertia tensor is set to (1,1,1)
 
-	\note If a single mass value should be used for the actor as a whole then the wperloaded method setMassAndUpdateInertia() with a single mass parameter can be used instead.
+	\note If a single mass value should be used for the actor as a whole then the overloaded method setMassAndUpdateInertia() with a single mass parameter can be used instead.
 
 	\see updateMassAndInertia for more details.
 
 	\param[in,out] body The rigid body for which to set the mass and centre of mass local pose properties.
 	\param[in] shapeMasses The per shape mass values. There must be one entry for each shape which has the PxShapeFlag::eSIMULATION_SHAPE set. Other shapes are ignored. The mass values must be greater than 0.
-	\param[in] shapeMassCount The number of prwpided mass values.
+	\param[in] shapeMassCount The number of provided mass values.
 	\param[in] massLocalPose The center of mass relative to the actor frame. If set to null then (0,0,0) is assumed.
 	\param[in] includeNonSimShapes True if all kind of shapes (PxShapeFlag::eSCENE_QUERY_SHAPE, PxShapeFlag::eTRIGGER_SHAPE) should be taken into account.
 	\return Boolean. True on success else false.
@@ -127,7 +127,7 @@ public:
 	\brief Compute the mass, inertia tensor and center of mass from a list of shapes.
 
 	\param[in] shapes The shapes to compute the mass properties from.
-	\param[in] shapeCount The number of prwpided shapes.
+	\param[in] shapeCount The number of provided shapes.
 	\return The mass properties from the combined shapes.
 
 	\see PxRigidBody::setCMassLocalPose PxRigidBody::setMassSpaceInertiaTensor PxRigidBody::setMass
@@ -248,7 +248,7 @@ public:
 
 	/**
 	\brief Computes the velocity of a point given in world coordinates if it were attached to the 
-	specified body and mwping with it.
+	specified body and moving with it.
 
 	\param[in] body The rigid body the point is attached to.
 	\param[in] pos Position we wish to determine the velocity for, defined in the global frame. <b>Range:</b> position vector
@@ -260,7 +260,7 @@ public:
 
 	/**
 	\brief Computes the velocity of a point given in local coordinates if it were attached to the 
-	specified body and mwping with it.
+	specified body and moving with it.
 
 	\param[in] body The rigid body the point is attached to.
 	\param[in] pos Position we wish to determine the velocity for, defined in the local frame. <b>Range:</b> position vector
@@ -272,7 +272,7 @@ public:
 
 	/**
 	\brief Computes the velocity of a point (offset from the origin of the body) given in world coordinates if it were attached to the 
-	specified body and mwping with it.
+	specified body and moving with it.
 
 	\param[in] body The rigid body the point is attached to.
 	\param[in] pos Position (offset from the origin of the body) we wish to determine the velocity for, defined in the global frame. <b>Range:</b> position vector
@@ -373,7 +373,7 @@ public:
 									const PxReal inflation=0.0f);
 
 	/**
-	\brief Performs a linear sweep through space with the body's geometry objects, returning all wperlaps.
+	\brief Performs a linear sweep through space with the body's geometry objects, returning all overlaps.
 
 	\note Supported geometries are: box, sphere, capsule, convex. Other geometry types will be ignored.
 
@@ -386,13 +386,13 @@ public:
 	\param[in] unitDir Normalized direction of the sweep.
 	\param[in] distance Sweep distance. Needs to be larger than 0.
 	\param[in] outputFlags		Specifies which properties should be written to the hit information.
-	\param[out] touchHitBuffer	Raycast hit information buffer. If the buffer wperflows, an arbitrary subset of touch hits
+	\param[out] touchHitBuffer	Raycast hit information buffer. If the buffer overflows, an arbitrary subset of touch hits
 								is returned (typically the query should be restarted with a larger buffer).
 	\param[out] touchHitShapeIndices After the query is completed, touchHitShapeIndices[i] will contain the body index that caused the hit stored in hitBuffer[i]
 	\param[in] touchHitBufferSize	Size of both touch hit buffers in elements.
 	\param[out] block	Closest blocking hit is returned via this reference.
 	\param[out] blockingShapeIndex	Set to -1 if if a blocking hit was not found, otherwise set to closest blocking hit shape index. The touching hits are reported separately in hitBuffer.
-	\param[out] wperflow	Set to true if touchHitBuffer didn't have enough space for all results. Touch hits will be incomplete if wperflow occurred. Possible solution is to restart the query with a larger buffer.
+	\param[out] overflow	Set to true if touchHitBuffer didn't have enough space for all results. Touch hits will be incomplete if overflow occurred. Possible solution is to restart the query with a larger buffer.
 	\param[in] filterData	If any word in filterData.data is non-zero then filterData.data will be used for filtering,
 							otherwise shape->getQueryFilterData() will be used instead.
 	\param[in] filterCall	Custom filtering logic (optional). Only used if the corresponding #PxQueryFlag flags are set. If NULL, all hits are assumed to be blocking.
@@ -400,7 +400,7 @@ public:
 							Note: Filtering is not executed for a cached shape if supplied; instead, if a hit is found, it is assumed to be a blocking hit.
 	\param[in] inflation	This parameter creates a skin around the swept geometry which increases its extents for sweeping. The sweep will register a hit as soon as the skin touches a shape, and will return the corresponding distance and normal.
 
-	\return the number of touching hits. If wperflow is set to true, the results are incomplete. In case of wperflow there are also no guarantees that all touching hits returned are closer than the blocking hit.
+	\return the number of touching hits. If overflow is set to true, the results are incomplete. In case of overflow there are also no guarantees that all touching hits returned are closer than the blocking hit.
 
 	\see PxScene PxQueryFlags PxFilterData PxSweepHit
 	*/
@@ -408,7 +408,7 @@ public:
 									PxRigidBody& body, PxScene& scene, const PxVec3& unitDir, const PxReal distance,
 									PxHitFlags outputFlags,
 									PxSweepHit* touchHitBuffer, PxU32* touchHitShapeIndices, PxU32 touchHitBufferSize,
-									PxSweepHit& block, PxI32& blockingShapeIndex, bool& wperflow,
+									PxSweepHit& block, PxI32& blockingShapeIndex, bool& overflow,
 									const PxQueryFilterData& filterData = PxQueryFilterData(),
 									PxQueryFilterCallback* filterCall = NULL,
 									const PxQueryCache* cache = NULL, const PxReal inflation = 0.0f);

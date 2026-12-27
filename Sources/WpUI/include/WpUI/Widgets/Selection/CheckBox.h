@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -26,7 +26,7 @@ namespace WpUI::Widgets::Selection
 		CheckBox(bool p_value = false, const std::string& p_label = "");
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		bool value;

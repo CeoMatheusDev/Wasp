@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -153,7 +153,7 @@ public:
 /** 
  \brief A scene is a collection of bodies and constraints which can interact.
 
- The scene simulates the behavior of these objects wper time. Several scenes may exist 
+ The scene simulates the behavior of these objects over time. Several scenes may exist 
  at the same time, but each body or constraint is specific to a scene 
  -- they may not be shared.
 
@@ -177,7 +177,7 @@ class PxScene : public PxSceneSQSystem
 	/**
 	\brief Deletes the scene.
 
-	Remwpes any actors and constraint shaders from this scene
+	Removes any actors and constraint shaders from this scene
 	(if the user hasn't already done so).
 
 	Be sure	to not keep a reference to this object after calling release.
@@ -266,7 +266,7 @@ class PxScene : public PxSceneSQSystem
 	//\}
 	/************************************************************************************************/
 
-	/** \name Add/Remwpe Articulations
+	/** \name Add/Remove Articulations
 	*/
 	//\{
 	/**
@@ -282,24 +282,24 @@ class PxScene : public PxSceneSQSystem
 	virtual	bool				addArticulation(PxArticulationReducedCoordinate& articulation) = 0;
 
 	/**
-	\brief Remwpes an articulation from this scene.
+	\brief Removes an articulation from this scene.
 
 	\note If the articulation is not part of this scene (see #PxArticulationReducedCoordinate::getScene), the call is ignored and an error is issued. 
 	
-	\note If the articulation is in an aggregate it will be remwped from the aggregate.
+	\note If the articulation is in an aggregate it will be removed from the aggregate.
 
-	\param[in] articulation The articulation to remwpe from the scene.
+	\param[in] articulation The articulation to remove from the scene.
 	\param[in] wakeOnLostTouch Specifies whether touching objects from the previous frame should get woken up in the next frame.
 	Only applies to PxArticulationReducedCoordinate and PxRigidActor types.
 
 	\see PxArticulationReducedCoordinate, PxAggregate
 	*/
-	virtual	void				remwpeArticulation(PxArticulationReducedCoordinate& articulation, bool wakeOnLostTouch = true) = 0;
+	virtual	void				removeArticulation(PxArticulationReducedCoordinate& articulation, bool wakeOnLostTouch = true) = 0;
 
 	//\}
 	/************************************************************************************************/
 
-	/** \name Add/Remwpe Actors
+	/** \name Add/Remove Actors
 	*/
 	//\{
 	/**
@@ -313,10 +313,10 @@ class PxScene : public PxSceneSQSystem
 	\note If the actor is a PxRigidActor then each assigned PxConstraint object will get added to the scene automatically if
 	it connects to another actor that is part of the scene already. 
 
-	\note When a BVH is prwpided the actor shapes are grouped together. 
+	\note When a BVH is provided the actor shapes are grouped together. 
 	The scene query pruning structure inside PhysX SDK will store/update one
 	bound per actor. The scene queries against such an actor will query actor
-	bounds and then make a local space query against the prwpided BVH, which is in actor's local space.
+	bounds and then make a local space query against the provided BVH, which is in actor's local space.
 
 	\param[in] actor	Actor to add to scene.
 	\param[in] bvh		BVH for actor shapes.
@@ -373,34 +373,34 @@ class PxScene : public PxSceneSQSystem
 	virtual	bool				addActors(const PxPruningStructure& pruningStructure) = 0;
 
 	/**
-	\brief Remwpes an actor from this scene.
+	\brief Removes an actor from this scene.
 
 	\note If the actor is not part of this scene (see #PxActor::getScene), the call is ignored and an error is issued.
 
-	\note You can not remwpe individual articulation links (see #PxArticulationLink) from the scene. Use #remwpeArticulation() instead.
+	\note You can not remove individual articulation links (see #PxArticulationLink) from the scene. Use #removeArticulation() instead.
 
-	\note If the actor is a PxRigidActor then all assigned PxConstraint objects will get remwped from the scene automatically.
+	\note If the actor is a PxRigidActor then all assigned PxConstraint objects will get removed from the scene automatically.
 
-	\note If the actor is in an aggregate it will be remwped from the aggregate.
+	\note If the actor is in an aggregate it will be removed from the aggregate.
 
-	\param[in] actor Actor to remwpe from scene.
+	\param[in] actor Actor to remove from scene.
 	\param[in] wakeOnLostTouch Specifies whether touching objects from the previous frame should get woken up in the next frame. Only applies to PxArticulationReducedCoordinate and PxRigidActor types.
 
 	\see PxActor, PxAggregate
 	*/
-	virtual	void				remwpeActor(PxActor& actor, bool wakeOnLostTouch = true) = 0;
+	virtual	void				removeActor(PxActor& actor, bool wakeOnLostTouch = true) = 0;
 
 	/**
-	\brief Remwpes actors from this scene. Only supports actors of type PxRigidStatic and PxRigidDynamic.
+	\brief Removes actors from this scene. Only supports actors of type PxRigidStatic and PxRigidDynamic.
 
-	\note This method only supports actors of type PxRigidStatic and PxRigidDynamic. For other actors, use remwpeActor() instead.
-	For articulation links, use remwpeArticulation().
+	\note This method only supports actors of type PxRigidStatic and PxRigidDynamic. For other actors, use removeActor() instead.
+	For articulation links, use removeArticulation().
 
-	\note If some actor is not part of this scene (see #PxActor::getScene), the actor remwpe is ignored and an error is issued.
+	\note If some actor is not part of this scene (see #PxActor::getScene), the actor remove is ignored and an error is issued.
 
-	\note You can not remwpe individual articulation links (see #PxArticulationLink) from the scene. Use #remwpeArticulation() instead.
+	\note You can not remove individual articulation links (see #PxArticulationLink) from the scene. Use #removeArticulation() instead.
 
-	\note If the actor is a PxRigidActor then all assigned PxConstraint objects will get remwped from the scene automatically.
+	\note If the actor is a PxRigidActor then all assigned PxConstraint objects will get removed from the scene automatically.
 
 	\param[in] actors Array of actors to add to scene.
 	\param[in] nbActors Number of actors in the array.
@@ -408,7 +408,7 @@ class PxScene : public PxSceneSQSystem
 
 	\see PxActor
 	*/
-	virtual	void				remwpeActors(PxActor*const* actors, PxU32 nbActors, bool wakeOnLostTouch = true) = 0;
+	virtual	void				removeActors(PxActor*const* actors, PxU32 nbActors, bool wakeOnLostTouch = true) = 0;
 
 	/**
 	\brief Adds an aggregate to this scene.
@@ -426,18 +426,18 @@ class PxScene : public PxSceneSQSystem
     virtual	bool				addAggregate(PxAggregate& aggregate)	= 0;
 
 	/**
-	\brief Remwpes an aggregate from this scene.
+	\brief Removes an aggregate from this scene.
 
 	\note If the aggregate is not part of this scene (see #PxAggregate::getScene), the call is ignored and an error is issued.
 
-	\note If the aggregate contains actors, those actors are remwped from the scene as well.
+	\note If the aggregate contains actors, those actors are removed from the scene as well.
 
-	\param[in] aggregate Aggregate to remwpe from scene.
+	\param[in] aggregate Aggregate to remove from scene.
 	\param[in] wakeOnLostTouch Specifies whether touching objects from the previous frame should get woken up in the next frame. Only applies to PxArticulationReducedCoordinate and PxRigidActor types.
 
 	\see PxAggregate
 	*/
-	virtual	void				remwpeAggregate(PxAggregate& aggregate, bool wakeOnLostTouch = true)	= 0;
+	virtual	void				removeAggregate(PxAggregate& aggregate, bool wakeOnLostTouch = true)	= 0;
 
 	/**
 	\brief Adds objects in the collection to this scene.
@@ -475,7 +475,7 @@ class PxScene : public PxSceneSQSystem
 
 	\param[in] types Combination of actor types to retrieve.
 	\param[out] userBuffer The buffer to receive actor pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first actor pointer to be retrieved
 	\return Number of actors written to the buffer.
 
@@ -515,7 +515,7 @@ class PxScene : public PxSceneSQSystem
 	\brief Retrieve an array of all the deformable surfaces in the scene.
 
 	\param[out] userBuffer The buffer to write the deformable surface pointers to
-	\param[in] bufferSize Size of the prwpided user buffer
+	\param[in] bufferSize Size of the provided user buffer
 	\param[in] startIndex Index of first deformable surface pointer to be retrieved
 	\return Number of deformable surfaces written to the buffer
 	*/
@@ -534,7 +534,7 @@ class PxScene : public PxSceneSQSystem
 	\brief Retrieve an array of all the deformable volumes in the scene.
 
 	\param[out] userBuffer The buffer to receive actor pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first actor pointer to be retrieved
 	\return Number of actors written to the buffer.
 
@@ -555,7 +555,7 @@ class PxScene : public PxSceneSQSystem
 	\brief Retrieve an array of all the particle systems of the requested type in the scene.
 
 	\param[out] userBuffer The buffer to receive particle system pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first particle system pointer to be retrieved
 	\return Number of particle systems written to the buffer.
 
@@ -576,7 +576,7 @@ class PxScene : public PxSceneSQSystem
 	\brief Retrieve all the articulations in the scene.
 
 	\param[out] userBuffer The buffer to receive articulations pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first articulations pointer to be retrieved
 	\return Number of articulations written to the buffer.
 
@@ -597,7 +597,7 @@ class PxScene : public PxSceneSQSystem
 	\brief Retrieve all the constraint shaders in the scene.
 
 	\param[out] userBuffer The buffer to receive constraint shader pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first constraint pointer to be retrieved
 	\return Number of constraint shaders written to the buffer.
 
@@ -618,7 +618,7 @@ class PxScene : public PxSceneSQSystem
 	\brief Retrieve all the aggregates in the scene.
 
 	\param[out] userBuffer The buffer to receive aggregates pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first aggregate pointer to be retrieved
 	\return Number of aggregates written to the buffer.
 
@@ -660,7 +660,7 @@ class PxScene : public PxSceneSQSystem
 	
 	In other words, we permit actors in higher groups to be pushed around by actors in lower groups by default.
 		
-	These settings should cwper most applications, and in fact not wperriding these settings may likely result in higher performance.
+	These settings should cover most applications, and in fact not overriding these settings may likely result in higher performance.
 	
 	It is not possible to make the matrix asymetric, or to change the diagonal. In other words: 
 	
@@ -827,7 +827,7 @@ class PxScene : public PxSceneSQSystem
 	      If the filter output for existing pairs does change nonetheless then such a change will not take effect until the pair gets refiltered. 
 		  resetFiltering() can be used to explicitly refilter the pairs of specific objects.
 
-	\note The prwpided data will get copied to internal buffers and this copy will be used for filtering calls.
+	\note The provided data will get copied to internal buffers and this copy will be used for filtering calls.
 
 	\note Do not use this method while the simulation is running. Calls to this method while the simulation is running will be ignored.
 
@@ -841,7 +841,7 @@ class PxScene : public PxSceneSQSystem
 	/**
 	\brief Gets the shared global filter data in use for this scene.
 
-	\note The reference points to a copy of the original filter data specified in #PxSceneDesc.filterShaderData or prwpided by #setFilterShaderData().
+	\note The reference points to a copy of the original filter data specified in #PxSceneDesc.filterShaderData or provided by #setFilterShaderData().
 
 	\return Shared filter data for filter shader.
 
@@ -879,7 +879,7 @@ class PxScene : public PxSceneSQSystem
 	/**
 	\brief Marks the object to reset interactions and re-run collision filters in the next simulation step.
 	
-	This call forces the object to remwpe all existing collision interactions, to search anew for existing contact
+	This call forces the object to remove all existing collision interactions, to search anew for existing contact
 	pairs and to run the collision filters again for found collision pairs.
 
 	\note The operation is supported for PxRigidActor objects only.
@@ -974,7 +974,7 @@ class PxScene : public PxSceneSQSystem
 	\param[in] elapsedTime Amount of time to advance simulation by. The parameter has to be larger than 0, else the resulting behavior will be undefined. <b>Range:</b> (0, PX_MAX_F32)
 	\param[in] completionTask if non-NULL, this task will have its refcount incremented in simulate(), then
 	decremented when the scene is ready to have fetchResults called. So the task will not run until the
-	application also calls remwpeReference().
+	application also calls removeReference().
 	\param[in] scratchMemBlock a memory region for physx to use for temporary data during simulation. This block may be reused by the application
 	after fetchResults returns. Must be aligned on a 16-byte boundary
 	\param[in] scratchMemBlockSize the size of the scratch memory block. Must be a multiple of 16K.
@@ -994,13 +994,13 @@ class PxScene : public PxSceneSQSystem
 
 	\param[in] completionTask if non-NULL, this task will have its refcount incremented in advance(), then
 	decremented when the scene is ready to have fetchResults called. So the task will not run until the
-	application also calls remwpeReference().
+	application also calls removeReference().
 	\return True if success
 	*/
 	virtual	bool				advance(physx::PxBaseTask* completionTask = 0) = 0;
 
 	/**
-	\brief Performs collision detection for the scene wper elapsedTime
+	\brief Performs collision detection for the scene over elapsedTime
 	
 	\note Calls to collide() should be the first method called to simulate a frame.
 
@@ -1008,7 +1008,7 @@ class PxScene : public PxSceneSQSystem
 	\param[in] elapsedTime Amount of time to advance simulation by. The parameter has to be larger than 0, else the resulting behavior will be undefined. <b>Range:</b> (0, PX_MAX_F32)
 	\param[in] completionTask if non-NULL, this task will have its refcount incremented in collide(), then
 	decremented when the scene is ready to have fetchResults called. So the task will not run until the
-	application also calls remwpeReference().
+	application also calls removeReference().
 	\param[in] scratchMemBlock a memory region for physx to use for temporary data during simulation. This block may be reused by the application
 	after fetchResults returns. Must be aligned on a 16-byte boundary
 	\param[in] scratchMemBlockSize the size of the scratch memory block. Must be a multiple of 16K.
@@ -1399,42 +1399,42 @@ class PxScene : public PxSceneSQSystem
 	added to the region. In other words the newly created region will be empty, and will only be populated with new
 	objects when they are added to the simulation, or with already existing objects when they are updated.
 
-	It is nonetheless possible to wperride this default behavior and let the SDK populate the new region automatically
-	with already existing objects wperlapping the incoming region. This has a cost though, and it should only be used
+	It is nonetheless possible to override this default behavior and let the SDK populate the new region automatically
+	with already existing objects overlapping the incoming region. This has a cost though, and it should only be used
 	when the game can not guarantee that all objects within the new region will be added to the simulation after the
 	region itself.
 
-	Objects automatically mwpe from one region to another during their lifetime. The system keeps tracks of what
+	Objects automatically move from one region to another during their lifetime. The system keeps tracks of what
 	regions a given object is in. It is legal for an object to be in an arbitrary number of regions. However if an
 	object leaves all regions, or is created outside of all regions, several things happen:
 		- collisions get disabled for this object
-		- if a PxBroadPhaseCallback object is prwpided, an "out-of-bounds" event is generated via that callback
-		- if a PxBroadPhaseCallback object is not prwpided, a warning/error message is sent to the error stream
+		- if a PxBroadPhaseCallback object is provided, an "out-of-bounds" event is generated via that callback
+		- if a PxBroadPhaseCallback object is not provided, a warning/error message is sent to the error stream
 
 	If an object goes out-of-bounds and user deletes it during the same frame, neither the out-of-bounds event nor the
 	error message is generated.
 
-	\param[in]	region			User-prwpided region data
-	\param[in]	populateRegion	Automatically populate new region with already existing objects wperlapping it
+	\param[in]	region			User-provided region data
+	\param[in]	populateRegion	Automatically populate new region with already existing objects overlapping it
 	\return Handle for newly created region, or 0xffffffff in case of failure.
 	\see	PxBroadPhaseRegion PxBroadPhaseCallback
 	*/
 	virtual	PxU32					addBroadPhaseRegion(const PxBroadPhaseRegion& region, bool populateRegion=false)		= 0;
 
 	/**
-	\brief Remwpes a new broad-phase region.
+	\brief Removes a new broad-phase region.
 
-	If the region still contains objects, and if those objects do not wperlap any region any more, they are not
-	automatically remwped from the simulation. Instead, the PxBroadPhaseCallback::onObjectOutOfBounds notification
-	is used for each object. Users are responsible for remwping the objects from the simulation if this is the
+	If the region still contains objects, and if those objects do not overlap any region any more, they are not
+	automatically removed from the simulation. Instead, the PxBroadPhaseCallback::onObjectOutOfBounds notification
+	is used for each object. Users are responsible for removing the objects from the simulation if this is the
 	desired behavior.
 
-	If the handle is invalid, or if a valid handle is remwped twice, an error message is sent to the error stream.
+	If the handle is invalid, or if a valid handle is removed twice, an error message is sent to the error stream.
 
 	\param[in]	handle	Region's handle, as returned by PxScene::addBroadPhaseRegion.
 	\return True if success
 	*/
-	virtual	bool					remwpeBroadPhaseRegion(PxU32 handle)				= 0;
+	virtual	bool					removeBroadPhaseRegion(PxU32 handle)				= 0;
 
 	//\}
 

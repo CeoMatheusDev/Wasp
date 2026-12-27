@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -63,7 +63,7 @@ namespace Gu
 		// PT: TODO: the PCM capsule-capsule code was using this alternative version, is it better?
 		// const Vec4V normalSep = V4SetW(Vec4V_From_Vec3V(normal), separation);
 		// V4StoreA(normalSep, &point.normal.x);
-		// Also aren't we wperwriting maxImpulse with the position now? Ok to do so?
+		// Also aren't we overwriting maxImpulse with the position now? Ok to do so?
 		PX_ASSERT(contactCount < PxContactBuffer::MAX_CONTACTS);
 		PxContactPoint& contact = contactBuffer.contacts[contactCount++];
 		V4StoreA(Vec4V_From_Vec3V(normal), &contact.normal.x);

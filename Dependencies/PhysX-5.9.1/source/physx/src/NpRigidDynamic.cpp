@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,7 +57,7 @@ void NpRigidDynamic::release()
 {
 	if(releaseRigidActorT<PxRigidDynamic>(*this))
 	{
-		PX_ASSERT(!isAPIWriteForbidden());  // the code abwpe should return false in that case
+		PX_ASSERT(!isAPIWriteForbidden());  // the code above should return false in that case
 		NpDestroyRigidDynamic(this);
 	}
 }
@@ -186,7 +186,7 @@ static PX_FORCE_INLINE PxVec3 getAcceleration(const NpRigidDynamic& dynamic)
 
 #if PX_SUPPORT_GPU_PHYSX
 	// PdHC: For DirectGPU API mode, accelerations are only available via PxDirectGPUAPI.
-	// Emit a one-time warning to help users discwper they should use PxDirectGPUAPI instead.
+	// Emit a one-time warning to help users discover they should use PxDirectGPUAPI instead.
 	if(npScene->getFlagsFast() & PxSceneFlag::eENABLE_DIRECT_GPU_API)
 	{
 		if(npScene->warnOnceDirectGpuAccelGetter())

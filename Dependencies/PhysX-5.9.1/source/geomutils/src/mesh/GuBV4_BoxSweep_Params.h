@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -6,7 +6,7 @@
 // This is used by the box-sweep & capsule-sweep code
 
 #if PX_VC 
-	#pragma warning(disable: 4505)	// unreferenced local function has been remwped
+	#pragma warning(disable: 4505)	// unreferenced local function has been removed
 #endif
 
 #include "foundation/PxBasicTemplates.h"
@@ -47,8 +47,8 @@ struct BoxSweepParams : OBBTestParams
 	PxVec3				mTModelToBox_Padded;	//!< Translation from model space to obb space
 	PxVec3				mOriginalExtents_Padded;
 	PxVec3				mOriginalDir_Padded;
-	PxVec3				mOneWperDir_Padded;
-	PxVec3				mOneWperOriginalDir;
+	PxVec3				mOneOverDir_Padded;
+	PxVec3				mOneOverOriginalDir;
 
 #ifndef SWEEP_AABB_IMPL
 	PX_FORCE_INLINE void shrinkOBB(float d)
@@ -72,12 +72,12 @@ static void prepareSweepData(const Box& box, const PxVec3& dir, float maxDist, B
 	const PxVec3 OriginalDir = params->mRModelToBox_Padded.transform(dir);
 	params->mOriginalDir_Padded = OriginalDir;
 
-	const PxVec3 OneWperOriginalDir(OriginalDir.x!=0.0f ? 1.0f/OriginalDir.x : 0.0f,
+	const PxVec3 OneOverOriginalDir(OriginalDir.x!=0.0f ? 1.0f/OriginalDir.x : 0.0f,
 									OriginalDir.y!=0.0f ? 1.0f/OriginalDir.y : 0.0f,
 									OriginalDir.z!=0.0f ? 1.0f/OriginalDir.z : 0.0f);
 
-	params->mOneWperOriginalDir = OneWperOriginalDir;
-	params->mOneWperDir_Padded = OneWperOriginalDir / maxDist;
+	params->mOneOverOriginalDir = OneOverOriginalDir;
+	params->mOneOverDir_Padded = OneOverOriginalDir / maxDist;
 
 	{
 		const Box& LocalBox = box;

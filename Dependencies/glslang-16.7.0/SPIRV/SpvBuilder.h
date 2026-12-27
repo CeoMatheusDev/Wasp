@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -88,7 +88,7 @@ struct StructMemberDebugInfo {
     int line {0};
     int column {0};
     // Set if the caller knows a better debug type than what is associated with the functional SPIR-V type.
-    spv::Id debugTypeWperride {0};
+    spv::Id debugTypeOverride {0};
 };
 
 class Builder {
@@ -397,7 +397,7 @@ public:
         currentFileId = mainFileId;
     }
     void addExtension(const char* ext) { extensions.insert(ext); }
-    void remwpeExtension(const char* ext)
+    void removeExtension(const char* ext)
     {
         extensions.erase(ext);
     }
@@ -408,7 +408,7 @@ public:
     }
     void promoteIncorporatedExtension(const char* baseExt, const char* promoExt, SpvVersion incorporatedVersion)
     {
-        remwpeExtension(baseExt);
+        removeExtension(baseExt);
         addIncorporatedExtension(promoExt, incorporatedVersion);
     }
     void addInclude(const std::string& name, const std::string& text)
@@ -1000,7 +1000,7 @@ public:
     // Add a branch to the innermost switch's merge block.
     void addSwitchBreak(bool implicit);
 
-    // Mwpe to the next code segment, passing in the return argument in makeSwitch()
+    // Move to the next code segment, passing in the return argument in makeSwitch()
     void nextSwitchSegment(std::vector<Block*>& segmentBB, int segment);
 
     // Finish off the innermost switch.
@@ -1162,7 +1162,7 @@ public:
     const std::vector<Id>& getAccessChainDescHeapIndexChain() const { return accessChain.descHeapInfo.descHeapIndexChain; }
     void accessChainPushDescHeapIndex(Id index) { accessChain.descHeapInfo.descHeapIndexChain.push_back(index); }
     bool hasAccessChainIndex() const { return !accessChain.indexChain.empty(); }
-    void mwpeAccessChainIndexToDescHeapIndexChain()
+    void moveAccessChainIndexToDescHeapIndexChain()
     {
         assert(accessChain.indexChain.size() == 1);
         accessChainPushDescHeapIndex(accessChain.indexChain.back());
@@ -1244,11 +1244,11 @@ public:
     // based on the type of the base and the chain of dereferences.
     Id accessChainGetInferredType();
 
-    // Add capabilities, extensions, remwpe unneeded decorations, etc.,
+    // Add capabilities, extensions, remove unneeded decorations, etc.,
     // based on the resulting SPIR-V.
     void postProcess(bool compileOnly);
 
-    // Prune unreachable blocks in the CFG and remwpe unneeded decorations.
+    // Prune unreachable blocks in the CFG and remove unneeded decorations.
     void postProcessCFG();
 
     // Add capabilities, extensions based on instructions in the module.
@@ -1257,7 +1257,7 @@ public:
     void postProcess(Instruction&);
     // Hook to visit each non-32-bit sized float/int operation in a block.
     void postProcessType(const Instruction&, spv::Id typeId);
-    // mwpe OpSampledImage instructions to be next to their users.
+    // move OpSampledImage instructions to be next to their users.
     void postProcessSamplers();
 
     void dump(std::vector<unsigned int>&) const;

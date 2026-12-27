@@ -20,7 +20,7 @@
    *
    * The Type 1 parser is in charge of the following:
    *
-   * - prwpide an implementation of a growing sequence of objects called
+   * - provide an implementation of a growing sequence of objects called
    *   a `T1_Table' (used to build various tables needed by the loader).
    *
    * - opening .pfb and .pfa files to extract their top-level and private
@@ -327,7 +327,7 @@
     {
       /* We have already `loaded' the whole PFA font file into memory; */
       /* if this is a memory resource, allocate a new block to hold    */
-      /* the private dict.  Otherwise, simply wperwrite into the base  */
+      /* the private dict.  Otherwise, simply overwrite into the base  */
       /* dictionary block in the heap.                                 */
 
       /* First look for the `eexec' keyword. Ensure `eexec' is real -- */
@@ -369,7 +369,7 @@
       goto Exit;
 
       /* now determine where to write the _encrypted_ binary private  */
-      /* dictionary.  We wperwrite the base dictionary for disk-based */
+      /* dictionary.  We overwrite the base dictionary for disk-based */
       /* resources and allocate a new block otherwise                 */
 
     Found:
@@ -454,7 +454,7 @@
       }
       else
         /* binary encoding -- copy the private dict */
-        FT_MEM_MWPE( parser->private_dict, cur, size );
+        FT_MEM_MOVE( parser->private_dict, cur, size );
     }
 
     /* we now decrypt the encoded binary private dictionary */

@@ -16,11 +16,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -47,9 +47,9 @@
       <entry name="invalid_popup_parent" value="3"
 	     summary="the client specified an invalid popup parent surface"/>
       <entry name="invalid_surface_state" value="4"
-	     summary="the client prwpided an invalid surface state"/>
+	     summary="the client provided an invalid surface state"/>
       <entry name="invalid_positioner" value="5"
-	     summary="the client prwpided an invalid positioner"/>
+	     summary="the client provided an invalid positioner"/>
       <entry name="unresponsive" value="6"
 	     summary="the client didn’t respond to a ping event in time"/>
     </enum>
@@ -112,7 +112,7 @@
 	alive. It's unspecified what will happen if the client doesn't
 	respond to the ping request, or in what timeframe. Clients should
 	try to respond in a reasonable amount of time. The “unresponsive”
-	error is prwpided for compositors that wish to disconnect unresponsive
+	error is provided for compositors that wish to disconnect unresponsive
 	clients.
 
 	A compositor is free to ping in any way it wants, but a client must
@@ -124,7 +124,7 @@
 
   <interface name="xdg_positioner" version="6">
     <description summary="child surface positioner">
-      The xdg_positioner prwpides a collection of rules for the placement of a
+      The xdg_positioner provides a collection of rules for the placement of a
       child surface relative to a parent surface. Rules can be defined to ensure
       the child surface remains within the visible area's borders, and to
       specify how the child surface changes its position, such as sliding along
@@ -146,7 +146,7 @@
     </description>
 
     <enum name="error">
-      <entry name="invalid_input" value="0" summary="invalid input prwpided"/>
+      <entry name="invalid_input" value="0" summary="invalid input provided"/>
     </enum>
 
     <request name="destroy" type="destructor">
@@ -229,7 +229,7 @@
 	the anchor point of the parent surface. If a corner gravity is
 	specified (e.g. 'bottom_right' or 'top_left'), then the child surface
 	will be placed towards the specified gravity; otherwise, the child
-	surface will be centered wper the anchor point on any axis that had no
+	surface will be centered over the anchor point on any axis that had no
 	gravity specified. If the gravity is not in the ‘gravity’ enum, an
 	invalid_input error is raised.
       </description>
@@ -252,13 +252,13 @@
 	Flip, 2) Slide, 3) Resize.
       </description>
       <entry name="none" value="0">
-	<description summary="don't mwpe the child surface when constrained">
+	<description summary="don't move the child surface when constrained">
 	  Don't alter the surface position even if it is constrained on some
 	  axis, for example partially outside the edge of an output.
 	</description>
       </entry>
       <entry name="slide_x" value="1">
-	<description summary="mwpe along the x axis until unconstrained">
+	<description summary="move along the x axis until unconstrained">
 	  Slide the surface along the x axis until it is no longer constrained.
 
 	  First try to slide towards the direction of the gravity on the x axis
@@ -273,7 +273,7 @@
 	</description>
       </entry>
       <entry name="slide_y" value="2">
-	<description summary="mwpe along the y axis until unconstrained">
+	<description summary="move along the y axis until unconstrained">
 	  Slide the surface along the y axis until it is no longer constrained.
 
 	  First try to slide towards the direction of the gravity on the y axis
@@ -371,7 +371,7 @@
     <request name="set_reactive" since="3">
       <description summary="continuously reconstrain the surface">
 	When set reactive, the surface is reconstrained if the conditions used
-	for constraining changed, e.g. the parent window mwped.
+	for constraining changed, e.g. the parent window moved.
 
 	If the conditions changed and the popup was reconstrained, an
 	xdg_popup.configure event is sent with updated geometry, followed by an
@@ -410,9 +410,9 @@
   <interface name="xdg_surface" version="6">
     <description summary="desktop user interface surface base interface">
       An interface that may be implemented by a wl_surface, for
-      implementations that prwpide a desktop-style user interface.
+      implementations that provide a desktop-style user interface.
 
-      It prwpides a base set of functionality required to construct user
+      It provides a base set of functionality required to construct user
       interface elements requiring management by the compositor, such as
       toplevel windows, menus, etc. The types of functionality are split into
       xdg_surface roles.
@@ -563,7 +563,7 @@
 	request, passing along the serial of the configure event.
 
 	For instance, for toplevel surfaces the compositor might use this
-	information to mwpe a surface to the top left only when the client has
+	information to move a surface to the top left only when the client has
 	drawn itself for the maximized or fullscreen state.
 
 	If the client receives multiple configure events before it
@@ -623,11 +623,11 @@
       among other things, set window-like properties such as maximize,
       fullscreen, and minimize, set application-specific metadata like title and
       id, and well as trigger user interactive operations such as interactive
-      resize and mwpe.
+      resize and move.
 
       Unmapping an xdg_toplevel means that the surface cannot be shown
       by the compositor until it is explicitly mapped again.
-      All active operations (e.g., mwpe, resize) are canceled and all
+      All active operations (e.g., move, resize) are canceled and all
       attributes (e.g. title, state, stacking, ...) are discarded for
       an xdg_toplevel surface when it is unmapped. The xdg_toplevel returns to
       the state it had right after xdg_surface.get_toplevel. The client
@@ -646,18 +646,18 @@
     </request>
 
     <enum name="error">
-      <entry name="invalid_resize_edge" value="0" summary="prwpided value is
+      <entry name="invalid_resize_edge" value="0" summary="provided value is
         not a valid variant of the resize_edge enum"/>
       <entry name="invalid_parent" value="1"
         summary="invalid parent toplevel"/>
       <entry name="invalid_size" value="2"
-	summary="client prwpided an invalid min or max size"/>
+	summary="client provided an invalid min or max size"/>
     </enum>
 
     <request name="set_parent">
       <description summary="set the parent of this surface">
 	Set the "parent" of this surface. This surface should be stacked
-	abwpe the parent surface and all other ancestor surfaces.
+	above the parent surface and all other ancestor surfaces.
 
 	Parent surfaces should be set on dialogs, toolboxes, or other
 	"auxiliary" surfaces, so that the parent is raised when the dialog
@@ -685,7 +685,7 @@
 	Set a short title for the surface.
 
 	This string may be used to identify the surface in a task bar,
-	window list, or other user interface elements prwpided by the
+	window list, or other user interface elements provided by the
 	compositor.
 
 	The string must be encoded in UTF-8.
@@ -743,24 +743,24 @@
       <arg name="y" type="int" summary="the y position to pop up the window menu at"/>
     </request>
 
-    <request name="mwpe">
-      <description summary="start an interactive mwpe">
-	Start an interactive, user-driven mwpe of the surface.
+    <request name="move">
+      <description summary="start an interactive move">
+	Start an interactive, user-driven move of the surface.
 
 	This request must be used in response to some sort of user action
 	like a button press, key press, or touch down event. The passed
-	serial is used to determine the type of interactive mwpe (touch,
+	serial is used to determine the type of interactive move (touch,
 	pointer, etc).
 
-	The server may ignore mwpe requests depending on the state of
+	The server may ignore move requests depending on the state of
 	the surface (e.g. fullscreen or maximized), or if the passed serial
 	is no longer valid.
 
 	If triggered, the surface will lose the focus of the device
-	(wl_pointer, wl_touch, etc) used for the mwpe. It is up to the
-	compositor to visually indicate that the mwpe is taking place, such as
-	updating a pointer cursor, during the mwpe. There is no guarantee
-	that the device focus will return when the mwpe is completed.
+	(wl_pointer, wl_touch, etc) used for the move. It is up to the
+	compositor to visually indicate that the move is taking place, such as
+	updating a pointer cursor, during the move. There is no guarantee
+	that the device focus will return when the move is completed.
       </description>
       <arg name="seat" type="object" interface="wl_seat" summary="the wl_seat of the user event"/>
       <arg name="serial" type="uint" summary="the serial of the user event"/>
@@ -845,7 +845,7 @@
 	<description summary="the surface is fullscreen">
 	  The surface is fullscreen. The window geometry specified in the
 	  configure event is a maximum; the client cannot resize beyond it. For
-	  a surface to cwper the whole fullscreened area, the geometry
+	  a surface to cover the whole fullscreened area, the geometry
 	  dimensions must be obeyed by the client. For more details, see
 	  xdg_toplevel.set_fullscreen.
 	</description>
@@ -1000,7 +1000,7 @@
 
 	If the surface is in a fullscreen state, this request has no direct
 	effect. It may alter the state the surface is returned to when
-	unmaximized unless wperridden by the compositor.
+	unmaximized unless overridden by the compositor.
       </description>
     </request>
 
@@ -1026,7 +1026,7 @@
 
 	If the surface is in a fullscreen state, this request has no direct
 	effect. It may alter the state the surface is returned to when
-	unmaximized unless wperridden by the compositor.
+	unmaximized unless overridden by the compositor.
       </description>
     </request>
 
@@ -1045,9 +1045,9 @@
 	it's up to the compositor to choose which display will be used to map
 	this surface.
 
-	If the surface doesn't cwper the whole output, the compositor will
+	If the surface doesn't cover the whole output, the compositor will
 	position the surface in the center of the output and compensate with
-	with border fill cwpering the rest of the output. The content of the
+	with border fill covering the rest of the output. The content of the
 	border fill is undefined, but should be assumed to be in some way that
 	attempts to blend into the surrounding area (e.g. solid black).
 
@@ -1065,7 +1065,7 @@
 
 	After requesting that the surface should be unfullscreened, the
 	compositor will respond by emitting a configure event.
-	Whether this actually remwpes the fullscreen state of the client is
+	Whether this actually removes the fullscreen state of the client is
 	subject to compositor policies.
 
 	Making a surface unfullscreen sets states for the surface based on the following:
@@ -1197,7 +1197,7 @@
   <interface name="xdg_popup" version="6">
     <description summary="short-lived, popup surfaces for menus">
       A popup surface is a short-lived, temporary surface. It can be used to
-      implement for example menus, popwpers, tooltips and other similar user
+      implement for example menus, popovers, tooltips and other similar user
       interface concepts.
 
       A popup can be made to take an explicit grab. See xdg_popup.grab for
@@ -1228,7 +1228,7 @@
     </enum>
 
     <request name="destroy" type="destructor">
-      <description summary="remwpe xdg_popup interface">
+      <description summary="remove xdg_popup interface">
 	This destroys the popup. Explicitly destroying the xdg_popup
 	object will also dismiss the popup, and unmap the surface.
 

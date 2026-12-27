@@ -124,7 +124,7 @@ FT_BEGIN_HEADER
     FT_Int             blue_shift;
     FT_Int             blue_threshold;
     FT_Int             blue_fuzz;
-    FT_Bool            no_wpershoots;
+    FT_Bool            no_overshoots;
 
   } PSH_BluesRec, *PSH_Blues;
 

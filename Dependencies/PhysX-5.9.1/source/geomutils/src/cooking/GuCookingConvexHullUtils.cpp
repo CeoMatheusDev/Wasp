@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ namespace local
 	public:
 		PxU8 planetest;
 		PxU8 undermap;
-		PxU8 wpermap;
+		PxU8 overmap;
 	};
 
 	//////////////////////////////////////////////////////////////////////////|
@@ -58,7 +58,7 @@ namespace local
 	{
 		eCOPLANAR = 0,
 		eUNDER = 1 << 0,
-		eWPER = 1 << 1
+		eOVER = 1 << 1
 	};
 
 	//////////////////////////////////////////////////////////////////////////
@@ -66,7 +66,7 @@ namespace local
 	static PlaneTestResult planeTest(const PxPlane& p, const PxVec3& v, float epsilon)
 	{
 		const float a = v.dot(p.n) + p.d;
-		PlaneTestResult flag = (a > epsilon) ? eWPER : ((a < -epsilon) ? eUNDER : eCOPLANAR);
+		PlaneTestResult flag = (a > epsilon) ? eOVER : ((a < -epsilon) ? eUNDER : eCOPLANAR);
 		return flag;
 	}
 
@@ -405,29 +405,29 @@ ConvexHull* physx::convexHullCrop(const ConvexHull& convex, const PxPlane& slice
 	// Logical OR of individual vertex flags.
 	PxU32 convexClipFlags = 0;
 
-	// Classify each vertex against the slicing plane as WPER | COPLANAR | UNDER.
-	// WPER     - Vertex is wper (outside) the slicing plane. Will not be output.
+	// Classify each vertex against the slicing plane as OVER | COPLANAR | UNDER.
+	// OVER     - Vertex is over (outside) the slicing plane. Will not be output.
 	// COPLANAR - Vertex is on the slicing plane. A copy will be output.
 	// UNDER    - Vertex is under (inside) the slicing plane. Will be output.
 	// We keep an array of information structures for each vertex in the input convex.
 	// vertflag[i].undermap  - The (computed) index of convex->vertices[i] in the output.
-	//                         invalidIndex for WPER vertices - they are not output.
+	//                         invalidIndex for OVER vertices - they are not output.
 	//                         initially invalidIndex for COPLANAR vertices - set later.
-	// vertflag[i].wpermap   - Unused - we don't care about the wper part.
+	// vertflag[i].overmap   - Unused - we don't care about the over part.
 	// vertflag[i].planetest - The classification (clip flag) of convex->vertices[i].
 	for (i = 0; i < convex.getVertices().size(); i++)
 	{
 		local::PlaneTestResult vertexClipFlag = local::planeTest(slice, convex.getVertices()[i], planeTestEpsilon);
 		switch (vertexClipFlag)
 		{
-		case local::eWPER:
+		case local::eOVER:
 		case local::eCOPLANAR:
 			vertFlag[i].undermap = invalidIndex; // Initially invalid for COPLANAR
-			vertFlag[i].wpermap = invalidIndex;
+			vertFlag[i].overmap = invalidIndex;
 			break;
 		case local::eUNDER:
 			vertFlag[i].undermap = PxTo8(vertCountUnder++);
-			vertFlag[i].wpermap = invalidIndex;
+			vertFlag[i].overmap = invalidIndex;
 			break;
 		}
 		vertFlag[i].planetest = PxU8(vertexClipFlag);
@@ -436,7 +436,7 @@ ConvexHull* physx::convexHullCrop(const ConvexHull& convex, const PxPlane& slice
 
 	// Check special case: everything UNDER or COPLANAR.
 	// This way we know we wont end up with silly faces / edges later on.
-	if ((convexClipFlags & local::eWPER) == 0)
+	if ((convexClipFlags & local::eOVER) == 0)
 	{
 		// Just return a copy of the same convex.
 		ConvexHull* dst = PX_NEW(ConvexHull)(convex);
@@ -541,7 +541,7 @@ ConvexHull* physx::convexHullCrop(const ConvexHull& convex, const PxPlane& slice
 
 			if (vertFlag[edge0.v].planetest == local::eUNDER && vertFlag[edge1.v].planetest != local::eUNDER)
 			{
-				// first is UNDER, second is COPLANAR or WPER
+				// first is UNDER, second is COPLANAR or OVER
 
 				// Output current edge.
 				edgeFlag[e0].undermap = short(underEdgeCount);
@@ -597,7 +597,7 @@ ConvexHull* physx::convexHullCrop(const ConvexHull& convex, const PxPlane& slice
 			}
 			else if (vertFlag[edge0.v].planetest != local::eUNDER && vertFlag[edge1.v].planetest == local::eUNDER)
 			{
-				// First is WPER or COPLANAR, second is UNDER.
+				// First is OVER or COPLANAR, second is UNDER.
 
 				if (PxU32(edge0.ea) < e0)
 				{
@@ -815,7 +815,7 @@ bool physx::computeOBBFromConvex(const PxConvexMeshDesc& desc, PxVec3& sides, Px
 	{
 		indices[i] = PxTo8(ind[i]);
 	}
-	// we need to mwpe the polygon data to internal format
+	// we need to move the polygon data to internal format
 	Gu::HullPolygonData* polygonData = PX_ALLOCATE(Gu::HullPolygonData, desc.polygons.count, "Gu::HullPolygonData");
 	for (PxU32 i = 0; i < desc.polygons.count; i++)
 	{

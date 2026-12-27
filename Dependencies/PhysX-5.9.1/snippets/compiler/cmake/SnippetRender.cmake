@@ -24,7 +24,7 @@ ADD_LIBRARY(SnippetRender STATIC
 	${SNIPPETRENDER_PLATFORM_FILES}
 )
 
-#TODO remwpe all GL dependencies in SnippetRender.h interface would be nice to get rid of the PUBLIC headers
+#TODO remove all GL dependencies in SnippetRender.h interface would be nice to get rid of the PUBLIC headers
 TARGET_INCLUDE_DIRECTORIES(SnippetRender
 	PRIVATE ${PHYSX_ROOT_DIR}/include
 	PUBLIC ${PHYSX_ROOT_DIR}/snippets/graphics/include

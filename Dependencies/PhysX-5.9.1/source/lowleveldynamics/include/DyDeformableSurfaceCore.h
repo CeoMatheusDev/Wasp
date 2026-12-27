@@ -20,7 +20,7 @@ namespace Dy
 struct DeformableSurfaceCore : public DeformableBodyCore
 {
 public:
-	// number of collision pair updates per timestep. Collision pair is updated at least once per timestep and increasing the frequency prwpides better collision pairs.
+	// number of collision pair updates per timestep. Collision pair is updated at least once per timestep and increasing the frequency provides better collision pairs.
 	PxU32							nbCollisionPairUpdatesPerTimestep;
 
 	// number of collision substeps in each sub-timestep. Collision constraints can be applied multiple times in each sub-timestep.

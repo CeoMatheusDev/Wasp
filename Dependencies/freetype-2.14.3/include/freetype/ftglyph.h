@@ -266,10 +266,10 @@ FT_BEGIN_HEADER
    *     The size of the EM square.
    *
    *   start_glyph_id ::
-   *     The first glyph ID in the glyph range cwpered by this document.
+   *     The first glyph ID in the glyph range covered by this document.
    *
    *   end_glyph_id ::
-   *     The last glyph ID in the glyph range cwpered by this document.
+   *     The last glyph ID in the glyph range covered by this document.
    *
    *   transform ::
    *     A 2x2 transformation matrix to apply to the glyph while rendering
@@ -485,7 +485,7 @@ FT_BEGIN_HEADER
    *   contains Bezier outside arcs).
    *
    *   Computing the control box is very fast, while getting the bounding box
-   *   can take much more time as it needs to walk wper all segments and arcs
+   *   can take much more time as it needs to walk over all segments and arcs
    *   in the outline.  To get the latter, you can use the 'ftbbox'
    *   component, which is dedicated to this single task.
    *

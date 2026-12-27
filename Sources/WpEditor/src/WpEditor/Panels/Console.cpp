@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -92,7 +92,7 @@ WpEditor::Panels::Console::Console
 
 	auto& clearButton = toolbar.CreateWidget<Buttons::Button>("Clear");
 	clearButton.backgroundColor = WPUI_STYLE(DangerButton);
-	clearButton.hwperedBackgroundColor = WPUI_STYLE(DangerButtonHwpered);
+	clearButton.hoveredBackgroundColor = WPUI_STYLE(DangerButtonHovered);
 	clearButton.clickedBackgroundColor = WPUI_STYLE(DangerButtonActive);
 	clearButton.ClickedEvent += [this]
 	{

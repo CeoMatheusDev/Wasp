@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -88,7 +88,7 @@ struct PxVehicleComponentSequence
 
 	\note If the update method of a component in the sequence returns false, the update process gets aborted.
 
-	\param[in] dt is the timestep of the update. The prwpided value has to be positive.
+	\param[in] dt is the timestep of the update. The provided value has to be positive.
 	\param[in] context specifies global quantities of the simulation such as gravitational acceleration.
 	*/
 	void update(const PxReal dt, const PxVehicleSimulationContext& context)
@@ -113,7 +113,7 @@ private:
 		eINVALID_SUB_GROUP_ELEMENT = 0xff
 	};
 
-	//Elements have the form of a linked list to allow traversal wper a list of elements.
+	//Elements have the form of a linked list to allow traversal over a list of elements.
 	//Each element is either a single component or a subgroup.
 	struct SubGroupElement
 	{
@@ -132,7 +132,7 @@ private:
 	//A group is a linked list of  elements to be processed in sequence.
 	//Each group stores the first element in the sequence.
 	//Each element in the sequence stores the next element in the sequence
-	//to allow traversal wper the  list of elements in the group.
+	//to allow traversal over the  list of elements in the group.
 	struct Group
 	{
 		Group()

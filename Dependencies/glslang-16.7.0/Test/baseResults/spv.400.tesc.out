@@ -41,8 +41,8 @@ spv.400.tesc
                               Name 83  "ind"
                               Name 86  "ivla"
                               Name 87  "ivlb"
-                              Name 90  "wpla"
-                              Name 91  "wplb"
+                              Name 90  "ovla"
+                              Name 91  "ovlb"
                               Decorate 20(gl_PerVertex) Block
                               MemberDecorate 20(gl_PerVertex) 0 BuiltIn Position
                               MemberDecorate 20(gl_PerVertex) 1 BuiltIn PointSize
@@ -64,8 +64,8 @@ spv.400.tesc
                               Decorate 83(ind) Location 1
                               Decorate 86(ivla) Location 3
                               Decorate 87(ivlb) Location 4
-                              Decorate 90(wpla) Location 3
-                              Decorate 91(wplb) Location 4
+                              Decorate 90(ovla) Location 3
+                              Decorate 91(ovlb) Location 4
                2:             TypeVoid
                3:             TypeFunction 2
                6:             TypeInt 32 0
@@ -125,8 +125,8 @@ spv.400.tesc
         87(ivlb):     85(ptr) Variable Input
               88:             TypeArray 15(fvec4) 8
               89:             TypePointer Output 88
-        90(wpla):     89(ptr) Variable Output
-        91(wplb):     89(ptr) Variable Output
+        90(ovla):     89(ptr) Variable Output
+        91(ovlb):     89(ptr) Variable Output
          4(main):           2 Function None 3
                5:             Label
            12(a):     11(ptr) Variable Function

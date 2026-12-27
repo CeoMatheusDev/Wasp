@@ -5,7 +5,7 @@ Shader version: 500
 0:11    Function Parameters: 
 0:11      'v' ( const (read only) structure{ temp 4-component vector of float Position})
 0:?     Sequence
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        Position: direct index for structure ( temp 4-component vector of float)
 0:13          'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:13          Constant:
@@ -15,7 +15,7 @@ Shader version: 500
 0:13          0.000000
 0:13          0.000000
 0:13          0.000000
-0:15      mwpe second child to first child ( temp float)
+0:15      move second child to first child ( temp float)
 0:15        direct index ( temp float)
 0:15          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:15            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -25,7 +25,7 @@ Shader version: 500
 0:15            0 (const int)
 0:15        Constant:
 0:15          1.000000
-0:16      mwpe second child to first child ( temp float)
+0:16      move second child to first child ( temp float)
 0:16        direct index ( temp float)
 0:16          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:16            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -35,7 +35,7 @@ Shader version: 500
 0:16            1 (const int)
 0:16        Constant:
 0:16          2.000000
-0:17      mwpe second child to first child ( temp float)
+0:17      move second child to first child ( temp float)
 0:17        direct index ( temp float)
 0:17          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:17            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -45,7 +45,7 @@ Shader version: 500
 0:17            2 (const int)
 0:17        Constant:
 0:17          3.000000
-0:18      mwpe second child to first child ( temp float)
+0:18      move second child to first child ( temp float)
 0:18        direct index ( temp float)
 0:18          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:18            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -61,25 +61,25 @@ Shader version: 500
 0:11    Function Parameters: 
 0:?     Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:11          Position: direct index for structure ( temp 4-component vector of float)
 0:?             'v' ( temp structure{ temp 4-component vector of float Position})
 0:11            Constant:
 0:11              0 (const int)
 0:?           'v.Position' (layout( location=0) in 4-component vector of float)
 0:11      Sequence
-0:11        mwpe second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
+0:11        move second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:11          'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:11          Function Call: @main(struct-VS_INPUT-vf41; ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:?             'v' ( temp structure{ temp 4-component vector of float Position})
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Position' ( out 4-component vector of float Position)
 0:11          Position: direct index for structure ( temp 4-component vector of float)
 0:11            'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:11            Constant:
 0:11              0 (const int)
 0:?         Sequence
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -91,7 +91,7 @@ Shader version: 500
 0:11                  1 (const int)
 0:11              Constant:
 0:11                0 (const int)
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -103,7 +103,7 @@ Shader version: 500
 0:11                  1 (const int)
 0:11              Constant:
 0:11                1 (const int)
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -115,7 +115,7 @@ Shader version: 500
 0:11                  1 (const int)
 0:11              Constant:
 0:11                2 (const int)
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -142,7 +142,7 @@ Shader version: 500
 0:11    Function Parameters: 
 0:11      'v' ( const (read only) structure{ temp 4-component vector of float Position})
 0:?     Sequence
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        Position: direct index for structure ( temp 4-component vector of float)
 0:13          'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:13          Constant:
@@ -152,7 +152,7 @@ Shader version: 500
 0:13          0.000000
 0:13          0.000000
 0:13          0.000000
-0:15      mwpe second child to first child ( temp float)
+0:15      move second child to first child ( temp float)
 0:15        direct index ( temp float)
 0:15          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:15            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -162,7 +162,7 @@ Shader version: 500
 0:15            0 (const int)
 0:15        Constant:
 0:15          1.000000
-0:16      mwpe second child to first child ( temp float)
+0:16      move second child to first child ( temp float)
 0:16        direct index ( temp float)
 0:16          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:16            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -172,7 +172,7 @@ Shader version: 500
 0:16            1 (const int)
 0:16        Constant:
 0:16          2.000000
-0:17      mwpe second child to first child ( temp float)
+0:17      move second child to first child ( temp float)
 0:17        direct index ( temp float)
 0:17          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:17            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -182,7 +182,7 @@ Shader version: 500
 0:17            2 (const int)
 0:17        Constant:
 0:17          3.000000
-0:18      mwpe second child to first child ( temp float)
+0:18      move second child to first child ( temp float)
 0:18        direct index ( temp float)
 0:18          ClipRect: direct index for structure ( temp 4-component vector of float)
 0:18            'Output' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
@@ -198,25 +198,25 @@ Shader version: 500
 0:11    Function Parameters: 
 0:?     Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:11          Position: direct index for structure ( temp 4-component vector of float)
 0:?             'v' ( temp structure{ temp 4-component vector of float Position})
 0:11            Constant:
 0:11              0 (const int)
 0:?           'v.Position' (layout( location=0) in 4-component vector of float)
 0:11      Sequence
-0:11        mwpe second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
+0:11        move second child to first child ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:11          'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:11          Function Call: @main(struct-VS_INPUT-vf41; ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:?             'v' ( temp structure{ temp 4-component vector of float Position})
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Position' ( out 4-component vector of float Position)
 0:11          Position: direct index for structure ( temp 4-component vector of float)
 0:11            'flattenTemp' ( temp structure{ temp 4-component vector of float Position,  temp 4-component vector of float ClipRect})
 0:11            Constant:
 0:11              0 (const int)
 0:?         Sequence
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -228,7 +228,7 @@ Shader version: 500
 0:11                  1 (const int)
 0:11              Constant:
 0:11                0 (const int)
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -240,7 +240,7 @@ Shader version: 500
 0:11                  1 (const int)
 0:11              Constant:
 0:11                1 (const int)
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:
@@ -252,7 +252,7 @@ Shader version: 500
 0:11                  1 (const int)
 0:11              Constant:
 0:11                2 (const int)
-0:11          mwpe second child to first child ( temp float)
+0:11          move second child to first child ( temp float)
 0:11            direct index ( out float ClipDistance)
 0:?               '@entryPointOutput.ClipRect' ( out 4-element array of float ClipDistance)
 0:11              Constant:

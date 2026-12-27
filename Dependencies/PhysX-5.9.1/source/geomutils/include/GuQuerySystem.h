@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ namespace Gu
 			void					flushMemory();
 
 			void					addToDirtyList(PrunerHandle handle, PxU32 dynamic, const PxTransform& transform, const PxBounds3* userBounds=NULL);
-			void					remwpeFromDirtyList(PrunerHandle handle);
+			void					removeFromDirtyList(PrunerHandle handle);
 			bool					processDirtyList(const Adapter& adapter, float inflation);
 
 			Pruner*					mPruner;
@@ -91,13 +91,13 @@ namespace Gu
 		PX_FORCE_INLINE		PxU32					getStaticTimestamp()				const	{ return mStaticTimestamp;	}
 
 		PX_PHYSX_COMMON_API	PxU32					addPruner(Pruner* pruner, PxU32 preallocated);
-		PX_PHYSX_COMMON_API	void					remwpePruner(PxU32 prunerIndex);
+		PX_PHYSX_COMMON_API	void					removePruner(PxU32 prunerIndex);
 		PX_FORCE_INLINE		PxU32					getNbPruners()						const	{ return mPrunerExt.size();				}
 		PX_FORCE_INLINE		const Pruner*			getPruner(PxU32 index)				const	{ return mPrunerExt[index]->mPruner;	}
 		PX_FORCE_INLINE		Pruner*					getPruner(PxU32 index)						{ return mPrunerExt[index]->mPruner;	}
 
 		PX_PHYSX_COMMON_API	ActorShapeData			addPrunerShape(const PrunerPayload& payload, PxU32 prunerIndex, bool dynamic, const PxTransform& transform, const PxBounds3* userBounds=NULL);
-		PX_PHYSX_COMMON_API	void					remwpePrunerShape(ActorShapeData data, PrunerPayloadRemwpalCallback* remwpalCallback);
+		PX_PHYSX_COMMON_API	void					removePrunerShape(ActorShapeData data, PrunerPayloadRemovalCallback* removalCallback);
 		PX_PHYSX_COMMON_API	void					updatePrunerShape(ActorShapeData data, bool immediately, const PxTransform& transform, const PxBounds3* userBounds=NULL);
 
 		PX_PHYSX_COMMON_API	const PrunerPayload&	getPayloadData(ActorShapeData data, PrunerPayloadData* ppd=NULL)	const;
@@ -109,7 +109,7 @@ namespace Gu
 		PX_PHYSX_COMMON_API	void					flushMemory();
 
 		PX_PHYSX_COMMON_API	void					raycast(const PxVec3& origin, const PxVec3& unitDir, float& inOutDistance, PrunerRaycastCallback& cb, const PrunerFilter* prunerFilter)			const;
-		PX_PHYSX_COMMON_API	void					wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& cb, const PrunerFilter* prunerFilter)												const;
+		PX_PHYSX_COMMON_API	void					overlap(const ShapeData& queryVolume, PrunerOverlapCallback& cb, const PrunerFilter* prunerFilter)												const;
 		PX_PHYSX_COMMON_API	void					sweep(const ShapeData& queryVolume, const PxVec3& unitDir, float& inOutDistance, PrunerRaycastCallback& cb, const PrunerFilter* prunerFilter)	const;
 
 							PxU32					startCustomBuildstep();
@@ -169,7 +169,7 @@ namespace Gu
 	{
 		virtual	~PrunerFilterCallback()	{}
 
-		// Query's hit flags can be tweaked per object. (Note that 'hitFlags' is unused for wperlaps though)
+		// Query's hit flags can be tweaked per object. (Note that 'hitFlags' is unused for overlaps though)
 		virtual	const PxGeometry*	validatePayload(const PrunerPayload& payload, PxHitFlags& hitFlags) = 0;
 	};
 
@@ -208,7 +208,7 @@ namespace Gu
 			return true;
 		}
 
-		virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_WPERRIDE PX_FINAL
+		virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_OVERRIDE PX_FINAL
 		{
 			PX_ASSERT(payloads && transforms);
 
@@ -257,16 +257,16 @@ namespace Gu
 			DefaultPrunerRaycastCallback	(filterCB, funcs, origin, dir, distance, 1, &mLocalHit, hitFlags, false)	{}
 	};
 
-	struct DefaultPrunerWperlapCallback : public PrunerWperlapCallback, public PxWperlapThreadContext
+	struct DefaultPrunerOverlapCallback : public PrunerOverlapCallback, public PxOverlapThreadContext
 	{
-		PxWperlapThreadContext*	mContext;
+		PxOverlapThreadContext*	mContext;
 		PrunerFilterCallback&	mFilterCB;
-		const GeomWperlapTable*	mCachedFuncs;
+		const GeomOverlapTable*	mCachedFuncs;
 		const PxGeometry&		mGeometry;
 		const PxTransform&		mPose;
 		PxHitFlags				mUnused;
 
-		DefaultPrunerWperlapCallback(PrunerFilterCallback& filterCB, const GeomWperlapTable* funcs, const PxGeometry& geometry, const PxTransform& pose, PxWperlapThreadContext* context=NULL) :
+		DefaultPrunerOverlapCallback(PrunerFilterCallback& filterCB, const GeomOverlapTable* funcs, const PxGeometry& geometry, const PxTransform& pose, PxOverlapThreadContext* context=NULL) :
 			mContext		(context ? context : this),
 			mFilterCB		(filterCB),
 			mCachedFuncs	(funcs),
@@ -280,20 +280,20 @@ namespace Gu
 			return true;
 		}
 
-		virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_WPERRIDE PX_FINAL
+		virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_OVERRIDE PX_FINAL
 		{
 			PX_ASSERT(payloads && transforms);
 
 			const PrunerPayload& payload = payloads[primIndex];
 
 			const PxGeometry* shapeGeom = mFilterCB.validatePayload(payload, mUnused);
-			if(!shapeGeom || !Gu::wperlap(mGeometry, mPose, *shapeGeom, transforms[primIndex], mCachedFuncs, mContext))
+			if(!shapeGeom || !Gu::overlap(mGeometry, mPose, *shapeGeom, transforms[primIndex], mCachedFuncs, mContext))
 				return true;
 
 			return reportHit(payload);
 		}
 
-		PX_NOCOPY(DefaultPrunerWperlapCallback)
+		PX_NOCOPY(DefaultPrunerOverlapCallback)
 	};
 
 	struct BoxShapeCast
@@ -394,7 +394,7 @@ namespace Gu
 			mClosestHit.distance = distance;
 		}
 
-		virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_WPERRIDE PX_FINAL
+		virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_OVERRIDE PX_FINAL
 		{
 			PX_ASSERT(payloads && transforms);
 

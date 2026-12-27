@@ -16,7 +16,7 @@ project "tracy"
 
 	-- Not needed on Windows
 	filter { "system:windows" }
-		remwpefiles { "libbacktrace/**" }
+		removefiles { "libbacktrace/**" }
 	filter {}
 	
 	filter { "configurations:Debug" }

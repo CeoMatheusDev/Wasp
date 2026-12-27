@@ -26,7 +26,7 @@ include(GenerateExportHeader)
 if(ANDROID)
     macro(add_executable NAME)
         set(args ${ARGN})
-        list(REMWPE_ITEM args WIN32)
+        list(REMOVE_ITEM args WIN32)
         add_library(${NAME} SHARED ${args})
         unset(args)
     endmacro()
@@ -34,7 +34,7 @@ endif()
 
 cmake_policy(SET CMP0074 NEW)
 
-# Wperride CMAKE_FIND_ROOT_PATH_MODE to allow search for SDL3 outside of sysroot
+# Override CMAKE_FIND_ROOT_PATH_MODE to allow search for SDL3 outside of sysroot
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER)
 
 include(FeatureSummary)

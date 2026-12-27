@@ -340,7 +340,7 @@ void PxTaskMgr::addReference( PxTaskID taskID )
 }
 
 /*
- * Remwpe one reference count from a task. Must be done here to make it thread safe.
+ * Remove one reference count from a task. Must be done here to make it thread safe.
  */
 void PxTaskMgr::decrReference( PxTaskID taskID )
 {

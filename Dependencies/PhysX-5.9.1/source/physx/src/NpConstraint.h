@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,23 +32,23 @@ public:
 												NpConstraint(PxRigidActor* actor0, PxRigidActor* actor1, PxConstraintConnector& connector, const PxConstraintShaderTable& shaders, PxU32 dataSize);
 	virtual										~NpConstraint();
 	// PxConstraint
-	virtual			void						release()	PX_WPERRIDE PX_FINAL;
-	virtual			PxScene*					getScene()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void						getActors(PxRigidActor*& actor0, PxRigidActor*& actor1)	const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setActors(PxRigidActor* actor0, PxRigidActor* actor1)	PX_WPERRIDE PX_FINAL;
-	virtual			void						markDirty()	PX_WPERRIDE PX_FINAL;
-	virtual			PxConstraintFlags			getFlags()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setFlags(PxConstraintFlags flags)	PX_WPERRIDE PX_FINAL;
-	virtual			void						setFlag(PxConstraintFlag::Enum flag, bool value)	PX_WPERRIDE PX_FINAL;
-	virtual			void						getForce(PxVec3& linear, PxVec3& angular)	const	PX_WPERRIDE PX_FINAL;
-	virtual			bool						isValid()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setBreakForce(PxReal linear, PxReal angular)	PX_WPERRIDE PX_FINAL;
-	virtual			void						getBreakForce(PxReal& linear, PxReal& angular)	const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setMinResponseThreshold(PxReal threshold)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal						getMinResponseThreshold()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void*						getExternalReference(PxU32& typeID)	PX_WPERRIDE PX_FINAL;
-	virtual			void						setConstraintFunctions(PxConstraintConnector& n, const PxConstraintShaderTable& t)	PX_WPERRIDE PX_FINAL;
-	virtual			PxConstraintGPUIndex		getGPUIndex() const PX_WPERRIDE PX_FINAL;
+	virtual			void						release()	PX_OVERRIDE PX_FINAL;
+	virtual			PxScene*					getScene()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void						getActors(PxRigidActor*& actor0, PxRigidActor*& actor1)	const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setActors(PxRigidActor* actor0, PxRigidActor* actor1)	PX_OVERRIDE PX_FINAL;
+	virtual			void						markDirty()	PX_OVERRIDE PX_FINAL;
+	virtual			PxConstraintFlags			getFlags()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setFlags(PxConstraintFlags flags)	PX_OVERRIDE PX_FINAL;
+	virtual			void						setFlag(PxConstraintFlag::Enum flag, bool value)	PX_OVERRIDE PX_FINAL;
+	virtual			void						getForce(PxVec3& linear, PxVec3& angular)	const	PX_OVERRIDE PX_FINAL;
+	virtual			bool						isValid()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setBreakForce(PxReal linear, PxReal angular)	PX_OVERRIDE PX_FINAL;
+	virtual			void						getBreakForce(PxReal& linear, PxReal& angular)	const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setMinResponseThreshold(PxReal threshold)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal						getMinResponseThreshold()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void*						getExternalReference(PxU32& typeID)	PX_OVERRIDE PX_FINAL;
+	virtual			void						setConstraintFunctions(PxConstraintConnector& n, const PxConstraintShaderTable& t)	PX_OVERRIDE PX_FINAL;
+	virtual			PxConstraintGPUIndex		getGPUIndex() const PX_OVERRIDE PX_FINAL;
 	//~PxConstraint
 
 					void						updateConstants(PxsSimulationController& simController);
@@ -69,7 +69,7 @@ private:
 					Sc::ConstraintCore			mCore;
 
 					void						addConnectors(PxRigidActor* actor0, PxRigidActor* actor1);
-					void						remwpeConnectors(const char* errorMsg0, const char* errorMsg1);
+					void						removeConnectors(const char* errorMsg0, const char* errorMsg1);
 
 	PX_INLINE		void						scSetFlags(PxConstraintFlags f)
 												{

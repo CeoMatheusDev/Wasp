@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ namespace
 			mHashMap.clear();
 		}
 
-		virtual const char* allocateStr( const char* inSrc ) PX_WPERRIDE
+		virtual const char* allocateStr( const char* inSrc ) PX_OVERRIDE
 		{
 			if ( inSrc == NULL )
 				inSrc = "";
@@ -60,7 +60,7 @@ namespace
 		/**
 		 *	Release the string table and all the strings associated with it.
 		 */
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
 			PX_PROFILE_DELETE( mWrapper.getAllocator(), this );
 		}

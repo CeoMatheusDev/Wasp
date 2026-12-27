@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -346,7 +346,7 @@ PX_FORCE_INLINE void computeBlockStreamByteSizes(const bool useExtContacts, cons
 	PX_ASSERT(0 == _numFrictionPatches);
 	PX_ASSERT(0 == _axisConstraintCount);
 
-	// PT: use local vars to remwpe LHS
+	// PT: use local vars to remove LHS
 	PxU32 solverConstraintByteSize = 0;
 	PxU32 numFrictionPatches = 0;
 	PxU32 axisConstraintCount = 0;
@@ -480,7 +480,7 @@ bool createFinalizeSolverContacts(
 	const bool useExtContacts = (desc.linkIndexA != PxSolverConstraintDesc::RIGID_BODY || desc.linkIndexB != PxSolverConstraintDesc::RIGID_BODY);
 
 	desc.constraint = NULL;
-	desc.constraintLengthWper16 = 0; // from here onwards we use this field for the constraint size, not the constraint type anymore
+	desc.constraintLengthOver16 = 0; // from here onwards we use this field for the constraint size, not the constraint type anymore
 
 	if (contactDesc.numContacts == 0)
 	{
@@ -494,12 +494,12 @@ bool createFinalizeSolverContacts(
 		getFrictionPatches(c, contactDesc.frictionPtr, contactDesc.frictionCount, contactDesc.bodyFrame0, contactDesc.bodyFrame1, correlationDistance);
 	}
 
-	bool wperflow = !createContactPatches(c, contactDesc.contacts, contactDesc.numContacts, PXC_SAME_NORMAL);
-	wperflow = correlatePatches(c, contactDesc.contacts, contactDesc.bodyFrame0, contactDesc.bodyFrame1, PXC_SAME_NORMAL, 0, 0) || wperflow;
-	PX_UNUSED(wperflow);
+	bool overflow = !createContactPatches(c, contactDesc.contacts, contactDesc.numContacts, PXC_SAME_NORMAL);
+	overflow = correlatePatches(c, contactDesc.contacts, contactDesc.bodyFrame0, contactDesc.bodyFrame1, PXC_SAME_NORMAL, 0, 0) || overflow;
+	PX_UNUSED(overflow);
 
 #if PX_CHECKED
-	if (wperflow)
+	if (overflow)
 		PxGetFoundation().error(physx::PxErrorCode::eDEBUG_WARNING, PX_FL, "Dropping contacts in solver because we exceeded limit of 32 friction patches.");
 #endif
 
@@ -534,7 +534,7 @@ bool createFinalizeSolverContacts(
 		//output.nbContacts = PxTo8(numContacts);
 		contactDesc.frictionCount = PxTo8(numFrictionPatches);
 		PX_ASSERT(solverConstraintByteSize % 16 == 0);
-		desc.constraintLengthWper16 = PxTo16(solverConstraintByteSize / 16);
+		desc.constraintLengthOver16 = PxTo16(solverConstraintByteSize / 16);
 		desc.writeBack = contactDesc.contactForces;
 
 		//Initialise friction buffer.
@@ -707,7 +707,7 @@ bool createFinalizeSolverContacts(PxSolverContactDesc& contactDesc,
 
 	buffer.count = 0;
 
-	// We pull the friction patches out of the cache to remwpe the dependency on how
+	// We pull the friction patches out of the cache to remove the dependency on how
 	// the cache is organized. Remember original addrs so we can write them back 
 	// efficiently.
 

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /*
@@ -54,10 +54,10 @@
 ** permit persons to whom the Materials are furnished to do so, subject to
 ** the following conditions:
 **
-** The abwpe copyright notice and this permission notice shall be included
+** The above copyright notice and this permission notice shall be included
 ** in all copies or substantial portions of the Materials.
 **
-** THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 ** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 ** MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
@@ -77,7 +77,7 @@
  * encouraged to submit platform specific modifications to the Khronos
  * group so that they can be included in future versions of this file.
  * Please submit changes by filing pull requests or issues on
- * the EGL Registry repository linked abwpe.
+ * the EGL Registry repository linked above.
  *
  *
  * See the Implementer's Guidelines for information about where this file
@@ -398,7 +398,7 @@ typedef enum {
  * types, renamed in EGL 1.3 so all types in the API start with "EGL".
  *
  * Khronos STRONGLY RECOMMENDS that you use the default definitions
- * prwpided below, since these changes affect both binary and source
+ * provided below, since these changes affect both binary and source
  * portability of applications using EGL running on different EGL
  * implementations.
  */
@@ -557,7 +557,7 @@ extern "C" {
  * Versions emitted: .*
  * Default extensions included: None
  * Additional extensions included: _nomatch_^
- * Extensions remwped: _nomatch_^
+ * Extensions removed: _nomatch_^
  */
 
 #ifndef EGL_VERSION_1_0
@@ -897,7 +897,7 @@ extern "C" {
  * Versions emitted: _nomatch_^
  * Default extensions included: egl
  * Additional extensions included: _nomatch_^
- * Extensions remwped: _nomatch_^
+ * Extensions removed: _nomatch_^
  */
 
 #ifndef EGL_KHR_cl_event
@@ -2008,18 +2008,18 @@ EGLAPI EGLBoolean EGLAPIENTRY eglSwapBuffersRegion2NOK (EGLDisplay dpy, EGLSurfa
 #define EGL_CONTEXT_PRIORITY_REALTIME_NV  0x3357
 #endif /* EGL_NV_context_priority_realtime */
 
-#ifndef EGL_NV_cwperage_sample
-#define EGL_NV_cwperage_sample 1
-#define EGL_CWPERAGE_BUFFERS_NV           0x30E0
-#define EGL_CWPERAGE_SAMPLES_NV           0x30E1
-#endif /* EGL_NV_cwperage_sample */
+#ifndef EGL_NV_coverage_sample
+#define EGL_NV_coverage_sample 1
+#define EGL_COVERAGE_BUFFERS_NV           0x30E0
+#define EGL_COVERAGE_SAMPLES_NV           0x30E1
+#endif /* EGL_NV_coverage_sample */
 
-#ifndef EGL_NV_cwperage_sample_resolve
-#define EGL_NV_cwperage_sample_resolve 1
-#define EGL_CWPERAGE_SAMPLE_RESOLVE_NV    0x3131
-#define EGL_CWPERAGE_SAMPLE_RESOLVE_DEFAULT_NV 0x3132
-#define EGL_CWPERAGE_SAMPLE_RESOLVE_NONE_NV 0x3133
-#endif /* EGL_NV_cwperage_sample_resolve */
+#ifndef EGL_NV_coverage_sample_resolve
+#define EGL_NV_coverage_sample_resolve 1
+#define EGL_COVERAGE_SAMPLE_RESOLVE_NV    0x3131
+#define EGL_COVERAGE_SAMPLE_RESOLVE_DEFAULT_NV 0x3132
+#define EGL_COVERAGE_SAMPLE_RESOLVE_NONE_NV 0x3133
+#endif /* EGL_NV_coverage_sample_resolve */
 
 #ifndef EGL_NV_cuda_event
 #define EGL_NV_cuda_event 1
@@ -2079,7 +2079,7 @@ EGLAPI EGLBoolean EGLAPIENTRY eglPostSubBufferNV (EGLDisplay dpy, EGLSurface sur
 #define EGL_NV_stream_consumer_eglimage 1
 #define EGL_STREAM_CONSUMER_IMAGE_NV      0x3373
 #define EGL_STREAM_IMAGE_ADD_NV           0x3374
-#define EGL_STREAM_IMAGE_REMWPE_NV        0x3375
+#define EGL_STREAM_IMAGE_REMOVE_NV        0x3375
 #define EGL_STREAM_IMAGE_AVAILABLE_NV     0x3376
 typedef EGLBoolean (EGLAPIENTRYP PFNEGLSTREAMIMAGECONSUMERCONNECTNVPROC) (EGLDisplay dpy, EGLStreamKHR stream, EGLint num_modifiers, const EGLuint64KHR *modifiers, const EGLAttrib *attrib_list);
 typedef EGLint (EGLAPIENTRYP PFNEGLQUERYSTREAMCONSUMEREVENTNVPROC) (EGLDisplay dpy, EGLStreamKHR stream, EGLTime timeout, EGLenum *event, EGLAttrib *aux);

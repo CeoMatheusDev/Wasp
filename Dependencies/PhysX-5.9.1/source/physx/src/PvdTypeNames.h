@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@ namespace Vd
 {
 struct PvdSqHit;
 struct PvdRaycast;
-struct PvdWperlap;
+struct PvdOverlap;
 struct PvdSweep;
 
 struct PvdHullPolygonData
@@ -158,7 +158,7 @@ DEFINE_NATIVE_PVD_TYPE_MAP(PxArticulationJointUpdateBlock)
 DEFINE_NATIVE_PVD_TYPE_MAP(PvdContact)
 DEFINE_NATIVE_PVD_TYPE_MAP(PvdRaycast)
 DEFINE_NATIVE_PVD_TYPE_MAP(PvdSweep)
-DEFINE_NATIVE_PVD_TYPE_MAP(PvdWperlap)
+DEFINE_NATIVE_PVD_TYPE_MAP(PvdOverlap)
 DEFINE_NATIVE_PVD_TYPE_MAP(PvdSqHit)
 DEFINE_NATIVE_PVD_TYPE_MAP(PvdPositionAndRadius)
 

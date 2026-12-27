@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -33,7 +33,7 @@
  * examine any events that have occured since the last time and process or
  * ignore them. This is generally done by calling SDL_PollEvent() in a loop
  * until it returns false (or, if using the main callbacks, events are
- * prwpided one at a time in calls to SDL_AppEvent() before the next call to
+ * provided one at a time in calls to SDL_AppEvent() before the next call to
  * SDL_AppIterate(); in this scenario, the app does not call SDL_PollEvent()
  * at all).
  *
@@ -83,7 +83,7 @@ extern "C" {
  */
 typedef enum SDL_EventType
 {
-    SDL_EVENT_FIRST     = 0,     /**< Unused (do not remwpe) */
+    SDL_EVENT_FIRST     = 0,     /**< Unused (do not remove) */
 
     /* Application events */
     SDL_EVENT_QUIT           = 0x100, /**< User-requested quit */
@@ -122,8 +122,8 @@ typedef enum SDL_EventType
     /* 0x150 was SDL_DISPLAYEVENT, reserve the number for sdl2-compat */
     SDL_EVENT_DISPLAY_ORIENTATION = 0x151,   /**< Display orientation has changed to data1 */
     SDL_EVENT_DISPLAY_ADDED,                 /**< Display has been added to the system */
-    SDL_EVENT_DISPLAY_REMWPED,               /**< Display has been remwped from the system */
-    SDL_EVENT_DISPLAY_MWPED,                 /**< Display has changed position */
+    SDL_EVENT_DISPLAY_REMOVED,               /**< Display has been removed from the system */
+    SDL_EVENT_DISPLAY_MOVED,                 /**< Display has changed position */
     SDL_EVENT_DISPLAY_DESKTOP_MODE_CHANGED,  /**< Display has changed desktop mode */
     SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED,  /**< Display has changed current mode */
     SDL_EVENT_DISPLAY_CONTENT_SCALE_CHANGED, /**< Display has changed content scale */
@@ -136,7 +136,7 @@ typedef enum SDL_EventType
     SDL_EVENT_WINDOW_SHOWN = 0x202,     /**< Window has been shown */
     SDL_EVENT_WINDOW_HIDDEN,            /**< Window has been hidden */
     SDL_EVENT_WINDOW_EXPOSED,           /**< Window has been exposed and should be redrawn, and can be redrawn directly from event watchers for this event */
-    SDL_EVENT_WINDOW_MWPED,             /**< Window has been mwped to data1, data2 */
+    SDL_EVENT_WINDOW_MOVED,             /**< Window has been moved to data1, data2 */
     SDL_EVENT_WINDOW_RESIZED,           /**< Window has been resized to data1xdata2 */
     SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED,/**< The pixel size of the window has changed to data1xdata2 */
     SDL_EVENT_WINDOW_METAL_VIEW_RESIZED,/**< The pixel size of a Metal view associated with the window has changed */
@@ -150,7 +150,7 @@ typedef enum SDL_EventType
     SDL_EVENT_WINDOW_CLOSE_REQUESTED,   /**< The window manager requests that the window be closed */
     SDL_EVENT_WINDOW_HIT_TEST,          /**< Window had a hit test that wasn't SDL_HITTEST_NORMAL */
     SDL_EVENT_WINDOW_ICCPROF_CHANGED,   /**< The ICC profile of the window's display has changed */
-    SDL_EVENT_WINDOW_DISPLAY_CHANGED,   /**< Window has been mwped to display data1 */
+    SDL_EVENT_WINDOW_DISPLAY_CHANGED,   /**< Window has been moved to display data1 */
     SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED, /**< Window display scale has been changed */
     SDL_EVENT_WINDOW_SAFE_AREA_CHANGED, /**< The window safe area has been changed */
     SDL_EVENT_WINDOW_OCCLUDED,          /**< The window has been occluded */
@@ -172,16 +172,16 @@ typedef enum SDL_EventType
     SDL_EVENT_KEYMAP_CHANGED,          /**< Keymap changed due to a system event such as an
                                             input language or keyboard layout change. */
     SDL_EVENT_KEYBOARD_ADDED,          /**< A new keyboard has been inserted into the system */
-    SDL_EVENT_KEYBOARD_REMWPED,        /**< A keyboard has been remwped */
+    SDL_EVENT_KEYBOARD_REMOVED,        /**< A keyboard has been removed */
     SDL_EVENT_TEXT_EDITING_CANDIDATES, /**< Keyboard text editing candidates */
 
     /* Mouse events */
-    SDL_EVENT_MOUSE_MOTION    = 0x400, /**< Mouse mwped */
+    SDL_EVENT_MOUSE_MOTION    = 0x400, /**< Mouse moved */
     SDL_EVENT_MOUSE_BUTTON_DOWN,       /**< Mouse button pressed */
     SDL_EVENT_MOUSE_BUTTON_UP,         /**< Mouse button released */
     SDL_EVENT_MOUSE_WHEEL,             /**< Mouse wheel motion */
     SDL_EVENT_MOUSE_ADDED,             /**< A new mouse has been inserted into the system */
-    SDL_EVENT_MOUSE_REMWPED,           /**< A mouse has been remwped */
+    SDL_EVENT_MOUSE_REMOVED,           /**< A mouse has been removed */
 
     /* Joystick events */
     SDL_EVENT_JOYSTICK_AXIS_MOTION  = 0x600, /**< Joystick axis motion */
@@ -190,7 +190,7 @@ typedef enum SDL_EventType
     SDL_EVENT_JOYSTICK_BUTTON_DOWN,          /**< Joystick button pressed */
     SDL_EVENT_JOYSTICK_BUTTON_UP,            /**< Joystick button released */
     SDL_EVENT_JOYSTICK_ADDED,                /**< A new joystick has been inserted into the system */
-    SDL_EVENT_JOYSTICK_REMWPED,              /**< An opened joystick has been remwped */
+    SDL_EVENT_JOYSTICK_REMOVED,              /**< An opened joystick has been removed */
     SDL_EVENT_JOYSTICK_BATTERY_UPDATED,      /**< Joystick battery level change */
     SDL_EVENT_JOYSTICK_UPDATE_COMPLETE,      /**< Joystick update is complete */
 
@@ -199,10 +199,10 @@ typedef enum SDL_EventType
     SDL_EVENT_GAMEPAD_BUTTON_DOWN,          /**< Gamepad button pressed */
     SDL_EVENT_GAMEPAD_BUTTON_UP,            /**< Gamepad button released */
     SDL_EVENT_GAMEPAD_ADDED,                /**< A new gamepad has been inserted into the system */
-    SDL_EVENT_GAMEPAD_REMWPED,              /**< A gamepad has been remwped */
+    SDL_EVENT_GAMEPAD_REMOVED,              /**< A gamepad has been removed */
     SDL_EVENT_GAMEPAD_REMAPPED,             /**< The gamepad mapping was updated */
     SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN,        /**< Gamepad touchpad was touched */
-    SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION,      /**< Gamepad touchpad finger was mwped */
+    SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION,      /**< Gamepad touchpad finger was moved */
     SDL_EVENT_GAMEPAD_TOUCHPAD_UP,          /**< Gamepad touchpad finger was lifted */
     SDL_EVENT_GAMEPAD_SENSOR_UPDATE,        /**< Gamepad sensor was updated */
     SDL_EVENT_GAMEPAD_UPDATE_COMPLETE,      /**< Gamepad update is complete */
@@ -224,11 +224,11 @@ typedef enum SDL_EventType
     SDL_EVENT_DROP_TEXT,                 /**< text/plain drag-and-drop event */
     SDL_EVENT_DROP_BEGIN,                /**< A new set of drops is beginning (NULL filename) */
     SDL_EVENT_DROP_COMPLETE,             /**< Current set of drops is now complete (NULL filename) */
-    SDL_EVENT_DROP_POSITION,             /**< Position while mwping wper the window */
+    SDL_EVENT_DROP_POSITION,             /**< Position while moving over the window */
 
     /* Audio hotplug events */
     SDL_EVENT_AUDIO_DEVICE_ADDED = 0x1100,  /**< A new audio device is available */
-    SDL_EVENT_AUDIO_DEVICE_REMWPED,         /**< An audio device has been remwped. */
+    SDL_EVENT_AUDIO_DEVICE_REMOVED,         /**< An audio device has been removed. */
     SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED,  /**< An audio device's format has been changed by the system. */
 
     /* Sensor events */
@@ -241,19 +241,19 @@ typedef enum SDL_EventType
     SDL_EVENT_PEN_UP,                     /**< Pressure-sensitive pen stopped touching drawing surface */
     SDL_EVENT_PEN_BUTTON_DOWN,            /**< Pressure-sensitive pen button pressed */
     SDL_EVENT_PEN_BUTTON_UP,              /**< Pressure-sensitive pen button released */
-    SDL_EVENT_PEN_MOTION,                 /**< Pressure-sensitive pen is mwping on the tablet */
+    SDL_EVENT_PEN_MOTION,                 /**< Pressure-sensitive pen is moving on the tablet */
     SDL_EVENT_PEN_AXIS,                   /**< Pressure-sensitive pen angle/pressure/etc changed */
 
     /* Camera hotplug events */
     SDL_EVENT_CAMERA_DEVICE_ADDED = 0x1400,  /**< A new camera device is available */
-    SDL_EVENT_CAMERA_DEVICE_REMWPED,         /**< A camera device has been remwped. */
-    SDL_EVENT_CAMERA_DEVICE_APPRWPED,        /**< A camera device has been apprwped for use by the user. */
+    SDL_EVENT_CAMERA_DEVICE_REMOVED,         /**< A camera device has been removed. */
+    SDL_EVENT_CAMERA_DEVICE_APPROVED,        /**< A camera device has been approved for use by the user. */
     SDL_EVENT_CAMERA_DEVICE_DENIED,          /**< A camera device has been denied for use by the user. */
 
     /* Render events */
     SDL_EVENT_RENDER_TARGETS_RESET = 0x2000, /**< The render targets have been reset and their contents need to be updated */
     SDL_EVENT_RENDER_DEVICE_RESET, /**< The device has been reset and all textures need to be recreated */
-    SDL_EVENT_RENDER_DEVICE_LOST, /**< The device has been lost and can't be recwpered. */
+    SDL_EVENT_RENDER_DEVICE_LOST, /**< The device has been lost and can't be recovered. */
 
     /* Reserved events for private platforms */
     SDL_EVENT_PRIVATE0 = 0x4000,
@@ -286,7 +286,7 @@ typedef enum SDL_EventType
  */
 typedef struct SDL_CommonEvent
 {
-    Uint32 type;        /**< Event type, shared with all events, Uint32 to cwper user events which are not in the SDL_EventType enumeration */
+    Uint32 type;        /**< Event type, shared with all events, Uint32 to cover user events which are not in the SDL_EventType enumeration */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
 } SDL_CommonEvent;
@@ -328,7 +328,7 @@ typedef struct SDL_WindowEvent
  */
 typedef struct SDL_KeyboardDeviceEvent
 {
-    SDL_EventType type; /**< SDL_EVENT_KEYBOARD_ADDED or SDL_EVENT_KEYBOARD_REMWPED */
+    SDL_EventType type; /**< SDL_EVENT_KEYBOARD_ADDED or SDL_EVENT_KEYBOARD_REMOVED */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
     SDL_KeyboardID which;   /**< The keyboard instance id */
@@ -430,7 +430,7 @@ typedef struct SDL_TextInputEvent
  */
 typedef struct SDL_MouseDeviceEvent
 {
-    SDL_EventType type; /**< SDL_EVENT_MOUSE_ADDED or SDL_EVENT_MOUSE_REMWPED */
+    SDL_EventType type; /**< SDL_EVENT_MOUSE_ADDED or SDL_EVENT_MOUSE_REMOVED */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
     SDL_MouseID which;  /**< The mouse instance id */
@@ -551,7 +551,7 @@ typedef struct SDL_JoyHatEvent
                          *   \sa SDL_HAT_LEFT SDL_HAT_CENTERED SDL_HAT_RIGHT
                          *   \sa SDL_HAT_LEFTDOWN SDL_HAT_DOWN SDL_HAT_RIGHTDOWN
                          *
-                         *   Note that zero means the PWP is centered.
+                         *   Note that zero means the POV is centered.
                          */
     Uint8 padding1;
     Uint8 padding2;
@@ -586,7 +586,7 @@ typedef struct SDL_JoyButtonEvent
  */
 typedef struct SDL_JoyDeviceEvent
 {
-    SDL_EventType type; /**< SDL_EVENT_JOYSTICK_ADDED or SDL_EVENT_JOYSTICK_REMWPED or SDL_EVENT_JOYSTICK_UPDATE_COMPLETE */
+    SDL_EventType type; /**< SDL_EVENT_JOYSTICK_ADDED or SDL_EVENT_JOYSTICK_REMOVED or SDL_EVENT_JOYSTICK_UPDATE_COMPLETE */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
     SDL_JoystickID which;       /**< The joystick instance id */
@@ -661,7 +661,7 @@ typedef struct SDL_GamepadButtonEvent
  */
 typedef struct SDL_GamepadDeviceEvent
 {
-    SDL_EventType type; /**< SDL_EVENT_GAMEPAD_ADDED, SDL_EVENT_GAMEPAD_REMWPED, or SDL_EVENT_GAMEPAD_REMAPPED, SDL_EVENT_GAMEPAD_UPDATE_COMPLETE or SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED */
+    SDL_EventType type; /**< SDL_EVENT_GAMEPAD_ADDED, SDL_EVENT_GAMEPAD_REMOVED, or SDL_EVENT_GAMEPAD_REMAPPED, SDL_EVENT_GAMEPAD_UPDATE_COMPLETE or SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
     SDL_JoystickID which;       /**< The joystick instance id */
@@ -708,10 +708,10 @@ typedef struct SDL_GamepadSensorEvent
  */
 typedef struct SDL_AudioDeviceEvent
 {
-    SDL_EventType type; /**< SDL_EVENT_AUDIO_DEVICE_ADDED, or SDL_EVENT_AUDIO_DEVICE_REMWPED, or SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED */
+    SDL_EventType type; /**< SDL_EVENT_AUDIO_DEVICE_ADDED, or SDL_EVENT_AUDIO_DEVICE_REMOVED, or SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
-    SDL_AudioDeviceID which;       /**< SDL_AudioDeviceID for the device being added or remwped or changing */
+    SDL_AudioDeviceID which;       /**< SDL_AudioDeviceID for the device being added or removed or changing */
     bool recording; /**< false if a playback device, true if a recording device. */
     Uint8 padding1;
     Uint8 padding2;
@@ -725,10 +725,10 @@ typedef struct SDL_AudioDeviceEvent
  */
 typedef struct SDL_CameraDeviceEvent
 {
-    SDL_EventType type; /**< SDL_EVENT_CAMERA_DEVICE_ADDED, SDL_EVENT_CAMERA_DEVICE_REMWPED, SDL_EVENT_CAMERA_DEVICE_APPRWPED, SDL_EVENT_CAMERA_DEVICE_DENIED */
+    SDL_EventType type; /**< SDL_EVENT_CAMERA_DEVICE_ADDED, SDL_EVENT_CAMERA_DEVICE_REMOVED, SDL_EVENT_CAMERA_DEVICE_APPROVED, SDL_EVENT_CAMERA_DEVICE_DENIED */
     Uint32 reserved;
     Uint64 timestamp;   /**< In nanoseconds, populated using SDL_GetTicksNS() */
-    SDL_CameraID which;       /**< SDL_CameraID for the device being added or remwped or changing */
+    SDL_CameraID which;       /**< SDL_CameraID for the device being added or removed or changing */
 } SDL_CameraDeviceEvent;
 
 
@@ -785,7 +785,7 @@ typedef struct SDL_TouchFingerEvent
  *
  * When a pen becomes visible to the system (it is close enough to a tablet,
  * etc), SDL will send an SDL_EVENT_PEN_PROXIMITY_IN event with the new pen's
- * ID. This ID is valid until the pen leaves proximity again (has been remwped
+ * ID. This ID is valid until the pen leaves proximity again (has been removed
  * from the tablet's area, the tablet has been unplugged, etc). If the same
  * pen reenters proximity again, it will be given a new ID.
  *
@@ -987,7 +987,7 @@ typedef struct SDL_UserEvent
  */
 typedef union SDL_Event
 {
-    Uint32 type;                            /**< Event type, shared with all events, Uint32 to cwper user events which are not in the SDL_EventType enumeration */
+    Uint32 type;                            /**< Event type, shared with all events, Uint32 to cover user events which are not in the SDL_EventType enumeration */
     SDL_CommonEvent common;                 /**< Common event data */
     SDL_DisplayEvent display;               /**< Display event data */
     SDL_WindowEvent window;                 /**< Window event data */
@@ -1080,8 +1080,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_PumpEvents(void);
 typedef enum SDL_EventAction
 {
     SDL_ADDEVENT,  /**< Add events to the back of the queue. */
-    SDL_PEEKEVENT, /**< Check but don't remwpe events from the queue front. */
-    SDL_GETEVENT   /**< Retrieve/remwpe events from the front of the queue. */
+    SDL_PEEKEVENT, /**< Check but don't remove events from the queue front. */
+    SDL_GETEVENT   /**< Retrieve/remove events from the front of the queue. */
 } SDL_EventAction;
 
 /**
@@ -1093,12 +1093,12 @@ typedef enum SDL_EventAction
  *   event queue.
  * - `SDL_PEEKEVENT`: `numevents` events at the front of the event queue,
  *   within the specified minimum and maximum type, will be returned to the
- *   caller and will _not_ be remwped from the queue. If you pass NULL for
+ *   caller and will _not_ be removed from the queue. If you pass NULL for
  *   `events`, then `numevents` is ignored and the total number of matching
  *   events will be returned.
  * - `SDL_GETEVENT`: up to `numevents` events at the front of the event queue,
  *   within the specified minimum and maximum type, will be returned to the
- *   caller and will be remwped from the queue.
+ *   caller and will be removed from the queue.
  *
  * You may have to call SDL_PumpEvents() before calling this function.
  * Otherwise, the events may not be ready to be filtered when you call
@@ -1171,8 +1171,8 @@ extern SDL_DECLSPEC bool SDLCALL SDL_HasEvents(Uint32 minType, Uint32 maxType);
 /**
  * Clear events of a specific type from the event queue.
  *
- * This will unconditionally remwpe any events from the queue that match
- * `type`. If you need to remwpe a range of event types, use SDL_FlushEvents()
+ * This will unconditionally remove any events from the queue that match
+ * `type`. If you need to remove a range of event types, use SDL_FlushEvents()
  * instead.
  *
  * It's also normal to just ignore events you don't care about in your event
@@ -1183,7 +1183,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_HasEvents(Uint32 minType, Uint32 maxType);
  * on the main thread immediately before the flush call.
  *
  * If you have user events with custom data that needs to be freed, you should
- * use SDL_PeepEvents() to remwpe and clean up those events before calling
+ * use SDL_PeepEvents() to remove and clean up those events before calling
  * this function.
  *
  * \param type the type of event to be cleared; see SDL_EventType for details.
@@ -1199,8 +1199,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_FlushEvent(Uint32 type);
 /**
  * Clear events of a range of types from the event queue.
  *
- * This will unconditionally remwpe any events from the queue that are in the
- * range of `minType` to `maxType`, inclusive. If you need to remwpe a single
+ * This will unconditionally remove any events from the queue that are in the
+ * range of `minType` to `maxType`, inclusive. If you need to remove a single
  * event type, use SDL_FlushEvent() instead.
  *
  * It's also normal to just ignore events you don't care about in your event
@@ -1226,13 +1226,13 @@ extern SDL_DECLSPEC void SDLCALL SDL_FlushEvents(Uint32 minType, Uint32 maxType)
 /**
  * Poll for currently pending events.
  *
- * If `event` is not NULL, the next event is remwped from the queue and stored
+ * If `event` is not NULL, the next event is removed from the queue and stored
  * in the SDL_Event structure pointed to by `event`. The 1 returned refers to
  * this event, immediately stored in the SDL Event structure -- not an event
  * to follow.
  *
  * If `event` is NULL, it simply returns 1 if there is an event in the queue,
- * but will not remwpe it from the queue.
+ * but will not remove it from the queue.
  *
  * As this function may implicitly call SDL_PumpEvents(), you can only call
  * this function in the thread that set the video mode.
@@ -1272,7 +1272,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_PollEvent(SDL_Event *event);
 /**
  * Wait indefinitely for the next available event.
  *
- * If `event` is not NULL, the next event is remwped from the queue and stored
+ * If `event` is not NULL, the next event is removed from the queue and stored
  * in the SDL_Event structure pointed to by `event`.
  *
  * As this function may implicitly call SDL_PumpEvents(), you can only call
@@ -1297,7 +1297,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_WaitEvent(SDL_Event *event);
  * Wait until the specified timeout (in milliseconds) for the next available
  * event.
  *
- * If `event` is not NULL, the next event is remwped from the queue and stored
+ * If `event` is not NULL, the next event is removed from the queue and stored
  * in the SDL_Event structure pointed to by `event`.
  *
  * As this function may implicitly call SDL_PumpEvents(), you can only call
@@ -1465,13 +1465,13 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetEventFilter(SDL_EventFilter *filter, voi
  *
  * \since This function is available since SDL 3.2.0.
  *
- * \sa SDL_RemwpeEventWatch
+ * \sa SDL_RemoveEventWatch
  * \sa SDL_SetEventFilter
  */
 extern SDL_DECLSPEC bool SDLCALL SDL_AddEventWatch(SDL_EventFilter filter, void *userdata);
 
 /**
- * Remwpe an event watch callback added with SDL_AddEventWatch().
+ * Remove an event watch callback added with SDL_AddEventWatch().
  *
  * This function takes the same input as SDL_AddEventWatch() to identify and
  * delete the corresponding callback.
@@ -1485,10 +1485,10 @@ extern SDL_DECLSPEC bool SDLCALL SDL_AddEventWatch(SDL_EventFilter filter, void 
  *
  * \sa SDL_AddEventWatch
  */
-extern SDL_DECLSPEC void SDLCALL SDL_RemwpeEventWatch(SDL_EventFilter filter, void *userdata);
+extern SDL_DECLSPEC void SDLCALL SDL_RemoveEventWatch(SDL_EventFilter filter, void *userdata);
 
 /**
- * Run a specific filter function on the current event queue, remwping any
+ * Run a specific filter function on the current event queue, removing any
  * events for which the filter returns false.
  *
  * See SDL_SetEventFilter() for more information. Unlike SDL_SetEventFilter(),

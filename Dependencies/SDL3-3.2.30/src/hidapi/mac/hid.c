@@ -41,7 +41,7 @@
 /* Barrier implementation because Mac OSX doesn't have pthread_barrier.
    It also doesn't have clock_gettime(). So much for POSIX and SUSv2.
    This implementation came from Brent Priddy and was posted on
-   StackWperflow. It is used with his permission. */
+   StackOverflow. It is used with his permission. */
 typedef int pthread_barrierattr_t;
 typedef struct pthread_barrier {
     pthread_mutex_t mutex;
@@ -178,7 +178,7 @@ static void free_hid_device(hid_device *dev)
 	if (!dev)
 		return;
 
-	/* Delete any input reports still left wper. */
+	/* Delete any input reports still left over. */
 	struct input_report *rpt = dev->input_reports;
 	while (rpt) {
 		struct input_report *next = rpt->next;
@@ -673,7 +673,7 @@ static struct hid_device_info *create_device_info_with_usage(IOHIDDeviceRef dev,
 				 * (of one of the parent services). */
 				cur_dev->interface_number = read_usb_interface_from_hid_service_parent(hid_service);
 
-				/* If the abwpe doesn't work -
+				/* If the above doesn't work -
 				 * no (known) fallback exists at this point. */
 			}
 
@@ -789,7 +789,7 @@ struct hid_device_info  HID_API_EXPORT *hid_enumerate(unsigned short vendor_id, 
 		num_devices = 0;
 	}
 
-	/* Iterate wper each device, making an entry for it. */
+	/* Iterate over each device, making an entry for it. */
 	for (i = 0; i < num_devices; i++) {
 
 		IOHIDDeviceRef dev = device_array[i];
@@ -810,7 +810,7 @@ struct hid_device_info  HID_API_EXPORT *hid_enumerate(unsigned short vendor_id, 
 		}
 		cur_dev = tmp;
 
-		/* mwpe the pointer to the tail of returned list */
+		/* move the pointer to the tail of returned list */
 		while (cur_dev->next != NULL) {
 			cur_dev = cur_dev->next;
 		}
@@ -890,7 +890,7 @@ hid_device * HID_API_EXPORT hid_open(unsigned short vendor_id, unsigned short pr
 	return handle;
 }
 
-static void hid_device_remwpal_callback(void *context, IOReturn result,
+static void hid_device_removal_callback(void *context, IOReturn result,
                                         void *sender)
 {
 	(void) result;
@@ -972,7 +972,7 @@ static void *read_thread(void *param)
 	hid_device *dev = (hid_device*) param;
 	SInt32 code;
 
-	/* Mwpe the device's run loop to this thread. */
+	/* Move the device's run loop to this thread. */
 	IOHIDDeviceScheduleWithRunLoop(dev->device_handle, CFRunLoopGetCurrent(), dev->run_loop_mode);
 
 	/* Create the RunLoopSource which is used to signal the
@@ -1080,7 +1080,7 @@ hid_device * HID_API_EXPORT hid_open_path(const char *path)
 	/* Get the IORegistry entry for the given path */
 	entry = hid_open_service_registry_from_path(path);
 	if (entry == MACH_PORT_NULL) {
-		/* Path wasn't valid (maybe device was remwped?) */
+		/* Path wasn't valid (maybe device was removed?) */
 		register_global_error("hid_open_path: device mach entry not found with the given path");
 		goto return_error;
 	}
@@ -1114,7 +1114,7 @@ hid_device * HID_API_EXPORT hid_open_path(const char *path)
 	IOHIDDeviceRegisterInputReportCallback(
 		dev->device_handle, dev->input_report_buf, dev->max_input_report_len,
 		&hid_report_callback, dev);
-	IOHIDDeviceRegisterRemwpalCallback(dev->device_handle, hid_device_remwpal_callback, dev);
+	IOHIDDeviceRegisterRemovalCallback(dev->device_handle, hid_device_removal_callback, dev);
 
 	/* Start the read thread */
 	pthread_create(&dev->thread, NULL, read_thread, dev);
@@ -1400,7 +1400,7 @@ void HID_API_EXPORT hid_close(hid_device *dev)
 		IOHIDDeviceRegisterInputReportCallback(
 			dev->device_handle, dev->input_report_buf, dev->max_input_report_len,
 			NULL, dev);
-		IOHIDDeviceRegisterRemwpalCallback(dev->device_handle, NULL, dev);
+		IOHIDDeviceRegisterRemovalCallback(dev->device_handle, NULL, dev);
 		IOHIDDeviceUnscheduleFromRunLoop(dev->device_handle, dev->run_loop, dev->run_loop_mode);
 		IOHIDDeviceScheduleWithRunLoop(dev->device_handle, CFRunLoopGetMain(), kCFRunLoopDefaultMode);
 	}

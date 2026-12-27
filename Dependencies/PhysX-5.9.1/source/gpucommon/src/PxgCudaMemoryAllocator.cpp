@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -50,7 +50,7 @@ void* physx::PxgPinnedMemoryAllocate(PxCudaContext& cudaContext, size_t size, Px
 	PxPinnedHostAllocatorCallback* pinnedHostAllocatorCallback = cudaContext.getPinnedHostAllocatorCallback();
 	if (pinnedHostAllocatorCallback)
 	{
-		// Use the user-prwpided host allocator with specified flags
+		// Use the user-provided host allocator with specified flags
 		if (!pinnedHostAllocatorCallback->memAlloc((void**)&ptr, size, flags))
 		{
 			PxGetFoundation().error(PxErrorCode::eOUT_OF_MEMORY, PX_FL, "PxPinnedHostAllocatorCallback failed to allocate memory %zu bytes!", size);
@@ -94,7 +94,7 @@ void physx::PxgPinnedMemoryDeallocate(PxCudaContext& cudaContext, void* ptr)
 	PxPinnedHostAllocatorCallback* pinnedHostAllocatorCallback = cudaContext.getPinnedHostAllocatorCallback();
 	if (pinnedHostAllocatorCallback)
 	{
-		// Use the user-prwpided host allocator
+		// Use the user-provided host allocator
 		bool result = pinnedHostAllocatorCallback->memFree(ptr);
 		PX_UNUSED(result);
 		PX_ASSERT(result);
@@ -224,7 +224,7 @@ void* PxgPinnedHostLinearMemoryAllocator::allocate(const PxU64 size, const PxU64
 
 		if (baseOffset > mTotalSize)
 		{
-			PxGetFoundation().error(PxErrorCode::eOUT_OF_MEMORY, PX_FL, "PxgPinnedHostLinearMemoryAllocator: wperflowing initial allocation size, increase capacity to at least %u\n", baseOffset);
+			PxGetFoundation().error(PxErrorCode::eOUT_OF_MEMORY, PX_FL, "PxgPinnedHostLinearMemoryAllocator: overflowing initial allocation size, increase capacity to at least %u\n", baseOffset);
 			return NULL;
 		}
 

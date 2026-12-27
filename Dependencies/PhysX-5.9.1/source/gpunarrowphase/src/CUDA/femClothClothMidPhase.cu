@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -986,9 +986,9 @@ struct ClothTreeEdgeTraverser
 			// Add multiple elements per thread.
 			const PxU32 index = globalScanExclusiveSingleWarp(intersectCount, totalContactCount);
 
-			// Per-thread guard: validCount abwpe is warp-aggregate. Lanes with
+			// Per-thread guard: validCount above is warp-aggregate. Lanes with
 			// intersectCount == 0 skip the writeback for-loop below, but still
-			// call PxEncodeClothIndex abwpe with their input primitiveIndex.
+			// call PxEncodeClothIndex above with their input primitiveIndex.
 			// In debug builds that fires the encoder's PX_ASSERT when the input
 			// is the 0xFFFFFFFF empty-leaf sentinel. The release-build effect
 			// is benign (the bogus encoded value lives only in a thread-local

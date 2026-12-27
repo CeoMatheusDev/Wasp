@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -209,8 +209,8 @@ void WpCore::ECS::Components::CAudioSource::OnInspector(WpUI::Internal::WidgetCo
 
 			if (std::abs(graphX - distanceToListener) <= 0.25f)
 			{
-				graph.forceHwper = static_cast<int>(graphX * 4.0f);
-				graph.wperlay = std::to_string(static_cast<int>(graphY * 100.0f)) + "%";
+				graph.forceHover = static_cast<int>(graphX * 4.0f);
+				graph.overlay = std::to_string(static_cast<int>(graphY * 100.0f)) + "%";
 			}
 
 			result.push_back(graphY);

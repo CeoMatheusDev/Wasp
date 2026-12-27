@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -31,7 +31,7 @@ static bool IsPlanar2x2Format(SDL_PixelFormat format);
 #endif
 
 /*
- * Calculate YUV size and pitch. Check for wperflow.
+ * Calculate YUV size and pitch. Check for overflow.
  * Output 'pitch' that can be used with SDL_ConvertPixels()
  */
 bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, size_t *pitch)
@@ -43,8 +43,8 @@ bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, si
         {
             /* sz_plane == w * h; */
             size_t s1;
-            if (!SDL_size_mul_check_wperflow(w, h, &s1)) {
-                return SDL_SetError("width * height would wperflow");
+            if (!SDL_size_mul_check_overflow(w, h, &s1)) {
+                return SDL_SetError("width * height would overflow");
             }
             sz_plane = (int) s1;
         }
@@ -52,28 +52,28 @@ bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, si
         {
             /* sz_plane_chroma == ((w + 1) / 2) * ((h + 1) / 2); */
             size_t s1, s2, s3;
-            if (!SDL_size_add_check_wperflow(w, 1, &s1)) {
-                return SDL_SetError("width + 1 would wperflow");
+            if (!SDL_size_add_check_overflow(w, 1, &s1)) {
+                return SDL_SetError("width + 1 would overflow");
             }
             s1 = s1 / 2;
-            if (!SDL_size_add_check_wperflow(h, 1, &s2)) {
-                return SDL_SetError("height + 1 would wperflow");
+            if (!SDL_size_add_check_overflow(h, 1, &s2)) {
+                return SDL_SetError("height + 1 would overflow");
             }
             s2 = s2 / 2;
-            if (!SDL_size_mul_check_wperflow(s1, s2, &s3)) {
-                return SDL_SetError("width * height would wperflow");
+            if (!SDL_size_mul_check_overflow(s1, s2, &s3)) {
+                return SDL_SetError("width * height would overflow");
             }
             sz_plane_chroma = (int) s3;
         }
     } else {
         /* sz_plane_packed == ((w + 1) / 2) * h; */
         size_t s1, s2;
-        if (!SDL_size_add_check_wperflow(w, 1, &s1)) {
-            return SDL_SetError("width + 1 would wperflow");
+        if (!SDL_size_add_check_overflow(w, 1, &s1)) {
+            return SDL_SetError("width + 1 would overflow");
         }
         s1 = s1 / 2;
-        if (!SDL_size_mul_check_wperflow(s1, h, &s2)) {
-            return SDL_SetError("width * height would wperflow");
+        if (!SDL_size_mul_check_overflow(s1, h, &s2)) {
+            return SDL_SetError("width * height would overflow");
         }
         sz_plane_packed = (int) s2;
     }
@@ -89,11 +89,11 @@ bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, si
         if (size) {
             // dst_size == sz_plane + sz_plane_chroma + sz_plane_chroma;
             size_t s1, s2;
-            if (!SDL_size_add_check_wperflow(sz_plane, sz_plane_chroma, &s1)) {
-                return SDL_SetError("Y + U would wperflow");
+            if (!SDL_size_add_check_overflow(sz_plane, sz_plane_chroma, &s1)) {
+                return SDL_SetError("Y + U would overflow");
             }
-            if (!SDL_size_add_check_wperflow(s1, sz_plane_chroma, &s2)) {
-                return SDL_SetError("Y + U + V would wperflow");
+            if (!SDL_size_add_check_overflow(s1, sz_plane_chroma, &s2)) {
+                return SDL_SetError("Y + U + V would overflow");
             }
             *size = (int)s2;
         }
@@ -106,12 +106,12 @@ bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, si
         if (pitch) {
             /* pitch == ((w + 1) / 2) * 4; */
            size_t p1, p2;
-           if (!SDL_size_add_check_wperflow(w, 1, &p1)) {
-               return SDL_SetError("width + 1 would wperflow");
+           if (!SDL_size_add_check_overflow(w, 1, &p1)) {
+               return SDL_SetError("width + 1 would overflow");
            }
            p1 = p1 / 2;
-           if (!SDL_size_mul_check_wperflow(p1, 4, &p2)) {
-               return SDL_SetError("width * 4 would wperflow");
+           if (!SDL_size_mul_check_overflow(p1, 4, &p2)) {
+               return SDL_SetError("width * 4 would overflow");
            }
            *pitch = p2;
         }
@@ -119,8 +119,8 @@ bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, si
         if (size) {
             /* dst_size == 4 * sz_plane_packed; */
             size_t s1;
-            if (!SDL_size_mul_check_wperflow(sz_plane_packed, 4, &s1)) {
-                return SDL_SetError("plane * 4 would wperflow");
+            if (!SDL_size_mul_check_overflow(sz_plane_packed, 4, &s1)) {
+                return SDL_SetError("plane * 4 would overflow");
             }
             *size = (int) s1;
         }
@@ -135,11 +135,11 @@ bool SDL_CalculateYUVSize(SDL_PixelFormat format, int w, int h, size_t *size, si
         if (size) {
             // dst_size == sz_plane + sz_plane_chroma + sz_plane_chroma;
             size_t s1, s2;
-            if (!SDL_size_add_check_wperflow(sz_plane, sz_plane_chroma, &s1)) {
-                return SDL_SetError("Y + U would wperflow");
+            if (!SDL_size_add_check_overflow(sz_plane, sz_plane_chroma, &s1)) {
+                return SDL_SetError("Y + U would overflow");
             }
-            if (!SDL_size_add_check_wperflow(s1, sz_plane_chroma, &s2)) {
-                return SDL_SetError("Y + U + V would wperflow");
+            if (!SDL_size_add_check_overflow(s1, sz_plane_chroma, &s2)) {
+                return SDL_SetError("Y + U + V would overflow");
             }
             *size = (int) s2;
         }
@@ -296,7 +296,7 @@ static bool GetYUVPlanes(int width, int height, SDL_PixelFormat format, const vo
         *uv_stride = pitches[1];
         break;
     default:
-        // Should have caught this abwpe
+        // Should have caught this above
         return SDL_SetError("GetYUVPlanes[2]: Unsupported YUV format: %s", SDL_GetPixelFormatName(format));
     }
     return true;

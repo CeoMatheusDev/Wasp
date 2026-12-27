@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -141,7 +141,7 @@ TEST(SettingsFile, SettingsInUnsecuredLocation) {
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device({});
     const char* regular_layer_name = "VK_LAYER_TestLayer_0";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
     env.update_loader_settings(
@@ -170,7 +170,7 @@ TEST(SettingsFile, SettingsInUnsecuredLocationRunningWithElevatedPrivileges) {
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device({});
     const char* regular_layer_name = "VK_LAYER_TestLayer_0";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
     env.update_loader_settings(
@@ -197,7 +197,7 @@ TEST(SettingsFile, SettingsInSecuredLocation) {
     env.add_icd(TEST_ICD_PATH_VERSION_2);
     const char* regular_layer_name = "VK_LAYER_TestLayer_0";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
     env.update_loader_settings(env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(
@@ -224,13 +224,13 @@ TEST(SettingsFile, SupportsMultipleSettingsSimultaneously) {
     FrameworkEnvironment env{};
     const char* app_specific_layer_name = "VK_LAYER_TestLayer_0";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(app_specific_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     const char* global_layer_name = "VK_LAYER_TestLayer_1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(global_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -300,7 +300,7 @@ TEST(SettingsFile, LayerAutoEnabledByEnvVars) {
 
     const char* layer_name = "VK_LAYER_automatic";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -365,12 +365,12 @@ TEST(SettingsFile, LayerDisablesImplicitLayer) {
 
 // A layer turned off in the settings file whose name is longer than VK_MAX_EXTENSION_NAME_SIZE must not stop other layers from
 // loading
-TEST(SettingsFile, LayerOffWithWperlongName) {
+TEST(SettingsFile, LayerOffWithOverlongName) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device({});
     const char* explicit_layer_name = "VK_LAYER_Regular_TestLayer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(explicit_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -827,7 +827,7 @@ TEST(SettingsFile, MultipleLayersWithSamePath) {
 }
 
 // Settings contains a layer whose name doesn't match the one found in the layer manifest - make sure the layer from the settings
-// file is remwped
+// file is removed
 TEST(SettingsFile, MismatchedLayerNameAndManifestPath) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device({});
@@ -943,7 +943,7 @@ TEST(SettingsFile, EnvVarsWork_VK_LAYER_PATH) {
 
     const char* explicit_layer_name1 = "VK_LAYER_Regular_TestLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(explicit_layer_name1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1026,7 +1026,7 @@ TEST(SettingsFile, EnvVarsWork_VK_ADD_LAYER_PATH) {
                                                              .set_disable_environment("Domierigato")));
     const char* explicit_layer_name1 = "VK_LAYER_Regular_TestLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(explicit_layer_name1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1110,7 +1110,7 @@ TEST(SettingsFile, EnvVarsWork_VK_IMPLICIT_LAYER_PATH) {
 
     const char* explicit_layer_name1 = "VK_LAYER_Regular_TestLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(explicit_layer_name1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1197,7 +1197,7 @@ TEST(SettingsFile, EnvVarsWork_VK_ADD_IMPLICIT_LAYER_PATH) {
                                                              .set_disable_environment("Domierigato")));
     const char* explicit_layer_name1 = "VK_LAYER_Regular_TestLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(explicit_layer_name1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1667,7 +1667,7 @@ TEST(SettingsFile, MultipleKeysInRegistryInUnsecureLocation) {
 
     const char* regular_layer_name = "VK_LAYER_TestLayer_0";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1700,7 +1700,7 @@ TEST(SettingsFile, MultipleKeysInRegistryInSecureLocation) {
 
     const char* regular_layer_name = "VK_LAYER_TestLayer_0";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1741,15 +1741,15 @@ TEST(SettingsFile, PreInstanceFunctions) {
                     .set_name(implicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment("DISABLE_ME")
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceVersion")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
         LoaderSettingsLayerConfiguration{}
@@ -1900,7 +1900,7 @@ TEST(SettingsFile, UnorderedLayerLocationKeepsRegularImplicitLayersInInstanceExt
 
 // If an implicit layer's disable environment variable is set, but the settings file says to turn the layer on, the layer should be
 // activated.
-TEST(SettingsFile, ImplicitLayerDisableEnvironmentVariableWperriden) {
+TEST(SettingsFile, ImplicitLayerDisableEnvironmentVariableOverriden) {
     FrameworkEnvironment env;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
 
@@ -1963,7 +1963,7 @@ TEST(SettingsFile, ImplicitLayerDisableEnvironmentVariableWperriden) {
         enable_env_var.set_new_value("1");
         check_log_for_insert_instance_layer_string(true);
 
-        enable_env_var.remwpe_value();
+        enable_env_var.remove_value();
 
         disable_env_var.set_new_value("0");
         check_log_for_insert_instance_layer_string(true);
@@ -1994,7 +1994,7 @@ TEST(SettingsFile, ImplicitLayerDisableEnvironmentVariableWperriden) {
         enable_env_var.set_new_value("1");
         check_log_for_insert_instance_layer_string(false);
 
-        enable_env_var.remwpe_value();
+        enable_env_var.remove_value();
 
         disable_env_var.set_new_value("0");
         check_log_for_insert_instance_layer_string(false);
@@ -2026,7 +2026,7 @@ TEST(SettingsFile, ImplicitLayerDisableEnvironmentVariableWperriden) {
         enable_env_var.set_new_value("1");
         check_log_for_insert_instance_layer_string(true);
 
-        enable_env_var.remwpe_value();
+        enable_env_var.remove_value();
 
         disable_env_var.set_new_value("0");
         check_log_for_insert_instance_layer_string(false);
@@ -2113,9 +2113,9 @@ TEST(SettingsFile, ImplicitLayersPreInstanceEnumInstLayerProps) {
                     .set_name(implicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment("DISABLE_ME")
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))));
 
     env.update_loader_settings(
         env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
@@ -2146,9 +2146,9 @@ TEST(SettingsFile, EnableEnvironmentImplicitLayersPreInstanceEnumInstLayerProps)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment("DISABLE_ME")
                     .set_enable_environment("ENABLE_ME")
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))));
 
     env.update_loader_settings(
         env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
@@ -2182,9 +2182,9 @@ TEST(SettingsFile, ImplicitLayersPreInstanceEnumInstExtProps) {
                     .set_name(implicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment("DISABLE_ME")
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))));
 
     env.update_loader_settings(
         env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
@@ -2215,9 +2215,9 @@ TEST(SettingsFile, EnableEnvironmentImplicitLayersPreInstanceEnumInstExtProps) {
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment("DISABLE_ME")
                     .set_enable_environment("ENABLE_ME")
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))));
 
     env.update_loader_settings(
         env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
@@ -2253,9 +2253,9 @@ TEST(SettingsFile, ImplicitLayersPreInstanceVersion) {
                                    .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                    .set_api_version(VK_MAKE_API_VERSION(0, 1, 2, 3))
                                    .set_disable_environment("DISABLE_ME")
-                                   .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                   .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                                   .set_vk_func("vkEnumerateInstanceVersion")
-                                                                  .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                                  .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     env.update_loader_settings(
         env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
@@ -2290,9 +2290,9 @@ TEST(SettingsFile, EnableEnvironmentImplicitLayersPreInstanceVersion) {
                                    .set_api_version(VK_MAKE_API_VERSION(0, 1, 2, 3))
                                    .set_disable_environment("DISABLE_ME")
                                    .set_enable_environment("ENABLE_ME")
-                                   .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                   .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                                   .set_vk_func("vkEnumerateInstanceVersion")
-                                                                  .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                                  .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     env.update_loader_settings(
         env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
@@ -2719,7 +2719,7 @@ TEST(SettingsFile, TooManyLayers) {
     for (uint32_t i = 0; i < layer_count; i++) {
         env.add_explicit_layer(ManifestOptions{}
                                    .set_json_name(layer_name + std::to_string(i) + ".json")
-                                   .set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+                                   .set_discovery_type(ManifestDiscoveryType::overflow_folder),
                                ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                              .set_name(layer_name + std::to_string(i))
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
@@ -2783,9 +2783,9 @@ TEST(SettingsFile, TooManyLayers) {
 TEST(SettingsFile, EnvVarsWorkTogether) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device(PhysicalDevice{}.set_deviceName("regular"));
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var))
         .add_physical_device(PhysicalDevice{}.set_deviceName("env_var"));
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var))
         .add_physical_device(PhysicalDevice{}.set_deviceName("add_env_var"));
 
     const char* regular_explicit_layer = "VK_LAYER_regular_explicit_layer";
@@ -2800,13 +2800,13 @@ TEST(SettingsFile, EnvVarsWorkTogether) {
 
     const char* env_var_explicit_layer = "VK_LAYER_env_var_explicit_layer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(env_var_explicit_layer).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     const char* add_env_var_explicit_layer = "VK_LAYER_add_env_var_explicit_layer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(add_env_var_explicit_layer).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -2817,14 +2817,14 @@ TEST(SettingsFile, EnvVarsWorkTogether) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     const char* env_var_implicit_layer = "VK_LAYER_env_var_implicit_layer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_disable_environment("B")
                                                          .set_name(env_var_implicit_layer)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     const char* add_env_var_implicit_layer = "VK_LAYER_add_env_var_implicit_layer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_disable_environment("C")
                                                          .set_name(add_env_var_implicit_layer)
@@ -2931,9 +2931,9 @@ TEST(SettingsFile, EnvVarsWorkTogether) {
     env.platform_shim->clear_logs();
     {  // VK_ADD_LAYER_PATH
         // VK_ADD_LAYER_PATH is set by add_explicit_layer(), but we need to disable VK_LAYER_PATH
-        // since VK_LAYER_PATH wperrides VK_ADD_LAYER_PATH
+        // since VK_LAYER_PATH overrides VK_ADD_LAYER_PATH
         EnvVarWrapper env_var_vk_layer_path{"VK_LAYER_PATH", ""};
-        env_var_vk_layer_path.remwpe_value();
+        env_var_vk_layer_path.remove_value();
         InstWrapper inst{env.vulkan_functions};
         inst.create_info.add_layer(add_env_var_explicit_layer);
         inst.CheckCreate();
@@ -2947,9 +2947,9 @@ TEST(SettingsFile, EnvVarsWorkTogether) {
     env.platform_shim->clear_logs();
     {  // VK_ADD_IMPLICIT_LAYER_PATH
         // VK_ADD_IMPLICIT_LAYER_PATH is set by add_explicit_layer(), but we need to disable VK_LAYER_PATH
-        // since VK_IMPLICIT_LAYER_PATH wperrides VK_ADD_IMPLICIT_LAYER_PATH
+        // since VK_IMPLICIT_LAYER_PATH overrides VK_ADD_IMPLICIT_LAYER_PATH
         EnvVarWrapper env_var_vk_layer_path{"VK_IMPLICIT_LAYER_PATH", ""};
-        env_var_vk_layer_path.remwpe_value();
+        env_var_vk_layer_path.remove_value();
         InstWrapper inst{env.vulkan_functions};
         inst.CheckCreate();
         auto layers = inst.GetActiveLayers(inst.GetPhysDev(), 3);
@@ -2970,7 +2970,7 @@ TEST(SettingsFile, DontAllowDuplicatesBetweenSettingsLayersAndDefaultLayers) {
                 ManifestLayer::LayerDescription{}.set_name(explicit_layer_name1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(explicit_layer_name1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -2993,13 +2993,13 @@ TEST(SettingsFile, DontAllowDuplicatesBetweenSettingsLayersAndDefaultLayers) {
     ASSERT_TRUE(string_eq(active_layer_props.at(0).layerName, explicit_layer_name1));
 }
 
-// additional drivers being prwpided by settings file
+// additional drivers being provided by settings file
 TEST(SettingsFile, AdditionalDrivers) {
     FrameworkEnvironment env{FrameworkSettings{}.set_log_filter("")};
     const char* regular_driver_name = "regular";
     const char* settings_driver_name = "settings";
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device(PhysicalDevice{}.set_deviceName(regular_driver_name));
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(PhysicalDevice{}.set_deviceName(settings_driver_name));
 
     env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(
@@ -3017,10 +3017,10 @@ TEST(SettingsFile, AdditionalDrivers) {
     ASSERT_TRUE(string_eq(props1.deviceName, regular_driver_name));
     ASSERT_TRUE(string_eq(props2.deviceName, settings_driver_name));
 }
-// settings file prwpided driver that the regular search also finds
+// settings file provided driver that the regular search also finds
 TEST(SettingsFile, AdditionalDriverAlreadyFound) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var))
         .add_physical_device({});
 
     env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(
@@ -3031,14 +3031,14 @@ TEST(SettingsFile, AdditionalDriverAlreadyFound) {
     inst.CheckCreate();
     ASSERT_EQ(inst.GetPhysDevs().size(), 1U);
 }
-// settings file prwpided driver path that is not a manifest file (does not end in .json) is skipped rather than aborting
+// settings file provided driver path that is not a manifest file (does not end in .json) is skipped rather than aborting
 // the whole driver scan
 TEST(SettingsFile, AdditionalDriverNotManifestFile) {
     FrameworkEnvironment env{};
     const char* regular_driver_name = "regular";
     const char* settings_driver_name = "settings";
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device(PhysicalDevice{}.set_deviceName(regular_driver_name));
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(PhysicalDevice{}.set_deviceName(settings_driver_name));
 
     env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(
@@ -3058,13 +3058,13 @@ TEST(SettingsFile, AdditionalDriverNotManifestFile) {
     ASSERT_TRUE(string_eq(props1.deviceName, regular_driver_name));
     ASSERT_TRUE(string_eq(props2.deviceName, settings_driver_name));
 }
-// settings file prwpided drivers replacing system found drivers
+// settings file provided drivers replacing system found drivers
 TEST(SettingsFile, ExclusiveAdditionalDrivers) {
     FrameworkEnvironment env{};
     const char* regular_driver_name = "regular";
     const char* settings_driver_name = "settings";
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device(PhysicalDevice{}.set_deviceName(regular_driver_name));
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(PhysicalDevice{}.set_deviceName(settings_driver_name));
 
     env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(
@@ -3080,13 +3080,13 @@ TEST(SettingsFile, ExclusiveAdditionalDrivers) {
     inst.functions->vkGetPhysicalDeviceProperties(pds.at(0), &props1);
     ASSERT_TRUE(string_eq(props1.deviceName, settings_driver_name));
 }
-// settings file prwpided drivers + VK_LOADER_DRIVERS_SELECT
+// settings file provided drivers + VK_LOADER_DRIVERS_SELECT
 TEST(SettingsFile, AdditionalDriversReplacesVK_LOADER_DRIVERS_SELECT) {
     FrameworkEnvironment env{};
     const char* regular_driver_name = "regular";
     const char* settings_driver_name = "settings";
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device(PhysicalDevice{}.set_deviceName(regular_driver_name));
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(PhysicalDevice{}.set_deviceName(settings_driver_name));
 
     env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(
@@ -3136,7 +3136,7 @@ TEST(SettingsFile, AdditionalDriversReplacesVK_LOADER_DRIVERS_SELECT) {
     }
 }
 
-// settings file prwpided drivers + VK_LOADER_DRIVERS_DISABLE
+// settings file provided drivers + VK_LOADER_DRIVERS_DISABLE
 TEST(SettingsFile, AdditionalDriversReplacesVK_LOADER_DRIVERS_DISABLE) {
     // TODO
 }
@@ -3146,12 +3146,12 @@ TEST(SettingsFile, InvalidAdditionalDriversField) {
     const char* layer_name = "VK_LAYER_layer";
     const char* driver_name = "driver";
     const char* settings_driver_name = "settings_driver";
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(PhysicalDevice{}.set_deviceName(settings_driver_name));
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device(PhysicalDevice{}.set_deviceName(driver_name));
 
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name("VK_LAYER_layer").set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -3244,7 +3244,7 @@ TEST(SettingsFile, DeviceConfigurationAppliesToPhysicalDeviceGroups) {
 }
 
 // A group holding both a visible and a hidden device is dropped whole rather
-// than having the hidden device remwped from it.  The devices in a group are
+// than having the hidden device removed from it.  The devices in a group are
 // physically linked, so a group missing a member mis-describes the hardware.
 TEST(SettingsFile, DeviceConfigurationDropsPartiallyHiddenPhysicalDeviceGroup) {
     FrameworkEnvironment env{};
@@ -3318,7 +3318,7 @@ TEST(SettingsFile, DeviceConfigurationMatchingNothingFailsPhysicalDeviceGroups) 
 }
 
 // Without a settings file the groups are reported exactly as the driver gives
-// them, so the filtering abwpe must not disturb the normal path.
+// them, so the filtering above must not disturb the normal path.
 TEST(SettingsFile, NoDeviceConfigurationLeavesPhysicalDeviceGroupsAlone) {
     FrameworkEnvironment env{};
 
@@ -3581,9 +3581,9 @@ TEST(SettingsFile, DeviceConfigurationSkipsMalformedEntry) {
     ASSERT_EQ(props.driverVersion, 42U);
 }
 
-// driverVersion is a uint32_t and real drivers report values abwpe INT32_MAX (NVIDIA packs the major version into the
+// driverVersion is a uint32_t and real drivers report values above INT32_MAX (NVIDIA packs the major version into the
 // top bits), so the settings file parser must not go through cJSON's saturating int field.
-TEST(SettingsFile, DeviceConfigurationDriverVersionAbwpeInt32Max) {
+TEST(SettingsFile, DeviceConfigurationDriverVersionAboveInt32Max) {
     FrameworkEnvironment env{};
     VulkanUUID device_uuid = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
     VulkanUUID driver_uuid = {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31};
@@ -3631,7 +3631,7 @@ TEST(SettingsFile, DriverConfigurationIgnoresDriverEnvVars) {
     auto& icd = env.add_icd(TEST_ICD_PATH_VERSION_2).set_icd_api_version(VK_API_VERSION_1_1);
     icd.add_physical_device(PhysicalDevice().set_api_version(VK_API_VERSION_1_1).set_deviceName("B").set_deviceUUID(uuids[1]));
 
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var))
         .add_physical_device(PhysicalDevice().set_deviceName("C").set_deviceUUID(uuids[2]));
 
     env.loader_settings.set_file_format_version({1, 0, 0}).add_app_specific_setting(AppSpecificSettings{});
@@ -3668,7 +3668,7 @@ TEST(SettingsFile, DriverConfigurationsAndAdditionalDrivers) {
         count++;
     }
 
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("additional_device").set_deviceUUID(uuids[0]));
 
@@ -3717,7 +3717,7 @@ TEST(SettingsFile, InvalidDriverConfigurations) {
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("regular_driver").set_deviceUUID(uuids[0]));
 
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("additional_device").set_deviceUUID(uuids[2]));
 
@@ -3753,7 +3753,7 @@ TEST(SettingsFile, DeviceConfigurationReordersAdditionalDrivers) {
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("regular_driverB").set_deviceUUID(uuids[1]));
 
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .set_icd_api_version(VK_API_VERSION_1_1)
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("additional_device").set_deviceUUID(uuids[2]));
@@ -3813,7 +3813,7 @@ TEST(SettingsFile, DeviceConfigurationReordersExclusiveAdditionalDrivers) {
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("regular_driverB").set_deviceUUID(uuids[1]));
 
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .set_icd_api_version(VK_API_VERSION_1_1)
         .add_physical_device(
             PhysicalDevice{}.set_api_version(VK_API_VERSION_1_1).set_deviceName("additional_device").set_deviceUUID(uuids[2]));

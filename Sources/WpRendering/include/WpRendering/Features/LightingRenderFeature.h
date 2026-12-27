@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,7 +25,7 @@ namespace WpRendering::Features
 		struct LightingDescriptor
 		{
 			LightSet lights;
-			WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustumWperride;
+			WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustumOverride;
 		};
 
 		/**
@@ -51,8 +51,8 @@ namespace WpRendering::Features
 		uint32_t GetBufferBindingPoint() const;
 
 	protected:
-		virtual void OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor) wperride;
-		virtual void OnEndFrame() wperride;
+		virtual void OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor) override;
+		virtual void OnEndFrame() override;
 
 	private:
 		uint32_t m_bufferBindingPoint;

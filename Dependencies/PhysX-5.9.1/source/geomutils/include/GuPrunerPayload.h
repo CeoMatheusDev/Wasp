@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,14 +34,14 @@ namespace Gu
 		PxTransform*	mTransform;	// Pointer to internal transform, or NULL.
 	};
 
-	// PT: called for each remwped payload. Gives users a chance to cleanup their data
+	// PT: called for each removed payload. Gives users a chance to cleanup their data
 	// structures without duplicating the pruner-data to payload mapping on their side.
-	struct PrunerPayloadRemwpalCallback
+	struct PrunerPayloadRemovalCallback
 	{
-						PrunerPayloadRemwpalCallback()		{}
-		virtual			~PrunerPayloadRemwpalCallback()		{}
+						PrunerPayloadRemovalCallback()		{}
+		virtual			~PrunerPayloadRemovalCallback()		{}
 
-		virtual void	invoke(PxU32 nbRemwped, const PrunerPayload* remwped) = 0;
+		virtual void	invoke(PxU32 nbRemoved, const PrunerPayload* removed) = 0;
 	};
 }
 }

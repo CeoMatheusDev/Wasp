@@ -35,7 +35,7 @@ ERROR: node is still EOpNull!
 0:9  Function Definition: do_process( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp uint)
+0:11      move second child to first child ( temp uint)
 0:11        indirect index (layout( column_major std430 offset=0) temp uint)
 0:11          data: direct index for structure (layout( column_major std430 offset=0) buffer runtime-sized array of uint)
 0:11            'dataBuffer' (layout( column_major std430) buffer block{layout( column_major std430 offset=0) buffer runtime-sized array of uint data})
@@ -70,7 +70,7 @@ ERROR: node is still EOpNull!
 0:9  Function Definition: do_process( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp uint)
+0:11      move second child to first child ( temp uint)
 0:11        indirect index (layout( column_major std430 offset=0) temp uint)
 0:11          data: direct index for structure (layout( column_major std430 offset=0) buffer runtime-sized array of uint)
 0:11            'dataBuffer' (layout( column_major std430) buffer block{layout( column_major std430 offset=0) buffer runtime-sized array of uint data})

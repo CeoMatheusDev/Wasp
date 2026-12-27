@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -177,32 +177,32 @@ namespace
 				mRenderer.setInstanceId(id);
 			}
 
-			virtual void visualizeJointFrames(const PxTransform& parent, const PxTransform& child)	PX_WPERRIDE
+			virtual void visualizeJointFrames(const PxTransform& parent, const PxTransform& child)	PX_OVERRIDE
 			{
 				mRenderer.visualizeJointFrames(parent, child);
 			}
 
-			virtual void visualizeLinearLimit(const PxTransform& t0, const PxTransform& t1, PxReal value)	PX_WPERRIDE
+			virtual void visualizeLinearLimit(const PxTransform& t0, const PxTransform& t1, PxReal value)	PX_OVERRIDE
 			{
 				mRenderer.visualizeLinearLimit(t0, t1, PxF32(value));
 			}
 
-			virtual void visualizeAngularLimit(const PxTransform& t0, PxReal lower, PxReal upper)	PX_WPERRIDE
+			virtual void visualizeAngularLimit(const PxTransform& t0, PxReal lower, PxReal upper)	PX_OVERRIDE
 			{
 				mRenderer.visualizeAngularLimit(t0, PxF32(lower), PxF32(upper));
 			}
 
-			virtual void visualizeLimitCone(const PxTransform& t, PxReal tanQSwingY, PxReal tanQSwingZ)	PX_WPERRIDE
+			virtual void visualizeLimitCone(const PxTransform& t, PxReal tanQSwingY, PxReal tanQSwingZ)	PX_OVERRIDE
 			{
 				mRenderer.visualizeLimitCone(t, PxF32(tanQSwingY), PxF32(tanQSwingZ));
 			}
 
-			virtual void visualizeDoubleCone(const PxTransform& t, PxReal angle)	PX_WPERRIDE
+			virtual void visualizeDoubleCone(const PxTransform& t, PxReal angle)	PX_OVERRIDE
 			{
 				mRenderer.visualizeDoubleCone(t, PxF32(angle));
 			}
 
-			virtual void visualizeLine( const PxVec3& p0, const PxVec3& p1, PxU32 color)	PX_WPERRIDE
+			virtual void visualizeLine( const PxVec3& p0, const PxVec3& p1, PxU32 color)	PX_OVERRIDE
 			{
 				const PxDebugLine line(p0, p1, color);
 				mRenderer.drawLines(&line, 1);
@@ -226,7 +226,7 @@ namespace
 			mStream->release();
 		}
 
-		virtual void handleBufferFlush(const uint8_t* inData, uint32_t inLength) PX_WPERRIDE
+		virtual void handleBufferFlush(const uint8_t* inData, uint32_t inLength) PX_OVERRIDE
 		{
 			mStream->setPropertyValue(mRenderer, "events", inData, inLength);
 		}
@@ -252,7 +252,7 @@ PvdSceneClient::PvdSceneClient(NpScene& scene) :
 PvdSceneClient::~PvdSceneClient()
 {
 	if(mPvd)
-		mPvd->remwpeClient(this);
+		mPvd->removeClient(this);
 }
 
 void PvdSceneClient::updateCamera(const char* name, const PxVec3& origin, const PxVec3& up, const PxVec3& target)
@@ -332,8 +332,8 @@ void PvdSceneClient::releasePvdInstance()
 	if(mPvdDataStream)
 	{
 		PxScene* theScene = &mScene;
-		// remwpe from parent	
-		mPvdDataStream->remwpeObjectRef(&PxGetPhysics(), "Scenes", theScene);
+		// remove from parent	
+		mPvdDataStream->removeObjectRef(&PxGetPhysics(), "Scenes", theScene);
 		mPvdDataStream->destroyInstance(theScene);
 	}
 }
@@ -884,7 +884,7 @@ void PvdSceneClient::frameEnd()
 		mMetaDataBinding.updateDynamicActorsAndArticulations(*mPvdDataStream, theScene, vizualizer);
 	}
 
-	// frame end mwped to update contacts to have them in the previous frame.
+	// frame end moved to update contacts to have them in the previous frame.
 }
 
 ///////////////////////////////////////////////////////////////////////////////

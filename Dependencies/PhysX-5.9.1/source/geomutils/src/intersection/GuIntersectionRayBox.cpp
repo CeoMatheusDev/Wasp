@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -166,9 +166,9 @@ int Gu::intersectRayAABB(const PxVec3& minimum, const PxVec3& maximum, const PxV
 		}
 		else
 		{
-			const PxReal OneWperDir = 1.0f / rd[a];
-			PxReal t1 = (minimum[a]-ro[a]) * OneWperDir;
-			PxReal t2 = (maximum[a]-ro[a]) * OneWperDir;
+			const PxReal OneOverDir = 1.0f / rd[a];
+			PxReal t1 = (minimum[a]-ro[a]) * OneOverDir;
+			PxReal t2 = (maximum[a]-ro[a]) * OneOverDir;
 
 			unsigned int b = a;
 			if(t1>t2)
@@ -197,8 +197,8 @@ int Gu::intersectRayAABB(const PxVec3& minimum, const PxVec3& maximum, const PxV
 	return ret;
 }
 
-// PT: specialized version where oneWperDir is available
-int Gu::intersectRayAABB(const PxVec3& minimum, const PxVec3& maximum, const PxVec3& ro, const PxVec3& rd, const PxVec3& oneWperDir, float& tnear, float& tfar)
+// PT: specialized version where oneOverDir is available
+int Gu::intersectRayAABB(const PxVec3& minimum, const PxVec3& maximum, const PxVec3& ro, const PxVec3& rd, const PxVec3& oneOverDir, float& tnear, float& tfar)
 {
 	// PT: why did we change the initial epsilon value?
 	#define LOCAL_EPSILON PX_EPS_F32
@@ -217,12 +217,12 @@ int Gu::intersectRayAABB(const PxVec3& minimum, const PxVec3& maximum, const PxV
 		if(ro.z<minimum.z || ro.z>maximum.z)
 				return -1;
 
-	PxReal t1x = (minimum.x - ro.x) * oneWperDir.x;
-	PxReal t2x = (maximum.x - ro.x) * oneWperDir.x;
-	PxReal t1y = (minimum.y - ro.y) * oneWperDir.y;
-	PxReal t2y = (maximum.y - ro.y) * oneWperDir.y;
-	PxReal t1z = (minimum.z - ro.z) * oneWperDir.z;
-	PxReal t2z = (maximum.z - ro.z) * oneWperDir.z;
+	PxReal t1x = (minimum.x - ro.x) * oneOverDir.x;
+	PxReal t2x = (maximum.x - ro.x) * oneOverDir.x;
+	PxReal t1y = (minimum.y - ro.y) * oneOverDir.y;
+	PxReal t2y = (maximum.y - ro.y) * oneOverDir.y;
+	PxReal t1z = (minimum.z - ro.z) * oneOverDir.z;
+	PxReal t2z = (maximum.z - ro.z) * oneOverDir.z;
 
 	int bx;
 	int by;

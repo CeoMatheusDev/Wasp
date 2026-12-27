@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -80,7 +80,7 @@ namespace Sc
 													addToAABBMgr(contactOffset, Bp::FilterGroup::Enum((group << BP_FILTERING_TYPE_SHIFT_BIT) | type), Bp::ElementType::eSHAPE);
 												}
 
-						bool					remwpeFromAABBMgr();
+						bool					removeFromAABBMgr();
 
 		PX_FORCE_INLINE	bool					initID()
 												{
@@ -96,7 +96,7 @@ namespace Sc
 	protected:
 						ActorSim&				mActor;
 
-						PxU32					mElementID : 31;	// PT: ID prwpided by Sc::Scene::mElementIDPool
+						PxU32					mElementID : 31;	// PT: ID provided by Sc::Scene::mElementIDPool
 						PxU32					mInBroadPhase : 1;
 	public:
 						PxU32					mShapeArrayIndex;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -97,7 +97,7 @@ void PxgJointManager::reserveMemory(PxU32 maxConstraintRows)
 	mCpuArtiJoints.mNbConstraintRows = 0;
 }
 
-void PxgJointManager::reserveMemoryPreAddRemwpe()
+void PxgJointManager::reserveMemoryPreAddRemove()
 {
 	if (mMaxConstraintId >= mGpuConstraintIdMapHost.size())
 	{
@@ -118,7 +118,7 @@ void PxgJointManager::registerJoint(const Dy::Constraint& constraint)
 	}
 }
 
-static PX_FORCE_INLINE void remwpeJointCpu(PxU32 edgeIndex, PxU32 index,
+static PX_FORCE_INLINE void removeJointCpu(PxU32 edgeIndex, PxU32 index,
 	const IG::GPUExternalData& islandSimGpuData,
 	PxHashMap<PxU32, PxU32>& cpuConstraintIndexMap,
 	PxArray<const Dy::Constraint*>& cpuConstraintList,
@@ -143,7 +143,7 @@ static PX_FORCE_INLINE void remwpeJointCpu(PxU32 edgeIndex, PxU32 index,
 	cpuConstraintIndexMap.erase(edgeIndex);
 }
 
-static PX_FORCE_INLINE bool remwpeJointGpu(PxU32 edgeIndex, PxU32 jointDataIndex,
+static PX_FORCE_INLINE bool removeJointGpu(PxU32 edgeIndex, PxU32 jointDataIndex,
 	PxHashMap<PxU32, PxU32>& gpuConstraintIndexMap,
 	Cm::PinnableArray<PxgConstraintPrePrep>& gpuConstraintPrePrepEntriesMapped,
 	Cm::PinnableArray<PxU32>& gpuDirtyJointDataIndicesMapped,
@@ -183,7 +183,7 @@ static PX_FORCE_INLINE bool remwpeJointGpu(PxU32 edgeIndex, PxU32 jointDataIndex
 	return true;
 }
 
-void PxgJointManager::remwpeJoint(PxU32 edgeIndex, PxArray<PxU32>& jointIndices, const IG::CPUExternalData& islandSimCpuData,
+void PxgJointManager::removeJoint(PxU32 edgeIndex, PxArray<PxU32>& jointIndices, const IG::CPUExternalData& islandSimCpuData,
 								  const IG::GPUExternalData& islandSimGpuData)
 {
 	if(mCudaContext->isInAbortMode())
@@ -199,11 +199,11 @@ void PxgJointManager::remwpeJoint(PxU32 edgeIndex, PxArray<PxU32>& jointIndices,
 	const PxPair<const PxU32, PxU32>* gpuPair = gpuJoints.mConstraintIndices.find(edgeIndex);
 	if(gpuPair)
 	{
-		if(!remwpeJointGpu(edgeIndex, gpuPair->second, gpuJoints.mConstraintIndices, gpuJoints.mJointPrePrepMapped, gpuJoints.mDirtyIndicesMapped,
+		if(!removeJointGpu(edgeIndex, gpuPair->second, gpuJoints.mConstraintIndices, gpuJoints.mJointPrePrepMapped, gpuJoints.mDirtyIndicesMapped,
 						   gpuJoints.mIDPool, mGpuConstraintIdMapHost, mEdgeIndexToGpuConstraintIdMap, mIsGpuConstraintIdMapDirty,
 						   mIsDirectGpuApiEnabled))
 		{
-			PxGetFoundation().error(PxErrorCode::eOUT_OF_MEMORY, PX_FL, "PxgJointManager::remwpeJoint: failed to allocate pinned host buffer");
+			PxGetFoundation().error(PxErrorCode::eOUT_OF_MEMORY, PX_FL, "PxgJointManager::removeJoint: failed to allocate pinned host buffer");
 			mCudaContext->setAbortMode(true);
 		}
 	}
@@ -213,7 +213,7 @@ void PxgJointManager::remwpeJoint(PxU32 edgeIndex, PxArray<PxU32>& jointIndices,
 		const PxPair<const PxU32, PxU32>* cpuPair = cpuJoints.mConstraintIndices.find(edgeIndex);
 		if(cpuPair)
 		{
-			remwpeJointCpu(edgeIndex, cpuPair->second, islandSimGpuData, cpuJoints.mConstraintIndices, cpuJoints.mConstraints,
+			removeJointCpu(edgeIndex, cpuPair->second, islandSimGpuData, cpuJoints.mConstraintIndices, cpuJoints.mConstraints,
 						   cpuJoints.mConstraintEdgeIndices, cpuJoints.mUniqueIndex, jointIndices);
 		}
 	}

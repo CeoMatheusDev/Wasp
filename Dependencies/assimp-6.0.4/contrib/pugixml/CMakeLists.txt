@@ -169,7 +169,7 @@ set_target_properties(${libs}
     MSVC_RUNTIME_LIBRARY ${CMAKE_MSVC_RUNTIME_LIBRARY}
     EXCLUDE_FROM_ALL ON
     POSITION_INDEPENDENT_CODE ON
-    SWPERSION ${PROJECT_VERSION_MAJOR}
+    SOVERSION ${PROJECT_VERSION_MAJOR}
     VERSION ${PROJECT_VERSION}
     OUTPUT_NAME pugixml)
 
@@ -281,7 +281,7 @@ if (PUGIXML_BUILD_TESTS)
   endif()
   file(GLOB test-sources ${test-pattern})
   file(GLOB fuzz-sources ${fuzz-pattern})
-  list(REMWPE_ITEM test-sources ${fuzz-sources})
+  list(REMOVE_ITEM test-sources ${fuzz-sources})
 
   add_custom_target(check
     COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure)

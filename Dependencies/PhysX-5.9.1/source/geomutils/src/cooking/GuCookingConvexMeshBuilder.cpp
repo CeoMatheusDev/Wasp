@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -305,9 +305,9 @@ bool ConvexMeshBuilder::loadConvexHull(const PxConvexMeshDesc& desc, ConvexHullL
 			}
 			if(largestPolygon != 0)
 			{
-				PxHullPolygon mwpedPolygon = hullPolygons[0];
+				PxHullPolygon movedPolygon = hullPolygons[0];
 				hullPolygons[0] = hullPolygons[largestPolygon];
-				hullPolygons[largestPolygon] = mwpedPolygon;
+				hullPolygons[largestPolygon] = movedPolygon;
 			}
 		}
 	}
@@ -330,7 +330,7 @@ bool ConvexMeshBuilder::computeHullPolygons(const PxU32& nbVerts,const PxVec3* v
 	PxU32& outNbVerts, PxVec3*& outVertices , PxU32& nbIndices, PxU32*& indices, PxU32& nbPolygons, PxHullPolygon*& polygons)
 {
 	if(!hullBuilder.computeHullPolygons(nbVerts,verts,nbTriangles,triangles))
-		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "ConvexMeshBuilder::computeHullPolygons: compute convex hull polygons failed. Prwpided triangles dont form a convex hull.");
+		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "ConvexMeshBuilder::computeHullPolygons: compute convex hull polygons failed. Provided triangles dont form a convex hull.");
 
 	outNbVerts = hullBuilder.mHull->mNbHullVertices;
 	nbPolygons = hullBuilder.mHull->mNbPolygons; 

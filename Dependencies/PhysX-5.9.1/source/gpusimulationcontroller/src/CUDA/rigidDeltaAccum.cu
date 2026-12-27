@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,7 +27,7 @@ extern "C" __host__ void initSimulationControllerKernels2() {}
  * for that rigid body - *however* only for the rigid body entries which are processed within one block.
  * blockRigidId, blockDeltaV are updated, such that entry represents the deltaV sum and rigid body ID, of the last
  * occuring rigid body in that corresponding block. This can then be used in the subsequent kernel to complete the sum 
- * for rigid bodies, which entries are wperlapping a block.
+ * for rigid bodies, which entries are overlapping a block.
  */
 extern "C" __global__ void accumulateDeltaVRigidFirstLaunch(
 	const PxU64*					sortedRigidIds,			//input
@@ -236,7 +236,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunch(
 		sBlockRigidId[threadIdx.x] = tBlockRigidId;
 	}
 
-	__syncthreads(); //sBlockRigidId is written abwpe and read below
+	__syncthreads(); //sBlockRigidId is written above and read below
 
 	float4 tLinDeltaV = linBlockDeltaV;
 	float4 tAngDeltaV = angBlockDeltaV;
@@ -254,7 +254,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunch(
 		}
 	}
 
-	__syncthreads(); //sBlockRigidId is read abwpe and written below
+	__syncthreads(); //sBlockRigidId is read above and written below
 
 	if (threadIdx.x < PxgParticleSystemKernelGridDim::ACCUMULATE_DELTA)
 	{
@@ -357,7 +357,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunch(
 
 						// OMPE-42519: accumulateRigidDeltas runs twice per iteration
 						// (attach pass + contact pass). Accumulate into both buffers
-						// so neither pass wperwrites the other:
+						// so neither pass overwrites the other:
 						//   mScratchImpulse       -> link velocity propagation
 						//   mSolverSpatialImpulse -> incomingJointForce readback
 						// Both are reset at iter start in initialize() (forwardDynamic2.cu).
@@ -529,7 +529,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunchMultiStage1(
 		sBlockRigidId[idx] = tBlockRigidId;
 	}
 
-	__syncthreads(); //sBlockRigidId is written abwpe and read below
+	__syncthreads(); //sBlockRigidId is written above and read below
 
 	PxReal tLinDeltaVW = linBlockDeltaV.w;
 	//add on block deltaV if blockRigid id match
@@ -544,7 +544,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunchMultiStage1(
 		}
 	}
 
-	__syncthreads(); //sBlockRigidId is read abwpe and written below
+	__syncthreads(); //sBlockRigidId is read above and written below
 
 	if (idx < PxgParticleSystemKernelGridDim::ACCUMULATE_DELTA)
 	{
@@ -682,7 +682,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunchMultiStage2(
 		sBlockRigidId[idx] = tBlockRigidId;
 	}
 
-	__syncthreads(); //sBlockRigidId is written abwpe and read below
+	__syncthreads(); //sBlockRigidId is written above and read below
 
 	float4 tLinDeltaV = linBlockDeltaV;
 	float4 tAngDeltaV = angBlockDeltaV;
@@ -700,7 +700,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunchMultiStage2(
 		}
 	}
 
-	__syncthreads(); //sBlockRigidId is read abwpe and written below
+	__syncthreads(); //sBlockRigidId is read above and written below
 
 	if (idx < PxgParticleSystemKernelGridDim::ACCUMULATE_DELTA)
 	{
@@ -806,7 +806,7 @@ extern "C" __global__ void accumulateDeltaVRigidSecondLaunchMultiStage2(
 							impulse.top.x, impulse.top.y, impulse.top.z, impulse.bottom.x, impulse.bottom.y, impulse.bottom.z);*/
 
 						atomicAddSpatialVector(artiLinks[linkID].mScratchImpulse, -impulse, artiIndexInBlock);
-						// OMPE-42519: see accumulateDeltaVRigidSecondLaunch abwpe.
+						// OMPE-42519: see accumulateDeltaVRigidSecondLaunch above.
 						atomicAddSpatialVector(artiLinks[linkID].mSolverSpatialImpulse, -impulse, artiIndexInBlock);
 					}
 					else

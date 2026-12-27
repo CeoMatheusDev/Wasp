@@ -56,7 +56,7 @@ ERROR: node is still EOpNull!
 0:22      'index' ( in int)
 0:?     Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp uint)
+0:23        move second child to first child ( temp uint)
 0:23          'entityId' ( temp uint)
 0:23          Function Call: fun3(vf4; ( temp uint)
 0:23            Function Call: fun2(vf4; ( temp 4-component vector of float)
@@ -70,7 +70,7 @@ ERROR: node is still EOpNull!
 0:28  Function Definition: main( ( temp void)
 0:28    Function Parameters: 
 0:?     Sequence
-0:28      mwpe second child to first child ( temp int)
+0:28      move second child to first child ( temp int)
 0:?         '@entryPointOutput' (layout( location=0) out int)
 0:28        Function Call: @main( ( temp int)
 0:?   Linker Objects
@@ -132,7 +132,7 @@ ERROR: node is still EOpNull!
 0:22      'index' ( in int)
 0:?     Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp uint)
+0:23        move second child to first child ( temp uint)
 0:23          'entityId' ( temp uint)
 0:23          Function Call: fun3(vf4; ( temp uint)
 0:23            Function Call: fun2(vf4; ( temp 4-component vector of float)
@@ -146,7 +146,7 @@ ERROR: node is still EOpNull!
 0:28  Function Definition: main( ( temp void)
 0:28    Function Parameters: 
 0:?     Sequence
-0:28      mwpe second child to first child ( temp int)
+0:28      move second child to first child ( temp int)
 0:?         '@entryPointOutput' (layout( location=0) out int)
 0:28        Function Call: @main( ( temp int)
 0:?   Linker Objects

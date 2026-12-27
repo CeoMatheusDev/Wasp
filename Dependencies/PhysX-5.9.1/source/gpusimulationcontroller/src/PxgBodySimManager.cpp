@@ -171,7 +171,7 @@ bool PxgBodySimManager::addStaticArticulationContactManager(PxU32 uniqueIndex, c
 }
 
 template<class T>
-static bool remwpe(PxU32 uniqueIndex, PxArray<T>& container, PxU32& counter)
+static bool remove(PxU32 uniqueIndex, PxArray<T>& container, PxU32& counter)
 {
 	// PT: one of these loops was checking the indices in decreasing order for no clear reason (introduced in CL 30572881)
 	PxU32 size = container.size();
@@ -180,7 +180,7 @@ static bool remwpe(PxU32 uniqueIndex, PxArray<T>& container, PxU32& counter)
 		if(container[i].uniqueId == uniqueIndex)
 		{
 			//Need to maintain order for batching to work!
-			container.remwpe(i);	// PT: beware, this is an actual shift
+			container.remove(i);	// PT: beware, this is an actual shift
 			counter--;
 			return true;
 		}
@@ -188,10 +188,10 @@ static bool remwpe(PxU32 uniqueIndex, PxArray<T>& container, PxU32& counter)
 	return false;
 }
 
-bool PxgBodySimManager::remwpeStaticArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
+bool PxgBodySimManager::removeStaticArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
 {
 	PX_ASSERT(nodeIndex.isArticulation());
-	return remwpe(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticContacts, mTotalStaticArticContacts);
+	return remove(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticContacts, mTotalStaticArticContacts);
 }
 
 bool PxgBodySimManager::addStaticArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
@@ -231,10 +231,10 @@ bool PxgBodySimManager::addStaticArticulationJoint(PxU32 uniqueIndex, const PxNo
 	return false;
 }
 
-bool PxgBodySimManager::remwpeStaticArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
+bool PxgBodySimManager::removeStaticArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
 {
 	PX_ASSERT(nodeIndex.isArticulation());
-	return remwpe(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticJoints, mTotalStaticArticJoints);
+	return remove(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticJoints, mTotalStaticArticJoints);
 }
 
 bool PxgBodySimManager::addStaticRBContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
@@ -252,10 +252,10 @@ bool PxgBodySimManager::addStaticRBContactManager(PxU32 uniqueIndex, const PxNod
 	}
 }
 
-bool PxgBodySimManager::remwpeStaticRBContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
+bool PxgBodySimManager::removeStaticRBContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
 {
 	PX_ASSERT(!nodeIndex.isArticulation());
-	return remwpe(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticContacts, mTotalStaticRBContacts);
+	return remove(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticContacts, mTotalStaticRBContacts);
 }
 
 bool PxgBodySimManager::addStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
@@ -276,10 +276,10 @@ bool PxgBodySimManager::addStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex no
 	}
 }
 
-bool PxgBodySimManager::remwpeStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
+bool PxgBodySimManager::removeStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex)
 {
 	PX_ASSERT(!nodeIndex.isArticulation());
-	return remwpe(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticJoints, mTotalStaticRBJoints);
+	return remove(uniqueIndex, mStaticConstraints[nodeIndex.index()].mStaticJoints, mTotalStaticRBJoints);
 }
 
 bool PxgBodySimManager::addSelfArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1)
@@ -307,7 +307,7 @@ bool PxgBodySimManager::addSelfArticulationContactManager(PxU32 uniqueIndex, con
 	return false;
 }
 
-bool PxgBodySimManager::remwpeSelfArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1)
+bool PxgBodySimManager::removeSelfArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1)
 {
 	PX_UNUSED(nodeIndex1);
 	const PxHashMap<PxU32, PxU32>::Entry* entry = mNodeToRemapMap.find(nodeIndex0.index());
@@ -316,7 +316,7 @@ bool PxgBodySimManager::remwpeSelfArticulationContactManager(PxU32 uniqueIndex, 
 		return false;
 
 	const PxU32 index = entry->second;
-	return remwpe(uniqueIndex, mArticulationSelfConstraints[index].mSelfContacts, mTotalSelfArticContacts);
+	return remove(uniqueIndex, mArticulationSelfConstraints[index].mSelfContacts, mTotalSelfArticContacts);
 }
 
 bool PxgBodySimManager::addSelfArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1)
@@ -355,7 +355,7 @@ bool PxgBodySimManager::addSelfArticulationJoint(PxU32 uniqueIndex, const PxNode
 	return false;
 }
 
-bool PxgBodySimManager::remwpeSelfArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1)
+bool PxgBodySimManager::removeSelfArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1)
 {
 	PX_UNUSED(nodeIndex1);
 	const PxHashMap<PxU32, PxU32>::Entry* entry = mNodeToRemapMap.find(nodeIndex0.index());
@@ -364,7 +364,7 @@ bool PxgBodySimManager::remwpeSelfArticulationJoint(PxU32 uniqueIndex, const PxN
 		return false;
 
 	const PxU32 index = entry->second;
-	return remwpe(uniqueIndex, mArticulationSelfConstraints[index].mSelfJoints, mTotalSelfArticJoints);
+	return remove(uniqueIndex, mArticulationSelfConstraints[index].mSelfJoints, mTotalSelfArticJoints);
 }
 
 void PxgBodySimManager::releaseArticulation(Dy::FeatherstoneArticulation* articulation, const PxU32 nodeIndex)
@@ -758,7 +758,7 @@ void PxgBodySimManager::updateBody(const PxNodeIndex& nodeIndex)
 }
 	
 void PxgBodySimManager::updateBodies(PxsRigidBody** rigidBodies, PxU32* nodeIndices, PxU32 nbBodies, 
-	PxsExternalAccelerationPrwpider* externalAccelerations)
+	PxsExternalAccelerationProvider* externalAccelerations)
 {
 	mExternalAccelerations = externalAccelerations;
 	PxU32 newVal = static_cast<PxU32>(PxAtomicAdd(reinterpret_cast<PxI32*>(&mNbUpdatedBodies), static_cast<PxI32>(nbBodies)));

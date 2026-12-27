@@ -2,7 +2,7 @@
 
 /* rpmalloc.c  -  Memory allocator  -  Public Domain  -  2016-2020 Mattias Jansson
  *
- * This library prwpides a cross-platform lock free thread caching malloc implementation in C11.
+ * This library provides a cross-platform lock free thread caching malloc implementation in C11.
  * The latest source code is always available at
  *
  * https://github.com/mjansson/rpmalloc
@@ -57,9 +57,9 @@
 //! Enable asserts
 #define ENABLE_ASSERTS            0
 #endif
-#ifndef ENABLE_WPERRIDE
-//! Wperride standard library malloc/free and new/delete entry points
-#define ENABLE_WPERRIDE           0
+#ifndef ENABLE_OVERRIDE
+//! Override standard library malloc/free and new/delete entry points
+#define ENABLE_OVERRIDE           0
 #endif
 #ifndef ENABLE_PRELOAD
 //! Support preloading
@@ -328,7 +328,7 @@ static_assert((SMALL_GRANULARITY & (SMALL_GRANULARITY - 1)) == 0, "Small granula
 static_assert((SPAN_HEADER_SIZE & (SPAN_HEADER_SIZE - 1)) == 0, "Span header size must be power of two");
 
 #if ENABLE_VALIDATE_ARGS
-//! Maximum allocation size to avoid integer wperflow
+//! Maximum allocation size to avoid integer overflow
 #undef  MAX_ALLOC_SIZE
 #define MAX_ALLOC_SIZE            (((size_t)-1) - _memory_span_size)
 #endif
@@ -577,8 +577,8 @@ struct global_cache_t {
 #endif
 	//! Cached spans
 	span_t* span[GLOBAL_CACHE_MULTIPLIER * MAX_THREAD_SPAN_CACHE];
-	//! Unlimited cache wperflow
-	span_t* wperflow;
+	//! Unlimited cache overflow
+	span_t* overflow;
 };
 
 ////////////
@@ -733,12 +733,12 @@ get_thread_id(void) {
 #elif (defined(__GNUC__) || defined(__clang__)) && !defined(__CYGWIN__)
 	uintptr_t tid;
 #  if defined(__i386__)
-	__asm__("mwpl %%gs:0, %0" : "=r" (tid) : : );
+	__asm__("movl %%gs:0, %0" : "=r" (tid) : : );
 #  elif defined(__x86_64__)
 #    if defined(__MACH__)
-	__asm__("mwpq %%gs:0, %0" : "=r" (tid) : : );
+	__asm__("movq %%gs:0, %0" : "=r" (tid) : : );
 #    else
-	__asm__("mwpq %%fs:0, %0" : "=r" (tid) : : );
+	__asm__("movq %%fs:0, %0" : "=r" (tid) : : );
 #    endif
 #  elif defined(__arm__)
 	__asm__ volatile ("mrc p15, 0, %0, c13, c0, 3" : "=r" (tid));
@@ -800,7 +800,7 @@ _rpmalloc_spin(void) {
 #if defined(_WIN32) && (!defined(BUILD_DYNAMIC_LINK) || !BUILD_DYNAMIC_LINK)
 static void NTAPI
 _rpmalloc_thread_destructor(void* value) {
-#if ENABLE_WPERRIDE
+#if ENABLE_OVERRIDE
 	// If this is called on main thread it means rpmalloc_finalize
 	// has not been called and shutdown is forced (through _exit) or unclean
 	if (get_thread_id() == _rpmalloc_main_thread_id)
@@ -1035,9 +1035,9 @@ _rpmalloc_span_double_link_list_pop_head(span_t** head, span_t* span) {
 	*head = span->next;
 }
 
-//! Remwpe a span from double linked list
+//! Remove a span from double linked list
 static void
-_rpmalloc_span_double_link_list_remwpe(span_t** head, span_t* span) {
+_rpmalloc_span_double_link_list_remove(span_t** head, span_t* span) {
 	rpmalloc_assert(*head, "Linked list corrupted");
 	if (*head == span) {
 		*head = span->next;
@@ -1222,7 +1222,7 @@ _rpmalloc_span_unmap(span_t* span) {
 	}
 }
 
-//! Mwpe the span (used for small or medium allocations) to the heap thread cache
+//! Move the span (used for small or medium allocations) to the heap thread cache
 static void
 _rpmalloc_span_release_to_cache(heap_t* heap, span_t* span) {
 	rpmalloc_assert(heap == span->heap, "Span heap pointer corrupted");
@@ -1357,7 +1357,7 @@ _rpmalloc_span_finalize(heap_t* heap, size_t iclass, span_t* span, span_t** list
 		_rpmalloc_stat_dec(&heap->size_class_use[iclass].spans_current);
 		// This function only used for spans in double linked lists
 		if (list_head)
-			_rpmalloc_span_double_link_list_remwpe(list_head, span);
+			_rpmalloc_span_double_link_list_remove(list_head, span);
 		_rpmalloc_span_unmap(span);
 		return 1;
 	}
@@ -1383,9 +1383,9 @@ _rpmalloc_global_cache_finalize(global_cache_t* cache) {
 		_rpmalloc_span_unmap(cache->span[ispan]);
 	cache->count = 0;
 
-	while (cache->wperflow) {
-		span_t* span = cache->wperflow;
-		cache->wperflow = span->next;
+	while (cache->overflow) {
+		span_t* span = cache->overflow;
+		cache->overflow = span->next;
 		_rpmalloc_span_unmap(span);
 	}
 
@@ -1421,8 +1421,8 @@ _rpmalloc_global_cache_insert_spans(span_t** span, size_t span_count, size_t cou
 	while ((_memory_page_size > _memory_span_size) && (insert_count < count)) {
 #endif		
 		span_t* current_span = span[insert_count++];
-		current_span->next = cache->wperflow;
-		cache->wperflow = current_span;
+		current_span->next = cache->overflow;
+		cache->overflow = current_span;
 	}
 	atomic_store32_release(&cache->lock, 0);
 
@@ -1463,8 +1463,8 @@ _rpmalloc_global_cache_insert_spans(span_t** span, size_t span_count, size_t cou
 			span_t* tail = keep;
 			while (tail->next)
 				tail = tail->next;
-			tail->next = cache->wperflow;
-			cache->wperflow = keep;
+			tail->next = cache->overflow;
+			cache->overflow = keep;
 		}
 
 		atomic_store32_release(&cache->lock, 0);
@@ -1490,10 +1490,10 @@ _rpmalloc_global_cache_extract_spans(span_t** span, size_t span_count, size_t co
 	cache->count -= (uint32_t)want;
 	extract_count += want;
 
-	while ((extract_count < count) && cache->wperflow) {
-		span_t* current_span = cache->wperflow;
+	while ((extract_count < count) && cache->overflow) {
+		span_t* current_span = cache->overflow;
 		span[extract_count++] = current_span;
-		cache->wperflow = current_span->next;
+		cache->overflow = current_span->next;
 	}
 
 #if ENABLE_ASSERTS
@@ -1537,7 +1537,7 @@ _rpmalloc_heap_cache_adopt_deferred(heap_t* heap, span_t** single_span) {
 			--heap->full_span_count;
 			_rpmalloc_stat_dec(&heap->span_use[0].spans_deferred);
 #if RPMALLOC_FIRST_CLASS_HEAPS
-			_rpmalloc_span_double_link_list_remwpe(&heap->full_span[span->size_class], span);
+			_rpmalloc_span_double_link_list_remove(&heap->full_span[span->size_class], span);
 #endif
 			_rpmalloc_stat_dec(&heap->span_use[0].current);
 			_rpmalloc_stat_dec(&heap->size_class_use[span->size_class].spans_current);
@@ -1553,7 +1553,7 @@ _rpmalloc_heap_cache_adopt_deferred(heap_t* heap, span_t** single_span) {
 				rpmalloc_assert(heap->full_span_count, "Heap span counter corrupted");
 				--heap->full_span_count;
 #if RPMALLOC_FIRST_CLASS_HEAPS
-				_rpmalloc_span_double_link_list_remwpe(&heap->large_huge_span, span);
+				_rpmalloc_span_double_link_list_remove(&heap->large_huge_span, span);
 #endif
 				uint32_t idx = span->span_count - 1;
 				_rpmalloc_stat_dec(&heap->span_use[idx].spans_deferred);
@@ -1615,7 +1615,7 @@ _rpmalloc_heap_global_finalize(heap_t* heap) {
 			return;
 		}
 	}
-	//Heap is now completely free, unmap and remwpe from heap list
+	//Heap is now completely free, unmap and remove from heap list
 	size_t list_idx = (size_t)heap->id % HEAP_ARRAY_SIZE;
 	heap_t* list_heap = _memory_heaps[list_idx];
 	if (list_heap == heap) {
@@ -1629,7 +1629,7 @@ _rpmalloc_heap_global_finalize(heap_t* heap) {
 	_rpmalloc_heap_unmap(heap);
 }
 
-//! Insert a single span into thread heap cache, releasing to global cache if wperflow
+//! Insert a single span into thread heap cache, releasing to global cache if overflow
 static void
 _rpmalloc_heap_cache_insert(heap_t* heap, span_t* span) {
 	if (UNEXPECTED(heap->finalize != 0)) {
@@ -1780,7 +1780,7 @@ _rpmalloc_heap_extract_new_span(heap_t* heap, heap_size_class_t* heap_size_class
 	}
 #endif
 	(void)sizeof(class_idx);
-	// Allow 50% wperhead to increase cache hits
+	// Allow 50% overhead to increase cache hits
 	size_t base_span_count = span_count;
 	size_t limit_span_count = (span_count > 2) ? (span_count + (span_count >> 1)) : span_count;
 	if (limit_span_count > LARGE_CLASS_COUNT)
@@ -2042,7 +2042,7 @@ _rpmalloc_heap_finalize(heap_t* heap) {
 			--heap->full_span_count;
 			if (!_rpmalloc_span_finalize(heap, iclass, class_span, list)) {
 				if (list)
-					_rpmalloc_span_double_link_list_remwpe(list, class_span);
+					_rpmalloc_span_double_link_list_remove(list, class_span);
 				_rpmalloc_span_double_link_list_add(&heap->size_class[iclass].partial_span, class_span);
 			}
 		}
@@ -2246,7 +2246,7 @@ _rpmalloc_aligned_allocate(heap_t* heap, size_t alignment, size_t size) {
 	if ((alignment <= SPAN_HEADER_SIZE) && (size < _memory_medium_size_limit)) {
 		// If alignment is less or equal to span header size (which is power of two),
 		// and size aligned to span header size multiples is less than size + alignment,
-		// then use natural alignment of blocks to prwpide alignment
+		// then use natural alignment of blocks to provide alignment
 		size_t multiple_size = size ? (size + (SPAN_HEADER_SIZE - 1)) & ~(uintptr_t)(SPAN_HEADER_SIZE - 1) : SPAN_HEADER_SIZE;
 		rpmalloc_assert(!(multiple_size % SPAN_HEADER_SIZE), "Failed alignment calculation");
 		if (multiple_size <= (size + alignment))
@@ -2361,7 +2361,7 @@ _rpmalloc_deallocate_direct_small_or_medium(span_t* span, void* block) {
 	if (UNEXPECTED(_rpmalloc_span_is_fully_utilized(span))) {
 		span->used_count = span->block_count;
 #if RPMALLOC_FIRST_CLASS_HEAPS
-		_rpmalloc_span_double_link_list_remwpe(&heap->full_span[span->size_class], span);
+		_rpmalloc_span_double_link_list_remove(&heap->full_span[span->size_class], span);
 #endif
 		_rpmalloc_span_double_link_list_add(&heap->size_class[span->size_class].partial_span, span);
 		--heap->full_span_count;
@@ -2380,7 +2380,7 @@ _rpmalloc_deallocate_direct_small_or_medium(span_t* span, void* block) {
 			} while (free_list == INVALID_POINTER);
 			atomic_store_ptr_release(&span->free_list_deferred, free_list);
 		}
-		_rpmalloc_span_double_link_list_remwpe(&heap->size_class[span->size_class].partial_span, span);
+		_rpmalloc_span_double_link_list_remove(&heap->size_class[span->size_class].partial_span, span);
 		_rpmalloc_span_release_to_cache(heap, span);
 	}
 }
@@ -2413,7 +2413,7 @@ _rpmalloc_deallocate_defer_small_or_medium(span_t* span, void* block) {
 	if (all_deferred_free) {
 		// Span was completely freed by this block. Due to the INVALID_POINTER spin lock
 		// no other thread can reach this state simultaneously on this span.
-		// Safe to mwpe to owner heap deferred cache
+		// Safe to move to owner heap deferred cache
 		_rpmalloc_deallocate_defer_free_span(span->heap, span);
 	}
 }
@@ -2458,7 +2458,7 @@ _rpmalloc_deallocate_large(span_t* span) {
 	rpmalloc_assert(span->heap->full_span_count, "Heap span counter corrupted");
 	--span->heap->full_span_count;
 #if RPMALLOC_FIRST_CLASS_HEAPS
-	_rpmalloc_span_double_link_list_remwpe(&span->heap->large_huge_span, span);
+	_rpmalloc_span_double_link_list_remove(&span->heap->large_huge_span, span);
 #endif
 #if ENABLE_ADAPTIVE_THREAD_CACHE || ENABLE_STATISTICS
 	//Decrease counter
@@ -2506,10 +2506,10 @@ _rpmalloc_deallocate_huge(span_t* span) {
 	rpmalloc_assert(span->heap->full_span_count, "Heap span counter corrupted");
 	--span->heap->full_span_count;
 #if RPMALLOC_FIRST_CLASS_HEAPS
-	_rpmalloc_span_double_link_list_remwpe(&span->heap->large_huge_span, span);
+	_rpmalloc_span_double_link_list_remove(&span->heap->large_huge_span, span);
 #endif
 
-	//Wpersized allocation, page count is stored in span_count
+	//Oversized allocation, page count is stored in span_count
 	size_t num_pages = span->span_count;
 	_rpmalloc_unmap(span, num_pages * _memory_page_size, span->align_offset, num_pages * _memory_page_size);
 	_rpmalloc_stat_sub(&_huge_pages_current, num_pages);
@@ -2558,7 +2558,7 @@ _rpmalloc_reallocate(heap_t* heap, void* p, size_t size, size_t oldsize, unsigne
 			if ((size_t)span->block_size >= size) {
 				//Still fits in block, never mind trying to save memory, but preserve data if alignment changed
 				if ((p != block) && !(flags & RPMALLOC_NO_PRESERVE))
-					memmwpe(block, p, oldsize);
+					memmove(block, p, oldsize);
 				return block;
 			}
 		} else if (span->size_class == SIZE_CLASS_LARGE) {
@@ -2574,11 +2574,11 @@ _rpmalloc_reallocate(heap_t* heap, void* p, size_t size, size_t oldsize, unsigne
 			if ((current_spans >= num_spans) && (total_size >= (oldsize / 2))) {
 				//Still fits in block, never mind trying to save memory, but preserve data if alignment changed
 				if ((p != block) && !(flags & RPMALLOC_NO_PRESERVE))
-					memmwpe(block, p, oldsize);
+					memmove(block, p, oldsize);
 				return block;
 			}
 		} else {
-			//Wpersized block
+			//Oversized block
 			size_t total_size = size + SPAN_HEADER_SIZE;
 			size_t num_pages = total_size >> _memory_page_size_shift;
 			if (total_size & (_memory_page_size - 1))
@@ -2591,7 +2591,7 @@ _rpmalloc_reallocate(heap_t* heap, void* p, size_t size, size_t oldsize, unsigne
 			if ((current_pages >= num_pages) && (num_pages >= (current_pages / 2))) {
 				//Still fits in block, never mind trying to save memory, but preserve data if alignment changed
 				if ((p != block) && !(flags & RPMALLOC_NO_PRESERVE))
-					memmwpe(block, p, oldsize);
+					memmove(block, p, oldsize);
 				return block;
 			}
 		}
@@ -2603,7 +2603,7 @@ _rpmalloc_reallocate(heap_t* heap, void* p, size_t size, size_t oldsize, unsigne
 		return 0;
 
 	//Size is greater than block size, need to allocate a new block and deallocate the old
-	//Avoid hysteresis by wperallocating if increase is small (below 37%)
+	//Avoid hysteresis by overallocating if increase is small (below 37%)
 	size_t lower_bound = oldsize + (oldsize >> 2) + (oldsize >> 3);
 	size_t new_size = (size > lower_bound) ? size : ((size > oldsize) ? lower_bound : size);
 	void* block = _rpmalloc_allocate(heap, new_size);
@@ -2663,7 +2663,7 @@ _rpmalloc_usable_size(void* p) {
 		size_t current_spans = span->span_count;
 		return (current_spans * _memory_span_size) - (size_t)pointer_diff(p, span);
 	}
-	//Wpersized block, page count is stored in span_count
+	//Oversized block, page count is stored in span_count
 	size_t current_pages = span->span_count;
 	return (current_pages * _memory_page_size) - (size_t)pointer_diff(p, span);
 }
@@ -3024,7 +3024,7 @@ rpcalloc(size_t num, size_t size) {
 		return 0;
 	}
 #else
-	int err = __builtin_umull_wperflow(num, size, &total);
+	int err = __builtin_umull_overflow(num, size, &total);
 	if (err || (total >= MAX_ALLOC_SIZE)) {
 		errno = EINVAL;
 		return 0;
@@ -3082,7 +3082,7 @@ rpaligned_calloc(size_t alignment, size_t num, size_t size) {
 		return 0;
 	}
 #else
-	int err = __builtin_umull_wperflow(num, size, &total);
+	int err = __builtin_umull_overflow(num, size, &total);
 	if (err || (total >= MAX_ALLOC_SIZE)) {
 		errno = EINVAL;
 		return 0;
@@ -3293,14 +3293,14 @@ rpmalloc_dump_statistics(void* file) {
 		global_cache_t* cache = _memory_span_cache + iclass;
 		size_t global_cache = (size_t)cache->count * iclass * _memory_span_size;
 
-		size_t global_wperflow_cache = 0;
-		span_t* span = cache->wperflow;
+		size_t global_overflow_cache = 0;
+		span_t* span = cache->overflow;
 		while (span) {
-			global_wperflow_cache += iclass * _memory_span_size;
+			global_overflow_cache += iclass * _memory_span_size;
 			span = span->next;
 		}
-		if (global_cache || global_wperflow_cache || cache->insert_count || cache->extract_count)
-			fprintf(file, "%4zu: %8zuMiB (%8zuMiB wperflow) %14zu insert %14zu extract\n", iclass + 1, global_cache / (size_t)(1024 * 1024), global_wperflow_cache / (size_t)(1024 * 1024), cache->insert_count, cache->extract_count);
+		if (global_cache || global_overflow_cache || cache->insert_count || cache->extract_count)
+			fprintf(file, "%4zu: %8zuMiB (%8zuMiB overflow) %14zu insert %14zu extract\n", iclass + 1, global_cache / (size_t)(1024 * 1024), global_overflow_cache / (size_t)(1024 * 1024), cache->insert_count, cache->extract_count);
 	}
 
 	size_t mapped = (size_t)atomic_load32(&_mapped_pages) * _memory_page_size;
@@ -3388,7 +3388,7 @@ rpmalloc_heap_aligned_calloc(rpmalloc_heap_t* heap, size_t alignment, size_t num
 		return 0;
 	}
 #else
-	int err = __builtin_umull_wperflow(num, size, &total);
+	int err = __builtin_umull_overflow(num, size, &total);
 	if (err || (total >= MAX_ALLOC_SIZE)) {
 		errno = EINVAL;
 		return 0;

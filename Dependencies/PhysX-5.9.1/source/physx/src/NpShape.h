@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -39,47 +39,47 @@ public:
 	virtual										~NpShape();
 
 	// PxRefCounted
-	virtual			PxU32						getReferenceCount() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						acquireReference()	PX_WPERRIDE PX_FINAL;
+	virtual			PxU32						getReferenceCount() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						acquireReference()	PX_OVERRIDE PX_FINAL;
 	//~PxRefCounted
 
 	// PxShape
-	virtual			void						release()	PX_WPERRIDE PX_FINAL; //!< call to release from actor
-	virtual			void						setGeometry(const PxGeometry&)	PX_WPERRIDE PX_FINAL;
-	virtual			const PxGeometry&			getGeometry() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxRigidActor*				getActor() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setLocalPose(const PxTransform& pose)	PX_WPERRIDE PX_FINAL;
-	virtual			PxTransform					getLocalPose() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setSimulationFilterData(const PxFilterData& data)	PX_WPERRIDE PX_FINAL;
-	virtual			PxFilterData				getSimulationFilterData() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setQueryFilterData(const PxFilterData& data)	PX_WPERRIDE PX_FINAL;
-	virtual			PxFilterData				getQueryFilterData() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setMaterials(PxMaterial*const* materials, PxU16 materialCount)	PX_WPERRIDE PX_FINAL;
-	virtual			void						setDeformableSurfaceMaterials(PxDeformableSurfaceMaterial*const* materials, PxU16 materialCount)	PX_WPERRIDE PX_FINAL;
-	virtual			void						setDeformableVolumeMaterials(PxDeformableVolumeMaterial* const* materials, PxU16 materialCount)	PX_WPERRIDE PX_FINAL;
-	virtual			PxU16						getNbMaterials()															const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32						getMaterials(PxMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex=0)	const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32						getDeformableSurfaceMaterials(PxDeformableSurfaceMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE PX_FINAL;
-	virtual			PxU32						getDeformableVolumeMaterials(PxDeformableVolumeMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0)	const	PX_WPERRIDE PX_FINAL;
-	virtual			PxBaseMaterial*				getMaterialFromInternalFaceIndex(PxU32 faceIndex)							const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setContactOffset(PxReal)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal						getContactOffset() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setRestOffset(PxReal)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal						getRestOffset() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setDensityForFluid(PxReal)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal						getDensityForFluid() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setTorsionalPatchRadius(PxReal)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal						getTorsionalPatchRadius() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setMinTorsionalPatchRadius(PxReal)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal						getMinTorsionalPatchRadius() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxShapeGPUIndex				getGPUIndex() const PX_WPERRIDE PX_FINAL;
+	virtual			void						release()	PX_OVERRIDE PX_FINAL; //!< call to release from actor
+	virtual			void						setGeometry(const PxGeometry&)	PX_OVERRIDE PX_FINAL;
+	virtual			const PxGeometry&			getGeometry() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxRigidActor*				getActor() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setLocalPose(const PxTransform& pose)	PX_OVERRIDE PX_FINAL;
+	virtual			PxTransform					getLocalPose() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setSimulationFilterData(const PxFilterData& data)	PX_OVERRIDE PX_FINAL;
+	virtual			PxFilterData				getSimulationFilterData() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setQueryFilterData(const PxFilterData& data)	PX_OVERRIDE PX_FINAL;
+	virtual			PxFilterData				getQueryFilterData() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setMaterials(PxMaterial*const* materials, PxU16 materialCount)	PX_OVERRIDE PX_FINAL;
+	virtual			void						setDeformableSurfaceMaterials(PxDeformableSurfaceMaterial*const* materials, PxU16 materialCount)	PX_OVERRIDE PX_FINAL;
+	virtual			void						setDeformableVolumeMaterials(PxDeformableVolumeMaterial* const* materials, PxU16 materialCount)	PX_OVERRIDE PX_FINAL;
+	virtual			PxU16						getNbMaterials()															const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32						getMaterials(PxMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex=0)	const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32						getDeformableSurfaceMaterials(PxDeformableSurfaceMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE PX_FINAL;
+	virtual			PxU32						getDeformableVolumeMaterials(PxDeformableVolumeMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0)	const	PX_OVERRIDE PX_FINAL;
+	virtual			PxBaseMaterial*				getMaterialFromInternalFaceIndex(PxU32 faceIndex)							const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setContactOffset(PxReal)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal						getContactOffset() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setRestOffset(PxReal)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal						getRestOffset() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setDensityForFluid(PxReal)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal						getDensityForFluid() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setTorsionalPatchRadius(PxReal)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal						getTorsionalPatchRadius() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setMinTorsionalPatchRadius(PxReal)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal						getMinTorsionalPatchRadius() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxShapeGPUIndex				getGPUIndex() const PX_OVERRIDE PX_FINAL;
 
-	virtual			void						setFlag(PxShapeFlag::Enum flag, bool value)	PX_WPERRIDE PX_FINAL;
-	virtual			void						setFlags(PxShapeFlags inFlags)	PX_WPERRIDE PX_FINAL;
-	virtual			PxShapeFlags				getFlags() const	PX_WPERRIDE PX_FINAL;
-	virtual			bool						isExclusive() const	PX_WPERRIDE PX_FINAL;
-	virtual			void						setName(const char* debugName)	PX_WPERRIDE PX_FINAL;
-	virtual			const char*					getName() const	PX_WPERRIDE PX_FINAL;
+	virtual			void						setFlag(PxShapeFlag::Enum flag, bool value)	PX_OVERRIDE PX_FINAL;
+	virtual			void						setFlags(PxShapeFlags inFlags)	PX_OVERRIDE PX_FINAL;
+	virtual			PxShapeFlags				getFlags() const	PX_OVERRIDE PX_FINAL;
+	virtual			bool						isExclusive() const	PX_OVERRIDE PX_FINAL;
+	virtual			void						setName(const char* debugName)	PX_OVERRIDE PX_FINAL;
+	virtual			const char*					getName() const	PX_OVERRIDE PX_FINAL;
 	//~PxShape
 
 	// Ref counting for shapes works like this: 
@@ -89,7 +89,7 @@ public:
 	// Because these semantics aren't clear to users, this reference count should not be exposed in the API
 
 	// PxBase
-	virtual			void						onRefCountZero()	PX_WPERRIDE;
+	virtual			void						onRefCountZero()	PX_OVERRIDE;
 	//~PxBase
 
 	PX_FORCE_INLINE	PxShapeFlags				getFlagsFast()			const	{ return mCore.getFlags();			}
@@ -157,7 +157,7 @@ public:
 private:
 					PxActor*					mExclusiveShapeActor;
 					Sc::ShapeCore				mCore;
-					PxFilterData				mQueryFilterData;	// Query filter data PT: TODO: consider mwping this to SQ structures
+					PxFilterData				mQueryFilterData;	// Query filter data PT: TODO: consider moving this to SQ structures
 
 					void						notifyActorAndUpdatePVD(Sc::ShapeChangeNotifyFlags notifyFlags);
 					void						notifyActorAndUpdatePVD(const PxShapeFlags oldShapeFlags);	// PT: for shape flags change
@@ -213,7 +213,7 @@ bool NpShape::checkMaterialSetup(const PxGeometry& geom, const char* errorMsgPre
 	{
 		const PxGeometryType::Enum type = geom.getType();
 
-		//  verify we prwpide all materials required
+		//  verify we provide all materials required
 		if(type == PxGeometryType::eTRIANGLEMESH)
 		{
 			const PxTriangleMeshGeometry& meshGeom = static_cast<const PxTriangleMeshGeometry&>(geom);
@@ -237,7 +237,7 @@ bool NpShape::checkMaterialSetup(const PxGeometry& geom, const char* errorMsgPre
 					if(meshMaterialIndex >= materialCount)
 					{
 						PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
-							"%s: PxTriangleMesh material indices reference more materials than prwpided!", errorMsgPrefix);
+							"%s: PxTriangleMesh material indices reference more materials than provided!", errorMsgPrefix);
 						break;
 					}
 				}
@@ -262,7 +262,7 @@ bool NpShape::checkMaterialSetup(const PxGeometry& geom, const char* errorMsgPre
 					if (meshMaterialIndex >= materialCount)
 					{
 						PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
-							"%s: PxTriangleMesh material indices reference more materials than prwpided!", errorMsgPrefix);
+							"%s: PxTriangleMesh material indices reference more materials than provided!", errorMsgPrefix);
 						break;
 					}
 				}
@@ -281,7 +281,7 @@ bool NpShape::checkMaterialSetup(const PxGeometry& geom, const char* errorMsgPre
 					if (meshMaterialIndex != PxHeightFieldMaterial::eHOLE && meshMaterialIndex >= materialCount)
 					{
 						PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
-							"%s: PxHeightField material indices reference more materials than prwpided!", errorMsgPrefix);
+							"%s: PxHeightField material indices reference more materials than provided!", errorMsgPrefix);
 						break;
 					}
 				}

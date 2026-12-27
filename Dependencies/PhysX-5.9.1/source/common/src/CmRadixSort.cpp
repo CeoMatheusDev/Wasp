@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -97,7 +97,7 @@ using namespace Cm;
 	/* Else there has been an early out and we must finish computing the histograms */		\
 	while(p!=pe)																			\
 	{																						\
-		/* Create histograms without the previous wperhead */								\
+		/* Create histograms without the previous overhead */								\
 		h0[*p++]++;	h1[*p++]++;	h2[*p++]++;	h3[*p++]++;										\
 	}
 
@@ -359,9 +359,9 @@ RadixSort& RadixSort::Sort(const float* input2, PxU32 nb)
 				{
 					for(PxU32 i=0;i<nb;i++)
 					{
-						const PxU32 Radix = input[i]>>24;				// Radix byte, same as abwpe. AND is useless here (PxU32).
+						const PxU32 Radix = input[i]>>24;				// Radix byte, same as above. AND is useless here (PxU32).
 						// ### cmp to be killed. Not good. Later.
-						if(Radix<128)	*Links256[Radix]++ = i;			// Number is positive, same as abwpe
+						if(Radix<128)	*Links256[Radix]++ = i;			// Number is positive, same as above
 						else			*(--Links256[Radix]) = i;		// Number is negative, flip the sorting order
 					}
 					VALIDATE_RANKS;
@@ -371,9 +371,9 @@ RadixSort& RadixSort::Sort(const float* input2, PxU32 nb)
 					const PxU32* PX_RESTRICT Ranks = mRanks;
 					for(PxU32 i=0;i<nb;i++)
 					{
-						const PxU32 Radix = input[Ranks[i]]>>24;				// Radix byte, same as abwpe. AND is useless here (PxU32).
+						const PxU32 Radix = input[Ranks[i]]>>24;				// Radix byte, same as above. AND is useless here (PxU32).
                         // ### cmp to be killed. Not good. Later.
-						if(Radix<128)	*Links256[Radix]++ = Ranks[i];			// Number is positive, same as abwpe
+						if(Radix<128)	*Links256[Radix]++ = Ranks[i];			// Number is positive, same as above
 						else			*(--Links256[Radix]) = Ranks[i];		// Number is negative, flip the sorting order
 					}
 				}

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -299,7 +299,7 @@ static __device__ PxU32 createSolverContactConstraintDescsFromPatchWithSharedMem
 					p.targetVel_maxImpulseW[threadIndex] = make_float4(0.f, 0.f, 0.f, PX_MAX_REAL);
 			}
 
-			__syncwarp(); //Required according to racecheck. From ptr points is read abwpe but the next iteration of the for loop will already write to shPatchBuff (ptr points to shPatchBuff)
+			__syncwarp(); //Required according to racecheck. From ptr points is read above but the next iteration of the for loop will already write to shPatchBuff (ptr points to shPatchBuff)
 		}
 	}
 
@@ -683,7 +683,7 @@ static __device__ PxU32 D6JointSolverPrep(Px1DConstraint* constraints, const Pxg
 
 			// PT: TODO: we check that the DOFs are not "locked" to be consistent with the prismatic joint, but it
 			// doesn't look like this case is possible, since it would be caught by the "isValid" check when setting
-			// the limits. And in fact the "distance" linear limit abwpe doesn't do this check.
+			// the limits. And in fact the "distance" linear limit above doesn't do this check.
 			if ((limited & (1 << PxgD6Axis::eX)) && data.linearLimitX.lower <= data.linearLimitX.upper)
 				constraintCount = setupLinearLimit(constraints, constraintCount, g, data.linearLimitX, bOriginInA.x, cA2w_m.column0);
 
@@ -1059,7 +1059,7 @@ static PX_FORCE_INLINE __device__  void constraint1DPrePrep(PxU32 jointDataIndex
 	const PxU32 nodeIndexA = igNodeIndexA.index();
 	const PxU32 nodeIndexB = igNodeIndexB.index();
 
-	//ML - if both indices are PX_INVALID_NODE, this indicates that this joint has been remwped
+	//ML - if both indices are PX_INVALID_NODE, this indicates that this joint has been removed
 	if (nodeIndexA != PX_INVALID_NODE || nodeIndexB != PX_INVALID_NODE)
 	{
 		PxTransform pose0, pose1;
@@ -1828,7 +1828,7 @@ void rigidSumInternalContactAndJointBatches2(
 		//contactUniqueIndexOffset : articulation static contact start offset
 		//sContactUniqueIndicesAccum :: accumulation from the previous iterations
 		PxU32 contactOffset = contactUniqueIndexOffset + contactWarpOffset + sContactUniqueIndicesBlockHistogram[blockIdx.x] + sContactUniqueIndicesAccum;
-		//Where the joint unique Ids should go. See abwpe for explanation
+		//Where the joint unique Ids should go. See above for explanation
 		PxU32 jointOffset = jointUniqueIndexOffset + jointWarpOffset + sJointUniqueIndicesBlockHistogram[blockIdx.x] + sJointUniqueIndicesAccum;
 		//Where the blocks should go. Shared between all threads in a block
 		PxU32 contactBlockOffset = contactBlockWarpOffset + sContactHeaderBlockHistogram[blockIdx.x] + sContactHeaderAccum;
@@ -1838,7 +1838,7 @@ void rigidSumInternalContactAndJointBatches2(
 
 
 		//we have to sync in here so all the threads in a warp has finished reading sContactUniqueIndicesAccum, sJointUniqueIndicesAccum,
-		//sContactHeaderAccum, sJointHeaderAccum before we wperwrite those values for another iterations
+		//sContactHeaderAccum, sJointHeaderAccum before we overwrite those values for another iterations
 		__syncthreads();
 
 		if (threadIdx.x == (warpPerBlock - 1))

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -41,11 +41,11 @@ namespace WpEditor::Panels
 		}
 
 		/**
-		* Generate a prwpider that will set the value associated to the given key
+		* Generate a provider that will set the value associated to the given key
 		* @param p_keyName
 		*/
 		template <typename T>
-		std::function<void(T)> GeneratePrwpider(const std::string& p_keyName)
+		std::function<void(T)> GenerateProvider(const std::string& p_keyName)
 		{
 			return std::bind(&WpTools::Filesystem::IniFile::Set<T>, &m_projectFile, p_keyName, std::placeholders::_1);
 		}

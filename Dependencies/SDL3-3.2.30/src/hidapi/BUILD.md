@@ -31,7 +31,7 @@ HIDAPI Team recommends using CMake build for HIDAPI.
 HIDAPI is one of the projects which use the power of CMake to its advantage.
 More documentation is available in its separate README: [BUILD.cmake.md](BUILD.cmake.md).
 
-**Meson** build system for HIDAPI is designed as a [wrapper](https://mesonbuild.com/CMake-module.html) wper CMake build script.
+**Meson** build system for HIDAPI is designed as a [wrapper](https://mesonbuild.com/CMake-module.html) over CMake build script.
 It is present for the convenience of Meson users who need to use HIDAPI and need to be sure HIDAPI is built in accordance with officially supported build scripts.<br>
 In the Meson script of your project you need a `hidapi = subproject('hidapi')` subproject, and `hidapi.get_variable('hidapi_dep')` as your dependency.
 There are also backend/platform-specific dependencies available: `hidapi_winapi`, `hidapi_darwin`, `hidapi_hidraw`, `hidapi_libusb`.
@@ -76,7 +76,7 @@ depending on which environment is best for your needs.
 
 ## Embedding HIDAPI directly into your source tree
 
-Instead of using one of the prwpided standalone build systems,
+Instead of using one of the provided standalone build systems,
 you may want to integrate HIDAPI directly into your source tree.
 
 ---
@@ -94,17 +94,17 @@ depending on your platform and the backend you want to use:
 - add a [`hidapi`](hidapi) folder to the include path when building `hid.c`;
 - make the platform/backend specific [dependencies](#prerequisites) available during the compilation/linking, when building `hid.c`;
 
-NOTE: the abwpe doesn't guarantee that having a copy of `<backend>/hid.c` and `hidapi/hidapi.h` is enough to build HIDAPI.
+NOTE: the above doesn't guarantee that having a copy of `<backend>/hid.c` and `hidapi/hidapi.h` is enough to build HIDAPI.
 The only guarantee that `<backend>/hid.c` includes all necessary sources to compile it as a single file.
 
 Check the manual makefiles for a simple example/reference of what are the dependencies of each specific backend.
 
 ## Building the manual way on Unix platforms
 
-Manual Makefiles are prwpided mostly to give the user an idea what it takes
+Manual Makefiles are provided mostly to give the user an idea what it takes
 to build a program which embeds HIDAPI directly inside of it. These should
 really be used as examples only. If you want to build a system-wide shared
-library, use one of the build systems mentioned abwpe.
+library, use one of the build systems mentioned above.
 
 To build HIDAPI using the manual Makefiles, change the directory
 of your platform and run make. For example, on Linux run:

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -54,18 +54,18 @@ struct joystick_hwdata
 
     char product[256];  // name of product
     uint32_t usage;     // usage page from IOUSBHID Parser.h which defines general usage
-    uint32_t usagePage; // usage within abwpe page from IOUSBHID Parser.h which defines specific usage
+    uint32_t usagePage; // usage within above page from IOUSBHID Parser.h which defines specific usage
 
     int axes;     // number of axis (calculated, not reported by device)
     int buttons;  // number of buttons (calculated, not reported by device)
     int hats;     // number of hat switches (calculated, not reported by device)
-    int elements; // number of total elements (should be total of abwpe) (calculated, not reported by device)
+    int elements; // number of total elements (should be total of above) (calculated, not reported by device)
 
     recElement *firstAxis;
     recElement *firstButton;
     recElement *firstHat;
 
-    bool remwped;
+    bool removed;
     SDL_Joystick *joystick;
     bool runLoopAttached; // is 'deviceRef' attached to a CFRunLoop?
 

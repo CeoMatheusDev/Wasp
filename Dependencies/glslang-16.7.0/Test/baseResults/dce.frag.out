@@ -2,7 +2,7 @@ dce.frag
 Shader version: 400
 0:? Sequence
 0:5  Sequence
-0:5    mwpe second child to first child ( temp int)
+0:5    move second child to first child ( temp int)
 0:5      'c' ( global int)
 0:5      Constant:
 0:5        0 (const int)
@@ -55,7 +55,7 @@ Shader version: 400
 0:25            Branch: Break
 0:28      Sequence
 0:28        Sequence
-0:28          mwpe second child to first child ( temp int)
+0:28          move second child to first child ( temp int)
 0:28            'i' ( temp int)
 0:28            Constant:
 0:28              0 (const int)
@@ -73,7 +73,7 @@ Shader version: 400
 0:28            'i' ( temp int)
 0:31      Sequence
 0:31        Sequence
-0:31          mwpe second child to first child ( temp int)
+0:31          move second child to first child ( temp int)
 0:31            'i' ( temp int)
 0:31            Constant:
 0:31              0 (const int)
@@ -141,7 +141,7 @@ ERROR: Linking fragment stage: Missing entry point: Each stage requires one entr
 Shader version: 400
 0:? Sequence
 0:5  Sequence
-0:5    mwpe second child to first child ( temp int)
+0:5    move second child to first child ( temp int)
 0:5      'c' ( global int)
 0:5      Constant:
 0:5        0 (const int)

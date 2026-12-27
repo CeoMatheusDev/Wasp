@@ -75,7 +75,7 @@ FT_BEGIN_HEADER
 
   /* a bit mask for AF_DIGIT, AF_NONBASE, and AF_HAS_CMAP_ENTRY */
 #define AF_STYLE_MASK        0x1FFF
-  /* an uncwpered glyph      */
+  /* an uncovered glyph      */
 #define AF_STYLE_UNASSIGNED  AF_STYLE_MASK
 
   /* if this flag is set, we have an ASCII digit */

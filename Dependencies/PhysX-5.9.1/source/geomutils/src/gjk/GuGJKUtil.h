@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ enum GjkStatus
 {
 	GJK_NON_INTERSECT,	// two shapes doesn't intersect
 	GJK_CLOSE,			// two shapes doesn't intersect and gjk algorithm will return closest point information
-	GJK_CONTACT,		// two shapes wperlap within margin 
+	GJK_CONTACT,		// two shapes overlap within margin 
 	GJK_UNDEFINED,		// undefined status
 	GJK_DEGENERATE,		// gjk can't converge
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -39,10 +39,10 @@ public:
 // PX_SERIALIZATION
 											NpArticulationLink(PxBaseFlags baseFlags) : NpArticulationLinkT(baseFlags), mChildLinks(PxEmpty)	{}
 				void						preExportDataReset() { NpArticulationLinkT::preExportDataReset(); }
-	virtual		void						exportExtraData(PxSerializationContext& context) PX_WPERRIDE;
-				void						importExtraData(PxDeserializationContext& context) PX_WPERRIDE;
-				void						resolveReferences(PxDeserializationContext& context) PX_WPERRIDE;
-	virtual		void						requiresObjects(PxProcessPxBaseCallback& c) PX_WPERRIDE;
+	virtual		void						exportExtraData(PxSerializationContext& context) PX_OVERRIDE;
+				void						importExtraData(PxDeserializationContext& context) PX_OVERRIDE;
+				void						resolveReferences(PxDeserializationContext& context) PX_OVERRIDE;
+	virtual		void						requiresObjects(PxProcessPxBaseCallback& c) PX_OVERRIDE;
 	virtual		bool						isSubordinate()  const	 { return true; } 
 	static		NpArticulationLink*			createObject(PxU8*& address, PxDeserializationContext& context);
 //~PX_SERIALIZATION
@@ -50,40 +50,40 @@ public:
 	virtual									~NpArticulationLink();
 
 	// PxBase
-	virtual		void						release()	PX_WPERRIDE PX_FINAL;
+	virtual		void						release()	PX_OVERRIDE PX_FINAL;
 	//~PxBase
 
 	// PxActor
-	virtual		PxActorType::Enum			getType() const	PX_WPERRIDE PX_FINAL	{ return PxActorType::eARTICULATION_LINK; }
+	virtual		PxActorType::Enum			getType() const	PX_OVERRIDE PX_FINAL	{ return PxActorType::eARTICULATION_LINK; }
 	//~PxActor
 
 	// PxRigidActor
-	virtual		PxTransform					getGlobalPose() const	PX_WPERRIDE PX_FINAL;
-	virtual		void 						setGlobalPose(const PxTransform& /*pose*/, bool /*wake*/) PX_WPERRIDE PX_FINAL	{ /*return false; */}
-	virtual	    bool						attachShape(PxShape& shape)	PX_WPERRIDE PX_FINAL;
-	virtual     void						detachShape(PxShape& shape, bool wakeOnLostTouch = true)	PX_WPERRIDE PX_FINAL;
+	virtual		PxTransform					getGlobalPose() const	PX_OVERRIDE PX_FINAL;
+	virtual		void 						setGlobalPose(const PxTransform& /*pose*/, bool /*wake*/) PX_OVERRIDE PX_FINAL	{ /*return false; */}
+	virtual	    bool						attachShape(PxShape& shape)	PX_OVERRIDE PX_FINAL;
+	virtual     void						detachShape(PxShape& shape, bool wakeOnLostTouch = true)	PX_OVERRIDE PX_FINAL;
 	//~PxRigidActor
 
 	// PxRigidBody
-	virtual		void						setCMassLocalPose(const PxTransform&)	PX_WPERRIDE PX_FINAL;
-	virtual		PxVec3						getLinearAcceleration()		const PX_WPERRIDE PX_FINAL;
-	virtual		PxVec3						getAngularAcceleration()	const PX_WPERRIDE PX_FINAL;
-	virtual		void						addForce(const PxVec3& force, PxForceMode::Enum mode = PxForceMode::eFORCE, bool autowake = true)	PX_WPERRIDE PX_FINAL;
-	virtual		void						addTorque(const PxVec3& torque, PxForceMode::Enum mode = PxForceMode::eFORCE, bool autowake = true)	PX_WPERRIDE PX_FINAL;
-	virtual		void						clearForce(PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_WPERRIDE PX_FINAL;
-	virtual		void						clearTorque(PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_WPERRIDE PX_FINAL;
-	virtual		void						setForceAndTorque(const PxVec3& force, const PxVec3& torque, PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_WPERRIDE PX_FINAL;
+	virtual		void						setCMassLocalPose(const PxTransform&)	PX_OVERRIDE PX_FINAL;
+	virtual		PxVec3						getLinearAcceleration()		const PX_OVERRIDE PX_FINAL;
+	virtual		PxVec3						getAngularAcceleration()	const PX_OVERRIDE PX_FINAL;
+	virtual		void						addForce(const PxVec3& force, PxForceMode::Enum mode = PxForceMode::eFORCE, bool autowake = true)	PX_OVERRIDE PX_FINAL;
+	virtual		void						addTorque(const PxVec3& torque, PxForceMode::Enum mode = PxForceMode::eFORCE, bool autowake = true)	PX_OVERRIDE PX_FINAL;
+	virtual		void						clearForce(PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_OVERRIDE PX_FINAL;
+	virtual		void						clearTorque(PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_OVERRIDE PX_FINAL;
+	virtual		void						setForceAndTorque(const PxVec3& force, const PxVec3& torque, PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_OVERRIDE PX_FINAL;
 	//~PxRigidBody
 
 	// PxArticulationLink
-	virtual		PxArticulationReducedCoordinate&		getArticulation() const	PX_WPERRIDE PX_FINAL;
-	virtual		PxArticulationJointReducedCoordinate*	getInboundJoint() const	PX_WPERRIDE PX_FINAL;
-	virtual		PxU32									getInboundJointDof() const	PX_WPERRIDE PX_FINAL;
-	virtual		PxU32									getNbChildren() const	PX_WPERRIDE PX_FINAL;
-	virtual		PxU32									getLinkIndex() const	PX_WPERRIDE PX_FINAL;
-	virtual		PxU32									getChildren(PxArticulationLink** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_WPERRIDE PX_FINAL;
-	virtual		void									setCfmScale(const PxReal cfmScale)	PX_WPERRIDE PX_FINAL;
-	virtual		PxReal									getCfmScale() const	PX_WPERRIDE PX_FINAL;
+	virtual		PxArticulationReducedCoordinate&		getArticulation() const	PX_OVERRIDE PX_FINAL;
+	virtual		PxArticulationJointReducedCoordinate*	getInboundJoint() const	PX_OVERRIDE PX_FINAL;
+	virtual		PxU32									getInboundJointDof() const	PX_OVERRIDE PX_FINAL;
+	virtual		PxU32									getNbChildren() const	PX_OVERRIDE PX_FINAL;
+	virtual		PxU32									getLinkIndex() const	PX_OVERRIDE PX_FINAL;
+	virtual		PxU32									getChildren(PxArticulationLink** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_OVERRIDE PX_FINAL;
+	virtual		void									setCfmScale(const PxReal cfmScale)	PX_OVERRIDE PX_FINAL;
+	virtual		PxReal									getCfmScale() const	PX_OVERRIDE PX_FINAL;
 	//~PxArticulationLink
 
 				void						releaseInternal();
@@ -104,7 +104,7 @@ public:
 	static PX_FORCE_INLINE size_t			getCoreOffset() { return PX_OFFSET_OF_RT(NpArticulationLink, mCore); }
 private:
 	PX_INLINE	void						addToChildList(NpArticulationLink& link) { mChildLinks.pushBack(&link); }
-	PX_INLINE	void						remwpeFromChildList(NpArticulationLink& link) { PX_ASSERT(mChildLinks.find(&link) != mChildLinks.end()); mChildLinks.findAndReplaceWithLast(&link); }
+	PX_INLINE	void						removeFromChildList(NpArticulationLink& link) { PX_ASSERT(mChildLinks.find(&link) != mChildLinks.end()); mChildLinks.findAndReplaceWithLast(&link); }
 
 public:
 	PX_INLINE	NpArticulationLink* const*	getChildren() { return mChildLinks.empty() ? NULL : &mChildLinks.front(); }

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -28,7 +28,7 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 {
 	auto& saveButton = CreateWidget<Buttons::Button>("Apply");
 	saveButton.backgroundColor = WPUI_STYLE(SuccessButton);
-	saveButton.hwperedBackgroundColor = WPUI_STYLE(SuccessButtonHwpered);
+	saveButton.hoveredBackgroundColor = WPUI_STYLE(SuccessButtonHovered);
 	saveButton.clickedBackgroundColor = WPUI_STYLE(SuccessButtonActive);
 	saveButton.ClickedEvent += [this]
 	{
@@ -40,7 +40,7 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 
 	auto& resetButton = CreateWidget<Buttons::Button>("Reset");
 	resetButton.backgroundColor = WPUI_STYLE(DangerButton);
-	resetButton.hwperedBackgroundColor = WPUI_STYLE(DangerButtonHwpered);
+	resetButton.hoveredBackgroundColor = WPUI_STYLE(DangerButtonHovered);
 	resetButton.clickedBackgroundColor = WPUI_STYLE(DangerButtonActive);
 	resetButton.ClickedEvent += [this]
 	{
@@ -55,8 +55,8 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 		auto& columns = root.CreateWidget<Layout::Columns<2>>();
 		columns.widths[0] = 125 * WPUI_SCALE;
 
-		GUIDrawer::DrawScalar<float>(columns, "Gravity", GenerateGatherer<float>("gravity"), GeneratePrwpider<float>("gravity"), 0.1f, GUIDrawer::_MIN_FLOAT, GUIDrawer::_MAX_FLOAT);
-		GUIDrawer::DrawScalar<int>(columns, "Steps per second", GenerateGatherer<int>("physics_frequency"), GeneratePrwpider<int>("physics_frequency"), 1, 1, 1000);
+		GUIDrawer::DrawScalar<float>(columns, "Gravity", GenerateGatherer<float>("gravity"), GenerateProvider<float>("gravity"), 0.1f, GUIDrawer::_MIN_FLOAT, GUIDrawer::_MAX_FLOAT);
+		GUIDrawer::DrawScalar<int>(columns, "Steps per second", GenerateGatherer<int>("physics_frequency"), GenerateProvider<int>("physics_frequency"), 1, 1, 1000);
 
 		/* Collision layers, edited one layer at a time to keep the matrix compact */
 		auto& collisionRoot = root.CreateWidget<Layout::GroupCollapsable>("Collision Matrix");
@@ -101,7 +101,7 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 		};
 		auto& dispatcher = comboBox.AddPlugin<WpUI::Plugins::DataDispatcher<int>>();
 		dispatcher.RegisterGatherer(GenerateGatherer<int>("build_type"));
-		dispatcher.RegisterPrwpider(GeneratePrwpider<int>("build_type"));
+		dispatcher.RegisterProvider(GenerateProvider<int>("build_type"));
 	}
 
 	{
@@ -110,12 +110,12 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 		auto& columns = windowingRoot.CreateWidget<Layout::Columns<2>>();
 		columns.widths[0] = 125 * WPUI_SCALE;
 
-		GUIDrawer::DrawScalar<int>(columns, "Resolution X", GenerateGatherer<int>("x_resolution"), GeneratePrwpider<int>("x_resolution"), 1, 0, 10000);
-		GUIDrawer::DrawScalar<int>(columns, "Resolution Y", GenerateGatherer<int>("y_resolution"), GeneratePrwpider<int>("y_resolution"), 1, 0, 10000);
-		GUIDrawer::DrawBoolean(columns, "Fullscreen", GenerateGatherer<bool>("fullscreen"), GeneratePrwpider<bool>("fullscreen"));
-		GUIDrawer::DrawBoolean(columns, "Allow resizing", GenerateGatherer<bool>("resizable"), GeneratePrwpider<bool>("resizable"));
-		GUIDrawer::DrawString(columns, "Executable name", GenerateGatherer<std::string>("executable_name"), GeneratePrwpider<std::string>("executable_name"));
-		GUIDrawer::DrawAsset(columns, "Window Icon", GenerateGatherer<std::string>("window_icon"), GeneratePrwpider<std::string>("window_icon"), WpTools::Utils::PathParser::EFileType::TEXTURE);
+		GUIDrawer::DrawScalar<int>(columns, "Resolution X", GenerateGatherer<int>("x_resolution"), GenerateProvider<int>("x_resolution"), 1, 0, 10000);
+		GUIDrawer::DrawScalar<int>(columns, "Resolution Y", GenerateGatherer<int>("y_resolution"), GenerateProvider<int>("y_resolution"), 1, 0, 10000);
+		GUIDrawer::DrawBoolean(columns, "Fullscreen", GenerateGatherer<bool>("fullscreen"), GenerateProvider<bool>("fullscreen"));
+		GUIDrawer::DrawBoolean(columns, "Allow resizing", GenerateGatherer<bool>("resizable"), GenerateProvider<bool>("resizable"));
+		GUIDrawer::DrawString(columns, "Executable name", GenerateGatherer<std::string>("executable_name"), GenerateProvider<std::string>("executable_name"));
+		GUIDrawer::DrawAsset(columns, "Window Icon", GenerateGatherer<std::string>("window_icon"), GenerateProvider<std::string>("window_icon"), WpTools::Utils::PathParser::EFileType::TEXTURE);
 	}
 
 	{
@@ -124,9 +124,9 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 		auto& columns = renderingRoot.CreateWidget<Layout::Columns<2>>();
 		columns.widths[0] = 125 * WPUI_SCALE;
 
-		GUIDrawer::DrawBoolean(columns, "Vertical Sync.", GenerateGatherer<bool>("vsync"), GeneratePrwpider<bool>("vsync"));
-		GUIDrawer::DrawBoolean(columns, "Multi-sampling", GenerateGatherer<bool>("multisampling"), GeneratePrwpider<bool>("multisampling"));
-		GUIDrawer::DrawScalar<int>(columns, "Samples", GenerateGatherer<int>("samples"), GeneratePrwpider<int>("samples"), 1, 2, 16);
+		GUIDrawer::DrawBoolean(columns, "Vertical Sync.", GenerateGatherer<bool>("vsync"), GenerateProvider<bool>("vsync"));
+		GUIDrawer::DrawBoolean(columns, "Multi-sampling", GenerateGatherer<bool>("multisampling"), GenerateProvider<bool>("multisampling"));
+		GUIDrawer::DrawScalar<int>(columns, "Samples", GenerateGatherer<int>("samples"), GenerateProvider<int>("samples"), 1, 2, 16);
 	}
 
 	{
@@ -135,7 +135,7 @@ WpEditor::Panels::ProjectSettings::ProjectSettings(const std::string & p_title, 
 		auto& columns = gameRoot.CreateWidget<Layout::Columns<2>>();
 		columns.widths[0] = 125 * WPUI_SCALE;
 
-		GUIDrawer::DrawScene(columns, "Start scene", GenerateGatherer<std::string>("start_scene"), GeneratePrwpider<std::string>("start_scene"));
+		GUIDrawer::DrawScene(columns, "Start scene", GenerateGatherer<std::string>("start_scene"), GenerateProvider<std::string>("start_scene"));
 	}
 }
 

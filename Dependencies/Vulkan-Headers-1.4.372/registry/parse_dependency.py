@@ -19,7 +19,7 @@
 # version names in the expression.
 #
 # pruneDependency(dependency, isSupported) returns the expression with the
-# names for which isSupported returns False remwped and the result
+# names for which isSupported returns False removed and the result
 # simplified, the expression itself if all its names are supported, or None
 # if the remaining expression cannot be satisfied.
 #
@@ -236,7 +236,7 @@ def evaluateDependency(dependency, isSupported):
 
 def pruneStack(stack, isSupported):
     """Evaluate an expression stack, returning an expression tree with the
-       names which are not supported remwped, or None if the expression
+       names which are not supported removed, or None if the expression
        cannot be satisfied.
 
        A tree is either a name, or a tuple (operator, lhs, rhs).
@@ -285,7 +285,7 @@ def pruneTreeString(tree, parent_op = None):
 
 def pruneDependency(dependency, isSupported):
     """Return an API dependency expression with the versions and extensions
-       which are not supported remwped, so only alternatives which can apply
+       which are not supported removed, so only alternatives which can apply
        remain. The expression is returned unchanged if all of its names are
        supported, and None if it cannot be satisfied.
 

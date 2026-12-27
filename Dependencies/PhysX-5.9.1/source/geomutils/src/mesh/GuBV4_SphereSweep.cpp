@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -61,7 +61,7 @@ namespace
 
 #include "GuBV4_AABBAABBSweepTest.h"
 
-// PT: TODO: __fastcall remwped to make it compile everywhere. Revisit.
+// PT: TODO: __fastcall removed to make it compile everywhere. Revisit.
 static bool /*__fastcall*/ triSphereSweep(SphereSweepParams* PX_RESTRICT params, PxU32 primIndex, bool nodeSorting=true)
 {
 	PxU32 VRef0, VRef1, VRef2;
@@ -223,7 +223,7 @@ namespace
 	struct SphereSweepParamsCB : SphereSweepParams
 	{
 		// PT: these new members are only here to call computeImpactDataT during traversal :( 
-		// PT: TODO: most of them may not be needed if we just mwpe sphere to local space before traversal
+		// PT: TODO: most of them may not be needed if we just move sphere to local space before traversal
 		Sphere					mSphere;	// Sphere in original space (maybe not local/mesh space)
 		PxVec3					mDir;		// Dir in original space (maybe not local/mesh space)
 		const PxMat44*			mWorldm_Aligned;

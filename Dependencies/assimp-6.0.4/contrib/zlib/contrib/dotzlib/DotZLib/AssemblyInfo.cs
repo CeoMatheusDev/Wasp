@@ -37,7 +37,7 @@ using System.Runtime.CompilerServices;
 // Notes:
 //   (*) If no key is specified, the assembly is not signed.
 //   (*) KeyName refers to a key that has been installed in the Crypto Service
-//       Prwpider (CSP) on your machine. KeyFile refers to a file which contains
+//       Provider (CSP) on your machine. KeyFile refers to a file which contains
 //       a key.
 //   (*) If the KeyFile and the KeyName values are both specified, the
 //       following processing occurs:

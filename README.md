@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> WaspEngine is a community fork of [Wperload](https://github.com/Wperload-Technologies/Wperload). This fork is rebranded and its rendering/windowing stack is being migrated from OpenGL/GLFW to Vulkan/SDL3. The editor application is branded **Wasp**. Original authorship and third-party notices remain applicable; see [LICENSE](LICENSE) and the notices shipped with each dependency.
+> WaspEngine is a community fork of [Overload](https://github.com/Overload-Technologies/Overload). This fork is rebranded and its rendering/windowing stack is being migrated from OpenGL/GLFW to Vulkan/SDL3. The editor application is branded **Wasp**. Original authorship and third-party notices remain applicable; see [LICENSE](LICENSE) and the notices shipped with each dependency.
 
 ## Overview
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -127,12 +127,12 @@ namespace physx
 		{
 		}
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgBatchArticulationStaticConstraintPrePrepTask";
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL
+		virtual void runInternal() PX_OVERRIDE PX_FINAL
 		{
 			const PxU32 stride = mNbArticulations;
 
@@ -217,12 +217,12 @@ namespace physx
 		{
 		}
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgBatchRigidStaticConstraintPrePrepTask";
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL
+		virtual void runInternal() PX_OVERRIDE PX_FINAL
 		{
 			const PxU32 stride = mNbBodies;
 
@@ -509,7 +509,7 @@ namespace physx
 					i, endIndex, nodeIndices, bodyManager, mArticulationCount);
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -542,7 +542,7 @@ namespace physx
 					i, endIndex, nodeIndices, bodyManager, mBodyCount);
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -572,7 +572,7 @@ namespace physx
 			(PxU32)mForceStreamPool.mSharedDataIndex, (PxU32)mForceStreamPool.mSharedDataIndexGPU,
 			mForceChangedThresholdStream.begin(), mIncrementalPartition.hasForceThresholds(),
 			mConstraintWriteBackPool.begin(), mConstraintWriteBackPool.size(), 
-			(!mEnableDirectGPUAPI || getSimulationController()->getEnableWPDCollisionReadback()));
+			(!mEnableDirectGPUAPI || getSimulationController()->getEnableOVDCollisionReadback()));
 
 
 		mGpuSolverCore->integrateCoreParallel(offset, mSolverBodyPool.size());
@@ -581,13 +581,13 @@ namespace physx
 
 		mSimulationController->update(changedHandleMap);
 
-		if (!mEnableDirectGPUAPI || getSimulationController()->getEnableWPDReadback())
+		if (!mEnableDirectGPUAPI || getSimulationController()->getEnableOVDReadback())
 		{
 			mGpuArticulationCore->gpuMemDMAbackArticulation(mLinkAndJointAndRootStateDataPool, mArticulationSleepDataPool);
 		}
 
 		mGpuSolverCore->gpuMemDMAbackSolverBodies(reinterpret_cast<float4*>(mSolverBodyPool.begin()), mSolverBodyPool.size(), mBody2WorldPool,
-			mSolverBodySleepDataPool, mEnableDirectGPUAPI && (!getSimulationController()->getEnableWPDReadback()));
+			mSolverBodySleepDataPool, mEnableDirectGPUAPI && (!getSimulationController()->getEnableOVDReadback()));
 	}
 
 	class PxgPostSolveWorkerTask : public Cm::Task
@@ -609,7 +609,7 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL
+		virtual void runInternal() PX_OVERRIDE PX_FINAL
 		{
 			PX_PROFILE_ZONE("GpuDynamics.PxgPostSolveWorkerTask", 0);
 
@@ -649,7 +649,7 @@ namespace physx
 			}
 		}
 
-		virtual const char* getName() const	PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE PX_FINAL
 		{
 			return "PxgPostSolveWorkerTask";
 		}
@@ -695,7 +695,7 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal()	PX_WPERRIDE PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE PX_FINAL
 		{
 			PX_PROFILE_ZONE("GpuDynamics.PxgPostSolveArticulationTask", 0);
 
@@ -805,7 +805,7 @@ namespace physx
 			}
 		}
 
-		virtual const char* getName() const	PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE PX_FINAL
 		{
 			return "PxgPostSolveArticulationTask";
 		}
@@ -844,7 +844,7 @@ namespace physx
 		mGpuSolverCore->syncDmaBack(nbThresholdElems);
 		mForceChangedThresholdStream.forceSize_Unsafe(nbThresholdElems); 
 
-		if (!mEnableDirectGPUAPI || getSimulationController()->getEnableWPDReadback())
+		if (!mEnableDirectGPUAPI || getSimulationController()->getEnableOVDReadback())
 		{
 			//TODO - multi-thread this!
 			const PxU32 offset = 1 + mKinematicCount;
@@ -869,7 +869,7 @@ namespace physx
 					PxMin(batchSize, totalNumBodies - i), totalNumBodies, accurateIslandSim);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 			}
 
 			const PxU32 maxLinks = getSimulationController()->getSimulationCore()->getMaxArticulationLinks();
@@ -883,7 +883,7 @@ namespace physx
 					maxLinks, maxDofs, mDt, mArticulationCount);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 			}
 		}
 
@@ -900,7 +900,7 @@ namespace physx
 
 	static void copyToSolverBodyStaticAndKinematic(PxgSolverBodyData& data, PxgSolverTxIData& txIData, const PxsBodyCore& core, PxNodeIndex nodeIndex)
 	{
-		//This data has been mwped to pxgbodysim
+		//This data has been moved to pxgbodysim
 		//data.inverseInertia = make_float4(core.inverseInertia.x, core.inverseInertia.y, core.inverseInertia.z, 0.f);
 		//PxU32 islandNodeIndex = nodeIndex << 2;
 
@@ -983,7 +983,7 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal()	PX_WPERRIDE PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE PX_FINAL
 		{
 			IG::IslandSim& islandSim = mIslandManager.getAccurateIslandSim();
 
@@ -998,7 +998,7 @@ namespace physx
 			}
 		}
 
-		virtual const char* getName() const	PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE PX_FINAL
 		{
 			return "PxgKinematicSetupTask";
 		}
@@ -1024,7 +1024,7 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal()	PX_WPERRIDE PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE PX_FINAL
 		{
 			PX_PROFILE_ZONE("GpuDynamics.PxgIntegrateTask", 0);
 			PxI32 localPosIters = 0; PxI32 localVelIters = 0;
@@ -1044,7 +1044,7 @@ namespace physx
 			PxAtomicMax(mMaxVelIters, localVelIters);
 		}
 
-		virtual const char* getName() const	PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE PX_FINAL
 		{
 			return "PxgIntegrateTask";
 		}
@@ -1078,14 +1078,14 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal()	PX_WPERRIDE PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE PX_FINAL
 		{
 			PX_PROFILE_ZONE("GpuDynamics.PxgArticulationAtomIntegrationTask", 0);
 			atomArticulationIntegration(mNumArticulations, mIslandNodes,
 				mIslandManager, mMaxPosIters, mMaxVelIters);
 		}
 
-		virtual const char* getName() const	PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE PX_FINAL
 		{
 			return "PxgArticulationAtomIntegrationTask";
 		}
@@ -1136,7 +1136,7 @@ namespace physx
 					&mCachedVelocityIterations, mIslandManager);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 			}
 
 			setStateDirty(false);
@@ -1153,7 +1153,7 @@ namespace physx
 					&mCachedVelocityIterations, mIslandManager);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 			}
 		}
 
@@ -1166,7 +1166,7 @@ namespace physx
 				(kinematicIndices + a, mActiveNodeIndex.begin(), PxMin(mKinematicCount - a, kinematicBatchSize), mIslandManager, a + 1, mSolverBodyDataPool.begin() + a + 1,
 					mSolverBodySleepDataPool.begin() + a + 1, mSolverTxIDataPool.begin() + a + 1);
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 
 		PxgSimulationController* gpuSimController = static_cast<PxgSimulationController*>(mSimulationController);
@@ -1295,7 +1295,7 @@ namespace physx
 		const Cm::PinnableArray<PxgConstraintPrePrep>& rigidPreprepIter = jointManager.getGpuRigidJointPrePrep();
 		const Cm::PinnableArray<PxgConstraintPrePrep>& artiPreprepIter = jointManager.getGpuArtiJointPrePrep();
 
-		//The code below iterates wper all partitions, producing tasks to fill in data.
+		//The code below iterates over all partitions, producing tasks to fill in data.
 
 		//Running indices
 
@@ -1307,7 +1307,7 @@ namespace physx
 
 		{
 			PX_PROFILE_ZONE("Process Partitions", 0);
-			for (PxU32 i = 0; i < mIncrementalPartition.getNbPartitions(); ++i) // this is looping wper "true" partitions, not the combined ones for the solver
+			for (PxU32 i = 0; i < mIncrementalPartition.getNbPartitions(); ++i) // this is looping over "true" partitions, not the combined ones for the solver
 			{
 				const Partition& partition = mIncrementalPartition.getPartitionSlabs()[i / PXG_BATCH_SIZE]->mPartitions[i&(PXG_BATCH_SIZE - 1)];
 				const PxU32 nbContacts = partition.mPartitionIndices[PxgEdgeType::eCONTACT_MANAGER].size();
@@ -1335,7 +1335,7 @@ namespace physx
 						rigidPreprepIter.begin());
 
 					task->setContinuation(continuation);
-					task->remwpeReference();
+					task->removeReference();
 
 					for (PxU32 b = 0; b < nbBatches; ++b)
 					{
@@ -1374,7 +1374,7 @@ namespace physx
 						mContactStreamAllocators[mCurrentContactStream]->mStart);
 
 					task->setContinuation(continuation);
-					task->remwpeReference();
+					task->removeReference();
 
 					//Update contact counts
 					remainingContacts -= nbConstraintsFromThisPartition;
@@ -1430,7 +1430,7 @@ namespace physx
 					localArtiJointStartIndex += nbConstraintsToProcess;
 
 					task->setContinuation(continuation);
-					task->remwpeReference();
+					task->removeReference();
 
 					for (PxU32 b = 0; b < nbBatchesFromThisPartition; ++b)
 					{
@@ -1458,7 +1458,7 @@ namespace physx
 					localArtiContactStartIndex += nbContactsToProcess;
 
 					task->setContinuation(continuation);
-					task->remwpeReference();
+					task->removeReference();
 
 					for (PxU32 b = 0; b < nbBatchesFromThisPartition; ++b)
 					{
@@ -1482,7 +1482,7 @@ namespace physx
 					mContactStreamAllocators[mCurrentContactStream]->mStart);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 			}
 		}
 
@@ -1494,7 +1494,7 @@ namespace physx
 
 	void PxgGpuContext::doConstraintPrePrepGPUCommon(bool hasForceThresholds)
 	{
-		mLostTouchTask->remwpeReference();
+		mLostTouchTask->removeReference();
 
 		const PxU32	nbCombinedSlabPartitions = mIncrementalPartition.getCombinedSlabNbPartitions();
 
@@ -1708,7 +1708,7 @@ namespace physx
 		PxgJointManager& jointManager = getSimulationController()->getJointManager();
 
 		// AD: This could also be skipped with direct-GPU API, but at this point the constraints are already partitioned and I
-		// cannot figure out how to remwpe the CPU joints from there again.
+		// cannot figure out how to remove the CPU joints from there again.
 
 		const PxArray<const Dy::Constraint*>& cpuRigidConstraints = jointManager.getCpuRigidConstraints();
 		const PxArray<const Dy::Constraint*>& cpuArtiConstraints = jointManager.getCpuArtiConstraints();
@@ -1729,7 +1729,7 @@ namespace physx
 				&jointManager.getNbCpuRigidConstraintRowsRef());
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 
 		const PxU32 gpuArtiJointOutputOffset = jointManager.getGpuNbArtiConstraints() * Dy::MAX_CONSTRAINT_ROWS;
@@ -1743,7 +1743,7 @@ namespace physx
 				&jointManager.getNbCpuArtiConstraintRowsRef());
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -1829,11 +1829,11 @@ namespace physx
 		// 1. first figure out how much we need. Allocate PxMax(sizeNeeded, PxGpuDynamicsMemoryConfig::tempBufferCapacity).
 		// 2. suballocate and set the pointers.
 
-		// AD: old comment that mwped here when outlining into a separate function. I don't know how relevant this still is.
-		// KS - this may be wper-allocating because, at this stage, we only know (1) how many articulation static contacts
+		// AD: old comment that moved here when outlining into a separate function. I don't know how relevant this still is.
+		// KS - this may be over-allocating because, at this stage, we only know (1) how many articulation static contacts
 		// we have in total, (2) how many is the max a given articulation has and (3) how many articulations we have.
 		// We allocate the minimum of maxBatches * numArticulations, totalContacts. We will likely require less than
-		// both of these counts, but this prwpides us with an upper-bound...
+		// both of these counts, but this provides us with an upper-bound...
 
 		// this code operates under the assumption that we only have 1 solver island on GPU.
 
@@ -1942,7 +1942,7 @@ namespace physx
 		mGpuSolverCore->allocatePinnedDescriptors(*mPinnedMemoryAllocator);
 	}
 
-// PT: TODO: un-indent all of the abwpe
+// PT: TODO: un-indent all of the above
 
 void PxgGpuContext::doConstraintPrepGPU()
 {
@@ -2074,7 +2074,7 @@ void PxgGpuPrePrepTask::runInternal()
 void PxgGpuContext::updateBodyCore(PxBaseTask* continuation)
 {
 	mPostSolveTask.setContinuation(continuation);
-	mPostSolveTask.remwpeReference();
+	mPostSolveTask.removeReference();
 }
 
 //#define PXG_INCREMENTAL_SANITY_CHECKS
@@ -2243,7 +2243,7 @@ void PxgGpuContext::update(	Cm::FlushPool& flushPool, PxBaseTask* continuation, 
 
 	if (getEnableDirectGPUAPI())
 	{
-		getSimulationController()->getJointManager().reserveMemoryPreAddRemwpe();
+		getSimulationController()->getJointManager().reserveMemoryPreAddRemove();
 	}
 
 	if (needsSolve(islandSim, bodyCount, articulationCount))
@@ -2281,8 +2281,8 @@ void PxgGpuContext::update(	Cm::FlushPool& flushPool, PxBaseTask* continuation, 
 		mSolverBodySleepDataPool[0] = mWorldSolverBodySleepData;
 			
 		// these two are being launched immediately.
-		mGpuIntegrationTask.remwpeReference();
-		mPreIntegrationTask.remwpeReference();
+		mGpuIntegrationTask.removeReference();
+		mPreIntegrationTask.removeReference();
 	}
 
 	// PT: when updateIncrementalIslands() is single-threaded this is a blocking call and we can use the
@@ -2297,7 +2297,7 @@ void PxgGpuContext::update(	Cm::FlushPool& flushPool, PxBaseTask* continuation, 
 		getSimulationController()->getBodySimManager(),
 		getSimulationController()->getJointManager());
 
-	// PT: all the code after the updateIncrementalIslands() call has been mwped to PxgGpuContext::updatePostPartitioning() where
+	// PT: all the code after the updateIncrementalIslands() call has been moved to PxgGpuContext::updatePostPartitioning() where
 	// it can safely be executed after the potential updateIncrementalIslands() tasks are completed.
 
 	mGpuSolverCore->releaseContext();
@@ -2315,7 +2315,7 @@ void PxgGpuContext::updatePostPartitioning(PxBaseTask* lostTouchTask, PxvNphaseI
 		if(needsSolve(islandSim, mBodyCount, mArticulationCount))
 		{
 			// Resolve task dependencies setup in PxgGpuContext::update
-			mGpuTask.getContinuation()->remwpeReference();
+			mGpuTask.getContinuation()->removeReference();
 		}
 		return;
 	}
@@ -2344,7 +2344,7 @@ void PxgGpuContext::updatePostPartitioning(PxBaseTask* lostTouchTask, PxvNphaseI
 	const PxU32 kinematicCount = mKinematicCount;
 	const PxU32 articulationCount = mArticulationCount;
 
-	//Force all bodies into a single island. The GPU partitioning prwpides better work balancing between blocks than just using multiple islands.
+	//Force all bodies into a single island. The GPU partitioning provides better work balancing between blocks than just using multiple islands.
 	PxgIslandContext& context = mIslandContextPool[0];
 	context.mBodyStartIndex = 1 + kinematicCount;
 	context.mBodyCount = bodyCount;
@@ -2352,7 +2352,7 @@ void PxgGpuContext::updatePostPartitioning(PxBaseTask* lostTouchTask, PxvNphaseI
 	context.mNumPositionIterations = context.mNumVelocityIterations = 0;
 	mNumIslandContextPool = 1;
 
-	//because updateIncrementalIslands add/remwpe joints based on activation 
+	//because updateIncrementalIslands add/remove joints based on activation 
 	getSimulationController()->updateJointsAndSyncData();
 
 	//reset number of frozen/unfrozen shapes to be zero
@@ -2397,7 +2397,7 @@ void PxgGpuContext::updatePostPartitioning(PxBaseTask* lostTouchTask, PxvNphaseI
 			if (needsSolve(islandSim, bodyCount, articulationCount))
 			{
 				// Resolve task dependencies setup in PxgGpuContext::update
-				mGpuTask.getContinuation()->remwpeReference();
+				mGpuTask.getContinuation()->removeReference();
 			}
 			return;
 		}
@@ -2481,10 +2481,10 @@ void PxgGpuContext::updatePostPartitioning(PxBaseTask* lostTouchTask, PxvNphaseI
 	mGpuTask.setMaxNodesAndWordCounts(mIslandManager.getNbNodeHandles(), changedHandleMap);
 
 	//Now we have kicked off all the atom integration and pre-prep work, so we can permit the remaining phases of the solver to run...
-	//mPostSolveTask.remwpeReference();
-	mGpuTask.remwpeReference();
-	mGpuPrePrepTask.remwpeReference();
-	mPrepTask.remwpeReference();
+	//mPostSolveTask.removeReference();
+	mGpuTask.removeReference();
+	mGpuPrePrepTask.removeReference();
+	mPrepTask.removeReference();
 }
 
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,9 +16,9 @@ namespace Bp
 {
 
 #define MBP_USE_WORDS
-#define MBP_USE_NO_CMP_WPERLAP
+#define MBP_USE_NO_CMP_OVERLAP
 #if PX_INTEL_FAMILY && !defined(PX_SIMD_DISABLED)
-	#define MBP_SIMD_WPERLAP
+	#define MBP_SIMD_OVERLAP
 #endif
 
 #ifdef MBP_USE_WORDS

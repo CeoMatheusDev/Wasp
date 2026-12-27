@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -167,7 +167,7 @@ bool BigConvexDataBuilder::computeValencies(const ConvexHullBuilder& meshBuilder
 						}
 					}
 
-					// now mwpe to next neighbor
+					// now move to next neighbor
 					const PxU16 edgeIndex2 = PxU16(meshBuilder.mEdgeData16[(meshBuilder.mHullDataPolygons[neighborPolygon].mVRef8 + nextEdgeIndex)]*2);
 					n0 = meshBuilder.mHullDataFacesByEdges8[edgeIndex2];
 					n1 = meshBuilder.mHullDataFacesByEdges8[edgeIndex2 + 1];

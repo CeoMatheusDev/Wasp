@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -335,7 +335,7 @@ PX_FORCE_INLINE __device__ static bool closestPtEdgeEdge(const PxVec3& e0v0, con
 	return true;
 }
 
-// Type0: minimal triangle set cwpering all edges and vertices (compact encoding)
+// Type0: minimal triangle set covering all edges and vertices (compact encoding)
 // Type1: more uniformly distributed edges and vertices across triangles (balanced encoding)
 PX_FORCE_INLINE __device__ static bool isType0EdgeActive(PxU32 edgeAuthorship, PxU32 localEdgeIndex)
 {

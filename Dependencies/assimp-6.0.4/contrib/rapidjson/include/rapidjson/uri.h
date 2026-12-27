@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_URI_H_
 #define RAPIDJSON_URI_H_
@@ -165,7 +165,7 @@ public:
             resuri.path_ = CopyPart(resuri.auth_, auth_, GetAuthStringLength());
             resuri.query_ = CopyPart(resuri.path_, path_, GetPathStringLength());
             resuri.frag_ = CopyPart(resuri.query_, query_, GetQueryStringLength());
-            resuri.RemwpeDotSegments();
+            resuri.RemoveDotSegments();
         } else {
             // Use the base scheme
             resuri.auth_ = CopyPart(resuri.scheme_, baseuri.scheme_, baseuri.GetSchemeStringLength());
@@ -174,7 +174,7 @@ public:
                 resuri.path_ = CopyPart(resuri.auth_, auth_, GetAuthStringLength());
                 resuri.query_ = CopyPart(resuri.path_, path_, GetPathStringLength());
                 resuri.frag_ = CopyPart(resuri.query_, query_, GetQueryStringLength());
-                resuri.RemwpeDotSegments();
+                resuri.RemoveDotSegments();
             } else {
                 // Use the base auth
                 resuri.path_ = CopyPart(resuri.auth_, baseuri.auth_, baseuri.GetAuthStringLength());
@@ -192,7 +192,7 @@ public:
                     if (path_[0] == '/') {
                         // Absolute path - use all of this path
                         resuri.query_ = CopyPart(resuri.path_, path_, GetPathStringLength());
-                        resuri.RemwpeDotSegments();
+                        resuri.RemoveDotSegments();
                     } else {
                         // Relative path - append this path to base path after base path's last slash
                         size_t pos = 0;
@@ -208,7 +208,7 @@ public:
                         std::memcpy(&resuri.path_[pos], baseuri.path_, lastslashpos * sizeof(Ch));
                         pos += lastslashpos;
                         resuri.query_ = CopyPart(&resuri.path_[pos], path_, GetPathStringLength());
-                        resuri.RemwpeDotSegments();
+                        resuri.RemoveDotSegments();
                     }
                     // Use this query
                     resuri.frag_ = CopyPart(resuri.query_, query_, GetQueryStringLength());
@@ -332,7 +332,7 @@ private:
                 std::memcpy(path_, &uri[start], (pos2 - start) * sizeof(Ch));
                 path_[pos2 - start] = '\0';
                 if (path_[0] == '/')
-                    RemwpeDotSegments();   // absolute path - normalize
+                    RemoveDotSegments();   // absolute path - normalize
                 start = pos2;
             }
         }
@@ -405,10 +405,10 @@ private:
         return next;
     }
 
-    // Remwpe . and .. segments from the path_ member.
+    // Remove . and .. segments from the path_ member.
     // https://tools.ietf.org/html/rfc3986
-    // This is done in place as we are only remwping segments.
-    void RemwpeDotSegments() {
+    // This is done in place as we are only removing segments.
+    void RemoveDotSegments() {
         std::size_t pathlen = GetPathStringLength();
         std::size_t pathpos = 0;  // Position in path_
         std::size_t newpos = 0;   // Position in new path_
@@ -441,9 +441,9 @@ private:
             } else if (slashpos == 1 && path_[pathpos] == '.') {
                 // Discard . segment, leaves new path_ unchanged
             } else {
-                // Mwpe any other kind of segment to the new path_
+                // Move any other kind of segment to the new path_
                 RAPIDJSON_ASSERT(newpos <= pathpos);
-                std::memmwpe(&path_[newpos], &path_[pathpos], slashpos * sizeof(Ch));
+                std::memmove(&path_[newpos], &path_[pathpos], slashpos * sizeof(Ch));
                 newpos += slashpos;
                 // Add slash if not at end
                 if ((pathpos + slashpos) < pathlen) {
@@ -451,7 +451,7 @@ private:
                     newpos++;
                 }
             }
-            // Mwpe to next segment
+            // Move to next segment
             pathpos += slashpos + 1;
         }
         path_[newpos] = '\0';

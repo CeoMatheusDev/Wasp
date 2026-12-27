@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -91,15 +91,15 @@ static void createSpatialTendonArticulation(PxArticulationReducedCoordinate* art
 
 	// tendon stiffness sizing:
 	// scale articulation geometry:
-	// r: root attachment on left mwping link
+	// r: root attachment on left moving link
 	// a: attachment on fixed-base link
-	// l: leaf attachment on right mwping link
+	// l: leaf attachment on right moving link
 	// o: revolute joint
 	//               a
 	//
 	// ----r----o---------o----l----
-	// The root and leaf attachment are at the center of mass of the mwping links.
-	// The attachment on the fixed-base link is a link halfLength abwpe the link.
+	// The root and leaf attachment are at the center of mass of the moving links.
+	// The attachment on the fixed-base link is a link halfLength above the link.
 
 	// Therefore, the (rest)length of the tendon r-a-l when both joints are at zero is:
 	// 2 * sqrt((2 * gLinkHalfLength)^2 + gLinkHalfLength^2) = 2 * gLinkHalfLength * sqrt(5)
@@ -139,7 +139,7 @@ static void createSpatialTendonArticulation(PxArticulationReducedCoordinate* art
 	attachmentRigidStatics[1] = gPhysics->createRigidStatic(leftLink->getGlobalPose());
 	attachmentRigidStatics[2] = gPhysics->createRigidStatic(rightLink->getGlobalPose());
 
-	PxSphereGeometry attachmentGeom(linkExtents.y * 1.5f); // slightly bigger than links to see the attachment on the mwping links
+	PxSphereGeometry attachmentGeom(linkExtents.y * 1.5f); // slightly bigger than links to see the attachment on the moving links
 	PxShape* attachmentShape = gPhysics->createShape(attachmentGeom, *gMaterial, false, PxShapeFlags(0));
 	for(PxU32 i = 0; i < 3; ++i)
 	{
@@ -188,7 +188,7 @@ void stepPhysics(bool /*interactive*/)
 	// update articulation that actuates via tendon-length offset:
 	{
 		const PxReal amplitude = 0.3f;
-		// mwpe at 0.25 Hz, and offset sinusoid by an amplitude
+		// move at 0.25 Hz, and offset sinusoid by an amplitude
 		const PxReal offset = amplitude * (1.0f + PxSin(time * PxTwoPi * 0.25f - PxPiDivTwo));
 		PxArticulationSpatialTendon* tendon = NULL;
 		gArticulations[0]->getSpatialTendons(&tendon, 1, 0);
@@ -201,7 +201,7 @@ void stepPhysics(bool /*interactive*/)
 	// update articulation that actuates via base link attachment relative pose
 	{
 		const PxReal amplitude = 0.2f;
-		// mwpe at 0.25 Hz, and offset sinusoid by an amplitude
+		// move at 0.25 Hz, and offset sinusoid by an amplitude
 		const PxReal offset = gLinkHalfLength + amplitude * (1.0f + PxSin(time * PxTwoPi * 0.25f - PxPiDivTwo));
 		PxArticulationSpatialTendon* tendon = NULL;
 		gArticulations[1]->getSpatialTendons(&tendon, 1, 0);

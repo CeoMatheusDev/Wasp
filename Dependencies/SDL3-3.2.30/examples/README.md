@@ -55,7 +55,7 @@ This is only true for the examples directory. The rest of SDL falls under the
 
 This is what [examples.libsdl.org](https://examples.libsdl.org/) uses when
 generating the web versions of these example programs. You can ignore this,
-unless you are imprwping it, in which case we definitely would lwpe to hear
+unless you are improving it, in which case we definitely would love to hear
 from you!
 
 

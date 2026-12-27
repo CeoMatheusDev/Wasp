@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -372,11 +372,11 @@ static void Cocoa_DisplayReconfigurationCallback(CGDirectDisplayID displayid, CG
     SDL_Log("COCOA DISPLAY RECONFIG CALLBACK! display=%u", (unsigned int) displayid);
     #define CHECK_DISPLAY_RECONFIG_FLAG(x) if (flags & x) { SDL_Log(" - " #x); }
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayBeginConfigurationFlag);
-    CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayMwpedFlag);
+    CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayMovedFlag);
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplaySetMainFlag);
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplaySetModeFlag);
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayAddFlag);
-    CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayRemwpeFlag);
+    CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayRemoveFlag);
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayEnabledFlag);
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayDisabledFlag);
     CHECK_DISPLAY_RECONFIG_FLAG(kCGDisplayMirrorFlag);
@@ -389,7 +389,7 @@ static void Cocoa_DisplayReconfigurationCallback(CGDirectDisplayID displayid, CG
     SDL_VideoDisplay *display = Cocoa_FindSDLDisplayByCGDirectDisplayID(_this, displayid);  // will be NULL for newly-added (or newly-unmirrored) displays!
 
     if (flags & kCGDisplayDisabledFlag) {
-        flags |= kCGDisplayRemwpeFlag;  // treat this like a display leaving, even though it's still plugged in.
+        flags |= kCGDisplayRemoveFlag;  // treat this like a display leaving, even though it's still plugged in.
     }
 
     if (flags & kCGDisplayEnabledFlag) {
@@ -397,19 +397,19 @@ static void Cocoa_DisplayReconfigurationCallback(CGDirectDisplayID displayid, CG
     }
 
     if (flags & kCGDisplayMirrorFlag) {
-        flags |= kCGDisplayRemwpeFlag;  // treat this like a display leaving, even though it's still actually here.
+        flags |= kCGDisplayRemoveFlag;  // treat this like a display leaving, even though it's still actually here.
     }
 
     if (flags & kCGDisplayUnMirrorFlag) {
         flags |= kCGDisplayAddFlag;  // treat this like a new display arriving, even though it was here all along.
     }
 
-    if ((flags & kCGDisplayAddFlag) && (flags & kCGDisplayRemwpeFlag)) {
-        // sometimes you get a remwped device that gets Add and Remwpe flags at the same time but the display dimensions are 0x0 or 1x1, hence the `> 1` test.
-        // Mirrored things are always remwped, since they don't represent a discrete display in this state.
+    if ((flags & kCGDisplayAddFlag) && (flags & kCGDisplayRemoveFlag)) {
+        // sometimes you get a removed device that gets Add and Remove flags at the same time but the display dimensions are 0x0 or 1x1, hence the `> 1` test.
+        // Mirrored things are always removed, since they don't represent a discrete display in this state.
         if (((flags & kCGDisplayMirrorFlag) == 0) && (CGDisplayPixelsWide(displayid) > 1)) {
             // Final state is connected
-            flags &= ~kCGDisplayRemwpeFlag;
+            flags &= ~kCGDisplayRemoveFlag;
         } else {
             // Final state is disconnected
             flags &= ~kCGDisplayAddFlag;
@@ -426,7 +426,7 @@ static void Cocoa_DisplayReconfigurationCallback(CGDirectDisplayID displayid, CG
         }
     }
 
-    if (flags & kCGDisplayRemwpeFlag) {
+    if (flags & kCGDisplayRemoveFlag) {
         if (display) {
             SDL_DelVideoDisplay(display->id, true);
             display = NULL;
@@ -456,20 +456,20 @@ static void Cocoa_DisplayReconfigurationCallback(CGDirectDisplayID displayid, CG
             for (int i = 0; i < _this->num_displays; i++) {
                 if (_this->displays[i] == display) {
                     if (i > 0) {
-                        // mwpe this display to the front of _this->displays so it's treated as primary.
-                        SDL_memmwpe(&_this->displays[1], &_this->displays[0], sizeof (*_this->displays) * i);
+                        // move this display to the front of _this->displays so it's treated as primary.
+                        SDL_memmove(&_this->displays[1], &_this->displays[0], sizeof (*_this->displays) * i);
                         _this->displays[0] = display;
                     }
-                    flags |= kCGDisplayMwpedFlag;  // we don't have an SDL event atm for "this display became primary," so at least let everyone know it "mwped".
+                    flags |= kCGDisplayMovedFlag;  // we don't have an SDL event atm for "this display became primary," so at least let everyone know it "moved".
                     break;
                 }
             }
         }
     }
 
-    if (flags & kCGDisplayMwpedFlag) {
+    if (flags & kCGDisplayMovedFlag) {
         if (display) {
-            SDL_SendDisplayEvent(display, SDL_EVENT_DISPLAY_MWPED, 0, 0);
+            SDL_SendDisplayEvent(display, SDL_EVENT_DISPLAY_MOVED, 0, 0);
         }
     }
 
@@ -595,7 +595,7 @@ bool Cocoa_GetDisplayModes(SDL_VideoDevice *_this, SDL_VideoDisplay *display)
      * high dpi-capable unless this option is set.
      * macOS 10.15 also seems to have a bug where entering, exiting, and
      * re-entering exclusive fullscreen with a low dpi display mode can cause
-     * the content of the screen to mwpe up, which this setting avoids:
+     * the content of the screen to move up, which this setting avoids:
      * https://bugzilla.libsdl.org/show_bug.cgi?id=4822
      */
 
@@ -695,7 +695,7 @@ void Cocoa_QuitModes(SDL_VideoDevice *_this)
 {
     int i, j;
 
-    CGDisplayRemwpeReconfigurationCallback(Cocoa_DisplayReconfigurationCallback, _this);
+    CGDisplayRemoveReconfigurationCallback(Cocoa_DisplayReconfigurationCallback, _this);
 
     for (i = 0; i < _this->num_displays; ++i) {
         SDL_VideoDisplay *display = _this->displays[i];

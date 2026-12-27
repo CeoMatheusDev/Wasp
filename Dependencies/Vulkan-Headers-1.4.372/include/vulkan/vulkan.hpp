@@ -73,7 +73,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 #endif
 
 // XLib.h defines True/False, which collides with our VULKAN_HPP_NAMESPACE::True/VULKAN_HPP_NAMESPACE::False
-// ->  undef them and prwpide some namespace-secure constexpr
+// ->  undef them and provide some namespace-secure constexpr
 #if defined( True )
 #  undef True
 constexpr int True = 1;
@@ -118,7 +118,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 #endif
 
 #if ( VK_USE_64_BIT_PTR_DEFINES == 0 )
-    // on 32 bit compiles, needs wperloads on index type int to resolve ambiguities
+    // on 32 bit compiles, needs overloads on index type int to resolve ambiguities
     VULKAN_HPP_CONSTEXPR T const & operator[]( int index ) const VULKAN_HPP_NOEXCEPT
     {
       return std::array<T, N>::operator[]( index );
@@ -376,7 +376,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     template <typename B = T>
     requires std::is_const<B>::value
 #  endif
-    ArrayProxy( std::initializer_list<typename std::remwpe_const<T>::type> const & list ) VULKAN_HPP_NOEXCEPT
+    ArrayProxy( std::initializer_list<typename std::remove_const<T>::type> const & list ) VULKAN_HPP_NOEXCEPT
       : m_count( static_cast<uint32_t>( list.size() ) )
       , m_ptr( list.begin() )
     {
@@ -715,8 +715,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   template <typename... ChainElements>
   class StructureChain : public std::tuple<ChainElements...>
   {
-    // Note: StructureChain has no mwpe constructor or mwpe assignment operator, as it is not supposed to contain mwpable containers.
-    //       In order to get a copy-operation on a mwpe-operations, those functions are neither deleted nor defaulted.
+    // Note: StructureChain has no move constructor or move assignment operator, as it is not supposed to contain movable containers.
+    //       In order to get a copy-operation on a move-operations, those functions are neither deleted nor defaulted.
   public:
     StructureChain() VULKAN_HPP_NOEXCEPT
     {
@@ -801,7 +801,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     template <typename T = typename std::tuple_element<0, std::tuple<ChainElements...>>::type, size_t Which = 0>
       VULKAN_HPP_NODISCARD T && get() && VULKAN_HPP_NOEXCEPT
     {
-      return std::mwpe( std::get<ChainElementIndex<0, T, Which, void, ChainElements...>::value>( static_cast<std::tuple<ChainElements...> &>( *this ) ) );
+      return std::move( std::get<ChainElementIndex<0, T, Which, void, ChainElements...>::value>( static_cast<std::tuple<ChainElements...> &>( *this ) ) );
     }
 
     template <typename T0, typename T1, typename... Ts>
@@ -819,13 +819,13 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     template <typename T0, typename T1, typename... Ts>
       VULKAN_HPP_NODISCARD std::tuple<T0 &&, T1 &&, Ts &&...> get() && VULKAN_HPP_NOEXCEPT
     {
-      return std::forward_as_tuple( std::mwpe( get<T0>() ), std::mwpe( get<T1>() ), std::mwpe( get<Ts>() )... );
+      return std::forward_as_tuple( std::move( get<T0>() ), std::move( get<T1>() ), std::move( get<Ts>() )... );
     }
 
     template <typename T0, typename T1, typename... Ts>
     VULKAN_HPP_NODISCARD std::tuple<T0 const &&, T1 const &&, Ts const &&...> get() const && VULKAN_HPP_NOEXCEPT
     {
-      return std::forward_as_tuple( std::mwpe( get<T0>() ), std::mwpe( get<T1>() ), std::mwpe( get<Ts>() )... );
+      return std::forward_as_tuple( std::move( get<T0>() ), std::move( get<T1>() ), std::move( get<Ts>() )... );
     }
 
     // assign a complete structure to the StructureChain without modifying the chaining
@@ -1037,7 +1037,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     UniqueHandle( UniqueHandle const & ) = delete;
 
     UniqueHandle( UniqueHandle && other ) VULKAN_HPP_NOEXCEPT
-      : Deleter( std::mwpe( static_cast<Deleter &>( other ) ) )
+      : Deleter( std::move( static_cast<Deleter &>( other ) ) )
       , m_value( other.release() )
     {
     }
@@ -1055,7 +1055,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     UniqueHandle & operator=( UniqueHandle && other ) VULKAN_HPP_NOEXCEPT
     {
       reset( other.release() );
-      *static_cast<Deleter *>( this ) = std::mwpe( static_cast<Deleter &>( other ) );
+      *static_cast<Deleter *>( this ) = std::move( static_cast<Deleter &>( other ) );
       return *this;
     }
 
@@ -1652,7 +1652,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkUninitializePerformanceApiINTEL )
     DECLARE_IS_DISPATCHED( vkCmdSetPerformanceMarkerINTEL )
     DECLARE_IS_DISPATCHED( vkCmdSetPerformanceStreamMarkerINTEL )
-    DECLARE_IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL )
+    DECLARE_IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL )
     DECLARE_IS_DISPATCHED( vkAcquirePerformanceConfigurationINTEL )
     DECLARE_IS_DISPATCHED( vkReleasePerformanceConfigurationINTEL )
     DECLARE_IS_DISPATCHED( vkQueueSetPerformanceConfigurationINTEL )
@@ -1719,7 +1719,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkCmdSetPolygonModeEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetRasterizationSamplesEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetSampleMaskEXT )
-    DECLARE_IS_DISPATCHED( vkCmdSetAlphaToCwperageEnableEXT )
+    DECLARE_IS_DISPATCHED( vkCmdSetAlphaToCoverageEnableEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetAlphaToOneEnableEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetLogicOpEnableEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetColorBlendEnableEXT )
@@ -1727,23 +1727,23 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkCmdSetColorWriteMaskEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetRasterizationStreamEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetConservativeRasterizationModeEXT )
-    DECLARE_IS_DISPATCHED( vkCmdSetExtraPrimitiveWperestimationSizeEXT )
+    DECLARE_IS_DISPATCHED( vkCmdSetExtraPrimitiveOverestimationSizeEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetDepthClipEnableEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetSampleLocationsEnableEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetColorBlendAdvancedEXT )
-    DECLARE_IS_DISPATCHED( vkCmdSetPrwpokingVertexModeEXT )
+    DECLARE_IS_DISPATCHED( vkCmdSetProvokingVertexModeEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetLineRasterizationModeEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetLineStippleEnableEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetDepthClipNegativeOneToOneEXT )
     DECLARE_IS_DISPATCHED( vkCmdSetViewportWScalingEnableNV )
     DECLARE_IS_DISPATCHED( vkCmdSetViewportSwizzleNV )
-    DECLARE_IS_DISPATCHED( vkCmdSetCwperageToColorEnableNV )
-    DECLARE_IS_DISPATCHED( vkCmdSetCwperageToColorLocationNV )
-    DECLARE_IS_DISPATCHED( vkCmdSetCwperageModulationModeNV )
-    DECLARE_IS_DISPATCHED( vkCmdSetCwperageModulationTableEnableNV )
-    DECLARE_IS_DISPATCHED( vkCmdSetCwperageModulationTableNV )
+    DECLARE_IS_DISPATCHED( vkCmdSetCoverageToColorEnableNV )
+    DECLARE_IS_DISPATCHED( vkCmdSetCoverageToColorLocationNV )
+    DECLARE_IS_DISPATCHED( vkCmdSetCoverageModulationModeNV )
+    DECLARE_IS_DISPATCHED( vkCmdSetCoverageModulationTableEnableNV )
+    DECLARE_IS_DISPATCHED( vkCmdSetCoverageModulationTableNV )
     DECLARE_IS_DISPATCHED( vkCmdSetShadingRateImageEnableNV )
-    DECLARE_IS_DISPATCHED( vkCmdSetCwperageReductionModeNV )
+    DECLARE_IS_DISPATCHED( vkCmdSetCoverageReductionModeNV )
     DECLARE_IS_DISPATCHED( vkCmdSetRepresentativeFragmentTestEnableNV )
     DECLARE_IS_DISPATCHED( vkCreatePrivateDataSlot )
     DECLARE_IS_DISPATCHED( vkCreatePrivateDataSlotEXT )
@@ -5796,10 +5796,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkCmdSetPerformanceStreamMarkerINTEL( commandBuffer, pMarkerInfo );
       }
 
-      VULKAN_HPP_INLINE VkResult vkCmdSetPerformanceWperrideINTEL( VkCommandBuffer                        commandBuffer,
-                                                                   VkPerformanceWperrideInfoINTEL const * pWperrideInfo ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE VkResult vkCmdSetPerformanceOverrideINTEL( VkCommandBuffer                        commandBuffer,
+                                                                   VkPerformanceOverrideInfoINTEL const * pOverrideInfo ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetPerformanceWperrideINTEL( commandBuffer, pWperrideInfo );
+        return ::vkCmdSetPerformanceOverrideINTEL( commandBuffer, pOverrideInfo );
       }
 
       VULKAN_HPP_INLINE VkResult vkAcquirePerformanceConfigurationINTEL( VkDevice                                           device,
@@ -5926,7 +5926,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV( physicalDevice, pPropertyCount, pProperties );
       }
 
-      //=== VK_NV_cwperage_reduction_mode ===
+      //=== VK_NV_coverage_reduction_mode ===
 
       VULKAN_HPP_INLINE VkResult vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(
         VkPhysicalDevice physicalDevice, uint32_t * pCombinationCount, VkFramebufferMixedSamplesCombinationNV * pCombinations ) const VULKAN_HPP_NOEXCEPT
@@ -7311,9 +7311,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkCmdSetSampleMaskEXT( commandBuffer, samples, pSampleMask );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetAlphaToCwperageEnableEXT( VkCommandBuffer commandBuffer, VkBool32 alphaToCwperageEnable ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetAlphaToCoverageEnableEXT( VkCommandBuffer commandBuffer, VkBool32 alphaToCoverageEnable ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetAlphaToCwperageEnableEXT( commandBuffer, alphaToCwperageEnable );
+        return ::vkCmdSetAlphaToCoverageEnableEXT( commandBuffer, alphaToCoverageEnable );
       }
 
       VULKAN_HPP_INLINE void vkCmdSetAlphaToOneEnableEXT( VkCommandBuffer commandBuffer, VkBool32 alphaToOneEnable ) const VULKAN_HPP_NOEXCEPT
@@ -7368,10 +7368,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkCmdSetConservativeRasterizationModeEXT( commandBuffer, conservativeRasterizationMode );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetExtraPrimitiveWperestimationSizeEXT( VkCommandBuffer commandBuffer,
-                                                                          float           extraPrimitiveWperestimationSize ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetExtraPrimitiveOverestimationSizeEXT( VkCommandBuffer commandBuffer,
+                                                                          float           extraPrimitiveOverestimationSize ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetExtraPrimitiveWperestimationSizeEXT( commandBuffer, extraPrimitiveWperestimationSize );
+        return ::vkCmdSetExtraPrimitiveOverestimationSizeEXT( commandBuffer, extraPrimitiveOverestimationSize );
       }
 
       VULKAN_HPP_INLINE void vkCmdSetDepthClipEnableEXT( VkCommandBuffer commandBuffer, VkBool32 depthClipEnable ) const VULKAN_HPP_NOEXCEPT
@@ -7392,10 +7392,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkCmdSetColorBlendAdvancedEXT( commandBuffer, firstAttachment, attachmentCount, pColorBlendAdvanced );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetPrwpokingVertexModeEXT( VkCommandBuffer          commandBuffer,
-                                                             VkPrwpokingVertexModeEXT prwpokingVertexMode ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetProvokingVertexModeEXT( VkCommandBuffer          commandBuffer,
+                                                             VkProvokingVertexModeEXT provokingVertexMode ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetPrwpokingVertexModeEXT( commandBuffer, prwpokingVertexMode );
+        return ::vkCmdSetProvokingVertexModeEXT( commandBuffer, provokingVertexMode );
       }
 
       VULKAN_HPP_INLINE void vkCmdSetLineRasterizationModeEXT( VkCommandBuffer            commandBuffer,
@@ -7427,33 +7427,33 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkCmdSetViewportSwizzleNV( commandBuffer, firstViewport, viewportCount, pViewportSwizzles );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetCwperageToColorEnableNV( VkCommandBuffer commandBuffer, VkBool32 cwperageToColorEnable ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetCoverageToColorEnableNV( VkCommandBuffer commandBuffer, VkBool32 coverageToColorEnable ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetCwperageToColorEnableNV( commandBuffer, cwperageToColorEnable );
+        return ::vkCmdSetCoverageToColorEnableNV( commandBuffer, coverageToColorEnable );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetCwperageToColorLocationNV( VkCommandBuffer commandBuffer, uint32_t cwperageToColorLocation ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetCoverageToColorLocationNV( VkCommandBuffer commandBuffer, uint32_t coverageToColorLocation ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetCwperageToColorLocationNV( commandBuffer, cwperageToColorLocation );
+        return ::vkCmdSetCoverageToColorLocationNV( commandBuffer, coverageToColorLocation );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetCwperageModulationModeNV( VkCommandBuffer            commandBuffer,
-                                                               VkCwperageModulationModeNV cwperageModulationMode ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetCoverageModulationModeNV( VkCommandBuffer            commandBuffer,
+                                                               VkCoverageModulationModeNV coverageModulationMode ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetCwperageModulationModeNV( commandBuffer, cwperageModulationMode );
+        return ::vkCmdSetCoverageModulationModeNV( commandBuffer, coverageModulationMode );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetCwperageModulationTableEnableNV( VkCommandBuffer commandBuffer,
-                                                                      VkBool32        cwperageModulationTableEnable ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetCoverageModulationTableEnableNV( VkCommandBuffer commandBuffer,
+                                                                      VkBool32        coverageModulationTableEnable ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetCwperageModulationTableEnableNV( commandBuffer, cwperageModulationTableEnable );
+        return ::vkCmdSetCoverageModulationTableEnableNV( commandBuffer, coverageModulationTableEnable );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetCwperageModulationTableNV( VkCommandBuffer commandBuffer,
-                                                                uint32_t        cwperageModulationTableCount,
-                                                                float const *   pCwperageModulationTable ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetCoverageModulationTableNV( VkCommandBuffer commandBuffer,
+                                                                uint32_t        coverageModulationTableCount,
+                                                                float const *   pCoverageModulationTable ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetCwperageModulationTableNV( commandBuffer, cwperageModulationTableCount, pCwperageModulationTable );
+        return ::vkCmdSetCoverageModulationTableNV( commandBuffer, coverageModulationTableCount, pCoverageModulationTable );
       }
 
       VULKAN_HPP_INLINE void vkCmdSetShadingRateImageEnableNV( VkCommandBuffer commandBuffer, VkBool32 shadingRateImageEnable ) const VULKAN_HPP_NOEXCEPT
@@ -7467,10 +7467,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         return ::vkCmdSetRepresentativeFragmentTestEnableNV( commandBuffer, representativeFragmentTestEnable );
       }
 
-      VULKAN_HPP_INLINE void vkCmdSetCwperageReductionModeNV( VkCommandBuffer           commandBuffer,
-                                                              VkCwperageReductionModeNV cwperageReductionMode ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdSetCoverageReductionModeNV( VkCommandBuffer           commandBuffer,
+                                                              VkCoverageReductionModeNV coverageReductionMode ) const VULKAN_HPP_NOEXCEPT
       {
-        return ::vkCmdSetCwperageReductionModeNV( commandBuffer, cwperageReductionMode );
+        return ::vkCmdSetCoverageReductionModeNV( commandBuffer, coverageReductionMode );
       }
 
       //=== VK_ARM_tensors ===
@@ -8427,7 +8427,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   template <class T, class U = T>
   VULKAN_HPP_CONSTEXPR_14 VULKAN_HPP_INLINE T exchange( T & obj, U && newValue )
   {
-    T oldValue = std::mwpe( obj );
+    T oldValue = std::move( obj );
     obj        = std::forward<U>( newValue );
     return oldValue;
   }
@@ -8724,12 +8724,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   class ErrorCategoryImpl : public std::error_category
   {
   public:
-    virtual char const * name() const VULKAN_HPP_NOEXCEPT wperride
+    virtual char const * name() const VULKAN_HPP_NOEXCEPT override
     {
       return VULKAN_HPP_NAMESPACE_STRING "::Result";
     }
 
-    virtual std::string message( int ev ) const wperride
+    virtual std::string message( int ev ) const override
     {
 #  if defined( VULKAN_HPP_NO_TO_STRING )
       return std::to_string( ev );
@@ -9200,11 +9200,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     }
 
 #ifdef VULKAN_HPP_HAS_NOEXCEPT
-    ResultValue( Result r, T && v ) VULKAN_HPP_NOEXCEPT( VULKAN_HPP_NOEXCEPT( T( std::mwpe( v ) ) ) )
+    ResultValue( Result r, T && v ) VULKAN_HPP_NOEXCEPT( VULKAN_HPP_NOEXCEPT( T( std::move( v ) ) ) )
 #else
     ResultValue( Result r, T && v )
 #endif
-      : result( r ), value( std::mwpe( v ) )
+      : result( r ), value( std::move( v ) )
     {
     }
 
@@ -9218,7 +9218,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     std::tuple<Result, T> asTuple() &&
     {
-      return std::make_tuple( result, std::mwpe( value ) );
+      return std::make_tuple( result, std::move( value ) );
     }
 
     // std::expected-look alike
@@ -9331,15 +9331,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 #  ifdef VULKAN_HPP_EXPECTED
       if ( result == Result::eSuccess )
       {
-        return std::mwpe( data );
+        return std::move( data );
       }
       return VULKAN_HPP_UNEXPECTED( result );
 #  else
-      return ResultValue<T>( result, std::mwpe( data ) );
+      return ResultValue<T>( result, std::move( data ) );
 #  endif
 #else
       ignore( result );
-      return std::mwpe( data );
+      return std::move( data );
 #endif
     }
   }  // namespace detail
@@ -9977,9 +9977,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto GOOGLEDisplayTimingSpecVersion   = VK_GOOGLE_DISPLAY_TIMING_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto GOOGLEDisplayTimingExtensionName = VK_GOOGLE_DISPLAY_TIMING_EXTENSION_NAME;
 
-  //=== VK_NV_sample_mask_wperride_cwperage ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVSampleMaskWperrideCwperageSpecVersion   = VK_NV_SAMPLE_MASK_WPERRIDE_CWPERAGE_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVSampleMaskWperrideCwperageExtensionName = VK_NV_SAMPLE_MASK_WPERRIDE_CWPERAGE_EXTENSION_NAME;
+  //=== VK_NV_sample_mask_override_coverage ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVSampleMaskOverrideCoverageSpecVersion   = VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVSampleMaskOverrideCoverageExtensionName = VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE_EXTENSION_NAME;
 
   //=== VK_NV_geometry_shader_passthrough ===
   VULKAN_HPP_CONSTEXPR_INLINE auto NVGeometryShaderPassthroughSpecVersion   = VK_NV_GEOMETRY_SHADER_PASSTHROUGH_SPEC_VERSION;
@@ -10177,9 +10177,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTBlendOperationAdvancedSpecVersion   = VK_EXT_BLEND_OPERATION_ADVANCED_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTBlendOperationAdvancedExtensionName = VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME;
 
-  //=== VK_NV_fragment_cwperage_to_color ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVFragmentCwperageToColorSpecVersion   = VK_NV_FRAGMENT_CWPERAGE_TO_COLOR_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVFragmentCwperageToColorExtensionName = VK_NV_FRAGMENT_CWPERAGE_TO_COLOR_EXTENSION_NAME;
+  //=== VK_NV_fragment_coverage_to_color ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVFragmentCoverageToColorSpecVersion   = VK_NV_FRAGMENT_COVERAGE_TO_COLOR_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVFragmentCoverageToColorExtensionName = VK_NV_FRAGMENT_COVERAGE_TO_COLOR_EXTENSION_NAME;
 
   //=== VK_KHR_acceleration_structure ===
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRAccelerationStructureSpecVersion   = VK_KHR_ACCELERATION_STRUCTURE_SPEC_VERSION;
@@ -10205,9 +10205,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto NVShaderSmBuiltinsSpecVersion   = VK_NV_SHADER_SM_BUILTINS_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto NVShaderSmBuiltinsExtensionName = VK_NV_SHADER_SM_BUILTINS_EXTENSION_NAME;
 
-  //=== VK_EXT_post_depth_cwperage ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto EXTPostDepthCwperageSpecVersion   = VK_EXT_POST_DEPTH_CWPERAGE_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto EXTPostDepthCwperageExtensionName = VK_EXT_POST_DEPTH_CWPERAGE_EXTENSION_NAME;
+  //=== VK_EXT_post_depth_coverage ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTPostDepthCoverageSpecVersion   = VK_EXT_POST_DEPTH_COVERAGE_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTPostDepthCoverageExtensionName = VK_EXT_POST_DEPTH_COVERAGE_EXTENSION_NAME;
 
   //=== VK_KHR_sampler_ycbcr_conversion ===
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRSamplerYcbcrConversionSpecVersion   = VK_KHR_SAMPLER_YCBCR_CONVERSION_SPEC_VERSION;
@@ -10319,9 +10319,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRGlobalPrioritySpecVersion   = VK_KHR_GLOBAL_PRIORITY_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRGlobalPriorityExtensionName = VK_KHR_GLOBAL_PRIORITY_EXTENSION_NAME;
 
-  //=== VK_AMD_memory_wperallocation_behavior ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto AMDMemoryWperallocationBehaviorSpecVersion   = VK_AMD_MEMORY_WPERALLOCATION_BEHAVIOR_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto AMDMemoryWperallocationBehaviorExtensionName = VK_AMD_MEMORY_WPERALLOCATION_BEHAVIOR_EXTENSION_NAME;
+  //=== VK_AMD_memory_overallocation_behavior ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto AMDMemoryOverallocationBehaviorSpecVersion   = VK_AMD_MEMORY_OVERALLOCATION_BEHAVIOR_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto AMDMemoryOverallocationBehaviorExtensionName = VK_AMD_MEMORY_OVERALLOCATION_BEHAVIOR_EXTENSION_NAME;
 
   //=== VK_EXT_vertex_attribute_divisor ===
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTVertexAttributeDivisorSpecVersion   = VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_SPEC_VERSION;
@@ -10529,9 +10529,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto NVCooperativeMatrixSpecVersion   = VK_NV_COOPERATIVE_MATRIX_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto NVCooperativeMatrixExtensionName = VK_NV_COOPERATIVE_MATRIX_EXTENSION_NAME;
 
-  //=== VK_NV_cwperage_reduction_mode ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVCwperageReductionModeSpecVersion   = VK_NV_CWPERAGE_REDUCTION_MODE_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVCwperageReductionModeExtensionName = VK_NV_CWPERAGE_REDUCTION_MODE_EXTENSION_NAME;
+  //=== VK_NV_coverage_reduction_mode ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVCoverageReductionModeSpecVersion   = VK_NV_COVERAGE_REDUCTION_MODE_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVCoverageReductionModeExtensionName = VK_NV_COVERAGE_REDUCTION_MODE_EXTENSION_NAME;
 
   //=== VK_EXT_fragment_shader_interlock ===
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTFragmentShaderInterlockSpecVersion   = VK_EXT_FRAGMENT_SHADER_INTERLOCK_SPEC_VERSION;
@@ -10545,9 +10545,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRUniformBufferStandardLayoutSpecVersion   = VK_KHR_UNIFORM_BUFFER_STANDARD_LAYOUT_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRUniformBufferStandardLayoutExtensionName = VK_KHR_UNIFORM_BUFFER_STANDARD_LAYOUT_EXTENSION_NAME;
 
-  //=== VK_EXT_prwpoking_vertex ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto EXTPrwpokingVertexSpecVersion   = VK_EXT_PRWPOKING_VERTEX_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto EXTPrwpokingVertexExtensionName = VK_EXT_PRWPOKING_VERTEX_EXTENSION_NAME;
+  //=== VK_EXT_provoking_vertex ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTProvokingVertexSpecVersion   = VK_EXT_PROVOKING_VERTEX_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTProvokingVertexExtensionName = VK_EXT_PROVOKING_VERTEX_EXTENSION_NAME;
 
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
   //=== VK_EXT_full_screen_exclusive ===
@@ -11345,9 +11345,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRMaintenance6SpecVersion   = VK_KHR_MAINTENANCE_6_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRMaintenance6ExtensionName = VK_KHR_MAINTENANCE_6_EXTENSION_NAME;
 
-  //=== VK_NV_descriptor_pool_wperallocation ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVDescriptorPoolWperallocationSpecVersion   = VK_NV_DESCRIPTOR_POOL_WPERALLOCATION_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto NVDescriptorPoolWperallocationExtensionName = VK_NV_DESCRIPTOR_POOL_WPERALLOCATION_EXTENSION_NAME;
+  //=== VK_NV_descriptor_pool_overallocation ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVDescriptorPoolOverallocationSpecVersion   = VK_NV_DESCRIPTOR_POOL_OVERALLOCATION_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVDescriptorPoolOverallocationExtensionName = VK_NV_DESCRIPTOR_POOL_OVERALLOCATION_EXTENSION_NAME;
 
   //=== VK_QCOM_tile_memory_heap ===
   VULKAN_HPP_CONSTEXPR_INLINE auto QCOMTileMemoryHeapSpecVersion   = VK_QCOM_TILE_MEMORY_HEAP_SPEC_VERSION;
@@ -12691,8 +12691,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct PhysicalDeviceBlendOperationAdvancedPropertiesEXT;
   struct PipelineColorBlendAdvancedStateCreateInfoEXT;
 
-  //=== VK_NV_fragment_cwperage_to_color ===
-  struct PipelineCwperageToColorStateCreateInfoNV;
+  //=== VK_NV_fragment_coverage_to_color ===
+  struct PipelineCoverageToColorStateCreateInfoNV;
 
   //=== VK_KHR_acceleration_structure ===
   union DeviceOrHostAddressKHR;
@@ -12734,7 +12734,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct PhysicalDeviceRayQueryFeaturesKHR;
 
   //=== VK_NV_framebuffer_mixed_samples ===
-  struct PipelineCwperageModulationStateCreateInfoNV;
+  struct PipelineCoverageModulationStateCreateInfoNV;
 
   //=== VK_NV_shader_sm_builtins ===
   struct PhysicalDeviceShaderSMBuiltinsPropertiesNV;
@@ -12813,8 +12813,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct VideoDecodeH265PictureInfoKHR;
   struct VideoDecodeH265DpbSlotInfoKHR;
 
-  //=== VK_AMD_memory_wperallocation_behavior ===
-  struct DeviceMemoryWperallocationCreateInfoAMD;
+  //=== VK_AMD_memory_overallocation_behavior ===
+  struct DeviceMemoryOverallocationCreateInfoAMD;
 
   //=== VK_EXT_vertex_attribute_divisor ===
   struct PhysicalDeviceVertexAttributeDivisorPropertiesEXT;
@@ -12866,7 +12866,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   using QueryPoolCreateInfoINTEL = QueryPoolPerformanceQueryCreateInfoINTEL;
   struct PerformanceMarkerInfoINTEL;
   struct PerformanceStreamMarkerInfoINTEL;
-  struct PerformanceWperrideInfoINTEL;
+  struct PerformanceOverrideInfoINTEL;
   struct PerformanceConfigurationAcquireInfoINTEL;
 
   //=== VK_EXT_pci_bus_info ===
@@ -12949,9 +12949,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct PhysicalDeviceCooperativeMatrixFeaturesNV;
   struct PhysicalDeviceCooperativeMatrixPropertiesNV;
 
-  //=== VK_NV_cwperage_reduction_mode ===
-  struct PhysicalDeviceCwperageReductionModeFeaturesNV;
-  struct PipelineCwperageReductionStateCreateInfoNV;
+  //=== VK_NV_coverage_reduction_mode ===
+  struct PhysicalDeviceCoverageReductionModeFeaturesNV;
+  struct PipelineCoverageReductionStateCreateInfoNV;
   struct FramebufferMixedSamplesCombinationNV;
 
   //=== VK_EXT_fragment_shader_interlock ===
@@ -12960,10 +12960,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   //=== VK_EXT_ycbcr_image_arrays ===
   struct PhysicalDeviceYcbcrImageArraysFeaturesEXT;
 
-  //=== VK_EXT_prwpoking_vertex ===
-  struct PhysicalDevicePrwpokingVertexFeaturesEXT;
-  struct PhysicalDevicePrwpokingVertexPropertiesEXT;
-  struct PipelineRasterizationPrwpokingVertexStateCreateInfoEXT;
+  //=== VK_EXT_provoking_vertex ===
+  struct PhysicalDeviceProvokingVertexFeaturesEXT;
+  struct PhysicalDeviceProvokingVertexPropertiesEXT;
+  struct PipelineRasterizationProvokingVertexStateCreateInfoEXT;
 
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
   //=== VK_EXT_full_screen_exclusive ===
@@ -13781,8 +13781,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct SetDescriptorBufferOffsetsInfoEXT;
   struct BindDescriptorBufferEmbeddedSamplersInfoEXT;
 
-  //=== VK_NV_descriptor_pool_wperallocation ===
-  struct PhysicalDeviceDescriptorPoolWperallocationFeaturesNV;
+  //=== VK_NV_descriptor_pool_overallocation ===
+  struct PhysicalDeviceDescriptorPoolOverallocationFeaturesNV;
 
   //=== VK_QCOM_tile_memory_heap ===
   struct PhysicalDeviceTileMemoryHeapFeaturesQCOM;
@@ -13876,13 +13876,13 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct PhysicalDeviceClusterAccelerationStructurePropertiesNV;
   struct ClusterAccelerationStructureClustersBottomLevelInputNV;
   struct ClusterAccelerationStructureTriangleClusterInputNV;
-  struct ClusterAccelerationStructureMwpeObjectsInputNV;
+  struct ClusterAccelerationStructureMoveObjectsInputNV;
   union ClusterAccelerationStructureOpInputNV;
   struct ClusterAccelerationStructureInputInfoNV;
   struct ClusterAccelerationStructureCommandsInfoNV;
   struct StridedDeviceAddressNV;
   struct ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV;
-  struct ClusterAccelerationStructureMwpeObjectsInfoNV;
+  struct ClusterAccelerationStructureMoveObjectsInfoNV;
   struct ClusterAccelerationStructureBuildClustersBottomLevelInfoNV;
   struct ClusterAccelerationStructureBuildTriangleClusterInfoNV;
   struct ClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV;
@@ -17946,9 +17946,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
-  //=== VK_NV_fragment_cwperage_to_color ===
+  //=== VK_NV_fragment_coverage_to_color ===
   template <>
-  struct StructExtends<PipelineCwperageToColorStateCreateInfoNV, PipelineMultisampleStateCreateInfo>
+  struct StructExtends<PipelineCoverageToColorStateCreateInfoNV, PipelineMultisampleStateCreateInfo>
   {
     enum
     {
@@ -18051,7 +18051,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_NV_framebuffer_mixed_samples ===
   template <>
-  struct StructExtends<PipelineCwperageModulationStateCreateInfoNV, PipelineMultisampleStateCreateInfo>
+  struct StructExtends<PipelineCoverageModulationStateCreateInfoNV, PipelineMultisampleStateCreateInfo>
   {
     enum
     {
@@ -18443,9 +18443,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
-  //=== VK_AMD_memory_wperallocation_behavior ===
+  //=== VK_AMD_memory_overallocation_behavior ===
   template <>
-  struct StructExtends<DeviceMemoryWperallocationCreateInfoAMD, DeviceCreateInfo>
+  struct StructExtends<DeviceMemoryOverallocationCreateInfoAMD, DeviceCreateInfo>
   {
     enum
     {
@@ -19112,9 +19112,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
-  //=== VK_NV_cwperage_reduction_mode ===
+  //=== VK_NV_coverage_reduction_mode ===
   template <>
-  struct StructExtends<PhysicalDeviceCwperageReductionModeFeaturesNV, PhysicalDeviceFeatures2>
+  struct StructExtends<PhysicalDeviceCoverageReductionModeFeaturesNV, PhysicalDeviceFeatures2>
   {
     enum
     {
@@ -19123,7 +19123,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   };
 
   template <>
-  struct StructExtends<PhysicalDeviceCwperageReductionModeFeaturesNV, DeviceCreateInfo>
+  struct StructExtends<PhysicalDeviceCoverageReductionModeFeaturesNV, DeviceCreateInfo>
   {
     enum
     {
@@ -19132,7 +19132,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   };
 
   template <>
-  struct StructExtends<PipelineCwperageReductionStateCreateInfoNV, PipelineMultisampleStateCreateInfo>
+  struct StructExtends<PipelineCoverageReductionStateCreateInfoNV, PipelineMultisampleStateCreateInfo>
   {
     enum
     {
@@ -19178,9 +19178,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
-  //=== VK_EXT_prwpoking_vertex ===
+  //=== VK_EXT_provoking_vertex ===
   template <>
-  struct StructExtends<PhysicalDevicePrwpokingVertexFeaturesEXT, PhysicalDeviceFeatures2>
+  struct StructExtends<PhysicalDeviceProvokingVertexFeaturesEXT, PhysicalDeviceFeatures2>
   {
     enum
     {
@@ -19189,7 +19189,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   };
 
   template <>
-  struct StructExtends<PhysicalDevicePrwpokingVertexFeaturesEXT, DeviceCreateInfo>
+  struct StructExtends<PhysicalDeviceProvokingVertexFeaturesEXT, DeviceCreateInfo>
   {
     enum
     {
@@ -19198,7 +19198,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   };
 
   template <>
-  struct StructExtends<PhysicalDevicePrwpokingVertexPropertiesEXT, PhysicalDeviceProperties2>
+  struct StructExtends<PhysicalDeviceProvokingVertexPropertiesEXT, PhysicalDeviceProperties2>
   {
     enum
     {
@@ -19207,7 +19207,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   };
 
   template <>
-  struct StructExtends<PipelineRasterizationPrwpokingVertexStateCreateInfoEXT, PipelineRasterizationStateCreateInfo>
+  struct StructExtends<PipelineRasterizationProvokingVertexStateCreateInfoEXT, PipelineRasterizationStateCreateInfo>
   {
     enum
     {
@@ -23811,9 +23811,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
-  //=== VK_NV_descriptor_pool_wperallocation ===
+  //=== VK_NV_descriptor_pool_overallocation ===
   template <>
-  struct StructExtends<PhysicalDeviceDescriptorPoolWperallocationFeaturesNV, PhysicalDeviceFeatures2>
+  struct StructExtends<PhysicalDeviceDescriptorPoolOverallocationFeaturesNV, PhysicalDeviceFeatures2>
   {
     enum
     {
@@ -23822,7 +23822,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   };
 
   template <>
-  struct StructExtends<PhysicalDeviceDescriptorPoolWperallocationFeaturesNV, DeviceCreateInfo>
+  struct StructExtends<PhysicalDeviceDescriptorPoolOverallocationFeaturesNV, DeviceCreateInfo>
   {
     enum
     {
@@ -27376,7 +27376,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       PFN_vkUninitializePerformanceApiINTEL       vkUninitializePerformanceApiINTEL       = 0;
       PFN_vkCmdSetPerformanceMarkerINTEL          vkCmdSetPerformanceMarkerINTEL          = 0;
       PFN_vkCmdSetPerformanceStreamMarkerINTEL    vkCmdSetPerformanceStreamMarkerINTEL    = 0;
-      PFN_vkCmdSetPerformanceWperrideINTEL        vkCmdSetPerformanceWperrideINTEL        = 0;
+      PFN_vkCmdSetPerformanceOverrideINTEL        vkCmdSetPerformanceOverrideINTEL        = 0;
       PFN_vkAcquirePerformanceConfigurationINTEL  vkAcquirePerformanceConfigurationINTEL  = 0;
       PFN_vkReleasePerformanceConfigurationINTEL  vkReleasePerformanceConfigurationINTEL  = 0;
       PFN_vkQueueSetPerformanceConfigurationINTEL vkQueueSetPerformanceConfigurationINTEL = 0;
@@ -27419,7 +27419,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       //=== VK_NV_cooperative_matrix ===
       PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = 0;
 
-      //=== VK_NV_cwperage_reduction_mode ===
+      //=== VK_NV_coverage_reduction_mode ===
       PFN_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV = 0;
 
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
@@ -27779,7 +27779,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       PFN_vkCmdSetPolygonModeEXT                      vkCmdSetPolygonModeEXT                      = 0;
       PFN_vkCmdSetRasterizationSamplesEXT             vkCmdSetRasterizationSamplesEXT             = 0;
       PFN_vkCmdSetSampleMaskEXT                       vkCmdSetSampleMaskEXT                       = 0;
-      PFN_vkCmdSetAlphaToCwperageEnableEXT            vkCmdSetAlphaToCwperageEnableEXT            = 0;
+      PFN_vkCmdSetAlphaToCoverageEnableEXT            vkCmdSetAlphaToCoverageEnableEXT            = 0;
       PFN_vkCmdSetAlphaToOneEnableEXT                 vkCmdSetAlphaToOneEnableEXT                 = 0;
       PFN_vkCmdSetLogicOpEnableEXT                    vkCmdSetLogicOpEnableEXT                    = 0;
       PFN_vkCmdSetColorBlendEnableEXT                 vkCmdSetColorBlendEnableEXT                 = 0;
@@ -27788,24 +27788,24 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       PFN_vkCmdSetTessellationDomainOriginEXT         vkCmdSetTessellationDomainOriginEXT         = 0;
       PFN_vkCmdSetRasterizationStreamEXT              vkCmdSetRasterizationStreamEXT              = 0;
       PFN_vkCmdSetConservativeRasterizationModeEXT    vkCmdSetConservativeRasterizationModeEXT    = 0;
-      PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT vkCmdSetExtraPrimitiveWperestimationSizeEXT = 0;
+      PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT vkCmdSetExtraPrimitiveOverestimationSizeEXT = 0;
       PFN_vkCmdSetDepthClipEnableEXT                  vkCmdSetDepthClipEnableEXT                  = 0;
       PFN_vkCmdSetSampleLocationsEnableEXT            vkCmdSetSampleLocationsEnableEXT            = 0;
       PFN_vkCmdSetColorBlendAdvancedEXT               vkCmdSetColorBlendAdvancedEXT               = 0;
-      PFN_vkCmdSetPrwpokingVertexModeEXT              vkCmdSetPrwpokingVertexModeEXT              = 0;
+      PFN_vkCmdSetProvokingVertexModeEXT              vkCmdSetProvokingVertexModeEXT              = 0;
       PFN_vkCmdSetLineRasterizationModeEXT            vkCmdSetLineRasterizationModeEXT            = 0;
       PFN_vkCmdSetLineStippleEnableEXT                vkCmdSetLineStippleEnableEXT                = 0;
       PFN_vkCmdSetDepthClipNegativeOneToOneEXT        vkCmdSetDepthClipNegativeOneToOneEXT        = 0;
       PFN_vkCmdSetViewportWScalingEnableNV            vkCmdSetViewportWScalingEnableNV            = 0;
       PFN_vkCmdSetViewportSwizzleNV                   vkCmdSetViewportSwizzleNV                   = 0;
-      PFN_vkCmdSetCwperageToColorEnableNV             vkCmdSetCwperageToColorEnableNV             = 0;
-      PFN_vkCmdSetCwperageToColorLocationNV           vkCmdSetCwperageToColorLocationNV           = 0;
-      PFN_vkCmdSetCwperageModulationModeNV            vkCmdSetCwperageModulationModeNV            = 0;
-      PFN_vkCmdSetCwperageModulationTableEnableNV     vkCmdSetCwperageModulationTableEnableNV     = 0;
-      PFN_vkCmdSetCwperageModulationTableNV           vkCmdSetCwperageModulationTableNV           = 0;
+      PFN_vkCmdSetCoverageToColorEnableNV             vkCmdSetCoverageToColorEnableNV             = 0;
+      PFN_vkCmdSetCoverageToColorLocationNV           vkCmdSetCoverageToColorLocationNV           = 0;
+      PFN_vkCmdSetCoverageModulationModeNV            vkCmdSetCoverageModulationModeNV            = 0;
+      PFN_vkCmdSetCoverageModulationTableEnableNV     vkCmdSetCoverageModulationTableEnableNV     = 0;
+      PFN_vkCmdSetCoverageModulationTableNV           vkCmdSetCoverageModulationTableNV           = 0;
       PFN_vkCmdSetShadingRateImageEnableNV            vkCmdSetShadingRateImageEnableNV            = 0;
       PFN_vkCmdSetRepresentativeFragmentTestEnableNV  vkCmdSetRepresentativeFragmentTestEnableNV  = 0;
-      PFN_vkCmdSetCwperageReductionModeNV             vkCmdSetCwperageReductionModeNV             = 0;
+      PFN_vkCmdSetCoverageReductionModeNV             vkCmdSetCoverageReductionModeNV             = 0;
 
       //=== VK_ARM_tensors ===
       PFN_vkCreateTensorARM                              vkCreateTensorARM                              = 0;
@@ -28988,7 +28988,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkCmdSetPerformanceMarkerINTEL    = PFN_vkCmdSetPerformanceMarkerINTEL( vkGetInstanceProcAddr( instance, "vkCmdSetPerformanceMarkerINTEL" ) );
         vkCmdSetPerformanceStreamMarkerINTEL =
           PFN_vkCmdSetPerformanceStreamMarkerINTEL( vkGetInstanceProcAddr( instance, "vkCmdSetPerformanceStreamMarkerINTEL" ) );
-        vkCmdSetPerformanceWperrideINTEL = PFN_vkCmdSetPerformanceWperrideINTEL( vkGetInstanceProcAddr( instance, "vkCmdSetPerformanceWperrideINTEL" ) );
+        vkCmdSetPerformanceOverrideINTEL = PFN_vkCmdSetPerformanceOverrideINTEL( vkGetInstanceProcAddr( instance, "vkCmdSetPerformanceOverrideINTEL" ) );
         vkAcquirePerformanceConfigurationINTEL =
           PFN_vkAcquirePerformanceConfigurationINTEL( vkGetInstanceProcAddr( instance, "vkAcquirePerformanceConfigurationINTEL" ) );
         vkReleasePerformanceConfigurationINTEL =
@@ -29043,7 +29043,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkGetPhysicalDeviceCooperativeMatrixPropertiesNV =
           PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV" ) );
 
-        //=== VK_NV_cwperage_reduction_mode ===
+        //=== VK_NV_coverage_reduction_mode ===
         vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV = PFN_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(
           vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV" ) );
 
@@ -29499,7 +29499,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkCmdSetPolygonModeEXT           = PFN_vkCmdSetPolygonModeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetPolygonModeEXT" ) );
         vkCmdSetRasterizationSamplesEXT  = PFN_vkCmdSetRasterizationSamplesEXT( vkGetInstanceProcAddr( instance, "vkCmdSetRasterizationSamplesEXT" ) );
         vkCmdSetSampleMaskEXT            = PFN_vkCmdSetSampleMaskEXT( vkGetInstanceProcAddr( instance, "vkCmdSetSampleMaskEXT" ) );
-        vkCmdSetAlphaToCwperageEnableEXT = PFN_vkCmdSetAlphaToCwperageEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetAlphaToCwperageEnableEXT" ) );
+        vkCmdSetAlphaToCoverageEnableEXT = PFN_vkCmdSetAlphaToCoverageEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetAlphaToCoverageEnableEXT" ) );
         vkCmdSetAlphaToOneEnableEXT      = PFN_vkCmdSetAlphaToOneEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetAlphaToOneEnableEXT" ) );
         vkCmdSetLogicOpEnableEXT         = PFN_vkCmdSetLogicOpEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetLogicOpEnableEXT" ) );
         vkCmdSetColorBlendEnableEXT      = PFN_vkCmdSetColorBlendEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetColorBlendEnableEXT" ) );
@@ -29510,28 +29510,28 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkCmdSetRasterizationStreamEXT = PFN_vkCmdSetRasterizationStreamEXT( vkGetInstanceProcAddr( instance, "vkCmdSetRasterizationStreamEXT" ) );
         vkCmdSetConservativeRasterizationModeEXT =
           PFN_vkCmdSetConservativeRasterizationModeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetConservativeRasterizationModeEXT" ) );
-        vkCmdSetExtraPrimitiveWperestimationSizeEXT =
-          PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetExtraPrimitiveWperestimationSizeEXT" ) );
+        vkCmdSetExtraPrimitiveOverestimationSizeEXT =
+          PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetExtraPrimitiveOverestimationSizeEXT" ) );
         vkCmdSetDepthClipEnableEXT       = PFN_vkCmdSetDepthClipEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetDepthClipEnableEXT" ) );
         vkCmdSetSampleLocationsEnableEXT = PFN_vkCmdSetSampleLocationsEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetSampleLocationsEnableEXT" ) );
         vkCmdSetColorBlendAdvancedEXT    = PFN_vkCmdSetColorBlendAdvancedEXT( vkGetInstanceProcAddr( instance, "vkCmdSetColorBlendAdvancedEXT" ) );
-        vkCmdSetPrwpokingVertexModeEXT   = PFN_vkCmdSetPrwpokingVertexModeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetPrwpokingVertexModeEXT" ) );
+        vkCmdSetProvokingVertexModeEXT   = PFN_vkCmdSetProvokingVertexModeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetProvokingVertexModeEXT" ) );
         vkCmdSetLineRasterizationModeEXT = PFN_vkCmdSetLineRasterizationModeEXT( vkGetInstanceProcAddr( instance, "vkCmdSetLineRasterizationModeEXT" ) );
         vkCmdSetLineStippleEnableEXT     = PFN_vkCmdSetLineStippleEnableEXT( vkGetInstanceProcAddr( instance, "vkCmdSetLineStippleEnableEXT" ) );
         vkCmdSetDepthClipNegativeOneToOneEXT =
           PFN_vkCmdSetDepthClipNegativeOneToOneEXT( vkGetInstanceProcAddr( instance, "vkCmdSetDepthClipNegativeOneToOneEXT" ) );
         vkCmdSetViewportWScalingEnableNV  = PFN_vkCmdSetViewportWScalingEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetViewportWScalingEnableNV" ) );
         vkCmdSetViewportSwizzleNV         = PFN_vkCmdSetViewportSwizzleNV( vkGetInstanceProcAddr( instance, "vkCmdSetViewportSwizzleNV" ) );
-        vkCmdSetCwperageToColorEnableNV   = PFN_vkCmdSetCwperageToColorEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetCwperageToColorEnableNV" ) );
-        vkCmdSetCwperageToColorLocationNV = PFN_vkCmdSetCwperageToColorLocationNV( vkGetInstanceProcAddr( instance, "vkCmdSetCwperageToColorLocationNV" ) );
-        vkCmdSetCwperageModulationModeNV  = PFN_vkCmdSetCwperageModulationModeNV( vkGetInstanceProcAddr( instance, "vkCmdSetCwperageModulationModeNV" ) );
-        vkCmdSetCwperageModulationTableEnableNV =
-          PFN_vkCmdSetCwperageModulationTableEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetCwperageModulationTableEnableNV" ) );
-        vkCmdSetCwperageModulationTableNV = PFN_vkCmdSetCwperageModulationTableNV( vkGetInstanceProcAddr( instance, "vkCmdSetCwperageModulationTableNV" ) );
+        vkCmdSetCoverageToColorEnableNV   = PFN_vkCmdSetCoverageToColorEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetCoverageToColorEnableNV" ) );
+        vkCmdSetCoverageToColorLocationNV = PFN_vkCmdSetCoverageToColorLocationNV( vkGetInstanceProcAddr( instance, "vkCmdSetCoverageToColorLocationNV" ) );
+        vkCmdSetCoverageModulationModeNV  = PFN_vkCmdSetCoverageModulationModeNV( vkGetInstanceProcAddr( instance, "vkCmdSetCoverageModulationModeNV" ) );
+        vkCmdSetCoverageModulationTableEnableNV =
+          PFN_vkCmdSetCoverageModulationTableEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetCoverageModulationTableEnableNV" ) );
+        vkCmdSetCoverageModulationTableNV = PFN_vkCmdSetCoverageModulationTableNV( vkGetInstanceProcAddr( instance, "vkCmdSetCoverageModulationTableNV" ) );
         vkCmdSetShadingRateImageEnableNV  = PFN_vkCmdSetShadingRateImageEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetShadingRateImageEnableNV" ) );
         vkCmdSetRepresentativeFragmentTestEnableNV =
           PFN_vkCmdSetRepresentativeFragmentTestEnableNV( vkGetInstanceProcAddr( instance, "vkCmdSetRepresentativeFragmentTestEnableNV" ) );
-        vkCmdSetCwperageReductionModeNV = PFN_vkCmdSetCwperageReductionModeNV( vkGetInstanceProcAddr( instance, "vkCmdSetCwperageReductionModeNV" ) );
+        vkCmdSetCoverageReductionModeNV = PFN_vkCmdSetCoverageReductionModeNV( vkGetInstanceProcAddr( instance, "vkCmdSetCoverageReductionModeNV" ) );
 
         //=== VK_ARM_tensors ===
         vkCreateTensorARM                = PFN_vkCreateTensorARM( vkGetInstanceProcAddr( instance, "vkCreateTensorARM" ) );
@@ -30471,7 +30471,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkCmdSetPerformanceMarkerINTEL    = PFN_vkCmdSetPerformanceMarkerINTEL( vkGetDeviceProcAddr( device, "vkCmdSetPerformanceMarkerINTEL" ) );
         vkCmdSetPerformanceStreamMarkerINTEL =
           PFN_vkCmdSetPerformanceStreamMarkerINTEL( vkGetDeviceProcAddr( device, "vkCmdSetPerformanceStreamMarkerINTEL" ) );
-        vkCmdSetPerformanceWperrideINTEL = PFN_vkCmdSetPerformanceWperrideINTEL( vkGetDeviceProcAddr( device, "vkCmdSetPerformanceWperrideINTEL" ) );
+        vkCmdSetPerformanceOverrideINTEL = PFN_vkCmdSetPerformanceOverrideINTEL( vkGetDeviceProcAddr( device, "vkCmdSetPerformanceOverrideINTEL" ) );
         vkAcquirePerformanceConfigurationINTEL =
           PFN_vkAcquirePerformanceConfigurationINTEL( vkGetDeviceProcAddr( device, "vkAcquirePerformanceConfigurationINTEL" ) );
         vkReleasePerformanceConfigurationINTEL =
@@ -30916,7 +30916,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkCmdSetPolygonModeEXT              = PFN_vkCmdSetPolygonModeEXT( vkGetDeviceProcAddr( device, "vkCmdSetPolygonModeEXT" ) );
         vkCmdSetRasterizationSamplesEXT     = PFN_vkCmdSetRasterizationSamplesEXT( vkGetDeviceProcAddr( device, "vkCmdSetRasterizationSamplesEXT" ) );
         vkCmdSetSampleMaskEXT               = PFN_vkCmdSetSampleMaskEXT( vkGetDeviceProcAddr( device, "vkCmdSetSampleMaskEXT" ) );
-        vkCmdSetAlphaToCwperageEnableEXT    = PFN_vkCmdSetAlphaToCwperageEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetAlphaToCwperageEnableEXT" ) );
+        vkCmdSetAlphaToCoverageEnableEXT    = PFN_vkCmdSetAlphaToCoverageEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetAlphaToCoverageEnableEXT" ) );
         vkCmdSetAlphaToOneEnableEXT         = PFN_vkCmdSetAlphaToOneEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetAlphaToOneEnableEXT" ) );
         vkCmdSetLogicOpEnableEXT            = PFN_vkCmdSetLogicOpEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetLogicOpEnableEXT" ) );
         vkCmdSetColorBlendEnableEXT         = PFN_vkCmdSetColorBlendEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetColorBlendEnableEXT" ) );
@@ -30926,28 +30926,28 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         vkCmdSetRasterizationStreamEXT      = PFN_vkCmdSetRasterizationStreamEXT( vkGetDeviceProcAddr( device, "vkCmdSetRasterizationStreamEXT" ) );
         vkCmdSetConservativeRasterizationModeEXT =
           PFN_vkCmdSetConservativeRasterizationModeEXT( vkGetDeviceProcAddr( device, "vkCmdSetConservativeRasterizationModeEXT" ) );
-        vkCmdSetExtraPrimitiveWperestimationSizeEXT =
-          PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT( vkGetDeviceProcAddr( device, "vkCmdSetExtraPrimitiveWperestimationSizeEXT" ) );
+        vkCmdSetExtraPrimitiveOverestimationSizeEXT =
+          PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT( vkGetDeviceProcAddr( device, "vkCmdSetExtraPrimitiveOverestimationSizeEXT" ) );
         vkCmdSetDepthClipEnableEXT       = PFN_vkCmdSetDepthClipEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetDepthClipEnableEXT" ) );
         vkCmdSetSampleLocationsEnableEXT = PFN_vkCmdSetSampleLocationsEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetSampleLocationsEnableEXT" ) );
         vkCmdSetColorBlendAdvancedEXT    = PFN_vkCmdSetColorBlendAdvancedEXT( vkGetDeviceProcAddr( device, "vkCmdSetColorBlendAdvancedEXT" ) );
-        vkCmdSetPrwpokingVertexModeEXT   = PFN_vkCmdSetPrwpokingVertexModeEXT( vkGetDeviceProcAddr( device, "vkCmdSetPrwpokingVertexModeEXT" ) );
+        vkCmdSetProvokingVertexModeEXT   = PFN_vkCmdSetProvokingVertexModeEXT( vkGetDeviceProcAddr( device, "vkCmdSetProvokingVertexModeEXT" ) );
         vkCmdSetLineRasterizationModeEXT = PFN_vkCmdSetLineRasterizationModeEXT( vkGetDeviceProcAddr( device, "vkCmdSetLineRasterizationModeEXT" ) );
         vkCmdSetLineStippleEnableEXT     = PFN_vkCmdSetLineStippleEnableEXT( vkGetDeviceProcAddr( device, "vkCmdSetLineStippleEnableEXT" ) );
         vkCmdSetDepthClipNegativeOneToOneEXT =
           PFN_vkCmdSetDepthClipNegativeOneToOneEXT( vkGetDeviceProcAddr( device, "vkCmdSetDepthClipNegativeOneToOneEXT" ) );
         vkCmdSetViewportWScalingEnableNV  = PFN_vkCmdSetViewportWScalingEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetViewportWScalingEnableNV" ) );
         vkCmdSetViewportSwizzleNV         = PFN_vkCmdSetViewportSwizzleNV( vkGetDeviceProcAddr( device, "vkCmdSetViewportSwizzleNV" ) );
-        vkCmdSetCwperageToColorEnableNV   = PFN_vkCmdSetCwperageToColorEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetCwperageToColorEnableNV" ) );
-        vkCmdSetCwperageToColorLocationNV = PFN_vkCmdSetCwperageToColorLocationNV( vkGetDeviceProcAddr( device, "vkCmdSetCwperageToColorLocationNV" ) );
-        vkCmdSetCwperageModulationModeNV  = PFN_vkCmdSetCwperageModulationModeNV( vkGetDeviceProcAddr( device, "vkCmdSetCwperageModulationModeNV" ) );
-        vkCmdSetCwperageModulationTableEnableNV =
-          PFN_vkCmdSetCwperageModulationTableEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetCwperageModulationTableEnableNV" ) );
-        vkCmdSetCwperageModulationTableNV = PFN_vkCmdSetCwperageModulationTableNV( vkGetDeviceProcAddr( device, "vkCmdSetCwperageModulationTableNV" ) );
+        vkCmdSetCoverageToColorEnableNV   = PFN_vkCmdSetCoverageToColorEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetCoverageToColorEnableNV" ) );
+        vkCmdSetCoverageToColorLocationNV = PFN_vkCmdSetCoverageToColorLocationNV( vkGetDeviceProcAddr( device, "vkCmdSetCoverageToColorLocationNV" ) );
+        vkCmdSetCoverageModulationModeNV  = PFN_vkCmdSetCoverageModulationModeNV( vkGetDeviceProcAddr( device, "vkCmdSetCoverageModulationModeNV" ) );
+        vkCmdSetCoverageModulationTableEnableNV =
+          PFN_vkCmdSetCoverageModulationTableEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetCoverageModulationTableEnableNV" ) );
+        vkCmdSetCoverageModulationTableNV = PFN_vkCmdSetCoverageModulationTableNV( vkGetDeviceProcAddr( device, "vkCmdSetCoverageModulationTableNV" ) );
         vkCmdSetShadingRateImageEnableNV  = PFN_vkCmdSetShadingRateImageEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetShadingRateImageEnableNV" ) );
         vkCmdSetRepresentativeFragmentTestEnableNV =
           PFN_vkCmdSetRepresentativeFragmentTestEnableNV( vkGetDeviceProcAddr( device, "vkCmdSetRepresentativeFragmentTestEnableNV" ) );
-        vkCmdSetCwperageReductionModeNV = PFN_vkCmdSetCwperageReductionModeNV( vkGetDeviceProcAddr( device, "vkCmdSetCwperageReductionModeNV" ) );
+        vkCmdSetCoverageReductionModeNV = PFN_vkCmdSetCoverageReductionModeNV( vkGetDeviceProcAddr( device, "vkCmdSetCoverageReductionModeNV" ) );
 
         //=== VK_ARM_tensors ===
         vkCreateTensorARM                = PFN_vkCreateTensorARM( vkGetDeviceProcAddr( device, "vkCreateTensorARM" ) );

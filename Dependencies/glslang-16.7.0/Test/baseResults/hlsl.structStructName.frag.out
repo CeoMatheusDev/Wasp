@@ -13,7 +13,7 @@ gl_FragCoord origin is upper left
 0:4  Function Definition: main( ( temp void)
 0:4    Function Parameters: 
 0:?     Sequence
-0:4      mwpe second child to first child ( temp int)
+0:4      move second child to first child ( temp int)
 0:?         '@entryPointOutput' (layout( location=0) out int)
 0:4        Function Call: @main( ( temp int)
 0:?   Linker Objects
@@ -37,7 +37,7 @@ gl_FragCoord origin is upper left
 0:4  Function Definition: main( ( temp void)
 0:4    Function Parameters: 
 0:?     Sequence
-0:4      mwpe second child to first child ( temp int)
+0:4      move second child to first child ( temp int)
 0:?         '@entryPointOutput' (layout( location=0) out int)
 0:4        Function Call: @main( ( temp int)
 0:?   Linker Objects

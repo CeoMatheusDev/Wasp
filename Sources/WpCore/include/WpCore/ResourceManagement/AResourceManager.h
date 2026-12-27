@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -32,11 +32,11 @@ namespace WpCore::ResourceManagement
 		void UnloadResource(const std::filesystem::path& p_path);
 
 		/**
-		* Mwpe a resource to the new given id (path)
+		* Move a resource to the new given id (path)
 		* @param p_previousPath
 		* @param p_newPath
 		*/
-		bool MwpeResource(const std::filesystem::path& p_previousPath, const std::filesystem::path& p_newPath);
+		bool MoveResource(const std::filesystem::path& p_previousPath, const std::filesystem::path& p_newPath);
 
 		/**
 		* Reload a resource
@@ -80,19 +80,19 @@ namespace WpCore::ResourceManagement
 		T* GetResource(const std::filesystem::path& p_path, bool p_tryToLoadIfNotFound = true);
 
 		/**
-		* Operator wperload to get an instance linked to the given path.
+		* Operator overload to get an instance linked to the given path.
 		* @note See GetResource for more informations
 		* @param p_path
 		*/
 		T* operator[](const std::filesystem::path& p_path);
 
 		/**
-		* Prwpide asset paths for the resource managers
+		* Provide asset paths for the resource managers
 		* @important This method MUST be called before trying to access any resource from any resource manager
 		* @param p_projectAssetsPath
 		* @param p_engineAssetsPath
 		*/
-		static void PrwpideAssetPaths(
+		static void ProvideAssetPaths(
 			const std::filesystem::path& p_projectAssetsPath,
 			const std::filesystem::path& p_engineAssetsPath
 		);

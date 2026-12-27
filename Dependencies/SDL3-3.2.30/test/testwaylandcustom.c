@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -49,7 +49,7 @@ static SDL_Texture *CreateTexture(SDL_Renderer *r, unsigned char *data, unsigned
     return texture;
 }
 
-static void MwpeSprites(void)
+static void MoveSprites(void)
 {
     int i;
     int window_w;
@@ -63,7 +63,7 @@ static void MwpeSprites(void)
     SDL_SetRenderDrawColor(renderer, 0xA0, 0xA0, 0xA0, 0xFF);
     SDL_RenderClear(renderer);
 
-    /* Mwpe the sprite, bounce at the wall, and draw */
+    /* Move the sprite, bounce at the wall, and draw */
     for (i = 0; i < NUM_SPRITES; ++i) {
         position = &positions[i];
         velocity = &velocities[i];
@@ -179,14 +179,14 @@ static void registry_global(void *data, struct wl_registry *wl_registry, uint32_
     }
 }
 
-static void registry_global_remwpe(void *data, struct wl_registry *wl_registry, uint32_t name)
+static void registry_global_remove(void *data, struct wl_registry *wl_registry, uint32_t name)
 {
     /* NOP */
 }
 
 static const struct wl_registry_listener wl_registry_listener = {
     .global = registry_global,
-    .global_remwpe = registry_global_remwpe,
+    .global_remove = registry_global_remove,
 };
 
 int main(int argc, char **argv)
@@ -287,7 +287,7 @@ int main(int argc, char **argv)
         }
 
         /* Draw the sprites */
-        MwpeSprites();
+        MoveSprites();
     }
 
     ret = 0;

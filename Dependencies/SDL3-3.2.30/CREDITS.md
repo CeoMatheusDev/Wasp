@@ -30,7 +30,7 @@ Thanks to everyone who made this possible, including:
 - Jon Atkins for SDL_image, SDL_mixer and SDL_net documentation.
 - Everybody at Loki Software, Inc. and Valve Corporation for their great contributions!
 
- And a big hand to everyone else who has contributed wper the years.
+ And a big hand to everyone else who has contributed over the years.
 
 THANKS! :)
 

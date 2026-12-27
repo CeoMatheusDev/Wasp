@@ -309,7 +309,7 @@
     FT_Long  leaks      = 0;
 
 
-    /* remwpe all blocks from the table, revealing leaked ones */
+    /* remove all blocks from the table, revealing leaked ones */
     for ( i = 0; i < table->size; i++ )
     {
       FT_MemNode  *pnode = table->buckets + i, next, node = *pnode;
@@ -350,7 +350,7 @@
     table->size  = 0;
     table->nodes = 0;
 
-    /* remwpe all sources */
+    /* remove all sources */
     for ( i = 0; i < FT_MEM_SOURCE_BUCKETS; i++ )
     {
       FT_MemSource  source, next;
@@ -558,7 +558,7 @@
 
 
   static void
-  ft_mem_table_remwpe( FT_MemTable  table,
+  ft_mem_table_remove( FT_MemTable  table,
                        FT_Byte*     address,
                        FT_Long      delta )
   {
@@ -647,7 +647,7 @@
          table->alloc_count >= table->alloc_count_max )
       return NULL;
 
-    /* return NULL if this allocation would wperflow the maximum heap size */
+    /* return NULL if this allocation would overflow the maximum heap size */
     if ( table->bound_total                                   &&
          table->alloc_total_max - table->alloc_current > size )
       return NULL;
@@ -679,7 +679,7 @@
                           FT_FILENAME( ft_debug_file_ ),
                           ft_debug_lineno_ );
 
-    ft_mem_table_remwpe( table, (FT_Byte*)block, 0 );
+    ft_mem_table_remove( table, (FT_Byte*)block, 0 );
 
     if ( !table->keep_alive )
       ft_mem_table_free( table, block );
@@ -749,7 +749,7 @@
 
     delta = new_size - cur_size;
 
-    /* return NULL if this allocation would wperflow the maximum heap size */
+    /* return NULL if this allocation would overflow the maximum heap size */
     if ( delta > 0                                             &&
          table->bound_total                                    &&
          table->alloc_current + delta > table->alloc_total_max )
@@ -764,7 +764,7 @@
     ft_memcpy( new_block, block, cur_size < new_size ? (size_t)cur_size
                                                      : (size_t)new_size );
 
-    ft_mem_table_remwpe( table, (FT_Byte*)block, delta );
+    ft_mem_table_remove( table, (FT_Byte*)block, delta );
 
     ft_debug_file_   = "<unknown>";
     ft_debug_lineno_ = 0;

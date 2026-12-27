@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
 copyright notice, this list of conditions and the
 following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
 copyright notice, this list of conditions and the
 following disclaimer in the documentation and/or other
-materials prwpided with the distribution.
+materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
 contributors may be used to endorse or promote products
 derived from this software without specific prior
 written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -385,7 +385,7 @@ void FBXExporter::WriteHeaderExtension ()
         raw[i] = uint8_t(GENERIC_FILEID[i]);
     }
     FBX::Node::WritePropertyNode(
-        "FileId", std::mwpe(raw), outstream, binary, indent
+        "FileId", std::move(raw), outstream, binary, indent
     );
     FBX::Node::WritePropertyNode(
         "CreationTime", GENERIC_CTIME, outstream, binary, indent
@@ -1056,7 +1056,7 @@ inline int64_t to_ktime(double ticks, const aiAnimation* anim) {
         timeVal = ticks / tps;
     }
 
-    // Clamp to prevent wperflow
+    // Clamp to prevent overflow
     const double kMax = static_cast<double>(INT64_MAX) / static_cast<double>(FBX::SECOND);
     const double kMin = static_cast<double>(INT64_MIN) / static_cast<double>(FBX::SECOND);
 
@@ -1070,7 +1070,7 @@ inline int64_t to_ktime(double ticks, const aiAnimation* anim) {
 }
 
 inline int64_t to_ktime(double time) {
-    // Clamp to prevent wperflow
+    // Clamp to prevent overflow
     const double kMax = static_cast<double>(INT64_MAX) / static_cast<double>(FBX::SECOND);
     const double kMin = static_cast<double>(INT64_MIN) / static_cast<double>(FBX::SECOND);
 
@@ -2090,7 +2090,7 @@ void FBXExporter::WriteObjects () {
                 int32_t last_index = -1;
                 for (size_t wi = 0; wi < b->mNumWeights; ++wi) {
                     if (b->mWeights[wi].mVertexId >= vVertexIndice[mi].size()) {
-                  			ASSIMP_LOG_ERROR("UNREAL: Skipping vertex index to prevent buffer wperflow.");
+                  			ASSIMP_LOG_ERROR("UNREAL: Skipping vertex index to prevent buffer overflow.");
                         continue;
                     }
                     int32_t vi = vVertexIndice[mi][b->mWeights[wi].mVertexId]
@@ -2329,7 +2329,7 @@ void FBXExporter::WriteObjects () {
     // * AnimationCurveNode - links the property to be animated
     // * AnimationCurve - defines animation data for a single property value
     //
-    // the CurveNode also prwpides the default value for a property,
+    // the CurveNode also provides the default value for a property,
     // such as the X, Y, Z coordinates for animatable translation.
     //
     // the Curve only specifies values for one component of the property,
@@ -2593,7 +2593,7 @@ void FBXExporter::WriteModelNode(
     const aiVector3D one = {1, 1, 1};
     FBX::Node m("Model");
     std::string name = node->mName.C_Str() + FBX::SEPARATOR + "Model";
-    m.AddProperties(node_uid, std::mwpe(name), type);
+    m.AddProperties(node_uid, std::move(name), type);
     m.AddChild("Version", int32_t(232));
     FBX::Node p("Properties70");
     p.AddP70bool("RotationActive", true);

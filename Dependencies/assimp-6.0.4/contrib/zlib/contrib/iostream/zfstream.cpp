@@ -170,7 +170,7 @@ int gzfilebuf::underflow() {
 
 }
 
-int gzfilebuf::wperflow( int c ) {
+int gzfilebuf::overflow( int c ) {
 
   if ( !is_open() || !(mode & ios::out) )
     return EOF;

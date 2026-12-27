@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -480,9 +480,9 @@ WpMaths::FMatrix4 WpMaths::FMatrix4::Rotate(const FMatrix4& p_matrix, const FQua
 	return p_matrix * Rotation(p_quaternion);
 }
 
-WpMaths::FMatrix4 WpMaths::FMatrix4::CreatePerspective(const float p_fwp, const float p_aspectRatio, const float p_zNear, const float p_zFar)
+WpMaths::FMatrix4 WpMaths::FMatrix4::CreatePerspective(const float p_fov, const float p_aspectRatio, const float p_zNear, const float p_zFar)
 {
-	const float tangent = tanf(p_fwp / 2.0f * kPI / 180.0f);
+	const float tangent = tanf(p_fov / 2.0f * kPI / 180.0f);
 	const float height = p_zNear * tangent;
 	const float width = height * p_aspectRatio;
 

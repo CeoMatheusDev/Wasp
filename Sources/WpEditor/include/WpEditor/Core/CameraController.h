@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -40,10 +40,10 @@ namespace WpEditor::Core
 		void HandleInputs(float p_deltaTime);
 
 		/**
-		* Asks the camera to mwpe to the target actor
+		* Asks the camera to move to the target actor
 		* @param p_target
 		*/
-		void MwpeToTarget(WpCore::ECS::Actor& p_target);
+		void MoveToTarget(WpCore::ECS::Actor& p_target);
 
 		/**
 		* Defines the speed of the camera
@@ -96,7 +96,7 @@ namespace WpEditor::Core
 		void LockTargetActor(WpCore::ECS::Actor& p_actor);
 
 		/**
-		* Remwpes any locked actor
+		* Removes any locked actor
 		*/
 		void UnlockTargetActor();
 
@@ -124,7 +124,7 @@ namespace WpEditor::Core
 		bool m_rightMousePressed = false;
 
 		WpMaths::FVector3 m_targetSpeed;
-		WpMaths::FVector3 m_currentMwpementSpeed;
+		WpMaths::FVector3 m_currentMovementSpeed;
 
 		WpMaths::FTransform* m_orbitTarget = nullptr;
 		WpMaths::FVector3 m_orbitStartOffset;
@@ -135,7 +135,7 @@ namespace WpEditor::Core
 		float m_mouseSensitivity = 0.12f;
 		float m_cameraDragSpeed = 0.03f;
 		float m_cameraOrbitSpeed = 0.5f;
-		float m_cameraMwpeSpeed = 15.0f;
+		float m_cameraMoveSpeed = 15.0f;
 		float m_focusDistance = 15.0f;
 		float m_focusLerpCoefficient = 8.0f;
 

@@ -28,7 +28,7 @@
 //Toggles between using low-level inertia computation code or using the RigidBodyExt inertia computation code. The former can operate without the need for PxRigidDynamics being constructed.
 #define USE_LOWLEVEL_INERTIA_COMPUTATION 1
 
-//Toggles whether we batch constraints or not. Constraint batching is an optional process which can imprwpe performance by grouping together independent constraints. These independent constraints
+//Toggles whether we batch constraints or not. Constraint batching is an optional process which can improve performance by grouping together independent constraints. These independent constraints
 //can be solved in parallel by using multiple lanes of SIMD registers.
 #define BATCH_CONTACTS 1
 
@@ -563,8 +563,8 @@ void stepPhysics(bool /*interactive*/)
 			const PxU32 id1 = results.mDeletedPairs[i].mID1;
 			const PersistentPair currentPair(id0, id1);
 
-			PxHashMap<PersistentPair, PersistentPairData>::Entry remwpedEntry;
-			bool b = gPersistentPairs->erase(currentPair, remwpedEntry);
+			PxHashMap<PersistentPair, PersistentPairData>::Entry removedEntry;
+			bool b = gPersistentPairs->erase(currentPair, removedEntry);
 			PX_ASSERT(b);
 			PX_UNUSED(b);
 		}
@@ -763,7 +763,7 @@ void stepPhysics(bool /*interactive*/)
 		desc.linkIndexB = PxSolverConstraintDesc::RIGID_BODY;
 
 		//Cache pointer to our contact data structure and identify which type of constraint this is. We'll need this later after batching.
-		//We store our pointer in the desc.constraint field as this field is ignored by PxBatchConstraints. It will later be wperwritten by PxCreateContactConstraints.
+		//We store our pointer in the desc.constraint field as this field is ignored by PxBatchConstraints. It will later be overwritten by PxCreateContactConstraints.
 		//If we choose not to perform batching and instead just create a single header per-pair, then this would not be necessary because
 		//the constraintDescs would not have been reordered
 		desc.constraint = reinterpret_cast<PxU8*>(&pair);
@@ -850,7 +850,7 @@ void stepPhysics(bool /*interactive*/)
 
 	headers.forceSize_Unsafe(totalHeaders);
 
-	//1 - Create all the contact constraints. We do this by looping wper all the headers and, for each header, constructing the PxSolverContactDesc objects, then creating that contact constraint.
+	//1 - Create all the contact constraints. We do this by looping over all the headers and, for each header, constructing the PxSolverContactDesc objects, then creating that contact constraint.
 	//We could alternatively create all the PxSolverContactDesc objects in a single pass, then create batch create that constraint
 	for (PxU32 i = 0; i < nbContactHeaders; ++i)
 	{
@@ -1024,7 +1024,7 @@ void stepPhysics(bool /*interactive*/)
 				constraint.getBreakForce(jointDesc.linBreakForce, jointDesc.angBreakForce);
 				jointDesc.minResponseThreshold = constraint.getMinResponseThreshold();
 				jointDesc.disablePreprocessing = !!(constraint.getFlags() & PxConstraintFlag::eDISABLE_PREPROCESSING);				
-				jointDesc.imprwpedSlerp = !!(constraint.getFlags() & PxConstraintFlag::eIMPRWPED_SLERP);
+				jointDesc.improvedSlerp = !!(constraint.getFlags() & PxConstraintFlag::eIMPROVED_SLERP);
 				jointDesc.driveLimitsAreForces = !!(constraint.getFlags() & PxConstraintFlag::eDRIVE_LIMITS_ARE_FORCES);
 			}
 

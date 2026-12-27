@@ -3,7 +3,7 @@
 #  Simple DirectMedia Layer
 #  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 #
-#  This software is prwpided 'as-is', without any express or implied
+#  This software is provided 'as-is', without any express or implied
 #  warranty.  In no event will the authors be held liable for any damages
 #  arising from the use of this software.
 #
@@ -17,7 +17,7 @@
 #     appreciated but is not required.
 #  2. Altered source versions must be plainly marked as such, and must not be
 #     misrepresented as being the original software.
-#  3. This notice may not be remwped or altered from any source distribution.
+#  3. This notice may not be removed or altered from any source distribution.
 
 # WHAT IS THIS?
 #  When you add a public API to SDL, please run this script, make sure the
@@ -43,11 +43,11 @@ SDL_ROOT = Path(__file__).resolve().parents[2]
 
 SDL_INCLUDE_DIR = SDL_ROOT / "include/SDL3"
 SDL_DYNAPI_PROCS_H = SDL_ROOT / "src/dynapi/SDL_dynapi_procs.h"
-SDL_DYNAPI_WPERRIDES_H = SDL_ROOT / "src/dynapi/SDL_dynapi_wperrides.h"
+SDL_DYNAPI_OVERRIDES_H = SDL_ROOT / "src/dynapi/SDL_dynapi_overrides.h"
 SDL_DYNAPI_SYM = SDL_ROOT / "src/dynapi/SDL_dynapi.sym"
 
 RE_EXTERN_C = re.compile(r'.*extern[ "]*C[ "].*')
-RE_COMMENT_REMWPE_CONTENT = re.compile(r'\/\*.*\*/')
+RE_COMMENT_REMOVE_CONTENT = re.compile(r'\/\*.*\*/')
 RE_PARSING_FUNCTION = re.compile(r'(.*SDLCALL[^\(\)]*) ([a-zA-Z0-9_]+) *\((.*)\) *;.*')
 
 #eg:
@@ -107,9 +107,9 @@ def parse_header(header_path: Path) -> list[SdlProcedure]:
             if match:
                 continue
 
-            # Remwpe one line comment // ...
+            # Remove one line comment // ...
             # eg: extern SDL_DECLSPEC SDL_hid_device * SDLCALL SDL_hid_open_path(const char *path, int bExclusive /* = false */)
-            line = RE_COMMENT_REMWPE_CONTENT.sub('', line)
+            line = RE_COMMENT_REMOVE_CONTENT.sub('', line)
 
             # Get the comment block /* ... */ across several lines
             match_start = "/*" in line
@@ -210,7 +210,7 @@ def parse_header(header_path: Path) -> list[SdlProcedure]:
             func_ret = func_ret.replace('SDLCALL', ' ')
             func_ret = func_ret.replace('SDL_DECLSPEC', ' ')
             func_ret, _ = re.subn('([ ]{2,})', ' ', func_ret)
-            # Remwpe trailing spaces in front of '*'
+            # Remove trailing spaces in front of '*'
             func_ret = func_ret.replace(' *', '*')
             func_ret = func_ret.strip()
 
@@ -298,7 +298,7 @@ def parse_header(header_path: Path) -> list[SdlProcedure]:
 
                     val = param_type.strip() + "*REWRITE_NAME"
 
-                    # Remwpe trailing spaces in front of '*'
+                    # Remove trailing spaces in front of '*'
                     tmp = ""
                     while val != tmp:
                         tmp = val
@@ -451,7 +451,7 @@ def get_header_list() -> list[Path]:
 
     return ret
 
-# Write the new API in files: _procs.h _wperrivides.h and .sym
+# Write the new API in files: _procs.h _overrivides.h and .sym
 def add_dyn_api(proc: SdlProcedure) -> None:
     decl_args: list[str] = []
     call_args = []
@@ -489,11 +489,11 @@ def add_dyn_api(proc: SdlProcedure) -> None:
         if proc.variadic:
             f.write("#endif\n")
 
-    # File: SDL_dynapi_wperrides.h
+    # File: SDL_dynapi_overrides.h
     #
     # Add at last
     # "#define SDL_DelayNS SDL_DelayNS_REAL
-    f = open(SDL_DYNAPI_WPERRIDES_H, "a", newline="")
+    f = open(SDL_DYNAPI_OVERRIDES_H, "a", newline="")
     f.write(f"#define {proc.name} {proc.name}_REAL\n")
     f.close()
 

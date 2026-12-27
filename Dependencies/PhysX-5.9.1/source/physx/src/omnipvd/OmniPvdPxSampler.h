@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -87,7 +87,7 @@ public:
 	~NpOmniPvdSceneClient();	
 
 	////////////////////////////////////////////////////////////////////////////////
-	// Regarding the frame sampling strategy, the WPD frames start at (1:odd) with the first
+	// Regarding the frame sampling strategy, the OVD frames start at (1:odd) with the first
 	// one being a pre-Sim frame, for the setup calls done on the NpScene, in the constructor
 	// as well as any user set operations once the scene was created, but not yet simulated.
 	// 
@@ -119,13 +119,13 @@ public:
 	void addRigidDynamicReset(const physx::PxRigidDynamic* rigidDynamic);
 	void addRigidDynamicForceReset(const physx::PxRigidDynamic* rigidDynamic);
 	void addRigidDynamicTorqueReset(const physx::PxRigidDynamic* rigidDynamic);
-	void remwpeRigidDynamicReset(const physx::PxRigidDynamic* rigidDynamic);
+	void removeRigidDynamicReset(const physx::PxRigidDynamic* rigidDynamic);
 	
 	void addArticulationFromLinkFlagChangeReset(const physx::PxArticulationLink* link);
 	void addArticulationLinksForceReset(const physx::PxArticulationReducedCoordinate* articulation);
 	void addArticulationLinksTorqueReset(const physx::PxArticulationReducedCoordinate* articulation);
 	void addArticulationJointsForceReset(const physx::PxArticulationReducedCoordinate* articulation);
-	void remwpeArticulationReset(const physx::PxArticulationReducedCoordinate* articulation);
+	void removeArticulationReset(const physx::PxArticulationReducedCoordinate* articulation);
 	
 	void resetForces();
 
@@ -159,9 +159,9 @@ public:
 	static OmniPvdPxSampler* getSamplingInstance();
 
 	void onObjectAdd(const physx::PxBase& object);
-	void onObjectRemwpe(const physx::PxBase& object);
+	void onObjectRemove(const physx::PxBase& object);
 	
-	virtual void reportError(physx::PxErrorCode::Enum code, const char* message, const char* file, int line) PX_WPERRIDE;
+	virtual void reportError(physx::PxErrorCode::Enum code, const char* message, const char* file, int line) PX_OVERRIDE;
 };
 
 

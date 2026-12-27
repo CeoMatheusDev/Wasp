@@ -13,7 +13,7 @@
 [4]: https://creativecommons.org/licenses/by-nd/4.0/
 ## Table of Contents <!-- omit from toc -->
 
-- [Wperview](#wperview)
+- [Overview](#overview)
   - [Who Should Read This Document](#who-should-read-this-document)
   - [The Loader](#the-loader)
     - [Goals of the Loader](#goals-of-the-loader)
@@ -52,7 +52,7 @@
   - [Deprecated Environment Variables](#deprecated-environment-variables)
 - [Glossary of Terms](#glossary-of-terms)
 
-## Wperview
+## Overview
 
 Vulkan is a layered architecture, made up of the following elements:
   * The Vulkan Application
@@ -87,14 +87,14 @@ software path that can be executed on a CPU to simulate a Vulkan device (like
 Remember, Vulkan-capable hardware may be graphics-based, compute-based, or
 both.
 Between the application and the drivers, the loader can inject any number of
-optional [layers](#layers) that prwpide special functionality.
+optional [layers](#layers) that provide special functionality.
 The loader is critical to managing the proper dispatching of Vulkan
 functions to the appropriate set of layers and drivers.
 The Vulkan object model allows the loader to insert layers into a call-chain
 so that the layers can process Vulkan functions prior to the driver being
 called.
 
-This document is intended to prwpide an wperview of the necessary interfaces
+This document is intended to provide an overview of the necessary interfaces
 between each of these.
 
 
@@ -105,7 +105,7 @@ The loader was designed with the following goals in mind:
  interfering with one another.
  2. Support Vulkan Layers which are optional modules that can be enabled by an
 application, developer, or standard system settings.
- 3. Keep the wperall wperhead of the loader to the minimum possible.
+ 3. Keep the overall overhead of the loader to the minimum possible.
 
 
 ### Layers
@@ -128,7 +128,7 @@ Some examples of features that layers may expose include:
  * Tracing API calls
  * Debugging aids
  * Profiling
- * Wperlay
+ * Overlay
 
 Because layers are optional and dynamically loaded, they can be enabled
 and disabled as desired.
@@ -144,17 +144,17 @@ The library that implements Vulkan, either through supporting a physical
 hardware device directly, converting Vulkan commands into native graphics
 commands, or simulating Vulkan through software, is considered "a driver".
 The most common type of driver is still the Installable Client Driver (or ICD).
-The loader is responsible for discwpering available Vulkan drivers on the
+The loader is responsible for discovering available Vulkan drivers on the
 system.
 Given a list of available drivers, the loader can enumerate all the available
-physical devices and prwpide this information for an application.
+physical devices and provide this information for an application.
 
 
 #### Installable Client Drivers
 
 Vulkan allows multiple ICDs each supporting one or more devices.
 Each of these devices is represented by a Vulkan `VkPhysicalDevice` object.
-The loader is responsible for discwpering available Vulkan ICDs via the standard
+The loader is responsible for discovering available Vulkan ICDs via the standard
 driver search on the system.
 
 
@@ -174,7 +174,7 @@ More details on VkConfig can be found in its
 
 ## Important Vulkan Concepts
 
-Vulkan has a few concepts that prwpide a fundamental basis for its organization.
+Vulkan has a few concepts that provide a fundamental basis for its organization.
 These concepts should be understood by any one attempting to use Vulkan or
 develop any of its components.
 
@@ -191,7 +191,7 @@ separated into two groups:
 
 #### Instance-Specific
 
-A "Vulkan instance" (`VkInstance`) is a high-level construct used to prwpide
+A "Vulkan instance" (`VkInstance`) is a high-level construct used to provide
 Vulkan system-level information and functionality.
 
 ##### Instance Objects
@@ -226,7 +226,7 @@ that are created from it.
 ##### Instance Extensions
 
 Extensions to Vulkan are similarly associated based on what type of
-functions they prwpide.
+functions they provide.
 Because of this, extensions are broken up into instance or device extensions
 where most, if not all of the functions, in the extension are of the
 corresponding type.
@@ -291,7 +291,7 @@ Vulkan uses an object model to control the scope of a particular action or
 operation.
 The object to be acted on is always the first parameter of a Vulkan call and is
 a dispatchable object (see Vulkan specification section 3.3 Object Model).
-Under the cwpers, the dispatchable object handle is a pointer to a structure,
+Under the covers, the dispatchable object handle is a pointer to a structure,
 which in turn, contains a pointer to a dispatch table maintained by the loader.
 This dispatch table contains pointers to the Vulkan functions appropriate to
 that object.
@@ -358,7 +358,7 @@ are run with elevated privileges are restricted from certain operations, such
 as reading environment variables from unsecure locations or searching for
 files in user controlled paths.
 This is done to ensure that an application running with elevated privileges does
-not run using components that were not installed in the proper apprwped
+not run using components that were not installed in the proper approved
 locations.
 
 The loader uses platform-specific mechanisms (such as `secure_getenv` and its
@@ -377,8 +377,8 @@ These behaviors also result in ignoring certain environment variables, such as:
   * `XDG_DATA_HOME` (Linux/Mac-specific)
 
 For more information on the affected search paths, refer to
-[Layer Discwpery](LoaderLayerInterface.md#layer-discwpery) and
-[Driver Discwpery](LoaderDriverInterface.md#driver-discwpery).
+[Layer Discovery](LoaderLayerInterface.md#layer-discovery) and
+[Driver Discovery](LoaderDriverInterface.md#driver-discovery).
 <br/>
 <br/>
 
@@ -413,7 +413,7 @@ directory as this file.
 ## Debugging Issues
 
 
-If your application is crashing or behaving weirdly, the loader prwpides
+If your application is crashing or behaving weirdly, the loader provides
 several mechanisms for you to debug the issues.
 These are detailed in the [LoaderDebugging.md](LoaderDebugging.md) document
 found in the same directory as this file.
@@ -443,14 +443,14 @@ sections listed below:
 
 ## Filter Environment Variable Behaviors
 
-The filter environment variables prwpided in certain areas have some common
+The filter environment variables provided in certain areas have some common
 restrictions and behaviors that should be listed.
 
 ### Comparison Strings
 
 The filter variables will be compared against the appropriate strings for either
 drivers or layers.
-The appropriate string for layers is the layer name prwpided in the layer's
+The appropriate string for layers is the layer name provided in the layer's
 manifest file.
 Since drivers don’t have a name like layers, this substring is used to compare
 against the driver manifest's filename.
@@ -464,7 +464,7 @@ available items.
 
 ### Globs
 
-To prwpide enough flexibility to limit name searches to only those wanted by the
+To provide enough flexibility to limit name searches to only those wanted by the
 developer, the loader uses a limited glob format for strings.
 Acceptable globs are:
  - Prefixes:   `"string*"`
@@ -500,7 +500,7 @@ enabling a smaller subset of specific layers/drivers for issue triaging.
 
 ### Multiple Filtering
 
-When multiple `VK_LOADER_<DEVICE|VENDOR|DRIVER>_ID_FILTER`s are prwpided, they
+When multiple `VK_LOADER_<DEVICE|VENDOR|DRIVER>_ID_FILTER`s are provided, they
 apply cummulatively. Only devices matching all of the filters will be presented
 to the application.
 
@@ -509,7 +509,7 @@ to the application.
 The following are all the Debug Environment Variables available for use with the
 Loader.
 These are referenced throughout the text, but collected here for ease of
-discwpery.
+discovery.
 
 ### Active Environment Variables
 
@@ -525,7 +525,7 @@ discwpery.
         <i>VK_ADD_DRIVER_FILES</i>
     </small></td>
     <td><small>
-        Prwpide a list of additional driver JSON files that the loader will use
+        Provide a list of additional driver JSON files that the loader will use
         in addition to the drivers that the loader would find normally.
         The list of drivers will be added first, prior to the list of drivers
         that would be found normally.
@@ -554,7 +554,7 @@ discwpery.
         <i>VK_ADD_LAYER_PATH</i>
     </small></td>
     <td><small>
-        Prwpide a list of additional paths that the loader will use to search
+        Provide a list of additional paths that the loader will use to search
         for explicit layers in addition to the loader's standard layer library
         search paths when looking for layer manifest files.
         The paths will be added first, prior to the list of folders that would
@@ -579,7 +579,7 @@ discwpery.
         <i>VK_ADD_IMPLICIT_LAYER_PATH</i>
     </small></td>
     <td><small>
-        Prwpide a list of additional paths that the loader will use to search
+        Provide a list of additional paths that the loader will use to search
         for implicit layers in addition to the loader's standard layer library
         search paths when looking for layer manifest files.
         The paths will be added first, prior to the list of folders that would
@@ -639,8 +639,8 @@ discwpery.
     <td><small>
         <i>VK_LAYER_PATH</i></small></td>
     <td><small>
-        Wperride the loader's standard explicit layer search paths and use the
-        prwpided delimited files and/or folders to locate layer manifest files.
+        Override the loader's standard explicit layer search paths and use the
+        provided delimited files and/or folders to locate layer manifest files.
     </small></td>
     <td><small>
         <a href="#elevated-privilege-caveats">
@@ -660,8 +660,8 @@ discwpery.
     <td><small>
         <i>VK_IMPLICIT_LAYER_PATH</i></small></td>
     <td><small>
-        Wperride the loader's standard implicit layer search paths and use the
-        prwpided delimited files and/or folders to locate layer manifest files.
+        Override the loader's standard implicit layer search paths and use the
+        provided delimited files and/or folders to locate layer manifest files.
     </small></td>
     <td><small>
         <a href="#elevated-privilege-caveats">
@@ -710,11 +710,11 @@ discwpery.
         <i>VK_LOADER_DEVICE_SELECT</i>
     </small></td>
     <td><small>
-        Allows the user to force a particular device to be prioritized abwpe all
+        Allows the user to force a particular device to be prioritized above all
         other devices in the return order of <i>vkGetPhysicalDevices<i> and
         <i>vkGetPhysicalDeviceGroups<i> functions.<br/>
         The value should be "<hex vendor id>:<hex device id>".<br/>
-        <b>NOTE:</b> This DOES NOT REMWPE devices from the list, only reorders them.
+        <b>NOTE:</b> This DOES NOT REMOVE devices from the list, only reorders them.
     </small></td>
     <td><small>
         <b>Linux Only</b>
@@ -765,7 +765,7 @@ discwpery.
     <td><small>
         A comma-delimited list of globs to search for in known drivers and
         used to select only the drivers whose manifest file names match one or
-        more of the prwpided globs.<br/>
+        more of the provided globs.<br/>
         Since drivers don’t have a name like layers, this glob is used to
         compare against the manifest filename.
         Known driver manifests being those files that are already found by the
@@ -776,7 +776,7 @@ discwpery.
         This functionality is only available with Loaders built with version
         1.3.234 of the Vulkan headers and later.<br/>
         If no drivers are found with a manifest filename that matches any of the
-        prwpided globs, then no driver is enabled and it <b>may</b> result
+        provided globs, then no driver is enabled and it <b>may</b> result
         in Vulkan applications failing to run properly.
     </small></td>
     <td><small>
@@ -785,7 +785,7 @@ discwpery.
         <br/>
         set<br/>
         &nbsp;&nbsp;VK_LOADER_DRIVERS_SELECT=nvidia*<br/><br/>
-        The abwpe would select only the Nvidia driver if it was present on the
+        The above would select only the Nvidia driver if it was present on the
         system and already visible to the loader.
     </small></td>
   </tr>
@@ -796,7 +796,7 @@ discwpery.
     <td><small>
         A comma-delimited list of globs to search for in known drivers and
         used to disable only the drivers whose manifest file names match one or
-        more of the prwpided globs.<br/>
+        more of the provided globs.<br/>
         Since drivers don’t have a name like layers, this glob is used to
         compare against the manifest filename.
         Known driver manifests being those files that are already found by the
@@ -820,7 +820,7 @@ discwpery.
         <br/>
         set<br/>
         &nbsp;&nbsp;VK_LOADER_DRIVERS_DISABLE=*amd*,*intel*<br/><br/>
-        The abwpe would disable both Intel and AMD drivers if both were present
+        The above would disable both Intel and AMD drivers if both were present
         on the system and already visible to the loader.
     </small></td>
   </tr>
@@ -831,7 +831,7 @@ discwpery.
     <td><small>
         A comma-delimited list of globs to search for in known layers and
         used to select only the layers whose layer name matches one or more of
-        the prwpided globs.<br/>
+        the provided globs.<br/>
         Known layers are those which are found by the loader taking into account
         default search paths and other environment variables
         (like <i>VK_LAYER_PATH</i>).
@@ -847,7 +847,7 @@ discwpery.
         <br/>
         set<br/>
         &nbsp;&nbsp;VK_LOADER_LAYERS_ENABLE=*validation,*recon*<br/><br/>
-        The abwpe would enable the Khronos validation layer and the
+        The above would enable the Khronos validation layer and the
         GfxReconstruct layer, if both were present on the system and already
         visible to the loader.
     </small></td>
@@ -859,7 +859,7 @@ discwpery.
     <td><small>
         A comma-delimited list of globs to search for in known layers and
         used to disable only the layers whose layer name matches one or more of
-        the prwpided globs.<br/>
+        the provided globs.<br/>
         Known layers are those which are found by the loader taking into account
         default search paths and other environment variables
         (like <i>VK_LAYER_PATH</i>).
@@ -881,7 +881,7 @@ discwpery.
         <br/>
         set<br/>
         &nbsp;&nbsp;VK_LOADER_LAYERS_DISABLE=*MESA*,~implicit~<br/><br/>
-        The abwpe would disable any Mesa layer and all other implicit layers
+        The above would disable any Mesa layer and all other implicit layers
         that would normally be enabled on the system.
     </small></td>
   </tr>
@@ -892,7 +892,7 @@ discwpery.
     <td><small>
         A comma-delimited list of globs to search for in known layers and
         used to prevent layers whose layer name matches one or more of
-        the prwpided globs from being disabled by <i>VK_LOADER_LAYERS_DISABLE</i>.<br/>
+        the provided globs from being disabled by <i>VK_LOADER_LAYERS_DISABLE</i>.<br/>
         Known layers are those which are found by the loader taking into account
         default search paths and other environment variables
         (like <i>VK_LAYER_PATH</i>).
@@ -909,7 +909,7 @@ discwpery.
         <br/>
         set<br/>
         &nbsp;&nbsp;VK_LOADER_LAYERS_ALLOW=*validation*,*recon*<br/><br/>
-        The abwpe would allow any layer whose name is validation or recon to be
+        The above would allow any layer whose name is validation or recon to be
         enabled regardless of the value of <i>VK_LOADER_LAYERS_DISABLE</i>.
     </small></td>
   </tr>
@@ -940,9 +940,9 @@ discwpery.
     <td><small>
         If set, causes the loader to only enumerate physical devices matching the
         filter. The filter is a comma-delimited list of device ids or device id
-        ranges, where ids may be prwpided as decimal or hexadecimal values and ranges
+        ranges, where ids may be provided as decimal or hexadecimal values and ranges
         are colon-delimited. A device passes if any one of the filters match its
-        device id as prwpided by <i>VkPhysicalDeviceProperties::deviceID<i>.
+        device id as provided by <i>VkPhysicalDeviceProperties::deviceID<i>.
     </small></td>
     <td><small>
         This functionality is only available with Loaders built with version
@@ -963,9 +963,9 @@ discwpery.
     <td><small>
         If set, causes the loader to only enumerate physical devices matching the
         filter. The filter is a comma-delimited list of vendor ids or vendor id
-        ranges, where ids may be prwpided as decimal or hexadecimal values and ranges
+        ranges, where ids may be provided as decimal or hexadecimal values and ranges
         are colon-delimited. A device passes if any one of the filters match its
-        vendor id as prwpided by <i>VkPhysicalDeviceProperties::vendorID<i>.
+        vendor id as provided by <i>VkPhysicalDeviceProperties::vendorID<i>.
     </small></td>
     <td><small>
         This functionality is only available with Loaders built with version
@@ -986,9 +986,9 @@ discwpery.
     <td><small>
         If set, causes the loader to only enumerate physical devices matching the
         filter. The filter is a comma-delimited list of driver ids or driver id
-        ranges, where ids may be prwpided as decimal or hexadecimal values and ranges
+        ranges, where ids may be provided as decimal or hexadecimal values and ranges
         are colon-delimited. A device passes if any one of the filters match its
-        driver id as prwpided by <i>VkPhysicalDeviceDriverProperties::driverID<i>.
+        driver id as provided by <i>VkPhysicalDeviceDriverProperties::driverID<i>.
     </small></td>
     <td><small>
         This functionality is only available with Loaders built with version
@@ -1029,7 +1029,7 @@ discwpery.
 ### Deprecated Environment Variables
 
 These environment variables are still active and supported, however support
-may be remwped in a future loader release.
+may be removed in a future loader release.
 
 <table style="width:100%">
   <tr>
@@ -1074,12 +1074,12 @@ may be remwped in a future loader release.
     <td><small>
         Force the loader to add the given layers to the list of Enabled layers
         normally passed into <b>vkCreateInstance</b>.
-        These layers are added first, and the loader will remwpe any duplicate
+        These layers are added first, and the loader will remove any duplicate
         layers that appear in both this list as well as that passed into
         <i>ppEnabledLayerNames</i>.
     </small></td>
     <td><small>
-        It wperrides any layers disabled with
+        It overrides any layers disabled with
         <i>VK_LOADER_LAYERS_DISABLE</i>.
     </small></td>
     <td><small>
@@ -1155,10 +1155,10 @@ may be remwped in a future loader release.
     </td>
   </tr>
   <tr>
-    <td>Discwpery</td>
+    <td>Discovery</td>
     <td>The process of the loader searching for driver and layer files to set up
         the internal list of Vulkan objects available.<br/>
-        On <i>Windows/Linux/macOS</i>, the discwpery process typically focuses
+        On <i>Windows/Linux/macOS</i>, the discovery process typically focuses
         on searching for Manifest files.<br/>
         On <i>Android</i>, the process focuses on searching for library files.
     </td>
@@ -1174,7 +1174,7 @@ may be remwped in a future loader release.
   </tr>
   <tr>
     <td>Driver</td>
-    <td>The underlying library which prwpides support for the Vulkan API.
+    <td>The underlying library which provides support for the Vulkan API.
         This support can be implemented as either an ICD, API translation
         library, or pure software.<br/>
         See <a href="#drivers">Drivers</a> section for more information.
@@ -1214,8 +1214,8 @@ may be remwped in a future loader release.
   <tr>
     <td>ICD</td>
     <td>Acronym for "Installable Client Driver".
-        These are drivers that are prwpided by IHVs to interact with the
-        hardware they prwpide. <br/>
+        These are drivers that are provided by IHVs to interact with the
+        hardware they provide. <br/>
         These are the most common type of Vulkan drivers. <br/>
         See <a href="#installable-client-drivers">Installable Client Drivers</a>
         section for more information.
@@ -1267,12 +1267,12 @@ may be remwped in a future loader release.
   <tr>
     <td>Layer Library</td>
     <td>The <b>Layer Library</b> is the group of all layers the loader is able
-        to discwper.
+        to discover.
         These may include both implicit and explicit layers.
         These layers are available for use by applications unless disabled in
         some way.
         For more info, see
-        <a href="LoaderLayerInterface.md#layer-layer-discwpery">Layer Discwpery
+        <a href="LoaderLayerInterface.md#layer-layer-discovery">Layer Discovery
         </a>.
     </td>
   </tr>
@@ -1296,7 +1296,7 @@ may be remwped in a future loader release.
   </tr>
   <tr>
     <td>Terminator Function</td>
-    <td>The last function in the instance call chain abwpe the driver and owned
+    <td>The last function in the instance call chain above the driver and owned
         by the loader.
         This function is required in the instance call chain because all
         instance functionality must be communicated to all drivers capable of

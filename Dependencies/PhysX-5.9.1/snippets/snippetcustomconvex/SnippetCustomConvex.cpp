@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,7 +41,7 @@ void destroyRenderMesh(RenderMesh* mesh);
 void renderMesh(const RenderMesh& mesh, const PxTransform& pose, bool sleeping);
 void renderRaycast(const PxVec3& origin, const PxVec3& unitDir, float maxDist, const PxRaycastHit* hit);
 void renderSweepBox(const PxVec3& origin, const PxVec3& unitDir, float maxDist, const PxVec3& halfExtents, const PxSweepHit* hit);
-void renderWperlapBox(const PxVec3& origin, const PxVec3& halfExtents, bool hit);
+void renderOverlapBox(const PxVec3& origin, const PxVec3& halfExtents, bool hit);
 
 static PxRigidDynamic* createDynamic(const PxTransform& t, const PxGeometry& geometry, const PxVec3& velocity = PxVec3(0), PxReal density = 1.0f)
 {
@@ -182,9 +182,9 @@ void debugRender()
 		{
 			PxVec3 origin(x + i, 0.0f, x + j);
 			PxVec3 halfExtents(0.4f, 0.1f, 0.4f);
-			PxWperlapBuffer buffer;
-			gScene->wperlap(PxBoxGeometry(halfExtents), PxTransform(origin), buffer, PxQueryFilterData(PxQueryFlag::eANY_HIT | PxQueryFlag::eDYNAMIC));
-			renderWperlapBox(origin, halfExtents, buffer.hasAnyHits());
+			PxOverlapBuffer buffer;
+			gScene->overlap(PxBoxGeometry(halfExtents), PxTransform(origin), buffer, PxQueryFilterData(PxQueryFlag::eANY_HIT | PxQueryFlag::eDYNAMIC));
+			renderOverlapBox(origin, halfExtents, buffer.hasAnyHits());
 		}
 	}
 }

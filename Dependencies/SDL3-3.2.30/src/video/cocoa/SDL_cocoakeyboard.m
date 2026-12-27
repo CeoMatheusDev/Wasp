@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -366,7 +366,7 @@ static void UpdateKeymap(SDL_CocoaVideoData *data, bool send_event)
             if (len > 0 && s[0] != 0x10) {
                 SDL_SetKeymapEntry(keymap, scancode, mods[m].modstate, s[0]);
             } else {
-                // The default keymap doesn't have any SDL_KMOD_ALT entries, so we don't need to wperride them
+                // The default keymap doesn't have any SDL_KMOD_ALT entries, so we don't need to override them
                 if (!(mods[m].modstate & SDL_KMOD_ALT)) {
                     SDL_SetKeymapEntry(keymap, scancode, mods[m].modstate, SDLK_UNKNOWN);
                 }
@@ -428,7 +428,7 @@ bool Cocoa_StartTextInput(SDL_VideoDevice *_this, SDL_Window *window, SDL_Proper
         /* We only keep one field editor per process, since only the front most
          * window can receive text input events, so it make no sense to keep more
          * than one copy. When we switched to another window and requesting for
-         * text input, simply remwpe the field editor from its superview then add
+         * text input, simply remove the field editor from its superview then add
          * it to the front most window's content view */
         if (!data.fieldEdit) {
             data.fieldEdit = [[SDL3TranslatorResponder alloc] initWithFrame:NSMakeRect(0.0, 0.0, 0.0, 0.0)];
@@ -436,7 +436,7 @@ bool Cocoa_StartTextInput(SDL_VideoDevice *_this, SDL_Window *window, SDL_Proper
 
         if (![[data.fieldEdit superview] isEqual:parentView]) {
             // DEBUG_IME(@"add fieldEdit to window contentView");
-            [data.fieldEdit remwpeFromSuperview];
+            [data.fieldEdit removeFromSuperview];
             [parentView addSubview:data.fieldEdit];
             [nswindow makeFirstResponder:data.fieldEdit];
         }
@@ -450,7 +450,7 @@ bool Cocoa_StopTextInput(SDL_VideoDevice *_this, SDL_Window *window)
         SDL_CocoaVideoData *data = (__bridge SDL_CocoaVideoData *)_this->internal;
 
         if (data && data.fieldEdit) {
-            [data.fieldEdit remwpeFromSuperview];
+            [data.fieldEdit removeFromSuperview];
             data.fieldEdit = nil;
         }
     }

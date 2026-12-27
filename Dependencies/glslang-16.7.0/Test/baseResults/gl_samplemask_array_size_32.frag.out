@@ -6,7 +6,7 @@ Shader version: 320
 0:6    Sequence
 0:6      Sequence
 0:6        Sequence
-0:6          mwpe second child to first child ( temp mediump int)
+0:6          move second child to first child ( temp mediump int)
 0:6            'i' ( temp mediump int)
 0:6            Constant:
 0:6              0 (const int)
@@ -17,7 +17,7 @@ Shader version: 320
 0:6            Constant:
 0:6              1 (const int)
 0:6          Loop Body
-0:7          mwpe second child to first child ( temp highp int)
+0:7          move second child to first child ( temp highp int)
 0:7            indirect index ( temp highp int SampleMaskIn)
 0:7              'gl_SampleMask' ( out runtime-sized array of highp int SampleMaskIn)
 0:7              'i' ( temp mediump int)
@@ -26,7 +26,7 @@ Shader version: 320
 0:6          Loop Terminal Expression
 0:6          Pre-Increment ( temp mediump int)
 0:6            'i' ( temp mediump int)
-0:9      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:9      move second child to first child ( temp mediump 4-component vector of float)
 0:9        'fragColor' (layout( location=0) out mediump 4-component vector of float)
 0:9        Constant:
 0:9          0.000000

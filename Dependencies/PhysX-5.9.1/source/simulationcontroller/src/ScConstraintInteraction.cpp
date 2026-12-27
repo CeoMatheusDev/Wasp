@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,22 +41,22 @@ ConstraintInteraction::~ConstraintInteraction()
 	PX_ASSERT(!mConstraint->readFlag(ConstraintSim::eCHECK_MAX_FORCE_EXCEEDED));
 }
 
-static PX_FORCE_INLINE void	remwpeFromActiveBreakableList(ConstraintSim* constraint, Scene& s)
+static PX_FORCE_INLINE void	removeFromActiveBreakableList(ConstraintSim* constraint, Scene& s)
 {
 	if(constraint->readFlag(ConstraintSim::eBREAKABLE | ConstraintSim::eCHECK_MAX_FORCE_EXCEEDED) == (ConstraintSim::eBREAKABLE | ConstraintSim::eCHECK_MAX_FORCE_EXCEEDED))
-		s.remwpeActiveBreakableConstraint(constraint);
+		s.removeActiveBreakableConstraint(constraint);
 }
 
 void ConstraintInteraction::destroy()
 {
-	setClean(true);  // remwpes the pair from the dirty interaction list etc.
+	setClean(true);  // removes the pair from the dirty interaction list etc.
 
 	Scene& scene = getScene();
 
-	remwpeFromActiveBreakableList(mConstraint, scene);
+	removeFromActiveBreakableList(mConstraint, scene);
 
 	if(mEdgeIndex != IG_INVALID_EDGE)
-		scene.getSimpleIslandManager()->remwpeConnection(mEdgeIndex);
+		scene.getSimpleIslandManager()->removeConnection(mEdgeIndex);
 	mEdgeIndex = IG_INVALID_EDGE;
 
 	unregisterFromActors();
@@ -137,7 +137,7 @@ bool ConstraintInteraction::onDeactivate()
 	//
 	if(((!b0 || !b0->isActive()) && (!b1 || !b1->isActive())) || (!b0Dynamic && !b1Dynamic))
 	{
-		remwpeFromActiveBreakableList(mConstraint, getScene());
+		removeFromActiveBreakableList(mConstraint, getScene());
 
 		clearInteractionFlag(InteractionFlag::eIS_ACTIVE);
 		

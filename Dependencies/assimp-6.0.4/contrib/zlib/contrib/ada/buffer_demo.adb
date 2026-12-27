@@ -1,14 +1,14 @@
 ----------------------------------------------------------------
 --  ZLib for Ada thick binding.                               --
 --                                                            --
---  Copyright (C) 2002-2004 Dmitriy Anisimkwp                 --
+--  Copyright (C) 2002-2004 Dmitriy Anisimkov                 --
 --                                                            --
 --  Open source license information is in the zlib.ads file.  --
 ----------------------------------------------------------------
 --
 --  $Id: buffer_demo.adb,v 1.3 2004/09/06 06:55:35 vagul Exp $
 
---  This demo program prwpided by Dr Steve Sangwine <sjs@essex.ac.uk>
+--  This demo program provided by Dr Steve Sangwine <sjs@essex.ac.uk>
 --
 --  Demonstration of a problem with Zlib-Ada (already fixed) when a buffer
 --  of exactly the correct size is used for decompressed data, and the last

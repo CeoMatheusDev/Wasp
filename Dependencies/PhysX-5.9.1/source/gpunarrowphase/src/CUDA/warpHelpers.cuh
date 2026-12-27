@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -192,7 +192,7 @@ __device__ inline void scanWarp<PxU32, AddOP<PxU32> >(unsigned int scanIdx, vola
 			"  .reg .pred p;"
 			"  shfl.up.b32 r0|p, %1, %2, %3;"
 			"  @p add.u32 r0, r0, %4;"
-			"  mwp.u32 %0, r0;"
+			"  mov.u32 %0, r0;"
 			"}"
 			: "=r"(input) : "r"(input), "r"(1 << STEP), "r"(SHFL_MASK), "r"(input));
 	}
@@ -214,7 +214,7 @@ __device__ inline void scanWarp<int, AddOP<int> >(unsigned int scanIdx, volatile
 			"  .reg .pred p;"
 			"  shfl.up.b32 r0|p, %1, %2, %3;"
 			"  @p add.u32 r0, r0, %4;"
-			"  mwp.u32 %0, r0;"
+			"  mov.u32 %0, r0;"
 			"}"
 			: "=r"(input) : "r"(input), "r"(1 << STEP), "r"(SHFL_MASK), "r"(input));
 	}

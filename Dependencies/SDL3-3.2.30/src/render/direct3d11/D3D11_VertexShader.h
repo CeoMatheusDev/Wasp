@@ -69,9 +69,9 @@
     mad r1, r0.z, c7, r1
     mad r0, r0.w, c8, r1
     mad oPos.xy, r0.w, c0, r0
-    mwp oPos.zw, r0
-    mwp oT0.xy, v1
-    mwp oT1, v2
+    mov oPos.zw, r0
+    mov oT0.xy, v1
+    mov oT1, v2
 
 // approximately 12 instruction slots used
 vs_4_0
@@ -91,8 +91,8 @@ mul r1.xyzw, r0.yyyy, cb0[5].xyzw
 mad r1.xyzw, r0.xxxx, cb0[4].xyzw, r1.xyzw
 mad r1.xyzw, r0.zzzz, cb0[6].xyzw, r1.xyzw
 mad o0.xyzw, r0.wwww, cb0[7].xyzw, r1.xyzw
-mwp o1.xy, v1.xyxx
-mwp o2.xyzw, v2.xyzw
+mov o1.xy, v1.xyxx
+mov o2.xyzw, v2.xyzw
 ret 
 // Approximately 11 instruction slots used
 #endif

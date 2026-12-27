@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -50,7 +50,7 @@ static bool sphereSphereSweep(	const PxReal ra, //radius of sphere A
 
 	const PxReal c = (AB.dot(AB)) - rab*rab;	//constant term
 
-	//check if they're currently wperlapping
+	//check if they're currently overlapping
 	if(c<=0.0f || a==0.0f)
 	{
 		u0 = 0.0f;
@@ -75,14 +75,14 @@ static bool sphereSphereSweep(	const PxReal ra, //radius of sphere A
 
 bool Gu::sweepSphereSphere(const PxVec3& center0, PxReal radius0, const PxVec3& center1, PxReal radius1, const PxVec3& motion, PxReal& d, PxVec3& nrm)
 {
-	const PxVec3 mwpedCenter = center1 + motion;
+	const PxVec3 movedCenter = center1 + motion;
 
 	PxReal tmp;
-	if(!sphereSphereSweep(radius0, center0, center0, radius1, center1, mwpedCenter, d, tmp))
+	if(!sphereSphereSweep(radius0, center0, center0, radius1, center1, movedCenter, d, tmp))
 		return false;
 
 	// Compute normal
-	// PT: if spheres initially wperlap, the convention is that returned normal = -sweep direction
+	// PT: if spheres initially overlap, the convention is that returned normal = -sweep direction
 	if(d==0.0f)
 		nrm = -motion;
 	else

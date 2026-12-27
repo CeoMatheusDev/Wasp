@@ -194,7 +194,7 @@ void interpolateSkinnedSoftBodyVertices(
     const PxU32 loopEnd = d.skinnedVerticesD.count;
     for (PxU32 threadIndex = blockIdx.x * blockDim.x + threadIdx.x; threadIndex < loopEnd; threadIndex += xDim)
     {
-        //Uses linear barycentric interpolation - plenty of room for imprwpements
+        //Uses linear barycentric interpolation - plenty of room for improvements
 
         PxTetrahedronMeshEmbeddingInfo info = d.skinningInfoPerVertexD[threadIndex];
         const PxU32* tet = &d.guideTetrahedraD[4 * info.guideTetrahedronId];

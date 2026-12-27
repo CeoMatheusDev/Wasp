@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@
 // prints the number of contact points found. If rendering, it renders each 
 // contact as a line whose length and direction are defined by the contact 
 // impulse (the line points in the opposite direction of the impulse). In
-// addition, the path of the fast mwping dynamic object is drawn with lines.
+// addition, the path of the fast moving dynamic object is drawn with lines.
 // 
 // ****************************************************************************
 
@@ -56,7 +56,7 @@ static PxFilterFlags contactReportFilterShader(	PxFilterObjectAttributes attribu
 
 	//
 	// Enable CCD for the pair, request contact reports for initial and CCD contacts.
-	// Additionally, prwpide information per contact point and prwpide the actor
+	// Additionally, provide information per contact point and provide the actor
 	// pose at the time of contact.
 	//
 
@@ -186,7 +186,7 @@ static void initScene()
 
 	
 	//
-	// Create a fast mwping sphere that will hit and bounce off the static triangle mesh 3 times
+	// Create a fast moving sphere that will hit and bounce off the static triangle mesh 3 times
 	// in one simulation step.
 	//
 

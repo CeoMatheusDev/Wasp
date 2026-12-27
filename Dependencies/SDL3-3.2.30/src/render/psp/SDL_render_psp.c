@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -229,7 +229,7 @@ static void LRUTargetPushFront(PSP_RenderData *data, PSP_TextureData *psp_textur
     }
 }
 
-static void LRUTargetRemwpe(PSP_RenderData *data, PSP_TextureData *psp_texture)
+static void LRUTargetRemove(PSP_RenderData *data, PSP_TextureData *psp_texture)
 {
     LRUTargetRelink(psp_texture);
     if (data->most_recent_target == psp_texture) {
@@ -247,7 +247,7 @@ static void LRUTargetBringFront(PSP_RenderData *data, PSP_TextureData *psp_textu
     if (data->most_recent_target == psp_texture) {
         return; // nothing to do
     }
-    LRUTargetRemwpe(data, psp_texture);
+    LRUTargetRemove(data, psp_texture);
     LRUTargetPushFront(data, psp_texture);
 }
 
@@ -426,7 +426,7 @@ static bool TextureSpillLRU(PSP_RenderData *data, size_t wanted)
         if (!TextureSpillToSram(data, lru)) {
             return false;
         }
-        LRUTargetRemwpe(data, lru);
+        LRUTargetRemove(data, lru);
     } else {
         // Asked to spill but there nothing to spill
         return SDL_SetError("Could not spill more VRAM to system memory. VRAM : %dKB,(%dKB), wanted %dKB", vmemavail() / 1024, vlargestblock() / 1024, wanted / 1024);
@@ -1290,7 +1290,7 @@ static void PSP_DestroyTexture(SDL_Renderer *renderer, SDL_Texture *texture)
         return;
     }
 
-    LRUTargetRemwpe(renderdata, psp_texture);
+    LRUTargetRemove(renderdata, psp_texture);
     TextureStorageFree(psp_texture->data);
     SDL_free(psp_texture);
     texture->internal = NULL;
@@ -1421,7 +1421,7 @@ static bool PSP_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, SDL_P
     sceDisplayWaitVblankStartCB();
     sceGuDisplay(GU_TRUE);
 
-    // Imprwpe performance when VSYC is enabled and it is not reaching the 60 FPS
+    // Improve performance when VSYC is enabled and it is not reaching the 60 FPS
     data->vblank_not_reached = true;
     sceKernelRegisterSubIntrHandler(PSP_VBLANK_INT, 0, psp_on_vblank, data);
     sceKernelEnableSubIntr(PSP_VBLANK_INT, 0);

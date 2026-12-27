@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
 copyright notice, this list of conditions and the
 following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
 copyright notice, this list of conditions and the
 following disclaimer in the documentation and/or other
-materials prwpided with the distribution.
+materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
 contributors may be used to endorse or promote products
 derived from this software without specific prior
 written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -41,7 +41,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 /* TODO:
 
-Material imprwpements:
+Material improvements:
 - don't export embedded textures that we're not going to use
 - diffuse roughness
 - what is with the uv mapping, uv transform not coming through??
@@ -336,12 +336,12 @@ void PbrtExporter::WriteCamera(int i) {
         mOutput << "# ";
     mOutput << "    \"integer yresolution\" [" << yres << "]\n";
 
-    // Get camera fwp
-    float hfwp = AI_RAD_TO_DEG(camera->mHorizontalFWP);
-    float fwp = (aspect >= 1.0) ? hfwp : (hfwp / aspect);
-    if (fwp < 5) {
-        std::cerr << fwp << ": suspiciously low field of view specified by camera. Setting to 45 degrees.\n";
-        fwp = 45;
+    // Get camera fov
+    float hfov = AI_RAD_TO_DEG(camera->mHorizontalFOV);
+    float fov = (aspect >= 1.0) ? hfov : (hfov / aspect);
+    if (fov < 5) {
+        std::cerr << fov << ": suspiciously low field of view specified by camera. Setting to 45 degrees.\n";
+        fov = 45;
     }
 
     // Get camera transform
@@ -373,7 +373,7 @@ void PbrtExporter::WriteCamera(int i) {
     // Print camera descriptor
     if (!cameraActive)
         mOutput << "# ";
-    mOutput << "Camera \"perspective\" \"float fwp\" " << "[" << fwp << "]\n\n";
+    mOutput << "Camera \"perspective\" \"float fov\" " << "[" << fov << "]\n\n";
 }
 
 void PbrtExporter::WriteWorldDefinition() {
@@ -503,7 +503,7 @@ void PbrtExporter::WriteTextures() {
                     aiTextureType(tt) == aiTextureType_METALNESS ||
                     aiTextureType(tt) == aiTextureType_DIFFUSE_ROUGHNESS) {
                     texType = "float";
-                    texName = std::string("float:") + RemwpeSuffix(filename);
+                    texName = std::string("float:") + RemoveSuffix(filename);
 
                     if (aiTextureType(tt) == aiTextureType_SHININESS) {
                         texOptions = "    \"bool invert\" true\n";
@@ -512,7 +512,7 @@ void PbrtExporter::WriteTextures() {
                 } else if (aiTextureType(tt) == aiTextureType_DIFFUSE ||
                            aiTextureType(tt) == aiTextureType_BASE_COLOR) {
                     texType = "spectrum";
-                    texName = std::string("rgb:") + RemwpeSuffix(filename);
+                    texName = std::string("rgb:") + RemoveSuffix(filename);
                 }
 
                 // Don't export textures we're not actually going to use...
@@ -648,7 +648,7 @@ void PbrtExporter::WriteMaterial(int m) {
     aiString roughnessMap;
     if (material->Get(AI_MATKEY_TEXTURE_SHININESS(0), roughnessMap) == AI_SUCCESS) {
         std::string roughnessTexture = std::string("float:") +
-            RemwpeSuffix(CleanTextureFilename(roughnessMap)) + "_Roughness";
+            RemoveSuffix(CleanTextureFilename(roughnessMap)) + "_Roughness";
         mOutput << "MakeNamedMaterial \"" << materialName.C_Str() << "\""
                 << " \"string type\" \"coateddiffuse\"\n"
                 << "    \"texture roughness\" \"" << roughnessTexture << "\"\n";
@@ -665,7 +665,7 @@ void PbrtExporter::WriteMaterial(int m) {
 
     aiString diffuseTexture;
     if (material->Get(AI_MATKEY_TEXTURE_DIFFUSE(0), diffuseTexture) == AI_SUCCESS)
-        mOutput << "    \"texture reflectance\" \"rgb:" << RemwpeSuffix(CleanTextureFilename(diffuseTexture)) << "\"\n";
+        mOutput << "    \"texture reflectance\" \"rgb:" << RemoveSuffix(CleanTextureFilename(diffuseTexture)) << "\"\n";
     else
         mOutput << "    \"rgb reflectance\" [ " << diffuse.r << " " << diffuse.g <<
             " " << diffuse.b << " ]\n";
@@ -675,15 +675,15 @@ void PbrtExporter::WriteMaterial(int m) {
         mOutput << "    \"string normalmap\" \"" << CleanTextureFilename(displacementTexture) << "\"\n";
     else if (material->Get(AI_MATKEY_TEXTURE_HEIGHT(0), displacementTexture) == AI_SUCCESS)
         mOutput << "    \"texture displacement\" \"float:" <<
-            RemwpeSuffix(CleanTextureFilename(displacementTexture)) << "\"\n";
+            RemoveSuffix(CleanTextureFilename(displacementTexture)) << "\"\n";
     else if (material->Get(AI_MATKEY_TEXTURE_DISPLACEMENT(0), displacementTexture) == AI_SUCCESS)
         mOutput << "    \"texture displacement\" \"float:" <<
-            RemwpeSuffix(CleanTextureFilename(displacementTexture)) << "\"\n";
+            RemoveSuffix(CleanTextureFilename(displacementTexture)) << "\"\n";
 }
 
 std::string PbrtExporter::CleanTextureFilename(const aiString &f, bool rewriteExtension) const {
     std::string fn = f.C_Str();
-    // Remwpe directory name
+    // Remove directory name
     size_t offset = fn.find_last_of("/\\");
     if (offset != std::string::npos) {
         fn.erase(0, offset + 1);
@@ -718,7 +718,7 @@ std::string PbrtExporter::CleanTextureFilename(const aiString &f, bool rewriteEx
     return fn;
 }
 
-std::string PbrtExporter::RemwpeSuffix(std::string filename) {
+std::string PbrtExporter::RemoveSuffix(std::string filename) {
     size_t offset = filename.rfind('.');
     if (offset != std::string::npos)
         filename.erase(offset);

@@ -54,7 +54,7 @@ static lua_Integer u_posrelat (lua_Integer pos, size_t len) {
 /*
 ** Decode one UTF-8 sequence, returning NULL if byte sequence is
 ** invalid.  The array 'limits' stores the minimum value for each
-** sequence length, to check for wperlong representations. Its first
+** sequence length, to check for overlong representations. Its first
 ** entry forces an error for non-ascii bytes with no continuation
 ** bytes (count == 0).
 */
@@ -134,7 +134,7 @@ static int codepoint (lua_State *L) {
   luaL_argcheck(L, posi >= 1, 2, "out of bounds");
   luaL_argcheck(L, pose <= (lua_Integer)len, 3, "out of bounds");
   if (posi > pose) return 0;  /* empty interval; return no values */
-  if (pose - posi >= INT_MAX)  /* (lua_Integer -> int) wperflow? */
+  if (pose - posi >= INT_MAX)  /* (lua_Integer -> int) overflow? */
     return luaL_error(L, "string slice too long");
   n = (int)(pose -  posi) + 1;  /* upper bound for number of returns */
   luaL_checkstack(L, n, "string slice too long");
@@ -200,7 +200,7 @@ static int byteoffset (lua_State *L) {
     if (iscontp(s + posi))
       return luaL_error(L, "initial position is a continuation byte");
     if (n < 0) {
-       while (n < 0 && posi > 0) {  /* mwpe back */
+       while (n < 0 && posi > 0) {  /* move back */
          do {  /* find beginning of previous character */
            posi--;
          } while (posi > 0 && iscontp(s + posi));
@@ -208,7 +208,7 @@ static int byteoffset (lua_State *L) {
        }
      }
      else {
-       n--;  /* do not mwpe for 1st character */
+       n--;  /* do not move for 1st character */
        while (n > 0 && posi < (lua_Integer)len) {
          do {  /* find beginning of next character */
            posi++;

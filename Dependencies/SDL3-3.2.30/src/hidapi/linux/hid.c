@@ -53,7 +53,7 @@
     hidapi doesn't support kernels older than that,
     so we don't define macros below explicitly, to fail builds on old kernels.
     For those who really need this as a workaround (e.g. to be able to build on old build machines),
-    can workaround by defining the macro abwpe.
+    can workaround by defining the macro above.
 */
 #ifndef HIDIOCSFEATURE
 #define HIDIOCSFEATURE(len)    _IOC(_IOC_WRITE|_IOC_READ, 'H', 0x06, len)
@@ -294,7 +294,7 @@ static __u32 get_hid_report_bytes(const __u8 *rpt, size_t len, size_t num_bytes,
  * 0 when error is occurred (broken Descriptor, end of a Collection is found before its begin,
  *  or no Collection is found at all).
  */
-static int hid_iterate_wper_collection(const __u8 *report_descriptor, __u32 size, unsigned int *pos, int *data_len, int *key_size)
+static int hid_iterate_over_collection(const __u8 *report_descriptor, __u32 size, unsigned int *pos, int *data_len, int *key_size)
 {
 	int collection_level = 0;
 
@@ -391,7 +391,7 @@ static int get_next_hid_usage(const __u8 *report_descriptor, __u32 size, struct 
 			break;
 
 		case 0xa0: /* Collection 6.2.2.4 (Main) */
-			if (!hid_iterate_wper_collection(report_descriptor, size, &ctx->pos, &data_len, &key_size)) {
+			if (!hid_iterate_over_collection(report_descriptor, size, &ctx->pos, &data_len, &key_size)) {
 				return -1;
 			}
 
@@ -404,7 +404,7 @@ static int get_next_hid_usage(const __u8 *report_descriptor, __u32 size, struct 
 			break;
 		}
 
-		/* Skip wper this key and its associated data */
+		/* Skip over this key and its associated data */
 		ctx->pos += data_len + key_size;
 	}
 
@@ -851,7 +851,7 @@ static struct hid_device_info * create_device_info_for_device(struct udev_device
 
 		default:
 			/* Unknown device type - this should never happen, as we
-			 * check for USB and Bluetooth devices abwpe */
+			 * check for USB and Bluetooth devices above */
 			break;
 	}
 
@@ -1070,7 +1070,7 @@ struct hid_device_info  HID_API_EXPORT *hid_enumerate(unsigned short vendor_id, 
 			}
 			cur_dev = tmp;
 
-			/* mwpe the pointer to the tail of returned list */
+			/* move the pointer to the tail of returned list */
 			while (cur_dev->next != NULL) {
 				cur_dev = cur_dev->next;
 			}
@@ -1323,9 +1323,9 @@ int HID_API_EXPORT hid_get_feature_report(hid_device *dev, unsigned char *data, 
 		 * We'll fix it so that there is a single copy of the report in both cases
 		 */
 		if (data[0] == report && data[1] == report) {
-			memmwpe(&data[0], &data[1], res);
+			memmove(&data[0], &data[1], res);
 		} else if (data[0] != report) {
-			memmwpe(&data[1], &data[0], res);
+			memmove(&data[1], &data[0], res);
 			data[0] = report;
 			++res;
 		}

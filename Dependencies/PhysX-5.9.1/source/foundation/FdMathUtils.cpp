@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -74,7 +74,7 @@ PX_FOUNDATION_API PxVec3 physx::PxDiagonalize(const PxMat33& m, PxQuat& massFram
 	PxMat33 d;
 	for(PxU32 i = 0; i < MAX_ITERS; i++)
 	{
-		// PT: remwped for now, it makes one UT fail because the error is slightly abwpe the threshold
+		// PT: removed for now, it makes one UT fail because the error is slightly above the threshold
 		//const PxMat33Padded axes(q);
 		const PxMat33 axes(q);
 		d = axes.getTranspose() * m * axes;
@@ -171,7 +171,7 @@ void physx::PxIntegrateTransform(const PxTransform& curTrans, const PxVec3& linv
 
 			const PxVec3 pqr = angvel * s;
 			const PxQuat quatVel(pqr.x, pqr.y, pqr.z, 0);
-			PxQuat out; // need to have temporary, otherwise we may wperwrite input if &curTrans == &result.
+			PxQuat out; // need to have temporary, otherwise we may overwrite input if &curTrans == &result.
 			out = quatVel * curTrans.q;
 			out.x += curTrans.q.x * q;
 			out.y += curTrans.q.y * q;

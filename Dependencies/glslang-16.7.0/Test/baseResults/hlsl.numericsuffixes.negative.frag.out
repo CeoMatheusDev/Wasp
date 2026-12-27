@@ -13,25 +13,25 @@ ERROR: node is still EOpNull!
 0:5    Function Parameters: 
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp uint)
+0:7        move second child to first child ( temp uint)
 0:7          'r01' ( temp uint)
 0:7          Constant:
 0:7            0 (const uint)
 0:8      Sequence
-0:8        mwpe second child to first child ( temp uint)
+0:8        move second child to first child ( temp uint)
 0:8          'r02' ( temp uint)
 0:8          Constant:
 0:8            4294967295 (const uint)
 0:10      Sequence
-0:9        mwpe second child to first child ( temp uint)
+0:9        move second child to first child ( temp uint)
 0:9          'r03' ( temp uint)
 0:9          Constant:
 0:9            0 (const uint)
-0:10        mwpe second child to first child ( temp uint)
+0:10        move second child to first child ( temp uint)
 0:10          'r04' ( temp uint)
 0:10          Constant:
 0:10            4294967295 (const uint)
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        color: direct index for structure ( temp 4-component vector of float)
 0:13          'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:13          Constant:
@@ -45,7 +45,7 @@ ERROR: node is still EOpNull!
 0:5    Function Parameters: 
 0:?     Sequence
 0:5      Sequence
-0:5        mwpe second child to first child ( temp 4-component vector of float)
+0:5        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.color' (layout( location=0) out 4-component vector of float)
 0:5          color: direct index for structure ( temp 4-component vector of float)
 0:5            Function Call: @main( ( temp structure{ temp 4-component vector of float color})
@@ -65,25 +65,25 @@ ERROR: node is still EOpNull!
 0:5    Function Parameters: 
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp uint)
+0:7        move second child to first child ( temp uint)
 0:7          'r01' ( temp uint)
 0:7          Constant:
 0:7            0 (const uint)
 0:8      Sequence
-0:8        mwpe second child to first child ( temp uint)
+0:8        move second child to first child ( temp uint)
 0:8          'r02' ( temp uint)
 0:8          Constant:
 0:8            4294967295 (const uint)
 0:10      Sequence
-0:9        mwpe second child to first child ( temp uint)
+0:9        move second child to first child ( temp uint)
 0:9          'r03' ( temp uint)
 0:9          Constant:
 0:9            0 (const uint)
-0:10        mwpe second child to first child ( temp uint)
+0:10        move second child to first child ( temp uint)
 0:10          'r04' ( temp uint)
 0:10          Constant:
 0:10            4294967295 (const uint)
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        color: direct index for structure ( temp 4-component vector of float)
 0:13          'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:13          Constant:
@@ -97,7 +97,7 @@ ERROR: node is still EOpNull!
 0:5    Function Parameters: 
 0:?     Sequence
 0:5      Sequence
-0:5        mwpe second child to first child ( temp 4-component vector of float)
+0:5        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.color' (layout( location=0) out 4-component vector of float)
 0:5          color: direct index for structure ( temp 4-component vector of float)
 0:5            Function Call: @main( ( temp structure{ temp 4-component vector of float color})

@@ -10,7 +10,7 @@
 namespace physx { namespace profile {
 
 	/**
-	\brief Template version of startEvent, called directly on prwpided profile buffer.
+	\brief Template version of startEvent, called directly on provided profile buffer.
 
 	\param inBuffer Profile event buffer.
 	\param inId Profile event id.
@@ -23,7 +23,7 @@ namespace physx { namespace profile {
 	}
 
 	/**
-	\brief Template version of stopEvent, called directly on prwpided profile buffer.
+	\brief Template version of stopEvent, called directly on provided profile buffer.
 
 	\param inBuffer Profile event buffer.
 	\param inId Profile event id.
@@ -36,7 +36,7 @@ namespace physx { namespace profile {
 	}
 	
 	/**
-	\brief Template version of startEvent, called directly on prwpided profile buffer.
+	\brief Template version of startEvent, called directly on provided profile buffer.
 
 	\param inEnabled If profile event is enabled.
 	\param inBuffer Profile event buffer.
@@ -50,7 +50,7 @@ namespace physx { namespace profile {
 	}
 
 	/**
-	\brief Template version of stopEvent, called directly on prwpided profile buffer.
+	\brief Template version of stopEvent, called directly on provided profile buffer.
 
 	\param inEnabled If profile event is enabled.
 	\param inBuffer Profile event buffer.
@@ -64,7 +64,7 @@ namespace physx { namespace profile {
 	}
 	
 	/**
-	\brief Template version of eventValue, called directly on prwpided profile buffer.
+	\brief Template version of eventValue, called directly on provided profile buffer.
 
 	\param inEnabled If profile event is enabled.
 	\param inBuffer Profile event buffer.

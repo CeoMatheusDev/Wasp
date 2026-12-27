@@ -11,7 +11,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 # ~~~
 enable_language(CXX) # Tests use C++
@@ -140,16 +140,16 @@ endif()
 # https://discourse.cmake.org/t/googletest-crash-when-using-cmake-xcode-arm64/5766
 #
 # TLDR: On macOS arm64, all binaries have to be signed before running.
-# Delay test discwpery until test time as a workaround.
+# Delay test discovery until test time as a workaround.
 if (XCODE)
-    set(CMAKE_GTEST_DISCWPER_TESTS_DISCWPERY_MODE "PRE_TEST")
+    set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE "PRE_TEST")
 endif()
 
-# must happen after the dll's get copied wper
+# must happen after the dll's get copied over
 if(NOT CMAKE_CROSSCOMPILING)
-    gtest_discwper_tests(test_regression PROPERTIES DISCWPERY_TIMEOUT 100)
-    gtest_discwper_tests(test_fuzzing PROPERTIES DISCWPERY_TIMEOUT 100)
-    gtest_discwper_tests(test_threading PROPERTIES DISCWPERY_TIMEOUT 100)
+    gtest_discover_tests(test_regression PROPERTIES DISCOVERY_TIMEOUT 100)
+    gtest_discover_tests(test_fuzzing PROPERTIES DISCOVERY_TIMEOUT 100)
+    gtest_discover_tests(test_threading PROPERTIES DISCOVERY_TIMEOUT 100)
 else()
     gtest_add_tests(TARGET test_regression)
     gtest_add_tests(TARGET test_fuzzing)
@@ -185,7 +185,7 @@ add_test(NAME integration.find_package
 # Installing comes before testing
 set_tests_properties(integration.find_package PROPERTIES DEPENDS integration.install)
 
-if (CODE_CWPERAGE)
-    target_code_cwperage(test_regression AUTO ALL )
-    target_code_cwperage(test_fuzzing AUTO ALL )
+if (CODE_COVERAGE)
+    target_code_coverage(test_regression AUTO ALL )
+    target_code_coverage(test_fuzzing AUTO ALL )
 endif()

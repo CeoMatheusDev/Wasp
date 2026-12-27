@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -24,7 +24,7 @@ bool WpCore::Scripting::NullScriptEngineBase::CreateProjectFiles(const std::file
 template<>
 std::string WpCore::Scripting::NullScriptEngineBase::GetDefaultExtension()
 {
-	return ".wpscript";
+	return ".ovscript";
 }
 
 template<>
@@ -45,7 +45,7 @@ void WpCore::Scripting::NullScriptEngineBase::AddBehaviour(WpCore::ECS::Componen
 }
 
 template<>
-void WpCore::Scripting::NullScriptEngineBase::RemwpeBehaviour(WpCore::ECS::Components::Behaviour& p_toRemwpe)
+void WpCore::Scripting::NullScriptEngineBase::RemoveBehaviour(WpCore::ECS::Components::Behaviour& p_toRemove)
 {
 }
 

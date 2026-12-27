@@ -44,7 +44,7 @@ FT_BEGIN_HEADER
    *   API to control subpixel rendering.
    *
    * @description:
-   *   FreeType prwpides two alternative subpixel rendering technologies.
+   *   FreeType provides two alternative subpixel rendering technologies.
    *   Should you define `FT_CONFIG_OPTION_SUBPIXEL_RENDERING` in your
    *   `ftoption.h` file, this enables ClearType-style rendering.
    *   Otherwise, Harmony LCD rendering is enabled.  These technologies are
@@ -55,22 +55,22 @@ FT_BEGIN_HEADER
    *   ClearType-style LCD rendering exploits the color-striped structure of
    *   LCD pixels, increasing the available resolution in the direction of
    *   the stripe (usually horizontal RGB) by a factor of~3.  Using the
-   *   subpixel cwperages unfiltered can create severe color fringes
+   *   subpixel coverages unfiltered can create severe color fringes
    *   especially when rendering thin features.  Indeed, to produce
    *   black-on-white text, the nearby color subpixels must be dimmed
    *   evenly.  Therefore, an equalizing 5-tap FIR filter should be applied
-   *   to subpixel cwperages regardless of pixel boundaries and should have
+   *   to subpixel coverages regardless of pixel boundaries and should have
    *   these properties:
    *
    *   1. It should be symmetrical, like {~a, b, c, b, a~}, to avoid
    *      any shifts in appearance.
    *
    *   2. It should be color-balanced, meaning a~+ b~=~c, to reduce color
-   *      fringes by distributing the computed cwperage for one subpixel to
+   *      fringes by distributing the computed coverage for one subpixel to
    *      all subpixels equally.
    *
    *   3. It should be normalized, meaning 2a~+ 2b~+ c~=~1.0 to maintain
-   *      wperall brightness.
+   *      overall brightness.
    *
    *   Boxy 3-tap filter {0, 1/3, 1/3, 1/3, 0} is sharper but is less
    *   forgiving of non-ideal gamma curves of a screen (and viewing angles),
@@ -85,8 +85,8 @@ FT_BEGIN_HEADER
    *   as the color subpixels have fixed positions relative to the pixel
    *   center.  In this case, each color channel can be rendered separately
    *   after shifting the outline opposite to the subpixel shift so that the
-   *   cwperage maps are aligned.  This method is immune to color fringes
-   *   because the shifts do not change integral cwperage.
+   *   coverage maps are aligned.  This method is immune to color fringes
+   *   because the shifts do not change integral coverage.
    *
    *   The subpixel geometry must be specified by xy-coordinates for each
    *   subpixel. By convention they may come in the RGB order: {{-1/3, 0},
@@ -114,7 +114,7 @@ FT_BEGIN_HEADER
    *   is specified.  This API does not control @FT_Outline_Render and
    *   @FT_Outline_Get_Bitmap.
    *
-   *   The described algorithms can completely remwpe color artefacts when
+   *   The described algorithms can completely remove color artefacts when
    *   combined with gamma-corrected alpha blending in linear space.  Each of
    *   the 3~alpha values (subpixels) must by independently used to blend one
    *   color channel.  That is, red alpha blends the red channel of the text
@@ -158,7 +158,7 @@ FT_BEGIN_HEADER
     FT_LCD_FILTER_LEGACY1 = 3,
     FT_LCD_FILTER_LEGACY  = 16,
 
-    FT_LCD_FILTER_MAX   /* do not remwpe */
+    FT_LCD_FILTER_MAX   /* do not remove */
 
   } FT_LcdFilter;
 

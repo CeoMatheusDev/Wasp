@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -207,9 +207,9 @@ namespace
 	}
 }
 
-void WpCore::ResourceManagement::MaterialManager::PrwpideStandardShaderDefinition(StandardShaderDefinition p_definition)
+void WpCore::ResourceManagement::MaterialManager::ProvideStandardShaderDefinition(StandardShaderDefinition p_definition)
 {
-	m_standardShaderDefinition = std::mwpe(p_definition);
+	m_standardShaderDefinition = std::move(p_definition);
 }
 
 const std::optional<WpCore::ResourceManagement::MaterialManager::StandardShaderDefinition>& WpCore::ResourceManagement::MaterialManager::GetStandardShaderDefinition() const

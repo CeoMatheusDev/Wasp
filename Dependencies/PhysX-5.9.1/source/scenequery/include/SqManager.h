@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 
 // PT: SQ-API LEVEL 2 (Level 1 = SqPruner.h)
 // PT: this file is part of a "high-level" set of files within Sq. The SqPruner API doesn't rely on them.
-// PT: this should really be at Np level but mwping it to Sq allows us to share it.
+// PT: this should really be at Np level but moving it to Sq allows us to share it.
 
 #include "common/PxPhysXCommonConfig.h"
 
@@ -33,7 +33,7 @@ namespace Sq
 		virtual	const PxGeometry&	getGeometry(const Gu::PrunerPayload& payload)	const	= 0;
 	};
 
-	// PT: extended pruner structure. We might want to mwpe the additional data to the pruner itself later.
+	// PT: extended pruner structure. We might want to move the additional data to the pruner itself later.
 	struct PrunerExt : public PxUserAllocated
 	{
 //		private:
@@ -45,7 +45,7 @@ namespace Sq
 						void					preallocate(PxU32 nbShapes);
 
 						void					addToDirtyList(Gu::PrunerHandle handle, bool dynamic, const PxTransform& transform);
-						void					remwpeFromDirtyList(Gu::PrunerHandle handle);
+						void					removeFromDirtyList(Gu::PrunerHandle handle);
 						bool					processDirtyList(PxU32 index, const Adapter& adapter, float inflation);
 //						void					growDirtyList(Gu::PrunerHandle handle);
 
@@ -83,7 +83,7 @@ namespace Sq
 						void					preallocate(PxU32 nbShapes);
 						void					flushShapes(const Adapter& adapter, float inflation);
 						void					addToDirtyList(PrunerCompoundId compoundId, Gu::PrunerHandle handle, const PxTransform& transform);
-						void					remwpeFromDirtyList(PrunerCompoundId compoundId, Gu::PrunerHandle handle);						
+						void					removeFromDirtyList(PrunerCompoundId compoundId, Gu::PrunerHandle handle);						
 
 		PX_FORCE_INLINE	const CompoundPruner*	pruner()	const	{ return mPruner;	}
 		PX_FORCE_INLINE	CompoundPruner*			pruner()			{ return mPruner;	}
@@ -120,7 +120,7 @@ namespace Sq
 						PrunerData						addPrunerShape(const Gu::PrunerPayload& payload, bool dynamic, PrunerCompoundId compoundId, const PxBounds3& bounds, const PxTransform& transform, bool hasPruningStructure=false);
 						void							addCompoundShape(const PxBVH& bvh, PrunerCompoundId compoundId, const PxTransform& compoundTransform, PrunerData* prunerData, const Gu::PrunerPayload* payloads, const PxTransform* transforms, bool isDynamic);
 						void							markForUpdate(PrunerCompoundId compoundId, PrunerData s, const PxTransform& transform);
-						void							remwpePrunerShape(PrunerCompoundId compoundId, PrunerData shapeData, Gu::PrunerPayloadRemwpalCallback* remwpalCallback);
+						void							removePrunerShape(PrunerCompoundId compoundId, PrunerData shapeData, Gu::PrunerPayloadRemovalCallback* removalCallback);
 
 		PX_FORCE_INLINE	const Gu::Pruner*				getPruner(PruningIndex::Enum index)			const	{ return mPrunerExt[index].mPruner;		}
 		PX_FORCE_INLINE	Gu::Pruner*						getPruner(PruningIndex::Enum index)					{ return mPrunerExt[index].mPruner;		}
@@ -136,7 +136,7 @@ namespace Sq
 						void							forceRebuildDynamicTree(PxU32 prunerIndex);
 
 						void							updateCompoundActor(PrunerCompoundId compoundId, const PxTransform& compoundTransform);
-						void							remwpeCompoundActor(PrunerCompoundId compoundId, Gu::PrunerPayloadRemwpalCallback* remwpalCallback);
+						void							removeCompoundActor(PrunerCompoundId compoundId, Gu::PrunerPayloadRemovalCallback* removalCallback);
 
 						void*							prepareSceneQueriesUpdate(PruningIndex::Enum index);
 						void							sceneQueryBuildStep(void* handle);

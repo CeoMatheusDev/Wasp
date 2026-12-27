@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -125,7 +125,7 @@ static bool NETBSDAUDIO_WaitDevice(SDL_AudioDevice *device)
                 continue;
             }
             // Hmm, not much we can do - abort
-            fprintf(stderr, "netbsdaudio WaitDevice ioctl failed (unrecwperable): %s\n", strerror(errno));
+            fprintf(stderr, "netbsdaudio WaitDevice ioctl failed (unrecoverable): %s\n", strerror(errno));
             return false;
         }
         const size_t remain = (size_t)((recording ? info.record.seek : info.play.seek) * SDL_AUDIO_BYTESIZE(device->spec.format));
@@ -165,7 +165,7 @@ static int NETBSDAUDIO_RecordDevice(SDL_AudioDevice *device, void *vbuffer, int 
     Uint8 *buffer = (Uint8 *)vbuffer;
     const int br = read(device->hidden->audio_fd, buffer, buflen);
     if (br == -1) {
-        // Non recwperable error has occurred. It should be reported!!!
+        // Non recoverable error has occurred. It should be reported!!!
         perror("audio");
         return -1;
     }

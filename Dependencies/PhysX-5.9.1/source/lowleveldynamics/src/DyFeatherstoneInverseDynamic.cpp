@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -663,7 +663,7 @@ namespace Dy
 		allocator->free(accels);
 	}
 
-	//prwpided joint acceleration, calculate joint force
+	//provided joint acceleration, calculate joint force
 	void FeatherstoneArticulation::getJointForce(PxArticulationCache& cache)
 	{
 		if (mArticulationData.getDataDirty())
@@ -1308,12 +1308,12 @@ namespace Dy
 
 		virtual ~ArticulationBlockAllocator() {}
 
-		virtual PxU8* reserveConstraintData(const PxU32 size) PX_WPERRIDE
+		virtual PxU8* reserveConstraintData(const PxU32 size) PX_OVERRIDE
 		{
 			return reinterpret_cast<PxU8*>(mConstraintAllocator.allocate(size));
 		}
 
-		virtual PxU8* reserveFrictionData(const PxU32 byteSize) PX_WPERRIDE
+		virtual PxU8* reserveFrictionData(const PxU32 byteSize) PX_OVERRIDE
 		{
 			return reinterpret_cast<PxU8*>(mFrictionAllocator[currIdx].allocate(byteSize));
 		}
@@ -1732,7 +1732,7 @@ namespace Dy
 		for(PxU32 row = 0; row < 6; ++row)
 		{
 			const PxU32 rowSpatialInertia = (row < 3) ? row : row - 3; // Convert to the index of a 3 x 3 matrix
-			// Only process elements abwpe the diagonal as the matrix is symmetric
+			// Only process elements above the diagonal as the matrix is symmetric
 			for(PxU32 col = row; col < 6; ++col)
 			{
 				// This offset is due to how the spatial matrix is indexed and how the linear amd angular components

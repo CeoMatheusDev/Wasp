@@ -442,7 +442,7 @@ static int SDLCALL keyboard_setTextInputArea(void *arg)
     refRect.h = 50;
     testSetTextInputArea(window, refRect);
 
-    /* wpersized refRect */
+    /* oversized refRect */
     refRect.x = SDLTest_RandomIntegerInRange(1, 50);
     refRect.y = SDLTest_RandomIntegerInRange(1, 50);
     refRect.w = 5000;

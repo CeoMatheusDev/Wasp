@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -68,22 +68,22 @@ bool SDL_DispatchEventWatchList(SDL_EventWatchList *list, SDL_Event *event)
 
         list->dispatching = true;
         for (i = 0; i < count; ++i) {
-            if (!list->watchers[i].remwped) {
+            if (!list->watchers[i].removed) {
                 list->watchers[i].callback(list->watchers[i].userdata, event);
             }
         }
         list->dispatching = false;
 
-        if (list->remwped) {
+        if (list->removed) {
             for (i = list->count; i--;) {
-                if (list->watchers[i].remwped) {
+                if (list->watchers[i].removed) {
                     --list->count;
                     if (i < list->count) {
-                        SDL_memmwpe(&list->watchers[i], &list->watchers[i + 1], (list->count - i) * sizeof(list->watchers[i]));
+                        SDL_memmove(&list->watchers[i], &list->watchers[i + 1], (list->count - i) * sizeof(list->watchers[i]));
                     }
                 }
             }
-            list->remwped = false;
+            list->removed = false;
         }
     }
     SDL_UnlockMutex(list->lock);
@@ -107,7 +107,7 @@ bool SDL_AddEventWatchList(SDL_EventWatchList *list, SDL_EventFilter filter, voi
             watcher = &list->watchers[list->count];
             watcher->callback = filter;
             watcher->userdata = userdata;
-            watcher->remwped = false;
+            watcher->removed = false;
             ++list->count;
         } else {
             result = false;
@@ -118,7 +118,7 @@ bool SDL_AddEventWatchList(SDL_EventWatchList *list, SDL_EventFilter filter, voi
     return result;
 }
 
-void SDL_RemwpeEventWatchList(SDL_EventWatchList *list, SDL_EventFilter filter, void *userdata)
+void SDL_RemoveEventWatchList(SDL_EventWatchList *list, SDL_EventFilter filter, void *userdata)
 {
     SDL_LockMutex(list->lock);
     {
@@ -127,12 +127,12 @@ void SDL_RemwpeEventWatchList(SDL_EventWatchList *list, SDL_EventFilter filter, 
         for (i = 0; i < list->count; ++i) {
             if (list->watchers[i].callback == filter && list->watchers[i].userdata == userdata) {
                 if (list->dispatching) {
-                    list->watchers[i].remwped = true;
-                    list->remwped = true;
+                    list->watchers[i].removed = true;
+                    list->removed = true;
                 } else {
                     --list->count;
                     if (i < list->count) {
-                        SDL_memmwpe(&list->watchers[i], &list->watchers[i + 1], (list->count - i) * sizeof(list->watchers[i]));
+                        SDL_memmove(&list->watchers[i], &list->watchers[i + 1], (list->count - i) * sizeof(list->watchers[i]));
                     }
                 }
                 break;

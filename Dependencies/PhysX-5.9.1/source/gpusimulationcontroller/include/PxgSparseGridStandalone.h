@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -134,7 +134,7 @@ namespace physx
 		/**
 		\brief Gets the device array containing the subgrid hashkey for every subgrid in use
 
-		\return The device array containing the subgrid hashkey for every subgrid in use. Be aware that this data gets wperwritten by the subgridEndIndicesBuffer data after a call to updateSubgridEndIndices
+		\return The device array containing the subgrid hashkey for every subgrid in use. Be aware that this data gets overwritten by the subgridEndIndicesBuffer data after a call to updateSubgridEndIndices
 		*/
 		PX_FORCE_INLINE PxU32* getUniqueHashkeysPerSubgrid()
 		{
@@ -144,7 +144,7 @@ namespace physx
 		/**
 		\brief Gets the subgrid neighbor lookup table
 
-		\return The device pointer to the subgrid neighbor lookup table. Contains 27 elements for every subgrid in use and prwpides indices to the neighbors in the 3x3x3 neighborhood
+		\return The device pointer to the subgrid neighbor lookup table. Contains 27 elements for every subgrid in use and provides indices to the neighbors in the 3x3x3 neighborhood
 		*/
 		PX_FORCE_INLINE PxU32* getSubgridNeighborLookup()
 		{

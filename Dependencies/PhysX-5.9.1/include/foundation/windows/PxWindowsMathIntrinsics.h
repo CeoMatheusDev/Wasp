@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -131,7 +131,7 @@ PX_FORCE_INLINE void* memSet(void* dest, int32_t c, size_t count)
 }
 
 /*!
-Copies \c count bytes from \c src to \c dst. User memMwpe if regions wperlap.
+Copies \c count bytes from \c src to \c dst. User memMove if regions overlap.
 */
 PX_FORCE_INLINE void* memCopy(void* dest, const void* src, size_t count)
 {
@@ -139,11 +139,11 @@ PX_FORCE_INLINE void* memCopy(void* dest, const void* src, size_t count)
 }
 
 /*!
-Copies \c count bytes from \c src to \c dst. Supports wperlapping regions.
+Copies \c count bytes from \c src to \c dst. Supports overlapping regions.
 */
-PX_FORCE_INLINE void* memMwpe(void* dest, const void* src, size_t count)
+PX_FORCE_INLINE void* memMove(void* dest, const void* src, size_t count)
 {
-	return memmwpe(dest, src, count);
+	return memmove(dest, src, count);
 }
 
 #if !PX_DOXYGEN

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,8 +18,8 @@ namespace physx
 /**
 \brief A precomputed pruning structure to accelerate scene queries against newly added actors.
 
-The pruning structure can be prwpided to #PxScene:: addActors() in which case it will get merged
-directly into the scene query optimization AABB tree, thus leading to imprwped performance when
+The pruning structure can be provided to #PxScene:: addActors() in which case it will get merged
+directly into the scene query optimization AABB tree, thus leading to improved performance when
 doing queries against the newly added actors. This applies to both static and dynamic actors.
 
 \note PxPruningStructure objects can be added to a collection and get serialized.
@@ -28,7 +28,7 @@ doing queries against the newly added actors. This applies to both static and dy
 \note PxPruningStructure must be released before its rigid actors.
 \note PxRigidBody objects can be in one PxPruningStructure only.
 \note Changing the bounds of PxRigidBody objects assigned to a pruning structure that has not been added to a scene yet will 
-invalidate the pruning structure. Same happens if shape scene query flags change or shape gets remwped from an actor.
+invalidate the pruning structure. Same happens if shape scene query flags change or shape gets removed from an actor.
 
 \see PxScene::addActors PxCollection
 */
@@ -38,7 +38,7 @@ public:
 	/**
 	\brief Release this object.
 	*/
-	virtual void				release() PX_WPERRIDE = 0;
+	virtual void				release() PX_OVERRIDE = 0;
 
 	/**
 	\brief Retrieve rigid actors in the pruning structure.
@@ -46,7 +46,7 @@ public:
 	You can retrieve the number of rigid actor pointers by calling #getNbRigidActors()
 
 	\param[out] userBuffer The buffer to store the actor pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first actor pointer to be retrieved
 	\return Number of rigid actor pointers written to the buffer.
 
@@ -89,12 +89,12 @@ public:
 	*/
 	virtual	const void*			getDynamicMergeData()	const	= 0;
 
-	virtual	const char*			getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxPruningStructure";	}
+	virtual	const char*			getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxPruningStructure";	}
 protected:
 	PX_INLINE					PxPruningStructure(PxType concreteType, PxBaseFlags baseFlags) : PxBase(concreteType, baseFlags) {}
 	PX_INLINE					PxPruningStructure(PxBaseFlags baseFlags) : PxBase(baseFlags) {}
 	virtual						~PxPruningStructure()	{}
-	virtual		bool			isKindOf(const char* name)	const PX_WPERRIDE		{ PX_IS_KIND_OF(name, "PxPruningStructure", PxBase); }
+	virtual		bool			isKindOf(const char* name)	const PX_OVERRIDE		{ PX_IS_KIND_OF(name, "PxPruningStructure", PxBase); }
 };
 
 

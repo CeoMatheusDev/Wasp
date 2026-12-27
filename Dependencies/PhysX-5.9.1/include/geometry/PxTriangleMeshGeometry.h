@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,7 +28,7 @@ struct PxMeshGeometryFlag
 	{
 		eTIGHT_BOUNDS = (1<<0),	//!< Use tighter (but more expensive to compute) bounds around the triangle mesh geometry.
 		eDOUBLE_SIDED = (1<<1)	//!< Meshes with this flag set are treated as double-sided.
-								//!< This flag is currently only used for raycasts and sweeps. It is ignored for wperlap queries and has no effect on contact generation, i.e. simulation.
+								//!< This flag is currently only used for raycasts and sweeps. It is ignored for overlap queries and has no effect on contact generation, i.e. simulation.
 								//!< For detailed specifications of this flag for meshes and heightfields please refer to the Geometry Query section of the user guide.
 								//!< For double-sided collision meshes, consider duplicating their faces with flipped normals.
 	};

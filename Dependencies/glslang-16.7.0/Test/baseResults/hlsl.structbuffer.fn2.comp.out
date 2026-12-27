@@ -8,10 +8,10 @@ local_size = (256, 1, 1)
 0:5      'buffer' (layout( row_major std430) readonly buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})
 0:?     Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 2-component vector of uint)
+0:6        move second child to first child ( temp 2-component vector of uint)
 0:6          'result' ( temp 2-component vector of uint)
 0:?           Sequence
-0:6            mwpe second child to first child ( temp int)
+0:6            move second child to first child ( temp int)
 0:6              'byteAddrTemp' ( temp int)
 0:6              right-shift ( temp int)
 0:6                'loc' ( in uint)
@@ -40,7 +40,7 @@ local_size = (256, 1, 1)
 0:12      'dispatchId' ( in uint)
 0:?     Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 2-component vector of uint)
+0:13        move second child to first child ( temp 2-component vector of uint)
 0:13          'result' ( temp 2-component vector of uint)
 0:13          Function Call: testLoad(u1;block--u1[0]1; ( temp 2-component vector of uint)
 0:13            'dispatchId' ( in uint)
@@ -54,7 +54,7 @@ local_size = (256, 1, 1)
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp uint)
+0:12      move second child to first child ( temp uint)
 0:?         'dispatchId' ( temp uint)
 0:?         Construct uint ( temp uint)
 0:?           'dispatchId' ( in 3-component vector of uint GlobalInvocationID)
@@ -78,10 +78,10 @@ local_size = (256, 1, 1)
 0:5      'buffer' (layout( row_major std430) readonly buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})
 0:?     Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 2-component vector of uint)
+0:6        move second child to first child ( temp 2-component vector of uint)
 0:6          'result' ( temp 2-component vector of uint)
 0:?           Sequence
-0:6            mwpe second child to first child ( temp int)
+0:6            move second child to first child ( temp int)
 0:6              'byteAddrTemp' ( temp int)
 0:6              right-shift ( temp int)
 0:6                'loc' ( in uint)
@@ -110,7 +110,7 @@ local_size = (256, 1, 1)
 0:12      'dispatchId' ( in uint)
 0:?     Sequence
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 2-component vector of uint)
+0:13        move second child to first child ( temp 2-component vector of uint)
 0:13          'result' ( temp 2-component vector of uint)
 0:13          Function Call: testLoad(u1;block--u1[0]1; ( temp 2-component vector of uint)
 0:13            'dispatchId' ( in uint)
@@ -124,7 +124,7 @@ local_size = (256, 1, 1)
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp uint)
+0:12      move second child to first child ( temp uint)
 0:?         'dispatchId' ( temp uint)
 0:?         Construct uint ( temp uint)
 0:?           'dispatchId' ( in 3-component vector of uint GlobalInvocationID)

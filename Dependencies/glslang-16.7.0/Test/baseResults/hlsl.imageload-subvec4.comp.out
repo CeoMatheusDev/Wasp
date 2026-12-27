@@ -7,7 +7,7 @@ local_size = (8, 8, 8)
 0:17      'tid' ( in 3-component vector of uint)
 0:?     Sequence
 0:18      Sequence
-0:18        mwpe second child to first child ( temp float)
+0:18        move second child to first child ( temp float)
 0:18          'f' ( temp float)
 0:18          Constant:
 0:18            0.000000
@@ -52,7 +52,7 @@ local_size = (8, 8, 8)
 0:23          'i2DArray' (layout( binding=4 r32f) uniform image2DArray)
 0:23          'tid' ( in 3-component vector of uint)
 0:25      Sequence
-0:25        mwpe second child to first child ( temp int)
+0:25        move second child to first child ( temp int)
 0:25          'i' ( temp int)
 0:25          Constant:
 0:25            0 (const int)
@@ -97,7 +97,7 @@ local_size = (8, 8, 8)
 0:30          'ii2DArray' (layout( binding=9 r32i) uniform iimage2DArray)
 0:30          'tid' ( in 3-component vector of uint)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp float)
+0:32        move second child to first child ( temp float)
 0:32          'storeTemp' ( temp float)
 0:32          add ( temp float)
 0:32            'f' ( temp float)
@@ -111,7 +111,7 @@ local_size = (8, 8, 8)
 0:17  Function Definition: main( ( temp void)
 0:17    Function Parameters: 
 0:?     Sequence
-0:17      mwpe second child to first child ( temp 3-component vector of uint)
+0:17      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:17      Function Call: @main(vu3; ( temp void)
@@ -142,7 +142,7 @@ local_size = (8, 8, 8)
 0:17      'tid' ( in 3-component vector of uint)
 0:?     Sequence
 0:18      Sequence
-0:18        mwpe second child to first child ( temp float)
+0:18        move second child to first child ( temp float)
 0:18          'f' ( temp float)
 0:18          Constant:
 0:18            0.000000
@@ -187,7 +187,7 @@ local_size = (8, 8, 8)
 0:23          'i2DArray' (layout( binding=4 r32f) uniform image2DArray)
 0:23          'tid' ( in 3-component vector of uint)
 0:25      Sequence
-0:25        mwpe second child to first child ( temp int)
+0:25        move second child to first child ( temp int)
 0:25          'i' ( temp int)
 0:25          Constant:
 0:25            0 (const int)
@@ -232,7 +232,7 @@ local_size = (8, 8, 8)
 0:30          'ii2DArray' (layout( binding=9 r32i) uniform iimage2DArray)
 0:30          'tid' ( in 3-component vector of uint)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp float)
+0:32        move second child to first child ( temp float)
 0:32          'storeTemp' ( temp float)
 0:32          add ( temp float)
 0:32            'f' ( temp float)
@@ -246,7 +246,7 @@ local_size = (8, 8, 8)
 0:17  Function Definition: main( ( temp void)
 0:17    Function Parameters: 
 0:?     Sequence
-0:17      mwpe second child to first child ( temp 3-component vector of uint)
+0:17      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:17      Function Call: @main(vu3; ( temp void)

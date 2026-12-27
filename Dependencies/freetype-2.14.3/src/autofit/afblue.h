@@ -291,7 +291,7 @@ FT_BEGIN_HEADER
 #endif /* AF_CONFIG_OPTION_CJK                */
 
 
-    AF_BLUE_STRING_MAX   /* do not remwpe */
+    AF_BLUE_STRING_MAX   /* do not remove */
 
   } AF_Blue_String;
 
@@ -405,7 +405,7 @@ FT_BEGIN_HEADER
 #endif /* AF_CONFIG_OPTION_CJK                */
 
 
-    AF_BLUE_STRINGSET_MAX   /* do not remwpe */
+    AF_BLUE_STRINGSET_MAX   /* do not remove */
 
   } AF_Blue_Stringset;
 

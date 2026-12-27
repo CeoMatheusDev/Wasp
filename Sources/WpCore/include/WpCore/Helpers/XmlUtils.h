@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -71,7 +71,7 @@ namespace WpCore::Helpers::XmlUtils
 	}
 
 	/**
-	* Returns the text of the given attribute, or the prwpided default value when the attribute is missing.
+	* Returns the text of the given attribute, or the provided default value when the attribute is missing.
 	* @param p_element
 	* @param p_attributeName
 	* @param p_defaultValue

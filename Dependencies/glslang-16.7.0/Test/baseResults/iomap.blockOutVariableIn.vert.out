@@ -4,7 +4,7 @@ Shader version: 440
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        a1: direct index for structure ( out 4-component vector of float)
 0:11          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:11          Constant:
@@ -14,7 +14,7 @@ Shader version: 440
 0:11          1.000000
 0:11          1.000000
 0:11          1.000000
-0:12      mwpe second child to first child ( temp 2-component vector of float)
+0:12      move second child to first child ( temp 2-component vector of float)
 0:12        a2: direct index for structure ( out 2-component vector of float)
 0:12          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:12          Constant:
@@ -22,7 +22,7 @@ Shader version: 440
 0:12        Constant:
 0:12          0.500000
 0:12          0.500000
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:13          'anon@1' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:13          Constant:
@@ -44,7 +44,7 @@ Shader version: 440
 0:8  Function Definition: main( ( global void)
 0:8    Function Parameters: 
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        'color' (layout( location=0) out 4-component vector of float)
 0:10        Construct vec4 ( temp 4-component vector of float)
 0:10          vector swizzle ( temp 2-component vector of float)
@@ -72,7 +72,7 @@ Shader version: 440
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        a1: direct index for structure ( out 4-component vector of float)
 0:11          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:11          Constant:
@@ -82,7 +82,7 @@ Shader version: 440
 0:11          1.000000
 0:11          1.000000
 0:11          1.000000
-0:12      mwpe second child to first child ( temp 2-component vector of float)
+0:12      move second child to first child ( temp 2-component vector of float)
 0:12        a2: direct index for structure ( out 2-component vector of float)
 0:12          'anon@0' (layout( location=0) out block{ out 4-component vector of float a1,  out 2-component vector of float a2})
 0:12          Constant:
@@ -90,7 +90,7 @@ Shader version: 440
 0:12        Constant:
 0:12          0.500000
 0:12          0.500000
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:13          'anon@1' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:13          Constant:
@@ -110,7 +110,7 @@ Shader version: 440
 0:8  Function Definition: main( ( global void)
 0:8    Function Parameters: 
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        'color' (layout( location=0) out 4-component vector of float)
 0:10        Construct vec4 ( temp 4-component vector of float)
 0:10          vector swizzle ( temp 2-component vector of float)

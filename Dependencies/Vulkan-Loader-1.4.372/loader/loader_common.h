@@ -14,7 +14,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Jon Ashburn <jon@lunarg.com>
@@ -330,14 +330,14 @@ struct loader_instance {
     // Vulkan API version the app is intending to use.
     loader_api_version app_api_version;
 
-    // We need to manually track physical devices wper time.  If the user
+    // We need to manually track physical devices over time.  If the user
     // re-queries the information, we don't want to delete old data or
     // create new data unless necessary.
     uint32_t total_gpu_count;
     uint32_t phys_dev_count_term;
     // Physical devices which are no longer enumerated are kept after the first phys_dev_count_term entries of phys_devs_term,
     // since the application may still use them. They are freed when the instance is destroyed.
-    uint32_t remwped_phys_dev_count_term;
+    uint32_t removed_phys_dev_count_term;
     struct loader_physical_device_term** phys_devs_term;
     uint32_t phys_dev_count_tramp;
     struct loader_physical_device_tramp** phys_devs_tramp;
@@ -438,7 +438,7 @@ struct LinuxSortedDeviceInfo {
     VkPhysicalDevice physical_device;
     bool default_device;
 
-    // Loader specific items about the driver prwpiding support for this physical device
+    // Loader specific items about the driver providing support for this physical device
     struct loader_icd_term* icd_term;
 
     // Some generic device properties

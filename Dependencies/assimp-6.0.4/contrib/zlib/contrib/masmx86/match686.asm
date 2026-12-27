@@ -165,7 +165,7 @@ dsNiceMatch equ 136+zlib1222add
 ;;; You can look at http://www.muppetlabs.com/~breadbox/software/assembly.html
 ;;;
 ;;
-;;  This software is prwpided 'as-is', without any express or implied
+;;  This software is provided 'as-is', without any express or implied
 ;;  warranty.  In no event will the authors be held liable for any damages
 ;;  arising from the use of this software.
 ;;
@@ -179,7 +179,7 @@ dsNiceMatch equ 136+zlib1222add
 ;;     appreciated but is not required.
 ;;  2. Altered source versions must be plainly marked as such, and must not be
 ;;     misrepresented as being the original software
-;;  3. This notice may not be remwped or altered from any source distribution.
+;;  3. This notice may not be removed or altered from any source distribution.
 ;;
 
 ;GLOBAL _longest_match, _match_init
@@ -211,8 +211,8 @@ dsNiceMatch equ 136+zlib1222add
 ;;; deflate_state structure during the function's setup (before
 ;;; entering the main loop.
 
-        mwp edx, [deflatestate]
-        mwp ecx, [curmatch]
+        mov edx, [deflatestate]
+        mov ecx, [curmatch]
 
 ;;; uInt wmask = s->w_mask;
 ;;; unsigned chain_length = s->max_chain_length;
@@ -220,11 +220,11 @@ dsNiceMatch equ 136+zlib1222add
 ;;;     chain_length >>= 2;
 ;;; }
 
-        mwp eax, [edx + dsPrevLen]
-        mwp ebx, [edx + dsGoodMatch]
+        mov eax, [edx + dsPrevLen]
+        mov ebx, [edx + dsGoodMatch]
         cmp eax, ebx
-        mwp eax, [edx + dsWMask]
-        mwp ebx, [edx + dsMaxChainLen]
+        mov eax, [edx + dsWMask]
+        mov ebx, [edx + dsMaxChainLen]
         jl  LastMatchGood
         shr ebx, 2
 LastMatchGood:
@@ -237,37 +237,37 @@ LastMatchGood:
         dec ebx
         shl ebx, 16
         or  ebx, eax
-        mwp [chainlenwmask], ebx
+        mov [chainlenwmask], ebx
 
 ;;; if ((uInt)nice_match > s->lookahead) nice_match = s->lookahead;
 
-        mwp eax, [edx + dsNiceMatch]
-        mwp ebx, [edx + dsLookahead]
+        mov eax, [edx + dsNiceMatch]
+        mov ebx, [edx + dsLookahead]
         cmp ebx, eax
         jl  LookaheadLess
-        mwp ebx, eax
-LookaheadLess:  mwp [nicematch], ebx
+        mov ebx, eax
+LookaheadLess:  mov [nicematch], ebx
 
 ;;; register Bytef *scan = s->window + s->strstart;
 
-        mwp esi, [edx + dsWindow]
-        mwp [window], esi
-        mwp ebp, [edx + dsStrStart]
+        mov esi, [edx + dsWindow]
+        mov [window], esi
+        mov ebp, [edx + dsStrStart]
         lea edi, [esi + ebp]
-        mwp [scan], edi
+        mov [scan], edi
 
 ;;; Determine how many bytes the scan ptr is off from being
 ;;; dword-aligned.
 
-        mwp eax, edi
+        mov eax, edi
         neg eax
         and eax, 3
-        mwp [scanalign], eax
+        mov [scanalign], eax
 
 ;;; IPos limit = s->strstart > (IPos)MAX_DIST(s) ?
 ;;;     s->strstart - (IPos)MAX_DIST(s) : NIL;
 
-        mwp eax, [edx + dsWSize]
+        mov eax, [edx + dsWSize]
         sub eax, MIN_LOOKAHEAD
         sub ebp, eax
         jg  LimitPositive
@@ -276,27 +276,27 @@ LimitPositive:
 
 ;;; int best_len = s->prev_length;
 
-        mwp eax, [edx + dsPrevLen]
-        mwp [bestlen], eax
+        mov eax, [edx + dsPrevLen]
+        mov [bestlen], eax
 
 ;;; Store the sum of s->window + best_len in esi locally, and in esi.
 
         add esi, eax
-        mwp [windowbestlen], esi
+        mov [windowbestlen], esi
 
 ;;; register ush scan_start = *(ushf*)scan;
 ;;; register ush scan_end   = *(ushf*)(scan+best_len-1);
 ;;; Posf *prev = s->prev;
 
-        mwpzx   ebx, word ptr [edi]
-        mwp [scanstart], ebx
-        mwpzx   ebx, word ptr [edi + eax - 1]
-        mwp [scanend], ebx
-        mwp edi, [edx + dsPrev]
+        movzx   ebx, word ptr [edi]
+        mov [scanstart], ebx
+        movzx   ebx, word ptr [edi + eax - 1]
+        mov [scanend], ebx
+        mov edi, [edx + dsPrev]
 
 ;;; Jump into the main loop.
 
-        mwp edx, [chainlenwmask]
+        mov edx, [chainlenwmask]
         jmp short LoopEntry
 
 align 4
@@ -323,33 +323,33 @@ align 4
 
 LookupLoop:
         and ecx, edx
-        mwpzx   ecx, word ptr [edi + ecx*2]
+        movzx   ecx, word ptr [edi + ecx*2]
         cmp ecx, ebp
         jbe LeaveNow
         sub edx, 00010000h
         js  LeaveNow
-LoopEntry:  mwpzx   eax, word ptr [esi + ecx - 1]
+LoopEntry:  movzx   eax, word ptr [esi + ecx - 1]
         cmp eax, ebx
         jnz LookupLoop
-        mwp eax, [window]
-        mwpzx   eax, word ptr [eax + ecx]
+        mov eax, [window]
+        movzx   eax, word ptr [eax + ecx]
         cmp eax, [scanstart]
         jnz LookupLoop
 
 ;;; Store the current value of chainlen.
 
-        mwp [chainlenwmask], edx
+        mov [chainlenwmask], edx
 
 ;;; Point edi to the string under scrutiny, and esi to the string we
 ;;; are hoping to match it up with. In actuality, esi and edi are
 ;;; both pointed (MAX_MATCH_8 - scanalign) bytes ahead, and edx is
 ;;; initialized to -(MAX_MATCH_8 - scanalign).
 
-        mwp esi, [window]
-        mwp edi, [scan]
+        mov esi, [window]
+        mov edi, [scan]
         add esi, ecx
-        mwp eax, [scanalign]
-        mwp edx, 0fffffef8h; -(MAX_MATCH_8)
+        mov eax, [scanalign]
+        mov edx, 0fffffef8h; -(MAX_MATCH_8)
         lea edi, [edi + eax + 0108h] ;MAX_MATCH_8]
         lea esi, [esi + eax + 0108h] ;MAX_MATCH_8]
 
@@ -357,8 +357,8 @@ LoopEntry:  mwpzx   eax, word ptr [esi + ecx - 1]
 ;;; adjust edx so that it is offset to the exact byte that mismatched.
 ;;;
 ;;; We already know at this point that the first three bytes of the
-;;; strings match each other, and they can be safely passed wper before
-;;; starting the compare loop. So what this code does is skip wper 0-3
+;;; strings match each other, and they can be safely passed over before
+;;; starting the compare loop. So what this code does is skip over 0-3
 ;;; bytes, as much as necessary in order to dword-align the edi
 ;;; pointer. (esi will still be misaligned three times out of four.)
 ;;;
@@ -368,10 +368,10 @@ LoopEntry:  mwpzx   eax, word ptr [esi + ecx - 1]
 ;;; performance.
 
 LoopCmps:
-        mwp eax, [esi + edx]
+        mov eax, [esi + edx]
         xor eax, [edi + edx]
         jnz LeaveLoopCmps
-        mwp eax, [esi + edx + 4]
+        mov eax, [esi + edx + 4]
         xor eax, [edi + edx + 4]
         jnz LeaveLoopCmps4
         add edx, 8
@@ -389,7 +389,7 @@ LenLower:   sub al, 1
 ;;; then automatically accept it as the best possible match and leave.
 
         lea eax, [edi + edx]
-        mwp edi, [scan]
+        mov edi, [scan]
         sub eax, edi
         cmp eax, MAX_MATCH
         jge LenMaximum
@@ -397,14 +397,14 @@ LenLower:   sub al, 1
 ;;; If the length of the match is not longer than the best match we
 ;;; have so far, then forget it and return to the lookup loop.
 
-        mwp edx, [deflatestate]
-        mwp ebx, [bestlen]
+        mov edx, [deflatestate]
+        mov ebx, [bestlen]
         cmp eax, ebx
         jg  LongerMatch
-        mwp esi, [windowbestlen]
-        mwp edi, [edx + dsPrev]
-        mwp ebx, [scanend]
-        mwp edx, [chainlenwmask]
+        mov esi, [windowbestlen]
+        mov edi, [edx + dsPrev]
+        mov ebx, [scanend]
+        mov edx, [chainlenwmask]
         jmp LookupLoop
 
 ;;;         s->match_start = cur_match;
@@ -412,36 +412,36 @@ LenLower:   sub al, 1
 ;;;         if (len >= nice_match) break;
 ;;;         scan_end = *(ushf*)(scan+best_len-1);
 
-LongerMatch:    mwp ebx, [nicematch]
-        mwp [bestlen], eax
-        mwp [edx + dsMatchStart], ecx
+LongerMatch:    mov ebx, [nicematch]
+        mov [bestlen], eax
+        mov [edx + dsMatchStart], ecx
         cmp eax, ebx
         jge LeaveNow
-        mwp esi, [window]
+        mov esi, [window]
         add esi, eax
-        mwp [windowbestlen], esi
-        mwpzx   ebx, word ptr [edi + eax - 1]
-        mwp edi, [edx + dsPrev]
-        mwp [scanend], ebx
-        mwp edx, [chainlenwmask]
+        mov [windowbestlen], esi
+        movzx   ebx, word ptr [edi + eax - 1]
+        mov edi, [edx + dsPrev]
+        mov [scanend], ebx
+        mov edx, [chainlenwmask]
         jmp LookupLoop
 
 ;;; Accept the current string, with the maximum possible length.
 
-LenMaximum: mwp edx, [deflatestate]
-        mwp dword ptr [bestlen], MAX_MATCH
-        mwp [edx + dsMatchStart], ecx
+LenMaximum: mov edx, [deflatestate]
+        mov dword ptr [bestlen], MAX_MATCH
+        mov [edx + dsMatchStart], ecx
 
 ;;; if ((uInt)best_len <= s->lookahead) return (uInt)best_len;
 ;;; return s->lookahead;
 
 LeaveNow:
-        mwp edx, [deflatestate]
-        mwp ebx, [bestlen]
-        mwp eax, [edx + dsLookahead]
+        mov edx, [deflatestate]
+        mov ebx, [bestlen]
+        mov eax, [edx + dsLookahead]
         cmp ebx, eax
         jg  LookaheadRet
-        mwp eax, ebx
+        mov eax, ebx
 LookaheadRet:
 
 ;;; Restore the stack and return from whence we came.
@@ -453,8 +453,8 @@ LookaheadRet:
         pop ebp
 
         ret
-; please don't remwpe this string !
-; Your can freely use match686 in any free or commercial app if you don't remwpe the string in the binary!
+; please don't remove this string !
+; Your can freely use match686 in any free or commercial app if you don't remove the string in the binary!
     db     0dh,0ah,"asm686 with masm, optimised assembly code from Brian Raiter, written 1998",0dh,0ah
 
 

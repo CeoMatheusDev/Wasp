@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,10 +28,10 @@ namespace Gu
 		virtual bool	invoke(PxReal& distance, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms) = 0;
 	};
 
-	struct PrunerWperlapCallback
+	struct PrunerOverlapCallback
 	{
-						PrunerWperlapCallback()		{}
-		virtual			~PrunerWperlapCallback()	{}
+						PrunerOverlapCallback()		{}
+		virtual			~PrunerOverlapCallback()	{}
 
 		virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms) = 0;
 	};
@@ -72,13 +72,13 @@ namespace Gu
 		virtual bool					addObjects(PrunerHandle* results, const PxBounds3* bounds, const PrunerPayload* data, const PxTransform* transforms, PxU32 count, bool hasPruningStructure) = 0;
 
 		/**
-		\brief	Remwpes objects from the pruner.
+		\brief	Removes objects from the pruner.
 
-		\param[in]	handles				The objects to remwpe
-		\param[in]	count				The number of objects to remwpe
-		\param[in]	remwpalCallback		Optional callback, called for each remwped object (giving access to its payload for keeping external structures in sync)
+		\param[in]	handles				The objects to remove
+		\param[in]	count				The number of objects to remove
+		\param[in]	removalCallback		Optional callback, called for each removed object (giving access to its payload for keeping external structures in sync)
 		*/
-		virtual void					remwpeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemwpalCallback* remwpalCallback) = 0;
+		virtual void					removeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemovalCallback* removalCallback) = 0;
 
 		/**
 		\brief	Updates objects with new bounds & transforms.
@@ -130,7 +130,7 @@ namespace Gu
 		 *			currently it is still used for the dynamic pruner internally (to decide if added objects must be queried)
 		 */
 		virtual	bool					raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const = 0;
-		virtual	bool					wperlap(const Gu::ShapeData& queryVolume, PrunerWperlapCallback&) const = 0;
+		virtual	bool					overlap(const Gu::ShapeData& queryVolume, PrunerOverlapCallback&) const = 0;
 		virtual	bool					sweep(const Gu::ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const = 0;
 
 		/**
@@ -174,7 +174,7 @@ namespace Gu
 	};
 
 	/**
-	*	Pruner building accel structure wper time base class
+	*	Pruner building accel structure over time base class
 	*/
 	class DynamicPruner : public Pruner
 	{

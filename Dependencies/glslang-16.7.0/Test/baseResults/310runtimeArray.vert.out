@@ -8,7 +8,7 @@ ERROR: node is still EOpNull!
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp highp float)
+0:14      move second child to first child ( temp highp float)
 0:14        'o' (layout( location=0) smooth out highp float)
 0:14        f: direct index for structure ( global highp float)
 0:14          direct index (layout( column_major shared) temp structure{ global highp float f})
@@ -80,7 +80,7 @@ ERROR: node is still EOpNull!
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp highp float)
+0:14      move second child to first child ( temp highp float)
 0:14        'o' (layout( location=0) smooth out highp float)
 0:14        f: direct index for structure ( global highp float)
 0:14          direct index (layout( column_major shared) temp structure{ global highp float f})

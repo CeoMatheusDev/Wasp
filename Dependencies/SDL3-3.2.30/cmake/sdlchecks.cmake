@@ -114,7 +114,7 @@ macro(CheckALSA)
         endif()
       endif()
       if(NOT HAVE_ALSA_SHARED)
-        #FIXME: remwpe this line and property generate sdl3.pc
+        #FIXME: remove this line and property generate sdl3.pc
         list(APPEND SDL_PC_PRIVATE_REQUIRES alsa)
         sdl_link_dependency(alsa LIBS ALSA::ALSA CMAKE_MODULE ALSA PKG_CONFIG_SPECS "${ALSA_PKG_CONFIG_SPEC}")
       endif()
@@ -548,7 +548,7 @@ macro(CheckWayland)
 
       # We have to generate some protocol interface code for some unstable Wayland features.
       file(MAKE_DIRECTORY "${SDL3_BINARY_DIR}/wayland-generated-protocols")
-      # Prepend to include path to make sure they wperride installed protocol headers
+      # Prepend to include path to make sure they override installed protocol headers
       sdl_include_directories(PRIVATE SYSTEM BEFORE "${SDL3_BINARY_DIR}/wayland-generated-protocols")
 
       file(GLOB WAYLAND_PROTOCOLS_XML RELATIVE "${SDL3_SOURCE_DIR}/wayland-protocols/" "${SDL3_SOURCE_DIR}/wayland-protocols/*.xml")
@@ -580,7 +580,7 @@ macro(CheckWayland)
         pkg_check_modules(PC_LIBDECOR IMPORTED_TARGET ${LibDecor_PKG_CONFIG_SPEC})
         if(PC_LIBDECOR_FOUND)
 
-          # Libdecor doesn't prwpide internal version defines, so generate them here.
+          # Libdecor doesn't provide internal version defines, so generate them here.
           if (PC_LIBDECOR_VERSION MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)")
             set(SDL_LIBDECOR_VERSION_MAJOR ${CMAKE_MATCH_1})
             set(SDL_LIBDECOR_VERSION_MINOR ${CMAKE_MATCH_2})
@@ -796,7 +796,7 @@ macro(CheckPTHREAD)
   cmake_push_check_state()
   if(SDL_PTHREADS)
     if(ANDROID)
-      # the android libc prwpides built-in support for pthreads, so no
+      # the android libc provides built-in support for pthreads, so no
       # additional linking or compile flags are necessary
     elseif(LINUX)
       set(PTHREAD_CFLAGS "-D_REENTRANT")

@@ -16,14 +16,14 @@ project "WpGame"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "Vulkan-Headers/include",
-		dependdir .. "SDL3/include",
-		dependdir .. "glslang",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
+		dependdir .. "SDL3-3.2.30/include",
+		dependdir .. "glslang-16.7.0",
 		premakedir .. "glslang/include",
-		dependdir .. "ImGui/include",
-		dependdir .. "tracy",
-		dependdir .. "PhysX/physx/include",
-		dependdir .. "PhysX/physx/source/common/include",
+		dependdir .. "ImGui-1.92.7/include",
+		dependdir .. "tracy-0.11.1",
+		dependdir .. "PhysX-5.9.1/include",
+		dependdir .. "PhysX-5.9.1/source/common/include",
 
 		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpAudio/include",
@@ -97,6 +97,7 @@ project "WpGame"
 
 		postbuildcommands {
 			"for /f \"delims=|\" %%i in ('dir /B /S \"%{dependdir}\\*.dll\"') do xcopy /Q /Y \"%%i\" \"%{outputdir}%{cfg.buildcfg}\\%{prj.name}\"",
+			"xcopy /Y /I /Q \"%{outputdir}%{cfg.buildcfg}\\VulkanLoader\\vulkan-1.dll\" \"%{outputdir}%{cfg.buildcfg}\\%{prj.name}\\\"",
 			"xcopy \"%{resdir}Engine\\*\" \"%{outputdir}%{cfg.buildcfg}\\%{prj.name}\\Data\\Engine\" /y /i /r /e /q",
 			"EXIT /B 0"
 		}
@@ -111,7 +112,6 @@ project "WpGame"
 		linkoptions {
 			"-Wl,--whole-archive",
 			outputdir .. "%{cfg.buildcfg}/SDL3/libSDL3.a",
-			outputdir .. "%{cfg.buildcfg}/VulkanLoader/libVulkanLoader.a",
 			outputdir .. "%{cfg.buildcfg}/glslang/libglslang.a",
 			outputdir .. "%{cfg.buildcfg}/ImGui/libImGui.a",
 			outputdir .. "%{cfg.buildcfg}/PhysX/libPhysX.a",
@@ -122,11 +122,13 @@ project "WpGame"
 			outputdir .. "%{cfg.buildcfg}/tinyxml2/libtinyxml2.a",
 			"-Wl,--no-whole-archive",
 			"-Wl,--allow-multiple-definition",  -- Tracy and PhysX have some duplicate symbols
+			"-Wl,-rpath,'$$ORIGIN'",
 		}
 
 		postbuildcommands {
 			"mkdir -p %{outputdir}%{cfg.buildcfg}/%{prj.name}/Data",
 			"cp -r %{resdir}Engine %{outputdir}%{cfg.buildcfg}/%{prj.name}/Data/Engine",
+			"cp %{outputdir}%{cfg.buildcfg}/VulkanLoader/libvulkan.so.1 %{outputdir}%{cfg.buildcfg}/%{prj.name}/",
 			"true"
 		}
 

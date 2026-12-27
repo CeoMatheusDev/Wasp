@@ -11,11 +11,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -33,12 +33,12 @@
     such as IVI systems for example.
 
     Typically, the global compositor space on a desktop system is made of
-    a contiguous or wperlapping set of rectangular regions.
+    a contiguous or overlapping set of rectangular regions.
 
-    Some of the information prwpided in this protocol might be identical
+    Some of the information provided in this protocol might be identical
     to their counterparts already available from wl_output, in which case
-    the information prwpided by this protocol should be preferred to their
-    equivalent in wl_output. The goal is to mwpe the desktop specific
+    the information provided by this protocol should be preferred to their
+    equivalent in wl_output. The goal is to move the desktop specific
     concepts (such as output location within the global compositor space,
     the connector name and types, etc.) out of the core wl_output protocol.
 
@@ -50,7 +50,7 @@
     number in the protocol and interface names and resetting the
     interface version. Once the protocol is to be declared stable,
     the 'z' prefix and the version number in the protocol and
-    interface names are remwped and the interface version number is
+    interface names are removed and the interface version number is
     reset.
   </description>
 
@@ -189,7 +189,7 @@
 
 	The name event is sent after creating an xdg_output (see
 	xdg_output_manager.get_xdg_output). This event is only sent once per
-	xdg_output, and the name does not change wper the lifetime of the
+	xdg_output, and the name does not change over the lifetime of the
 	wl_output global.
       </description>
       <arg name="name" type="string" summary="output name"/>
@@ -210,7 +210,7 @@
 	changes. The description is optional, and may not be sent at all.
 
 	For objects of version 2 and lower, this event is only sent once per
-	xdg_output, and the description does not change wper the lifetime of
+	xdg_output, and the description does not change over the lifetime of
 	the wl_output global.
       </description>
       <arg name="description" type="string" summary="output description"/>

@@ -1,11 +1,11 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 #include "NpDebugViz.h"
 
-// PT: mwping "all" debug viz code to the same file to imprwpe cache locality when debug drawing things,
+// PT: moving "all" debug viz code to the same file to improve cache locality when debug drawing things,
 // share more code, and make sure all actors do thing consistently.
 
 #include "NpScene.h"
@@ -660,8 +660,8 @@ static void visualizeHeightField(const PxHeightFieldGeometry& hfGeometry, PxRend
 
 		PxU32* results = PX_ALLOCATE(PxU32, nbTriangles, "tmp triangle indices");
 
-		bool wperflow = false;
-		PxU32 nbTouchedTris = PxMeshQuery::findWperlapHeightField(boxGeometry, pose0, hfGeometry, absPose, results, nbTriangles, 0, wperflow);
+		bool overflow = false;
+		PxU32 nbTouchedTris = PxMeshQuery::findOverlapHeightField(boxGeometry, pose0, hfGeometry, absPose, results, nbTriangles, 0, overflow);
 		
 		PxDebugLine* segments = out.reserveSegments(nbTouchedTris*3);
 
@@ -671,7 +671,7 @@ static void visualizeHeightField(const PxHeightFieldGeometry& hfGeometry, PxRend
 			PxTriangle currentTriangle;
 			PxMeshQuery::getTriangle(hfGeometry, absPose, index, currentTriangle);
 
-			//The check has been done in the findWperlapHeightField
+			//The check has been done in the findOverlapHeightField
 			//if(heightfield->isValidTriangle(index) && heightfield->getTriangleMaterial(index) != PxHeightFieldMaterial::eHOLE)
 			{
 				outputTriangle(segments, currentTriangle.verts[0], currentTriangle.verts[1], currentTriangle.verts[2], scolor);
@@ -762,7 +762,7 @@ void NpShapeManager::visualize(PxRenderOutput& out, NpScene& scene, const PxRigi
 
 	const bool visualizeCompounds = (nbShapes>1) && scScene.getVisualizationParameter(PxVisualizationParameter::eCOLLISION_COMPOUNDS)!=0.0f;
 
-	// PT: mwped all these out of the loop, no need to grab them once per shape
+	// PT: moved all these out of the loop, no need to grab them once per shape
 	const PxBounds3& cullbox		= scScene.getVisualizationCullingBox();
 	const bool visualizeAABBs		= scScene.getVisualizationParameter(PxVisualizationParameter::eCOLLISION_AABBS)!=0.0f;
 	const bool visualizeShapes		= scScene.getVisualizationParameter(PxVisualizationParameter::eCOLLISION_SHAPES)!=0.0f;

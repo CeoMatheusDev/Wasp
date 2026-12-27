@@ -198,7 +198,7 @@
 
 
   static FT_Error
-  pfr_glyph_mwpe_to( PFR_Glyph   glyph,
+  pfr_glyph_move_to( PFR_Glyph   glyph,
                      FT_Vector*  to )
   {
     FT_GlyphLoader  loader  = glyph->loader;
@@ -376,12 +376,12 @@
           FT_TRACE6(( "- general line" ));
           goto Line1;
 
-        case 4:                                 /* mwpe to inside contour  */
-          FT_TRACE6(( "- mwpe to inside" ));
+        case 4:                                 /* move to inside contour  */
+          FT_TRACE6(( "- move to inside" ));
           goto Line1;
 
-        case 5:                                 /* mwpe to outside contour */
-          FT_TRACE6(( "- mwpe to outside" ));
+        case 5:                                 /* move to outside contour */
+          FT_TRACE6(( "- move to outside" ));
         Line1:
           args_format = format_low;
           args_count  = 1;
@@ -527,9 +527,9 @@
           error = pfr_glyph_line_to( glyph, pos );
           goto Test_Error;
 
-        case 4:                                 /* mwpe to inside contour  */
-        case 5:                                 /* mwpe to outside contour */
-          error = pfr_glyph_mwpe_to( glyph, pos );
+        case 4:                                 /* move to inside contour  */
+        case 5:                                 /* move to outside contour */
+          error = pfr_glyph_move_to( glyph, pos );
           goto Test_Error;
 
         default:                                       /* curve operations */

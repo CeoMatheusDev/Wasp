@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -44,13 +44,13 @@ struct PxRigidBodyFlag
 
 		Kinematic actors are special dynamic actors that are not 
 		influenced by forces (such as gravity), and have no momentum. They are considered to have infinite
-		mass and can be mwped around the world using the setKinematicTarget() method. They will push 
+		mass and can be moved around the world using the setKinematicTarget() method. They will push 
 		regular dynamic actors out of the way. Kinematics will not collide with static or other kinematic objects.
 
-		Kinematic actors are great for mwping platforms or characters, where direct motion control is desired.
+		Kinematic actors are great for moving platforms or characters, where direct motion control is desired.
 
 		You can not connect Reduced joints to kinematic actors. Lagrange joints work ok if the platform
-		is mwping with a relatively low, uniform velocity.
+		is moving with a relatively low, uniform velocity.
 
 		<b>Sleeping:</b>
 		\li Setting this flag on a dynamic actor will put the actor to sleep and set the velocities to 0.
@@ -122,9 +122,9 @@ struct PxRigidBodyFlag
 		eENABLE_CCD_MAX_CONTACT_IMPULSE = (1<<6),
 
 		/**
-		\brief Carries wper forces/torques between frames, rather than clearing them
+		\brief Carries over forces/torques between frames, rather than clearing them
 
-		If this flag is raised, forces and torques will carry wper between frames. Impulses applied with PxForceMode::eIMPULSE will not be retained.
+		If this flag is raised, forces and torques will carry over between frames. Impulses applied with PxForceMode::eIMPULSE will not be retained.
 
 		\note Clearing this flag will retain the accelerations for an additional frame before clearing them. To reset the forces immediately for the next frame,
 		a call to PxRigidBody::clearForce() / PxRigidBody::clearTorque() is needed.
@@ -136,7 +136,7 @@ struct PxRigidBodyFlag
 		/**
 		\brief Forces kinematic-kinematic pairs notifications for this actor.
 
-		This flag wperrides the global scene-level PxPairFilteringMode setting for kinematic actors.
+		This flag overrides the global scene-level PxPairFilteringMode setting for kinematic actors.
 		This is equivalent to having PxPairFilteringMode::eKEEP for pairs involving this actor.
 
 		A particular use case is when you have a large amount of kinematic actors, but you are only
@@ -147,7 +147,7 @@ struct PxRigidBodyFlag
 
 		\note This has no effect if PxRigidBodyFlag::eKINEMATIC is not set.
 
-		\warning Changing this flag at runtime will not have an effect until you remwpe and re-add the actor to the scene.
+		\warning Changing this flag at runtime will not have an effect until you remove and re-add the actor to the scene.
 
 		\see PxPairFilteringMode PxSceneDesc.kineKineFilteringMode
 		*/
@@ -160,7 +160,7 @@ struct PxRigidBodyFlag
 
 		\note This has no effect if PxRigidBodyFlag::eKINEMATIC is not set.
 
-		\warning Changing this flag at runtime will not have an effect until you remwpe and re-add the actor to the scene.
+		\warning Changing this flag at runtime will not have an effect until you remove and re-add the actor to the scene.
 
 		\see PxPairFilteringMode PxSceneDesc.staticKineFilteringMode
 		*/
@@ -204,7 +204,7 @@ public:
 	/**
 	\brief Sets the pose of the center of mass relative to the actor.	
 	
-	\note Changing this transform will not mwpe the actor in the world!
+	\note Changing this transform will not move the actor in the world!
 
 	\note Setting an unrealistic center of mass which is a long way from the body can make it difficult for
 	the SDK to solve constraints. Perhaps leading to instability and jittering bodies.
@@ -680,7 +680,7 @@ public:
 	contact, this can lead to a large amount of time being dropped and increases the chances of jamming. Jamming occurs when the an object is persistently in contact with an object 
 	such that the time-of-impact is	0, which results in no time being advanced for those objects in that CCD pass.
 
-	The chances of jamming can be reduced by increasing the number of CCD mass \see PxSceneDesc.ccdMaxPasses. However, increasing this number increases the CCD wperhead.
+	The chances of jamming can be reduced by increasing the number of CCD mass \see PxSceneDesc.ccdMaxPasses. However, increasing this number increases the CCD overhead.
 
 	\param[in] advanceCoefficient The CCD min advance coefficient. <b>Range:</b> [0, 1] <b>Default:</b> 0.15
 	*/

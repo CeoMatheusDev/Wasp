@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -87,12 +87,12 @@ struct PxsBodyCore : public PxsRigidCore
 	PxReal					solverWakeCounter;		//this is calculated by the solver when it performs sleepCheck. It is committed to wakeCounter in ScAfterIntegrationTask if the body is still awake.
 	PxU32					numCountedInteractions;
 	PxReal					offsetSlop;				//Slop value used to snap contact line of action back in-line with the COM
-	PxU8					isFastMwping;			//This could be a single bit but it's a u8 at the moment for simplicity's sake
+	PxU8					isFastMoving;			//This could be a single bit but it's a u8 at the moment for simplicity's sake
 	PxU8					disableGravity;			//This could be a single bit but it's a u8 at the moment for simplicity's sake
 	PxRigidDynamicLockFlags	lockFlags;				//This is u8. 
 	PxU8					fixedBaseLink;			//160 This indicates whether the articulation link has PxArticulationFlag::eFIX_BASE. All fits into 16 byte alignment
 	
-	// PT: mwped from Sc::BodyCore ctor - we don't want to duplicate all this in immediate mode
+	// PT: moved from Sc::BodyCore ctor - we don't want to duplicate all this in immediate mode
 	PX_FORCE_INLINE	void	init(	const PxTransform& bodyPose,
 									const PxVec3& inverseInertia_, PxReal inverseMass_,
 									PxReal wakeCounter_, PxReal scaleSpeed,
@@ -136,7 +136,7 @@ struct PxsBodyCore : public PxsRigidCore
 		// PT: these are initialized in BodySim ctor
 		//numCountedInteractions;
 		//numBodyInteractions;
-		isFastMwping			= false;
+		isFastMoving			= false;
 		disableGravity			= false;
 		lockFlags				= PxRigidDynamicLockFlags(0);
 	}

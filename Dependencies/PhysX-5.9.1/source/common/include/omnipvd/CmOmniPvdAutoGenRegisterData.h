@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -9,7 +9,7 @@
 // code based on a class/attribute definition file. OMNI_PVD_WRITER_VAR needs to be
 // defined before including this header. OMNI_PVD_WRITER_VAR has to represent the
 // variable that holds a reference to a OmniPvdWriter instance. See 
-// CmOmniPvdAutoGenCreateRegistrationStruct.h for a more detailed wperview of the
+// CmOmniPvdAutoGenCreateRegistrationStruct.h for a more detailed overview of the
 // whole approach. The various parameters are described there too.
 //
 

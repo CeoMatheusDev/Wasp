@@ -9,7 +9,7 @@ layout(set = 0, binding = 0) buffer Data {
 } data;
 
 // The message, when present, must be a string literal. Calling abortEXT with no
-// arguments at all is allowed, and is cwpered by the positive tests.
+// arguments at all is allowed, and is covered by the positive tests.
 void main() {
     // not a compile-time constant
     abortEXT(data.i);

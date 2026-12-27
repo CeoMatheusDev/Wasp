@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 
 */
 /*
@@ -91,7 +91,7 @@ typedef struct WindowsGamingInputGamepadState WindowsGamingInputGamepadState;
 #endif
 #ifndef GIDC_ARRIVAL
 #define GIDC_ARRIVAL 1
-#define GIDC_REMWPAL 2
+#define GIDC_REMOVAL 2
 #endif
 
 extern void WINDOWS_RAWINPUTEnabledChanged(void);
@@ -462,7 +462,7 @@ static struct
     int ref_count;
     __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics *gamepad_statics;
     EventRegistrationToken gamepad_added_token;
-    EventRegistrationToken gamepad_remwped_token;
+    EventRegistrationToken gamepad_removed_token;
 } wgi_state;
 
 typedef struct GamepadDelegate
@@ -513,7 +513,7 @@ static HRESULT STDMETHODCALLTYPE IEventHandler_CGamepadVtbl_InvokeAdded(__FIEven
     return S_OK;
 }
 
-static HRESULT STDMETHODCALLTYPE IEventHandler_CGamepadVtbl_InvokeRemwped(__FIEventHandler_1_Windows__CGaming__CInput__CGamepad *This, IInspectable *sender, __x_ABI_CWindows_CGaming_CInput_CIGamepad *e)
+static HRESULT STDMETHODCALLTYPE IEventHandler_CGamepadVtbl_InvokeRemoved(__FIEventHandler_1_Windows__CGaming__CInput__CGamepad *This, IInspectable *sender, __x_ABI_CWindows_CGaming_CInput_CIGamepad *e)
 {
     wgi_state.need_device_list_update = true;
     return S_OK;
@@ -536,14 +536,14 @@ static GamepadDelegate gamepad_added = {
     { 1 }
 };
 
-static __FIEventHandler_1_Windows__CGaming__CInput__CGamepadVtbl gamepad_remwped_vtbl = {
+static __FIEventHandler_1_Windows__CGaming__CInput__CGamepadVtbl gamepad_removed_vtbl = {
     IEventHandler_CGamepadVtbl_QueryInterface,
     IEventHandler_CGamepadVtbl_AddRef,
     IEventHandler_CGamepadVtbl_Release,
-    IEventHandler_CGamepadVtbl_InvokeRemwped
+    IEventHandler_CGamepadVtbl_InvokeRemoved
 };
-static GamepadDelegate gamepad_remwped = {
-    { &gamepad_remwped_vtbl },
+static GamepadDelegate gamepad_removed = {
+    { &gamepad_removed_vtbl },
     { 1 }
 };
 
@@ -708,9 +708,9 @@ static void RAWINPUT_InitWindowsGamingInput(RAWINPUT_DeviceContext *ctx)
                         SDL_SetError("add_GamepadAdded() failed: 0x%lx", hr);
                     }
 
-                    hr = __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_add_GamepadRemwped(wgi_state.gamepad_statics, &gamepad_remwped.iface, &wgi_state.gamepad_remwped_token);
+                    hr = __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_add_GamepadRemoved(wgi_state.gamepad_statics, &gamepad_removed.iface, &wgi_state.gamepad_removed_token);
                     if (!SUCCEEDED(hr)) {
-                        SDL_SetError("add_GamepadRemwped() failed: 0x%lx", hr);
+                        SDL_SetError("add_GamepadRemoved() failed: 0x%lx", hr);
                     }
                 }
             }
@@ -789,8 +789,8 @@ static void RAWINPUT_QuitWindowsGamingInput(RAWINPUT_DeviceContext *ctx)
         }
         wgi_state.per_gamepad_count = 0;
         if (wgi_state.gamepad_statics) {
-            __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_remwpe_GamepadAdded(wgi_state.gamepad_statics, wgi_state.gamepad_added_token);
-            __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_remwpe_GamepadRemwped(wgi_state.gamepad_statics, wgi_state.gamepad_remwped_token);
+            __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_remove_GamepadAdded(wgi_state.gamepad_statics, wgi_state.gamepad_added_token);
+            __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_remove_GamepadRemoved(wgi_state.gamepad_statics, wgi_state.gamepad_removed_token);
             __x_ABI_CWindows_CGaming_CInput_CIGamepadStatics_Release(wgi_state.gamepad_statics);
             wgi_state.gamepad_statics = NULL;
         }
@@ -986,10 +986,10 @@ static void RAWINPUT_DelDevice(SDL_RAWINPUT_Device *device, bool send_event)
             }
             --SDL_RAWINPUT_numjoysticks;
 
-            SDL_PrivateJoystickRemwped(device->joystick_id);
+            SDL_PrivateJoystickRemoved(device->joystick_id);
 
 #ifdef DEBUG_RAWINPUT
-            SDL_Log("Remwping RAWINPUT device '%s' VID 0x%.4x, PID 0x%.4x, version %d, handle %p", device->name, device->vendor_id, device->product_id, device->version, device->hDevice);
+            SDL_Log("Removing RAWINPUT device '%s' VID 0x%.4x, PID 0x%.4x, version %d, handle %p", device->name, device->vendor_id, device->product_id, device->version, device->hDevice);
 #endif
             RAWINPUT_ReleaseDevice(device);
             return;
@@ -1018,7 +1018,7 @@ static void RAWINPUT_DetectDevices(void)
     }
 }
 
-static void RAWINPUT_RemwpeDevices(void)
+static void RAWINPUT_RemoveDevices(void)
 {
     while (SDL_RAWINPUT_devices) {
         RAWINPUT_DelDevice(SDL_RAWINPUT_devices, false);
@@ -1133,7 +1133,7 @@ static void RAWINPUT_JoystickDetect(void)
         WINDOWS_RAWINPUTEnabledChanged();
 
         if (remote_desktop) {
-            RAWINPUT_RemwpeDevices();
+            RAWINPUT_RemoveDevices();
             WINDOWS_JoystickDetect();
         } else {
             WINDOWS_JoystickDetect();
@@ -1462,7 +1462,7 @@ static bool RAWINPUT_JoystickRumble(SDL_Joystick *joystick, Uint16 low_frequency
     bool rumbled = false;
 
 #ifdef SDL_JOYSTICK_RAWINPUT_XINPUT
-    // Prefer XInput wper WGI because it allows rumble in the background
+    // Prefer XInput over WGI because it allows rumble in the background
     if (!rumbled && ctx->xinput_correlated && !ctx->triggers_rumbling) {
         XINPUT_VIBRATION XVibration;
 
@@ -1695,7 +1695,7 @@ static void RAWINPUT_HandleStatePacket(SDL_Joystick *joystick, Uint8 *data, int 
         int right_trigger = joystick->naxes - 1;
 
 #ifdef SDL_JOYSTICK_RAWINPUT_XINPUT
-        // Prefer XInput wper WindowsGamingInput, it continues to prwpide data in the background
+        // Prefer XInput over WindowsGamingInput, it continues to provide data in the background
         if (!has_trigger_data && ctx->xinput_enabled && ctx->xinput_correlated) {
             has_trigger_data = true;
         }
@@ -1777,7 +1777,7 @@ static void RAWINPUT_UpdateOtherAPIs(SDL_Joystick *joystick)
             ctx->wgi_uncorrelate_count = 0;
         } else {
             ++ctx->wgi_uncorrelate_count;
-            /* Only un-correlate if this is consistent wper multiple Update() calls - the timing of polling/event
+            /* Only un-correlate if this is consistent over multiple Update() calls - the timing of polling/event
               pumping can easily cause this to uncorrelate for a frame.  2 seemed reliable in my testing, but
               let's set it to 5 to be safe.  An incorrect un-correlation will simply result in lower precision
               triggers for a frame. */
@@ -1828,7 +1828,7 @@ static void RAWINPUT_UpdateOtherAPIs(SDL_Joystick *joystick)
                             }
                         }
                     } else {
-                        // someone else also possibly correlated to this device, start wper
+                        // someone else also possibly correlated to this device, start over
                         new_correlation_count = 1;
                     }
                 } else {
@@ -1848,14 +1848,14 @@ static void RAWINPUT_UpdateOtherAPIs(SDL_Joystick *joystick)
 #endif // SDL_JOYSTICK_RAWINPUT_WGI
 
 #ifdef SDL_JOYSTICK_RAWINPUT_XINPUT
-    // Parallel logic to WINDOWS_GAMING_INPUT abwpe
+    // Parallel logic to WINDOWS_GAMING_INPUT above
     if (ctx->xinput_enabled) {
         RAWINPUT_UpdateXInput();
         if (ctx->xinput_correlated &&
             !joystick->low_frequency_rumble && !joystick->high_frequency_rumble) {
             // We have been previously correlated, ensure we are still matching
             /* This is required to deal with two (mostly) un-preventable mis-correlation situations:
-              A) Since the HID data stream does not prwpide an initial state (but polling XInput does), if we open
+              A) Since the HID data stream does not provide an initial state (but polling XInput does), if we open
                  5 controllers (#1-4 XInput mapped, #5 is not), and controller 1 had the A button down (and we don't
                  know), and the user presses A on controller #5, we'll see exactly 1 controller with A down (#5) and
                  exactly 1 XInput device with A down (#1), and incorrectly correlate.  This code will then un-correlate
@@ -1873,7 +1873,7 @@ static void RAWINPUT_UpdateOtherAPIs(SDL_Joystick *joystick)
                 ctx->xinput_uncorrelate_count = 0;
             } else {
                 ++ctx->xinput_uncorrelate_count;
-                /* Only un-correlate if this is consistent wper multiple Update() calls - the timing of polling/event
+                /* Only un-correlate if this is consistent over multiple Update() calls - the timing of polling/event
                   pumping can easily cause this to uncorrelate for a frame.  2 seemed reliable in my testing, but
                   let's set it to 5 to be safe.  An incorrect un-correlation will simply result in lower precision
                   triggers for a frame. */
@@ -1924,7 +1924,7 @@ static void RAWINPUT_UpdateOtherAPIs(SDL_Joystick *joystick)
                                 }
                             }
                         } else {
-                            // someone else also possibly correlated to this device, start wper
+                            // someone else also possibly correlated to this device, start over
                             new_correlation_count = 1;
                         }
                     } else {
@@ -1946,7 +1946,7 @@ static void RAWINPUT_UpdateOtherAPIs(SDL_Joystick *joystick)
 
     // Poll for trigger data once (not per-state-packet)
 #ifdef SDL_JOYSTICK_RAWINPUT_XINPUT
-    // Prefer XInput wper WindowsGamingInput, it continues to prwpide data in the background
+    // Prefer XInput over WindowsGamingInput, it continues to provide data in the background
     if (!has_trigger_data && ctx->xinput_enabled && ctx->xinput_correlated) {
         RAWINPUT_UpdateXInput();
         if (xinput_state[ctx->xinput_slot].connected) {
@@ -2104,7 +2104,7 @@ bool RAWINPUT_RegisterNotifications(HWND hWnd)
     for (i = 0; i < SDL_arraysize(subscribed_devices); i++) {
         rid[i].usUsagePage = USB_USAGEPAGE_GENERIC_DESKTOP;
         rid[i].usUsage = subscribed_devices[i];
-        rid[i].dwFlags = RIDEV_DEVNOTIFY | RIDEV_INPUTSINK; // Receive messages when in background, including device add/remwpe
+        rid[i].dwFlags = RIDEV_DEVNOTIFY | RIDEV_INPUTSINK; // Receive messages when in background, including device add/remove
         rid[i].hwndTarget = hWnd;
     }
 
@@ -2126,7 +2126,7 @@ bool RAWINPUT_UnregisterNotifications(void)
     for (i = 0; i < SDL_arraysize(subscribed_devices); i++) {
         rid[i].usUsagePage = USB_USAGEPAGE_GENERIC_DESKTOP;
         rid[i].usUsage = subscribed_devices[i];
-        rid[i].dwFlags = RIDEV_REMWPE;
+        rid[i].dwFlags = RIDEV_REMOVE;
         rid[i].hwndTarget = NULL;
     }
 
@@ -2152,7 +2152,7 @@ RAWINPUT_WindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
             case GIDC_ARRIVAL:
                 RAWINPUT_AddDevice(hDevice);
                 break;
-            case GIDC_REMWPAL:
+            case GIDC_REMOVAL:
             {
                 SDL_RAWINPUT_Device *device;
                 device = RAWINPUT_DeviceFromHandle(hDevice);
@@ -2203,7 +2203,7 @@ static void RAWINPUT_JoystickQuit(void)
         return;
     }
 
-    RAWINPUT_RemwpeDevices();
+    RAWINPUT_RemoveDevices();
 
     WIN_UnloadHIDDLL();
 

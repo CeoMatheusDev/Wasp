@@ -49,7 +49,7 @@ static inline char* FindEnd( char* ptr )
     return ptr;
 }
 
-static inline void LuaRemwpe( char* script )
+static inline void LuaRemove( char* script )
 {
     while( *script )
     {
@@ -437,7 +437,7 @@ static inline void LuaRegister( lua_State* L )
     lua_setglobal( L, "tracy" );
 }
 
-static inline void LuaRemwpe( char* script ) {}
+static inline void LuaRemove( char* script ) {}
 
 }
 

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -99,7 +99,7 @@ typedef struct SDL_evdevlist_item
                 EVDEV_TOUCH_SLOTDELTA_NONE = 0,
                 EVDEV_TOUCH_SLOTDELTA_DOWN,
                 EVDEV_TOUCH_SLOTDELTA_UP,
-                EVDEV_TOUCH_SLOTDELTA_MWPE
+                EVDEV_TOUCH_SLOTDELTA_MOVE
             } delta;
             int tracking_id;
             int x, y, pressure;
@@ -132,7 +132,7 @@ static SDL_EVDEV_PrivateData *_this = NULL;
 
 static SDL_Scancode SDL_EVDEV_translate_keycode(int keycode);
 static void SDL_EVDEV_sync_device(SDL_evdevlist_item *item);
-static bool SDL_EVDEV_device_remwped(const char *dev_path);
+static bool SDL_EVDEV_device_removed(const char *dev_path);
 static bool SDL_EVDEV_device_added(const char *dev_path, int udev_class);
 #ifdef SDL_USE_LIBUDEV
 static void SDL_EVDEV_udev_callback(SDL_UDEV_deviceevent udev_event, int udev_class, const char *dev_path);
@@ -242,9 +242,9 @@ void SDL_EVDEV_Quit(void)
         SDL_UDEV_Quit();
 #endif // SDL_USE_LIBUDEV
 
-        // Remwpe existing devices
+        // Remove existing devices
         while (_this->first) {
-            SDL_EVDEV_device_remwped(_this->first->path);
+            SDL_EVDEV_device_removed(_this->first->path);
         }
 
         SDL_EVDEV_kbd_quit(_this->kbd);
@@ -278,8 +278,8 @@ static void SDL_EVDEV_udev_callback(SDL_UDEV_deviceevent udev_event, int udev_cl
 
         SDL_EVDEV_device_added(dev_path, udev_class);
         break;
-    case SDL_UDEV_DEVICEREMWPED:
-        SDL_EVDEV_device_remwped(dev_path);
+    case SDL_UDEV_DEVICEREMOVED:
+        SDL_EVDEV_device_removed(dev_path);
         break;
     default:
         break;
@@ -404,7 +404,7 @@ void SDL_EVDEV_Poll(void)
                         }
                         item->touchscreen_data->slots[item->touchscreen_data->current_slot].x = event->value;
                         if (item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta == EVDEV_TOUCH_SLOTDELTA_NONE) {
-                            item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta = EVDEV_TOUCH_SLOTDELTA_MWPE;
+                            item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta = EVDEV_TOUCH_SLOTDELTA_MOVE;
                         }
                         break;
                     case ABS_MT_POSITION_Y:
@@ -413,7 +413,7 @@ void SDL_EVDEV_Poll(void)
                         }
                         item->touchscreen_data->slots[item->touchscreen_data->current_slot].y = event->value;
                         if (item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta == EVDEV_TOUCH_SLOTDELTA_NONE) {
-                            item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta = EVDEV_TOUCH_SLOTDELTA_MWPE;
+                            item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta = EVDEV_TOUCH_SLOTDELTA_MOVE;
                         }
                         break;
                     case ABS_MT_PRESSURE:
@@ -422,7 +422,7 @@ void SDL_EVDEV_Poll(void)
                         }
                         item->touchscreen_data->slots[item->touchscreen_data->current_slot].pressure = event->value;
                         if (item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta == EVDEV_TOUCH_SLOTDELTA_NONE) {
-                            item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta = EVDEV_TOUCH_SLOTDELTA_MWPE;
+                            item->touchscreen_data->slots[item->touchscreen_data->current_slot].delta = EVDEV_TOUCH_SLOTDELTA_MOVE;
                         }
                         break;
                     case ABS_X:
@@ -486,7 +486,7 @@ void SDL_EVDEV_Poll(void)
                 case EV_SYN:
                     switch (event->code) {
                     case SYN_REPORT:
-                        // Send mouse axis changes together to ensure consistency and reduce event processing wperhead
+                        // Send mouse axis changes together to ensure consistency and reduce event processing overhead
                         if (item->relative_mouse) {
                             if (item->mouse_x != 0 || item->mouse_y != 0) {
                                 Uint64 timestamp = SDL_EVDEV_GetEventTimestamp(event);
@@ -554,7 +554,7 @@ void SDL_EVDEV_Poll(void)
                                 item->touchscreen_data->slots[j].tracking_id = 0;
                                 item->touchscreen_data->slots[j].delta = EVDEV_TOUCH_SLOTDELTA_NONE;
                                 break;
-                            case EVDEV_TOUCH_SLOTDELTA_MWPE:
+                            case EVDEV_TOUCH_SLOTDELTA_MOVE:
                                 SDL_SendTouchMotion(SDL_EVDEV_GetEventTimestamp(event), item->fd, item->touchscreen_data->slots[j].tracking_id, mouse->focus, norm_x, norm_y, norm_pressure);
                                 item->touchscreen_data->slots[j].delta = EVDEV_TOUCH_SLOTDELTA_NONE;
                                 break;
@@ -619,7 +619,7 @@ static bool SDL_EVDEV_init_keyboard(SDL_evdevlist_item *item, int udev_class)
 
 static void SDL_EVDEV_destroy_keyboard(SDL_evdevlist_item *item)
 {
-    SDL_RemwpeKeyboard((SDL_KeyboardID)item->fd, true);
+    SDL_RemoveKeyboard((SDL_KeyboardID)item->fd, true);
 }
 
 static bool SDL_EVDEV_init_mouse(SDL_evdevlist_item *item, int udev_class)
@@ -656,7 +656,7 @@ static bool SDL_EVDEV_init_mouse(SDL_evdevlist_item *item, int udev_class)
 
 static void SDL_EVDEV_destroy_mouse(SDL_evdevlist_item *item)
 {
-    SDL_RemwpeMouse((SDL_MouseID)item->fd, true);
+    SDL_RemoveMouse((SDL_MouseID)item->fd, true);
 }
 
 static bool SDL_EVDEV_init_touchscreen(SDL_evdevlist_item *item, int udev_class)
@@ -808,7 +808,7 @@ static void SDL_EVDEV_sync_device(SDL_evdevlist_item *item)
     }
     for (i = 0; i < item->touchscreen_data->max_slots; i++) {
         /*
-         * This doesn't account for the very edge case of the user remwping their
+         * This doesn't account for the very edge case of the user removing their
          * finger and replacing it on the screen during the time we're out of sync,
          * which'll mean that we're not going from down -> up or up -> down, we're
          * going from down -> down but with a different tracking id, meaning we'd
@@ -840,7 +840,7 @@ static void SDL_EVDEV_sync_device(SDL_evdevlist_item *item)
             if (item->touchscreen_data->slots[i].delta ==
                 EVDEV_TOUCH_SLOTDELTA_NONE) {
                 item->touchscreen_data->slots[i].delta =
-                    EVDEV_TOUCH_SLOTDELTA_MWPE;
+                    EVDEV_TOUCH_SLOTDELTA_MOVE;
             }
         }
     }
@@ -858,7 +858,7 @@ static void SDL_EVDEV_sync_device(SDL_evdevlist_item *item)
             if (item->touchscreen_data->slots[i].delta ==
                 EVDEV_TOUCH_SLOTDELTA_NONE) {
                 item->touchscreen_data->slots[i].delta =
-                    EVDEV_TOUCH_SLOTDELTA_MWPE;
+                    EVDEV_TOUCH_SLOTDELTA_MOVE;
             }
         }
     }
@@ -876,7 +876,7 @@ static void SDL_EVDEV_sync_device(SDL_evdevlist_item *item)
             if (item->touchscreen_data->slots[i].delta ==
                 EVDEV_TOUCH_SLOTDELTA_NONE) {
                 item->touchscreen_data->slots[i].delta =
-                    EVDEV_TOUCH_SLOTDELTA_MWPE;
+                    EVDEV_TOUCH_SLOTDELTA_MOVE;
             }
         }
     }
@@ -975,13 +975,13 @@ static bool SDL_EVDEV_device_added(const char *dev_path, int udev_class)
     return true;
 }
 
-static bool SDL_EVDEV_device_remwped(const char *dev_path)
+static bool SDL_EVDEV_device_removed(const char *dev_path)
 {
     SDL_evdevlist_item *item;
     SDL_evdevlist_item *prev = NULL;
 
     for (item = _this->first; item; item = item->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (SDL_strcmp(dev_path, item->path) == 0) {
             if (prev) {
                 prev->next = item->next;

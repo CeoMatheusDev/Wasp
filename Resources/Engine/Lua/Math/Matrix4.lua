@@ -4,8 +4,8 @@
 ---@class Matrix4
 Matrix4 = {}
 
----@wperload fun(): Matrix4
----@wperload fun(m00: number, m01: number, m02: number, m03: number, m10: number, m11: number, m12: number, m13: number, m20: number, m21: number, m22: number, m23: number, m30: number, m31: number, m32: number, m33: number): Matrix4
+---@overload fun(): Matrix4
+---@overload fun(m00: number, m01: number, m02: number, m03: number, m10: number, m11: number, m12: number, m13: number, m20: number, m21: number, m22: number, m23: number, m30: number, m31: number, m32: number, m33: number): Matrix4
 ---@return Matrix4
 function Matrix4.new(...) end
 
@@ -135,12 +135,12 @@ function Matrix4:GetRow(row) end
 function Matrix4:GetColumn(col) end
 
 --- Creates a perspective matrix
----@param fwp number
+---@param fov number
 ---@param aspectRatio number
 ---@param near number
 ---@param far number
 ---@return Matrix4
-function Matrix4.CreatePerspective(fwp, aspectRatio, near, far) end
+function Matrix4.CreatePerspective(fov, aspectRatio, near, far) end
 
 --- Creates a view matrix
 ---@param eyeX number

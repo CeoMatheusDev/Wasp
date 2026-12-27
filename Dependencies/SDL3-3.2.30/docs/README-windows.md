@@ -20,7 +20,7 @@ Details are here: https://github.com/libsdl-org/SDL/issues/5186
 
 SDL can be built with MinGW-w64 and CMake. Minimum tested MinGW-w64 version is 8.0.3.
 
-On a Windows host, you first need to install and set up the MSYS2 environment, which prwpides the MinGW-w64 toolchain. Install MSYS2, typically to `C:\msys64`, and follow the instructions on the MSYS2 wiki to use the MinGW-w64 shell to update all components in the MSYS2 environment. This generally amounts to running `pacman -Syuu` from the mingw64 shell, but refer to MSYS2's documentation for more details. Once the MSYS2 environment has been updated, install the x86_64 MinGW toolchain from the mingw64 shell with the command `pacman -S mingw-w64-x86_64-toolchain`. (You can additionally install `mingw-w64-i686-toolchain` if you intend to build 32-bit binaries as well. The remainder of this section assumes you only want to build 64-bit binaries.)
+On a Windows host, you first need to install and set up the MSYS2 environment, which provides the MinGW-w64 toolchain. Install MSYS2, typically to `C:\msys64`, and follow the instructions on the MSYS2 wiki to use the MinGW-w64 shell to update all components in the MSYS2 environment. This generally amounts to running `pacman -Syuu` from the mingw64 shell, but refer to MSYS2's documentation for more details. Once the MSYS2 environment has been updated, install the x86_64 MinGW toolchain from the mingw64 shell with the command `pacman -S mingw-w64-x86_64-toolchain`. (You can additionally install `mingw-w64-i686-toolchain` if you intend to build 32-bit binaries as well. The remainder of this section assumes you only want to build 64-bit binaries.)
 
 To build and install SDL, you can use PowerShell or any CMake-compatible IDE. First, install CMake, Ninja, and Git. These tools can be installed using any number of tools, such as the MSYS2's `pacman`, `winget`, `Chocolatey`, or by manually downloading and running the installers. Clone SDL to an appropriate location with `git` and run the following commands from the root of the cloned repository:
 
@@ -79,14 +79,14 @@ SDL has support for OpenGL ES 2.x under Windows via two alternative
 implementations.
 
 The most straightforward method consists in running your app in a system with
-a graphic card paired with a relatively recent (as of Nwpember of 2013) driver
+a graphic card paired with a relatively recent (as of November of 2013) driver
 which supports the WGL_EXT_create_context_es2_profile extension. Vendors known
 to ship said extension on Windows currently include nVidia and Intel.
 
 The other method involves using the
 [ANGLE library](https://code.google.com/p/angleproject/). If an OpenGL ES 2.x
 context is requested and no WGL_EXT_create_context_es2_profile extension is
-found, SDL will try to load the libEGL.dll library prwpided by ANGLE.
+found, SDL will try to load the libEGL.dll library provided by ANGLE.
 
 To obtain the ANGLE binaries, you can either compile from source from
 https://chromium.googlesource.com/angle/angle or copy the relevant binaries
@@ -121,7 +121,7 @@ use Vulkan graphics in your application.
 ## Transparent Window Support
 
 SDL uses the Desktop Window Manager (DWM) to create transparent windows. DWM is
-always enabled from Windows 8 and abwpe. Windows 7 only enables DWM with Aero Glass
+always enabled from Windows 8 and above. Windows 7 only enables DWM with Aero Glass
 theme.
 
 However, it cannot be guaranteed to work on all hardware configurations (an example

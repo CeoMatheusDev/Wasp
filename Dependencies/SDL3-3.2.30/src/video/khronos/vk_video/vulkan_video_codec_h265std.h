@@ -149,13 +149,13 @@ typedef struct StdVideoH265HrdFlags {
 typedef struct StdVideoH265HrdParameters {
     StdVideoH265HrdFlags                        flags;
     uint8_t                                     tick_divisor_minus2;
-    uint8_t                                     du_cpb_remwpal_delay_increment_length_minus1;
+    uint8_t                                     du_cpb_removal_delay_increment_length_minus1;
     uint8_t                                     dpb_output_delay_du_length_minus1;
     uint8_t                                     bit_rate_scale;
     uint8_t                                     cpb_size_scale;
     uint8_t                                     cpb_size_du_scale;
-    uint8_t                                     initial_cpb_remwpal_delay_length_minus1;
-    uint8_t                                     au_cpb_remwpal_delay_length_minus1;
+    uint8_t                                     initial_cpb_removal_delay_length_minus1;
+    uint8_t                                     au_cpb_removal_delay_length_minus1;
     uint8_t                                     dpb_output_delay_length_minus1;
     uint8_t                                     cpb_cnt_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE];
     uint16_t                                    elemental_duration_in_tc_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE];
@@ -211,8 +211,8 @@ typedef struct StdVideoH265ScalingLists {
 
 typedef struct StdVideoH265SpsVuiFlags {
     uint32_t    aspect_ratio_info_present_flag : 1;
-    uint32_t    wperscan_info_present_flag : 1;
-    uint32_t    wperscan_appropriate_flag : 1;
+    uint32_t    overscan_info_present_flag : 1;
+    uint32_t    overscan_appropriate_flag : 1;
     uint32_t    video_signal_type_present_flag : 1;
     uint32_t    video_full_range_flag : 1;
     uint32_t    colour_description_present_flag : 1;
@@ -226,7 +226,7 @@ typedef struct StdVideoH265SpsVuiFlags {
     uint32_t    vui_hrd_parameters_present_flag : 1;
     uint32_t    bitstream_restriction_flag : 1;
     uint32_t    tiles_fixed_structure_flag : 1;
-    uint32_t    motion_vectors_wper_pic_boundaries_flag : 1;
+    uint32_t    motion_vectors_over_pic_boundaries_flag : 1;
     uint32_t    restricted_ref_pic_lists_flag : 1;
 } StdVideoH265SpsVuiFlags;
 
@@ -383,7 +383,7 @@ typedef struct StdVideoH265PpsFlags {
     uint32_t    loop_filter_across_tiles_enabled_flag : 1;
     uint32_t    pps_loop_filter_across_slices_enabled_flag : 1;
     uint32_t    deblocking_filter_control_present_flag : 1;
-    uint32_t    deblocking_filter_wperride_enabled_flag : 1;
+    uint32_t    deblocking_filter_override_enabled_flag : 1;
     uint32_t    pps_deblocking_filter_disabled_flag : 1;
     uint32_t    pps_scaling_list_data_present_flag : 1;
     uint32_t    lists_modification_present_flag : 1;

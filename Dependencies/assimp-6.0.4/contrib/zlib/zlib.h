@@ -3,7 +3,7 @@
 
   Copyright (C) 1995-2022 Jean-loup Gailly and Mark Adler
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -17,7 +17,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 
   Jean-loup Gailly        Mark Adler
   jloup@gzip.org          madler@alumni.caltech.edu
@@ -45,7 +45,7 @@ extern "C" {
 #define ZLIB_VER_SUBREVISION 0
 
 /*
-    The 'zlib' compression library prwpides in-memory compression and
+    The 'zlib' compression library provides in-memory compression and
   decompression functions, including integrity checks of the uncompressed data.
   This version of the library supports only one compression method (deflation)
   but other algorithms will be added later and will have the same stream
@@ -53,8 +53,8 @@ extern "C" {
 
     Compression can be done in a single step if the buffers are large enough,
   or can be done by repeated calls of the compression function.  In the latter
-  case, the application must prwpide more input and/or consume the output
-  (prwpiding more output space) before each call.
+  case, the application must provide more input and/or consume the output
+  (providing more output space) before each call.
 
     The compressed data format used by default by the in-memory functions is
   the zlib format, which is a zlib wrapper documented in RFC 1950, wrapped
@@ -137,7 +137,7 @@ typedef gz_header FAR *gz_headerp;
    calling the init function.  All other fields are set by the compression
    library and must not be updated by the application.
 
-     The opaque value prwpided by the application will be passed as the first
+     The opaque value provided by the application will be passed as the first
    parameter for calls of zalloc and zfree.  This can be useful for custom
    memory management.  The compression library attaches no meaning to the
    opaque value.
@@ -152,7 +152,7 @@ typedef gz_header FAR *gz_headerp;
    exactly 65536 bytes, but will not be required to allocate more than this if
    the symbol MAXSEG_64K is defined (see zconf.h).  WARNING: On MSDOS, pointers
    returned by zalloc for objects of exactly 65536 bytes *must* have their
-   offset normalized to zero.  The default allocation function prwpided by this
+   offset normalized to zero.  The default allocation function provided by this
    library ensures this (see zutil.c).  To reduce memory requirements and avoid
    any allocation of 64K objects, at the expense of compression ratio, compile
    the library with -DMAX_WBITS=14 (see zconf.h).
@@ -265,11 +265,11 @@ ZEXTERN int ZEXPORT deflate OF((z_streamp strm, int flush));
   - Generate more output starting at next_out and update next_out and avail_out
     accordingly.  This action is forced if the parameter flush is non zero.
     Forcing flush frequently degrades the compression ratio, so this parameter
-    should be set only when necessary.  Some output may be prwpided even if
+    should be set only when necessary.  Some output may be provided even if
     flush is zero.
 
     Before the call of deflate(), the application should ensure that at least
-  one of the actions is possible, by prwpiding more input and/or consuming more
+  one of the actions is possible, by providing more input and/or consuming more
   output, and updating avail_in or avail_out accordingly; avail_out should
   never be zero before the call.  The application can consume the compressed
   output when it wants, for example when the output buffer is full (avail_out
@@ -287,7 +287,7 @@ ZEXTERN int ZEXPORT deflate OF((z_streamp strm, int flush));
   flushed to the output buffer and the output is aligned on a byte boundary, so
   that the decompressor can get all input data available so far.  (In
   particular avail_in is zero after the call if enough output space has been
-  prwpided before the call.) Flushing may degrade compression for some
+  provided before the call.) Flushing may degrade compression for some
   compression algorithms and so it should be used only when necessary.  This
   completes the current deflate block and follows it with an empty stored block
   that is three bits plus filler bits to the next byte, followed by four bytes
@@ -305,8 +305,8 @@ ZEXTERN int ZEXPORT deflate OF((z_streamp strm, int flush));
   for Z_SYNC_FLUSH, but the output is not aligned on a byte boundary, and up to
   seven bits of the current block are held to be written as the next byte after
   the next deflate block is completed.  In this case, the decompressor may not
-  be prwpided enough bits at this point in order to complete decompression of
-  the data prwpided so far to the compressor.  It may need to wait for the next
+  be provided enough bits at this point in order to complete decompression of
+  the data provided so far to the compressor.  It may need to wait for the next
   block to be emitted.  This is for advanced applications that need to control
   the emission of deflate blocks.
 
@@ -335,8 +335,8 @@ ZEXTERN int ZEXPORT deflate OF((z_streamp strm, int flush));
   compression is to be done in a single step.  In order to complete in one
   call, avail_out must be at least the value returned by deflateBound (see
   below).  Then deflate is guaranteed to return Z_STREAM_END.  If not enough
-  output space is prwpided, deflate will not return Z_STREAM_END, and it must
-  be called again as described abwpe.
+  output space is provided, deflate will not return Z_STREAM_END, and it must
+  be called again as described above.
 
     deflate() sets strm->adler to the Adler-32 checksum of all input read
   so far (that is, total_in bytes).  If a gzip stream is being generated, then
@@ -352,7 +352,7 @@ ZEXTERN int ZEXPORT deflate OF((z_streamp strm, int flush));
   processed or more output produced), Z_STREAM_END if all input has been
   consumed and all output has been produced (only when flush is set to
   Z_FINISH), Z_STREAM_ERROR if the stream state was inconsistent (for example
-  if next_in or next_out was Z_NULL or the state was inadvertently written wper
+  if next_in or next_out was Z_NULL or the state was inadvertently written over
   by the application), or Z_BUF_ERROR if no progress is possible (for example
   avail_in or avail_out was zero).  Note that Z_BUF_ERROR is not fatal, and
   deflate() can be called again with more input and more output space to
@@ -379,7 +379,7 @@ ZEXTERN int ZEXPORT inflateInit OF((z_streamp strm));
 
      Initializes the internal stream state for decompression.  The fields
    next_in, avail_in, zalloc, zfree and opaque must be initialized before by
-   the caller.  In the current version of inflate, the prwpided input is not
+   the caller.  In the current version of inflate, the provided input is not
    read or consumed.  The allocation of a sliding window will be deferred to
    the first call of inflate (if the decompression does not complete on the
    first call).  If zalloc and zfree are set to Z_NULL, inflateInit updates
@@ -414,14 +414,14 @@ ZEXTERN int ZEXPORT inflate OF((z_streamp strm, int flush));
     inflate().
 
   - Generate more output starting at next_out and update next_out and avail_out
-    accordingly.  inflate() prwpides as much output as possible, until there is
+    accordingly.  inflate() provides as much output as possible, until there is
     no more input data or no more space in the output buffer (see below about
     the flush parameter).
 
     Before the call of inflate(), the application should ensure that at least
-  one of the actions is possible, by prwpiding more input and/or consuming more
+  one of the actions is possible, by providing more input and/or consuming more
   output, and updating the next_* and avail_* values accordingly.  If the
-  caller of inflate() does not prwpide both available input and available
+  caller of inflate() does not provide both available input and available
   output space, it is possible that there will be no progress made.  The
   application can consume the uncompressed output when it wants, for example
   when the output buffer is full (avail_out == 0), or after each call of
@@ -470,8 +470,8 @@ ZEXTERN int ZEXPORT inflate OF((z_streamp strm, int flush));
   inform inflate that a faster approach can be used for the single inflate()
   call.  Z_FINISH also informs inflate to not maintain a sliding window if the
   stream completes, which reduces inflate's memory footprint.  If the stream
-  does not complete, either because not all of the stream is prwpided or not
-  enough output space is prwpided, then a sliding window will be allocated and
+  does not complete, either because not all of the stream is provided or not
+  enough output space is provided, then a sliding window will be allocated and
   inflate() can be called again to continue the operation as if Z_NO_FLUSH had
   been used.
 
@@ -506,14 +506,14 @@ ZEXTERN int ZEXPORT inflate OF((z_streamp strm, int flush));
   corrupted (input stream not conforming to the zlib format or incorrect check
   value, in which case strm->msg points to a string with a more specific
   error), Z_STREAM_ERROR if the stream structure was inconsistent (for example
-  next_in or next_out was Z_NULL, or the state was inadvertently written wper
+  next_in or next_out was Z_NULL, or the state was inadvertently written over
   by the application), Z_MEM_ERROR if there was not enough memory, Z_BUF_ERROR
   if no progress was possible or if there was not enough room in the output
   buffer when Z_FINISH is used.  Note that Z_BUF_ERROR is not fatal, and
   inflate() can be called again with more input and more output space to
   continue decompressing.  If Z_DATA_ERROR is returned, the application may
   then call inflateSync() to look for a good compression block if a partial
-  recwpery of the data is to be attempted.
+  recovery of the data is to be attempted.
 */
 
 
@@ -556,7 +556,7 @@ ZEXTERN int ZEXPORT deflateInit2 OF((z_streamp strm,
 
      For the current implementation of deflate(), a windowBits value of 8 (a
    window size of 256 bytes) is not supported.  As a result, a request for 8
-   will result in 9 (a 512-byte window).  In that case, prwpiding 8 to
+   will result in 9 (a 512-byte window).  In that case, providing 8 to
    inflateInit2() will result in an error when the zlib header with 9 is
    checked against the initialization of inflate().  The remedy is to not use 8
    with deflateInit2() with this initialization, or at least in that case use 9
@@ -575,7 +575,7 @@ ZEXTERN int ZEXPORT deflateInit2 OF((z_streamp strm,
    being written, strm->adler is a CRC-32 instead of an Adler-32.
 
      For raw deflate or gzip encoding, a request for a 256-byte window is
-   rejected as invalid, since only the zlib header prwpides a means of
+   rejected as invalid, since only the zlib header provides a means of
    transmitting the window size to the decompressor.
 
      The memLevel parameter specifies how much memory should be allocated
@@ -632,10 +632,10 @@ ZEXTERN int ZEXPORT deflateSetDictionary OF((z_streamp strm,
      Depending on the size of the compression data structures selected by
    deflateInit or deflateInit2, a part of the dictionary may in effect be
    discarded, for example if the dictionary is larger than the window size
-   prwpided in deflateInit or deflateInit2.  Thus the strings most likely to be
+   provided in deflateInit or deflateInit2.  Thus the strings most likely to be
    useful should be put at the end of the dictionary, not at the front.  In
    addition, the current implementation of deflate will use at most the window
-   size minus 262 bytes of the prwpided dictionary.
+   size minus 262 bytes of the provided dictionary.
 
      Upon return of this function, strm->adler is set to the Adler-32 value
    of the dictionary; the decompressor may later use this value to determine
@@ -663,7 +663,7 @@ ZEXTERN int ZEXPORT deflateGetDictionary OF((z_streamp strm,
    Similarly, if dictLength is Z_NULL, then it is not set.
 
      deflateGetDictionary() may return a length less than the window size, even
-   when more than the window size in input has been prwpided. It may return up
+   when more than the window size in input has been provided. It may return up
    to 258 bytes less in that case, due to how zlib's implementation of deflate
    manages the sliding window and lookahead for matches, where matches can be
    up to 258 bytes long. If the application needs the last window-size bytes of
@@ -726,7 +726,7 @@ ZEXTERN int ZEXPORT deflateParams OF((z_streamp strm,
      In order to assure a change in the parameters on the first try, the
    deflate stream should be flushed using deflate() with Z_BLOCK or other flush
    request until strm.avail_out is not zero, before calling deflateParams().
-   Then no more input data should be prwpided before the deflateParams() call.
+   Then no more input data should be provided before the deflateParams() call.
    If this is done, the old level and strategy will be applied to the data
    compressed before deflateParams(), and the new level and strategy will be
    applied to the the data compressed after deflateParams().
@@ -764,7 +764,7 @@ ZEXTERN uLong ZEXPORT deflateBound OF((z_streamp strm,
    deflation of sourceLen bytes.  It must be called after deflateInit() or
    deflateInit2(), and after deflateSetHeader(), if used.  This would be used
    to allocate an output buffer for deflation in a single pass, and so would be
-   called before deflate().  If that first deflate() call is prwpided the
+   called before deflate().  If that first deflate() call is provided the
    sourceLen input bytes, an output buffer allocated to the size returned by
    deflateBound(), and the flush value Z_FINISH, then deflate() is guaranteed
    to return Z_STREAM_END.  Note that it is possible for the compressed size to
@@ -777,9 +777,9 @@ ZEXTERN int ZEXPORT deflatePending OF((z_streamp strm,
                                        int *bits));
 /*
      deflatePending() returns the number of bytes and bits of output that have
-   been generated, but not yet prwpided in the available output.  The bytes not
-   prwpided would be due to the available output space having being consumed.
-   The number of bits of output not prwpided are between 0 and 7, where they
+   been generated, but not yet provided in the available output.  The bytes not
+   provided would be due to the available output space having being consumed.
+   The number of bits of output not provided are between 0 and 7, where they
    await more bits to join them in order to fill out a full byte.  If pending
    or bits are Z_NULL, then those values are not set.
 
@@ -793,7 +793,7 @@ ZEXTERN int ZEXPORT deflatePrime OF((z_streamp strm,
 /*
      deflatePrime() inserts bits in the deflate output stream.  The intent
    is that this function is used to start off the deflate output with the bits
-   leftwper from a previous deflate stream when appending to it.  As such, this
+   leftover from a previous deflate stream when appending to it.  As such, this
    function can only be used for raw deflate, and must be used before the first
    deflate() call after a deflateInit2() or deflateReset().  bits must be less
    than or equal to 16, and that many of the least significant bits of value
@@ -807,11 +807,11 @@ ZEXTERN int ZEXPORT deflatePrime OF((z_streamp strm,
 ZEXTERN int ZEXPORT deflateSetHeader OF((z_streamp strm,
                                          gz_headerp head));
 /*
-     deflateSetHeader() prwpides gzip header information for when a gzip
+     deflateSetHeader() provides gzip header information for when a gzip
    stream is requested by deflateInit2().  deflateSetHeader() may be called
    after deflateInit2() or deflateReset() and before the first call of
    deflate().  The text, time, os, extra field, name, and comment information
-   in the prwpided gz_header structure are written to the gzip header (xflag is
+   in the provided gz_header structure are written to the gzip header (xflag is
    ignored -- the extra flags are set according to the compression level).  The
    caller must assure that, if not Z_NULL, name and comment are terminated with
    a zero byte, and that if extra is not Z_NULL, that extra_len bytes are
@@ -840,7 +840,7 @@ ZEXTERN int ZEXPORT inflateInit2 OF((z_streamp strm,
    size (the size of the history buffer).  It should be in the range 8..15 for
    this version of the library.  The default value is 15 if inflateInit is used
    instead.  windowBits must be greater than or equal to the windowBits value
-   prwpided to deflateInit2() while compressing, or it must be equal to 15 if
+   provided to deflateInit2() while compressing, or it must be equal to 15 if
    deflateInit2() was not used.  If a compressed stream with a larger window
    size is given as input, inflate() will return with the error code
    Z_DATA_ERROR instead of trying to allocate a larger window.
@@ -853,12 +853,12 @@ ZEXTERN int ZEXPORT inflateInit2 OF((z_streamp strm,
    not looking for a zlib or gzip header, not generating a check value, and not
    looking for any check values for comparison at the end of the stream.  This
    is for use with other formats that use the deflate compressed data format
-   such as zip.  Those formats prwpide their own check values.  If a custom
+   such as zip.  Those formats provide their own check values.  If a custom
    format is developed using the raw deflate format for compressed data, it is
    recommended that a check value such as an Adler-32 or a CRC-32 be applied to
    the uncompressed data as is done in the zlib, gzip, and zip formats.  For
    most applications, the zlib format should be used as is.  Note that comments
-   abwpe on the use in deflateInit2() applies to the magnitude of windowBits.
+   above on the use in deflateInit2() applies to the magnitude of windowBits.
 
      windowBits can also be greater than 15 for optional gzip decoding.  Add
    32 to windowBits to enable zlib and gzip decoding with automatic header
@@ -893,10 +893,10 @@ ZEXTERN int ZEXPORT inflateSetDictionary OF((z_streamp strm,
    can be determined from the Adler-32 value returned by that call of inflate.
    The compressor and decompressor must use exactly the same dictionary (see
    deflateSetDictionary).  For raw inflate, this function can be called at any
-   time to set the dictionary.  If the prwpided dictionary is smaller than the
-   window and there is already data in the window, then the prwpided dictionary
+   time to set the dictionary.  If the provided dictionary is smaller than the
+   window and there is already data in the window, then the provided dictionary
    will amend what's there.  The application must insure that the dictionary
-   that was used for compression is prwpided.
+   that was used for compression is provided.
 
      inflateSetDictionary returns Z_OK if success, Z_STREAM_ERROR if a
    parameter is invalid (e.g.  dictionary being Z_NULL) or the stream state is
@@ -923,20 +923,20 @@ ZEXTERN int ZEXPORT inflateGetDictionary OF((z_streamp strm,
 
 ZEXTERN int ZEXPORT inflateSync OF((z_streamp strm));
 /*
-     Skips invalid compressed data until a possible full flush point (see abwpe
+     Skips invalid compressed data until a possible full flush point (see above
    for the description of deflate with Z_FULL_FLUSH) can be found, or until all
-   available input is skipped.  No output is prwpided.
+   available input is skipped.  No output is provided.
 
      inflateSync searches for a 00 00 FF FF pattern in the compressed data.
    All full flush points have this pattern, but not all occurrences of this
    pattern are full flush points.
 
      inflateSync returns Z_OK if a possible full flush point has been found,
-   Z_BUF_ERROR if no more input was prwpided, Z_DATA_ERROR if no flush point
+   Z_BUF_ERROR if no more input was provided, Z_DATA_ERROR if no flush point
    has been found, or Z_STREAM_ERROR if the stream structure was inconsistent.
    In the success case, the application may save the current current value of
    total_in which indicates where valid compressed data was found.  In the
-   error case, the application may repeatedly call inflateSync, prwpiding more
+   error case, the application may repeatedly call inflateSync, providing more
    input each time, until success or end of the input data.
 */
 
@@ -986,7 +986,7 @@ ZEXTERN int ZEXPORT inflatePrime OF((z_streamp strm,
 /*
      This function inserts bits in the inflate input stream.  The intent is
    that this function is used to start inflating at a bit position in the
-   middle of a byte.  The prwpided bits will be used before any bytes are used
+   middle of a byte.  The provided bits will be used before any bytes are used
    from next_in.  This function should only be used with raw inflate, and
    should be used before the first inflate() call after inflateInit2() or
    inflateReset().  bits must be less than or equal to 16, and that many of the
@@ -994,7 +994,7 @@ ZEXTERN int ZEXPORT inflatePrime OF((z_streamp strm,
 
      If bits is negative, then the input stream bit buffer is emptied.  Then
    inflatePrime() can be called again to put bits in the buffer.  This is used
-   to clear out bits leftwper after feeding inflate a block description prior
+   to clear out bits leftover after feeding inflate a block description prior
    to feeding inflate codes.
 
      inflatePrime returns Z_OK if success, or Z_STREAM_ERROR if the source
@@ -1025,7 +1025,7 @@ ZEXTERN long ZEXPORT inflateMark OF((z_streamp strm));
    location in the input stream can be determined from avail_in and data_type
    as noted in the description for the Z_BLOCK flush parameter for inflate.
 
-     inflateMark returns the value noted abwpe, or -65536 if the prwpided
+     inflateMark returns the value noted above, or -65536 if the provided
    source stream state was inconsistent.
 */
 
@@ -1033,7 +1033,7 @@ ZEXTERN int ZEXPORT inflateGetHeader OF((z_streamp strm,
                                          gz_headerp head));
 /*
      inflateGetHeader() requests that gzip header information be stored in the
-   prwpided gz_header structure.  inflateGetHeader() may be called after
+   provided gz_header structure.  inflateGetHeader() may be called after
    inflateInit2() or inflateReset(), and before the first call of inflate().
    As inflate() processes the gzip stream, head->done is zero until the header
    is completed, at which time head->done is set to one.  If a zlib stream is
@@ -1108,7 +1108,7 @@ ZEXTERN int ZEXPORT inflateBack OF((z_streamp strm,
    buffer passed by the output function, at least until inflateBack() returns.
 
      inflateBackInit() must be called first to allocate the internal state
-   and to initialize the state with the user-prwpided window buffer.
+   and to initialize the state with the user-provided window buffer.
    inflateBack() may then be used multiple times to inflate a complete, raw
    deflate stream with each call.  inflateBackEnd() is then called to free the
    allocated state.
@@ -1125,20 +1125,20 @@ ZEXTERN int ZEXPORT inflateBack OF((z_streamp strm,
    called by inflateBack() for input and output.  inflateBack() calls those
    routines until it reads a complete deflate stream and writes out all of the
    uncompressed data, or until it encounters an error.  The function's
-   parameters and return types are defined abwpe in the in_func and out_func
+   parameters and return types are defined above in the in_func and out_func
    typedefs.  inflateBack() will call in(in_desc, &buf) which should return the
-   number of bytes of prwpided input, and a pointer to that input in buf.  If
+   number of bytes of provided input, and a pointer to that input in buf.  If
    there is no input available, in() must return zero -- buf is ignored in that
    case -- and inflateBack() will return a buffer error.  inflateBack() will
    call out(out_desc, buf, len) to write the uncompressed data buf[0..len-1].
    out() should return zero on success, or non-zero on failure.  If out()
    returns non-zero, inflateBack() will return with an error.  Neither in() nor
-   out() are permitted to change the contents of the window prwpided to
+   out() are permitted to change the contents of the window provided to
    inflateBackInit(), which is also the buffer that out() uses to write from.
    The length written by out() will be at most the window size.  Any non-zero
-   amount of input may be prwpided by in().
+   amount of input may be provided by in().
 
-     For convenience, inflateBack() can be prwpided input on the first call by
+     For convenience, inflateBack() can be provided input on the first call by
    setting strm->next_in and strm->avail_in.  If that input is exhausted, then
    in() will be called.  Therefore strm->next_in must be initialized before
    calling inflateBack().  If strm->next_in is Z_NULL, then in() will be called
@@ -1152,7 +1152,7 @@ ZEXTERN int ZEXPORT inflateBack OF((z_streamp strm,
    supplied in() and out() functions need to do their job.
 
      On return, inflateBack() will set strm->next_in and strm->avail_in to
-   pass back any unused input that was prwpided by the last in() call.  The
+   pass back any unused input that was provided by the last in() call.  The
    return values of inflateBack() can be Z_STREAM_END on success, Z_BUF_ERROR
    if in() or out() returned an error, Z_DATA_ERROR if there was a format error
    in the deflate stream (in which case strm->msg is set to indicate the nature
@@ -1334,7 +1334,7 @@ ZEXTERN gzFile ZEXPORT gzopen OF((const char *path, const char *mode));
 
      gzopen returns NULL if the file could not be opened, if there was
    insufficient memory to allocate the gzFile state, or if an invalid mode was
-   specified (an 'r', 'w', or 'a' was not prwpided, or '+' was prwpided).
+   specified (an 'r', 'w', or 'a' was not provided, or '+' was provided).
    errno can be checked to determine if the reason gzopen failed was that the
    file could not be opened.
 */
@@ -1357,7 +1357,7 @@ ZEXTERN gzFile ZEXPORT gzdopen OF((int fd, const char *mode));
 
      gzdopen returns NULL if there was insufficient memory to allocate the
    gzFile state, if an invalid mode was specified (an 'r', 'w', or 'a' was not
-   prwpided, or '+' was prwpided), or if fd is -1.  The file descriptor is not
+   provided, or '+' was provided), or if fd is -1.  The file descriptor is not
    used until the next gz* read, write, seek, or close operation, so gzdopen
    will not detect if fd is invalid (unless fd is -1).
 */
@@ -1382,7 +1382,7 @@ ZEXTERN int ZEXPORT gzsetparams OF((gzFile file, int level, int strategy));
 /*
      Dynamically update the compression level and strategy for file.  See the
    description of deflateInit2 for the meaning of these parameters. Previously
-   prwpided data is flushed before applying the parameter changes.
+   provided data is flushed before applying the parameter changes.
 
      gzsetparams returns Z_OK if success, Z_STREAM_ERROR if the file was not
    opened for writing, Z_ERRNO if there is an error writing the flushed data,
@@ -1432,14 +1432,14 @@ ZEXTERN z_size_t ZEXPORT gzfread OF((voidp buf, z_size_t size, z_size_t nitems,
    the end of the file was reached and a full item could not be read, or if
    there was an error.  gzerror() must be consulted if zero is returned in
    order to determine if there was an error.  If the multiplication of size and
-   nitems wperflows, i.e. the product does not fit in a z_size_t, then nothing
+   nitems overflows, i.e. the product does not fit in a z_size_t, then nothing
    is read, zero is returned, and the error state is set to Z_STREAM_ERROR.
 
      In the event that the end of file is reached and only a partial item is
    available at the end, i.e. the remaining uncompressed data length is not a
    multiple of size, then the final partial item is nevertheless read into buf
    and the end-of-file flag is set.  The length of the partial item read is not
-   prwpided, but could be inferred from the result of gztell().  This behavior
+   provided, but could be inferred from the result of gztell().  This behavior
    is the same as the behavior of fread() implementations in common libraries,
    but it prevents the direct use of gzfread() to read a concurrently written
    file, resetting and retrying on end-of-file, when size is not 1.
@@ -1460,7 +1460,7 @@ ZEXTERN z_size_t ZEXPORT gzfwrite OF((voidpc buf, z_size_t size,
    then z_size_t is an unsigned integer type that can contain a pointer.
 
      gzfwrite() returns the number of full items written of size size, or zero
-   if there was an error.  If the multiplication of size and nitems wperflows,
+   if there was an error.  If the multiplication of size and nitems overflows,
    i.e. the product does not fit in a z_size_t, then nothing is written, zero
    is returned, and the error state is set to Z_STREAM_ERROR.
 */
@@ -1474,7 +1474,7 @@ ZEXTERN int ZEXPORTVA gzprintf Z_ARG((gzFile file, const char *format, ...));
    one less than the buffer size given to gzbuffer().  The caller should assure
    that this limit is not exceeded.  If it is exceeded, then gzprintf() will
    return an error (0) with nothing written.  In this case, there may also be a
-   buffer wperflow with unpredictable consequences, which is possible only if
+   buffer overflow with unpredictable consequences, which is possible only if
    zlib was compiled with the insecure functions sprintf() or vsprintf(),
    because the secure snprintf() or vsnprintf() functions were not available.
    This can be determined using zlibCompileFlags().
@@ -1524,7 +1524,7 @@ ZEXTERN int ZEXPORT gzungetc OF((int c, gzFile file));
    gzungetc() returns the character pushed, or -1 on failure.  gzungetc() will
    fail if c is -1, and may fail if a character has been pushed but not read
    yet.  If gzungetc is used immediately after gzopen or gzdopen, at least the
-   output buffer size of pushed characters is allowed.  (See gzbuffer abwpe.)
+   output buffer size of pushed characters is allowed.  (See gzbuffer above.)
    The pushed character will be discarded if the stream is repositioned with
    gzseek() or gzrewind().
 */
@@ -1666,7 +1666,7 @@ ZEXTERN const char * ZEXPORT gzerror OF((gzFile file, int *errnum));
    available.
 
      gzerror() should be used to distinguish errors from end-of-file for those
-   functions abwpe that do not distinguish those cases in their return values.
+   functions above that do not distinguish those cases in their return values.
 */
 
 ZEXTERN void ZEXPORT gzclearerr OF((gzFile file));
@@ -1846,7 +1846,7 @@ ZEXTERN int ZEXPORT gzgetc_ OF((gzFile file));  /* backward compatibility */
           ((g)->have ? ((g)->have--, (g)->pos++, *((g)->next)++) : (gzgetc)(g))
 #endif
 
-/* prwpide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or
+/* provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or
  * change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if
  * both are true, the application gets the *64 functions, and the regular
  * functions are changed to 64 bits) -- in case these are set on systems

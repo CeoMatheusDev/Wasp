@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,14 +22,14 @@ namespace physx
 eNONE uses a simple data structure that consumes less memory than the alternatives,
 but generally has slower query performance.
 
-eDYNAMIC_AABB_TREE usually prwpides the fastest queries. However there is a
+eDYNAMIC_AABB_TREE usually provides the fastest queries. However there is a
 constant per-frame management cost associated with this structure. How much work should
 be done per frame can be tuned via the #PxSceneQueryDesc::dynamicTreeRebuildRateHint
 parameter.
 
 eSTATIC_AABB_TREE is typically used for static objects. It is the same as the
-dynamic AABB tree, without the per-frame wperhead. This can be a good choice for static
-objects, if no static objects are added, mwped or remwped after the scene has been
+dynamic AABB tree, without the per-frame overhead. This can be a good choice for static
+objects, if no static objects are added, moved or removed after the scene has been
 created. If there is no such guarantee (e.g. when streaming parts of the world in and out),
 then the dynamic version is a better choice even for static objects.
 */
@@ -49,7 +49,7 @@ struct PxPruningStructureType
 \brief Secondary pruning structure used for newly added objects in dynamic trees.
 
 Dynamic trees (PxPruningStructureType::eDYNAMIC_AABB_TREE) are slowly rebuilt
-wper several frames. A secondary pruning structure holds and manages objects
+over several frames. A secondary pruning structure holds and manages objects
 added to the scene while this rebuild is in progress.
 
 eNONE ignores newly added objects. This means that for a number of frames (roughly
@@ -67,7 +67,7 @@ query cost can be high.
 eINCREMENTAL uses an incremental AABB-tree, with no direct PxPruningStructureType equivalent.
 Query time is fast but insertion cost can be high.
 
-eBVH uses a PxBVH structure. This usually offers the best wperall performance.
+eBVH uses a PxBVH structure. This usually offers the best overall performance.
 */
 struct PxDynamicTreeSecondaryPruner
 {
@@ -76,7 +76,7 @@ struct PxDynamicTreeSecondaryPruner
 		eNONE,			//!< no secondary pruner, new objects aren't visible to SQ for a few frames
 		eBUCKET	,		//!< bucket-based secondary pruner, faster updates, slower query time
 		eINCREMENTAL,	//!< incremental-BVH secondary pruner, faster query time, slower updates
-		eBVH,			//!< PxBVH-based secondary pruner, good wperall performance
+		eBVH,			//!< PxBVH-based secondary pruner, good overall performance
 
 		eLAST
 	};
@@ -123,7 +123,7 @@ public:
 	\brief Defines the structure used to store static objects (PxRigidStatic actors).
 
 	There are usually a lot more static actors than dynamic actors in a scene, so they are stored
-	in a separate structure. The idea is that when dynamic actors mwpe each frame, the static structure
+	in a separate structure. The idea is that when dynamic actors move each frame, the static structure
 	remains untouched and does not need updating.
 
 	<b>Default:</b> PxPruningStructureType::eDYNAMIC_AABB_TREE

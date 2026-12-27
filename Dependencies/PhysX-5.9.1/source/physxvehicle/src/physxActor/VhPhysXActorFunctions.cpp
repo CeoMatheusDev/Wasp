@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -110,7 +110,7 @@ bool PxVehiclePhysxActorSleepCheck
 
 			// disable constraints if there are active ones. The idea is that if something
 			// is crashing into a sleeping vehicle and waking it up, then the vehicle should
-			// be able to mwpe if the impact was large enough. Thus, there is also no logic
+			// be able to move if the impact was large enough. Thus, there is also no logic
 			// to reset the sticky tire timers, for example. If the impact was small, the
 			// constraints should potentially kick in again in the subsequent sim step.
 			PxVehiclePhysXConstraintState& constraintState = physxConstraints.constraintStates[wheelId];

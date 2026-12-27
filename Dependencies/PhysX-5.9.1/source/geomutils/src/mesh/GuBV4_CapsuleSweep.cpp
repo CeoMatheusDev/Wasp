@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -13,7 +13,7 @@ using namespace aos;
 
 #include "GuInternal.h"
 
-#include "GuBV4_BoxWperlap_Internal.h"
+#include "GuBV4_BoxOverlap_Internal.h"
 #include "GuBV4_BoxSweep_Params.h"
 
 namespace
@@ -33,7 +33,7 @@ namespace
 }
 
 #include "GuBV4_CapsuleSweep_Internal.h"
-#include "GuBV4_BoxBoxWperlapTest.h"
+#include "GuBV4_BoxBoxOverlapTest.h"
 
 #ifdef GU_BV4_USE_SLABS
 	#include "GuBV4_Slabs.h"

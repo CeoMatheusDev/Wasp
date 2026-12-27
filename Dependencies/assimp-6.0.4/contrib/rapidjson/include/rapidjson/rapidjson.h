@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_RAPIDJSON_H_
 #define RAPIDJSON_RAPIDJSON_H_
@@ -26,7 +26,7 @@
 
     Some RapidJSON features are configurable to adapt the library to a wide
     variety of platforms, environments and usage scenarios.  Most of the
-    features can be configured in terms of wperridden or predefined
+    features can be configured in terms of overridden or predefined
     preprocessor macros at compile-time.
 
     Some additional customization is available in the \ref RAPIDJSON_ERRORS APIs.
@@ -37,7 +37,7 @@
  */
 
 #include <cstdlib>  // malloc(), realloc(), free(), size_t
-#include <cstring>  // memset(), memcpy(), memmwpe(), memcmp()
+#include <cstring>  // memset(), memcpy(), memmove(), memcmp()
 
 ///////////////////////////////////////////////////////////////////////////////
 // RAPIDJSON_VERSION_STRING
@@ -82,7 +82,7 @@
 // RAPIDJSON_NAMESPACE_(BEGIN|END)
 /*! \def RAPIDJSON_NAMESPACE
     \ingroup RAPIDJSON_CONFIG
-    \brief   prwpide custom rapidjson namespace
+    \brief   provide custom rapidjson namespace
 
     In order to avoid symbol clashes and/or "One Definition Rule" errors
     between multiple inclusions of (different versions of) RapidJSON in
@@ -106,12 +106,12 @@
  */
 /*! \def RAPIDJSON_NAMESPACE_BEGIN
     \ingroup RAPIDJSON_CONFIG
-    \brief   prwpide custom rapidjson namespace (opening expression)
+    \brief   provide custom rapidjson namespace (opening expression)
     \see RAPIDJSON_NAMESPACE
 */
 /*! \def RAPIDJSON_NAMESPACE_END
     \ingroup RAPIDJSON_CONFIG
-    \brief   prwpide custom rapidjson namespace (closing expression)
+    \brief   provide custom rapidjson namespace (closing expression)
     \see RAPIDJSON_NAMESPACE
 */
 #ifndef RAPIDJSON_NAMESPACE
@@ -172,7 +172,7 @@
     By defining this preprocessor symbol to \c 1, \ref rapidjson::GenericValue object
     members are stored in a \c std::multimap for faster lookup and deletion times, a
     trade off with a slightly slower insertion time and a small object allocat(or)ed
-    memory wperhead.
+    memory overhead.
 
     \hideinitializer
 */
@@ -234,7 +234,7 @@
     \def RAPIDJSON_ENDIAN
     \ingroup RAPIDJSON_CONFIG
 
-    GCC 4.6 prwpided macro for detecting endianness of the target machine. But other
+    GCC 4.6 provided macro for detecting endianness of the target machine. But other
     compilers may not have this. User can define RAPIDJSON_ENDIAN to either
     \ref RAPIDJSON_LITTLEENDIAN or \ref RAPIDJSON_BIGENDIAN.
 
@@ -374,7 +374,7 @@
     #define RAPIDJSON_NEON
     \endcode
 
-    \c RAPIDJSON_SSE42 takes precedence wper SSE2, if both are defined.
+    \c RAPIDJSON_SSE42 takes precedence over SSE2, if both are defined.
 
     If any of these symbols is defined, RapidJSON defines the macro
     \c RAPIDJSON_SIMD to indicate the availability of the optimized code.
@@ -390,10 +390,10 @@
 #ifndef RAPIDJSON_NO_SIZETYPEDEFINE
 /*! \def RAPIDJSON_NO_SIZETYPEDEFINE
     \ingroup RAPIDJSON_CONFIG
-    \brief User-prwpided \c SizeType definition.
+    \brief User-provided \c SizeType definition.
 
     In order to avoid using 32-bit size types for indexing strings and arrays,
-    define this preprocessor symbol and prwpide the type rapidjson::SizeType
+    define this preprocessor symbol and provide the type rapidjson::SizeType
     before including RapidJSON:
     \code
     #define RAPIDJSON_NO_SIZETYPEDEFINE
@@ -409,7 +409,7 @@
 RAPIDJSON_NAMESPACE_BEGIN
 //! Size type (for string lengths, array sizes, etc.)
 /*! RapidJSON uses 32-bit array/string indices even on 64-bit platforms,
-    instead of using \c size_t. Users may wperride the SizeType by defining
+    instead of using \c size_t. Users may override the SizeType by defining
     \ref RAPIDJSON_NO_SIZETYPEDEFINE.
 */
 typedef unsigned SizeType;
@@ -427,7 +427,7 @@ RAPIDJSON_NAMESPACE_END
 //! Assertion.
 /*! \ingroup RAPIDJSON_CONFIG
     By default, rapidjson uses C \c assert() for internal assertions.
-    User can wperride it by defining RAPIDJSON_ASSERT(x) macro.
+    User can override it by defining RAPIDJSON_ASSERT(x) macro.
 
     \note Parsing errors are handled and can be customized by the
           \ref RAPIDJSON_ERRORS APIs.
@@ -597,7 +597,7 @@ RAPIDJSON_NAMESPACE_END
 #endif // RAPIDJSON_HAS_CXX11_RVALUE_REFS
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-#include <utility> // std::mwpe
+#include <utility> // std::move
 #endif
 
 #ifndef RAPIDJSON_HAS_CXX11_NOEXCEPT
@@ -667,8 +667,8 @@ RAPIDJSON_NAMESPACE_END
 
 //! Assertion (in non-throwing contexts).
  /*! \ingroup RAPIDJSON_CONFIG
-    Some functions prwpide a \c noexcept guarantee, if the compiler supports it.
-    In these cases, the \ref RAPIDJSON_ASSERT macro cannot be wperridden to
+    Some functions provide a \c noexcept guarantee, if the compiler supports it.
+    In these cases, the \ref RAPIDJSON_ASSERT macro cannot be overridden to
     throw an exception.  This macro adds a separate customization point for
     such cases.
 

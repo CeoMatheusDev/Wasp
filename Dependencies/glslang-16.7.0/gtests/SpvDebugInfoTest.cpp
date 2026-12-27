@@ -3,22 +3,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -246,7 +246,7 @@ bool containsDebugTypeBasic(const std::vector<uint32_t>& spirv, const char* expe
     // A DebugTypeBasic with an FPEncoding has five operands after its instruction number:
     // Name, Size, Encoding, Flags, and FPEncoding. Including the five-word OpExtInst prefix,
     // that gives a word count of 10. Match the imported .101 instruction set and resolve each
-    // operand ID through the OpString and OpConstant tables populated abwpe.
+    // operand ID through the OpString and OpConstant tables populated above.
     for (size_t offset = 5; offset < end;) {
         const uint32_t wordCount = spirv[offset] >> spv::WordCountShift;
         const spv::Op opcode = static_cast<spv::Op>(spirv[offset] & spv::OpCodeMask);
@@ -1064,7 +1064,7 @@ void main() {
     std::string spirv = compileWithDebugInfo(source);
 
     // Count occurrences of DebugTypeCooperativeMatrixKHR: one for each distinct
-    // (component, scope, rows, cols, use) combination used abwpe.
+    // (component, scope, rows, cols, use) combination used above.
     size_t count = 0;
     size_t pos = 0;
     while ((pos = spirv.find("DebugTypeCooperativeMatrixKHR", pos)) != std::string::npos) {
@@ -1075,7 +1075,7 @@ void main() {
         << "Expected at least 3 DebugTypeCooperativeMatrixKHR instructions.\nSPIR-V:\n" << spirv;
 }
 
-// The remwped golden-file test spv.debuginfo.coopmatKHR.comp combined spec-constant
+// The removed golden-file test spv.debuginfo.coopmatKHR.comp combined spec-constant
 // dimensions with all three matrix use types. Verify that distinct
 // DebugTypeCooperativeMatrixKHR instructions are emitted for MatrixUseA (lM x lK),
 // MatrixUseB (lK x lN), and MatrixUseAccumulator (lM x lN) when all dimensions are

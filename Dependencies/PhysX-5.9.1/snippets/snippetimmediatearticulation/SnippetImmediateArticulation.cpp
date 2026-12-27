@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,7 +41,7 @@
 //correlation but simplifies code by not longer needing to cache persistent pairs.
 #define WITH_PERSISTENCY 1
 
-//Toggles whether we batch constraints or not. Constraint batching is an optional process which can imprwpe performance by grouping together independent constraints. These independent constraints
+//Toggles whether we batch constraints or not. Constraint batching is an optional process which can improve performance by grouping together independent constraints. These independent constraints
 //can be solved in parallel by using multiple lanes of SIMD registers.
 #define BATCH_CONTACTS 1
 
@@ -212,7 +212,7 @@ static void computeMassProps(MassProps& props, const PxGeometry& geometry, float
 					PxVec3						mLinearVelocity;
 					PxVec3						mAngularVelocity;
 					// PT: ### TODO: revisit, these two could be a union, the cookie is only needed for a brief time during scene creation
-					// Or mwpe them to a completely different / hidden array
+					// Or move them to a completely different / hidden array
 					PxArticulationLinkCookie	mLinkCookie;
 					PxArticulationLinkHandle	mLink;
 			};
@@ -1427,7 +1427,7 @@ void ImmediateScene::buildSolverConstraintDesc()
 		setupDesc(desc, mActors.begin(), mSolverBodies.begin(), pair.mID1, true);
 
 		//Cache pointer to our contact data structure and identify which type of constraint this is. We'll need this later after batching.
-		//We store our pointer in the desc.constraint field as this field is ignored by PxBatchConstraints. It will later be wperwritten by PxCreateContactConstraints.
+		//We store our pointer in the desc.constraint field as this field is ignored by PxBatchConstraints. It will later be overwritten by PxCreateContactConstraints.
 		//If we choose not to perform batching and instead just create a single header per-pair, then this would not be necessary because
 		//the constraintDescs would not have been reordered
 		desc.constraint				= reinterpret_cast<PxU8*>(const_cast<ContactPair*>(&pair));
@@ -1844,7 +1844,7 @@ void ImmediateScene::createContactConstraints(float dt, float invDt, float lengt
 				jointDesc.angBreakForce			= PX_MAX_F32;
 				jointDesc.minResponseThreshold	= 0;
 				jointDesc.disablePreprocessing	= false;
-				jointDesc.imprwpedSlerp			= false;
+				jointDesc.improvedSlerp			= false;
 				jointDesc.driveLimitsAreForces	= false;
 				jointDesc.invMassScales.angular0 = jointDesc.invMassScales.angular1 = jointDesc.invMassScales.linear0 = jointDesc.invMassScales.linear1 = 1.0f;
 			}

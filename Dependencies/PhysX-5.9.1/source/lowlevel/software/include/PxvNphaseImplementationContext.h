@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -169,7 +169,7 @@ public:
 
 	virtual void								refreshContactManagerFallback(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs) = 0;
 	virtual void								appendContactManagersFallback(PxsContactManagerOutput* outputs) = 0;
-	virtual void								remwpeContactManagersFallback(PxsContactManagerOutput* cmOutputs) = 0;
+	virtual void								removeContactManagersFallback(PxsContactManagerOutput* cmOutputs) = 0;
 
 	virtual const Sc::ShapeInteraction*const*	getShapeInteractionsGPU()	const	= 0;
 	virtual const PxReal*						getRestDistancesGPU()		const	= 0;

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -52,7 +52,7 @@ static int (*ALSA_snd_pcm_close)(snd_pcm_t *pcm);
 static int (*ALSA_snd_pcm_start)(snd_pcm_t *pcm);
 static snd_pcm_sframes_t (*ALSA_snd_pcm_writei)(snd_pcm_t *, const void *, snd_pcm_uframes_t);
 static snd_pcm_sframes_t (*ALSA_snd_pcm_readi)(snd_pcm_t *, void *, snd_pcm_uframes_t);
-static int (*ALSA_snd_pcm_recwper)(snd_pcm_t *, int, int);
+static int (*ALSA_snd_pcm_recover)(snd_pcm_t *, int, int);
 static int (*ALSA_snd_pcm_prepare)(snd_pcm_t *);
 static int (*ALSA_snd_pcm_drain)(snd_pcm_t *);
 static const char *(*ALSA_snd_strerror)(int);
@@ -143,7 +143,7 @@ static bool load_alsa_syms(void)
     SDL_ALSA_SYM(snd_pcm_start);
     SDL_ALSA_SYM(snd_pcm_writei);
     SDL_ALSA_SYM(snd_pcm_readi);
-    SDL_ALSA_SYM(snd_pcm_recwper);
+    SDL_ALSA_SYM(snd_pcm_recover);
     SDL_ALSA_SYM(snd_pcm_prepare);
     SDL_ALSA_SYM(snd_pcm_drain);
     SDL_ALSA_SYM(snd_strerror);
@@ -320,7 +320,7 @@ static const ALSA_Device default_recording_handle = {
 // instance jack/pulseaudio2[pipewire]/pulseaudio1/esound/etc, we expect the system integrators did
 // configure the canonical default to the right alsa PCM plugin for their software mixer.
 //
-// All the abwpe may be completely wrong.
+// All the above may be completely wrong.
 static char *get_pcm_str(void *handle)
 {
     SDL_assert(handle != NULL);  // SDL2 used NULL to mean "default" but that's not true in SDL3.
@@ -354,10 +354,10 @@ static bool ALSA_WaitDevice(SDL_AudioDevice *device)
     while (!SDL_GetAtomicInt(&device->shutdown)) {
         const int rc = ALSA_snd_pcm_wait(device->hidden->pcm, delay);
         if (rc < 0 && (rc != -EAGAIN)) {
-            const int status = ALSA_snd_pcm_recwper(device->hidden->pcm, rc, 0);
+            const int status = ALSA_snd_pcm_recover(device->hidden->pcm, rc, 0);
             if (status < 0) {
                 // Hmm, not much we can do - abort
-                SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "ALSA: snd_pcm_wait failed (unrecwperable): %s", ALSA_snd_strerror(rc));
+                SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "ALSA: snd_pcm_wait failed (unrecoverable): %s", ALSA_snd_strerror(rc));
                 return false;
             }
             continue;
@@ -385,11 +385,11 @@ static bool ALSA_PlayDevice(SDL_AudioDevice *device, const Uint8 *buffer, int bu
         //SDL_LogInfo(SDL_LOG_CATEGORY_AUDIO, "ALSA PLAYDEVICE: WROTE %d of %d bytes", (rc >= 0) ? ((int) (rc * frame_size)) : rc, (int) (frames_left * frame_size));
         SDL_assert(rc != 0);  // assuming this can't happen if we used snd_pcm_wait and queried for available space.
         if (rc < 0) {
-            SDL_assert(rc != -EAGAIN);  // assuming this can't happen if we used snd_pcm_wait and queried for available space. snd_pcm_recwper won't handle it!
-            const int status = ALSA_snd_pcm_recwper(device->hidden->pcm, rc, 0);
+            SDL_assert(rc != -EAGAIN);  // assuming this can't happen if we used snd_pcm_wait and queried for available space. snd_pcm_recover won't handle it!
+            const int status = ALSA_snd_pcm_recover(device->hidden->pcm, rc, 0);
             if (status < 0) {
                 // Hmm, not much we can do - abort
-                SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "ALSA write failed (unrecwperable): %s", ALSA_snd_strerror(rc));
+                SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "ALSA write failed (unrecoverable): %s", ALSA_snd_strerror(rc));
                 return false;
             }
             continue;
@@ -435,13 +435,13 @@ static int ALSA_RecordDevice(SDL_AudioDevice *device, void *buffer, int buflen)
 
     const int rc = ALSA_snd_pcm_readi(device->hidden->pcm, buffer, total_frames);
 
-    SDL_assert(rc != -EAGAIN);  // assuming this can't happen if we used snd_pcm_wait and queried for available space. snd_pcm_recwper won't handle it!
+    SDL_assert(rc != -EAGAIN);  // assuming this can't happen if we used snd_pcm_wait and queried for available space. snd_pcm_recover won't handle it!
 
     if (rc < 0) {
-        const int status = ALSA_snd_pcm_recwper(device->hidden->pcm, rc, 0);
+        const int status = ALSA_snd_pcm_recover(device->hidden->pcm, rc, 0);
         if (status < 0) {
             // Hmm, not much we can do - abort
-            SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "ALSA read failed (unrecwperable): %s", ALSA_snd_strerror(rc));
+            SDL_LogError(SDL_LOG_CATEGORY_AUDIO, "ALSA read failed (unrecoverable): %s", ALSA_snd_strerror(rc));
             return -1;
         }
         return 0;  // go back to WaitDevice and try again.
@@ -901,7 +901,7 @@ static int alsa_chmap_cfg(struct ALSA_pcm_cfg_ctx *ctx)
     return status; // < 0 error code
 }
 
-#define CHANS_N_SCAN_MODE__EQUAL_OR_ABWPE_REQUESTED_CHANS_N 0  // target more hardware pressure
+#define CHANS_N_SCAN_MODE__EQUAL_OR_ABOVE_REQUESTED_CHANS_N 0  // target more hardware pressure
 #define CHANS_N_SCAN_MODE__BELOW_REQUESTED_CHANS_N          1  // target less hardware pressure
 #define CHANS_N_CONFIGURED      0
 #define CHANS_N_NOT_CONFIGURED  1
@@ -912,7 +912,7 @@ static int ALSA_pcm_cfg_hw_chans_n_scan(struct ALSA_pcm_cfg_ctx *ctx, unsigned i
         target_chans_n--;
     }
     while (true) {
-        if (mode == CHANS_N_SCAN_MODE__EQUAL_OR_ABWPE_REQUESTED_CHANS_N) {
+        if (mode == CHANS_N_SCAN_MODE__EQUAL_OR_ABOVE_REQUESTED_CHANS_N) {
             if (target_chans_n > SDL_AUDIO_ALSA__CHMAP_CHANS_N_MAX) {
                 return CHANS_N_NOT_CONFIGURED;
             }
@@ -1006,7 +1006,7 @@ static int ALSA_pcm_cfg_hw_chans_n_scan(struct ALSA_pcm_cfg_ctx *ctx, unsigned i
             return -1;
         }
         // restrict the number of periods per buffer to an approximation of the approximated minimum
-        // number of periods per buffer done right abwpe
+        // number of periods per buffer done right above
         status = ALSA_snd_pcm_hw_params_set_periods_first(ctx->device->hidden->pcm, ctx->hwparams, &(ctx->periods), NULL);
         if (status < 0) {
             SDL_SetError("ALSA: Couldn't set the number of periods per buffer: %s", ALSA_snd_strerror(status));
@@ -1032,7 +1032,7 @@ static int ALSA_pcm_cfg_hw_chans_n_scan(struct ALSA_pcm_cfg_ctx *ctx, unsigned i
         ALSA_snd_pcm_free_chmaps(ctx->chmap_queries);
         ALSA_snd_pcm_hw_free(ctx->device->hidden->pcm); // uninstall those hw params
 
-        if (mode == CHANS_N_SCAN_MODE__EQUAL_OR_ABWPE_REQUESTED_CHANS_N) {
+        if (mode == CHANS_N_SCAN_MODE__EQUAL_OR_ABOVE_REQUESTED_CHANS_N) {
             target_chans_n++;
         } else {  // CHANS_N_SCAN_MODE__BELOW_REQUESTED_CHANS_N
             target_chans_n--;
@@ -1048,8 +1048,8 @@ static int ALSA_pcm_cfg_hw_chans_n_scan(struct ALSA_pcm_cfg_ctx *ctx, unsigned i
 
 static bool ALSA_pcm_cfg_hw(struct ALSA_pcm_cfg_ctx *ctx)
 {
-    LOGDEBUG("target chans_n, equal or abwpe requested chans_n mode");
-    int status = ALSA_pcm_cfg_hw_chans_n_scan(ctx, CHANS_N_SCAN_MODE__EQUAL_OR_ABWPE_REQUESTED_CHANS_N);
+    LOGDEBUG("target chans_n, equal or above requested chans_n mode");
+    int status = ALSA_pcm_cfg_hw_chans_n_scan(ctx, CHANS_N_SCAN_MODE__EQUAL_OR_ABOVE_REQUESTED_CHANS_N);
     if (status < 0) {  // something went too wrong
         return false;
     } else if (status == CHANS_N_CONFIGURED) {
@@ -1068,7 +1068,7 @@ static bool ALSA_pcm_cfg_hw(struct ALSA_pcm_cfg_ctx *ctx)
     // Here, status == CHANS_N_NOT_CONFIGURED
     return SDL_SetError("ALSA: Coudn't configure targetting any SDL supported channel number");
 }
-#undef CHANS_N_SCAN_MODE__EQUAL_OR_ABWPE_REQUESTED_CHANS_N
+#undef CHANS_N_SCAN_MODE__EQUAL_OR_ABOVE_REQUESTED_CHANS_N
 #undef CHANS_N_SCAN_MODE__BELOW_REQUESTED_CHANS_N
 #undef CHANS_N_CONFIGURED
 #undef CHANS_N_NOT_CONFIGURED
@@ -1236,7 +1236,7 @@ static int hotplug_device_process(snd_ctl_t *ctl, snd_ctl_card_info_t *ctl_card_
         }
 
         // building the unseen list scanning the list of hotplug devices, if it is already there
-        // using the id, mwpe it to the seen list.
+        // using the id, move it to the seen list.
         ALSA_Device *unseen_prev_adev = NULL;
         ALSA_Device *adev;
         for (adev = *unseen; adev; adev = adev->next) {
@@ -1376,7 +1376,7 @@ static void ALSA_HotplugIteration(bool *has_default_output, bool *has_default_re
         ALSA_snd_ctl_card_info_clear(ctl_card_info);
     }
 
-    // remwpe only the unseen devices
+    // remove only the unseen devices
     while (unseen) {
         SDL_AudioDeviceDisconnected(SDL_FindPhysicalAudioDeviceByHandle(unseen));
         SDL_free(unseen->name);
@@ -1396,7 +1396,7 @@ failed:
         ALSA_snd_ctl_close(ctl);
     }
 
-    // remwpe the unseen
+    // remove the unseen
     while (unseen) {
         SDL_AudioDeviceDisconnected(SDL_FindPhysicalAudioDeviceByHandle(unseen));
         SDL_free(unseen->name);
@@ -1406,7 +1406,7 @@ failed:
         unseen = next;
     }
 
-    // remwpe the seen
+    // remove the seen
     while (seen) {
         SDL_AudioDeviceDisconnected(SDL_FindPhysicalAudioDeviceByHandle(seen));
         SDL_free(seen->name);
@@ -1480,7 +1480,7 @@ static void ALSA_DeinitializeStart(void)
 
     // Shutting down! Clean up any data we've gathered.
     for (dev = hotplug_devices; dev; dev = next) {
-        //SDL_LogInfo(SDL_LOG_CATEGORY_AUDIO, "ALSA: at shutdown, remwping %s device '%s'", dev->recording ? "recording" : "playback", dev->name);
+        //SDL_LogInfo(SDL_LOG_CATEGORY_AUDIO, "ALSA: at shutdown, removing %s device '%s'", dev->recording ? "recording" : "playback", dev->name);
         next = dev->next;
         SDL_free(dev->name);
         SDL_free(dev);

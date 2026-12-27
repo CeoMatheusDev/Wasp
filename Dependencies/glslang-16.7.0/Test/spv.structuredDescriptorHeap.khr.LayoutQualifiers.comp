@@ -1,4 +1,4 @@
-// Cwpers heap buffer layout qualifiers for inline buffer references and buffer types.
+// Covers heap buffer layout qualifiers for inline buffer references and buffer types.
 #version 460
 #extension GL_EXT_descriptor_heap : require
 #extension GL_EXT_structured_descriptor_heap : require

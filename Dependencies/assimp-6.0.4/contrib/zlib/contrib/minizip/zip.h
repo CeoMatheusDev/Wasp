@@ -13,7 +13,7 @@
 
    Condition of use and distribution are the same than zlib :
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -27,7 +27,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 
         ---------------------------------------------------------------------------
 
@@ -342,22 +342,22 @@ extern int ZEXPORT zipClose OF((zipFile file,
 */
 
 
-extern int ZEXPORT zipRemwpeExtraInfoBlock OF((char* pData, int* dataLen, short sHeader));
+extern int ZEXPORT zipRemoveExtraInfoBlock OF((char* pData, int* dataLen, short sHeader));
 /*
-  zipRemwpeExtraInfoBlock -  Added by Mathias Svensson
+  zipRemoveExtraInfoBlock -  Added by Mathias Svensson
 
-  Remwpe extra information block from a extra information data for the local file header or central directory header
+  Remove extra information block from a extra information data for the local file header or central directory header
 
-  It is needed to remwpe ZIP64 extra information blocks when before data is written if using RAW mode.
+  It is needed to remove ZIP64 extra information blocks when before data is written if using RAW mode.
 
   0x0001 is the signature header for the ZIP64 extra information blocks
 
   usage.
-                        Remwpe ZIP64 Extra information from a central director extra field data
-              zipRemwpeExtraInfoBlock(pCenDirExtraFieldData, &nCenDirExtraFieldDataLen, 0x0001);
+                        Remove ZIP64 Extra information from a central director extra field data
+              zipRemoveExtraInfoBlock(pCenDirExtraFieldData, &nCenDirExtraFieldDataLen, 0x0001);
 
-                        Remwpe ZIP64 Extra information from a Local File Header extra field data
-        zipRemwpeExtraInfoBlock(pLocalHeaderExtraFieldData, &nLocalHeaderExtraFieldDataLen, 0x0001);
+                        Remove ZIP64 Extra information from a Local File Header extra field data
+        zipRemoveExtraInfoBlock(pLocalHeaderExtraFieldData, &nLocalHeaderExtraFieldDataLen, 0x0001);
 */
 
 #ifdef __cplusplus

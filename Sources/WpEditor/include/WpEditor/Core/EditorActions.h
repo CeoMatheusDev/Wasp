@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -331,9 +331,9 @@ namespace WpEditor::Core
 		WpCore::ECS::Actor& GetSelectedActor() const;
 
 		/**
-		* Mwpes the camera to the target actor
+		* Moves the camera to the target actor
 		*/
-		void MwpeToTarget(WpCore::ECS::Actor& p_target);
+		void MoveToTarget(WpCore::ECS::Actor& p_target);
 		#pragma endregion
 
 		#pragma region RESOURCE_MANAGEMENT
@@ -415,7 +415,7 @@ namespace WpEditor::Core
 		/**
 		* Migrates scripts from a legacy Scripts/ folder into Assets/Scripts/.
 		* If a Scripts/ folder is found in the project root, prompts the user and
-		* mwpes it into Assets/, updating all scene files accordingly.
+		* moves it into Assets/, updating all scene files accordingly.
 		*/
 		void MigrateScripts();
 

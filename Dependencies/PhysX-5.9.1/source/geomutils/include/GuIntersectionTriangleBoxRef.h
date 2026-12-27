@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -9,9 +9,9 @@
 #include "foundation/PxVec3.h"
 
 /********************************************************/
-/* AABB-triangle wperlap test code                      */
+/* AABB-triangle overlap test code                      */
 /* by Tomas Akenine-M?r									*/
-/* Function: int triBoxWperlap(float boxcenter[3],      */
+/* Function: int triBoxOverlap(float boxcenter[3],      */
 /*          float boxhalfsize[3],float triverts[3][3]); */
 /* History:                                             */
 /*   2001-03-05: released the code in its first version */
@@ -38,7 +38,7 @@ namespace physx
 	minimum = physx::intrinsics::selectMin(minimum, x2);	\
 	maximum = physx::intrinsics::selectMax(maximum, x2);
 
-	static PX_CUDA_CALLABLE PX_FORCE_INLINE PxIntBool planeBoxWperlap(const PxVec3& normal, PxReal d, const PxVec3& maxbox)
+	static PX_CUDA_CALLABLE PX_FORCE_INLINE PxIntBool planeBoxOverlap(const PxVec3& normal, PxReal d, const PxVec3& maxbox)
 	{
 		PxVec3 vmin, vmax;
 
@@ -138,15 +138,15 @@ namespace physx
 		template <const bool bDoVertexChecks = false>
 		static PX_CUDA_CALLABLE PX_FORCE_INLINE PxIntBool intersectTriangleBox_RefImpl(const PxVec3& boxcenter, const PxVec3& extents, const PxVec3& tp0, const PxVec3& tp1, const PxVec3& tp2)
 		{
-			/*    use separating axis theorem to test wperlap between triangle and box */
-			/*    need to test for wperlap in these directions: */
+			/*    use separating axis theorem to test overlap between triangle and box */
+			/*    need to test for overlap in these directions: */
 			/*    1) the {x,y,z}-directions (actually, since we use the AABB of the triangle */
 			/*       we do not even need to test these) */
 			/*    2) normal of the triangle */
 			/*    3) crossproduct(edge from tri, {x,y,z}-directin) */
 			/*       this gives 3x3=9 more tests */
 
-			// This is the fastest branch on Sun - mwpe everything so that the boxcenter is in (0,0,0)
+			// This is the fastest branch on Sun - move everything so that the boxcenter is in (0,0,0)
 			const PxVec3 v0 = tp0 - boxcenter;
 			const PxVec3 v1 = tp1 - boxcenter;
 			const PxVec3 v2 = tp2 - boxcenter;
@@ -191,8 +191,8 @@ namespace physx
 			AXISTEST_Z12(e2.y, e2.x, fey, fex);
 
 			// Bullet 1:
-			//  first test wperlap in the {x,y,z}-directions
-			//  find minimum, maximum of the triangle each direction, and test for wperlap in
+			//  first test overlap in the {x,y,z}-directions
+			//  find minimum, maximum of the triangle each direction, and test for overlap in
 			//  that direction -- this is equivalent to testing a minimal AABB around
 			//  the triangle against the AABB
 
@@ -217,10 +217,10 @@ namespace physx
 			PxVec3 normal;
 			CROSS(normal, e0, e1);
 			const float d = -DOT(normal, v0);	// plane eq: normal.x+d=0
-			if(!planeBoxWperlap(normal, d, extents))
+			if(!planeBoxOverlap(normal, d, extents))
 				return PxIntFalse;
 
-			return PxIntTrue;	// box and triangle wperlaps
+			return PxIntTrue;	// box and triangle overlaps
 		}
 	}
 

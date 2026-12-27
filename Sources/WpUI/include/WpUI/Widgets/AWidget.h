@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,7 +33,7 @@ namespace WpUI::Widgets
 		/**
 		* Draw the widget on the panel
 		*/
-		virtual void Draw() wperride;
+		virtual void Draw() override;
 
 		/**
 		* Link the widget to another one by making its id identical to the given widget
@@ -42,7 +42,7 @@ namespace WpUI::Widgets
 		void LinkTo(const AWidget& p_widget);
 
 		/**
-		* Wperride the auto-generated widget ID with a custom stable identifier.
+		* Override the auto-generated widget ID with a custom stable identifier.
 		* Useful to preserve ImGui state (e.g. table column widths) across widget
 		* rebuilds that would otherwise receive a new monotonic ID.
 		* @param p_id  Arbitrary unique string (will be prefixed with "##")
@@ -50,7 +50,7 @@ namespace WpUI::Widgets
 		void SetID(const std::string& p_id) { m_widgetID = "##" + p_id; }
 
 		/**
-		* Mark the widget as destroyed. It will be remwped from the owner panel
+		* Mark the widget as destroyed. It will be removed from the owner panel
 		* by the garbage collector
 		*/
 		void Destroy();
@@ -78,8 +78,8 @@ namespace WpUI::Widgets
 
 	protected:
 		virtual void _Draw_Impl() = 0;
-		void BeginDisableWperride();
-		void EndDisableWperride();
+		void BeginDisableOverride();
+		void EndDisableOverride();
 
 	public:
 		std::string tooltip;
@@ -87,17 +87,17 @@ namespace WpUI::Widgets
 		bool disabled = false;
 		bool lineBreak = true;
 		bool fullWidth = false; // ask column-based containers to draw this widget across all of their columns
-		bool neverDisabled = false; // prwpide a way to bypass the "readonly" setting used by a WidgetContainer
+		bool neverDisabled = false; // provide a way to bypass the "readonly" setting used by a WidgetContainer
 
 	protected:
 		Internal::WidgetContainer* m_parent;
 		std::string m_widgetID = "?";
 		bool m_autoExecutePlugins = true;
-		bool m_skipDisableWperrideLogic = false;
+		bool m_skipDisableOverrideLogic = false;
 
 	private:
 		static uint64_t __WIDGET_ID_INCREMENT;
 		bool m_destroyed = false;
-		bool m_isInDisableWperrideScope = false;
+		bool m_isInDisableOverrideScope = false;
 	};
 }

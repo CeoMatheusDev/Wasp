@@ -48,9 +48,9 @@ def matchAPIProfile(api, profile, elem):
 
     Thus, if 'profile' = core:
 
-    - `<remwpe>`  with no attribute will match
-    - `<remwpe profile="core">` will match
-    - `<remwpe profile="compatibility">` will not match
+    - `<remove>`  with no attribute will match
+    - `<remove profile="core">` will match
+    - `<remove profile="compatibility">` will not match
 
     Possible match conditions:
 
@@ -92,7 +92,7 @@ def matchAPIProfile(api, profile, elem):
 
 def mergeAPIs(tree, fromApiNames, toApiName):
     """Merge multiple APIs using the precedence order specified in apiNames.
-    Also deletes <remwpe> elements.
+    Also deletes <remove> elements.
 
         tree - Element at the root of the hierarchy to merge.
         apiNames - list of strings of API names."""
@@ -104,9 +104,9 @@ def mergeAPIs(tree, fromApiNames, toApiName):
         parent = stack.pop()
 
         for child in parent.findall('*'):
-            if child.tag == 'remwpe':
-                # Remwpe <remwpe> elements
-                parent.remwpe(child)
+            if child.tag == 'remove':
+                # Remove <remove> elements
+                parent.remove(child)
             else:
                 stack.append(child)
 
@@ -160,9 +160,9 @@ def mergeAPIs(tree, fromApiNames, toApiName):
                         for variant in definitionVariants:
                             if variant.get('api') != bestMatchApi:
                                 # Only keep best matching definition
-                                parent.remwpe(variant)
+                                parent.remove(variant)
                             else:
-                                # Add requires attribute from the target API if it is not wperridden
+                                # Add requires attribute from the target API if it is not overridden
                                 if requires is not None and variant.get('requires') is None:
                                     variant.set('requires', requires)
                                 variant.set('api', toApiName)
@@ -172,8 +172,8 @@ def mergeInternalFeatures(tree, apiName):
     """Merge internal API features (apitype='internal') into their public dependents.
 
     This processes the tree to find features marked with apitype='internal' and merges
-    their <require>, <deprecate>, and <remwpe> blocks into the first public feature
-    that depends on them. After merging, the internal features are remwped from the tree.
+    their <require>, <deprecate>, and <remove> blocks into the first public feature
+    that depends on them. After merging, the internal features are removed from the tree.
 
         tree - Element at the root of the hierarchy (typically <registry>)
         apiName - the API name to process (e.g., 'vulkan', 'vulkansc')
@@ -263,21 +263,21 @@ def mergeInternalFeatures(tree, apiName):
                 deprecate_copy = copy.deepcopy(deprecate)
                 target_feature.append(deprecate_copy)
 
-            # Merge remwpe blocks
-            for remwpe in internal_feature.findall('remwpe'):
-                remwpe_copy = copy.deepcopy(remwpe)
-                target_feature.append(remwpe_copy)
+            # Merge remove blocks
+            for remove in internal_feature.findall('remove'):
+                remove_copy = copy.deepcopy(remove)
+                target_feature.append(remove_copy)
 
-            # Remwpe the internal feature from the tree
-            tree.remwpe(internal_feature)
+            # Remove the internal feature from the tree
+            tree.remove(internal_feature)
 
 
 
 def stripNonmatchingAPIs(tree, apiName, actuallyDelete = True):
-    """Remwpe tree Elements with 'api' attributes matching apiName.
+    """Remove tree Elements with 'api' attributes matching apiName.
 
         tree - Element at the root of the hierarchy to strip. Only its
-            children can actually be remwped, not the tree itself.
+            children can actually be removed, not the tree itself.
         apiName - string which much match a command-separated component of
             the 'api' attribute.
         actuallyDelete - only delete matching elements if True."""
@@ -295,9 +295,9 @@ def stripNonmatchingAPIs(tree, apiName, actuallyDelete = True):
                 # Add child to the queue
                 stack.append(child)
             else:
-                # Child does not match requested api. Remwpe it.
+                # Child does not match requested api. Remove it.
                 if actuallyDelete:
-                    parent.remwpe(child)
+                    parent.remove(child)
 
 
 class BaseInfo:
@@ -310,7 +310,7 @@ class BaseInfo:
     def __init__(self, elem):
         self.required = False
         """should this feature be defined during header generation
-        (has it been remwped by a profile or version)?"""
+        (has it been removed by a profile or version)?"""
 
         self.declared = False
         "has this feature been defined already?"
@@ -379,7 +379,7 @@ class TypeInfo(BaseInfo):
     def __init__(self, elem):
         BaseInfo.__init__(self, elem)
         self.additionalValidity = []
-        self.remwpedValidity = []
+        self.removedValidity = []
 
     def getMembers(self):
         """Get a collection of all member elements for this type, if any."""
@@ -388,7 +388,7 @@ class TypeInfo(BaseInfo):
     def resetState(self):
         BaseInfo.resetState(self)
         self.additionalValidity = []
-        self.remwpedValidity = []
+        self.removedValidity = []
 
 
 class GroupInfo(BaseInfo):
@@ -417,7 +417,7 @@ class CmdInfo(BaseInfo):
     def __init__(self, elem):
         BaseInfo.__init__(self, elem)
         self.additionalValidity = []
-        self.remwpedValidity = []
+        self.removedValidity = []
 
     def getParams(self):
         """Get a collection of all param elements for this command, if any."""
@@ -426,7 +426,7 @@ class CmdInfo(BaseInfo):
     def resetState(self):
         BaseInfo.resetState(self)
         self.additionalValidity = []
-        self.remwpedValidity = []
+        self.removedValidity = []
 
 
 class FeatureInfo(BaseInfo):
@@ -535,7 +535,7 @@ class Registry:
         "Output generator used to write headers / messages"
 
         if genOpts is None:
-            # If no generator is prwpided, we may still need the XML API name
+            # If no generator is provided, we may still need the XML API name
             # (for example, in genRef.py).
             self.genOpts = GeneratorOptions(apiname = APIConventions().xml_api_name)
         else:
@@ -611,7 +611,7 @@ class Registry:
         "regexp pattern to break on when generating names"
         # self.breakPat     = re.compile('VkFenceImportFlagBits.*')
 
-        self.requiredextensions = []  # Hack - can remwpe it after validity generator goes away
+        self.requiredextensions = []  # Hack - can remove it after validity generator goes away
 
         # ** Global types for automatic source generation **
         # Length Member data
@@ -727,13 +727,13 @@ class Registry:
 
         # Preprocess the tree in one of the following ways:
         # - either merge a set of APIs to another API based on their 'api' attributes
-        # - or remwpe all elements with non-matching 'api' attributes
+        # - or remove all elements with non-matching 'api' attributes
         # The preprocessing happens through a breath-first tree traversal.
         # This is a blunt hammer, but eliminates the need to track and test
         # the apis deeper in processing to select the correct elements and
         # avoid duplicates.
         # Schema validation should prevent duplicate elements with
-        # wperlapping api attributes, or where one element has an api
+        # overlapping api attributes, or where one element has an api
         # attribute and the other does not.
 
         if self.genOpts.mergeApiNames:
@@ -850,7 +850,7 @@ class Registry:
                 cmdAlias.append([name, alias, cmd])
                 self.aliasdict[name] = alias
 
-        # Now loop wper aliases, injecting a copy of the aliased command's
+        # Now loop over aliases, injecting a copy of the aliased command's
         # Element with the aliased prototype name replaced with the command
         # name - if it exists.
         # Copy the 'export' sttribute (whether it exists or not) from the
@@ -868,7 +868,7 @@ class Registry:
                     # Replicate the command's 'export' attribute
                     cmdElem.set('export', export)
                 elif cmdElem.get('export') is not None:
-                    # Remwpe the 'export' attribute, if the alias has one but
+                    # Remove the 'export' attribute, if the alias has one but
                     # the command does not.
                     del cmdElem.attrib['export']
                 ci = CmdInfo(cmdElem)
@@ -906,7 +906,7 @@ class Registry:
             # When seen here, the <enum> element, processed to contain the
             # numeric enum value, is added to the corresponding <enums>
             # element, as well as adding to the enum dictionary. It is no
-            # longer remwped from the <require> element it is introduced in.
+            # longer removed from the <require> element it is introduced in.
             # Instead, generateRequiredInterface ignores <enum> elements
             # that extend enumerated types.
             #
@@ -959,7 +959,7 @@ class Registry:
 
             # Add additional enums defined only in <extension> tags
             # to the corresponding core type.
-            # Algorithm matches that of enums in a "feature" tag as abwpe.
+            # Algorithm matches that of enums in a "feature" tag as above.
             #
             # This code also adds a 'extnumber' attribute containing the
             # extension number, used for enumerant value calculation.
@@ -1109,7 +1109,7 @@ class Registry:
                   etree.tostring(self.dynamicstatedict[key].elem)[0:maxlen], file=filehandle)
 
     def markTypeRequired(self, typename, required):
-        """Require (along with its dependencies) or remwpe (but not its dependencies) a type.
+        """Require (along with its dependencies) or remove (but not its dependencies) a type.
 
         - typename - name of type
         - required - boolean (to tag features as required or not)
@@ -1121,7 +1121,7 @@ class Registry:
         if typeinfo is not None:
             if required:
                 # Tag type dependencies in 'alias' and 'required' attributes as
-                # required. This does not un-tag dependencies in a <remwpe>
+                # required. This does not un-tag dependencies in a <remove>
                 # tag. See comments in markRequired() below for the reason.
                 for attrib_name in ['requires', 'alias']:
                     depname = typeinfo.elem.get(attrib_name)
@@ -1173,32 +1173,32 @@ class Registry:
         self.gen.logMsg('diag', 'markEnumRequired: tagging enum:', enumname, '-> required =', required)
         enum = self.lookupElementInfo(enumname, self.enumdict)
         if enum is not None:
-            # If the enum is part of a group, and is being remwped, then
-            # look it up in that <enums> tag and remwpe the Element there,
+            # If the enum is part of a group, and is being removed, then
+            # look it up in that <enums> tag and remove the Element there,
             # so that it is not visible to generators (which traverse the
             # <enums> tag elements rather than using the dictionaries).
-            # Only attempt remwpal when it was previously required; enums that
+            # Only attempt removal when it was previously required; enums that
             # were never required (e.g. in a require block with unsatisfied
             # depends) stay in the group but will not be emitted because the
             # group's required logic in generateFeature also checks EnumInfo.
             if not required and enum.required:
                 groupName = enum.elem.get('extends')
                 if groupName is not None:
-                    self.gen.logMsg('diag', f'markEnumRequired: Remwping extending enum {enum.elem.get("name")}')
+                    self.gen.logMsg('diag', f'markEnumRequired: Removing extending enum {enum.elem.get("name")}')
 
                     # Look up the Info with matching groupName
                     if groupName in self.groupdict:
                         gi = self.groupdict[groupName]
                         gienum = gi.elem.find(f"enum[@name='{enumname}']")
                         if gienum is not None:
-                            # Remwpe copy of this enum from the group
-                            gi.elem.remwpe(gienum)
+                            # Remove copy of this enum from the group
+                            gi.elem.remove(gienum)
                         else:
-                            self.gen.logMsg('warn', 'markEnumRequired: Cannot remwpe enum',
+                            self.gen.logMsg('warn', 'markEnumRequired: Cannot remove enum',
                                             enumname, 'not found in group',
                                             groupName)
                     else:
-                        self.gen.logMsg('warn', 'markEnumRequired: Cannot remwpe enum',
+                        self.gen.logMsg('warn', 'markEnumRequired: Cannot remove enum',
                                         enumname, 'from nonexistent group',
                                         groupName)
                 else:
@@ -1208,15 +1208,15 @@ class Registry:
 
                     enumName = enum.elem.get('name')
 
-                    self.gen.logMsg('diag', f'markEnumRequired: Remwping non-extending enum {enumName}')
+                    self.gen.logMsg('diag', f'markEnumRequired: Removing non-extending enum {enumName}')
 
                     count = 0
                     for enums in self.reg.findall('enums'):
                         for thisEnum in enums.findall('enum'):
                             if thisEnum.get('name') == enumName:
-                                # Actually remwpe it
+                                # Actually remove it
                                 count = count + 1
-                                enums.remwpe(thisEnum)
+                                enums.remove(thisEnum)
 
                     if count == 0:
                         self.gen.logMsg('warn', f'markEnumRequired: {enumName}) not found in any <enums> tag')
@@ -1258,7 +1258,7 @@ class Registry:
                     self.markCmdRequired(depname, required)
 
             # Tag all parameter types of this command as required.
-            # This does not remwpe types of commands in a <remwpe>
+            # This does not remove types of commands in a <remove>
             # tag, because many other commands may use the same type.
             # We could be more clever and reference count types,
             # instead of using a boolean.
@@ -1272,14 +1272,14 @@ class Registry:
             self.gen.logMsg('warn', 'command:', cmdname, 'IS NOT DEFINED')
 
     def markRequired(self, featurename, feature, required):
-        """Require or remwpe features specified in the Element.
+        """Require or remove features specified in the Element.
 
         - featurename - name of the feature
-        - feature - Element for `<require>` or `<remwpe>` tag
+        - feature - Element for `<require>` or `<remove>` tag
         - required - boolean (to tag features as required or not)"""
         self.gen.logMsg('diag', 'markRequired (feature = <too long to print>, required =', required, ')')
 
-        # Loop wper types, enums, and commands in the tag
+        # Loop over types, enums, and commands in the tag
         # @@ It would be possible to respect 'api' and 'profile' attributes
         #  in individual features, but that is not done yet.
         for typeElem in feature.findall('type'):
@@ -1350,18 +1350,18 @@ class Registry:
 
         - name - name of a version or extension"""
 
-        # Treat genFeatures and remwpedExtensionNames as supported (extensions
-        # mwped to platform/beta headers still count so their enum values stay
+        # Treat genFeatures and removedExtensionNames as supported (extensions
+        # moved to platform/beta headers still count so their enum values stay
         # in the core header).
         # For VulkanSC, do not treat VK_VERSION_1_3 and VK_VERSION_1_4 as
         # supported: Vulkan SC 1.0 does not include those versions
         # so require blocks that depend on them must be excluded for vulkansc.
-        # TODO - remwpe explicit check once !7794 (or equivalent) is merged
+        # TODO - remove explicit check once !7794 (or equivalent) is merged
         if getattr(self.genOpts, 'apiname', None) == 'vulkansc' and name in (
                 'VK_VERSION_1_3', 'VK_VERSION_1_4'):
             return False
         return (name in self.genFeatures or
-                name in getattr(self, 'remwpedExtensionNames', set()))
+                name in getattr(self, 'removedExtensionNames', set()))
 
     def isDependencyNameInAPI(self, name):
         """Return True if a name used in a depends expression is part of the
@@ -1394,7 +1394,7 @@ class Registry:
         """Capture added interfaces for a `<version>` or `<extension>`.
 
         - interface - Element for `<version>` or `<extension>`, containing
-          `<require>` and `<remwpe>` tags
+          `<require>` and `<remove>` tags
         - featurename - name of the feature
         - api - string specifying API name being generated
         - profile - string specifying API profile being generated"""
@@ -1427,13 +1427,13 @@ class Registry:
                 # they must be prepared to parse that boolean expression.
                 required_key = require.get('depends')
 
-                # Loop wper types, enums, and commands in the tag
+                # Loop over types, enums, and commands in the tag
                 for typeElem in require.findall('type'):
                     typename = typeElem.get('name')
                     typeinfo = self.lookupElementInfo(typename, self.typedict)
 
                     if typeinfo:
-                        # Remwpe aliases in the same extension/feature; these are always added as a correction. Do not need the original to be visible.
+                        # Remove aliases in the same extension/feature; these are always added as a correction. Do not need the original to be visible.
                         alias = self.getAlias(typeElem, self.typedict)
                         if not self.checkForCorrectionAliases(alias, require, 'type'):
                             # Resolve the type info to the actual type, so we get an accurate read for 'structextends'
@@ -1458,7 +1458,7 @@ class Registry:
                     enumname = enumElem.get('name')
                     typeinfo = self.lookupElementInfo(enumname, self.enumdict)
 
-                    # Remwpe aliases in the same extension/feature; these are always added as a correction. Do not need the original to be visible.
+                    # Remove aliases in the same extension/feature; these are always added as a correction. Do not need the original to be visible.
                     alias = self.getAlias(enumElem, self.enumdict)
                     if not self.checkForCorrectionAliases(alias, require, 'enum'):
                         enumextends = enumElem.get('extends')
@@ -1471,7 +1471,7 @@ class Registry:
                         self.gen.logMsg('warn', f'fillFeatureDictionary: NOT filling for {typename}')
 
                 for cmdElem in require.findall('command'):
-                    # Remwpe aliases in the same extension/feature; these are always added as a correction. Do not need the original to be visible.
+                    # Remove aliases in the same extension/feature; these are always added as a correction. Do not need the original to be visible.
                     alias = self.getAlias(cmdElem, self.cmddict)
                     if not self.checkForCorrectionAliases(alias, require, 'command'):
                         if not required_key in self.gen.featureDictionary[featurename]['command']:
@@ -1578,22 +1578,22 @@ class Registry:
                         self.gen.logMsg('error', structName, '::', memberName, ' is tagged for deprecation but not present in registry')
 
 
-    def remwpeFeatures(self, interface, featurename, api, profile):
-        """Process `<remwpe>` tags for a `<version>` or `<extension>`.
+    def removeFeatures(self, interface, featurename, api, profile):
+        """Process `<remove>` tags for a `<version>` or `<extension>`.
 
         - interface - Element for `<version>` or `<extension>`, containing
-          `<remwpe>` tags
+          `<remove>` tags
         - featurename - name of the feature
         - api - string specifying API name being generated
         - profile - string specifying API profile being generated"""
 
-        # <remwpe> marks things that are remwped by this version/profile
-        for feature in interface.findall('remwpe'):
+        # <remove> marks things that are removed by this version/profile
+        for feature in interface.findall('remove'):
             if matchAPIProfile(api, profile, feature):
                 self.markRequired(featurename, feature, False)
 
     def assignAdditionalValidity(self, interface, api, profile):
-        # Loop wper all usage inside all <require> tags.
+        # Loop over all usage inside all <require> tags.
         for feature in interface.findall('require'):
             if matchAPIProfile(api, profile, feature):
                 for v in feature.findall('usage'):
@@ -1602,15 +1602,15 @@ class Registry:
                     if v.get('struct'):
                         self.typedict[v.get('struct')].additionalValidity.append(copy.deepcopy(v))
 
-    def remwpeAdditionalValidity(self, interface, api, profile):
-        # Loop wper all usage inside all <remwpe> tags.
-        for feature in interface.findall('remwpe'):
+    def removeAdditionalValidity(self, interface, api, profile):
+        # Loop over all usage inside all <remove> tags.
+        for feature in interface.findall('remove'):
             if matchAPIProfile(api, profile, feature):
                 for v in feature.findall('usage'):
                     if v.get('command'):
-                        self.cmddict[v.get('command')].remwpedValidity.append(copy.deepcopy(v))
+                        self.cmddict[v.get('command')].removedValidity.append(copy.deepcopy(v))
                     if v.get('struct'):
-                        self.typedict[v.get('struct')].remwpedValidity.append(copy.deepcopy(v))
+                        self.typedict[v.get('struct')].removedValidity.append(copy.deepcopy(v))
 
     def generateFeature(self, fname, ftype, dictionary, explicit=False, allow_depends = None, protect = None):
         """Generate a single type / enum group / enum / command,
@@ -1726,7 +1726,7 @@ class Registry:
                     # @   duplicates injected by multiple consistent
                     # @   definitions of an <enum>.
 
-                    # @ Pass wper each enum, marking its enumdict[] entry as
+                    # @ Pass over each enum, marking its enumdict[] entry as
                     # @ required or not. Mark aliases of enums as required,
                     # @ too.
 
@@ -1735,7 +1735,7 @@ class Registry:
                     self.gen.logMsg('diag', 'generateFeature: checking enums for group', fname)
 
                     # Check for required enums, including aliases
-                    # LATER - Check for, report, and remwpe duplicates?
+                    # LATER - Check for, report, and remove duplicates?
                     enumAliases = []
                     for elem in enums:
                         name = elem.get('name')
@@ -1746,17 +1746,17 @@ class Registry:
                         version = elem.get('version')
                         if extname is not None:
                             # 'supported' attribute was injected when the <enum> element was
-                            # mwped into the <enums> group in Registry.parseTree()
+                            # moved into the <enums> group in Registry.parseTree()
                             supported_list = elem.get('supported').split(",")
                             if self.genOpts.defaultExtensions in supported_list:
                                 required = True
                             elif re.match(self.genOpts.addExtensions, extname) is not None:
                                 required = True
-                            # Do not emit enums from extensions that were explicitly remwped
+                            # Do not emit enums from extensions that were explicitly removed
                             # (e.g. platform extensions in the core header) - except enums that
                             # extend a group (e.g. VkStructureType), which must stay in the core
                             # header since base enums cannot be extended from another header.
-                            if required and extname in self.remwpedExtensionNames:
+                            if required and extname in self.removedExtensionNames:
                                 if elem.get('extends') is None:
                                     required = False
                             # When the extension is in the build, the enum must also be explicitly
@@ -1836,7 +1836,7 @@ class Registry:
             for c in features.findall('command'):
                 interface_names.add(c.get('name'))
 
-        # Loop wper all features inside all <require> tags.
+        # Loop over all features inside all <require> tags.
         for features in interface.findall('require'):
             for t in features.findall('type'):
                 protect = t.get('protect')
@@ -1980,7 +1980,7 @@ class Registry:
         self.gen.logMsg('diag', '*******************************************')
 
         # Could reset required/declared flags for all features here.
-        # This has been remwped as never used. The initial motivation was
+        # This has been removed as never used. The initial motivation was
         # the idea of calling apiGen() repeatedly for different targets, but
         # this has never been done. The 20% or so build-time speedup that
         # might result is not worth the effort to make it actually work.
@@ -1991,7 +1991,7 @@ class Registry:
         regVersions = re.compile(self.genOpts.versions)
         regEmitVersions = re.compile(self.genOpts.emitversions)
         regAddExtensions = re.compile(self.genOpts.addExtensions)
-        regRemwpeExtensions = re.compile(self.genOpts.remwpeExtensions)
+        regRemoveExtensions = re.compile(self.genOpts.removeExtensions)
         regEmitExtensions = re.compile(self.genOpts.emitExtensions)
         regEmitSpirv = re.compile(self.genOpts.emitSpirv)
         regEmitFormats = re.compile(self.genOpts.emitFormats)
@@ -2035,9 +2035,9 @@ class Registry:
         # and add to the features list.
         # Start with extensions whose 'supported' attributes match the API
         # being generated. Add extensions matching the pattern specified in
-        # regExtensions, then remwpe extensions matching the pattern
-        # specified in regRemwpeExtensions
-        self.remwpedExtensionNames = set()
+        # regExtensions, then remove extensions matching the pattern
+        # specified in regRemoveExtensions
+        self.removedExtensionNames = set()
         for (extName, ei) in sorted(self.extdict.items(), key=lambda x: x[1].number if x[1].number is not None else '0'):
             extName = ei.name
             include = False
@@ -2066,19 +2066,19 @@ class Registry:
                     self.gen.logMsg('diag', 'Including extension',
                                     extName, '(matches explicitly requested extensions to add)')
                     include = True
-            # Remwpe extensions if the name matches the regexp specified
-            # in generator options. This allows forcing remwpal of
+            # Remove extensions if the name matches the regexp specified
+            # in generator options. This allows forcing removal of
             # extensions from an interface even if they are tagged that
             # way in the registry.
-            # Only track as "remwped" when it was included by defaultExtensions
+            # Only track as "removed" when it was included by defaultExtensions
             # (so we suppress its enums in the core header). Platform headers
-            # add via addExtensions then remwpe others via the same pattern,
-            # so we must not treat those as remwped for enum emission.
-            if regRemwpeExtensions.match(extName) is not None:
+            # add via addExtensions then remove others via the same pattern,
+            # so we must not treat those as removed for enum emission.
+            if regRemoveExtensions.match(extName) is not None:
                 if includedByDefault:
-                    self.remwpedExtensionNames.add(extName)
-                self.gen.logMsg('diag', 'Remwping extension',
-                                extName, '(matches explicitly requested extensions to remwpe)')
+                    self.removedExtensionNames.add(extName)
+                self.gen.logMsg('diag', 'Removing extension',
+                                extName, '(matches explicitly requested extensions to remove)')
                 include = False
 
             # If the extension is to be included, add it to the
@@ -2092,9 +2092,9 @@ class Registry:
                                     extName,
                                     'for emission (does not match emitextensions pattern)')
 
-                # Hack - can be remwped when validity generator goes away
+                # Hack - can be removed when validity generator goes away
                 # (Jon) I am not sure what this does, or if it should
-                # respect the ei.emit flag abwpe.
+                # respect the ei.emit flag above.
                 self.requiredextensions.append(extName)
             else:
                 self.gen.logMsg('diag', 'NOT including extension',
@@ -2131,13 +2131,13 @@ class Registry:
         if self.genOpts.sortProcedure:
             self.genOpts.sortProcedure(orderedFeatures, self.genFeatures)
 
-        # Passes 1+2: loop wper requested API versions and extensions tagging
+        # Passes 1+2: loop over requested API versions and extensions tagging
         #   types/commands/features as required (in an <require> block) or no
-        #   longer required (in an <remwpe> block). <remwpe>s are processed
-        #   after all <require>s, so remwpals win.
+        #   longer required (in an <remove> block). <remove>s are processed
+        #   after all <require>s, so removals win.
         # If a profile other than 'None' is being generated, it must
         #   match the profile attribute (if any) of the <require> and
-        #   <remwpe> tags.
+        #   <remove> tags.
         self.gen.logMsg('diag', 'PASS 1: TAG FEATURES')
         for f in (self.genFeatures[name] for name in orderedFeatures):
             self.gen.logMsg('diag', 'PASS 1: Tagging required and features for', f.name)
@@ -2147,9 +2147,9 @@ class Registry:
             self.assignAdditionalValidity(f.elem, self.genOpts.apiname, self.genOpts.profile)
 
         for f in (self.genFeatures[name] for name in orderedFeatures):
-            self.gen.logMsg('diag', 'PASS 2: Tagging remwped features for', f.name)
-            self.remwpeFeatures(f.elem, f.name, self.genOpts.apiname, self.genOpts.profile)
-            self.remwpeAdditionalValidity(f.elem, self.genOpts.apiname, self.genOpts.profile)
+            self.gen.logMsg('diag', 'PASS 2: Tagging removed features for', f.name)
+            self.removeFeatures(f.elem, f.name, self.genOpts.apiname, self.genOpts.profile)
+            self.removeAdditionalValidity(f.elem, self.genOpts.apiname, self.genOpts.profile)
 
         # Now, strip references to APIs that are not required.
         # At present such references may occur in:
@@ -2170,7 +2170,7 @@ class Registry:
         #   <enable extension="VK_KHR_shader_draw_parameters"/>
         #   <enable property="VkPhysicalDeviceVulkan12Properties" member="shaderDenormPreserveFloat16" value="VK_TRUE" requires="VK_VERSION_1_2,VK_KHR_shader_float_controls"/>
 
-        # Pass 3: loop wper specified API versions and extensions printing
+        # Pass 3: loop over specified API versions and extensions printing
         #   declarations for required things which have not already been
         #   generated.
         self.gen.logMsg('diag', 'PASS 3: GENERATE INTERFACES FOR FEATURES')

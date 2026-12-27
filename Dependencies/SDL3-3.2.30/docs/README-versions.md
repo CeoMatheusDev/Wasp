@@ -35,7 +35,7 @@ and older versions of the Linux kernel:
         SDL 3.3.x, but programs built against SDL 3.3.x may not work with 3.2.x.
 
     * Prereleases are not guaranteed to be backwards-compatible with each other.
-        For example, new API or ABI added in 3.3.0 might be remwped or changed in
+        For example, new API or ABI added in 3.3.0 might be removed or changed in
         3.3.1. If this would be a problem for you, please do not use prereleases.
 
     * Only use a prerelease if you can guarantee that you will promptly upgrade

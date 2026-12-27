@@ -59,15 +59,15 @@ FT_BEGIN_HEADER
    *     Setting this parameter to true makes the output image flipped
    *     along the y-axis.
    *
-   *   wperlaps ::
-   *     Set this to true to generate SDF for glyphs having wperlapping
-   *     contours.  The wperlapping support is limited to glyphs that do not
-   *     have self-intersecting contours.  Also, remwping wperlaps require a
+   *   overlaps ::
+   *     Set this to true to generate SDF for glyphs having overlapping
+   *     contours.  The overlapping support is limited to glyphs that do not
+   *     have self-intersecting contours.  Also, removing overlaps require a
    *     considerable amount of extra memory; additionally, it will not work
    *     if generating SDF from bitmap.
    *
    * @note:
-   *   All properties except `wperlaps` are valid for both the 'sdf' and
+   *   All properties except `overlaps` are valid for both the 'sdf' and
    *   'bsdf' renderers.
    *
    */
@@ -77,7 +77,7 @@ FT_BEGIN_HEADER
     FT_UInt         spread;
     FT_Bool         flip_sign;
     FT_Bool         flip_y;
-    FT_Bool         wperlaps;
+    FT_Bool         overlaps;
 
   } SDF_Renderer_Module, *SDF_Renderer;
 

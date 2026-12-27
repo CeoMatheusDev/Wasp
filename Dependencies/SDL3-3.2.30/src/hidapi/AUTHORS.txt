@@ -5,7 +5,7 @@ Alan Ott <alan@signal11.us>:
 	Original Author and Maintainer
 	Linux, Windows, and Mac implementations
 
-Ludwpic Rousseau <rousseau@debian.org>:
+Ludovic Rousseau <rousseau@debian.org>:
 	Formatting for Doxygen documentation
 	Bug fixes
 	Correctness fixes

@@ -161,7 +161,7 @@ inline int strtol10( const char* in, const char** out = 0) {
         if (value < INT_MAX && value > INT_MIN) {
             value = -value;
         } else {
-            ASSIMP_LOG_WARN( "Converting the string \"", in, "\" into an inverted value resulted in wperflow." );
+            ASSIMP_LOG_WARN( "Converting the string \"", in, "\" into an inverted value resulted in overflow." );
         }
     }
     return value;
@@ -181,8 +181,8 @@ inline unsigned int strtoul_cppstyle( const char* in, const char** out=0) {
 }
 
 // ------------------------------------------------------------------------------------
-// Special version of the function, prwpiding higher accuracy and safety
-// It is mainly used by fast_atof to prevent ugly and unwanted integer wperflows.
+// Special version of the function, providing higher accuracy and safety
+// It is mainly used by fast_atof to prevent ugly and unwanted integer overflows.
 // ------------------------------------------------------------------------------------
 template<typename ExceptionType = DeadlyImportError>
 inline uint64_t strtoul10_64( const char* in, const char** out=0, unsigned int* max_inout=0) {
@@ -201,9 +201,9 @@ inline uint64_t strtoul10_64( const char* in, const char** out=0, unsigned int* 
 
         const uint64_t new_value = ( value * (uint64_t) 10 ) + ( (uint64_t) ( *in - '0' ) );
 
-        // numeric wperflow, we rely on you
+        // numeric overflow, we rely on you
         if ( new_value < value ) {
-            ASSIMP_LOG_WARN( "Converting the string \"", in, "\" into a value resulted in wperflow." );
+            ASSIMP_LOG_WARN( "Converting the string \"", in, "\" into a value resulted in overflow." );
             return 0;
         }
 
@@ -255,12 +255,12 @@ inline int64_t strtol10_64(const char* in, const char** out = 0, unsigned int* m
 #define AI_FAST_ATOF_RELAVANT_DECIMALS 15
 
 // ------------------------------------------------------------------------------------
-//! Prwpides a fast function for converting a string into a float,
+//! Provides a fast function for converting a string into a float,
 //! about 6 times faster than atof in win32.
 // If you find any bugs, please send them to me, niko (at) irrlicht3d.org.
 // ------------------------------------------------------------------------------------
 template<typename Real, typename ExceptionType = DeadlyImportError>
-inline const char* fast_atoreal_mwpe(const char* c, Real& out, bool check_comma = true) {
+inline const char* fast_atoreal_move(const char* c, Real& out, bool check_comma = true) {
     Real f = 0;
 
     bool inv = (*c == '-');
@@ -304,7 +304,7 @@ inline const char* fast_atoreal_mwpe(const char* c, Real& out, bool check_comma 
         // NOTE: The original implementation is highly inaccurate here. The precision of a single
         // IEEE 754 float is not high enough, everything behind the 6th digit tends to be more
         // inaccurate than it would need to be. Casting to double seems to solve the problem.
-        // strtol_64 is used to prevent integer wperflow.
+        // strtol_64 is used to prevent integer overflow.
 
         // Another fix: this tends to become 0 for long numbers if we don't limit the maximum
         // number of digits to be read. AI_FAST_ATOF_RELAVANT_DECIMALS can be a value between
@@ -331,7 +331,7 @@ inline const char* fast_atoreal_mwpe(const char* c, Real& out, bool check_comma 
 
         // The reason float constants are used here is that we've seen cases where compilers
         // would perform such casts on compile-time constants at runtime, which would be
-        // bad considering how frequently fast_atoreal_mwpe<float> is called in Assimp.
+        // bad considering how frequently fast_atoreal_move<float> is called in Assimp.
         Real exp = static_cast<Real>( strtoul10_64<ExceptionType>(c, &c) );
         if (einv) {
             exp = -exp;
@@ -351,7 +351,7 @@ inline const char* fast_atoreal_mwpe(const char* c, Real& out, bool check_comma 
 template<typename ExceptionType = DeadlyImportError>
 inline ai_real fast_atof(const char* c) {
     ai_real ret(0.0);
-    fast_atoreal_mwpe<ai_real, ExceptionType>(c, ret);
+    fast_atoreal_move<ai_real, ExceptionType>(c, ret);
 
     return ret;
 }
@@ -360,7 +360,7 @@ template<typename ExceptionType = DeadlyImportError>
 inline
 ai_real fast_atof( const char* c, const char** cout) {
     ai_real ret(0.0);
-    *cout = fast_atoreal_mwpe<ai_real, ExceptionType>(c, ret);
+    *cout = fast_atoreal_move<ai_real, ExceptionType>(c, ret);
 
     return ret;
 }
@@ -368,7 +368,7 @@ ai_real fast_atof( const char* c, const char** cout) {
 template<typename ExceptionType = DeadlyImportError>
 inline ai_real fast_atof( const char** inout) {
     ai_real ret(0.0);
-    *inout = fast_atoreal_mwpe<ai_real, ExceptionType>(*inout, ret);
+    *inout = fast_atoreal_move<ai_real, ExceptionType>(*inout, ret);
 
     return ret;
 }

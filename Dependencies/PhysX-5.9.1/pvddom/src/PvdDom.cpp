@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -151,8 +151,8 @@ void OmniPvdUniqueList::addElement(const uint8_t *data, uint32_t dataLen)
         mElements.emplace_back(elem);
     }
 }
-// Remwpe any element that has the same data
-void OmniPvdUniqueList::remwpeElement(const uint8_t *data, uint32_t dataLen)
+// Remove any element that has the same data
+void OmniPvdUniqueList::removeElement(const uint8_t *data, uint32_t dataLen)
 {
     if (!data) return;
     if (dataLen < 1) return;
@@ -221,7 +221,7 @@ void OmniPvdObject::appendChild(OmniPvdObject* child)
     if (child->mAncestor == this) return;
     if (child->mAncestor)
     {
-        child->mAncestor->remwpeChild(child);
+        child->mAncestor->removeChild(child);
     }
     if (mLastChild) {
         mLastChild->mNextSibling = child;
@@ -244,7 +244,7 @@ void OmniPvdObject::insertChildFirst(OmniPvdObject* child)
     if (child->mAncestor == this) return;
     if (child->mAncestor)
     {
-        child->mAncestor->remwpeChild(child);
+        child->mAncestor->removeChild(child);
     }
     if (mFirstChild) {
         mFirstChild->mPrevSibling = child;
@@ -262,7 +262,7 @@ void OmniPvdObject::insertChildFirst(OmniPvdObject* child)
     child->mPrevSibling = nullptr;
 }
 
-void OmniPvdObject::remwpeChild(OmniPvdObject* child)
+void OmniPvdObject::removeChild(OmniPvdObject* child)
 {
     if (!child) return;
     if (child == this) return;
@@ -400,23 +400,23 @@ OmniPvdDOMState::~OmniPvdDOMState()
     mAttributeConfigMap.clear();
 }
 
-void OmniPvdDOMState::parentUnderClassGroup(OmniPvdObject* wpdObject, bool isShared)
+void OmniPvdDOMState::parentUnderClassGroup(OmniPvdObject* ovdObject, bool isShared)
 {
-    OmniPvdObject* classNode = findClassNodeObject(wpdObject->mOmniPvdClass, isShared ? mClassToOriginsSharedNodeMap : mClassToOriginsNodeMap );
+    OmniPvdObject* classNode = findClassNodeObject(ovdObject->mOmniPvdClass, isShared ? mClassToOriginsSharedNodeMap : mClassToOriginsNodeMap );
     if (!classNode)
     {
         // Create the classNode
         if (isShared)
         {
-            classNode = createInternalNode(mObjectCreations,  mSharedRoot, wpdObject->mOmniPvdClass, 0, 1, 0);
-            mClassToOriginsSharedNodeMap[wpdObject->mOmniPvdClass] = classNode;
+            classNode = createInternalNode(mObjectCreations,  mSharedRoot, ovdObject->mOmniPvdClass, 0, 1, 0);
+            mClassToOriginsSharedNodeMap[ovdObject->mOmniPvdClass] = classNode;
         }
         else
         {
-            classNode = createInternalNode(mObjectCreations, mSceneRoot, wpdObject->mOmniPvdClass, 0, 0, 1);
-            mClassToOriginsNodeMap[wpdObject->mOmniPvdClass] = classNode;
+            classNode = createInternalNode(mObjectCreations, mSceneRoot, ovdObject->mOmniPvdClass, 0, 0, 1);
+            mClassToOriginsNodeMap[ovdObject->mOmniPvdClass] = classNode;
         }
     }
     // Parent the pvdObject under the class node
-    classNode->appendChild(wpdObject);
+    classNode->appendChild(ovdObject);
 }

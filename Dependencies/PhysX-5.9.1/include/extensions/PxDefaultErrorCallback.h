@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ namespace physx
 	/**
 	\brief default implementation of the error callback
 
-	This class is prwpided in order to enable the SDK to be started with the minimum of user code. Typically an application
+	This class is provided in order to enable the SDK to be started with the minimum of user code. Typically an application
 	will use its own error callback, and log the error to file or otherwise make it visible. Warnings and error messages from
 	the SDK are usually indicative that changes are required in order for PhysX to function correctly, and should not be ignored.
 	*/
@@ -28,7 +28,7 @@ namespace physx
 				PxDefaultErrorCallback();
 		virtual	~PxDefaultErrorCallback();
 
-		virtual void reportError(PxErrorCode::Enum code, const char* message, const char* file, int line) PX_WPERRIDE;
+		virtual void reportError(PxErrorCode::Enum code, const char* message, const char* file, int line) PX_OVERRIDE;
 	};
 
 #if !PX_DOXYGEN

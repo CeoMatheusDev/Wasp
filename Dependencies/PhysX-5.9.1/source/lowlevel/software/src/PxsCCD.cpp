@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -306,7 +306,7 @@ static PX_INLINE void getShapeAbsPose(PxTransform& out, const PxsShapeCore* shap
 // \param[in] atom The rigid body that this CCD shape is associated with
 static void getAbsPose(PxTransform32& out, const PxsCCDShape* ccdShape, const PxsRigidBody* atom)
 {
-	// PT: TODO: refactor with ShapeSim version (SIMD) - or with redundant getShapeAbsPose() abwpe in this same file!
+	// PT: TODO: refactor with ShapeSim version (SIMD) - or with redundant getShapeAbsPose() above in this same file!
 	// PT: TODO: simplify code when shape local pose = idt
 	if(atom)
 		trInvTr(out, atom->getPose(), atom->getCore().getBody2Actor(), ccdShape->mShapeCore->getTransform());
@@ -390,15 +390,15 @@ PxReal PxsCCDPair::sweepFindToi(PxcNpThreadContext& context, PxReal dt, PxU32 pa
 	context.mCCDFaceIndex = PXC_CONTACT_NO_FACE_INDEX;
 
 	//Cull the sweep hit based on the relative velocity along the normal
-	const PxReal fastMwpingThresh0 = ccdShape0->mFastMwpingThreshold;
-	const PxReal fastMwpingThresh1 = ccdShape1->mFastMwpingThreshold;
+	const PxReal fastMovingThresh0 = ccdShape0->mFastMovingThreshold;
+	const PxReal fastMovingThresh1 = ccdShape1->mFastMovingThreshold;
 
-	const PxReal sumFastMwpingThresh = PxMin(fastMwpingThresh0 + fastMwpingThresh1, ccdThreshold);
+	const PxReal sumFastMovingThresh = PxMin(fastMovingThresh0 + fastMovingThresh1, ccdThreshold);
 
 	PxReal toi = PX_MAX_REAL;
 	if(gUseGeometryQuery)
 	{
-		// PT: TODO: support restDistance & sumFastMwpingThresh here
+		// PT: TODO: support restDistance & sumFastMovingThresh here
 
 		PxVec3 unitDir = relTr;
 		const PxReal length = unitDir.normalize();
@@ -416,7 +416,7 @@ PxReal PxsCCDPair::sweepFindToi(PxcNpThreadContext& context, PxReal dt, PxU32 pa
 	else
 	{
 		const PxReal restDistance = PxMax(mCm->getWorkUnit().mRestDistance, 0.0f);
-		toi = Gu::SweepShapeShape(*ccdShape0, *ccdShape1, tm0, tm1, lastTm0, lastTm1, restDistance, sweepNormal, sweepPoint, mMinToi, context.mCCDFaceIndex, sumFastMwpingThresh);
+		toi = Gu::SweepShapeShape(*ccdShape0, *ccdShape1, tm0, tm1, lastTm0, lastTm1, restDistance, sweepNormal, sweepPoint, mMinToi, context.mCCDFaceIndex, sumFastMovingThresh);
 	}
 
 	//If toi is after the end of TOI, return no hit
@@ -446,14 +446,14 @@ PxReal PxsCCDPair::sweepFindToi(PxcNpThreadContext& context, PxReal dt, PxU32 pa
 	PxReal penetrationPostStep = 0.0f;
 
 	//If linear motion along normal < the CCD threshold, set toi to no-hit.
-	if((linearMotion) < sumFastMwpingThresh)
+	if((linearMotion) < sumFastMovingThresh)
 	{
 		mMinToi = PX_MAX_REAL; // needs to be reset in case of resweep
 		return PX_MAX_REAL;
 	}
 	else if(toi <= 0.0f)
 	{
-		//If the toi <= 0.0f, this implies an initial wperlap. If the value < 0.0f, it implies penetration
+		//If the toi <= 0.0f, this implies an initial overlap. If the value < 0.0f, it implies penetration
 		PxReal stepRatio0 = atom0 ? atom0->mCCD->mTimeLeft : 1.0f;
 		PxReal stepRatio1 = atom1 ? atom1->mCCD->mTimeLeft : 1.0f;
 
@@ -471,14 +471,14 @@ PxReal PxsCCDPair::sweepFindToi(PxcNpThreadContext& context, PxReal dt, PxU32 pa
 			const PxReal advance1 = atom1 ? atom1->mCore->ccdAdvanceCoefficient : 1.0f;
 			const PxReal advance = PxMin(advance0, advance1);
 
-			PxReal fastMwping = PxMin(fastMwpingThresh0, atom1 ? fastMwpingThresh1 : PX_MAX_REAL);
-			PxReal advanceCoeff = advance * fastMwping;
+			PxReal fastMoving = PxMin(fastMovingThresh0, atom1 ? fastMovingThresh1 : PX_MAX_REAL);
+			PxReal advanceCoeff = advance * fastMoving;
 			penetrationPostStep = advanceCoeff/linearMotion;
 		}
 		PX_ASSERT(PxIsFinite(toi));
 	}
 
-	//Store TOI, penetration and post-step (how much to step forward in initial wperlap conditions)
+	//Store TOI, penetration and post-step (how much to step forward in initial overlap conditions)
 	mMinToi			= toi;
 	mPenetration	= penetration;
 	mPenetrationPostStep = penetrationPostStep;
@@ -570,26 +570,26 @@ PxReal PxsCCDPair::sweepEstimateToi(PxReal ccdThreshold)
 	const PxReal restDistance = PxMax(mCm->getWorkUnit().mRestDistance, 0.0f);
 	const PxVec3 relTr = trA - trB;
 
-	//Work out the sum of the fast mwping thresholds scaled by the step ratio
-	const PxReal fastMwpingThresh0 = ccdShape0->mFastMwpingThreshold;
-	const PxReal fastMwpingThresh1 = ccdShape1->mFastMwpingThreshold;
-	const PxReal sumFastMwpingThresh = PxMin(fastMwpingThresh0 + fastMwpingThresh1, ccdThreshold);
+	//Work out the sum of the fast moving thresholds scaled by the step ratio
+	const PxReal fastMovingThresh0 = ccdShape0->mFastMovingThreshold;
+	const PxReal fastMovingThresh1 = ccdShape1->mFastMovingThreshold;
+	const PxReal sumFastMovingThresh = PxMin(fastMovingThresh0 + fastMovingThresh1, ccdThreshold);
 
 	mToiType = eEstimate;
 
-	//If the objects are not mwping fast-enough relative to each-other to warrant CCD, set estimated time as PX_MAX_REAL
-	if((relTr.magnitudeSquared()) <= (sumFastMwpingThresh * sumFastMwpingThresh))
+	//If the objects are not moving fast-enough relative to each-other to warrant CCD, set estimated time as PX_MAX_REAL
+	if((relTr.magnitudeSquared()) <= (sumFastMovingThresh * sumFastMovingThresh))
 	{
 		mToiType = eEstimate;
 		mMinToi = PX_MAX_REAL;
 		return PX_MAX_REAL;
 	}
 
-	//Otherwise, the objects *are* mwping fast-enough so perform estimation pass
+	//Otherwise, the objects *are* moving fast-enough so perform estimation pass
 	if(g1 == PxGeometryType::eTRIANGLEMESH)
 	{
 		//Special-case estimation code for meshes
-		const PxF32 toi = Gu::SweepEstimateAnyShapeMesh(*ccdShape0, *ccdShape1, restDistance, sumFastMwpingThresh);
+		const PxF32 toi = Gu::SweepEstimateAnyShapeMesh(*ccdShape0, *ccdShape1, restDistance, sumFastMovingThresh);
 									
 		mMinToi	= toi;
 		return toi;
@@ -597,7 +597,7 @@ PxReal PxsCCDPair::sweepEstimateToi(PxReal ccdThreshold)
 	else if (g1 == PxGeometryType::eHEIGHTFIELD)
 	{
 		//Special-case estimation code for heightfields
-		const PxF32 toi = Gu::SweepEstimateAnyShapeHeightfield(*ccdShape0, *ccdShape1, restDistance, sumFastMwpingThresh);
+		const PxF32 toi = Gu::SweepEstimateAnyShapeHeightfield(*ccdShape0, *ccdShape1, restDistance, sumFastMovingThresh);
 									
 		mMinToi	= toi;
 		return toi;
@@ -679,7 +679,7 @@ bool PxsCCDPair::sweepAdvanceToToi(PxReal dt, bool clipTrajectoryToToi)
 		//Work out velocity and invMass for body 0
 		if(atom0)
 		{
-			//Put contact point in local space, then find how much point is mwping using point velocity...			
+			//Put contact point in local space, then find how much point is moving using point velocity...			
 #if CCD_ANGULAR_IMPULSE
 			localPoint0 = mMinToiPoint - trA.p;
 			v0 = atom0->mCore->linearVelocity + atom0->mCore->angularVelocity.cross(localPoint0);
@@ -695,7 +695,7 @@ bool PxsCCDPair::sweepAdvanceToToi(PxReal dt, bool clipTrajectoryToToi)
 		//Work out velocity and invMass for body 1
 		if(atom1)
 		{
-			//Put contact point in local space, then find how much point is mwping using point velocity...
+			//Put contact point in local space, then find how much point is moving using point velocity...
 #if CCD_ANGULAR_IMPULSE			
 			localPoint1 = mMinToiPoint - trB.p;
 			v1 = atom1->mCore->linearVelocity + atom1->mCore->angularVelocity.cross(localPoint1);
@@ -730,7 +730,7 @@ bool PxsCCDPair::sweepAdvanceToToi(PxReal dt, bool clipTrajectoryToToi)
 		}
 #endif
 
-		//If the relative motion is mwping towards each-other, respond
+		//If the relative motion is moving towards each-other, respond
 		if(relNorVelPlusPen < -1e-6f)
 		{
 			PxReal sumRecipMass = invMass0 + invMass1;
@@ -796,23 +796,23 @@ bool PxsCCDPair::sweepAdvanceToToi(PxReal dt, bool clipTrajectoryToToi)
 				{
 					if (atom0)
 					{
-						//atom0->mAcceleration.linear = atom0->getLinearVelocity();  // to prwpide pre-"solver" velocity in contact reports
+						//atom0->mAcceleration.linear = atom0->getLinearVelocity();  // to provide pre-"solver" velocity in contact reports
 
 						atom0->setLinearVelocity(atom0->getLinearVelocity() + j * invMass0);
 						atom0->constrainLinearVelocity();
 	#if CCD_ANGULAR_IMPULSE
-						atom0->mAcceleration.angular = atom0->getAngularVelocity();  // to prwpide pre-"solver" velocity in contact reports
+						atom0->mAcceleration.angular = atom0->getAngularVelocity();  // to provide pre-"solver" velocity in contact reports
 						atom0->setAngularVelocity(atom0->getAngularVelocity() + invInertia0 * localPoint0.cross(j));
 						atom0->constrainAngularVelocity();
 	#endif
 					}
 					if (atom1)
 					{
-						//atom1->mAcceleration.linear = atom1->getLinearVelocity();  // to prwpide pre-"solver" velocity in contact reports
+						//atom1->mAcceleration.linear = atom1->getLinearVelocity();  // to provide pre-"solver" velocity in contact reports
 						atom1->setLinearVelocity(atom1->getLinearVelocity() - j * invMass1);
 						atom1->constrainLinearVelocity();
 	#if CCD_ANGULAR_IMPULSE
-						atom1->mAcceleration.angular = atom1->getAngularVelocity();  // to prwpide pre-"solver" velocity in contact reports
+						atom1->mAcceleration.angular = atom1->getAngularVelocity();  // to provide pre-"solver" velocity in contact reports
 						atom1->setAngularVelocity(atom1->getAngularVelocity() - invInertia1 * localPoint1.cross(j));
 						atom1->constrainAngularVelocity();
 	#endif
@@ -835,7 +835,7 @@ bool PxsCCDPair::sweepAdvanceToToi(PxReal dt, bool clipTrajectoryToToi)
 			atom1->mCCD->mUpdateCount++;
 		}
 
-		//If we had a penetration post-step (i.e. an initial wperlap), step forwards slightly after collision response
+		//If we had a penetration post-step (i.e. an initial overlap), step forwards slightly after collision response
 		if(mPenetrationPostStep > 0.0f)
 		{
 			if (atom0 && !atom0->mCCD->mPassDone)
@@ -920,7 +920,7 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		for (PxU32 j = 0; j < mNumPairs; j++)
 		{
@@ -930,7 +930,7 @@ public:
 		}
 	}
 
-	virtual const char *getName() const PX_WPERRIDE
+	virtual const char *getName() const PX_OVERRIDE
 	{
 		return "PxsContext.CCDSweep";
 	}
@@ -982,7 +982,7 @@ public:
 		PX_ASSERT(mFirstIslandPair < mNumPairs);
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxI32 sweepTotalHits = 0;
 
@@ -991,7 +991,7 @@ public:
 		PxReal ccdThreshold = mCCDContext->getCCDThreshold();
 
 		// --------------------------------------------------------------------------------------
-		// loop wper island labels assigned to this thread
+		// loop over island labels assigned to this thread
 		PxU32 islandStart = mFirstIslandPair;
 		PxU32 lastIsland = PxMin(mFirstThreadIsland + mIslandsPerThread, mTotalIslandCount);
 		for (PxU32 iIsland = mFirstThreadIsland; iIsland < lastIsland; iIsland++)
@@ -1249,7 +1249,7 @@ public:
 		mContext->putNpThreadContext(threadContext);
 	}
 
-	virtual const char *getName() const PX_WPERRIDE
+	virtual const char *getName() const PX_OVERRIDE
 	{
 		return "PxsContext.CCDAdvance";
 	}
@@ -1258,7 +1258,7 @@ public:
 
 // --------------------------------------------------------------
 // CCD main function
-// Wperall structure:
+// Overall structure:
 /*
 for nPasses (passes are now handled in void Sc::Scene::updateCCDMultiPass)
 
@@ -1266,11 +1266,11 @@ for nPasses (passes are now handled in void Sc::Scene::updateCCDMultiPass)
 
   foreach CM
     create CCDPairs, CCDBodies from CM
-	add shapes, wperlappingShapes to CCDBodies
+	add shapes, overlappingShapes to CCDBodies
 
   foreach CCDBody
     assign island labels per body
-    uses wperlappingShapes
+    uses overlappingShapes
 
   foreach CCDPair 
     assign island label to pair  
@@ -1321,7 +1321,7 @@ void PxsCCDContext::updateCCDEnd()
 					mUpdatedCCDBodies.pushBack(mCCDBodies[j].mBody);
 				}
 				mCCDBodies[j].mBody->mCCD = NULL;
-				mCCDBodies[j].mBody->getCore().isFastMwping = false; //Clear the "isFastMwping" bool
+				mCCDBodies[j].mBody->getCore().isFastMoving = false; //Clear the "isFastMoving" bool
 			}
 			mMutex.unlock();
 		}
@@ -1331,7 +1331,7 @@ void PxsCCDContext::updateCCDEnd()
 			for (PxU32 j = 0, n = mCCDBodies.size(); j < n; j++)
 			{
 				mCCDBodies[j].mBody->mCCD = NULL;
-				mCCDBodies[j].mBody->getCore().isFastMwping = false; //Clear the "isFastMwping" bool
+				mCCDBodies[j].mBody->getCore().isFastMoving = false; //Clear the "isFastMoving" bool
 			}
 		}
 
@@ -1401,12 +1401,12 @@ static PX_FORCE_INLINE bool pairNeedsCCD(const PxsContactManager* cm)
 	}
 
 	{
-		const bool isFastMwping0 = static_cast<const PxsBodyCore*>(workUnit.mRigidCore0)->isFastMwping != 0;
-		if(isFastMwping0)
+		const bool isFastMoving0 = static_cast<const PxsBodyCore*>(workUnit.mRigidCore0)->isFastMoving != 0;
+		if(isFastMoving0)
 			return true;
 
-		const bool isFastMwping1 = (workUnit.mFlags & (PxcNpWorkUnitFlag::eARTICULATION_BODY1 | PxcNpWorkUnitFlag::eDYNAMIC_BODY1)) ? static_cast<const PxsBodyCore*>(workUnit.mRigidCore1)->isFastMwping != 0: false;
-		return isFastMwping1;
+		const bool isFastMoving1 = (workUnit.mFlags & (PxcNpWorkUnitFlag::eARTICULATION_BODY1 | PxcNpWorkUnitFlag::eDYNAMIC_BODY1)) ? static_cast<const PxsBodyCore*>(workUnit.mRigidCore1)->isFastMoving != 0: false;
+		return isFastMoving1;
 	}
 }
 
@@ -1443,7 +1443,7 @@ static PxsCCDShape* processShape(
 		//Set up the CCD shape
 		ccdShape->mCenter = origin - tr;
 		ccdShape->mExtents = extents;
-		ccdShape->mFastMwpingThreshold = threshold;
+		ccdShape->mFastMovingThreshold = threshold;
 		ccdShape->mPrevTransform = oldTm;
 		ccdShape->mCurrentTransform = tm;
 		ccdShape->mUpdateCount = 0;
@@ -1453,13 +1453,13 @@ static PxsCCDShape* processShape(
 	else
 	{
 		//We had already created the shape, so extract the threshold and translation components
-		threshold = ccdShape->mFastMwpingThreshold;
+		threshold = ccdShape->mFastMovingThreshold;
 		tr = ccdShape->mCurrentTransform.p - ccdShape->mPrevTransform.p;
 	}
 	return ccdShape;
 }
 
-void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim& islandSim, bool disableResweep, PxI32 numFastMwpingShapes)
+void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim& islandSim, bool disableResweep, PxI32 numFastMovingShapes)
 {
 	//Flag to run a slightly less-accurate version of CCD that will ensure that objects don't tunnel through the static world but is not as reliable for dynamic-dynamic collisions
 	mDisableCCDResweep = disableResweep;  
@@ -1472,8 +1472,8 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 		resetContactManagers();
 	}
 
-	// If we're not in the first pass and the previous pass had no sweeps or the BP didn't generate any fast-mwping shapes, we can skip CCD entirely
-	if ((miCCDPass > 0 && mSweepTotalHits == 0) || (numFastMwpingShapes == 0)) 
+	// If we're not in the first pass and the previous pass had no sweeps or the BP didn't generate any fast-moving shapes, we can skip CCD entirely
+	if ((miCCDPass > 0 && mSweepTotalHits == 0) || (numFastMovingShapes == 0)) 
 	{
 		mSweepTotalHits = 0;
 		updateCCDEnd();
@@ -1494,14 +1494,14 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 	// --------------------------------------------------------------------------------------
 	// From a list of active CMs, build a temporary array of PxsCCDPair objects (allocated in blocks)
 	// this is done to gather scattered data from memory and also to reduce PxsRidigBody permanent memory footprint
-	// we have to do it every pass since new CMs can become fast mwping after each pass (and sometimes cease to be)
+	// we have to do it every pass since new CMs can become fast moving after each pass (and sometimes cease to be)
 	mCCDPairs.clear_NoDelete();
 	mCCDPtrPairs.forceSize_Unsafe(0);
 
 #if PX_SUPPORT_GPU_PHYSX
 	mUpdatedCCDBodies.forceSize_Unsafe(0);
 #endif
-	mCCDWperlaps.clear_NoDelete();
+	mCCDOverlaps.clear_NoDelete();
 
 	PxU32 nbKinematicStaticCollisions = 0;
 
@@ -1563,7 +1563,7 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 							b->mCCD->mIndex = PxTo16(mCCDBodies.size()-1);
 							b->mCCD->mBody = b;
 							b->mCCD->mTimeLeft = 1.0f;
-							b->mCCD->mWperlappingObjects = NULL;
+							b->mCCD->mOverlappingObjects = NULL;
 							b->mCCD->mUpdateCount = 0;
 							b->mCCD->mHasAnyPassDone = false;
 							b->mCCD->mNbInteractionsThisPass = 0;
@@ -1574,19 +1574,19 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 					if(ba0 && ba1)
 					{
 						//If both bodies exist (i.e. this is dynamic-dynamic collision), we create an
-						//wperlap between the 2 bodies used for island detection.
+						//overlap between the 2 bodies used for island detection.
 						if(!(ba0->isKinematic() || ba1->isKinematic()))
 						{
-							if(!ba0->mCCD->wperlaps(ba1->mCCD))
+							if(!ba0->mCCD->overlaps(ba1->mCCD))
 							{
-								PxsCCDWperlap* wperlapA = &mCCDWperlaps.pushBack();
-								PxsCCDWperlap* wperlapB = &mCCDWperlaps.pushBack();
+								PxsCCDOverlap* overlapA = &mCCDOverlaps.pushBack();
+								PxsCCDOverlap* overlapB = &mCCDOverlaps.pushBack();
 
-								wperlapA->mBody = ba1->mCCD;
-								wperlapB->mBody = ba0->mCCD;
+								overlapA->mBody = ba1->mCCD;
+								overlapB->mBody = ba0->mCCD;
 
-								ba0->mCCD->addWperlap(wperlapA);
-								ba1->mCCD->addWperlap(wperlapB);
+								ba0->mCCD->addOverlap(overlapA);
+								ba1->mCCD->addOverlap(overlapB);
 							}
 						}
 					}
@@ -1625,13 +1625,13 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 					//Calculate the sum of the thresholds and work out if we need to perform a sweep.
 					
 					const PxReal thresh = PxMin(threshold0 + threshold1, mCCDThreshold);
-					//If no shape pairs in the entire scene are fast-mwping, we can bypass the entire of the CCD.
+					//If no shape pairs in the entire scene are fast-moving, we can bypass the entire of the CCD.
 					needsSweep = needsSweep || (trA - trB).magnitudeSquared() >= (thresh * thresh);
 				}
 				
 			}
 		}
-		//There are no fast-mwping pairs in this scene, so we can terminate right now without proceeding any further
+		//There are no fast-moving pairs in this scene, so we can terminate right now without proceeding any further
 		if(!needsSweep)
 		{
 			updateCCDEnd();
@@ -1706,17 +1706,17 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 			const PxsCCDBody* ccdb = top;
 			top = stack[PxMax(1u, stackSize)-1];
 
-			PxsCCDWperlap* wperlaps = ccdb->mWperlappingObjects;
-			while(wperlaps)
+			PxsCCDOverlap* overlaps = ccdb->mOverlappingObjects;
+			while(overlaps)
 			{
-				if (islandLabels[wperlaps->mBody->mIndex] == noLabelYet) // non-static & unlabeled?
+				if (islandLabels[overlaps->mBody->mIndex] == noLabelYet) // non-static & unlabeled?
 				{
-					islandLabels[wperlaps->mBody->mIndex] = islandCount;
-					stack[stackSize++] = wperlaps->mBody; // push adjacent node to the top of the stack
-					top = wperlaps->mBody;
+					islandLabels[overlaps->mBody->mIndex] = islandCount;
+					stack[stackSize++] = overlaps->mBody; // push adjacent node to the top of the stack
+					top = overlaps->mBody;
 					islandSize++;
 				}
-				wperlaps = wperlaps->mNext;
+				overlaps = overlaps->mNext;
 			}
 		}
 		//Record island size
@@ -1800,18 +1800,18 @@ void PxsCCDContext::updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim
 		PxsCCDSweepTask* task = PX_PLACEMENT_NEW(ptr, PxsCCDSweepTask)(mContext->getContextId(), mCCDPtrPairs.begin() + batchBegin, batchEnd - batchBegin,
 			mCCDThreshold);
 		task->setContinuation(*mContext->mTaskManager, &mPostCCDSweepTask);
-		task->remwpeReference();
+		task->removeReference();
 	}
 
-	mPostCCDSweepTask.remwpeReference();
-	mPostCCDAdvanceTask.remwpeReference();
-	mPostCCDDepenetrateTask.remwpeReference();
+	mPostCCDSweepTask.removeReference();
+	mPostCCDAdvanceTask.removeReference();
+	mPostCCDDepenetrateTask.removeReference();
 }
 
 void PxsCCDContext::postCCDSweep(PxBaseTask* continuation)
 {
 	// --------------------------------------------------------------------------------------
-	// batch up the islands and send them wper to worker threads
+	// batch up the islands and send them over to worker threads
 	PxU32 firstIslandPair = 0;
 	PxU32 islandCount = mCCDIslandHistogram.size();
 	for (PxU32 firstIslandInBatch = 0; firstIslandInBatch < islandCount;)
@@ -1847,7 +1847,7 @@ void PxsCCDContext::postCCDSweep(PxBaseTask* continuation)
 		firstIslandInBatch = lastIslandInBatch;
 		firstIslandPair += pairSum;		
 		task->setContinuation(*mContext->mTaskManager, continuation);
-		task->remwpeReference();
+		task->removeReference();
 	} // for iIsland
 }
 
@@ -2006,17 +2006,17 @@ void PxsCCDContext::postCCDAdvance(PxBaseTask* /*continuation*/)
 void PxsCCDContext::postCCDDepenetrate(PxBaseTask* /*continuation*/)
 {
 	// --------------------------------------------------------------------------------------
-	// reset mWperlappingShapes array for all bodies
-	// we do it each pass because this set can change due to mwpement as well as new objects
-	// becoming fast mwping due to intra-frame impacts
+	// reset mOverlappingShapes array for all bodies
+	// we do it each pass because this set can change due to movement as well as new objects
+	// becoming fast moving due to intra-frame impacts
 
 	for (PxU32 j = 0; j < mCCDBodies.size(); j ++)
 	{
-		mCCDBodies[j].mWperlappingObjects = NULL;
+		mCCDBodies[j].mOverlappingObjects = NULL;
 		mCCDBodies[j].mNbInteractionsThisPass = 0;
 	}
 
-	mCCDWperlaps.clear_NoDelete();
+	mCCDOverlaps.clear_NoDelete();
 
 	updateCCDEnd();
 

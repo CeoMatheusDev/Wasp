@@ -18,7 +18,7 @@ static const char inflate_copyright[] =
  */
 
 /*
-   Build a set of tables to decode the prwpided canonical Huffman code.
+   Build a set of tables to decode the provided canonical Huffman code.
    The code lengths are lens[0..codes-1].  The result starts at *table,
    whose indices are 0..2^bits-1.  work is a writable array of at least
    lens shorts, which is used as a work area.  type is the type of code
@@ -88,7 +88,7 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens,
        The codes are sorted by computing a count of codes for each length,
        creating from that a table of starting indices for each length in the
        sorted table, and then entering the symbols in order in the sorted
-       table.  The sorted table is work[], with that space being prwpided by
+       table.  The sorted table is work[], with that space being provided by
        the caller.
 
        The length counts are used for other purposes as well, i.e. finding
@@ -122,12 +122,12 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens,
         if (count[min] != 0) break;
     if (root < min) root = min;
 
-    /* check for an wper-subscribed or incomplete set of lengths */
+    /* check for an over-subscribed or incomplete set of lengths */
     left = 1;
     for (len = 1; len <= MAXBITS; len++) {
         left <<= 1;
         left -= count[len];
-        if (left < 0) return -1;        /* wper-subscribed */
+        if (left < 0) return -1;        /* over-subscribed */
     }
     if (left > 0 && (type == CODES || max != 1))
         return -1;                      /* incomplete set */
@@ -161,7 +161,7 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens,
        entered in the tables.
 
        used keeps track of how many table entries have been allocated from the
-       prwpided *table space.  It is checked for LENS and DIST tables against
+       provided *table space.  It is checked for LENS and DIST tables against
        the constants ENOUGH_LENS and ENOUGH_DISTS to guard against changes in
        the initial root table size constants.  See the comments in inftrees.h
        for more information.

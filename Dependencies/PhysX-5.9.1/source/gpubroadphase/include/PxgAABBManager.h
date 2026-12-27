@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,8 +40,8 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
-		virtual const char* getName() const PX_WPERRIDE { return "PxgProcessFoundPairTask"; }
+		virtual void runInternal() PX_OVERRIDE;
+		virtual const char* getName() const PX_OVERRIDE { return "PxgProcessFoundPairTask"; }
 	};
 
 	class PxgProcessLostPairTask : public Cm::Task
@@ -52,8 +52,8 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
-		virtual const char* getName() const PX_WPERRIDE { return "PxgProcessLostPairTask"; }
+		virtual void runInternal() PX_OVERRIDE;
+		virtual const char* getName() const PX_OVERRIDE { return "PxgProcessLostPairTask"; }
 	};
 	
 	class PxgAABBManager : public Bp::AABBManagerBase
@@ -71,19 +71,19 @@ namespace physx
 		virtual								~PxgAABBManager() {}
 
 		// AABBManagerBase
-		virtual			void				destroy()	PX_WPERRIDE;
-		virtual			Bp::AggregateHandle	createAggregate(Bp::BoundsIndex index, Bp::FilterGroup::Enum group, void* userData, PxU32 maxNumShapes, PxAggregateFilterHint filterHint, PxU32 envID)	PX_WPERRIDE;
-		virtual			bool				destroyAggregate(Bp::BoundsIndex& index, Bp::FilterGroup::Enum& group, Bp::AggregateHandle aggregateHandle)	PX_WPERRIDE;
-		virtual			bool				addBounds(Bp::BoundsIndex index, PxReal contactDistance, Bp::FilterGroup::Enum group, void* userData, Bp::AggregateHandle aggregateHandle, Bp::ElementType::Enum volumeType, PxU32 envID)	PX_WPERRIDE;
-		virtual			bool				remwpeBounds(Bp::BoundsIndex index)	PX_WPERRIDE;
-		virtual			void				updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool, bool hasContactDistanceUpdated, PxBaseTask* continuation)	PX_WPERRIDE;
-		virtual			void				updateBPSecondPass(PxcScratchAllocator* scratchAllocator, PxBaseTask* continuation)	PX_WPERRIDE;
-		virtual			void				postBroadPhase(PxBaseTask*, Cm::FlushPool& flushPool)	PX_WPERRIDE;
-		virtual			void				reallocateChangedAABBMgActorHandleMap(const PxU32 size)	PX_WPERRIDE;
-		virtual			void				visualize(PxRenderOutput& out)	PX_WPERRIDE;
-		virtual			void				releaseDeferredAggregateIds()	PX_WPERRIDE;
-		virtual			void				setGPUStateChanged()			PX_WPERRIDE	{ mGPUStateChanged = true;			}
-		virtual			void				setPersistentStateChanged()		PX_WPERRIDE	{ mPersistentStateChanged = true;	}
+		virtual			void				destroy()	PX_OVERRIDE;
+		virtual			Bp::AggregateHandle	createAggregate(Bp::BoundsIndex index, Bp::FilterGroup::Enum group, void* userData, PxU32 maxNumShapes, PxAggregateFilterHint filterHint, PxU32 envID)	PX_OVERRIDE;
+		virtual			bool				destroyAggregate(Bp::BoundsIndex& index, Bp::FilterGroup::Enum& group, Bp::AggregateHandle aggregateHandle)	PX_OVERRIDE;
+		virtual			bool				addBounds(Bp::BoundsIndex index, PxReal contactDistance, Bp::FilterGroup::Enum group, void* userData, Bp::AggregateHandle aggregateHandle, Bp::ElementType::Enum volumeType, PxU32 envID)	PX_OVERRIDE;
+		virtual			bool				removeBounds(Bp::BoundsIndex index)	PX_OVERRIDE;
+		virtual			void				updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool, bool hasContactDistanceUpdated, PxBaseTask* continuation)	PX_OVERRIDE;
+		virtual			void				updateBPSecondPass(PxcScratchAllocator* scratchAllocator, PxBaseTask* continuation)	PX_OVERRIDE;
+		virtual			void				postBroadPhase(PxBaseTask*, Cm::FlushPool& flushPool)	PX_OVERRIDE;
+		virtual			void				reallocateChangedAABBMgActorHandleMap(const PxU32 size)	PX_OVERRIDE;
+		virtual			void				visualize(PxRenderOutput& out)	PX_OVERRIDE;
+		virtual			void				releaseDeferredAggregateIds()	PX_OVERRIDE;
+		virtual			void				setGPUStateChanged()			PX_OVERRIDE	{ mGPUStateChanged = true;			}
+		virtual			void				setPersistentStateChanged()		PX_OVERRIDE	{ mPersistentStateChanged = true;	}
 		//~AABBManagerBase
 
 						void				markAggregateBoundsBitmap();
@@ -93,7 +93,7 @@ namespace physx
 
 		PX_FORCE_INLINE	CUdeviceptr			getAggregatedBounds()				{ return mAggregatedBoundsBuf.getDevicePtr(); }
 		PX_FORCE_INLINE	CUdeviceptr			getAddedHandles()					{ return mAddedHandleBuf.getDevicePtr(); }
-		PX_FORCE_INLINE	CUdeviceptr			getRemwpedHandles()					{ return mRemwpedHandleBuf.getDevicePtr(); }
+		PX_FORCE_INLINE	CUdeviceptr			getRemovedHandles()					{ return mRemovedHandleBuf.getDevicePtr(); }
 		PX_FORCE_INLINE	CUdeviceptr			getChangedAABBMgrHandles()			{ return mChangedAABBMgrHandlesBuf.getDevicePtr(); }
 		PX_FORCE_INLINE	PxU32				getChangedAABBMgrHandlesWordCount()	{ return mChangedHandleMap.getWordCount(); }
 		PX_FORCE_INLINE CUdeviceptr			getVolumeData()						{ return mVolumeDataBuf.getDevicePtr(); }
@@ -124,7 +124,7 @@ namespace physx
 		Cm::PinnableArray<PxU32>				mDirtyBoundIndices;
 		Cm::PinnableArray<PxU32>				mDirtyBoundStartIndices; //start index of each aggregate in the dirty bound indices list
 
-		Cm::PinnableArray<PxU32>				mRemwpedAggregatedBounds;
+		Cm::PinnableArray<PxU32>				mRemovedAggregatedBounds;
 		Cm::PinnableArray<PxU32>				mAddedAggregatedBounds;
 
 		Cm::DeferredIDPool						mAggregatesIdPool; //generate the remap id between pxgbodysim and pxgaggregate
@@ -146,7 +146,7 @@ namespace physx
 		PxgCudaBuffer						mDirtyBoundIndicesBuf;
 		PxgCudaBuffer						mDirtyBoundStartIndicesBuf;
 
-		PxgCudaBuffer						mRemwpedAggregatedBoundsBuf;
+		PxgCudaBuffer						mRemovedAggregatedBoundsBuf;
 		PxgCudaBuffer						mAddedAggregatedBoundsBuf;
 		
 		PxgCudaBuffer						mAggPairBuf;	//persistent pairs
@@ -159,12 +159,12 @@ namespace physx
 		PxgCudaBuffer						mFreeIDPool;
 		PxgCudaBuffer						mFreeIDs;
 
-		PxgCudaBuffer						mRemwpeBitmap;
-		PxgCudaBuffer						mRemwpeHistogram;
+		PxgCudaBuffer						mRemoveBitmap;
+		PxgCudaBuffer						mRemoveHistogram;
 
 		PxgCudaBuffer						mAggregatedBoundsBuf;
 		PxgCudaBuffer						mAddedHandleBuf;
-		PxgCudaBuffer						mRemwpedHandleBuf;
+		PxgCudaBuffer						mRemovedHandleBuf;
 		PxgCudaBuffer						mChangedAABBMgrHandlesBuf;
 
 		PxU32								mNumAggregatesSlots;
@@ -197,11 +197,11 @@ namespace physx
 		// PT: this flag is set:
 		// - via setPersistentStateChanged():
 		//     - when a contact distance changes
-		// - when an aggregate is remwped (PxgAABBManager::destroyAggregate)
+		// - when an aggregate is removed (PxgAABBManager::destroyAggregate)
 		// - when an object is added (PxgAABBManager::addBounds)
 		// - when an aggregated is added (PxgAABBManager::addBounds)
-		// - when an object is remwped (PxgAABBManager::remwpeBounds)
-		// - when an aggregated is remwped (PxgAABBManager::remwpeBounds)
+		// - when an object is removed (PxgAABBManager::removeBounds)
+		// - when an aggregated is removed (PxgAABBManager::removeBounds)
 		// - in PxgAABBManager::updateBPFirstPass if hasContactDistanceUpdated is true
 		// - when mOriginShifted is true, during PxgAABBManager::updateBPFirstPass
 		//
@@ -209,7 +209,7 @@ namespace physx
 		//
 		// The flag is used:
 		// - in PxgAABBManager::preBpUpdate_GPU
-		//     - to skip DMAs of mAddedHandleMap/mRemwpedHandleMap
+		//     - to skip DMAs of mAddedHandleMap/mRemovedHandleMap
 		//     - to skip DMA of mAggregatedBoundMap / mVolumeData
 		//     - to skip the preBroadphase call
 		//     - to skip DMA of mChangedHandleMap
@@ -231,12 +231,12 @@ namespace physx
 	  , mChangesMapped(mappedAllocator, PxsHeapStats::eBROADPHASE, Cm::PinnableAllocatorFallback::eDISABLED)
 	{}
 
-		virtual ~PxgBoundsArray() PX_WPERRIDE
+		virtual ~PxgBoundsArray() PX_OVERRIDE
 		{
 			mChangesMapped.clear();
 		}
 
-		virtual void updateBounds(const PxTransform& transform, const PxGeometry& geom, PxU32 index, PxU32 indexFrom) PX_WPERRIDE PX_FINAL 
+		virtual void updateBounds(const PxTransform& transform, const PxGeometry& geom, PxU32 index, PxU32 indexFrom) PX_OVERRIDE PX_FINAL 
 		{
 			if(mAllocFailed)
 				return;
@@ -249,7 +249,7 @@ namespace physx
 			updateChanges(index, indexFrom, isNew);
 		}
  
-		virtual void setBounds(const PxBounds3& bounds, PxU32 index) PX_WPERRIDE PX_FINAL
+		virtual void setBounds(const PxBounds3& bounds, PxU32 index) PX_OVERRIDE PX_FINAL
 		{
 			if(mAllocFailed)
 				return;
@@ -297,7 +297,7 @@ namespace physx
 
 	private:
 
-		virtual bool resize(PxU32 size) PX_WPERRIDE PX_FINAL
+		virtual bool resize(PxU32 size) PX_OVERRIDE PX_FINAL
 		{
 			//PxgBoundsArray is only used with directAPI,
 			//so mBounds and mChangesMapped must both be allocated as

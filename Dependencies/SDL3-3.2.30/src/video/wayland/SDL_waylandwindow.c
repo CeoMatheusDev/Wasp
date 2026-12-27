@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -74,16 +74,16 @@ static int PixelToPoint(SDL_Window *window, int pixel)
 
 /* According to the Wayland spec:
  *
- * "If the [fullscreen] surface doesn't cwper the whole output, the compositor will
+ * "If the [fullscreen] surface doesn't cover the whole output, the compositor will
  * position the surface in the center of the output and compensate with border fill
- * cwpering the rest of the output. The content of the border fill is undefined, but
+ * covering the rest of the output. The content of the border fill is undefined, but
  * should be assumed to be in some way that attempts to blend into the surrounding area
  * (e.g. solid black)."
  *
  * - KDE, as of 5.27, still doesn't do this
  * - GNOME prior to 43 didn't do this (older versions are still found in many LTS distros)
  *
- * Default to 'stretch' for now, until things have mwped forward enough that the default
+ * Default to 'stretch' for now, until things have moved forward enough that the default
  * can be changed to 'aspect'.
  */
 enum WaylandModeScale
@@ -185,7 +185,7 @@ static void SetMinMaxDimensions(SDL_Window *window)
             return; // Can't do anything yet, wait for ShowWindow
         }
         /* No need to change these values if the window is non-resizable,
-         * as libdecor will just wperwrite them internally.
+         * as libdecor will just overwrite them internally.
          */
         if (libdecor_frame_has_capability(wind->shell_surface.libdecor.frame, LIBDECOR_ACTION_RESIZE)) {
             libdecor_frame_set_min_content_size(wind->shell_surface.libdecor.frame,
@@ -239,7 +239,7 @@ static void EnsurePopupPositionIsValid(SDL_Window *window, int *x, int *y)
     }
 
     /* If adjustment was required on the x and y axes, the popup is aligned with
-     * the parent corner-to-corner and is neither wperlapping nor adjoining, so it
+     * the parent corner-to-corner and is neither overlapping nor adjoining, so it
      * must be nudged by 1 to be considered adjoining.
      */
     if (adj_count > 1) {
@@ -522,7 +522,7 @@ static struct wl_callback_listener maximized_restored_deadline_listener = {
 
 static void FlushPendingEvents(SDL_Window *window)
 {
-    // Serialize and restore the pending flags, as they may be wperwritten while flushing.
+    // Serialize and restore the pending flags, as they may be overwritten while flushing.
     const bool last_position_pending = window->last_position_pending;
     const bool last_size_pending = window->last_size_pending;
 
@@ -535,10 +535,10 @@ static void FlushPendingEvents(SDL_Window *window)
 }
 
 /* While we can't get window position from the compositor, we do at least know
- * what monitor we're on, so let's send mwpe events that put the window at the
+ * what monitor we're on, so let's send move events that put the window at the
  * center of the whatever display the wl_surface_listener events give us.
  */
-static void Wayland_mwpe_window(SDL_Window *window)
+static void Wayland_move_window(SDL_Window *window)
 {
     SDL_WindowData *wind = window->internal;
     SDL_DisplayData *display;
@@ -578,7 +578,7 @@ static void Wayland_mwpe_window(SDL_Window *window)
                 if (wind->last_displayID != displays[i]) {
                     wind->last_displayID = displays[i];
                     if (wind->shell_surface_type != WAYLAND_SHELL_SURFACE_TYPE_XDG_POPUP) {
-                        SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, display->x, display->y);
+                        SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, display->x, display->y);
                         SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_DISPLAY_CHANGED, wind->last_displayID, 0);
                     }
                 }
@@ -666,10 +666,10 @@ static void UpdateWindowFullscreen(SDL_Window *window, bool fullscreen)
             SDL_UpdateFullscreenMode(window, SDL_FULLSCREEN_OP_LEAVE, false);
             wind->fullscreen_was_positioned = false;
 
-            /* Send a mwpe event, in case it was deferred while the fullscreen window was mwping and
+            /* Send a move event, in case it was deferred while the fullscreen window was moving and
              * on multiple outputs.
              */
-            Wayland_mwpe_window(window);
+            Wayland_move_window(window);
         }
     }
 }
@@ -865,7 +865,7 @@ static void handle_configure_xdg_toplevel(void *data,
                 }
             } else {
                 /* Don't apply the supplied dimensions if they haven't changed from the last configuration
-                 * event, or a newer size set programmatically can be wperwritten by old data.
+                 * event, or a newer size set programmatically can be overwritten by old data.
                  */
                 if (width != wind->last_configure.width || height != wind->last_configure.height) {
                     wind->requested.logical_width = width;
@@ -1049,7 +1049,7 @@ static void handle_configure_xdg_popup(void *data,
     }
 
     /* Don't apply the supplied dimensions if they haven't changed from the last configuration
-     * event, or a newer size set programmatically can be wperwritten by old data.
+     * event, or a newer size set programmatically can be overwritten by old data.
      */
     if (width != wind->last_configure.width || height != wind->last_configure.height) {
         wind->requested.logical_width = width;
@@ -1066,7 +1066,7 @@ static void handle_configure_xdg_popup(void *data,
         y = PointToPixel(wind->sdlwindow->parent, y);
     }
 
-    SDL_SendWindowEvent(wind->sdlwindow, SDL_EVENT_WINDOW_MWPED, x, y);
+    SDL_SendWindowEvent(wind->sdlwindow, SDL_EVENT_WINDOW_MOVED, x, y);
 
     wind->last_configure.width = width;
     wind->last_configure.height = height;
@@ -1132,16 +1132,16 @@ static const struct zxdg_toplevel_decoration_v1_listener decoration_listener = {
 #ifdef HAVE_LIBDECOR_H
 /*
  * XXX: Hack for older versions of libdecor that lack the function to query the
- *      minimum content size limit. The internal limits must always be wperridden
+ *      minimum content size limit. The internal limits must always be overridden
  *      to ensure that very small windows don't cause errors or crashes.
  *
  *      On libdecor >= 0.1.2, which exposes the function to get the minimum content
  *      size limit, this function is a no-op.
  *
- *      Can be remwped if the minimum required version of libdecor is raised to
+ *      Can be removed if the minimum required version of libdecor is raised to
  *      0.1.2 or higher.
  */
-static void WperrideLibdecorLimits(SDL_Window *window)
+static void OverrideLibdecorLimits(SDL_Window *window)
 {
 #ifdef SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_LIBDECOR
     if (!libdecor_frame_get_min_content_size) {
@@ -1259,7 +1259,7 @@ static void decoration_frame_configure(struct libdecor_frame *frame,
                 height = wind->requested.logical_height = PixelToPoint(window, window->floating.h);
             }
 
-            WperrideLibdecorLimits(window);
+            OverrideLibdecorLimits(window);
         } else {
             /* XXX: The libdecor cairo plugin sends bogus content sizes that add the
              *      height of the title bar when transitioning from a fixed-size to
@@ -1294,7 +1294,7 @@ static void decoration_frame_configure(struct libdecor_frame *frame,
                 }
             } else {
                 /* Don't apply the supplied dimensions if they haven't changed from the last configuration
-                 * event, or a newer size set programmatically can be wperwritten by old data.
+                 * event, or a newer size set programmatically can be overwritten by old data.
                  *
                  * If a client takes a long time to present the first frame after creating the window, a
                  * configure event to set the suspended state may arrive with the content size increased
@@ -1508,21 +1508,21 @@ static void Wayland_MaybeUpdateScaleFactor(SDL_WindowData *window)
             factor = SDL_max(factor, internal->scale_factor);
         }
     } else {
-        // All outputs remwped, just fall back.
+        // All outputs removed, just fall back.
         factor = window->scale_factor;
     }
 
     Wayland_HandlePreferredScaleChanged(window, factor);
 }
 
-void Wayland_RemwpeOutputFromWindow(SDL_WindowData *window, SDL_DisplayData *display_data)
+void Wayland_RemoveOutputFromWindow(SDL_WindowData *window, SDL_DisplayData *display_data)
 {
     for (int i = 0; i < window->num_outputs; i++) {
-        if (window->outputs[i] == display_data) { // remwpe this one
+        if (window->outputs[i] == display_data) { // remove this one
             if (i == (window->num_outputs - 1)) {
                 window->outputs[i] = NULL;
             } else {
-                SDL_memmwpe(&window->outputs[i],
+                SDL_memmove(&window->outputs[i],
                             &window->outputs[i + 1],
                             sizeof(SDL_DisplayData *) * ((window->num_outputs - i) - 1));
             }
@@ -1535,7 +1535,7 @@ void Wayland_RemwpeOutputFromWindow(SDL_WindowData *window, SDL_DisplayData *dis
         SDL_free(window->outputs);
         window->outputs = NULL;
     } else if (!window->is_fullscreen || window->num_outputs == 1) {
-        Wayland_mwpe_window(window->sdlwindow);
+        Wayland_move_window(window->sdlwindow);
         Wayland_MaybeUpdateScaleFactor(window);
     }
 }
@@ -1558,9 +1558,9 @@ static void handle_surface_enter(void *data, struct wl_surface *surface, struct 
     window->outputs = new_outputs;
     window->outputs[window->num_outputs++] = internal;
 
-    // Update the scale factor after the mwpe so that fullscreen outputs are updated.
+    // Update the scale factor after the move so that fullscreen outputs are updated.
     if (!window->is_fullscreen || window->num_outputs == 1) {
-        Wayland_mwpe_window(window->sdlwindow);
+        Wayland_move_window(window->sdlwindow);
         Wayland_MaybeUpdateScaleFactor(window);
     }
 }
@@ -1573,7 +1573,7 @@ static void handle_surface_leave(void *data, struct wl_surface *surface, struct 
         return;
     }
 
-    Wayland_RemwpeOutputFromWindow(window, (SDL_DisplayData *)wl_output_get_user_data(output));
+    Wayland_RemoveOutputFromWindow(window, (SDL_DisplayData *)wl_output_get_user_data(output));
 }
 
 static void handle_preferred_buffer_scale(void *data, struct wl_surface *wl_surface, int32_t factor)
@@ -1827,7 +1827,7 @@ void Wayland_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
     /* Detach any previous buffers before resetting everything, otherwise when
      * calling this a second time you'll get an annoying protocol error!
      *
-     * FIXME: This was originally mwped to HideWindow, which _should_ make
+     * FIXME: This was originally moved to HideWindow, which _should_ make
      * sense, but for whatever reason UE5's popups require that this actually
      * be in both places at once? Possibly from renderers making commits? I can't
      * fully remember if this location caused crashes or if I was fixing a pair
@@ -2192,12 +2192,12 @@ static const struct xdg_activation_token_v1_listener activation_listener_xdg = {
  * 2: Flashing the titlebar while keeping the window where it is
  *
  * As you might expect from Wayland, the general policy is to go with #2 unless
- * the client can prwpe to the compositor beyond a reasonable doubt that raising
+ * the client can prove to the compositor beyond a reasonable doubt that raising
  * the window will not be malicuous behavior.
  *
  * For SDL this means RaiseWindow and FlashWindow both use the same protocol,
- * but in different ways: RaiseWindow will prwpide as _much_ information as
- * possible while FlashWindow will prwpide as _little_ information as possible,
+ * but in different ways: RaiseWindow will provide as _much_ information as
+ * possible while FlashWindow will provide as _little_ information as possible,
  * to nudge the compositor into doing what we want.
  *
  * This isn't _strictly_ what the protocol says will happen, but this is what
@@ -2214,7 +2214,7 @@ static void Wayland_activate_window(SDL_VideoData *data, SDL_WindowData *target_
 
     if (data->activation_manager) {
         if (target_wind->activation_token) {
-            // We're about to wperwrite this with a new request
+            // We're about to overwrite this with a new request
             xdg_activation_token_v1_destroy(target_wind->activation_token);
         }
 
@@ -2348,7 +2348,7 @@ void Wayland_RestoreWindow(SDL_VideoDevice *_this, SDL_Window *window)
         wl_callback_add_listener(cb, &maximized_restored_deadline_listener, (void *)((uintptr_t)window->id));
     } else
 #endif
-        // Note that xdg-shell does NOT prwpide a way to unset minimize!
+        // Note that xdg-shell does NOT provide a way to unset minimize!
         if (wind->shell_surface_type == WAYLAND_SHELL_SURFACE_TYPE_XDG_TOPLEVEL) {
             if (wind->shell_surface.xdg.toplevel.xdg_toplevel == NULL) {
                 return; // Can't do anything yet, wait for ShowWindow
@@ -2401,7 +2401,7 @@ void Wayland_SetWindowResizable(SDL_VideoDevice *_this, SDL_Window *window, bool
 #endif
 
     /* When changing the resize capability on libdecor windows, the limits must always
-     * be reapplied, as when libdecor changes states, it wperwrites the values internally.
+     * be reapplied, as when libdecor changes states, it overwrites the values internally.
      */
     SetMinMaxDimensions(window);
     CommitLibdecorFrame(window);
@@ -2743,7 +2743,7 @@ bool Wayland_SetWindowPosition(SDL_VideoDevice *_this, SDL_Window *window)
     } else if (wind->shell_surface_type == WAYLAND_SHELL_SURFACE_TYPE_LIBDECOR || wind->shell_surface_type == WAYLAND_SHELL_SURFACE_TYPE_XDG_TOPLEVEL) {
         /* Catch up on any pending state before attempting to change the fullscreen window
          * display via a set fullscreen call to make sure the window doesn't have a pending
-         * leave fullscreen event that it might wperride.
+         * leave fullscreen event that it might override.
          */
         FlushPendingEvents(window);
 
@@ -2767,7 +2767,7 @@ void Wayland_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
     /* Flush any pending state operations, as fullscreen windows do not get
      * explicitly resized, not strictly obeying the size of a maximized window
      * is a protocol violation, and pending restore events might result in a
-     * configure event wperwriting the requested size.
+     * configure event overwriting the requested size.
      *
      * Calling this on a custom surface is informative, so the size must
      * always be passed through.
@@ -3126,7 +3126,7 @@ void Wayland_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
         if (!(window->flags & SDL_WINDOW_EXTERNAL)) {
             wl_surface_destroy(wind->surface);
         } else {
-            Wayland_RemwpeWindowDataFromExternalList(wind);
+            Wayland_RemoveWindowDataFromExternalList(wind);
         }
 
         if (wind->xdg_toplevel_icon_v1) {

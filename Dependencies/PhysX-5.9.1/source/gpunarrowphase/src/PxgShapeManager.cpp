@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -227,7 +227,7 @@ void PxgShapeManager::scheduleCopyHtoD(PxgCopyManager& copyManager, PxCudaContex
 			const PxU32 totalNumOfShapes = mMaxShapeId + 1;
 			const PxU32 numShapes = (totalNumOfShapes + 3) &(~3);
 
-			//make sure the dirty shape map cwper x4 case and set those to invalid value
+			//make sure the dirty shape map cover x4 case and set those to invalid value
 			for (PxU32 i = totalNumOfShapes; i < numShapes; ++i)
 			{
 				mDirtyShapeMap.growAndSet(i);
@@ -267,7 +267,7 @@ void PxgShapeManager::scheduleCopyHtoD(PxgCopyManager& copyManager, PxCudaContex
 						//get the word from the current bit
 						w = PxMin(currIdx, lastSetBit) >> 5;
 						//reload the world
-						b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remwpe the current bit we're interested in
+						b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remove the current bit we're interested in
 					}
 					else
 					{
@@ -321,7 +321,7 @@ void PxgShapeManager::scheduleCopyHtoD(PxgCopyManager& copyManager, PxCudaContex
 		const PxU32 totalNumOfShapeInstances = mMaxTransformCacheID + 1;
 		const PxU32 numShapeInstances = (totalNumOfShapeInstances + 3) &(~3);
 
-		//make sure the dirty shape map cwper x4 case and set those to invalid value
+		//make sure the dirty shape map cover x4 case and set those to invalid value
 		for (PxU32 i = totalNumOfShapeInstances; i < numShapeInstances; ++i)
 		{
 			if (!mHostShapesRemapTableMapped[i].isStaticBody())
@@ -393,7 +393,7 @@ void PxgShapeManager::scheduleCopyHtoD(PxgCopyManager& copyManager, PxCudaContex
 						//get the word from the current bit
 						w = PxMin(currIdx, lastSetBit) >> 5;
 						//reload the world
-						b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remwpe the current bit we're interested in
+						b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remove the current bit we're interested in
 					}
 					else
 					{
@@ -537,7 +537,7 @@ void PxgMaterialManager::scheduleCopyHtoD(PxgCopyManager& copyManager, PxCudaCon
 					//get the word from the current bit
 					w = PxMin(currIdx, lastSetBit) >> 5;
 					//reload the world
-					b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remwpe the current bit we're interested in
+					b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remove the current bit we're interested in
 				}
 				else
 				{
@@ -623,7 +623,7 @@ void PxgFEMMaterialManager::scheduleCopyHtoD(PxgCopyManager& copyManager, PxCuda
 					//get the word from the current bit
 					w = PxMin(currIdx, lastSetBit) >> 5;
 					//reload the world
-					b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remwpe the current bit we're interested in
+					b = bits[w]; //Set a 1 here to make sure the b &= (b-1) in the for loop doesn't remove the current bit we're interested in
 				}
 				else
 				{

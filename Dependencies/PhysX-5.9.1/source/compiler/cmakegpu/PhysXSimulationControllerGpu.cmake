@@ -52,12 +52,12 @@ SET(PHYXGPU_SIMCONTROLLER_HEADERS
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgEssentialCore.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgAlgorithms.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgAlgorithmsData.h
-    ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgParticleNeighborhoodPrwpider.h
+    ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgParticleNeighborhoodProvider.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgAnisotropy.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgAnisotropyData.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgSparseGridStandalone.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgSmoothing.h
-    ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgParticleNeighborhoodPrwpider.h
+    ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgParticleNeighborhoodProvider.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgIsosurfaceExtraction.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgDenseGridData.h
     ${PHYSX_SOURCE_DIR}/gpusimulationcontroller/include/PxgDenseGridDataStandalone.h

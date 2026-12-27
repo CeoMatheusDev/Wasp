@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ void PxVehicleConstraintsCreate(
 	//Each wheel has longitudinal, lateral and suspension limit degrees of freedom.
 	//This sums up to 3 dofs per wheel and 12 dofs per 4 wheels.
 	//4 wheels therefore equals 1 PxConstraint 
-	//Iterate wper each block of 4 wheels and create a PxConstraints for each block of 4.
+	//Iterate over each block of 4 wheels and create a PxConstraints for each block of 4.
 	PxU32 constraintIndex = 0;
 	for(PxU32 i = 0; i < axleDescription.getNbWheels(); i+= PxVehiclePhysXConstraintLimits::eNB_WHEELS_PER_PXCONSTRAINT)
 	{

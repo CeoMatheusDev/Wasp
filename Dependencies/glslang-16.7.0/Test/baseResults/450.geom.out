@@ -18,7 +18,7 @@ ERROR: node is still EOpNull!
 0:15        'gl_in' ( in 3-element array of block{ in 3-element array of float CullDistance gl_CullDistance})
 0:15        Constant:
 0:15          3 (const int)
-0:16      mwpe second child to first child ( temp float)
+0:16      move second child to first child ( temp float)
 0:16        direct index (layout( stream=0) temp float CullDistance)
 0:16          gl_CullDistance: direct index for structure (layout( stream=0) out 3-element array of float CullDistance)
 0:16            'anon@0' (layout( stream=0) out block{layout( stream=0) out 3-element array of float CullDistance gl_CullDistance})
@@ -60,7 +60,7 @@ ERROR: node is still EOpNull!
 0:15        'gl_in' ( in 3-element array of block{ in 3-element array of float CullDistance gl_CullDistance})
 0:15        Constant:
 0:15          3 (const int)
-0:16      mwpe second child to first child ( temp float)
+0:16      move second child to first child ( temp float)
 0:16        direct index (layout( stream=0) temp float CullDistance)
 0:16          gl_CullDistance: direct index for structure (layout( stream=0) out 3-element array of float CullDistance)
 0:16            'anon@0' (layout( stream=0) out block{layout( stream=0) out 3-element array of float CullDistance gl_CullDistance})

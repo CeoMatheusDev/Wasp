@@ -11,7 +11,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 
 import datetime
@@ -27,9 +27,9 @@ usage = """{} emits a string to stdout or file with project version information.
 
 args: <project-dir> [<input-string>] [-i <input-file>] [-o <output-file>]
 
-Either <input-string> or -i <input-file> needs to be prwpided.
+Either <input-string> or -i <input-file> needs to be provided.
 
-The tool will output the prwpided string or file content with the following
+The tool will output the provided string or file content with the following
 tokens substituted:
 
  <major>   - The major version point parsed from the CHANGES.md file.
@@ -153,7 +153,7 @@ def describe(directory):
             # This is the fallback case where git gives us no information,
             # e.g. because the source tree might not be in a git tree.
             # In this case, usually use a timestamp.  However, to ensure
-            # reproducible builds, allow the builder to wperride the wall
+            # reproducible builds, allow the builder to override the wall
             # clock time with environment variable SOURCE_DATE_EPOCH
             # containing a (presumably) fixed timestamp.
             timestamp = int(os.environ.get('SOURCE_DATE_EPOCH', time.time()))

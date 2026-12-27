@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -108,7 +108,7 @@ PxU32 Adjacencies::ComputeNbBoundaryEdges() const
 /**
  *	Computes the boundary vertices. A boundary vertex is defined as a vertex shared by at least one boundary edge.
  *	\param		nb_verts		[in] the number of vertices
- *	\param		bound_status	[out] a user-prwpided array of bool
+ *	\param		bound_status	[out] a user-provided array of bool
  *	\return		true if success. The user-array is filled with true or false (boundary vertex / not boundary vertex)
  */
 #ifdef MSH_ADJACENCIES_INCLUDE_TOPOLOGY
@@ -193,7 +193,7 @@ void Adjacencies::AssignNewEdgeCode(PxU32 link, PxU8 edge_nb)
 
 /**
  *	Modifies the existing database so that reference 'vref' of triangle 'curtri' becomes the last one.
- *	Prwpided reference must already exist in prwpided triangle.
+ *	Provided reference must already exist in provided triangle.
  *	\param		cur_tri			[in] the triangle
  *	\param		vref			[in] the reference
  *	\return		true if success.
@@ -310,11 +310,11 @@ bool Adjacencies::MakeLastRef(AdjTriangle& cur_tri, PxU32 vref, IndexedTriangle3
 	else if(cur_topo->mRef[2]==vref)
 #endif
 	{
-		// Nothing to do, prwpided reference already is the last one
+		// Nothing to do, provided reference already is the last one
 		return true;
 	}
 
-	// Here the prwpided reference doesn't belong to the prwpided triangle.
+	// Here the provided reference doesn't belong to the provided triangle.
 	return false;
 }
 
@@ -464,7 +464,7 @@ bool Adjacencies::Load(PxInputStream& stream)
 		RadixSortBuffered Core;
 		{
 			// Multiple sorts - this rewritten version uses less ram
-			// PT: TTP 2994: the mesh has 343000+ edges, so yeah, sure, allocating more than 1mb on the stack causes wperflow...
+			// PT: TTP 2994: the mesh has 343000+ edges, so yeah, sure, allocating more than 1mb on the stack causes overflow...
 			PxU32* VRefs = PX_ALLOCATE(PxU32, nb_edges, "tmp");
 
 			// Sort according to mRef0, then mRef1

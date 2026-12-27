@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,7 +29,7 @@
 #include "GuTriangleMesh.h"
 #include "foundation/PxIntrinsics.h"
 #include "PxvGlobals.h"		// dynamic registration of HFs & articulations in LL
-#include "GuWperlapTests.h" // dynamic registration of HFs in Gu
+#include "GuOverlapTests.h" // dynamic registration of HFs in Gu
 #include "PxDeletionListener.h"
 #include "PxPhysicsSerialization.h"
 #if PX_SUPPORT_PVD
@@ -59,10 +59,10 @@
 
 #if PX_SUPPORT_OMNI_PVD
 #	define OMNI_PVD_NOTIFY_ADD(OBJECT) mOmniPvdListener.onObjectAdd(OBJECT)
-#	define OMNI_PVD_NOTIFY_REMWPE(OBJECT) mOmniPvdListener.onObjectRemwpe(OBJECT)
+#	define OMNI_PVD_NOTIFY_REMOVE(OBJECT) mOmniPvdListener.onObjectRemove(OBJECT)
 #else
 #	define OMNI_PVD_NOTIFY_ADD(OBJECT)
-#	define OMNI_PVD_NOTIFY_REMWPE(OBJECT)
+#	define OMNI_PVD_NOTIFY_REMOVE(OBJECT)
 #endif
 
 using namespace physx;
@@ -161,7 +161,7 @@ NpPhysics::~NpPhysics()
 	//PxU32 matCount = mMasterMaterialTable.size();
 	//while (mMasterMaterialTable.size() > 0)
 	//{
-	//	// It's done this way since the material destructor remwpes the material from the table and adjusts indices
+	//	// It's done this way since the material destructor removes the material from the table and adjusts indices
 
 	//	PX_ASSERT(mMasterMaterialTable[0]->getRefCount() == 1);
 	//	mMasterMaterialTable[0]->decRefCount();
@@ -179,7 +179,7 @@ NpPhysics::~NpPhysics()
 	if(mPvd)
 	{
 		mPvdPhysicsClient->destroyPvdInstance(this);
-		mPvd->remwpeClient(mPvdPhysicsClient);
+		mPvd->removeClient(mPvdPhysicsClient);
 		mFoundation.deregisterErrorCallback(*mPvdPhysicsClient);
 		PX_DELETE(mPvdPhysicsClient);	
 		mFoundation.deregisterAllocationListener(*mPvd);
@@ -320,7 +320,7 @@ PxU32 NpPhysics::releaseInstance()
 #if PX_SUPPORT_PVD	
 	if(mInstance->mPvd)
 	{
-		NpFactory::getInstance().remwpeFactoryListener( *mInstance->mPvdPhysicsClient );		
+		NpFactory::getInstance().removeFactoryListener( *mInstance->mPvdPhysicsClient );		
 	}
 #endif
 	
@@ -409,7 +409,7 @@ void NpPhysics::releaseSceneInternal(PxScene& scene)
 {
 	NpScene* pScene =  static_cast<NpScene*>(&scene);
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, scenes, static_cast<PxPhysics&>(*this), scene)
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxPhysics, scenes, static_cast<PxPhysics&>(*this), scene)
 
 	PxMutex::ScopedLock lock(mSceneAndMaterialMutex);
 	for(PxU32 i=0;i<mSceneArray.size();i++)
@@ -647,22 +647,22 @@ static PxU32 getMaterials(const NpMaterialManager<NpMaterialT>& materialManager,
 }
 
 template<class NpMaterialT>
-static void remwpeMaterialFromTable(
+static void removeMaterialFromTable(
 #if PX_SUPPORT_OMNI_PVD
 	NpPhysics::OmniPvdListener& mOmniPvdListener,
 #endif
 	NpMaterialT& m, NpMaterialManager<NpMaterialT>& materialManager, PxMutex& mutex, PxArray<NpScene*>& sceneArray)
 {
-	OMNI_PVD_NOTIFY_REMWPE(&m);
+	OMNI_PVD_NOTIFY_REMOVE(&m);
 
 	PxMutex::ScopedLock lock(mutex);
 
 	// Let all scenes know of the deleted material
 	const PxU32 nbScenes = sceneArray.size();
 	for(PxU32 i=0; i<nbScenes; i++)
-		sceneArray[i]->remwpeMaterial(m);
+		sceneArray[i]->removeMaterial(m);
 
-	materialManager.remwpeMaterial(m);
+	materialManager.removeMaterial(m);
 }
 
 template<class NpMaterialT>
@@ -680,10 +680,10 @@ static void updateMaterial(NpMaterialT& m, NpMaterialManager<NpMaterialT>& mater
 
 #if PX_SUPPORT_OMNI_PVD
 	#define	_addMaterial(p0, p1, p2, p3, p4)			::addMaterial(mOmniPvdListener, p0, p1, p2, p3, p4)
-	#define	_remwpeMaterialFromTable(p0, p1, p2, p3)	::remwpeMaterialFromTable(mOmniPvdListener, p0, p1, p2, p3)
+	#define	_removeMaterialFromTable(p0, p1, p2, p3)	::removeMaterialFromTable(mOmniPvdListener, p0, p1, p2, p3)
 #else
 	#define	_addMaterial(p0, p1, p2, p3, p4)			::addMaterial(p0, p1, p2, p3, p4)
-	#define	_remwpeMaterialFromTable(p0, p1, p2, p3)	::remwpeMaterialFromTable(p0, p1, p2, p3)
+	#define	_removeMaterialFromTable(p0, p1, p2, p3)	::removeMaterialFromTable(p0, p1, p2, p3)
 #endif
 
 #define IMPLEMENT_INTERNAL_MATERIAL_FUNCTIONS(NpMaterialT, manager, errorMsg)		\
@@ -691,9 +691,9 @@ NpMaterialT* NpPhysics::addMaterial(NpMaterialT* m)									\
 {																					\
 	return _addMaterial(m, manager, mSceneAndMaterialMutex, mSceneArray, errorMsg);	\
 }																					\
-void NpPhysics::remwpeMaterialFromTable(NpMaterialT& m)								\
+void NpPhysics::removeMaterialFromTable(NpMaterialT& m)								\
 {																					\
-	_remwpeMaterialFromTable(m, manager, mSceneAndMaterialMutex, mSceneArray);		\
+	_removeMaterialFromTable(m, manager, mSceneAndMaterialMutex, mSceneArray);		\
 }																					\
 void NpPhysics::updateMaterial(NpMaterialT& m)										\
 {																					\
@@ -1118,11 +1118,11 @@ void NpPhysics::OmniPvdListener::onObjectAdd(const PxBase* object)
 		sampler->onObjectAdd(*object);
 }
 
-void NpPhysics::OmniPvdListener::onObjectRemwpe(const PxBase* object)
+void NpPhysics::OmniPvdListener::onObjectRemove(const PxBase* object)
 {
 	OmniPvdPxSampler* sampler = ::OmniPvdPxSampler::getInstance();
 	if (sampler)
-		sampler->onObjectRemwpe(*object);
+		sampler->onObjectRemove(*object);
 }
 #endif
 

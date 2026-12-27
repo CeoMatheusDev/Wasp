@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ void Gu::HeightFieldUtil::computeLocalBounds(PxBounds3& bounds) const
 	}
 }
 
-static PX_FORCE_INLINE bool reportTriangle(Gu::WperlapReport& callback, PxU32 material, PxU32* PX_RESTRICT indexBuffer, const PxU32 bufferSize, PxU32& indexBufferUsed, PxU32 triangleIndex)
+static PX_FORCE_INLINE bool reportTriangle(Gu::OverlapReport& callback, PxU32 material, PxU32* PX_RESTRICT indexBuffer, const PxU32 bufferSize, PxU32& indexBufferUsed, PxU32 triangleIndex)
 {
 	if(material != PxHeightFieldMaterial::eHOLE) 
 	{
@@ -47,20 +47,20 @@ static PX_FORCE_INLINE bool reportTriangle(Gu::WperlapReport& callback, PxU32 ma
 	return true;
 }
 
-void Gu::HeightFieldUtil::wperlapAABBTriangles(const PxBounds3& bounds, WperlapReport& callback, PxU32 batchSize) const
+void Gu::HeightFieldUtil::overlapAABBTriangles(const PxBounds3& bounds, OverlapReport& callback, PxU32 batchSize) const
 {
-	PX_ASSERT(batchSize<=HF_WPERLAP_REPORT_BUFFER_SIZE);
+	PX_ASSERT(batchSize<=HF_OVERLAP_REPORT_BUFFER_SIZE);
 	PX_ASSERT(!bounds.isEmpty());
 
 	PxBounds3 localBounds = bounds;
 
-	localBounds.minimum.x *= mOneWperRowScale;
-	localBounds.minimum.y *= mOneWperHeightScale;
-	localBounds.minimum.z *= mOneWperColumnScale;
+	localBounds.minimum.x *= mOneOverRowScale;
+	localBounds.minimum.y *= mOneOverHeightScale;
+	localBounds.minimum.z *= mOneOverColumnScale;
 
-	localBounds.maximum.x *= mOneWperRowScale;
-	localBounds.maximum.y *= mOneWperHeightScale;
-	localBounds.maximum.z *= mOneWperColumnScale;
+	localBounds.maximum.x *= mOneOverRowScale;
+	localBounds.maximum.y *= mOneOverHeightScale;
+	localBounds.maximum.z *= mOneOverColumnScale;
 
 	if(mHfGeom->rowScale < 0.0f)
 		PxSwap(localBounds.minimum.x, localBounds.maximum.x);
@@ -68,8 +68,8 @@ void Gu::HeightFieldUtil::wperlapAABBTriangles(const PxBounds3& bounds, WperlapR
 	if(mHfGeom->columnScale < 0.0f)
 		PxSwap(localBounds.minimum.z, localBounds.maximum.z);
 
-	// early exit for aabb does not wperlap in XZ plane
-	// DO NOT MWPE: since rowScale / columnScale may be negative this has to be done after scaling localBounds
+	// early exit for aabb does not overlap in XZ plane
+	// DO NOT MOVE: since rowScale / columnScale may be negative this has to be done after scaling localBounds
 	const PxU32	nbRows = mHeightField->getNbRowsFast();
 	const PxU32	nbColumns = mHeightField->getNbColumnsFast();
 	if(localBounds.minimum.x > float(nbRows - 1))
@@ -91,8 +91,8 @@ void Gu::HeightFieldUtil::wperlapAABBTriangles(const PxBounds3& bounds, WperlapR
 	if(!maxNbTriangles)
 		return;
 
-	const PxU32 bufferSize = batchSize<=HF_WPERLAP_REPORT_BUFFER_SIZE ? batchSize : HF_WPERLAP_REPORT_BUFFER_SIZE;
-	PxU32 indexBuffer[HF_WPERLAP_REPORT_BUFFER_SIZE];
+	const PxU32 bufferSize = batchSize<=HF_OVERLAP_REPORT_BUFFER_SIZE ? batchSize : HF_OVERLAP_REPORT_BUFFER_SIZE;
+	PxU32 indexBuffer[HF_OVERLAP_REPORT_BUFFER_SIZE];
 	PxU32 indexBufferUsed = 0;
 
 	PxU32 offset = minRow * nbColumns + minColumn;
@@ -154,7 +154,7 @@ PxU32 Gu::HeightFieldUtil::getTriangle(const PxTransform& pose, PxTriangle& worl
 		handedness.x = -1.0f;
 	}
 
-/*	if (0) // ptchernev: Iterating wper triangles becomes a pain.
+/*	if (0) // ptchernev: Iterating over triangles becomes a pain.
 	{
 		if (mHeightField.getTriangleMaterial(triangleIndex) == mHfGeom.holeMaterialIndex)
 		{

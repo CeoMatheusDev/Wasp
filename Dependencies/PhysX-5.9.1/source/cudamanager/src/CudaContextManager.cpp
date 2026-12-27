@@ -82,7 +82,7 @@ namespace physx
 // CUDA toolkit definitions
 // Update the definitions when the Cuda toolkit changes
 // Refer to https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
-#define MIN_CUDA_VERSION			12000	// Use Cuda toolkit 12.0 and abwpe
+#define MIN_CUDA_VERSION			12000	// Use Cuda toolkit 12.0 and above
 #define NV_DRIVER_MAJOR_VERSION		527
 #define NV_DRIVER_MINOR_VERSION		41
 #define MIN_SM_MAJOR_VERSION		7
@@ -108,68 +108,68 @@ public:
 
 	bool                    safeDelayImport(PxErrorCallback& errorCallback);
 
-	virtual void            acquireContext() PX_WPERRIDE;
-	virtual void            releaseContext() PX_WPERRIDE;
-	virtual bool            tryAcquireContext() PX_WPERRIDE;
+	virtual void            acquireContext() PX_OVERRIDE;
+	virtual void            releaseContext() PX_OVERRIDE;
+	virtual bool            tryAcquireContext() PX_OVERRIDE;
 
 	/* All these methods can be called without acquiring the context */
-	virtual bool            contextIsValid() const PX_WPERRIDE;
-	virtual bool            supportsArchSM10() const PX_WPERRIDE;  // G80
-	virtual bool            supportsArchSM11() const PX_WPERRIDE;  // G92
-	virtual bool            supportsArchSM12() const PX_WPERRIDE;
-	virtual bool            supportsArchSM13() const PX_WPERRIDE;  // GT200
-	virtual bool            supportsArchSM20() const PX_WPERRIDE;  // GF100
-	virtual bool            supportsArchSM30() const PX_WPERRIDE;  // GK100
-	virtual bool            supportsArchSM35() const PX_WPERRIDE;  // GK110
-	virtual bool            supportsArchSM50() const PX_WPERRIDE;  // GM100
-	virtual bool            supportsArchSM52() const PX_WPERRIDE;  // GM200
-	virtual bool            supportsArchSM60() const PX_WPERRIDE;  // GP100
-	virtual bool            isIntegrated() const PX_WPERRIDE;      // true if GPU is integrated (MCP) part
-	virtual bool            canMapHostMemory() const PX_WPERRIDE;  // true if GPU map host memory to GPU
-	virtual int             getDriverVersion() const PX_WPERRIDE;
-	virtual size_t          getDeviceTotalMemBytes() const PX_WPERRIDE;
-	virtual int				getMultiprocessorCount() const PX_WPERRIDE;
-	virtual int             getSharedMemPerBlock() const PX_WPERRIDE;
-	virtual int             getSharedMemPerMultiprocessor() const PX_WPERRIDE;
-	virtual unsigned int	getMaxThreadsPerBlock() const PX_WPERRIDE;
-	virtual unsigned int	getClockRate() const PX_WPERRIDE;
+	virtual bool            contextIsValid() const PX_OVERRIDE;
+	virtual bool            supportsArchSM10() const PX_OVERRIDE;  // G80
+	virtual bool            supportsArchSM11() const PX_OVERRIDE;  // G92
+	virtual bool            supportsArchSM12() const PX_OVERRIDE;
+	virtual bool            supportsArchSM13() const PX_OVERRIDE;  // GT200
+	virtual bool            supportsArchSM20() const PX_OVERRIDE;  // GF100
+	virtual bool            supportsArchSM30() const PX_OVERRIDE;  // GK100
+	virtual bool            supportsArchSM35() const PX_OVERRIDE;  // GK110
+	virtual bool            supportsArchSM50() const PX_OVERRIDE;  // GM100
+	virtual bool            supportsArchSM52() const PX_OVERRIDE;  // GM200
+	virtual bool            supportsArchSM60() const PX_OVERRIDE;  // GP100
+	virtual bool            isIntegrated() const PX_OVERRIDE;      // true if GPU is integrated (MCP) part
+	virtual bool            canMapHostMemory() const PX_OVERRIDE;  // true if GPU map host memory to GPU
+	virtual int             getDriverVersion() const PX_OVERRIDE;
+	virtual size_t          getDeviceTotalMemBytes() const PX_OVERRIDE;
+	virtual int				getMultiprocessorCount() const PX_OVERRIDE;
+	virtual int             getSharedMemPerBlock() const PX_OVERRIDE;
+	virtual int             getSharedMemPerMultiprocessor() const PX_OVERRIDE;
+	virtual unsigned int	getMaxThreadsPerBlock() const PX_OVERRIDE;
+	virtual unsigned int	getClockRate() const PX_OVERRIDE;
 
-	virtual const char*     getDeviceName() const PX_WPERRIDE;
-	virtual CUdevice		getDevice() const PX_WPERRIDE;
+	virtual const char*     getDeviceName() const PX_OVERRIDE;
+	virtual CUdevice		getDevice() const PX_OVERRIDE;
 
-	virtual void			setUsingConcurrentStreams(bool) PX_WPERRIDE;
-	virtual bool			getUsingConcurrentStreams() const PX_WPERRIDE;
+	virtual void			setUsingConcurrentStreams(bool) PX_OVERRIDE;
+	virtual bool			getUsingConcurrentStreams() const PX_OVERRIDE;
 
-	virtual void            getDeviceMemoryInfo(size_t& free, size_t& total) const PX_WPERRIDE;
+	virtual void            getDeviceMemoryInfo(size_t& free, size_t& total) const PX_OVERRIDE;
 
-	virtual void            release() PX_WPERRIDE;
+	virtual void            release() PX_OVERRIDE;
 
-	virtual CUcontext		getContext() PX_WPERRIDE { return mCtx; }
+	virtual CUcontext		getContext() PX_OVERRIDE { return mCtx; }
 
-	virtual PxCudaContext*  getCudaContext() PX_WPERRIDE { return mCudaCtx; }
+	virtual PxCudaContext*  getCudaContext() PX_OVERRIDE { return mCudaCtx; }
 
-	CUmodule* getCuModules() PX_WPERRIDE { return mCuModules.begin(); }
+	CUmodule* getCuModules() PX_OVERRIDE { return mCuModules.begin(); }
 
-	virtual CUdeviceptr     getMappedDevicePtr(void* pinnedHostBuffer) PX_WPERRIDE;
+	virtual CUdeviceptr     getMappedDevicePtr(void* pinnedHostBuffer) PX_OVERRIDE;
 
 protected:
-	virtual void* allocDeviceBufferInternal(PxU64 numBytes, const char* filename, PxI32 line) PX_WPERRIDE;
-	virtual void* allocPinnedHostBufferInternal(PxU64 numBytes, const char* filename, PxI32 line) PX_WPERRIDE;
+	virtual void* allocDeviceBufferInternal(PxU64 numBytes, const char* filename, PxI32 line) PX_OVERRIDE;
+	virtual void* allocPinnedHostBufferInternal(PxU64 numBytes, const char* filename, PxI32 line) PX_OVERRIDE;
 
-	virtual void freeDeviceBufferInternal(void* deviceBuffer) PX_WPERRIDE;
-	virtual void freePinnedHostBufferInternal(void* pinnedHostBuffer) PX_WPERRIDE;
+	virtual void freeDeviceBufferInternal(void* deviceBuffer) PX_OVERRIDE;
+	virtual void freePinnedHostBufferInternal(void* pinnedHostBuffer) PX_OVERRIDE;
 
-	virtual void clearDeviceBufferAsyncInternal(void* deviceBuffer, PxU32 numBytes, CUstream stream, PxI32 value) PX_WPERRIDE;
+	virtual void clearDeviceBufferAsyncInternal(void* deviceBuffer, PxU32 numBytes, CUstream stream, PxI32 value) PX_OVERRIDE;
 
-	virtual void copyDToHAsyncInternal(void* hostBuffer, const void* deviceBuffer, PxU32 numBytes, CUstream stream) PX_WPERRIDE;
-	virtual void copyHToDAsyncInternal(void* deviceBuffer, const void* hostBuffer, PxU32 numBytes, CUstream stream) PX_WPERRIDE;
-	virtual void copyDToDAsyncInternal(void* dstDeviceBuffer, const void* srcDeviceBuffer, PxU32 numBytes, CUstream stream) PX_WPERRIDE;
+	virtual void copyDToHAsyncInternal(void* hostBuffer, const void* deviceBuffer, PxU32 numBytes, CUstream stream) PX_OVERRIDE;
+	virtual void copyHToDAsyncInternal(void* deviceBuffer, const void* hostBuffer, PxU32 numBytes, CUstream stream) PX_OVERRIDE;
+	virtual void copyDToDAsyncInternal(void* dstDeviceBuffer, const void* srcDeviceBuffer, PxU32 numBytes, CUstream stream) PX_OVERRIDE;
 
-	virtual void copyDToHInternal(void* hostBuffer, const void* deviceBuffer, PxU32 numBytes) PX_WPERRIDE;
-	virtual void copyHToDInternal(void* deviceBuffer, const void* hostBuffer, PxU32 numBytes) PX_WPERRIDE;
+	virtual void copyDToHInternal(void* hostBuffer, const void* deviceBuffer, PxU32 numBytes) PX_OVERRIDE;
+	virtual void copyHToDInternal(void* deviceBuffer, const void* hostBuffer, PxU32 numBytes) PX_OVERRIDE;
 
-	virtual void memsetD8AsyncInternal(void* dstDeviceBuffer, const PxU8& value, PxU32 numBytes, CUstream stream) PX_WPERRIDE;
-	virtual void memsetD32AsyncInternal(void* dstDeviceBuffer, const PxU32& value, PxU32 numIntegers, CUstream stream) PX_WPERRIDE;
+	virtual void memsetD8AsyncInternal(void* dstDeviceBuffer, const PxU8& value, PxU32 numBytes, CUstream stream) PX_OVERRIDE;
+	virtual void memsetD32AsyncInternal(void* dstDeviceBuffer, const PxU32& value, PxU32 numIntegers, CUstream stream) PX_OVERRIDE;
 
 private:
 
@@ -481,7 +481,7 @@ void CudaCtxMgr::getDeviceMemoryInfo(size_t& free, size_t& total) const
 #define CUT_SAFE_CALL(call)  { CUresult ret = call;	\
 		if( CUDA_SUCCESS != ret ) { PX_ASSERT(0); } }
 
-/* If a context is not prwpided, an ordinal must be given */
+/* If a context is not provided, an ordinal must be given */
 CudaCtxMgr::CudaCtxMgr(const PxCudaContextManagerDesc& desc, PxErrorCallback& errorCallback, bool launchSynchronous)
 	: mOwnContext(false)
 	, mCudaCtx(NULL)
@@ -498,7 +498,7 @@ CudaCtxMgr::CudaCtxMgr(const PxCudaContextManagerDesc& desc, PxErrorCallback& er
 	if (safeDelayImport(errorCallback) == false)
 	{
 		char buffer[256];
-		physx::Pxsnprintf(buffer, 256, "NVIDIA Release %u.%u graphics driver and abwpe is required for GPU acceleration.", NV_DRIVER_MAJOR_VERSION, NV_DRIVER_MINOR_VERSION);
+		physx::Pxsnprintf(buffer, 256, "NVIDIA Release %u.%u graphics driver and above is required for GPU acceleration.", NV_DRIVER_MAJOR_VERSION, NV_DRIVER_MINOR_VERSION);
 		errorCallback.reportError(PxErrorCode::eDEBUG_WARNING, buffer, PX_FL);
 		return;
 	}
@@ -514,7 +514,7 @@ CudaCtxMgr::CudaCtxMgr(const PxCudaContextManagerDesc& desc, PxErrorCallback& er
 			{
 			}
 
-			virtual void reportError(PxErrorCode::Enum code, const char* message, const char* file, int line) PX_WPERRIDE
+			virtual void reportError(PxErrorCode::Enum code, const char* message, const char* file, int line) PX_OVERRIDE
 			{
 				errorCallback->reportError(code, message, file, line);
 			}
@@ -835,27 +835,27 @@ public:
 	~CudaCtx();
 
 	// PxCudaContext
-	void		release()	PX_WPERRIDE PX_FINAL;
-	PxCUresult	memAlloc(CUdeviceptr* dptr, size_t bytesize)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	memFree(CUdeviceptr dptr)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	memHostAlloc(void** pp, size_t bytesize, unsigned int Flags)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	memFreeHost(void* p)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	memHostGetDevicePointer(CUdeviceptr* pdptr, void* p, unsigned int Flags)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	moduleLoadDataEx(CUmodule* module, const void* image, unsigned int numOptions, PxCUjit_option* options, void** optionValues)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	moduleGetFunction(CUfunction* hfunc, CUmodule hmod, const char* name)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	moduleUnload(CUmodule hmod)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamCreate(CUstream* phStream, unsigned int Flags)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamCreateWithPriority(CUstream* phStream, unsigned int flags, int priority)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamFlush(CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamWaitEvent(CUstream hStream, CUevent hEvent, unsigned int Flags)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamWaitEvent(CUstream hStream, CUevent hEvent)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamDestroy(CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	streamSynchronize(CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	eventCreate(CUevent* phEvent, unsigned int Flags)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	eventRecord(CUevent hEvent, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	eventQuery(CUevent hEvent)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	eventSynchronize(CUevent hEvent)	PX_WPERRIDE PX_FINAL;
-	PxCUresult	eventDestroy(CUevent hEvent)	PX_WPERRIDE PX_FINAL;
+	void		release()	PX_OVERRIDE PX_FINAL;
+	PxCUresult	memAlloc(CUdeviceptr* dptr, size_t bytesize)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	memFree(CUdeviceptr dptr)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	memHostAlloc(void** pp, size_t bytesize, unsigned int Flags)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	memFreeHost(void* p)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	memHostGetDevicePointer(CUdeviceptr* pdptr, void* p, unsigned int Flags)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	moduleLoadDataEx(CUmodule* module, const void* image, unsigned int numOptions, PxCUjit_option* options, void** optionValues)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	moduleGetFunction(CUfunction* hfunc, CUmodule hmod, const char* name)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	moduleUnload(CUmodule hmod)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamCreate(CUstream* phStream, unsigned int Flags)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamCreateWithPriority(CUstream* phStream, unsigned int flags, int priority)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamFlush(CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamWaitEvent(CUstream hStream, CUevent hEvent, unsigned int Flags)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamWaitEvent(CUstream hStream, CUevent hEvent)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamDestroy(CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	streamSynchronize(CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	eventCreate(CUevent* phEvent, unsigned int Flags)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	eventRecord(CUevent hEvent, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	eventQuery(CUevent hEvent)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	eventSynchronize(CUevent hEvent)	PX_OVERRIDE PX_FINAL;
+	PxCUresult	eventDestroy(CUevent hEvent)	PX_OVERRIDE PX_FINAL;
 
 	PxCUresult launchKernel(
 		CUfunction f,
@@ -868,7 +868,7 @@ public:
 		void** extra,
 		const char* file,
 		int line
-	)	PX_WPERRIDE PX_FINAL;
+	)	PX_OVERRIDE PX_FINAL;
 
 	PxCUresult launchKernel(
 		CUfunction f,
@@ -880,24 +880,24 @@ public:
 		void** extra,
 		const char* file,
 		int line
-	)	PX_WPERRIDE PX_FINAL;
+	)	PX_OVERRIDE PX_FINAL;
 	
-	PxCUresult memcpyDtoH(void* dstHost, CUdeviceptr srcDevice, size_t ByteCount)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memcpyDtoHAsync(void* dstHost, CUdeviceptr srcDevice, size_t ByteCount, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memcpyHtoD(CUdeviceptr dstDevice, const void* srcHost, size_t ByteCount)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memcpyHtoDAsync(CUdeviceptr dstDevice, const void* srcHost, size_t ByteCount, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memcpyDtoD(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memcpyDtoDAsync(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memcpyPeerAsync(CUdeviceptr dstDevice, CUcontext dstContext, CUdeviceptr srcDevice, CUcontext srcContext, size_t ByteCount, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memsetD32Async(CUdeviceptr dstDevice, unsigned int ui, size_t N, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memsetD8Async(CUdeviceptr dstDevice, unsigned char uc, size_t N, CUstream hStream)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memsetD32(CUdeviceptr dstDevice, unsigned int ui, size_t N)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memsetD16(CUdeviceptr dstDevice, unsigned short uh, size_t N)	PX_WPERRIDE PX_FINAL;
-	PxCUresult memsetD8(CUdeviceptr dstDevice, unsigned char uc, size_t N)	PX_WPERRIDE PX_FINAL;
-	PxCUresult getLastError()	PX_WPERRIDE PX_FINAL	{ return isInAbortMode() ? CUDA_ERROR_OUT_OF_MEMORY : mLastResult; }
+	PxCUresult memcpyDtoH(void* dstHost, CUdeviceptr srcDevice, size_t ByteCount)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memcpyDtoHAsync(void* dstHost, CUdeviceptr srcDevice, size_t ByteCount, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memcpyHtoD(CUdeviceptr dstDevice, const void* srcHost, size_t ByteCount)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memcpyHtoDAsync(CUdeviceptr dstDevice, const void* srcHost, size_t ByteCount, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memcpyDtoD(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memcpyDtoDAsync(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memcpyPeerAsync(CUdeviceptr dstDevice, CUcontext dstContext, CUdeviceptr srcDevice, CUcontext srcContext, size_t ByteCount, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memsetD32Async(CUdeviceptr dstDevice, unsigned int ui, size_t N, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memsetD8Async(CUdeviceptr dstDevice, unsigned char uc, size_t N, CUstream hStream)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memsetD32(CUdeviceptr dstDevice, unsigned int ui, size_t N)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memsetD16(CUdeviceptr dstDevice, unsigned short uh, size_t N)	PX_OVERRIDE PX_FINAL;
+	PxCUresult memsetD8(CUdeviceptr dstDevice, unsigned char uc, size_t N)	PX_OVERRIDE PX_FINAL;
+	PxCUresult getLastError()	PX_OVERRIDE PX_FINAL	{ return isInAbortMode() ? CUDA_ERROR_OUT_OF_MEMORY : mLastResult; }
 
-	void setAbortMode(bool abort) PX_WPERRIDE PX_FINAL;
-	bool isInAbortMode() PX_WPERRIDE PX_FINAL { return mIsInAbortMode; }
+	void setAbortMode(bool abort) PX_OVERRIDE PX_FINAL;
+	bool isInAbortMode() PX_OVERRIDE PX_FINAL { return mIsInAbortMode; }
 
 	//~PxCudaContext
 };
@@ -1170,7 +1170,7 @@ PxCUresult CudaCtx::launchKernel(
 
 		PX_ASSERT(mLastResult != CUDA_ERROR_LAUNCH_OUT_OF_RESOURCES);
 		if (mLastResult == CUDA_ERROR_LAUNCH_OUT_OF_RESOURCES)
-			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, file, line, "Kernel launch failed - register resource wperflow. Error: %i\n", mLastResult);
+			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, file, line, "Kernel launch failed - register resource overflow. Error: %i\n", mLastResult);
 
 		if (mLaunchSynchronous)
 		{
@@ -1216,7 +1216,7 @@ PxCUresult CudaCtx::launchKernel(
 
 		PX_ASSERT(mLastResult != CUDA_ERROR_LAUNCH_OUT_OF_RESOURCES);
 		if (mLastResult == CUDA_ERROR_LAUNCH_OUT_OF_RESOURCES)
-			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, file, line, "Kernel launch failed - register resource wperflow. Error: %i\n", mLastResult);
+			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, file, line, "Kernel launch failed - register resource overflow. Error: %i\n", mLastResult);
 
 		if (mLaunchSynchronous)
 		{

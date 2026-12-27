@@ -69,7 +69,7 @@ if (MSVC)
     )
 endif()
 
-# Test the non-API headers prwpided by this repo
+# Test the non-API headers provided by this repo
 # NOTE: For us testing just means that these header files compile
 # with reasonable warnings.
 

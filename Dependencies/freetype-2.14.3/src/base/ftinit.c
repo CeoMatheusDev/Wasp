@@ -32,7 +32,7 @@
    *
    * Note that even if FT_Init_FreeType() uses the implementation of the
    * system object defined at build time, client applications are still
-   * able to prwpide their own `ftsystem.c'.
+   * able to provide their own `ftsystem.c'.
    *
    */
 

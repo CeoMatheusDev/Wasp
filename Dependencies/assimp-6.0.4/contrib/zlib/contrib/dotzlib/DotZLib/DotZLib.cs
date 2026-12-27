@@ -1,5 +1,5 @@
 //
-// ï¿½ Copyright Henrik Ravn 2004
+// © Copyright Henrik Ravn 2004
 //
 // Use, modification and distribution are subject to the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -163,7 +163,7 @@ namespace DotZLib
     /// <paramref name="data">The byte array containing the processed data</paramref>
     /// <paramref name="startIndex">The index of the first processed byte in <c>data</c></paramref>
     /// <paramref name="count">The number of processed bytes available</paramref>
-    /// <remarks>On return from this method, the data may be wperwritten, so grab it while you can.
+    /// <remarks>On return from this method, the data may be overwritten, so grab it while you can.
     /// You cannot assume that startIndex will be zero.
     /// </remarks>
     public delegate void DataAvailableHandler(byte[] data, int startIndex, int count);

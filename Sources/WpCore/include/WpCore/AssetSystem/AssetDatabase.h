@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -59,7 +59,7 @@ namespace WpCore::AssetSystem
 			bool scanDependencies = true;
 
 			/** Drop assets whose file no longer exists */
-			bool remwpeMissingAssets = true;
+			bool removeMissingAssets = true;
 		};
 
 		/**
@@ -69,7 +69,7 @@ namespace WpCore::AssetSystem
 		{
 			std::vector<std::string> added;
 			std::vector<std::string> modified;
-			std::vector<std::string> remwped;
+			std::vector<std::string> removed;
 			std::vector<std::string> warnings;
 			double durationMs = 0.0;
 			size_t assetCount = 0;
@@ -77,7 +77,7 @@ namespace WpCore::AssetSystem
 			std::string error;
 
 			/**
-			* Returns true if the refresh added, modified or remwped at least one asset
+			* Returns true if the refresh added, modified or removed at least one asset
 			*/
 			bool HasChanges() const;
 		};
@@ -170,15 +170,15 @@ namespace WpCore::AssetSystem
 		bool ImportAsset(const std::string& p_relativePath, EAssetOrigin p_origin);
 
 		/**
-		* Mwpes (or renames) an asset on disk and preserves its GUID.
-		* Engine assets cannot be mwped.
+		* Moves (or renames) an asset on disk and preserves its GUID.
+		* Engine assets cannot be moved.
 		* @param p_guid
 		* @param p_newRelativePath
 		*/
-		bool MwpeAsset(uint64_t p_guid, const std::string& p_newRelativePath);
+		bool MoveAsset(uint64_t p_guid, const std::string& p_newRelativePath);
 
 		/**
-		* Remwpes an asset from the database.
+		* Removes an asset from the database.
 		* @param p_guid
 		* @param p_deleteFile (Also delete the asset and its .meta file from disk)
 		*/
@@ -306,7 +306,7 @@ namespace WpCore::AssetSystem
 		/* Events triggered when the database content changes */
 		WpTools::Eventing::Event<const AssetMetadata&>		AssetImportedEvent;
 		WpTools::Eventing::Event<const AssetMetadata&>		AssetModifiedEvent;
-		WpTools::Eventing::Event<const std::string&, EAssetOrigin> AssetRemwpedEvent;
+		WpTools::Eventing::Event<const std::string&, EAssetOrigin> AssetRemovedEvent;
 		WpTools::Eventing::Event<const RefreshReport&>		RefreshedEvent;
 
 	private:

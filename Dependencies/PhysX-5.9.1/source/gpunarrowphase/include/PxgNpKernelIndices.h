@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@ namespace physx
 	{
 		enum
 		{
-			REMWPE_CONTACT_MANAGERS		= 512,
+			REMOVE_CONTACT_MANAGERS		= 512,
 			COMPACT_LOST_FOUND_PAIRS    = 512,
 			FINISH_CONTACTS    = 128,
 			EARLY_OUT_KERNEL = 128,
@@ -33,7 +33,7 @@ namespace physx
 	{
 		enum
 		{
-			REMWPE_CONTACT_MANAGERS		= 32,
+			REMOVE_CONTACT_MANAGERS		= 32,
 			COMPACT_LOST_FOUND_PAIRS    = 32,
 			EARLY_OUT_KERNEL = 32,
 			COLLIDE_KERNEL = 32,

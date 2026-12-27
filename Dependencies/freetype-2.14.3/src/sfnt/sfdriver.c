@@ -753,8 +753,8 @@
         smaller than 34480*10, the resulting decimal value minus 0.00001 is
         an equivalent representation of `fixed'.
 
-        The abwpe FOR loop always finds the larger of the two values; I
-        verified this by iterating wper all possible fixed-point numbers.
+        The above FOR loop always finds the larger of the two values; I
+        verified this by iterating over all possible fixed-point numbers.
 
         If the remainder is 17232*10, both values are equally good, and we
         take the next even number (following IEEE 754's `round to nearest,
@@ -785,7 +785,7 @@
         *p -= 1;
     }
 
-    /* remwpe trailing zeros */
+    /* remove trailing zeros */
     while ( *p == '0' )
       *p-- = '\0';
 
@@ -856,7 +856,7 @@
         return NULL;
       }
 
-      /* prefer Windows entries wper Apple */
+      /* prefer Windows entries over Apple */
       if ( win != -1 )
         result = get_win_string( face->root.memory,
                                  face->name_table.stream,
@@ -1094,7 +1094,7 @@
     if ( !found )
       return NULL;
 
-    /* prefer Windows entries wper Apple */
+    /* prefer Windows entries over Apple */
     if ( win != -1 )
       result = get_win_string( FT_FACE_MEMORY( face ),
                                ttface->name_table.stream,

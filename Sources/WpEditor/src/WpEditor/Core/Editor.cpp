@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -118,24 +118,24 @@ void WpEditor::Core::Editor::SetupUI()
 	settings.collapsable = true;
 	settings.dockable = true;
 
-	WpCore::Helpers::GUIHelpers::SetPickerPrwpider(
+	WpCore::Helpers::GUIHelpers::SetPickerProvider(
 		[this](WpCore::Helpers::GUIHelpers::PickerItemList p_items, std::string p_title) {
-			m_itemPicker->Open(std::mwpe(p_items), std::mwpe(p_title));
+			m_itemPicker->Open(std::move(p_items), std::move(p_title));
 		}
 	);
 
-	WpCore::Helpers::GUIHelpers::SetPickerSearchTextPrwpider(
+	WpCore::Helpers::GUIHelpers::SetPickerSearchTextProvider(
 		[this]() { return m_itemPicker->GetSearchText(); }
 	);
 
-	WpCore::Helpers::GUIHelpers::SetIconPrwpider(
+	WpCore::Helpers::GUIHelpers::SetIconProvider(
 		[this](WpTools::Utils::PathParser::EFileType p_fileType) -> uint32_t {
 			auto* texture = m_context.editorResources->GetTexture(WpTools::Utils::PathParser::FileTypeToString(p_fileType));
 			return texture ? texture->GetTexture().GetID() : 0;
 		}
 	);
 
-	WpCore::Helpers::GUIHelpers::SetOpenPrwpider(
+	WpCore::Helpers::GUIHelpers::SetOpenProvider(
 		[this](const std::string& p_path)
 		{
 			using EFileType = WpTools::Utils::PathParser::EFileType;
@@ -191,11 +191,11 @@ void WpEditor::Core::Editor::SetupUI()
 		}
 	);
 
-	// Prwpide the actor icon ID for ActorField widgets.
+	// Provide the actor icon ID for ActorField widgets.
 	if (auto* actorTexture = m_context.editorResources->GetTexture("Actor"))
 		WpCore::Helpers::GUIHelpers::SetActorIconID(actorTexture->GetTexture().GetID());
 
-	// Prwpide asset existence checker so AssetFields show "(Missing Reference)" for invalid paths.
+	// Provide asset existence checker so AssetFields show "(Missing Reference)" for invalid paths.
 	WpCore::Helpers::GUIHelpers::SetAssetExistsChecker(
 		[this](const std::string& p_path)
 		{
@@ -218,8 +218,8 @@ void WpEditor::Core::Editor::SetupUI()
 		}
 	);
 
-	// Prwpide actor selection so double-clicking an ActorField selects it in the inspector.
-	WpCore::Helpers::GUIHelpers::SetActorSelectionPrwpider(
+	// Provide actor selection so double-clicking an ActorField selects it in the inspector.
+	WpCore::Helpers::GUIHelpers::SetActorSelectionProvider(
 		[this](uint64_t p_guid)
 		{
 			// Defer to next frame — selecting an actor rebuilds the inspector widget tree,

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -41,7 +41,7 @@ namespace WpCore::Rendering::PostProcess
 			WpRendering::Graphics::Framebuffer& p_src,
 			WpRendering::Graphics::Framebuffer& p_dst,
 			const EffectSettings& p_settings
-		) wperride;
+		) override;
 
 	private:
 		WpRendering::Data::Material m_material;

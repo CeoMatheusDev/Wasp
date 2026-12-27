@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2014 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -98,7 +98,7 @@ namespace SoLoud
 
         // Called in the event of a critical error during voice processing,
         // such as a failing xAPO or an error from the hardware XMA decoder.
-        // The voice may have to be destroyed and re-created to recwper from
+        // The voice may have to be destroyed and re-created to recover from
         // the error.  The callback arguments report which buffer was being
         // processed when the error occurred, and its HRESULT code.
         void __stdcall OnVoiceError(void *aBufferContext, HRESULT aError) {}

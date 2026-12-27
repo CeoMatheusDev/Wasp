@@ -6,7 +6,7 @@ gl_FragCoord origin is upper left
 0:19    Function Parameters: 
 0:20    Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp uint)
+0:20        move second child to first child ( temp highp uint)
 0:20          'j' ( temp highp uint)
 0:20          add ( temp highp uint)
 0:20            AtomicAdd ( global highp uint)
@@ -27,7 +27,7 @@ gl_FragCoord origin is upper left
 0:20              Constant:
 0:20                1 (const uint)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp highp 4-component vector of float)
+0:21        move second child to first child ( temp highp 4-component vector of float)
 0:21          'v' ( temp highp 4-component vector of float)
 0:21          add ( temp highp 4-component vector of float)
 0:21            add ( temp highp 4-component vector of float)
@@ -81,7 +81,7 @@ gl_FragCoord origin is upper left
 0:26  Function Definition: main( ( global void)
 0:26    Function Parameters: 
 0:27    Sequence
-0:27      mwpe second child to first child ( temp highp 4-component vector of float)
+0:27      move second child to first child ( temp highp 4-component vector of float)
 0:27        'o' ( out highp 4-component vector of float)
 0:27        add ( temp highp 4-component vector of float)
 0:27          Function Call: foo( ( global highp 4-component vector of float)
@@ -99,7 +99,7 @@ gl_FragCoord origin is upper left
 0:14    Function Parameters: 
 0:15    Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp highp uint)
+0:15        move second child to first child ( temp highp uint)
 0:15          'j' ( temp highp uint)
 0:15          add ( temp highp uint)
 0:15            AtomicAdd ( global highp uint)
@@ -120,7 +120,7 @@ gl_FragCoord origin is upper left
 0:15              Constant:
 0:15                1 (const uint)
 0:16      Sequence
-0:16        mwpe second child to first child ( temp highp 4-component vector of float)
+0:16        move second child to first child ( temp highp 4-component vector of float)
 0:16          'v' ( temp highp 4-component vector of float)
 0:16          add ( temp highp 4-component vector of float)
 0:16            add ( temp highp 4-component vector of float)
@@ -186,7 +186,7 @@ gl_FragCoord origin is upper left
 0:19    Function Parameters: 
 0:20    Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp uint)
+0:20        move second child to first child ( temp highp uint)
 0:20          'j' ( temp highp uint)
 0:20          add ( temp highp uint)
 0:20            AtomicAdd ( global highp uint)
@@ -207,7 +207,7 @@ gl_FragCoord origin is upper left
 0:20              Constant:
 0:20                1 (const uint)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp highp 4-component vector of float)
+0:21        move second child to first child ( temp highp 4-component vector of float)
 0:21          'v' ( temp highp 4-component vector of float)
 0:21          add ( temp highp 4-component vector of float)
 0:21            add ( temp highp 4-component vector of float)
@@ -261,7 +261,7 @@ gl_FragCoord origin is upper left
 0:26  Function Definition: main( ( global void)
 0:26    Function Parameters: 
 0:27    Sequence
-0:27      mwpe second child to first child ( temp highp 4-component vector of float)
+0:27      move second child to first child ( temp highp 4-component vector of float)
 0:27        'o' ( out highp 4-component vector of float)
 0:27        add ( temp highp 4-component vector of float)
 0:27          Function Call: foo( ( global highp 4-component vector of float)
@@ -270,7 +270,7 @@ gl_FragCoord origin is upper left
 0:14    Function Parameters: 
 0:15    Sequence
 0:15      Sequence
-0:15        mwpe second child to first child ( temp highp uint)
+0:15        move second child to first child ( temp highp uint)
 0:15          'j' ( temp highp uint)
 0:15          add ( temp highp uint)
 0:15            AtomicAdd ( global highp uint)
@@ -291,7 +291,7 @@ gl_FragCoord origin is upper left
 0:15              Constant:
 0:15                1 (const uint)
 0:16      Sequence
-0:16        mwpe second child to first child ( temp highp 4-component vector of float)
+0:16        move second child to first child ( temp highp 4-component vector of float)
 0:16          'v' ( temp highp 4-component vector of float)
 0:16          add ( temp highp 4-component vector of float)
 0:16            add ( temp highp 4-component vector of float)

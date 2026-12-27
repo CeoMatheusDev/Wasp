@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ using namespace Cm;
 
 ///////////////////////////////////////////////////////////////////////////////
 
-// PT: these two functions mwped from cooking
+// PT: these two functions moved from cooking
 
 bool BVHData::build(PxU32 nbBounds, const void* boundsData, PxU32 boundsStride, float enlargement, PxU32 nbPrimsPerLeaf, BVHBuildStrategy bs)
 {
@@ -65,7 +65,7 @@ bool BVHData::build(PxU32 nbBounds, const void* boundsData, PxU32 boundsStride, 
 	return true;
 }
 
-// A.B. mwpe to load code
+// A.B. move to load code
 #define PX_BVH_STRUCTURE_VERSION 1
 
 bool BVHData::save(PxOutputStream& stream, bool endian) const
@@ -127,7 +127,7 @@ bool BVH::init(PxU32 nbPrims, AABBTreeBounds* bounds, const void* boundsData, Px
 
 	if(bounds)
 	{
-		mData.mBounds.mwpeFrom(*bounds);
+		mData.mBounds.moveFrom(*bounds);
 	}
 	else
 	{
@@ -265,9 +265,9 @@ bool BVH::raycast(const PxVec3& origin, const PxVec3& unitDir, float distance, R
 
 namespace
 {
-	struct WperlapAdapter
+	struct OverlapAdapter
 	{
-		WperlapAdapter(PxBVH::WperlapCallback& cb) : mCallback(cb), mAbort(false)	{}
+		OverlapAdapter(PxBVH::OverlapCallback& cb) : mCallback(cb), mAbort(false)	{}
 		PX_FORCE_INLINE bool invoke(PxU32 index)
 		{
 			if(mAbort || !mCallback.reportHit(index))
@@ -277,17 +277,17 @@ namespace
 			}
 			return true;
 		}
-		PxBVH::WperlapCallback& mCallback;
+		PxBVH::OverlapCallback& mCallback;
 		bool					mAbort;
-		PX_NOCOPY(WperlapAdapter)
+		PX_NOCOPY(OverlapAdapter)
 	};
 }
 
-bool BVH::wperlap(const ShapeData& queryVolume, WperlapCallback& cb, PxGeometryQueryFlags flags) const
+bool BVH::overlap(const ShapeData& queryVolume, OverlapCallback& cb, PxGeometryQueryFlags flags) const
 {
 	PX_SIMD_GUARD_CNDT(flags & PxGeometryQueryFlag::eSIMD_GUARD)
 
-	WperlapAdapter oa(cb);
+	OverlapAdapter oa(cb);
 
 	switch(queryVolume.getType())
 	{
@@ -297,53 +297,53 @@ bool BVH::wperlap(const ShapeData& queryVolume, WperlapCallback& cb, PxGeometryQ
 			{
 				const DefaultOBBAABBTest test(queryVolume);
 				if(mData.mIndices)
-					return AABBTreeWperlap<true, OBBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+					return AABBTreeOverlap<true, OBBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 				else
-					return AABBTreeWperlap<false, OBBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+					return AABBTreeOverlap<false, OBBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 			}
 			else
 			{
 				const DefaultAABBAABBTest test(queryVolume);
 				if(mData.mIndices)
-					return AABBTreeWperlap<true, AABBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+					return AABBTreeOverlap<true, AABBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 				else
-					return AABBTreeWperlap<false, AABBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+					return AABBTreeOverlap<false, AABBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 			}
 		}
 		case PxGeometryType::eCAPSULE:
 		{
 			const DefaultCapsuleAABBTest test(queryVolume, 1.0f);
 			if(mData.mIndices)
-				return AABBTreeWperlap<true, CapsuleAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+				return AABBTreeOverlap<true, CapsuleAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 			else
-				return AABBTreeWperlap<false, CapsuleAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+				return AABBTreeOverlap<false, CapsuleAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 		}
 		case PxGeometryType::eSPHERE:
 		{
 			const DefaultSphereAABBTest test(queryVolume);
 			if(mData.mIndices)
-				return AABBTreeWperlap<true, SphereAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+				return AABBTreeOverlap<true, SphereAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 			else
-				return AABBTreeWperlap<false, SphereAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+				return AABBTreeOverlap<false, SphereAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 		}
 		case PxGeometryType::eCONVEXMESH:
 		{
 			const DefaultOBBAABBTest test(queryVolume);
 			if(mData.mIndices)
-				return AABBTreeWperlap<true, OBBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+				return AABBTreeOverlap<true, OBBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 			else
-				return AABBTreeWperlap<false, OBBAABBTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+				return AABBTreeOverlap<false, OBBAABBTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 		}
 	default:
-		PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+		PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 	}
 	return false;
 }
 
-bool BVH::wperlap(const PxGeometry& geom, const PxTransform& pose, WperlapCallback& cb, PxGeometryQueryFlags flags) const
+bool BVH::overlap(const PxGeometry& geom, const PxTransform& pose, OverlapCallback& cb, PxGeometryQueryFlags flags) const
 {
 	const ShapeData queryVolume(geom, pose, 0.0f);
-	return wperlap(queryVolume, cb, flags);
+	return overlap(queryVolume, cb, flags);
 }
 
 bool BVH::sweep(const ShapeData& queryVolume, const PxVec3& unitDir, float distance, RaycastCallback& cb, PxGeometryQueryFlags flags) const
@@ -366,7 +366,7 @@ bool BVH::sweep(const PxGeometry& geom, const PxTransform& pose, const PxVec3& u
 
 namespace
 {
-	PX_FORCE_INLINE bool planesAABBWperlap(const PxVec3& m, const PxVec3& d, const PxPlane* p, PxU32& outClipMask, PxU32 inClipMask)
+	PX_FORCE_INLINE bool planesAABBOverlap(const PxVec3& m, const PxVec3& d, const PxPlane* p, PxU32& outClipMask, PxU32 inClipMask)
 	{
 		PxU32 mask = 1;
 		PxU32 tmpOutClipMask = 0;
@@ -404,10 +404,10 @@ namespace
 			V3StoreU(boxCenter, center);
 			V3StoreU(boxExtents, extents);
 
-			if(!planesAABBWperlap(center, extents, mPlanes, mOutClipMask, mMask))
+			if(!planesAABBOverlap(center, extents, mPlanes, mOutClipMask, mMask))
 				return PxIntFalse;
 
-			// PT: unfortunately the AABBTreeWperlap template doesn't support this case where we know we can
+			// PT: unfortunately the AABBTreeOverlap template doesn't support this case where we know we can
 			// immediately dump the rest of the tree (i.e. the old "containment tests" in Opcode). We might
 			// want to revisit this at some point.
 			//
@@ -430,7 +430,7 @@ namespace
 	};
 }
 
-static bool dumpNode(WperlapAdapter& oa, const BVHNode* const nodeBase, const BVHNode* node0, const PxU32* indices)
+static bool dumpNode(OverlapAdapter& oa, const BVHNode* const nodeBase, const BVHNode* node0, const PxU32* indices)
 {
 	PxInlineArray<const BVHNode*, RAW_TRAVERSAL_STACK_SIZE> stack;
 	stack.forceSize_Unsafe(RAW_TRAVERSAL_STACK_SIZE);
@@ -468,20 +468,20 @@ static bool dumpNode(WperlapAdapter& oa, const BVHNode* const nodeBase, const BV
 	return true;
 }
 
-bool BVH::cull(PxU32 nbPlanes, const PxPlane* planes, WperlapCallback& cb, PxGeometryQueryFlags flags) const
+bool BVH::cull(PxU32 nbPlanes, const PxPlane* planes, OverlapCallback& cb, PxGeometryQueryFlags flags) const
 {
 	PX_SIMD_GUARD_CNDT(flags & PxGeometryQueryFlag::eSIMD_GUARD)
 
-	WperlapAdapter oa(cb);
+	OverlapAdapter oa(cb);
 	const FrustumTest test(nbPlanes, planes);
 
 	if(0)
 	{
 		// PT: this vanilla codepath is slower
 		if(mData.mIndices)
-			return AABBTreeWperlap<true, FrustumTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+			return AABBTreeOverlap<true, FrustumTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 		else
-			return AABBTreeWperlap<false, FrustumTest, BVHTree, BVHNode, WperlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
+			return AABBTreeOverlap<false, FrustumTest, BVHTree, BVHNode, OverlapAdapter>()(mData.mBounds, BVHTree(mData), test, oa);
 	}
 	else
 	{
@@ -595,7 +595,7 @@ void BVH::partialRefit()
 
 bool BVH::traverse(TraversalCallback& cb) const
 {
-	// PT: copy-pasted from AABBTreeWperlap and modified
+	// PT: copy-pasted from AABBTreeOverlap and modified
 
 	PxInlineArray<const BVHNode*, RAW_TRAVERSAL_STACK_SIZE> stack;
 	stack.forceSize_Unsafe(RAW_TRAVERSAL_STACK_SIZE);
@@ -802,7 +802,7 @@ static bool BVH_BVH(PxReportCallback<PxGeomIndexPair>& callback, const BVH& tree
 	}
 }
 
-bool physx::PxFindWperlap(PxReportCallback<PxGeomIndexPair>& callback, const PxBVH& bvh0, const PxBVH& bvh1)
+bool physx::PxFindOverlap(PxReportCallback<PxGeomIndexPair>& callback, const PxBVH& bvh0, const PxBVH& bvh1)
 {
 	PX_SIMD_GUARD
 

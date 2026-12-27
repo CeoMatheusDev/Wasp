@@ -145,7 +145,7 @@ ELSE(CMAKE_CL_64)
 ENDIF(CMAKE_CL_64)
 
 
-# remwpes characters from the version string and leaves just numbers
+# removes characters from the version string and leaves just numbers
 FUNCTION(StripPackmanVersion IN_VERSION _OUTPUT_VERSION)
 
   STRING(REGEX REPLACE "([^0-9.])" ""

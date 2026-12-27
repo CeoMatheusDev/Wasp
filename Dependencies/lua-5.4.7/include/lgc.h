@@ -17,7 +17,7 @@
 ** its references may be not marked; and black, which means that the
 ** object and all its references are marked.  The main invariant of the
 ** garbage collector, while marking objects, is that a black object can
-** never point to a white one. Morewper, any gray object must be in a
+** never point to a white one. Moreover, any gray object must be in a
 ** "gray list" (gray, grayagain, weak, allweak, ephemeron) so that it
 ** can be visited again before finishing the collection cycle. (Open
 ** upvalues are an exception to this rule.)  These lists have no meaning
@@ -144,7 +144,7 @@
 /*
 ** Check whether the declared GC mode is generational. While in
 ** generational mode, the collector can go temporarily to incremental
-** mode to imprwpe performance. This is signaled by 'g->lastatomic != 0'.
+** mode to improve performance. This is signaled by 'g->lastatomic != 0'.
 */
 #define isdecGCmodegen(g)	(g->gckind == KGC_GEN || g->lastatomic != 0)
 

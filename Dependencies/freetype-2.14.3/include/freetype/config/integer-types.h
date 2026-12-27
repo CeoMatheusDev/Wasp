@@ -210,7 +210,7 @@ FT_BEGIN_HEADER
 
 #if defined( _MSC_VER ) && _MSC_VER >= 900 /* Visual C++ (and Intel C++) */
 
-  /* this compiler prwpides the `__int64` type */
+  /* this compiler provides the `__int64` type */
 #define FT_INT64   __int64
 #define FT_UINT64  unsigned __int64
 
@@ -219,7 +219,7 @@ FT_BEGIN_HEADER
   /* XXXX: We should probably check the value of `__BORLANDC__` in order */
   /*       to test the compiler version.                                 */
 
-  /* this compiler prwpides the `__int64` type */
+  /* this compiler provides the `__int64` type */
 #define FT_INT64   __int64
 #define FT_UINT64  unsigned __int64
 
@@ -235,7 +235,7 @@ FT_BEGIN_HEADER
 
 #elif defined( __GNUC__ )
 
-  /* GCC prwpides the `long long` type */
+  /* GCC provides the `long long` type */
 #define FT_INT64   long long int
 #define FT_UINT64  unsigned long long int
 

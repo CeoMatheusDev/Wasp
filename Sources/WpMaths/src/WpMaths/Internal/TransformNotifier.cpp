@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -20,7 +20,7 @@ void WpMaths::Internal::TransformNotifier::NotifyChildren(ENotification p_notifi
 			handler(p_notification);
 }
 
-bool WpMaths::Internal::TransformNotifier::RemwpeNotificationHandler(const NotificationHandlerID& p_notificationHandlerID)
+bool WpMaths::Internal::TransformNotifier::RemoveNotificationHandler(const NotificationHandlerID& p_notificationHandlerID)
 {
 	return m_notificationHandlers.erase(p_notificationHandlerID) != 0;
 }

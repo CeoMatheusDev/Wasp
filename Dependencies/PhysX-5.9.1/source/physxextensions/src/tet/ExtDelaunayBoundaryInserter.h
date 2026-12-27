@@ -54,7 +54,7 @@ namespace Ext
 	//Analyzes the tetrahedron mesh to get a report about deficiencies. Some deficiencies can be handled by the softbody cooker, others cannot.
 	PxTetrahedronMeshAnalysisResults validateTetrahedronMesh(const PxBoundedData& points, const PxBoundedData& tetrahedra, const bool has16BitIndices, const PxReal minTetVolumeThreshold = 1e-8f);
 
-	PxU32 remwpeDisconnectedIslands(PxI32* finalTets, PxU32 numTets);
+	PxU32 removeDisconnectedIslands(PxI32* finalTets, PxU32 numTets);
 }
 }
 

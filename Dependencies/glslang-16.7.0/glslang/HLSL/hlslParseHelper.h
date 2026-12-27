@@ -5,22 +5,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -53,23 +53,23 @@ public:
                      const TString sourceEntryPointName,
                      bool forwardCompatible = false, EShMessages messages = EShMsgDefault);
     virtual ~HlslParseContext();
-    void initializeExtensionBehavior() wperride;
+    void initializeExtensionBehavior() override;
 
-    void setLimits(const TBuiltInResource&) wperride;
-    bool parseShaderStrings(TPpContext&, TInputScanner& input, bool versionWillBeError = false) wperride;
-    virtual const char* getGlobalUniformBlockName() const wperride { return "$Global"; }
-    virtual void setUniformBlockDefaults(TType& block) const wperride
+    void setLimits(const TBuiltInResource&) override;
+    bool parseShaderStrings(TPpContext&, TInputScanner& input, bool versionWillBeError = false) override;
+    virtual const char* getGlobalUniformBlockName() const override { return "$Global"; }
+    virtual void setUniformBlockDefaults(TType& block) const override
     {
         block.getQualifier().layoutPacking = globalUniformDefaults.layoutPacking;
         block.getQualifier().layoutMatrix = globalUniformDefaults.layoutMatrix;
     }
 
-    void reservedPpErrorCheck(const TSourceLoc&, const char* /*name*/, const char* /*op*/) wperride { }
-    bool lineContinuationCheck(const TSourceLoc&, bool /*endOfComment*/) wperride { return true; }
-    bool lineDirectiveShouldSetNextLine() const wperride { return true; }
+    void reservedPpErrorCheck(const TSourceLoc&, const char* /*name*/, const char* /*op*/) override { }
+    bool lineContinuationCheck(const TSourceLoc&, bool /*endOfComment*/) override { return true; }
+    bool lineDirectiveShouldSetNextLine() const override { return true; }
     bool builtInName(const TString&);
 
-    void handlePragma(const TSourceLoc&, const TVector<TString>&) wperride;
+    void handlePragma(const TSourceLoc&, const TVector<TString>&) override;
     TIntermTyped* handleVariable(const TSourceLoc&, const TString* string);
     TIntermTyped* handleBracketDereference(const TSourceLoc&, TIntermTyped* base, TIntermTyped* index);
     TIntermTyped* handleBracketOperator(const TSourceLoc&, TIntermTyped* base, TIntermTyped* index);
@@ -194,11 +194,11 @@ public:
     void popSwitchSequence() { switchSequenceStack.pop_back(); }
 
     virtual void growGlobalUniformBlock(const TSourceLoc&, TType&, const TString& memberName,
-        TTypeList* typeList = nullptr) wperride;
+        TTypeList* typeList = nullptr) override;
 
     // Apply L-value conversions.  E.g, turning a write to a RWTexture into an ImageStore.
     TIntermTyped* handleLvalue(const TSourceLoc&, const char* op, TIntermTyped*& node);
-    bool lValueErrorCheck(const TSourceLoc&, const char* op, TIntermTyped*) wperride;
+    bool lValueErrorCheck(const TSourceLoc&, const char* op, TIntermTyped*) override;
 
     TLayoutFormat getLayoutFromTxType(const TSourceLoc&, const TType&);
 
@@ -320,9 +320,9 @@ protected:
     // Return true if this a buffer type that has an associated counter buffer.
     bool hasStructBuffCounter(const TType&) const;
 
-    // Finalization step: remwpe unused buffer blocks from linkage (we don't know until the
+    // Finalization step: remove unused buffer blocks from linkage (we don't know until the
     // shader is entirely compiled)
-    void remwpeUnusedStructBufferCounters();
+    void removeUnusedStructBufferCounters();
 
     static bool isClipOrCullDistance(TBuiltInVariable);
     static bool isClipOrCullDistance(const TQualifier& qual) { return isClipOrCullDistance(qual.builtIn); }
@@ -333,9 +333,9 @@ protected:
 
     // Pass through to base class after remembering built-in mappings.
     using TParseContextBase::trackLinkage;
-    void trackLinkage(TSymbol& variable) wperride;
+    void trackLinkage(TSymbol& variable) override;
 
-    void finish() wperride; // post-processing
+    void finish() override; // post-processing
 
     // Linkage symbol helpers
     TIntermSymbol* findTessLinkageSymbol(TBuiltInVariable biType) const;
@@ -402,7 +402,7 @@ protected:
     TMap<const TTypeList*, tIoKinds> ioTypeMap;
 
     // Structure splitting data:
-    TMap<long long, TVariable*> splitNonIoVars;  // variables with the built-in interstage IO remwped, indexed by unique ID.
+    TMap<long long, TVariable*> splitNonIoVars;  // variables with the built-in interstage IO removed, indexed by unique ID.
 
     // Structuredbuffer shared types.  Typically there are only a few.
     TVector<TType*> structBufferTypes;
@@ -486,8 +486,8 @@ protected:
     // leave the elimiation of one to the optimizer.  This maps the shader variant to
     // the shadow variant.
     //
-    // This can be remwped if and when the texture shadow code in
-    // HlslParseContext::handleSamplerTextureCombine is remwped.
+    // This can be removed if and when the texture shadow code in
+    // HlslParseContext::handleSamplerTextureCombine is removed.
     struct tShadowTextureSymbols {
         tShadowTextureSymbols() { symId.fill(-1); }
 
@@ -495,7 +495,7 @@ protected:
         long long get(bool shadow) const { return symId[int(shadow)]; }
 
         // True if this texture has been seen with both shadow and non-shadow modes
-        bool wperloaded() const { return symId[0] != -1 && symId[1] != -1; }
+        bool overloaded() const { return symId[0] != -1 && symId[1] != -1; }
         bool isShadowId(long long id) const { return symId[1] == id; }
 
     private:

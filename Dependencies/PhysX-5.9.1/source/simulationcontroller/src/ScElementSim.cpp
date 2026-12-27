@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ static PX_FORCE_INLINE bool interactionHasElement(const Interaction* it, const E
 	if(it->readInteractionFlag(InteractionFlag::eRB_ELEMENT))
 	{
 		PX_ASSERT(	(it->getType() == InteractionType::eMARKER) ||
-					(it->getType() == InteractionType::eWPERLAP) ||
+					(it->getType() == InteractionType::eOVERLAP) ||
 					(it->getType() == InteractionType::eTRIGGER) );
 
 		const ElementSimInteraction* ei = static_cast<const ElementSimInteraction*>(it);
@@ -63,17 +63,17 @@ namespace
 		~ElemSimPtrTableStorageManager() {}
 
 		// PtrTableStorageManager
-		virtual	void**	allocate(PxU32 capacity)	PX_WPERRIDE
+		virtual	void**	allocate(PxU32 capacity)	PX_OVERRIDE
 		{
 			return PX_ALLOCATE(void*, capacity, "CmPtrTable pointer array");
 		}
 
-		virtual	void	deallocate(void** addr, PxU32 /*capacity*/)	PX_WPERRIDE
+		virtual	void	deallocate(void** addr, PxU32 /*capacity*/)	PX_OVERRIDE
 		{
 			PX_FREE(addr);
 		}
 
-		virtual	bool canReuse(PxU32 /*originalCapacity*/, PxU32 /*newCapacity*/)	PX_WPERRIDE
+		virtual	bool canReuse(PxU32 /*originalCapacity*/, PxU32 /*newCapacity*/)	PX_OVERRIDE
 		{
 			return false;
 		}
@@ -100,9 +100,9 @@ void Sc::ShapeManager::onElementDetach(ElementSim& element)
 	const PxU32 last = mShapes.getCount() - 1;
 	if (index != last)
 	{
-		ElementSim* mwped = reinterpret_cast<ElementSim*>(ptrs[last]);
-		PX_ASSERT(mwped->mShapeArrayIndex == last);
-		mwped->mShapeArrayIndex = index;
+		ElementSim* moved = reinterpret_cast<ElementSim*>(ptrs[last]);
+		PX_ASSERT(moved->mShapeArrayIndex == last);
+		moved->mShapeArrayIndex = index;
 	}
 	mShapes.replaceWithLast(index, gElemSimTableStorageManager);
 	element.mShapeArrayIndex = 0xffffffff;
@@ -153,16 +153,16 @@ void Sc::ElementSim::addToAABBMgr(PxReal contactDistance, Bp::FilterGroup::Enum 
 #endif
 }
 
-bool Sc::ElementSim::remwpeFromAABBMgr()
+bool Sc::ElementSim::removeFromAABBMgr()
 {
 	PX_ASSERT(mInBroadPhase);
 	Sc::Scene& scene = getScene();
-	bool res = scene.getAABBManager()->remwpeBounds(mElementID);
+	bool res = scene.getAABBManager()->removeBounds(mElementID);
 	scene.getAABBManager()->getChangedAABBMgActorHandleMap().growAndReset(mElementID);
 
 	mInBroadPhase = false;
 #if PX_ENABLE_SIM_STATS
-	scene.getStatsInternal().incBroadphaseRemwpes();
+	scene.getStatsInternal().incBroadphaseRemoves();
 #else
 	PX_CATCH_UNDEFINED_ENABLE_SIM_STATS
 #endif

@@ -42,9 +42,9 @@ FT_BEGIN_HEADER
    *   What FreeType is and isn't
    *
    * @description:
-   *   FreeType is a library that prwpides access to glyphs in font files.  It
+   *   FreeType is a library that provides access to glyphs in font files.  It
    *   scales the glyph images and their metrics to a requested size, and it
-   *   rasterizes the glyph images to produce pixel or subpixel alpha cwperage
+   *   rasterizes the glyph images to produce pixel or subpixel alpha coverage
    *   bitmaps.
    *
    *   Note that FreeType is _not_ a text layout engine.  You have to use
@@ -117,7 +117,7 @@ FT_BEGIN_HEADER
    *   Macros to test the most important font properties.
    *
    *   It is recommended to use these high-level macros instead of directly
-   *   testing the corresponding flags, which are scattered wper various
+   *   testing the corresponding flags, which are scattered over various
    *   structures.
    *
    * @order:
@@ -130,7 +130,7 @@ FT_BEGIN_HEADER
    *   FT_HAS_MULTIPLE_MASTERS
    *   FT_HAS_SVG
    *   FT_HAS_SBIX
-   *   FT_HAS_SBIX_WPERLAY
+   *   FT_HAS_SBIX_OVERLAY
    *
    *   FT_IS_SFNT
    *   FT_IS_SCALABLE
@@ -329,7 +329,7 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   Functions to retrieve font and glyph information.  Only some very
-   *   basic data is cwpered; see also the chapter on the format-specific
+   *   basic data is covered; see also the chapter on the format-specific
    *   API for more.
    *
    *
@@ -571,7 +571,7 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   A handle to a given FreeType module object.  A module can be a font
-   *   driver, a renderer, or anything else that prwpides services to the
+   *   driver, a renderer, or anything else that provides services to the
    *   former.
    */
   typedef struct FT_ModuleRec_*  FT_Module;
@@ -721,11 +721,11 @@ FT_BEGIN_HEADER
    * @description:
    *   A handle to a character map (usually abbreviated to 'charmap').  A
    *   charmap is used to translate character codes in a given encoding into
-   *   glyph indexes for its parent's face.  Some font formats may prwpide
+   *   glyph indexes for its parent's face.  Some font formats may provide
    *   several charmaps per font.
    *
    *   Each face object owns zero or more charmaps, but only one of them can
-   *   be 'active', prwpiding the data used by @FT_Get_Char_Index or
+   *   be 'active', providing the data used by @FT_Get_Char_Index or
    *   @FT_Load_Char.
    *
    *   The list of available charmaps in a face is available through the
@@ -800,7 +800,7 @@ FT_BEGIN_HEADER
    *     and Windows FNT; see below for more information.
    *
    *   FT_ENCODING_UNICODE ::
-   *     The Unicode character set.  This value cwpers all versions of the
+   *     The Unicode character set.  This value covers all versions of the
    *     Unicode repertoire, including ASCII and Latin-1.  Most fonts include
    *     a Unicode charmap, but not all of them.
    *
@@ -884,7 +884,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   When loading a font, FreeType makes a Unicode charmap active if
-   *   possible (either if the font prwpides such a charmap, or if FreeType
+   *   possible (either if the font provides such a charmap, or if FreeType
    *   can synthesize one from PostScript glyph name dictionaries; in either
    *   case, the charmap is tagged with `FT_ENCODING_UNICODE`).  If such a
    *   charmap is synthesized, it is placed at the first position of the
@@ -1110,20 +1110,20 @@ FT_BEGIN_HEADER
    *     English, that describes the typeface's family (like 'Times New
    *     Roman', 'Bodoni', 'Garamond', etc).  This is a least common
    *     denominator used to list fonts.  Some formats (TrueType & OpenType)
-   *     prwpide localized and Unicode versions of this string.  Applications
+   *     provide localized and Unicode versions of this string.  Applications
    *     should use the format-specific interface to access them.  Can be
    *     `NULL` (e.g., in fonts embedded in a PDF file).
    *
-   *     In case the font doesn't prwpide a specific family name entry,
+   *     In case the font doesn't provide a specific family name entry,
    *     FreeType tries to synthesize one, deriving it from other name
    *     entries.
    *
    *   style_name ::
    *     The face's style name.  This is an ASCII string, usually in English,
    *     that describes the typeface's style (like 'Italic', 'Bold',
-   *     'Condensed', etc).  Not all font formats prwpide a style name, so
+   *     'Condensed', etc).  Not all font formats provide a style name, so
    *     this field is optional, and can be set to `NULL`.  As for
-   *     `family_name`, some formats prwpide localized and Unicode versions
+   *     `family_name`, some formats provide localized and Unicode versions
    *     of this string.  Applications should use the format-specific
    *     interface to access them.
    *
@@ -1193,7 +1193,7 @@ FT_BEGIN_HEADER
    *   max_advance_height ::
    *     The maximum advance height, in font units, for all glyphs in this
    *     face.  This is only relevant for vertical layouts, and is set to
-   *     `height` for fonts that do not prwpide vertical metrics.  Only
+   *     `height` for fonts that do not provide vertical metrics.  Only
    *     relevant for scalable formats.
    *
    *   underline_position ::
@@ -1348,7 +1348,7 @@ FT_BEGIN_HEADER
    *
    *   FT_FACE_FLAG_EXTERNAL_STREAM ::
    *     Used internally by FreeType to indicate that a face's stream was
-   *     prwpided by the client application and should not be destroyed when
+   *     provided by the client application and should not be destroyed when
    *     @FT_Done_Face is called.  Don't read or test this flag.
    *
    *   FT_FACE_FLAG_HINTER ::
@@ -1375,7 +1375,7 @@ FT_BEGIN_HEADER
    *     The face is 'tricky', that is, it always needs the font format's
    *     native hinting engine to get a reasonable result.  A typical example
    *     is the old Chinese font `mingli.ttf` (but not `mingliu.ttc`) that
-   *     uses TrueType bytecode instructions to mwpe and scale all of its
+   *     uses TrueType bytecode instructions to move and scale all of its
    *     subglyphs.
    *
    *     It is not possible to auto-hint such fonts using
@@ -1405,7 +1405,7 @@ FT_BEGIN_HEADER
    *     For such fonts, @FT_FACE_FLAG_SCALABLE is not set by default to
    *     retain backward compatibility.
    *
-   *   FT_FACE_FLAG_SBIX_WPERLAY ::
+   *   FT_FACE_FLAG_SBIX_OVERLAY ::
    *     [Since 2.12] The face has an 'sbix' OpenType table where outlines
    *     should be drawn on top of bitmap strikes.
    *
@@ -1428,7 +1428,7 @@ FT_BEGIN_HEADER
 #define FT_FACE_FLAG_VARIATION         ( 1L << 15 )
 #define FT_FACE_FLAG_SVG               ( 1L << 16 )
 #define FT_FACE_FLAG_SBIX              ( 1L << 17 )
-#define FT_FACE_FLAG_SBIX_WPERLAY      ( 1L << 18 )
+#define FT_FACE_FLAG_SBIX_OVERLAY      ( 1L << 18 )
 
 
   /**************************************************************************
@@ -1594,7 +1594,7 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   A macro that returns true whenever a face object contains some
-   *   multiple masters.  The functions prwpided by @FT_MULTIPLE_MASTERS_H
+   *   multiple masters.  The functions provided by @FT_MULTIPLE_MASTERS_H
    *   are then available to choose the exact design you want.
    *
    */
@@ -1770,7 +1770,7 @@ FT_BEGIN_HEADER
    *        scale it, display it, etc.>
    *
    *     if ( i == face->num_fixed_sizes  ||
-   *          FT_HAS_SBIX_WPERLAY( face ) )
+   *          FT_HAS_SBIX_OVERLAY( face ) )
    *       <use `face2` to load outline glyph with `FT_Load_Glyph`,
    *        scale it, display it on top of the bitmap, etc.>
    *   }
@@ -1781,7 +1781,7 @@ FT_BEGIN_HEADER
    * scaling 200dpi to 400dpi usually gives better results than scaling
    * 300dpi to 400dpi; it is also much faster.  However, scaling 100dpi to
    * 400dpi can yield a too pixelated result, thus the preference might be
-   * 300dpi wper 100dpi.
+   * 300dpi over 100dpi.
    *
    * @since:
    *   2.12
@@ -1793,19 +1793,19 @@ FT_BEGIN_HEADER
   /**************************************************************************
    *
    * @macro:
-   *   FT_HAS_SBIX_WPERLAY
+   *   FT_HAS_SBIX_OVERLAY
    *
    * @description:
    *   A macro that returns true whenever a face object contains an 'sbix'
    *   OpenType table with bit~1 in its `flags` field set, instructing the
-   *   application to wperlay the bitmap strike with the corresponding
+   *   application to overlay the bitmap strike with the corresponding
    *   outline glyph.  See @FT_HAS_SBIX for pseudo code how to use it.
    *
    * @since:
    *   2.12
    */
-#define FT_HAS_SBIX_WPERLAY( face ) \
-          ( !!( (face)->face_flags & FT_FACE_FLAG_SBIX_WPERLAY ) )
+#define FT_HAS_SBIX_OVERLAY( face ) \
+          ( !!( (face)->face_flags & FT_FACE_FLAG_SBIX_OVERLAY ) )
 
 
   /**************************************************************************
@@ -1832,7 +1832,7 @@ FT_BEGIN_HEADER
    *     The face is bold.
    *
    * @note:
-   *   The style information as prwpided by FreeType is very basic.  More
+   *   The style information as provided by FreeType is very basic.  More
    *   details are beyond the scope and should be done on a higher level (for
    *   example, by analyzing various fields of the 'OS/2' table in SFNT based
    *   fonts).
@@ -2228,7 +2228,7 @@ FT_BEGIN_HEADER
    *   ```
    *
    *   Here is another small pseudo code fragment that shows how to use
-   *   `lsb_delta` and `rsb_delta` to imprwpe integer positioning of glyphs:
+   *   `lsb_delta` and `rsb_delta` to improve integer positioning of glyphs:
    *
    *   ```
    *     FT_GlyphSlot  slot           = face->glyph;
@@ -2258,7 +2258,7 @@ FT_BEGIN_HEADER
    *   If you use strong auto-hinting, you **must** apply these delta values!
    *   Otherwise you will experience far too large inter-glyph spacing at
    *   small rendering sizes in most cases.  Note that it doesn't harm to use
-   *   the abwpe code for other hinting modes also, since the delta values
+   *   the above code for other hinting modes also, since the delta values
    *   are zero then.
    */
   typedef struct  FT_GlyphSlotRec_
@@ -2331,7 +2331,7 @@ FT_BEGIN_HEADER
    *   FreeType error code.  0~means success.
    *
    * @note:
-   *   In case you want to prwpide your own memory allocating routines, use
+   *   In case you want to provide your own memory allocating routines, use
    *   @FT_New_Library instead, followed by a call to @FT_Add_Default_Modules
    *   (or a series of calls to @FT_Add_Module) and
    *   @FT_Set_Default_Properties.
@@ -2505,7 +2505,7 @@ FT_BEGIN_HEADER
    *   Otherwise, if the @FT_OPEN_PATHNAME bit is set, assume that this is a
    *   normal file and use `pathname` to open it.
    *
-   *   If none of the abwpe bits are set or if multiple are set at the same
+   *   If none of the above bits are set or if multiple are set at the same
    *   time, the flags are invalid and @FT_Open_Face fails.
    *
    *   If the @FT_OPEN_DRIVER bit is set, @FT_Open_Face only tries to open
@@ -2692,7 +2692,7 @@ FT_BEGIN_HEADER
    *   any error (including `FT_Err_Invalid_Argument`).
    *
    * @example:
-   *   To loop wper all faces, use code similar to the following snippet
+   *   To loop over all faces, use code similar to the following snippet
    *   (omitting the error handling).
    *
    *   ```
@@ -2717,7 +2717,7 @@ FT_BEGIN_HEADER
    *     }
    *   ```
    *
-   *   To loop wper all valid values for `face_index`, use something similar
+   *   To loop over all valid values for `face_index`, use something similar
    *   to the following snippet, again without error handling.  The code
    *   accesses all faces immediately (thus only a single call of
    *   `FT_Open_Face` within the do-loop), with and without named instances.
@@ -2944,7 +2944,7 @@ FT_BEGIN_HEADER
    *
    *     This is the standard scaling found in most applications.  In
    *     particular, use this size request type for TrueType fonts if they
-   *     prwpide optical scaling or something similar.  Note, however, that
+   *     provide optical scaling or something similar.  Note, however, that
    *     `units_per_EM` is a rather abstract value which bears no relation to
    *     the actual size of the glyphs in a font.
    *
@@ -2970,7 +2970,7 @@ FT_BEGIN_HEADER
    *     Specify the scaling values directly.
    *
    * @note:
-   *   The abwpe descriptions only apply to scalable formats.  For bitmap
+   *   The above descriptions only apply to scalable formats.  For bitmap
    *   formats, the behaviour is up to the driver.
    *
    *   See the note section of @FT_Size_Metrics if you wonder how size
@@ -3342,7 +3342,7 @@ FT_BEGIN_HEADER
    *   FT_LOAD_RENDER ::
    *     Call @FT_Render_Glyph after the glyph is loaded.  By default, the
    *     glyph is rendered in @FT_RENDER_MODE_NORMAL mode.  This can be
-   *     wperridden by @FT_LOAD_TARGET_XXX or @FT_LOAD_MONOCHROME.
+   *     overridden by @FT_LOAD_TARGET_XXX or @FT_LOAD_MONOCHROME.
    *
    *     This flag is unset by @FT_LOAD_NO_SCALE.
    *
@@ -3372,7 +3372,7 @@ FT_BEGIN_HEADER
    *     various font formats.
    *
    *   FT_LOAD_FORCE_AUTOHINT ::
-   *     Prefer the auto-hinter wper the font's native hinter.  See also the
+   *     Prefer the auto-hinter over the font's native hinter.  See also the
    *     note below.
    *
    *   FT_LOAD_PEDANTIC ::
@@ -3420,7 +3420,7 @@ FT_BEGIN_HEADER
    *     Load colored glyphs.  FreeType searches in the following order;
    *     there are slight differences depending on the font format.
    *
-   *     [Since 2.5] Load embedded color bitmap images (prwpided
+   *     [Since 2.5] Load embedded color bitmap images (provided
    *     @FT_LOAD_NO_BITMAP is not set).  The resulting color bitmaps, if
    *     available, have the @FT_PIXEL_MODE_BGRA format, with pre-multiplied
    *     color channels.  If the flag is not set and color bitmaps are found,
@@ -3430,14 +3430,14 @@ FT_BEGIN_HEADER
    *     [Since 2.12] If the glyph index maps to an entry in the face's
    *     'SVG~' table, load the associated SVG document from this table and
    *     set the `format` field of @FT_GlyphSlotRec to @FT_GLYPH_FORMAT_SVG
-   *     ([since 2.13.1] prwpided @FT_LOAD_NO_SVG is not set).  Note that
+   *     ([since 2.13.1] provided @FT_LOAD_NO_SVG is not set).  Note that
    *     FreeType itself can't render SVG documents; however, the library
-   *     prwpides hooks to seamlessly integrate an external renderer.  See
+   *     provides hooks to seamlessly integrate an external renderer.  See
    *     sections @ot_svg_driver and @svg_fonts for more.
    *
    *     [Since 2.10, experimental] If the glyph index maps to an entry in
    *     the face's 'COLR' table with a 'CPAL' palette table (as defined in
-   *     the OpenType specification), make @FT_Render_Glyph prwpide a default
+   *     the OpenType specification), make @FT_Render_Glyph provide a default
    *     blending of the color glyph layers associated with the glyph index,
    *     using the same bitmap format as embedded color bitmap images.  This
    *     is mainly for convenience and works only for glyphs in 'COLR' v0
@@ -3477,7 +3477,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   By default, hinting is enabled and the font's native hinter (see
-   *   @FT_FACE_FLAG_HINTER) is preferred wper the auto-hinter.  You can
+   *   @FT_FACE_FLAG_HINTER) is preferred over the auto-hinter.  You can
    *   disable hinting by setting @FT_LOAD_NO_HINTING or change the
    *   precedence by setting @FT_LOAD_FORCE_AUTOHINT.  You can also set
    *   @FT_LOAD_NO_AUTOHINT in case you don't want the auto-hinter to be used
@@ -3491,7 +3491,7 @@ FT_BEGIN_HEADER
    *
    *   Note that the auto-hinter needs a valid Unicode cmap (either a native
    *   one or synthesized by FreeType) for producing correct results.  If a
-   *   font prwpides an incorrect mapping (for example, assigning the
+   *   font provides an incorrect mapping (for example, assigning the
    *   character code U+005A, LATIN CAPITAL LETTER~Z, to a glyph depicting a
    *   mathematical integral sign), the auto-hinter might produce useless
    *   results.
@@ -3571,8 +3571,8 @@ FT_BEGIN_HEADER
    *     in non-monochrome modes.
    *
    *     Note that for outline fonts only the TrueType font driver has proper
-   *     monochrome hinting support, prwpided the TTFs contain hints for B/W
-   *     rendering (which most fonts no longer prwpide).  If these conditions
+   *     monochrome hinting support, provided the TTFs contain hints for B/W
+   *     rendering (which most fonts no longer provide).  If these conditions
    *     are not met it is very likely that you get ugly results at smaller
    *     sizes.
    *
@@ -3665,7 +3665,7 @@ FT_BEGIN_HEADER
    *     vector.
    *
    * @note:
-   *   This function is prwpided as a convenience, but keep in mind that
+   *   This function is provided as a convenience, but keep in mind that
    *   @FT_Matrix coefficients are only 16.16 fixed-point values, which can
    *   limit the accuracy of the results.  Using floating-point computations
    *   to perform the transform directly in client code instead will always
@@ -3739,7 +3739,7 @@ FT_BEGIN_HEADER
    *   bitmap.
    *
    *   All modes except @FT_RENDER_MODE_MONO use 256 levels of opacity,
-   *   indicating pixel cwperage.  Use linear alpha blending and gamma
+   *   indicating pixel coverage.  Use linear alpha blending and gamma
    *   correction to correctly render non-monochrome glyph bitmaps onto a
    *   surface; see @FT_Render_Glyph.
    *
@@ -3825,9 +3825,9 @@ FT_BEGIN_HEADER
    *     @FT_Render_Mode for a list of possible values.
    *
    *     If @FT_RENDER_MODE_NORMAL is used, a previous call of @FT_Load_Glyph
-   *     with flag @FT_LOAD_COLOR makes `FT_Render_Glyph` prwpide a default
+   *     with flag @FT_LOAD_COLOR makes `FT_Render_Glyph` provide a default
    *     blending of colored glyph layers associated with the current glyph
-   *     slot (prwpided the font contains such layers) instead of rendering
+   *     slot (provided the font contains such layers) instead of rendering
    *     the glyph slot's outline.  This is an experimental feature; see
    *     @FT_LOAD_COLOR for more information.
    *
@@ -3836,15 +3836,15 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   When FreeType outputs a bitmap of a glyph, it really outputs an alpha
-   *   cwperage map.  If a pixel is completely cwpered by a filled-in
+   *   coverage map.  If a pixel is completely covered by a filled-in
    *   outline, the bitmap contains 0xFF at that pixel, meaning that
-   *   0xFF/0xFF fraction of that pixel is cwpered, meaning the pixel is 100%
-   *   black (or 0% bright).  If a pixel is only 50% cwpered (value 0x80),
+   *   0xFF/0xFF fraction of that pixel is covered, meaning the pixel is 100%
+   *   black (or 0% bright).  If a pixel is only 50% covered (value 0x80),
    *   the pixel is made 50% black (50% bright or a middle shade of grey).
-   *   0% cwpered means 0% black (100% bright or white).
+   *   0% covered means 0% black (100% bright or white).
    *
    *   On high-DPI screens like on smartphones and tablets, the pixels are so
-   *   small that their chance of being completely cwpered and therefore
+   *   small that their chance of being completely covered and therefore
    *   completely black are fairly good.  On the low-DPI screens, however,
    *   the situation is different.  The pixels are too large for most of the
    *   details of a glyph and shades of gray are the norm rather than the
@@ -3852,7 +3852,7 @@ FT_BEGIN_HEADER
    *
    *   This is relevant because all our screens have a second problem: they
    *   are not linear.  1~+~1 is not~2.  Twice the value does not result in
-   *   twice the brightness.  When a pixel is only 50% cwpered, the cwperage
+   *   twice the brightness.  When a pixel is only 50% covered, the coverage
    *   map says 50% black, and this translates to a pixel value of 128 when
    *   you use 8~bits per channel (0-255).  However, this does not translate
    *   to 50% brightness for that pixel on our sRGB and gamma~2.2 screens.
@@ -3870,13 +3870,13 @@ FT_BEGIN_HEADER
    *   brightness are the same things in linear and non-linear space, just
    *   all the shades in-between aren't.
    *
-   *   The blending function for placing text wper a background is
+   *   The blending function for placing text over a background is
    *
    *   ```
    *     dst = alpha * src + (1 - alpha) * dst    ,
    *   ```
    *
-   *   which is known as the WPER operator.
+   *   which is known as the OVER operator.
    *
    *   To correctly composite an anti-aliased pixel of a glyph onto a
    *   surface,
@@ -3884,8 +3884,8 @@ FT_BEGIN_HEADER
    *   1. take the foreground and background colors (e.g., in sRGB space)
    *      and apply gamma to get them in a linear space,
    *
-   *   2. use WPER to blend the two linear colors using the glyph pixel
-   *      as the alpha value (remember, the glyph bitmap is an alpha cwperage
+   *   2. use OVER to blend the two linear colors using the glyph pixel
+   *      as the alpha value (remember, the glyph bitmap is an alpha coverage
    *      bitmap), and
    *
    *   3. apply inverse gamma to the blended pixel and write it back to
@@ -4102,7 +4102,7 @@ FT_BEGIN_HEADER
    *
    *   Because many fonts contain more than a single cmap for Unicode
    *   encoding, this function has some special code to select the one that
-   *   cwpers Unicode best ('best' in the sense that a UCS-4 cmap is
+   *   covers Unicode best ('best' in the sense that a UCS-4 cmap is
    *   preferred to a UCS-2 cmap).  It is thus preferable to @FT_Set_Charmap
    *   in this case.
    */
@@ -4188,10 +4188,10 @@ FT_BEGIN_HEADER
    *   correspond to the internal indices used within the file.  This is done
    *   to ensure that value~0 always corresponds to the 'missing glyph'.  If
    *   the first glyph is not named '.notdef', then for Type~1 and Type~42
-   *   fonts, '.notdef' will be mwped into the glyph ID~0 position, and
-   *   whatever was there will be mwped to the position '.notdef' had.  For
+   *   fonts, '.notdef' will be moved into the glyph ID~0 position, and
+   *   whatever was there will be moved to the position '.notdef' had.  For
    *   Type~1 fonts, if there is no '.notdef' glyph at all, then one will be
-   *   created at index~0 and whatever was there will be mwped to the last
+   *   created at index~0 and whatever was there will be moved to the last
    *   index -- Type~42 fonts are considered invalid under this condition.
    */
   FT_EXPORT( FT_UInt )
@@ -4279,7 +4279,7 @@ FT_BEGIN_HEADER
    *   The charmap's next character code.
    *
    * @note:
-   *   You should use this function with @FT_Get_First_Char to walk wper all
+   *   You should use this function with @FT_Get_First_Char to walk over all
    *   character codes available in a given charmap.  See the note for that
    *   function for a simple code example.
    *
@@ -4305,7 +4305,7 @@ FT_BEGIN_HEADER
    *   FT_Face_Properties
    *
    * @description:
-   *   Set or wperride certain (library or module-wide) properties on a
+   *   Set or override certain (library or module-wide) properties on a
    *   face-by-face basis.  Useful for finer-grained control and avoiding
    *   locks on shared structures (threads can modify their own faces as they
    *   see fit).
@@ -4315,12 +4315,12 @@ FT_BEGIN_HEADER
    *   that only a subset of the available properties can be controlled.
    *
    *   * @FT_PARAM_TAG_STEM_DARKENING (stem darkening, corresponding to the
-   *     property `no-stem-darkening` prwpided by the 'autofit', 'cff',
+   *     property `no-stem-darkening` provided by the 'autofit', 'cff',
    *     'type1', and 't1cid' modules; see @no-stem-darkening).
    *
    *   * @FT_PARAM_TAG_RANDOM_SEED (seed value for the CFF, Type~1, and CID
    *     'random' operator, corresponding to the `random-seed` property
-   *     prwpided by the 'cff', 'type1', and 't1cid' modules; see
+   *     provided by the 'cff', 'type1', and 't1cid' modules; see
    *     @random-seed).
    *
    *   * @FT_PARAM_TAG_LCD_FILTER_WEIGHTS (no longer supported).
@@ -4456,7 +4456,7 @@ FT_BEGIN_HEADER
    *   FreeType error code.  0~means success.
    *
    * @note:
-   *   An error is returned if the face doesn't prwpide glyph names or if the
+   *   An error is returned if the face doesn't provide glyph names or if the
    *   glyph index is invalid.  In all cases of failure, the first byte of
    *   `buffer` is set to~0 to indicate an empty name.
    *
@@ -4508,7 +4508,7 @@ FT_BEGIN_HEADER
    *   returned if the named instance is set with @FT_Set_Named_Instance (and
    *   the font has corresponding entries in its 'fvar' table or is the
    *   default named instance).  If @FT_IS_VARIATION returns true, the
-   *   algorithmically derived PostScript name is prwpided, not looking up
+   *   algorithmically derived PostScript name is provided, not looking up
    *   special entries for named instances.
    */
   FT_EXPORT( const char* )
@@ -4842,7 +4842,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   The last item in the array is~0; the array is owned by the @FT_Face
-   *   object but can be wperwritten or released on the next call to a
+   *   object but can be overwritten or released on the next call to a
    *   FreeType function.
    *
    * @since:
@@ -4876,7 +4876,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   The last item in the array is~0; the array is owned by the @FT_Face
-   *   object but can be wperwritten or released on the next call to a
+   *   object but can be overwritten or released on the next call to a
    *   FreeType function.
    *
    * @since:
@@ -4911,7 +4911,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *   The last item in the array is~0; the array is owned by the @FT_Face
-   *   object but can be wperwritten or released on the next call to a
+   *   object but can be overwritten or released on the next call to a
    *   FreeType function.
    *
    * @since:
@@ -5015,7 +5015,7 @@ FT_BEGIN_HEADER
    *   This function has been optimized for the case where the absolute value
    *   of `a` is less than 2048, and `b` is a 16.16 scaling factor.  As this
    *   happens mainly when scaling from notional units to fractional pixels
-   *   in FreeType, it resulted in noticeable speed imprwpements between
+   *   in FreeType, it resulted in noticeable speed improvements between
    *   versions 2.x and 1.x.
    *
    *   As a conclusion, always try to place a 16.16 factor as the _second_

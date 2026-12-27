@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,69 +29,69 @@ public:
 
 	// PxActor API
 
-	virtual void							release() PX_WPERRIDE;
-	virtual PxActorType::Enum				getType() const PX_WPERRIDE { return PxActorType::eDEFORMABLE_SURFACE; }
-	virtual PxBounds3	 					getWorldBounds(float inflation = 1.01f) const PX_WPERRIDE;
-	virtual void							setActorFlag(PxActorFlag::Enum flag, bool value) PX_WPERRIDE;
-	virtual void							setActorFlags(PxActorFlags inFlags) PX_WPERRIDE;
+	virtual void							release() PX_OVERRIDE;
+	virtual PxActorType::Enum				getType() const PX_OVERRIDE { return PxActorType::eDEFORMABLE_SURFACE; }
+	virtual PxBounds3	 					getWorldBounds(float inflation = 1.01f) const PX_OVERRIDE;
+	virtual void							setActorFlag(PxActorFlag::Enum flag, bool value) PX_OVERRIDE;
+	virtual void							setActorFlags(PxActorFlags inFlags) PX_OVERRIDE;
 
 	// PxDeformableBody API
 
-	virtual		void						setDeformableBodyFlag(PxDeformableBodyFlag::Enum flag, bool val) PX_WPERRIDE;
-	virtual		void						setDeformableBodyFlags(PxDeformableBodyFlags flags) PX_WPERRIDE;
-	virtual		PxDeformableBodyFlags		getDeformableBodyFlags() const PX_WPERRIDE;
+	virtual		void						setDeformableBodyFlag(PxDeformableBodyFlag::Enum flag, bool val) PX_OVERRIDE;
+	virtual		void						setDeformableBodyFlags(PxDeformableBodyFlags flags) PX_OVERRIDE;
+	virtual		PxDeformableBodyFlags		getDeformableBodyFlags() const PX_OVERRIDE;
 
-	virtual		void						setLinearDamping(const PxReal linearDamping) PX_WPERRIDE;
-	virtual		PxReal						getLinearDamping() const PX_WPERRIDE;
+	virtual		void						setLinearDamping(const PxReal linearDamping) PX_OVERRIDE;
+	virtual		PxReal						getLinearDamping() const PX_OVERRIDE;
 
-	virtual		void						setMaxLinearVelocity(const PxReal maxLinearVelocity) PX_WPERRIDE;
-	virtual		PxReal						getMaxLinearVelocity() const PX_WPERRIDE;
+	virtual		void						setMaxLinearVelocity(const PxReal maxLinearVelocity) PX_OVERRIDE;
+	virtual		PxReal						getMaxLinearVelocity() const PX_OVERRIDE;
 
-	virtual		void						setMaxDepenetrationVelocity(const PxReal maxDepenetrationVelocity) PX_WPERRIDE;
-	virtual		PxReal						getMaxDepenetrationVelocity() const PX_WPERRIDE;
+	virtual		void						setMaxDepenetrationVelocity(const PxReal maxDepenetrationVelocity) PX_OVERRIDE;
+	virtual		PxReal						getMaxDepenetrationVelocity() const PX_OVERRIDE;
 
-	virtual		void						setSelfCollisionFilterDistance(const PxReal selfCollisionFilterDistance) PX_WPERRIDE;
-	virtual		PxReal						getSelfCollisionFilterDistance() const PX_WPERRIDE;
+	virtual		void						setSelfCollisionFilterDistance(const PxReal selfCollisionFilterDistance) PX_OVERRIDE;
+	virtual		PxReal						getSelfCollisionFilterDistance() const PX_OVERRIDE;
 
-	virtual		void						setSolverIterationCounts(PxU32 minPositionIters, PxU32 minVelocityIters) PX_WPERRIDE;
-	virtual		void						getSolverIterationCounts(PxU32& minPositionIters, PxU32& minVelocityIters) const PX_WPERRIDE;
+	virtual		void						setSolverIterationCounts(PxU32 minPositionIters, PxU32 minVelocityIters) PX_OVERRIDE;
+	virtual		void						getSolverIterationCounts(PxU32& minPositionIters, PxU32& minVelocityIters) const PX_OVERRIDE;
 
-	virtual		void						setSleepThreshold(const PxReal sleepThreshold) PX_WPERRIDE;
-	virtual		PxReal						getSleepThreshold() const PX_WPERRIDE;
+	virtual		void						setSleepThreshold(const PxReal sleepThreshold) PX_OVERRIDE;
+	virtual		PxReal						getSleepThreshold() const PX_OVERRIDE;
 
-	virtual		void						setSettlingThreshold(const PxReal settlingThreshold) PX_WPERRIDE;
-	virtual		PxReal						getSettlingThreshold() const PX_WPERRIDE;
+	virtual		void						setSettlingThreshold(const PxReal settlingThreshold) PX_OVERRIDE;
+	virtual		PxReal						getSettlingThreshold() const PX_OVERRIDE;
 
-	virtual		void						setSettlingDamping(const PxReal linearDamping) PX_WPERRIDE;
-	virtual		PxReal						getSettlingDamping() const PX_WPERRIDE;
+	virtual		void						setSettlingDamping(const PxReal linearDamping) PX_OVERRIDE;
+	virtual		PxReal						getSettlingDamping() const PX_OVERRIDE;
 
-	virtual		void						setWakeCounter(PxReal wakeCounterValue) PX_WPERRIDE;
-	virtual		PxReal						getWakeCounter() const PX_WPERRIDE;
-	virtual		bool						isSleeping() const PX_WPERRIDE;
+	virtual		void						setWakeCounter(PxReal wakeCounterValue) PX_OVERRIDE;
+	virtual		PxReal						getWakeCounter() const PX_OVERRIDE;
+	virtual		bool						isSleeping() const PX_OVERRIDE;
 
-	virtual		PxShape*					getShape() PX_WPERRIDE;
-	virtual		bool						attachShape(PxShape& shape) PX_WPERRIDE;
-	virtual		void						detachShape() PX_WPERRIDE;
+	virtual		PxShape*					getShape() PX_OVERRIDE;
+	virtual		bool						attachShape(PxShape& shape) PX_OVERRIDE;
+	virtual		void						detachShape() PX_OVERRIDE;
 
-	virtual		PxCudaContextManager*		getCudaContextManager() const PX_WPERRIDE;
+	virtual		PxCudaContextManager*		getCudaContextManager() const PX_OVERRIDE;
 
 	// PxDeformableSurface API
 
-	virtual	void							setDeformableSurfaceFlag(PxDeformableSurfaceFlag::Enum flag, bool val) PX_WPERRIDE;
-	virtual	void							setDeformableSurfaceFlags(PxDeformableSurfaceFlags flags) PX_WPERRIDE;
-	virtual	PxDeformableSurfaceFlags		getDeformableSurfaceFlags() const PX_WPERRIDE;
+	virtual	void							setDeformableSurfaceFlag(PxDeformableSurfaceFlag::Enum flag, bool val) PX_OVERRIDE;
+	virtual	void							setDeformableSurfaceFlags(PxDeformableSurfaceFlags flags) PX_OVERRIDE;
+	virtual	PxDeformableSurfaceFlags		getDeformableSurfaceFlags() const PX_OVERRIDE;
 
-	virtual	void							setNbCollisionPairUpdatesPerTimestep(const PxU32 frequency) PX_WPERRIDE;
-	virtual	PxU32							getNbCollisionPairUpdatesPerTimestep() const PX_WPERRIDE;
+	virtual	void							setNbCollisionPairUpdatesPerTimestep(const PxU32 frequency) PX_OVERRIDE;
+	virtual	PxU32							getNbCollisionPairUpdatesPerTimestep() const PX_OVERRIDE;
 
-	virtual	void							setNbCollisionSubsteps(const PxU32 frequency) PX_WPERRIDE;
-	virtual	PxU32							getNbCollisionSubsteps() const PX_WPERRIDE;
+	virtual	void							setNbCollisionSubsteps(const PxU32 frequency) PX_OVERRIDE;
+	virtual	PxU32							getNbCollisionSubsteps() const PX_OVERRIDE;
 
-	virtual PxVec4*							getPositionInvMassBufferD() PX_WPERRIDE;
-	virtual PxVec4*							getVelocityBufferD() PX_WPERRIDE;
-	virtual PxVec4*							getRestPositionBufferD() PX_WPERRIDE;
+	virtual PxVec4*							getPositionInvMassBufferD() PX_OVERRIDE;
+	virtual PxVec4*							getVelocityBufferD() PX_OVERRIDE;
+	virtual PxVec4*							getRestPositionBufferD() PX_OVERRIDE;
 		
-	virtual void							markDirty(PxDeformableSurfaceDataFlags flags) PX_WPERRIDE;
+	virtual void							markDirty(PxDeformableSurfaceDataFlags flags) PX_OVERRIDE;
 
 	// Internal
 

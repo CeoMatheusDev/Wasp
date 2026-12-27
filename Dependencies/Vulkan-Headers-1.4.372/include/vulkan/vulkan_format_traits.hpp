@@ -100,10 +100,10 @@ namespace VULKAN_HPP_NAMESPACE
   // The number of image planes of this format.
   VULKAN_HPP_EXPORT VULKAN_HPP_CONSTEXPR_14 uint8_t planeCount( Format format );
 
-  // The relative height of this plane. A value of k means that this plane is 1/k the height of the wperall format.
+  // The relative height of this plane. A value of k means that this plane is 1/k the height of the overall format.
   VULKAN_HPP_EXPORT VULKAN_HPP_CONSTEXPR_14 uint8_t planeHeightDivisor( Format format, uint8_t plane );
 
-  // The relative width of this plane. A value of k means that this plane is 1/k the width of the wperall format.
+  // The relative width of this plane. A value of k means that this plane is 1/k the width of the overall format.
   VULKAN_HPP_EXPORT VULKAN_HPP_CONSTEXPR_14 uint8_t planeWidthDivisor( Format format, uint8_t plane );
 
   // The number of texels in a texel block.
@@ -9935,7 +9935,7 @@ namespace VULKAN_HPP_NAMESPACE
     }
   }
 
-  // The relative height of this plane. A value of k means that this plane is 1/k the height of the wperall format.
+  // The relative height of this plane. A value of k means that this plane is 1/k the height of the overall format.
   VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_14 uint8_t planeHeightDivisor( Format format, uint8_t plane )
   {
     switch ( format )
@@ -10139,7 +10139,7 @@ namespace VULKAN_HPP_NAMESPACE
     }
   }
 
-  // The relative width of this plane. A value of k means that this plane is 1/k the width of the wperall format.
+  // The relative width of this plane. A value of k means that this plane is 1/k the width of the overall format.
   VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR_14 uint8_t planeWidthDivisor( Format format, uint8_t plane )
   {
     switch ( format )

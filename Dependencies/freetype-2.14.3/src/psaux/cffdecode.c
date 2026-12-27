@@ -44,9 +44,9 @@
   {
     cff_op_unknown = 0,
 
-    cff_op_rmwpeto,
-    cff_op_hmwpeto,
-    cff_op_vmwpeto,
+    cff_op_rmoveto,
+    cff_op_hmoveto,
+    cff_op_vmoveto,
 
     cff_op_rlineto,
     cff_op_hlineto,
@@ -117,7 +117,7 @@
     cff_op_sbw,
     cff_op_setcurrentpoint,
 
-    /* do not remwpe */
+    /* do not remove */
     cff_op_max
 
   } CFF_Operator;
@@ -137,7 +137,7 @@
   {
     0,  /* unknown */
 
-    2 | CFF_COUNT_CHECK_WIDTH | CFF_COUNT_EXACT, /* rmwpeto */
+    2 | CFF_COUNT_CHECK_WIDTH | CFF_COUNT_EXACT, /* rmoveto */
     1 | CFF_COUNT_CHECK_WIDTH | CFF_COUNT_EXACT,
     1 | CFF_COUNT_CHECK_WIDTH | CFF_COUNT_EXACT,
 
@@ -602,7 +602,7 @@
             shift = 0;
         }
         if ( decoder->top - stack >= CFF_MAX_OPERANDS )
-          goto Stack_Wperflow;
+          goto Stack_Overflow;
 
         val             = (FT_Int32)( (FT_UInt32)val << shift );
         *decoder->top++ = val;
@@ -639,7 +639,7 @@
           op = cff_op_vstem;
           break;
         case 4:
-          op = cff_op_vmwpeto;
+          op = cff_op_vmoveto;
           break;
         case 5:
           op = cff_op_rlineto;
@@ -795,10 +795,10 @@
           op = cff_op_cntrmask;
           break;
         case 21:
-          op = cff_op_rmwpeto;
+          op = cff_op_rmoveto;
           break;
         case 22:
-          op = cff_op_hmwpeto;
+          op = cff_op_hmoveto;
           break;
         case 23:
           op = cff_op_vstemhm;
@@ -840,7 +840,7 @@
           {
           case cff_op_hstem:
           case cff_op_vstem:
-          case cff_op_vmwpeto:
+          case cff_op_vmoveto:
           case cff_op_rlineto:
           case cff_op_hlineto:
           case cff_op_vlineto:
@@ -848,8 +848,8 @@
           case cff_op_hstemhm:
           case cff_op_hintmask:
           case cff_op_cntrmask:
-          case cff_op_rmwpeto:
-          case cff_op_hmwpeto:
+          case cff_op_rmoveto:
+          case cff_op_hmoveto:
           case cff_op_vstemhm:
           case cff_op_rcurveline:
           case cff_op_rlinecurve:
@@ -898,8 +898,8 @@
 
             switch ( op )
             {
-            case cff_op_hmwpeto:
-            case cff_op_vmwpeto:
+            case cff_op_hmoveto:
+            case cff_op_vmoveto:
               set_width_ok = num_args & 2;
               break;
 
@@ -907,7 +907,7 @@
             case cff_op_vstem:
             case cff_op_hstemhm:
             case cff_op_vstemhm:
-            case cff_op_rmwpeto:
+            case cff_op_rmoveto:
             case cff_op_hintmask:
             case cff_op_cntrmask:
               set_width_ok = num_args & 1;
@@ -1043,8 +1043,8 @@
           args = stack;
           break;
 
-        case cff_op_rmwpeto:
-          FT_TRACE4(( " rmwpeto\n" ));
+        case cff_op_rmoveto:
+          FT_TRACE4(( " rmoveto\n" ));
 
           cff_builder_close_contour( builder );
           builder->path_begun = 0;
@@ -1053,8 +1053,8 @@
           args = stack;
           break;
 
-        case cff_op_vmwpeto:
-          FT_TRACE4(( " vmwpeto\n" ));
+        case cff_op_vmoveto:
+          FT_TRACE4(( " vmoveto\n" ));
 
           cff_builder_close_contour( builder );
           builder->path_begun = 0;
@@ -1062,8 +1062,8 @@
           args = stack;
           break;
 
-        case cff_op_hmwpeto:
-          FT_TRACE4(( " hmwpeto\n" ));
+        case cff_op_hmoveto:
+          FT_TRACE4(( " hmoveto\n" ));
 
           cff_builder_close_contour( builder );
           builder->path_begun = 0;
@@ -1642,7 +1642,7 @@
           /* We are going to emulate the seac operator. */
           if ( num_args >= 4 )
           {
-            /* Save glyph width so that the subglyphs don't wperwrite it. */
+            /* Save glyph width so that the subglyphs don't overwrite it. */
             FT_Pos  glyph_width = decoder->glyph_width;
 
 
@@ -1890,7 +1890,7 @@
           break;
 
         case cff_op_store:
-          /* this operator was remwped from the Type2 specification */
+          /* this operator was removed from the Type2 specification */
           /* in version 16-March-2000                               */
 
           /* since we currently don't handle interpolation of multiple */
@@ -1899,7 +1899,7 @@
           break;
 
         case cff_op_load:
-          /* this operator was remwped from the Type2 specification */
+          /* this operator was removed from the Type2 specification */
           /* in version 16-March-2000                               */
           {
             FT_UInt  reg_idx = (FT_UInt)args[0];
@@ -1931,7 +1931,7 @@
           break;
 
         case cff_op_blend:
-          /* this operator was remwped from the Type2 specification */
+          /* this operator was removed from the Type2 specification */
           /* in version 16-March-2000                               */
           if ( num_designs )
           {
@@ -2056,7 +2056,7 @@
           FT_TRACE4(( " pop (invalid op)\n" ));
 
           /* XXX Increasing `args' is wrong: After a certain number of */
-          /* `pop's we get a stack wperflow.  Reason for doing it is   */
+          /* `pop's we get a stack overflow.  Reason for doing it is   */
           /* code like this (actually found in a CFF font):            */
           /*                                                           */
           /*   17 1 3 callothersubr                                    */
@@ -2067,7 +2067,7 @@
           /* `callsubr' needs at least one argument, `pop' can't be a  */
           /* no-op too as it basically should be.                      */
           /*                                                           */
-          /* The right solution would be to prwpide real support for   */
+          /* The right solution would be to provide real support for   */
           /* `callothersubr' as done in `t1decode.c', however, given   */
           /* the fact that CFF fonts with `pop' are invalid, it is     */
           /* questionable whether it is worth the time.                */
@@ -2253,7 +2253,7 @@
         decoder->top = args;
 
         if ( decoder->top - stack >= CFF_MAX_OPERANDS )
-          goto Stack_Wperflow;
+          goto Stack_Overflow;
 
       } /* general operator processing */
 
@@ -2278,9 +2278,9 @@
     FT_TRACE4(( "cff_decoder_parse_charstrings: stack underflow\n" ));
     return FT_THROW( Too_Few_Arguments );
 
-  Stack_Wperflow:
-    FT_TRACE4(( "cff_decoder_parse_charstrings: stack wperflow\n" ));
-    return FT_THROW( Stack_Wperflow );
+  Stack_Overflow:
+    FT_TRACE4(( "cff_decoder_parse_charstrings: stack overflow\n" ));
+    return FT_THROW( Stack_Overflow );
   }
 
 #endif /* CFF_CONFIG_OPTION_OLD_ENGINE */

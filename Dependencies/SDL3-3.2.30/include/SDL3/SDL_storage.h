@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -86,7 +86,7 @@
  * }
  * ```
  *
- * Going wper the bullet points again:
+ * Going over the bullet points again:
  *
  * 1. **What to Access:** This code accesses a global filesystem; game data
  * and saves are all presumed to be in the current working directory (which
@@ -113,7 +113,7 @@
  *   missing/corrupted save data
  *
  * When using SDL_Storage, these types of problems are virtually impossible to
- * trip wper:
+ * trip over:
  *
  * ```c
  * void ReadGameData(void)
@@ -195,7 +195,7 @@
  * }
  * ```
  *
- * Note the imprwpements that SDL_Storage makes:
+ * Note the improvements that SDL_Storage makes:
  *
  * 1. **What to Access:** This code explicitly reads from a title or user
  * storage device based on the context of the function.
@@ -262,7 +262,7 @@ extern "C" {
  * in all the functions in this struct, and then pass it to SDL_OpenStorage to
  * create a custom SDL_Storage object.
  *
- * It is not usually necessary to do this; SDL prwpides standard
+ * It is not usually necessary to do this; SDL provides standard
  * implementations for many things you might expect to do with an SDL_Storage.
  *
  * This structure should be initialized using SDL_INIT_INTERFACE()
@@ -297,8 +297,8 @@ typedef struct SDL_StorageInterface
     /* Create a directory, optional for read-only storage */
     bool (SDLCALL *mkdir)(void *userdata, const char *path);
 
-    /* Remwpe a file or empty directory, optional for read-only storage */
-    bool (SDLCALL *remwpe)(void *userdata, const char *path);
+    /* Remove a file or empty directory, optional for read-only storage */
+    bool (SDLCALL *remove)(void *userdata, const char *path);
 
     /* Rename a path, optional for read-only storage */
     bool (SDLCALL *rename)(void *userdata, const char *oldpath, const char *newpath);
@@ -334,7 +334,7 @@ typedef struct SDL_Storage SDL_Storage;
 /**
  * Opens up a read-only container for the application's filesystem.
  *
- * \param wperride a path to wperride the backend's default title root.
+ * \param override a path to override the backend's default title root.
  * \param props a property list that may contain backend-specific information.
  * \returns a title storage container on success or NULL on failure; call
  *          SDL_GetError() for more information.
@@ -346,7 +346,7 @@ typedef struct SDL_Storage SDL_Storage;
  * \sa SDL_OpenUserStorage
  * \sa SDL_ReadStorageFile
  */
-extern SDL_DECLSPEC SDL_Storage * SDLCALL SDL_OpenTitleStorage(const char *wperride, SDL_PropertiesID props);
+extern SDL_DECLSPEC SDL_Storage * SDLCALL SDL_OpenTitleStorage(const char *override, SDL_PropertiesID props);
 
 /**
  * Opens up a container for a user's unique read/write filesystem.
@@ -377,7 +377,7 @@ extern SDL_DECLSPEC SDL_Storage * SDLCALL SDL_OpenUserStorage(const char *org, c
 /**
  * Opens up a container for local filesystem storage.
  *
- * This is prwpided for development and tools. Portable applications should
+ * This is provided for development and tools. Portable applications should
  * use SDL_OpenTitleStorage() for access to game data and
  * SDL_OpenUserStorage() for access to user data.
  *
@@ -399,9 +399,9 @@ extern SDL_DECLSPEC SDL_Storage * SDLCALL SDL_OpenUserStorage(const char *org, c
 extern SDL_DECLSPEC SDL_Storage * SDLCALL SDL_OpenFileStorage(const char *path);
 
 /**
- * Opens up a container using a client-prwpided storage interface.
+ * Opens up a container using a client-provided storage interface.
  *
- * Applications do not need to use this function unless they are prwpiding
+ * Applications do not need to use this function unless they are providing
  * their own SDL_Storage implementation. If you just need an SDL_Storage, you
  * should use the built-in implementations in SDL, like SDL_OpenTitleStorage()
  * or SDL_OpenUserStorage().
@@ -477,7 +477,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_StorageReady(SDL_Storage *storage);
 extern SDL_DECLSPEC bool SDLCALL SDL_GetStorageFileSize(SDL_Storage *storage, const char *path, Uint64 *length);
 
 /**
- * Synchronously read a file from a storage container into a client-prwpided
+ * Synchronously read a file from a storage container into a client-provided
  * buffer.
  *
  * The value of `length` must match the length of the file exactly; call
@@ -486,7 +486,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetStorageFileSize(SDL_Storage *storage, co
  *
  * \param storage a storage container to read from.
  * \param path the relative path of the file to read.
- * \param destination a client-prwpided buffer to read the file into.
+ * \param destination a client-provided buffer to read the file into.
  * \param length the length of the destination buffer.
  * \returns true if the file was read or false on failure; call SDL_GetError()
  *          for more information.
@@ -504,7 +504,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ReadStorageFile(SDL_Storage *storage, const
  *
  * \param storage a storage container to write to.
  * \param path the relative path of the file to write.
- * \param source a client-prwpided buffer to write from.
+ * \param source a client-provided buffer to write from.
  * \param length the length of the source buffer.
  * \returns true if the file was written or false on failure; call
  *          SDL_GetError() for more information.
@@ -534,9 +534,9 @@ extern SDL_DECLSPEC bool SDLCALL SDL_CreateStorageDirectory(SDL_Storage *storage
 /**
  * Enumerate a directory in a storage container through a callback function.
  *
- * This function prwpides every directory entry through an app-prwpided
+ * This function provides every directory entry through an app-provided
  * callback, called once for each directory entry, until all results have been
- * prwpided or the callback returns either SDL_ENUM_SUCCESS or
+ * provided or the callback returns either SDL_ENUM_SUCCESS or
  * SDL_ENUM_FAILURE.
  *
  * This will return false if there was a system problem in general, or if a
@@ -561,7 +561,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_CreateStorageDirectory(SDL_Storage *storage
 extern SDL_DECLSPEC bool SDLCALL SDL_EnumerateStorageDirectory(SDL_Storage *storage, const char *path, SDL_EnumerateDirectoryCallback callback, void *userdata);
 
 /**
- * Remwpe a file or an empty directory in a writable storage container.
+ * Remove a file or an empty directory in a writable storage container.
  *
  * \param storage a storage container.
  * \param path the path of the directory to enumerate.
@@ -572,7 +572,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_EnumerateStorageDirectory(SDL_Storage *stor
  *
  * \sa SDL_StorageReady
  */
-extern SDL_DECLSPEC bool SDLCALL SDL_RemwpeStoragePath(SDL_Storage *storage, const char *path);
+extern SDL_DECLSPEC bool SDLCALL SDL_RemoveStoragePath(SDL_Storage *storage, const char *path);
 
 /**
  * Rename a file or directory in a writable storage container.

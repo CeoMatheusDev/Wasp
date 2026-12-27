@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -47,11 +47,11 @@ struct StepContext
 // Completion task for running a substep.
 
 // The following sequencing is guaranteed:
-// * the section of the run() method up to the remwpeReference() in startNextSubstep() will execute prior  
+// * the section of the run() method up to the removeReference() in startNextSubstep() will execute prior  
 //   to the run() method of the task submitted by startNextSubstep()
 // * the run() method of a task will run before its release() method
 //
-// Any work done by a task after releasing the next task (via remwpeReference()) could end up running in 
+// Any work done by a task after releasing the next task (via removeReference()) could end up running in 
 // parallel with that task, if simulate() completes sufficiently quickly or there is a context switch. In order
 // to prevent races, it is therefore recommended that a completion task do no work after releasing the next.
 
@@ -121,9 +121,9 @@ void startNextSubstep()
 	// We can do things here that can run in parallel with the simulation, but must happen before the next task's
 	// run method executes. In this snippet, there's nothing to do...
 	
-	// Finally, remwpe the reference that prevents the next completion task running.
+	// Finally, remove the reference that prevents the next completion task running.
 	
-	nextCompletion->remwpeReference();
+	nextCompletion->removeReference();
 }
 
 

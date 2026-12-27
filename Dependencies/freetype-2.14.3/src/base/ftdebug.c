@@ -54,7 +54,7 @@
    * Variables used to control logging.
    *
    * 1. `ft_default_trace_level` stores the value of trace levels, which are
-   *    prwpided to FreeType using the `FT2_DEBUG` environment variable.
+   *    provided to FreeType using the `FT2_DEBUG` environment variable.
    *
    * 2. `ft_fileptr` stores the `FILE*` handle.
    *
@@ -70,7 +70,7 @@
    *    message with and without a trailing newline character.
    *
    * 7. `ft_custom_trace_level` stores the custom trace level value, which
-   *    is prwpided by the user at run-time.
+   *    is provided by the user at run-time.
    *
    * We use `static` to avoid 'unused variable' warnings.
    *
@@ -540,9 +540,9 @@
 
   /* documentation is in ftdebug.h */
   FT_BASE_DEF( void )
-  ft_remwpe_tag( const char*  tag )
+  ft_remove_tag( const char*  tag )
   {
-    dlg_remwpe_tag( tag, NULL );
+    dlg_remove_tag( tag, NULL );
   }
 
 

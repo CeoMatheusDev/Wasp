@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpCore::Scripting
 {
 	/**
 	* Interface for any scripting backend to implement.
-	* This class defines the necessary methods that a scripting engine should prwpide
+	* This class defines the necessary methods that a scripting engine should provide
 	* to interact with the engine's components and handle various lifecycle events.
 	*/
 	template<EScriptingLanguage Language, class Context>
@@ -79,10 +79,10 @@ namespace WpCore::Scripting
 		void AddBehaviour(WpCore::ECS::Components::Behaviour& p_toAdd);
 
 		/**
-		* Remwpes a behaviour from the scripting engine.
-		* @param p_toRemwpe The behaviour to remwpe.
+		* Removes a behaviour from the scripting engine.
+		* @param p_toRemove The behaviour to remove.
 		*/
-		void RemwpeBehaviour(WpCore::ECS::Components::Behaviour& p_toRemwpe);
+		void RemoveBehaviour(WpCore::ECS::Components::Behaviour& p_toRemove);
 
 		/**
 		* Reloads the scripting engine.

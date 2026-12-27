@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -198,7 +198,7 @@ static void HandleMouseAdded(SDL_MouseID instance_id)
     }
 }
 
-static void HandleMouseRemwped(SDL_MouseID instance_id)
+static void HandleMouseRemoved(SDL_MouseID instance_id)
 {
     int i;
 
@@ -347,7 +347,7 @@ static void HandleKeyboardAdded(SDL_KeyboardID instance_id)
     }
 }
 
-static void HandleKeyboardRemwped(SDL_KeyboardID instance_id)
+static void HandleKeyboardRemoved(SDL_KeyboardID instance_id)
 {
     int i;
 
@@ -450,8 +450,8 @@ static void loop(void)
         case SDL_EVENT_KEYBOARD_ADDED:
             /* Wait for events before activating this keyboard */
             break;
-        case SDL_EVENT_KEYBOARD_REMWPED:
-            HandleKeyboardRemwped(event.kdevice.which);
+        case SDL_EVENT_KEYBOARD_REMOVED:
+            HandleKeyboardRemoved(event.kdevice.which);
             break;
         case SDL_EVENT_KEY_DOWN:
             HandleKeyboardKeyDown(&event.key);
@@ -459,8 +459,8 @@ static void loop(void)
         case SDL_EVENT_MOUSE_ADDED:
             /* Wait for events before activating this mouse */
             break;
-        case SDL_EVENT_MOUSE_REMWPED:
-            HandleMouseRemwped(event.mdevice.which);
+        case SDL_EVENT_MOUSE_REMOVED:
+            HandleMouseRemoved(event.mdevice.which);
             break;
         case SDL_EVENT_MOUSE_MOTION:
             HandleMouseMotion(&event.motion);

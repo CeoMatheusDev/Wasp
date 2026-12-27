@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -35,7 +35,7 @@ static ShapeSim* getSimForShape(const ShapeCore& core, const ActorSim& actorSim)
 	// Switched this function to return a pointer rather than a reference.
 	// This allows callers to avoid a crash in case the ShapeSim is not found.
 	// The original use of a reference implies that this should never happen yet the crash in this ticket suggests that it's possible.
-	// We could/should revert this eventually and remwpe the checks for NULL pointers in all callers in this file.
+	// We could/should revert this eventually and remove the checks for NULL pointers in all callers in this file.
 	// ### DEFENSIVE
 	outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "ScRigidCore::getSimForShape: ShapeSim not found!");
 
@@ -60,7 +60,7 @@ void RigidCore::addShapeToScene(ShapeCore& shapeCore)
 	sim->getScene().addShape_(*sim, shapeCore);
 }
 
-void RigidCore::remwpeShapeFromScene(ShapeCore& shapeCore, bool wakeOnLostTouch)
+void RigidCore::removeShapeFromScene(ShapeCore& shapeCore, bool wakeOnLostTouch)
 {
 	RigidSim* sim = getSim();
 	if(!sim)
@@ -68,7 +68,7 @@ void RigidCore::remwpeShapeFromScene(ShapeCore& shapeCore, bool wakeOnLostTouch)
 
 	ShapeSim* s = getSimForShape(shapeCore, *sim);
 	if(s)
-		sim->getScene().remwpeShape_(*s, wakeOnLostTouch);
+		sim->getScene().removeShape_(*s, wakeOnLostTouch);
 }
 
 void RigidCore::unregisterShapeFromNphase(Sc::ShapeCore& shapeCore)

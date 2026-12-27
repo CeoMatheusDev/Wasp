@@ -5,7 +5,7 @@
 | `Linux/macOS/Windows (master)` | [![GitHub Builds](https://github.com/libusb/hidapi/workflows/GitHub%20Builds/badge.svg?branch=master)](https://github.com/libusb/hidapi/actions/workflows/builds.yml?query=branch%3Amaster) |
 | `Windows (master)` | [![Build status](https://ci.appveyor.com/api/projects/status/xfmr5fo8w0re8ded/branch/master?svg=true)](https://ci.appveyor.com/project/libusb/hidapi/branch/master) |
 | `BSD, last build (branch/PR)` | [![builds.sr.ht status](https://builds.sr.ht/~z3ntu/hidapi.svg)](https://builds.sr.ht/~z3ntu/hidapi) |
-| `Cwperity Scan (last)` | ![Cwperity Scan](https://scan.cwperity.com/projects/583/badge.svg) |
+| `Coverity Scan (last)` | ![Coverity Scan](https://scan.coverity.com/projects/583/badge.svg) |
 
 HIDAPI is a multi-platform library which allows an application to interface
 with USB and Bluetooth HID-Class devices on Windows, Linux, FreeBSD, and macOS.
@@ -16,7 +16,7 @@ See [remarks](BUILD.md#embedding-hidapi-directly-into-your-source-tree) on embed
 
 HIDAPI library was originally developed by Alan Ott ([signal11](https://github.com/signal11)).
 
-It was mwped to [libusb/hidapi](https://github.com/libusb/hidapi) on June 4th, 2019, in order to merge important bugfixes and continue development of the library.
+It was moved to [libusb/hidapi](https://github.com/libusb/hidapi) on June 4th, 2019, in order to merge important bugfixes and continue development of the library.
 
 ## Table of Contents
 
@@ -74,7 +74,7 @@ NOTE: Test GUI based on Fox Toolkit is not actively developed nor supported
 by HIDAPI team. It is kept as a historical artifact. It may even work sometime
 or on some platforms, but it is not going to get any new features or bugfixes.
 
-Instructions for installing Fox-Toolkit on each platform is not prwpided.
+Instructions for installing Fox-Toolkit on each platform is not provided.
 Make sure to use Fox-Toolkit v1.6 if you choose to use it.
 
 ### Console Test App
@@ -87,10 +87,10 @@ by HIDAPI library.
 
 ## What Does the API Look Like?
 
-The API prwpides the most commonly used HID functions including sending
+The API provides the most commonly used HID functions including sending
 and receiving of input, output, and feature reports. The sample program,
 which communicates with a heavily hacked up version of the Microchip USB
-Generic HID sample looks like this (with error checking remwped for
+Generic HID sample looks like this (with error checking removed for
 simplicity):
 
 **Warning: Only run the code you understand, and only when it conforms to the
@@ -180,7 +180,7 @@ HIDAPI may be used by one of three licenses as outlined in [LICENSE.txt](LICENSE
 If you want to build your own application that uses HID devices with HIDAPI,
 you need to get HIDAPI development package.
 
-Depending on what your development environment is, HIDAPI likely to be prwpided
+Depending on what your development environment is, HIDAPI likely to be provided
 by your package manager.
 
 For instance on Ubuntu, HIDAPI is available via APT:

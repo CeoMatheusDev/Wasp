@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -138,7 +138,7 @@ PX_NOINLINE PxU32 PairManagerData::growPairs(PxU32 fullHashValue)
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void PairManagerData::remwpePair(PxU32 /*id0*/, PxU32 /*id1*/, PxU32 hashValue, PxU32 pairIndex)
+void PairManagerData::removePair(PxU32 /*id0*/, PxU32 /*id1*/, PxU32 hashValue, PxU32 pairIndex)
 {
 	// Walk the hash table to fix mNext
 	{
@@ -169,7 +169,7 @@ void PairManagerData::remwpePair(PxU32 /*id0*/, PxU32 /*id1*/, PxU32 hashValue, 
 
 	// Fill holes
 	{
-		// 1) Remwpe last pair
+		// 1) Remove last pair
 		const PxU32 lastPairIndex = mNbActivePairs-1;
 		if(lastPairIndex==pairIndex)
 		{

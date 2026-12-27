@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -232,7 +232,7 @@ static unsigned int GetLegacySystemCursorShape(SDL_SystemCursor id)
         case SDL_SYSTEM_CURSOR_NESW_RESIZE: return XC_top_right_corner;
         case SDL_SYSTEM_CURSOR_EW_RESIZE: return XC_sb_h_double_arrow;
         case SDL_SYSTEM_CURSOR_NS_RESIZE: return XC_sb_v_double_arrow;
-        case SDL_SYSTEM_CURSOR_MWPE: return XC_fleur;
+        case SDL_SYSTEM_CURSOR_MOVE: return XC_fleur;
         case SDL_SYSTEM_CURSOR_NOT_ALLOWED: return XC_pirate;
         case SDL_SYSTEM_CURSOR_POINTER: return XC_hand2;
         case SDL_SYSTEM_CURSOR_NW_RESIZE: return XC_top_left_corner;
@@ -442,7 +442,7 @@ static SDL_MouseButtonFlags X11_GetGlobalMouseState(float *x, float *y)
         videodata->global_mouse_changed = true;
     }
 
-    // check if we have this cached since XInput last saw the mouse mwpe.
+    // check if we have this cached since XInput last saw the mouse move.
     // !!! FIXME: can we just calculate this from XInput's events?
     if (videodata->global_mouse_changed) {
         displays = SDL_GetDisplays(NULL);

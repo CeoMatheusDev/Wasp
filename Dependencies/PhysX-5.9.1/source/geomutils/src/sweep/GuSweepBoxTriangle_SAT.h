@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -24,9 +24,9 @@ namespace Gu
 //      BoxExt < TriMin (box strictly to the left of the triangle
 // <=>  d0 = -BoxExt - TriMax > 0
 //      d1 = BoxExt - TriMin < 0
-// Hence we have wperlap if d0 <= 0 and d1 >= 0
-// wperlap = (d0<=0.0f && d1>=0.0f)
-#define TEST_WPERLAP									\
+// Hence we have overlap if d0 <= 0 and d1 >= 0
+// overlap = (d0<=0.0f && d1>=0.0f)
+#define TEST_OVERLAP									\
 	const float d0 = -BoxExt - TriMax;					\
 	const float d1 = BoxExt - TriMin;					\
 	const bool bIntersect = (d0<=0.0f && d1>=0.0f);		\
@@ -47,18 +47,18 @@ namespace Gu
 		////////
 
 		const float BoxExt = PxAbs(axis.x)*extents.x + PxAbs(axis.y)*extents.y + PxAbs(axis.z)*extents.z;
-		TEST_WPERLAP
+		TEST_OVERLAP
 
 		const float v = dir.dot(axis);
 		if(PxAbs(v) < 1.0E-6f)
 			return bIntersect;
-		const float oneWperV = -1.0f / v;
+		const float oneOverV = -1.0f / v;
 
-	//	float t0 = d0 * oneWperV;
-	//	float t1 = d1 * oneWperV;
+	//	float t0 = d0 * oneOverV;
+	//	float t1 = d1 * oneOverV;
 	//	if(t0 > t1)	TSwap(t0, t1);
-		const float t0_ = d0 * oneWperV;
-		const float t1_ = d1 * oneWperV;
+		const float t0_ = d0 * oneOverV;
+		const float t1_ = d1 * oneOverV;
 		const float t0 = PxMin(t0_, t1_);
 		const float t1 = PxMax(t0_, t1_);
 
@@ -77,7 +77,7 @@ namespace Gu
 	}
 
 	template<const int XYZ>
-	static PX_FORCE_INLINE RetType testAxisXYZ(const PxTriangle& tri, const PxVec3& extents, const PxVec3& dir, float oneWperDir, MTDType& bValidMTD, float& tfirst, float& tlast)
+	static PX_FORCE_INLINE RetType testAxisXYZ(const PxTriangle& tri, const PxVec3& extents, const PxVec3& dir, float oneOverDir, MTDType& bValidMTD, float& tfirst, float& tlast)
 	{
 		const float d0t = tri.verts[0][XYZ];
 		const float d1t = tri.verts[1][XYZ];
@@ -91,19 +91,19 @@ namespace Gu
 		////////
 
 		const float BoxExt = extents[XYZ];
-		TEST_WPERLAP
+		TEST_OVERLAP
 
 		const float v = dir[XYZ];
 		if(PxAbs(v) < 1.0E-6f)
 			return bIntersect;
 
-		const float oneWperV = -oneWperDir;
+		const float oneOverV = -oneOverDir;
 
-	//	float t0 = d0 * oneWperV;
-	//	float t1 = d1 * oneWperV;
+	//	float t0 = d0 * oneOverV;
+	//	float t1 = d1 * oneOverV;
 	//	if(t0 > t1)	TSwap(t0, t1);
-		const float t0_ = d0 * oneWperV;
-		const float t1_ = d1 * oneWperV;
+		const float t0_ = d0 * oneOverV;
+		const float t1_ = d1 * oneOverV;
 		const float t0 = PxMin(t0_, t1_);
 		const float t1 = PxMax(t0_, t1_);
 
@@ -122,7 +122,7 @@ namespace Gu
 	}
 
 	PX_FORCE_INLINE int testSeparationAxes(	const PxTriangle& tri, const PxVec3& extents,
-											const PxVec3& normal, const PxVec3& dir, const PxVec3& oneWperDir, float tmax, float& tcoll)
+											const PxVec3& normal, const PxVec3& dir, const PxVec3& oneOverDir, float tmax, float& tcoll)
 	{
 		bool bValidMTD = true;
 		float tfirst = -FLT_MAX;
@@ -133,11 +133,11 @@ namespace Gu
 			return 0;
 
 		// Box normals
-		if(!testAxisXYZ<0>(tri, extents, dir, oneWperDir.x, bValidMTD, tfirst, tlast))
+		if(!testAxisXYZ<0>(tri, extents, dir, oneOverDir.x, bValidMTD, tfirst, tlast))
 			return 0;
-		if(!testAxisXYZ<1>(tri, extents, dir, oneWperDir.y, bValidMTD, tfirst, tlast))
+		if(!testAxisXYZ<1>(tri, extents, dir, oneOverDir.y, bValidMTD, tfirst, tlast))
 			return 0;
-		if(!testAxisXYZ<2>(tri, extents, dir, oneWperDir.z, bValidMTD, tfirst, tlast))
+		if(!testAxisXYZ<2>(tri, extents, dir, oneOverDir.z, bValidMTD, tfirst, tlast))
 			return 0;
 
 		// Edges
@@ -179,7 +179,7 @@ namespace Gu
 	}
 
 	//! Inlined version of triBoxSweepTestBoxSpace. See that other function for comments.
-	PX_FORCE_INLINE int triBoxSweepTestBoxSpace_inlined(const PxTriangle& tri, const PxVec3& extents, const PxVec3& dir, const PxVec3& oneWperDir, float tmax, float& toi, PxU32 doBackfaceCulling)
+	PX_FORCE_INLINE int triBoxSweepTestBoxSpace_inlined(const PxTriangle& tri, const PxVec3& extents, const PxVec3& dir, const PxVec3& oneOverDir, float tmax, float& toi, PxU32 doBackfaceCulling)
 	{
 		// Create triangle normal
 		PxVec3 triNormal;
@@ -189,8 +189,8 @@ namespace Gu
 		if(doBackfaceCulling && (triNormal.dot(dir)) >= 0.0f)	// ">=" is important !
 			return 0;
 
-		// The SAT test will properly detect initial wperlaps, no need for extra tests
-		return testSeparationAxes(tri, extents, triNormal, dir, oneWperDir, tmax, toi);
+		// The SAT test will properly detect initial overlaps, no need for extra tests
+		return testSeparationAxes(tri, extents, triNormal, dir, oneOverDir, tmax, toi);
 	}
 
 	/**
@@ -202,13 +202,13 @@ namespace Gu
 	\param tri					[in] triangle in box-space
 	\param extents				[in] box extents
 	\param dir					[in] sweep direction. Does not need to be normalized.
-	\param oneWperDir			[in] precomputed inverse of sweep direction
+	\param oneOverDir			[in] precomputed inverse of sweep direction
 	\param tmax					[in] sweep length
 	\param toi					[out] time of impact/impact distance. Does not need to be initialized before calling the function.
 	\param doBackfaceCulling	[in] true to enable backface culling, false for double-sided triangles
 	\return	non-zero value if an impact has been found (in which case returned 'toi' value is valid)
 	*/
-	int triBoxSweepTestBoxSpace(const PxTriangle& tri, const PxVec3& extents, const PxVec3& dir, const PxVec3& oneWperDir, float tmax, float& toi, bool doBackfaceCulling);
+	int triBoxSweepTestBoxSpace(const PxTriangle& tri, const PxVec3& extents, const PxVec3& dir, const PxVec3& oneOverDir, float tmax, float& toi, bool doBackfaceCulling);
 
 } // namespace Gu
 

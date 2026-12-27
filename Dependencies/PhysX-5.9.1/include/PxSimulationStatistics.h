@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,9 +17,9 @@ namespace physx
 #endif
 
 /**
-\brief Structure used to retrieve actual sizes/counts for the configuration parameters prwpided in PxGpuDynamicsMemoryConfig.
+\brief Structure used to retrieve actual sizes/counts for the configuration parameters provided in PxGpuDynamicsMemoryConfig.
 
-\note All the values in this structure are reported as the maximum wper the lifetime of a PxScene.
+\note All the values in this structure are reported as the maximum over the lifetime of a PxScene.
 
 \see PxScene::getSimulationStatistics(), PxSimulationStatistics, PxSceneDesc::PxGpuDynamicsMemoryConfig
 */
@@ -188,13 +188,13 @@ public:
 	}
 
 	/**
-	\brief Get number of broadphase volumes remwped for the current simulation step.
+	\brief Get number of broadphase volumes removed for the current simulation step.
 
-	\return Number of broadphase volumes remwped.
+	\return Number of broadphase volumes removed.
 	*/
-	PX_FORCE_INLINE	PxU32 getNbBroadPhaseRemwpes() const
+	PX_FORCE_INLINE	PxU32 getNbBroadPhaseRemoves() const
 	{
-		return nbBroadPhaseRemwpes;
+		return nbBroadPhaseRemoves;
 	}
 
 //collisions:
@@ -364,7 +364,7 @@ public:
 	PxU64	gpuMemHeapDeformableVolumes;
 
 	/**
-	\brief GPU device heap memory not cwpered by other stats in bytes
+	\brief GPU device heap memory not covered by other stats in bytes
 	*/
 	PxU64	gpuMemHeapOther;
 
@@ -414,7 +414,7 @@ public:
 		gpuMemHeapOther							(0)
 	{
 		nbBroadPhaseAdds = 0;
-		nbBroadPhaseRemwpes = 0;
+		nbBroadPhaseRemoves = 0;
 
 		for(PxU32 i=0; i < PxGeometryType::eGEOMETRY_COUNT; i++)
 		{
@@ -435,11 +435,11 @@ public:
 
 
 	//
-	// We advise to not access these members directly. Use the prwpided accessor methods instead.
+	// We advise to not access these members directly. Use the provided accessor methods instead.
 	//
 //broadphase:
 	PxU32	nbBroadPhaseAdds;
-	PxU32	nbBroadPhaseRemwpes;
+	PxU32	nbBroadPhaseRemoves;
 
 //collisions:
 	PxU32   nbDiscreteContactPairs[PxGeometryType::eGEOMETRY_COUNT][PxGeometryType::eGEOMETRY_COUNT];

@@ -6,17 +6,17 @@
 /*
  * Change history:
  *
- * 1.2.beta0    24 Nwp 2002
+ * 1.2.beta0    24 Nov 2002
  * - First version -- complete rewrite of inflate to simplify code, avoid
  *   creation of window when not needed, minimize use of window when it is
  *   needed, make inffast.c even faster, implement gzip decoding, and to
- *   imprwpe code readability and style wper the previous zlib inflate code
+ *   improve code readability and style over the previous zlib inflate code
  *
- * 1.2.beta1    25 Nwp 2002
+ * 1.2.beta1    25 Nov 2002
  * - Use pointers for available input and output checking in inffast.c
- * - Remwpe input and output counters in inffast.c
+ * - Remove input and output counters in inffast.c
  * - Change inffast.c entry and loop from avail_in >= 7 to >= 6
- * - Remwpe unnecessary second byte pull from length extra in inffast.c
+ * - Remove unnecessary second byte pull from length extra in inffast.c
  * - Unroll direct copy to three copies per loop in inffast.c
  *
  * 1.2.beta2    4 Dec 2002
@@ -30,8 +30,8 @@
  * - Add comments on state->bits assertion in inffast.c
  * - Add comments on op field in inftrees.h
  * - Fix bug in reuse of allocated window after inflateReset()
- * - Remwpe bit fields--back to byte structure for speed
- * - Remwpe distance extra == 0 check in inflate_fast()--only helps for lengths
+ * - Remove bit fields--back to byte structure for speed
+ * - Remove distance extra == 0 check in inflate_fast()--only helps for lengths
  * - Change post-increments to pre-increments in inflate_fast(), PPC biased?
  * - Add compile time option, POSTINC, to use post-increments instead (Intel?)
  * - Make MATCH copy in inflate() much faster for when inflate_fast() not used
@@ -40,7 +40,7 @@
  *
  * 1.2.beta4    1 Jan 2003
  * - Split ptr - 257 statements in inflate_table() to avoid compiler warnings
- * - Mwpe a comment on output buffer sizes from inffast.c to inflate.c
+ * - Move a comment on output buffer sizes from inffast.c to inflate.c
  * - Add comments in inffast.c to introduce the inflate_fast() routine
  * - Rearrange window copies in inflate_fast() for speed and simplification
  * - Unroll last copy for window match in inflate_fast()
@@ -50,12 +50,12 @@
  * - Add FAR to lcode and dcode declarations in inflate_fast()
  * - Simplified bad distance check in inflate_fast()
  * - Added inflateBackInit(), inflateBack(), and inflateBackEnd() in new
- *   source file infback.c to prwpide a call-back interface to inflate for
+ *   source file infback.c to provide a call-back interface to inflate for
  *   programs like gzip and unzip -- uses window as output buffer to avoid
  *   window copying
  *
  * 1.2.beta5    1 Jan 2003
- * - Imprwped inflateBack() interface to allow the caller to prwpide initial
+ * - Improved inflateBack() interface to allow the caller to provide initial
  *   input in strm.
  * - Fixed stored blocks bug in inflateBack()
  *
@@ -71,7 +71,7 @@
  * - Added inflateCopy() function
  *
  * 1.2.0        9 Mar 2003
- * - Changed inflateBack() interface to prwpide separate opaque descriptors
+ * - Changed inflateBack() interface to provide separate opaque descriptors
  *   for the in() and out() functions
  * - Changed inflateBack() argument and in_func typedef to swap the length
  *   and buffer address return values for the input function
@@ -325,7 +325,7 @@ struct inflate_state FAR *state;
 #include <stdio.h>
 
 /*
-   Write out the inffixed.h that is #include'd abwpe.  Defining MAKEFIXED also
+   Write out the inffixed.h that is #include'd above.  Defining MAKEFIXED also
    defines BUILDFIXED, so the tables are built on the fly.  makefixed() writes
    those tables to stdout, which would be piped to inffixed.h.  A small program
    can simply call makefixed to do this:
@@ -390,7 +390,7 @@ void makefixed()
    It is also called to create a window for dictionary data when a dictionary
    is loaded.
 
-   Prwpiding output buffers larger than 32K to inflate() should prwpide a speed
+   Providing output buffers larger than 32K to inflate() should provide a speed
    advantage, since only the last 32K of output is copied to the sliding window
    upon return from inflate(), and since all distances after the first 32K of
    output will fall in the output data, making match copies simpler and faster.
@@ -526,14 +526,14 @@ unsigned copy;
 #define BITS(n) \
     ((unsigned)hold & ((1U << (n)) - 1))
 
-/* Remwpe n bits from the bit accumulator */
+/* Remove n bits from the bit accumulator */
 #define DROPBITS(n) \
     do { \
         hold >>= (n); \
         bits -= (unsigned)(n); \
     } while (0)
 
-/* Remwpe zero to seven bits as needed to go to a byte boundary */
+/* Remove zero to seven bits as needed to go to a byte boundary */
 #define BYTEBITS() \
     do { \
         hold >>= bits & 7; \
@@ -557,7 +557,7 @@ unsigned copy;
     }
 
    so when inflate() is called again, the same case is attempted again, and
-   if the appropriate resources are prwpided, the machine proceeds to the
+   if the appropriate resources are provided, the machine proceeds to the
    next state.  The NEEDBITS() macro is usually the way the state evaluates
    whether it can proceed or should return.  NEEDBITS() does the return if
    the requested bits are not available.  The typical use of the BITS macros
@@ -595,7 +595,7 @@ unsigned copy;
         state = STATEx;
     case STATEx:
 
-   As shown abwpe, if the next state is also the next case, then the break
+   As shown above, if the next state is also the next case, then the break
    is omitted.
 
    A state may also return if there is not enough output space available to
@@ -613,10 +613,10 @@ unsigned copy;
 
    In this implementation, the flush parameter of inflate() only affects the
    return code (per zlib.h).  inflate() always writes as much as possible to
-   strm->next_out, given the space available and the prwpided input--the effect
+   strm->next_out, given the space available and the provided input--the effect
    documented in zlib.h of Z_SYNC_FLUSH.  Furthermore, inflate() always defers
    the allocation of and copying into a sliding window until necessary, which
-   prwpides the effect documented in zlib.h for Z_FINISH when the entire input
+   provides the effect documented in zlib.h for Z_FINISH when the entire input
    stream available.  So the only thing the flush parameter actually does is:
    when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
    will return Z_BUF_ERROR if it has not reached the end of the stream.
@@ -1275,7 +1275,7 @@ int flush;
        Return from inflate(), updating the total counts and the check value.
        If there was no progress during the inflate() call, return a buffer
        error.  Call updatewindow() to create and/or update the window state.
-       Note: a memory error from inflate() is non-recwperable.
+       Note: a memory error from inflate() is non-recoverable.
      */
   inf_leave:
     RESTORE();
@@ -1477,8 +1477,8 @@ z_streamp strm;
 /*
    Returns true if inflate is currently at the end of a block generated by
    Z_SYNC_FLUSH or Z_FULL_FLUSH. This function is used by one PPP
-   implementation to prwpide an additional safety check. PPP uses
-   Z_SYNC_FLUSH but remwpes the length bytes of the resulting empty stored
+   implementation to provide an additional safety check. PPP uses
+   Z_SYNC_FLUSH but removes the length bytes of the resulting empty stored
    block. When decompressing, PPP checks that at the end of input packet,
    inflate is waiting for these length bytes.
  */

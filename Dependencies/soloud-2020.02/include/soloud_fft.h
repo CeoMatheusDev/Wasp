@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2015 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -31,19 +31,19 @@ namespace SoLoud
 {
 	namespace FFT
 	{
-		// Perform 1024 unit FFT. Buffer must have 1024 floats, and will be wperwritten
+		// Perform 1024 unit FFT. Buffer must have 1024 floats, and will be overwritten
 		void fft1024(float *aBuffer);
 
-		// Perform 256 unit FFT. Buffer must have 256 floats, and will be wperwritten
+		// Perform 256 unit FFT. Buffer must have 256 floats, and will be overwritten
 		void fft256(float *aBuffer);
 		
-		// Perform 256 unit IFFT. Buffer must have 256 floats, and will be wperwritten
+		// Perform 256 unit IFFT. Buffer must have 256 floats, and will be overwritten
 		void ifft256(float *aBuffer);
 
-		// Generic (slower) power of two FFT. Buffer is wperwritten.
+		// Generic (slower) power of two FFT. Buffer is overwritten.
 		void fft(float *aBuffer, unsigned int aBufferLength);
 
-		// Generic (slower) power of two IFFT. Buffer is wperwritten.
+		// Generic (slower) power of two IFFT. Buffer is overwritten.
 		void ifft(float *aBuffer, unsigned int aBufferLength);
 	};
 };

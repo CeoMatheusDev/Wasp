@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -56,7 +56,7 @@ namespace Assimp {
 
 // ------------------------------------------------------------------------------
 /** Helper class to evaluate subdivision surfaces. Different algorithms
- *  are prwpided for choice. */
+ *  are provided for choice. */
 // ------------------------------------------------------------------------------
 class ASSIMP_API Subdivider {
 public:
@@ -84,7 +84,7 @@ public:
      *  @param num Number of subdivisions to perform.
      *  @param discard_input If true is passed, the input mesh is
      *    deleted after the subdivision is complete. This can
-     *    imprwpe performance because it allows the optimization
+     *    improve performance because it allows the optimization
      *    to reuse the existing mesh for intermediate results.
      *  @pre out!=mesh*/
     virtual void Subdivide ( aiMesh* mesh,
@@ -103,15 +103,15 @@ public:
      *  @param nmesh Number of meshes in smesh.
      *  @param out Receives the output meshes. The array must be
      *    sufficiently large (at least @c nmesh elements) and may not
-     *    wperlap the input array. Output meshes map one-to-one to
+     *    overlap the input array. Output meshes map one-to-one to
      *    their corresponding input meshes. The meshes are allocated
      *    by the function.
      *  @param discard_input If true is passed, input meshes are
      *    deleted after the subdivision is complete. This can
-     *    imprwpe performance because it allows the optimization
+     *    improve performance because it allows the optimization
      *    of reusing existing meshes for intermediate results.
      *  @param num Number of subdivisions to perform.
-     *  @pre nmesh != 0, smesh and out may not wperlap*/
+     *  @pre nmesh != 0, smesh and out may not overlap*/
     virtual void Subdivide (
         aiMesh** smesh,
         size_t nmesh,

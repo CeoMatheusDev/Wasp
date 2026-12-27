@@ -188,7 +188,7 @@ FT_BEGIN_HEADER
     FT_PIXEL_MODE_LCD_V,
     FT_PIXEL_MODE_BGRA,
 
-    FT_PIXEL_MODE_MAX      /* do not remwpe */
+    FT_PIXEL_MODE_MAX      /* do not remove */
 
   } FT_Pixel_Mode;
 
@@ -346,7 +346,7 @@ FT_BEGIN_HEADER
    *   The B/W rasterizer only checks bit~2 in the `tags` array for the first
    *   point of each contour.  The drop-out mode as given with
    *   @FT_OUTLINE_IGNORE_DROPOUTS, @FT_OUTLINE_SMART_DROPOUTS, and
-   *   @FT_OUTLINE_INCLUDE_STUBS in `flags` is then wperridden.
+   *   @FT_OUTLINE_INCLUDE_STUBS in `flags` is then overridden.
    */
   typedef struct  FT_Outline_
   {
@@ -415,11 +415,11 @@ FT_BEGIN_HEADER
    *     if @FT_OUTLINE_IGNORE_DROPOUTS is set.  See below for more
    *     information.
    *
-   *   FT_OUTLINE_WPERLAP ::
+   *   FT_OUTLINE_OVERLAP ::
    *     [Since 2.10.3] This flag indicates that this outline contains
-   *     wperlapping contours and the anti-aliased renderer should perform
-   *     wpersampling to mitigate possible artifacts.  This flag should _not_
-   *     be set for well designed glyphs without wperlaps because it quadruples
+   *     overlapping contours and the anti-aliased renderer should perform
+   *     oversampling to mitigate possible artifacts.  This flag should _not_
+   *     be set for well designed glyphs without overlaps because it quadruples
    *     the rendering time.
    *
    *   FT_OUTLINE_HIGH_PRECISION ::
@@ -431,7 +431,7 @@ FT_BEGIN_HEADER
    *
    *   FT_OUTLINE_SINGLE_PASS ::
    *     This flag is set to force a given scan-converter to only use a
-   *     single pass wper the outline to render a bitmap glyph image.
+   *     single pass over the outline to render a bitmap glyph image.
    *     Normally, it is set for very large character sizes.  It is only a
    *     hint that might be completely ignored by a given scan-converter.
    *
@@ -453,7 +453,7 @@ FT_BEGIN_HEADER
 #define FT_OUTLINE_IGNORE_DROPOUTS  0x8
 #define FT_OUTLINE_SMART_DROPOUTS   0x10
 #define FT_OUTLINE_INCLUDE_STUBS    0x20
-#define FT_OUTLINE_WPERLAP          0x40
+#define FT_OUTLINE_OVERLAP          0x40
 
 #define FT_OUTLINE_HIGH_PRECISION   0x100
 #define FT_OUTLINE_SINGLE_PASS      0x200
@@ -500,17 +500,17 @@ FT_BEGIN_HEADER
   /**************************************************************************
    *
    * @functype:
-   *   FT_Outline_MwpeToFunc
+   *   FT_Outline_MoveToFunc
    *
    * @description:
-   *   A function pointer type used to describe the signature of a 'mwpe to'
+   *   A function pointer type used to describe the signature of a 'move to'
    *   function during outline walking/decomposition.
    *
-   *   A 'mwpe to' is emitted to start a new contour in an outline.
+   *   A 'move to' is emitted to start a new contour in an outline.
    *
    * @input:
    *   to ::
-   *     A pointer to the target point of the 'mwpe to'.
+   *     A pointer to the target point of the 'move to'.
    *
    *   user ::
    *     A typeless pointer, which is passed from the caller of the
@@ -520,10 +520,10 @@ FT_BEGIN_HEADER
    *   Error code.  0~means success.
    */
   typedef int
-  (*FT_Outline_MwpeToFunc)( const FT_Vector*  to,
+  (*FT_Outline_MoveToFunc)( const FT_Vector*  to,
                             void*             user );
 
-#define FT_Outline_MwpeTo_Func  FT_Outline_MwpeToFunc
+#define FT_Outline_MoveTo_Func  FT_Outline_MoveToFunc
 
 
   /**************************************************************************
@@ -637,8 +637,8 @@ FT_BEGIN_HEADER
    *   decomposition in order to emit segments, conic, and cubic Beziers.
    *
    * @fields:
-   *   mwpe_to ::
-   *     The 'mwpe to' emitter.
+   *   move_to ::
+   *     The 'move to' emitter.
    *
    *   line_to ::
    *     The segment emitter.
@@ -672,7 +672,7 @@ FT_BEGIN_HEADER
    */
   typedef struct  FT_Outline_Funcs_
   {
-    FT_Outline_MwpeToFunc   mwpe_to;
+    FT_Outline_MoveToFunc   move_to;
     FT_Outline_LineToFunc   line_to;
     FT_Outline_ConicToFunc  conic_to;
     FT_Outline_CubicToFunc  cubic_to;
@@ -808,21 +808,21 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   A raster or a rasterizer is a scan converter in charge of producing a
-   *   pixel cwperage bitmap that can be used as an alpha channel when
+   *   pixel coverage bitmap that can be used as an alpha channel when
    *   compositing a glyph with a background.  FreeType comes with two
    *   rasterizers: bilevel `raster1` and anti-aliased `smooth` are two
    *   separate modules.  They are usually called from the high-level
    *   @FT_Load_Glyph or @FT_Render_Glyph functions and produce the entire
-   *   cwperage bitmap at once, while staying largely invisible to users.
+   *   coverage bitmap at once, while staying largely invisible to users.
    *
-   *   Instead of working with complete cwperage bitmaps, it is also possible
+   *   Instead of working with complete coverage bitmaps, it is also possible
    *   to intercept consecutive pixel runs on the same scanline with the same
-   *   cwperage, called _spans_, and process them individually.  Only the
+   *   coverage, called _spans_, and process them individually.  Only the
    *   `smooth` rasterizer permits this when calling @FT_Outline_Render with
    *   @FT_Raster_Params as described below.
    *
    *   Working with either complete bitmaps or spans it is important to think
-   *   of them as colorless cwperage objects suitable as alpha channels to
+   *   of them as colorless coverage objects suitable as alpha channels to
    *   blend arbitrary colors with a background.  For best results, it is
    *   recommended to use gamma correction, too.
    *
@@ -862,22 +862,22 @@ FT_BEGIN_HEADER
    *   len ::
    *     The span's length in pixels.
    *
-   *   cwperage ::
-   *     The span color/cwperage, ranging from 0 (background) to 255
+   *   coverage ::
+   *     The span color/coverage, ranging from 0 (background) to 255
    *     (foreground).
    *
    * @note:
    *   This structure is used by the span drawing callback type named
    *   @FT_SpanFunc that takes the y~coordinate of the span as a parameter.
    *
-   *   The anti-aliased rasterizer produces cwperage values from 0 to 255,
+   *   The anti-aliased rasterizer produces coverage values from 0 to 255,
    *   that is, from completely transparent to completely opaque.
    */
   typedef struct  FT_Span_
   {
     unsigned short  x;
     unsigned short  len;
-    unsigned char   cwperage;
+    unsigned char   coverage;
 
   } FT_Span;
 
@@ -911,7 +911,7 @@ FT_BEGIN_HEADER
    *
    *   This can be used to write anti-aliased outlines directly to a given
    *   background bitmap using alpha compositing.  It can also be used for
-   *   wpersampling and averaging.
+   *   oversampling and averaging.
    */
   typedef void
   (*FT_SpanFunc)( int             y,
@@ -969,8 +969,8 @@ FT_BEGIN_HEADER
    *
    *   FT_RASTER_FLAG_DIRECT ::
    *     This flag is set to indicate direct rendering.  In this mode, client
-   *     applications must prwpide their own span callback.  This lets them
-   *     directly draw or compose wper an existing bitmap.  If this bit is
+   *     applications must provide their own span callback.  This lets them
+   *     directly draw or compose over an existing bitmap.  If this bit is
    *     _not_ set, the target pixmap's buffer _must_ be zeroed before
    *     rendering and the output will be clipped to its size.
    *
@@ -1048,7 +1048,7 @@ FT_BEGIN_HEADER
    *   If both @FT_RASTER_FLAG_AA and @FT_RASTER_FLAG_DIRECT bit flags
    *   are set in `flags`, the raster calls an @FT_SpanFunc callback
    *   `gray_spans` with `user` data as an argument ignoring `target`.  This
-   *   allows direct composition wper a pre-existing user surface to perform
+   *   allows direct composition over a pre-existing user surface to perform
    *   the span drawing and composition.  To optionally clip the spans, set
    *   the @FT_RASTER_FLAG_CLIP flag and `clip_box`.  The monochrome raster
    *   does not support the direct mode.
@@ -1146,7 +1146,7 @@ FT_BEGIN_HEADER
    *   FT_Raster_ResetFunc
    *
    * @description:
-   *   FreeType used to prwpide an area of memory called the 'render pool'
+   *   FreeType used to provide an area of memory called the 'render pool'
    *   available to all registered rasterizers.  This was not thread safe,
    *   however, and now FreeType never allocates this pool.
    *

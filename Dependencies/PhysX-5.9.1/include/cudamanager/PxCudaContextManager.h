@@ -110,7 +110,7 @@ public:
      * context until the manager is released.  All access to the context must be
      * gated by lock acquisition.
      *
-     * If the user prwpides a context for the PxCudaContextManager, the context
+     * If the user provides a context for the PxCudaContextManager, the context
      * _must_ have either been created on the GPU ordinal returned by
      * PxGetSuggestedCudaDeviceOrdinal() or on your graphics device.
      */
@@ -174,7 +174,7 @@ public:
 };
 
 /**
-\brief A cuda kernel index prwpiding an index to the cuda module and the function name
+\brief A cuda kernel index providing an index to the cuda module and the function name
 */
 struct PxKernelIndex
 {

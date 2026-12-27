@@ -16,7 +16,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 #
 # Author: Mark Young <marky@lunarg.com>
@@ -123,7 +123,7 @@ class LoaderExtensionGenerator(BaseGenerator):
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Mark Lobodzinski <mark@lunarg.com>
@@ -525,7 +525,7 @@ VKAPI_ATTR VkResult VKAPI_CALL vkDevExtError(VkDevice dev) {
 
                     current_block = DescribeBlock(self.targetApiName, command, current_block, out)
 
-                    # Remwpe 'vk' from proto name
+                    # Remove 'vk' from proto name
                     base_name = command.name[2:]
 
                     # Names to skip
@@ -539,7 +539,7 @@ VKAPI_ATTR VkResult VKAPI_CALL vkDevExtError(VkDevice dev) {
                         out.append(f'#if defined({command.protect})\n')
 
                     # If we're looking for the proc we are passing in, just point the table to it.  This fixes the issue where
-                    # a layer wperrides the function name for the loader.
+                    # a layer overrides the function name for the loader.
                     if x == 1:
                         if base_name == 'GetDeviceProcAddr':
                             out.append('    table->GetDeviceProcAddr = gdpa;\n')
@@ -664,7 +664,7 @@ VKAPI_ATTR VkResult VKAPI_CALL vkDevExtError(VkDevice dev) {
                             else:
                                 version_check = ''
 
-                        # Remwpe 'vk' from proto name
+                        # Remove 'vk' from proto name
                         base_name = command.name[2:]
 
                         if (base_name == 'CreateInstance' or base_name == 'CreateDevice' or
@@ -1258,7 +1258,7 @@ VKAPI_ATTR VkResult VKAPI_CALL vkDevExtError(VkDevice dev) {
             for command in commands:
                 if command.params[0].type in ['VkInstance', 'VkPhysicalDevice']:
                     current_block = DescribeBlock(self.targetApiName, command, current_block, out)
-                    # Remwpe 'vk' from proto name
+                    # Remove 'vk' from proto name
                     base_name = command.name[2:]
                     aliased_name = SHARED_ALIASES[command.name][2:] if command.name in SHARED_ALIASES else base_name
 

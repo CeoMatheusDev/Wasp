@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -67,9 +67,9 @@ namespace physx
 											RTreeTriangleMeshBuilder(const PxCookingParams& params);
 		virtual								~RTreeTriangleMeshBuilder();
 
-		virtual	PxMeshMidPhase::Enum		getMidphaseID()	const		PX_WPERRIDE	{ return PxMeshMidPhase::eBVH33;	}
-		virtual	bool						createMidPhaseStructure()	PX_WPERRIDE;
-		virtual	void						saveMidPhaseStructure(PxOutputStream& stream, bool mismatch)	const	PX_WPERRIDE;
+		virtual	PxMeshMidPhase::Enum		getMidphaseID()	const		PX_OVERRIDE	{ return PxMeshMidPhase::eBVH33;	}
+		virtual	bool						createMidPhaseStructure()	PX_OVERRIDE;
+		virtual	void						saveMidPhaseStructure(PxOutputStream& stream, bool mismatch)	const	PX_OVERRIDE;
 
 				Gu::RTreeTriangleData		mData;
 	};
@@ -80,10 +80,10 @@ namespace physx
 											BV4TriangleMeshBuilder(const PxCookingParams& params);
 		virtual								~BV4TriangleMeshBuilder();
 
-		virtual	PxMeshMidPhase::Enum		getMidphaseID()	const		PX_WPERRIDE	{ return PxMeshMidPhase::eBVH34;	}
-		virtual	bool						createMidPhaseStructure()	PX_WPERRIDE;
-		virtual	void						saveMidPhaseStructure(PxOutputStream& stream, bool mismatch)	const	PX_WPERRIDE;
-		virtual	void						onMeshIndexFormatChange() PX_WPERRIDE;
+		virtual	PxMeshMidPhase::Enum		getMidphaseID()	const		PX_OVERRIDE	{ return PxMeshMidPhase::eBVH34;	}
+		virtual	bool						createMidPhaseStructure()	PX_OVERRIDE;
+		virtual	void						saveMidPhaseStructure(PxOutputStream& stream, bool mismatch)	const	PX_OVERRIDE;
+		virtual	void						onMeshIndexFormatChange() PX_OVERRIDE;
 
 				Gu::BV4TriangleData			mData;
 	};

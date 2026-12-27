@@ -118,7 +118,7 @@ typedef struct internal_state {
 
     Bytef *window;
     /* Sliding window. Input bytes are read into the second half of the window,
-     * and mwpe to the first half later to keep a dictionary of at least wSize
+     * and move to the first half later to keep a dictionary of at least wSize
      * bytes. With this organization, matches are limited to a distance of
      * wSize-MAX_MATCH bytes, but this ensures that IO is always
      * performed with a length multiple of the block size. Also, it limits
@@ -153,7 +153,7 @@ typedef struct internal_state {
 
     long block_start;
     /* Window position at the beginning of the current output block. Gets
-     * negative when the window is mwped backwards.
+     * negative when the window is moved backwards.
      */
 
     uInt match_length;           /* length of best match */
@@ -170,7 +170,7 @@ typedef struct internal_state {
 
     uInt max_chain_length;
     /* To speed up deflation, hash chains are never searched beyond this
-     * length.  A higher limit imprwpes compression ratio but degrades the
+     * length.  A higher limit improves compression ratio but degrades the
      * speed.
      */
 
@@ -230,13 +230,13 @@ typedef struct internal_state {
      *   - if compression is not successful for a file smaller than 64K, we can
      *     even emit a stored file instead of a stored block (saving 5 bytes).
      *     This is applicable only for zip (not gzip or zlib).
-     *   - creating new Huffman trees less frequently may not prwpide fast
+     *   - creating new Huffman trees less frequently may not provide fast
      *     adaptation to changes in the input data statistics. (Take for
      *     example a binary file with poorly compressible code followed by
      *     a highly compressible string table.) Smaller buffer sizes give
-     *     fast adaptation but have of course the wperhead of transmitting
+     *     fast adaptation but have of course the overhead of transmitting
      *     trees more frequently.
-     *   - I can't count abwpe 4
+     *   - I can't count above 4
      */
 
     uInt sym_next;      /* running index in sym_buf */
@@ -257,12 +257,12 @@ typedef struct internal_state {
      * significant bits).
      */
     int bi_valid;
-    /* Number of valid bits in bi_buf.  All bits abwpe the last valid bit
+    /* Number of valid bits in bi_buf.  All bits above the last valid bit
      * are always zero.
      */
 
     ulg high_water;
-    /* High water mark offset in window for initialized bytes -- bytes abwpe
+    /* High water mark offset in window for initialized bytes -- bytes above
      * this are set to zero in order to avoid memory check warnings when
      * longest match routines access bytes past the input.  This is then
      * updated to the new high water mark.

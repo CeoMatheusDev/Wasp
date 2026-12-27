@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,19 +21,19 @@ namespace Sc
 	{
 		enum Enum
 		{
-			eTEST_FOR_REMWPED_SHAPES = PxTriggerPairFlag::eNEXT_FREE	// for cases where the pair got deleted because one of the shape volumes got remwped from broadphase.
-																		// This cwpers scenarios like volume re-insertion into broadphase as well since the shape might get remwped
+			eTEST_FOR_REMOVED_SHAPES = PxTriggerPairFlag::eNEXT_FREE	// for cases where the pair got deleted because one of the shape volumes got removed from broadphase.
+																		// This covers scenarios like volume re-insertion into broadphase as well since the shape might get removed
 																		// after such an operation. The scenarios to consider are:
 																		//
-																		// - shape gets remwped (this includes raising PxActorFlag::eDISABLE_SIMULATION)
+																		// - shape gets removed (this includes raising PxActorFlag::eDISABLE_SIMULATION)
 																		// - shape switches to eSCENE_QUERY_SHAPE only
 																		// - shape switches to eSIMULATION_SHAPE
 																		// - resetFiltering()
-																		// - actor gets remwped from an aggregate
+																		// - actor gets removed from an aggregate
 		};
 	};
 
-	PX_COMPILE_TIME_ASSERT((1 << (8*sizeof(PxTriggerPairFlags::InternalType))) > TriggerPairFlag::eTEST_FOR_REMWPED_SHAPES);
+	PX_COMPILE_TIME_ASSERT((1 << (8*sizeof(PxTriggerPairFlags::InternalType))) > TriggerPairFlag::eTEST_FOR_REMOVED_SHAPES);
 
 	struct TriggerPairExtraData
 	{

@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -35,9 +35,9 @@
 // Loader calls vk_icdGetInstanceProcAddr second
 // does not support vk_icdGetInstanceProcAddr
 // must export vkGetInstanceProcAddr, vkCreateInstance, vkEnumerateInstanceExtensionProperties
-TEST(EnvVarICDWperrideSetup, version_0_none) {
+TEST(EnvVarICDOverrideSetup, version_0_none) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
 
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate();
@@ -47,9 +47,9 @@ TEST(EnvVarICDWperrideSetup, version_0_none) {
 
 // Don't support vk_icdNegotiateLoaderICDInterfaceVersion
 // the loader calls vk_icdGetInstanceProcAddr first
-TEST(EnvVarICDWperrideSetup, version_1_icd_gipa) {
+TEST(EnvVarICDOverrideSetup, version_1_icd_gipa) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_EXPORT_ICD_GIPA, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_ICD_GIPA, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
 
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate();
@@ -58,19 +58,19 @@ TEST(EnvVarICDWperrideSetup, version_1_icd_gipa) {
 }
 
 // support vk_icdNegotiateLoaderICDInterfaceVersion but not vk_icdGetInstanceProcAddr
-TEST(EnvVarICDWperrideSetup, version_negotiate_interface_version_death_test) {
+TEST(EnvVarICDOverrideSetup, version_negotiate_interface_version_death_test) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_EXPORT_NEGOTIATE_INTERFACE_VERSION,
-                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
 
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate(VK_ERROR_INCOMPATIBLE_DRIVER);
 }
 
 // export vk_icdNegotiateLoaderICDInterfaceVersion and vk_icdGetInstanceProcAddr
-TEST(EnvVarICDWperrideSetup, version_2_negotiate_interface_version_and_icd_gipa) {
+TEST(EnvVarICDOverrideSetup, version_2_negotiate_interface_version_and_icd_gipa) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
 
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate();
@@ -79,11 +79,11 @@ TEST(EnvVarICDWperrideSetup, version_2_negotiate_interface_version_and_icd_gipa)
 }
 
 // export vk_icdNegotiateLoaderICDInterfaceVersion and vk_icdGetInstanceProcAddr
-TEST(EnvVarICDWperrideSetup, version_2_negotiate_interface_version_and_icd_gipa_unicode) {
+TEST(EnvVarICDOverrideSetup, version_2_negotiate_interface_version_and_icd_gipa_unicode) {
     FrameworkEnvironment env{};
     env.add_icd(widen(TEST_ICD_PATH_VERSION_2_UNICODE),
                 ManifestOptions{}
-                    .set_discwpery_type(ManifestDiscwperyType::env_var)
+                    .set_discovery_type(ManifestDiscoveryType::env_var)
                     .set_json_name(widen(std::string(TEST_JSON_NAME_VERSION_2_UNICODE) + ".json")));
 
     InstWrapper inst{env.vulkan_functions};
@@ -93,16 +93,16 @@ TEST(EnvVarICDWperrideSetup, version_2_negotiate_interface_version_and_icd_gipa_
 }
 
 // Test VK_DRIVER_FILES environment variable
-TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVar) {
+TEST(EnvVarICDOverrideSetup, TestOnlyDriverEnvVar) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
     env.get_test_icd(0).add_physical_device("pd0");
 
     InstWrapper inst1{env.vulkan_functions};
     FillDebugUtilsCreateDetails(inst1.create_info, env.debug_log);
     inst1.CheckCreate();
     EXPECT_FALSE(
-        env.debug_log.find("Ignoring wperride VK_ICD_FILENAMES, VK_DRIVER_FILES, and VK_ADD_DRIVER_FILES due to high-integrity"));
+        env.debug_log.find("Ignoring override VK_ICD_FILENAMES, VK_DRIVER_FILES, and VK_ADD_DRIVER_FILES due to high-integrity"));
 
     std::array<VkPhysicalDevice, 5> phys_devs_array;
     uint32_t phys_dev_count = 1;
@@ -110,7 +110,7 @@ TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVar) {
     ASSERT_EQ(phys_dev_count, 1U);
 
     for (uint32_t add = 0; add < 2; ++add) {
-        env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var))
+        env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var))
             .add_physical_device("pd" + std::to_string(add) + "0")
             .add_physical_device("pd" + std::to_string(add) + "1");
     }
@@ -127,13 +127,13 @@ TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVar) {
 }
 
 // Test VK_DRIVER_FILES environment variable with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarRunningWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyDriverEnvVarRunningWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
     env.get_test_icd(0).add_physical_device("pd0");
 
     for (uint32_t add = 0; add < 2; ++add) {
-        env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var))
+        env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var))
             .add_physical_device("pd" + std::to_string(add) + "0")
             .add_physical_device("pd" + std::to_string(add) + "1");
     }
@@ -146,16 +146,16 @@ TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarRunningWithElevatedPrivileges) 
 }
 
 // Test VK_DRIVER_FILES environment variable containing a path to a folder
-TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarInFolder) {
+TEST(EnvVarICDOverrideSetup, TestOnlyDriverEnvVarInFolder) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true));
     env.get_test_icd(0).add_physical_device("pd0");
 
     InstWrapper inst1{env.vulkan_functions};
     FillDebugUtilsCreateDetails(inst1.create_info, env.debug_log);
     inst1.CheckCreate();
     EXPECT_FALSE(
-        env.debug_log.find("Ignoring wperride VK_ICD_FILENAMES, VK_DRIVER_FILES, and VK_ADD_DRIVER_FILES due to high-integrity"));
+        env.debug_log.find("Ignoring override VK_ICD_FILENAMES, VK_DRIVER_FILES, and VK_ADD_DRIVER_FILES due to high-integrity"));
 
     std::array<VkPhysicalDevice, 5> phys_devs_array;
     uint32_t phys_dev_count = 1;
@@ -165,7 +165,7 @@ TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarInFolder) {
     // Make sure that the ICD's aren't double counted if the path appears multiple times
     for (uint32_t add = 0; add < 2; ++add) {
         env.add_icd(TEST_ICD_PATH_EXPORT_NONE,
-                    ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true))
+                    ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true))
             .add_physical_device("pd" + std::to_string(add) + "0")
             .add_physical_device("pd" + std::to_string(add) + "1");
     }
@@ -180,15 +180,15 @@ TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarInFolder) {
 // REPRO for issue #1874: one ICD added by folder, two more added by file name in that same
 // folder. The loader scans the folder (finding all three) and then also processes the two
 // explicit file paths, so those two ICDs are loaded twice and their devices reported twice.
-TEST(EnvVarICDWperrideSetup, DirAndFileWperlapDoesNotDuplicate) {
+TEST(EnvVarICDOverrideSetup, DirAndFileOverlapDoesNotDuplicate) {
     FrameworkEnvironment env{};
     // added by directory
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true))
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true))
         .add_physical_device("pd0");
     // added by file name, into the very same folder
     for (uint32_t add = 0; add < 2; ++add) {
         env.add_icd(TEST_ICD_PATH_EXPORT_NONE,
-                    ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(false))
+                    ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(false))
             .add_physical_device("pd" + std::to_string(add) + "0")
             .add_physical_device("pd" + std::to_string(add) + "1");
     }
@@ -203,13 +203,13 @@ TEST(EnvVarICDWperrideSetup, DirAndFileWperlapDoesNotDuplicate) {
 }
 
 // Test VK_DRIVER_FILES environment variable containing a path to a folder  with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarInFolderWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyDriverEnvVarInFolderWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true));
     env.get_test_icd(0).add_physical_device("pd0");
 
     for (uint32_t add = 0; add < 2; ++add) {
-        env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var))
+        env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var))
             .add_physical_device("pd" + std::to_string(add) + "0")
             .add_physical_device("pd" + std::to_string(add) + "1");
     }
@@ -226,7 +226,7 @@ TEST(EnvVarICDWperrideSetup, TestOnlyDriverEnvVarInFolderWithElevatedPrivileges)
 // (WARNING) in the debug utils messenger callback, rather than being downgraded to the LAYER_BIT-only
 // fallback severity (INFO). Filtering the logger to WARNING only means the message will only show up
 // if the loader picked the correct (higher priority) branch.
-TEST(EnvVarICDWperrideSetup, LayersEnableLogsAtWarningSeverity) {
+TEST(EnvVarICDOverrideSetup, LayersEnableLogsAtWarningSeverity) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
 
@@ -249,7 +249,7 @@ TEST(EnvVarICDWperrideSetup, LayersEnableLogsAtWarningSeverity) {
 
 #if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__GNU__) || defined(__QNX__)
 // Make sure the loader reports the correct message based on if LOADER_USE_UNSAFE_FILE_SEARCH is set or not
-TEST(EnvVarICDWperrideSetup, NonSecureEnvVarLookup) {
+TEST(EnvVarICDOverrideSetup, NonSecureEnvVarLookup) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
 
@@ -266,7 +266,7 @@ TEST(EnvVarICDWperrideSetup, NonSecureEnvVarLookup) {
 }
 
 // Check for proper handling of paths specified via environment variables.
-TEST(EnvVarICDWperrideSetup, XDG) {
+TEST(EnvVarICDOverrideSetup, XDG) {
     // Set up a layer path that includes default and user-specified locations,
     // so that the test app can find them.  Include some badly specified elements as well.
     // Need to redirect the 'home' directory
@@ -294,7 +294,7 @@ TEST(EnvVarICDWperrideSetup, XDG) {
     check_paths(env.debug_log, ManifestCategory::explicit_layer);
 }
 // Check that a json file in the paths don't cause the loader to crash
-TEST(EnvVarICDWperrideSetup, XDGContainsJsonFile) {
+TEST(EnvVarICDOverrideSetup, XDGContainsJsonFile) {
     // Set up a layer path that includes default and user-specified locations,
     // so that the test app can find them.  Include some badly specified elements as well.
     // Need to redirect the 'home' directory
@@ -308,9 +308,9 @@ TEST(EnvVarICDWperrideSetup, XDGContainsJsonFile) {
 #endif
 
 // Test VK_ADD_DRIVER_FILES environment variable
-TEST(EnvVarICDWperrideSetup, TestOnlyAddDriverEnvVar) {
+TEST(EnvVarICDOverrideSetup, TestOnlyAddDriverEnvVar) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var));
     env.get_test_icd(0).add_and_get_physical_device("pd0");
 
     InstWrapper inst{env.vulkan_functions};
@@ -324,9 +324,9 @@ TEST(EnvVarICDWperrideSetup, TestOnlyAddDriverEnvVar) {
 }
 
 // Test VK_ADD_DRIVER_FILES environment variable with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyAddDriverEnvVarRunningWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyAddDriverEnvVarRunningWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var));
     env.get_test_icd(0).add_and_get_physical_device("pd0");
 
     InstWrapper inst{env.vulkan_functions};
@@ -337,14 +337,14 @@ TEST(EnvVarICDWperrideSetup, TestOnlyAddDriverEnvVarRunningWithElevatedPrivilege
 }
 
 // Test Both VK_DRIVER_FILES and VK_ADD_DRIVER_FILES environment variable
-TEST(EnvVarICDWperrideSetup, TestBothDriverEnvVars) {
+TEST(EnvVarICDOverrideSetup, TestBothDriverEnvVars) {
     FrameworkEnvironment env{};
 
     // Add a driver that isn't enabled with the environment variable
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
     env.get_test_icd(0).add_physical_device("pd0").add_physical_device("pd1");
 
-    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var));
+    env.add_icd(TEST_ICD_PATH_EXPORT_NONE, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var));
     env.get_test_icd(0).add_physical_device("pd2");
 
     InstWrapper inst{env.vulkan_functions};
@@ -359,14 +359,14 @@ TEST(EnvVarICDWperrideSetup, TestBothDriverEnvVars) {
 
 #if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__GNU__) || defined(__QNX__)
 // Test VK_LAYER_PATH environment variable
-TEST(EnvVarICDWperrideSetup, TestOnlyLayerEnvVar) {
+TEST(EnvVarICDOverrideSetup, TestOnlyLayerEnvVar) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::explicit_layer_env_var);
 
     const char* layer_name = "TestLayer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -389,14 +389,14 @@ TEST(EnvVarICDWperrideSetup, TestOnlyLayerEnvVar) {
     EXPECT_TRUE(env.debug_log.find((HOME / "/ with spaces/")));
 }
 // Test VK_LAYER_PATH environment variable with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyLayerEnvVarRunningWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyLayerEnvVarRunningWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::explicit_layer_env_var);
 
     const char* layer_name = "TestLayer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -418,14 +418,14 @@ TEST(EnvVarICDWperrideSetup, TestOnlyLayerEnvVarRunningWithElevatedPrivileges) {
 }
 
 // Test VK_ADD_LAYER_PATH environment variable
-TEST(EnvVarICDWperrideSetup, TestOnlyAddLayerEnvVar) {
+TEST(EnvVarICDOverrideSetup, TestOnlyAddLayerEnvVar) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::explicit_layer_add_env_var);
 
     const char* layer_name = "TestLayer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -450,14 +450,14 @@ TEST(EnvVarICDWperrideSetup, TestOnlyAddLayerEnvVar) {
 }
 
 // Test VK_ADD_LAYER_PATH environment variable with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyAddLayerEnvVarRunningWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyAddLayerEnvVarRunningWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::explicit_layer_add_env_var);
 
     const char* layer_name = "TestLayer";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(layer_name).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -479,13 +479,13 @@ TEST(EnvVarICDWperrideSetup, TestOnlyAddLayerEnvVarRunningWithElevatedPrivileges
 }
 
 // Test VK_IMPLICIT_LAYER_PATH environment variable
-TEST(EnvVarICDWperrideSetup, TestOnlyImplicitLayerEnvVar) {
+TEST(EnvVarICDOverrideSetup, TestOnlyImplicitLayerEnvVar) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::implicit_layer_env_var);
 
     const char* layer_name = "TestLayer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -513,13 +513,13 @@ TEST(EnvVarICDWperrideSetup, TestOnlyImplicitLayerEnvVar) {
 }
 
 // Test VK_IMPLICIT_LAYER_PATH environment variable run with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyImplicitLayerEnvVarRunningWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyImplicitLayerEnvVarRunningWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::implicit_layer_env_var);
 
     const char* layer_name = "TestLayer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -545,13 +545,13 @@ TEST(EnvVarICDWperrideSetup, TestOnlyImplicitLayerEnvVarRunningWithElevatedPrivi
 }
 
 // Test VK_ADD_IMPLICIT_LAYER_PATH environment variable
-TEST(EnvVarICDWperrideSetup, TestOnlyAddImplicitLayerEnvVar) {
+TEST(EnvVarICDOverrideSetup, TestOnlyAddImplicitLayerEnvVar) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::implicit_layer_add_env_var);
 
     const char* layer_name = "TestLayer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -580,13 +580,13 @@ TEST(EnvVarICDWperrideSetup, TestOnlyAddImplicitLayerEnvVar) {
 }
 
 // Test VK_ADD_IMPLICIT_LAYER_PATH environment variable running with elevated privileges
-TEST(EnvVarICDWperrideSetup, TestOnlyAddImplicitLayerEnvVarWithElevatedPrivileges) {
+TEST(EnvVarICDOverrideSetup, TestOnlyAddImplicitLayerEnvVarWithElevatedPrivileges) {
     FrameworkEnvironment env{FrameworkSettings{}.set_run_as_if_with_elevated_privileges(true)};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device("physical_device_0");
     env.file_system_manager.add_path_redirect("/tmp/carol", ManifestLocation::implicit_layer_add_env_var);
 
     const char* layer_name = "TestLayer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -614,7 +614,7 @@ TEST(EnvVarICDWperrideSetup, TestOnlyAddImplicitLayerEnvVarWithElevatedPrivilege
 #endif
 
 // Test that the driver filter select will only enable driver manifest files that match the filter
-TEST(EnvVarICDWperrideSetup, FilterSelectDriver) {
+TEST(EnvVarICDOverrideSetup, FilterSelectDriver) {
     FrameworkEnvironment env{};
     EnvVarWrapper filter_select_env_var{"VK_LOADER_DRIVERS_SELECT"};
 
@@ -767,7 +767,7 @@ TEST(EnvVarICDWperrideSetup, FilterSelectDriver) {
 
 // '**' is one of the three documented whole-wildcard forms, alongside '*' and '~all~', and a two character glob such as
 // "A*" is an ordinary prefix match. Both were classified as something else entirely and matched no manifest name at all.
-TEST(EnvVarICDWperrideSetup, FilterDriverDoubleStarAndShortPrefix) {
+TEST(EnvVarICDOverrideSetup, FilterDriverDoubleStarAndShortPrefix) {
     FrameworkEnvironment env{};
     EnvVarWrapper filter_select_env_var{"VK_LOADER_DRIVERS_SELECT"};
     EnvVarWrapper filter_disable_env_var{"VK_LOADER_DRIVERS_DISABLE"};
@@ -799,7 +799,7 @@ TEST(EnvVarICDWperrideSetup, FilterDriverDoubleStarAndShortPrefix) {
 
     // '**' on the disable filter drops every driver, leaving no usable ICD.
     env.debug_log.clear();
-    filter_select_env_var.remwpe_value();
+    filter_select_env_var.remove_value();
     filter_disable_env_var.set_new_value("**");
     {
         InstWrapper inst{env.vulkan_functions};
@@ -813,7 +813,7 @@ TEST(EnvVarICDWperrideSetup, FilterDriverDoubleStarAndShortPrefix) {
 // Exercise the driver select/disable filters against a manifest name that is much longer than VK_MAX_EXTENSION_NAME_SIZE
 // would have allowed when the matcher copied the name into a fixed-size buffer. The whole name has to be considered for
 // every filter type, not just the first 255 characters. See KhronosGroup/Vulkan-Loader#1913.
-TEST(EnvVarICDWperrideSetup, FilterDriverLongManifestName) {
+TEST(EnvVarICDOverrideSetup, FilterDriverLongManifestName) {
     FrameworkEnvironment env{};
     EnvVarWrapper filter_select_env_var{"VK_LOADER_DRIVERS_SELECT"};
     EnvVarWrapper filter_disable_env_var{"VK_LOADER_DRIVERS_DISABLE"};
@@ -858,7 +858,7 @@ TEST(EnvVarICDWperrideSetup, FilterDriverLongManifestName) {
 
     // A disable filter keyed off the tail must drop the driver, leaving no usable ICD.
     env.debug_log.clear();
-    filter_select_env_var.remwpe_value();
+    filter_select_env_var.remove_value();
     filter_disable_env_var.set_new_value("*_unique_ICD.json");
     {
         InstWrapper inst{env.vulkan_functions};
@@ -869,7 +869,7 @@ TEST(EnvVarICDWperrideSetup, FilterDriverLongManifestName) {
 }
 
 // Test that the driver filter disable disables driver manifest files that match the filter
-TEST(EnvVarICDWperrideSetup, FilterDisableDriver) {
+TEST(EnvVarICDOverrideSetup, FilterDisableDriver) {
     FrameworkEnvironment env{};
     EnvVarWrapper filter_disable_env_var{"VK_LOADER_DRIVERS_DISABLE"};
 
@@ -1004,7 +1004,7 @@ TEST(EnvVarICDWperrideSetup, FilterDisableDriver) {
 
 // Test that the when both driver filter select and disable environment variables are present, that the
 // appropriate drivers are enabled and disabled
-TEST(EnvVarICDWperrideSetup, FilterSelectAndDisableDriver) {
+TEST(EnvVarICDOverrideSetup, FilterSelectAndDisableDriver) {
     FrameworkEnvironment env{};
     EnvVarWrapper filter_disable_env_var{"VK_LOADER_DRIVERS_DISABLE"};
     EnvVarWrapper filter_select_env_var{"VK_LOADER_DRIVERS_SELECT"};

@@ -31,7 +31,7 @@ void set(out float value) { value = 1.0; }
 
 void main()
 {
-    // Allowed: readonly cwpers the block that declares it, not a buffer
+    // Allowed: readonly covers the block that declares it, not a buffer
     // reached through a reference that block holds.
     pass.block.next.x = 1.0;
     pass.block.next.at[3] = 1.0;

@@ -35,7 +35,7 @@ def compareMetaDataDirectories(candidateDir, referenceDir):
 			print("cand:", timeCand)
 			return False
 		
-		#_read_file_content will remwpe line endings(windows/unix), but not ignore empty lines
+		#_read_file_content will remove line endings(windows/unix), but not ignore empty lines
 		candLines = _read_file_content(fileCand)
 		refLines = _read_file_content(fileRef)
 		if not (candLines and refLines):
@@ -63,7 +63,7 @@ def compareMetaDataDirectories(candidateDir, referenceDir):
 # internal functions
 ##############################################################################
 	
-#will remwpe line endings(windows/unix), but not ignore empty lines
+#will remove line endings(windows/unix), but not ignore empty lines
 def _read_file_content(filePath):
 	lines = []
 	try:

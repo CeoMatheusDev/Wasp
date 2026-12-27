@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -37,7 +37,7 @@ WpWindowing::Context::Device::Device(const Settings::DeviceSettings& p_deviceSet
 	if (SDL_Init(SDL_INIT_VIDEO) == false)
 	{
 		ErrorEvent.Invoke(EDeviceError::NOT_INITIALIZED, SDL_GetError());
-		throw std::runtime_error("Failed to initialize SDL3");
+		throw std::runtime_error(std::string{ "Failed to initialize SDL3: " } + SDL_GetError());
 	}
 
 	CreateCursors();
@@ -98,7 +98,7 @@ void WpWindowing::Context::Device::SetVsync(bool p_value)
 
 void WpWindowing::Context::Device::SetEventPreprocessCallback(EventPreprocessCallback p_callback)
 {
-	m_eventPreprocessCallback = std::mwpe(p_callback);
+	m_eventPreprocessCallback = std::move(p_callback);
 }
 
 void WpWindowing::Context::Device::PollEvents()
@@ -122,11 +122,45 @@ void WpWindowing::Context::Device::PollEvents()
 		}
 		default:
 		{
-			// Window events carry a windowID; input events carry one too.
-			const SDL_WindowID windowID = event.window.windowID;
-			if (auto it = m_windows.find(windowID); it != m_windows.end() && it->second)
+			/* SDL_Event is a union. Read windowID from the member that matches
+			 * the event type instead of interpreting every event as a window
+			 * event (joystick, audio and other device events have different
+			 * payloads even when their first fields have similar layouts). */
+			SDL_WindowID windowID = 0;
+			if (event.type >= SDL_EVENT_WINDOW_FIRST && event.type <= SDL_EVENT_WINDOW_LAST)
 			{
-				it->second->HandleSdlEvent(event);
+				windowID = event.window.windowID;
+			}
+			else
+			{
+				switch (event.type)
+				{
+				case SDL_EVENT_KEY_DOWN:
+				case SDL_EVENT_KEY_UP:
+					windowID = event.key.windowID;
+					break;
+				case SDL_EVENT_MOUSE_MOTION:
+					windowID = event.motion.windowID;
+					break;
+				case SDL_EVENT_MOUSE_BUTTON_DOWN:
+				case SDL_EVENT_MOUSE_BUTTON_UP:
+					windowID = event.button.windowID;
+					break;
+				case SDL_EVENT_MOUSE_WHEEL:
+					windowID = event.wheel.windowID;
+					break;
+				case SDL_EVENT_DROP_FILE:
+					windowID = event.drop.windowID;
+					break;
+				default:
+					break;
+				}
+			}
+
+			if (windowID != 0)
+			{
+				if (auto it = m_windows.find(windowID); it != m_windows.end() && it->second)
+					it->second->HandleSdlEvent(event);
 			}
 			break;
 		}

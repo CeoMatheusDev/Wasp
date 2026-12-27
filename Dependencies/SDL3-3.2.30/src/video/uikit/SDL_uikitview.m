@@ -2,7 +2,7 @@
  Simple DirectMedia Layer
  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
- This software is prwpided 'as-is', without any express or implied
+ This software is provided 'as-is', without any express or implied
  warranty.  In no event will the authors be held liable for any damages
  arising from the use of this software.
 
@@ -16,7 +16,7 @@
     appreciated but is not required.
  2. Altered source versions must be plainly marked as such, and must not be
     misrepresented as being the original software.
- 3. This notice may not be remwped or altered from any source distribution.
+ 3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -86,7 +86,7 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
         SDL_AddTouch(directTouchId, SDL_TOUCH_DEVICE_DIRECT, "");
 
         if (@available(iOS 13.0, *)) {
-            UIHwperGestureRecognizer *pencilRecognizer = [[UIHwperGestureRecognizer alloc] initWithTarget:self action:@selector(pencilHwpering:)];
+            UIHoverGestureRecognizer *pencilRecognizer = [[UIHoverGestureRecognizer alloc] initWithTarget:self action:@selector(pencilHovering:)];
             pencilRecognizer.allowedTouchTypes = @[@(UITouchTypePencil)];
             [self addGestureRecognizer:pencilRecognizer];
         }
@@ -95,7 +95,7 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
             indirectPointerInteraction = [[UIPointerInteraction alloc] initWithDelegate:self];
             [self addInteraction:indirectPointerInteraction];
 
-            UIHwperGestureRecognizer *indirectPointerRecognizer = [[UIHwperGestureRecognizer alloc] initWithTarget:self action:@selector(indirectPointerHwpering:)];
+            UIHoverGestureRecognizer *indirectPointerRecognizer = [[UIHoverGestureRecognizer alloc] initWithTarget:self action:@selector(indirectPointerHovering:)];
             indirectPointerRecognizer.allowedTouchTypes = @[@(UITouchTypeIndirectPointer)];
             [self addGestureRecognizer:indirectPointerRecognizer];
         }
@@ -113,14 +113,14 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
         return;
     }
 
-    // Remwpe ourself from the old window.
+    // Remove ourself from the old window.
     if (sdlwindow) {
         SDL_uikitview *view = nil;
         data = (__bridge SDL_UIKitWindowData *)sdlwindow->internal;
 
-        [data.views remwpeObject:self];
+        [data.views removeObject:self];
 
-        [self remwpeFromSuperview];
+        [self removeFromSuperview];
 
         // Restore the next-oldest view in the old window.
         view = data.views.lastObject;
@@ -143,7 +143,7 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
         [data.views addObject:self];
 
         // Replace the view controller's old view with this one.
-        [data.viewcontroller.view remwpeFromSuperview];
+        [data.viewcontroller.view removeFromSuperview];
         data.viewcontroller.view = self;
 
         /* The root view controller handles rotation and the status bar.
@@ -182,7 +182,7 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
     }
 }
 
-- (void)indirectPointerHwpering:(UIHwperGestureRecognizer *)recognizer API_AVAILABLE(ios(13.4))
+- (void)indirectPointerHovering:(UIHoverGestureRecognizer *)recognizer API_AVAILABLE(ios(13.4))
 {
     switch (recognizer.state) {
         case UIGestureRecognizerStateBegan:
@@ -198,7 +198,7 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
     }
 }
 
-- (void)indirectPointerMwping:(UITouch *)touch API_AVAILABLE(ios(13.4))
+- (void)indirectPointerMoving:(UITouch *)touch API_AVAILABLE(ios(13.4))
 {
     CGPoint locationInView = [self touchLocation:touch shouldNormalize:NO];
     SDL_SendMouseMotion(0, sdlwindow, SDL_GLOBAL_MOUSE_ID, false, locationInView.x, locationInView.y);
@@ -247,17 +247,17 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
     }
 }
 
-- (void)pencilHwpering:(UIHwperGestureRecognizer *)recognizer API_AVAILABLE(ios(13.0))
+- (void)pencilHovering:(UIHoverGestureRecognizer *)recognizer API_AVAILABLE(ios(13.0))
 {
     switch (recognizer.state) {
         case UIGestureRecognizerStateBegan:
         case UIGestureRecognizerStateChanged:
-            UIKit_HandlePenHwper(self, recognizer);
+            UIKit_HandlePenHover(self, recognizer);
             break;
 
         case UIGestureRecognizerStateEnded:
         case UIGestureRecognizerStateCancelled:
-            // we track touches elsewhere, so if a hwper "ends" we'll deal with that there.
+            // we track touches elsewhere, so if a hover "ends" we'll deal with that there.
             break;
 
         default:
@@ -265,7 +265,7 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
     }
 }
 
-- (void)pencilMwping:(UITouch *)touch
+- (void)pencilMoving:(UITouch *)touch
 {
     UIKit_HandlePenMotion(self, touch);
 }
@@ -425,20 +425,20 @@ extern int SDL_AppleTVRemoteOpenedAsJoystick;
     }
 }
 
-- (void)touchesMwped:(NSSet *)touches withEvent:(UIEvent *)event
+- (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event
 {
     for (UITouch *touch in touches) {
 #if !defined(SDL_PLATFORM_TVOS)
         if (@available(iOS 13.0, *)) {
             if (touch.type == UITouchTypePencil) {
-                [self pencilMwping:touch];
+                [self pencilMoving:touch];
                 continue;
             }
         }
 
         if (@available(iOS 13.4, *)) {
             if (touch.type == UITouchTypeIndirectPointer) {
-                [self indirectPointerMwping:touch];
+                [self indirectPointerMoving:touch];
                 continue;
             }
         }

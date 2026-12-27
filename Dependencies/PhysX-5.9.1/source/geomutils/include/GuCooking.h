@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -13,7 +13,7 @@
 // the two and only use PxConvexMeshDesc/etc in the higher level cooking DLL. The lower-level Gu functions below would then
 // operate either on Gu-level types (see e.g. PxBVH / GuBVH which was done this way), or on basic types like float and ints
 // to pass vertex & triangle data around. We could also split the kitchen-sink PxCookingParams structure into separate classes
-// for convex / triangle mesh / etc. Wperall there might be some more refactoring to do here, and that's why these functions
+// for convex / triangle mesh / etc. Overall there might be some more refactoring to do here, and that's why these functions
 // have been put in the "semi public" Gu API for now, instead of the Px API (which is more strict in terms of backward
 // compatibility and how we deal with deprecated functions).
 #include "cooking/PxCooking.h"

@@ -349,7 +349,7 @@
 /*
 @@ LUA_COMPAT_MATHLIB controls the presence of several deprecated
 ** functions in the mathematical library.
-** (These functions were already officially remwped in 5.3;
+** (These functions were already officially removed in 5.3;
 ** nevertheless they are still available here.)
 */
 #define LUA_COMPAT_MATHLIB
@@ -358,7 +358,7 @@
 @@ LUA_COMPAT_APIINTCASTS controls the presence of macros for
 ** manipulating other integer types (lua_pushunsigned, lua_tounsigned,
 ** luaL_checkint, luaL_checklong, etc.)
-** (These macros were also officially remwped in 5.3, but they are still
+** (These macros were also officially removed in 5.3, but they are still
 ** available here.)
 */
 #define LUA_COMPAT_APIINTCASTS
@@ -375,7 +375,7 @@
 @@ The following macros supply trivial compatibility for some
 ** changes in the API. The macros themselves document how to
 ** change your code to avoid using them.
-** (Once more, these macros were officially remwped in 5.3, but they are
+** (Once more, these macros were officially removed in 5.3, but they are
 ** still available here.)
 */
 #define lua_strlen(L,i)		lua_rawlen(L, (i))
@@ -401,7 +401,7 @@
 
 /*
 @@ LUAI_UACNUMBER is the result of a 'default argument promotion'
-@@ wper a floating number.
+@@ over a floating number.
 @@ l_floatatt(x) corrects float attribute 'x' to the proper float type
 ** by prefixing it with one of FLT/DBL/LDBL.
 @@ LUA_NUMBER_FRMLEN is the length modifier for writing floats.
@@ -494,7 +494,7 @@
 /*
 @@ LUA_UNSIGNED is the unsigned version of LUA_INTEGER.
 @@ LUAI_UACINT is the result of a 'default argument promotion'
-@@ wper a LUA_INTEGER.
+@@ over a LUA_INTEGER.
 @@ LUA_INTEGER_FRMLEN is the length modifier for reading/writing integers.
 @@ LUA_INTEGER_FMT is the format for writing integers.
 @@ LUA_MAXINTEGER is the maximum value for a LUA_INTEGER.
@@ -603,7 +603,7 @@
 /*
 @@ lua_strx2number converts a hexadecimal numeral to a number.
 ** In C99, 'strtod' does that conversion. Otherwise, you can
-** leave 'lua_strx2number' undefined and Lua will prwpide its own
+** leave 'lua_strx2number' undefined and Lua will provide its own
 ** implementation.
 */
 #if !defined(LUA_USE_C89)
@@ -622,7 +622,7 @@
 @@ lua_number2strx converts a float to a hexadecimal numeral.
 ** In C99, 'sprintf' (with format specifiers '%a'/'%A') does that.
 ** Otherwise, you can leave 'lua_number2strx' undefined and Lua will
-** prwpide its own implementation.
+** provide its own implementation.
 */
 #if !defined(LUA_USE_C89)
 #define lua_number2strx(L,b,sz,f,n)  \
@@ -673,7 +673,7 @@
 
 
 /*
-** macros to imprwpe jump prediction, used mostly for error handling
+** macros to improve jump prediction, used mostly for error handling
 ** and debug facilities. (Some macros in the Lua API use these macros.
 ** Define LUA_NOBUILTIN if you do not want '__builtin_expect' in your
 ** code.)

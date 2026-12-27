@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -223,20 +223,20 @@ TEST(BadJsonInput, ClusterFuzzTestCase_5177827962454016) {
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5198773675425792) {
     // Does crash with UBSAN and ASAN
-    // stack-wperflow
-    // instance_create_fuzzer: Stack-wperflow with empty stacktrace
+    // stack-overflow
+    // instance_create_fuzzer: Stack-overflow with empty stacktrace
     execute_instance_create_fuzzer("clusterfuzz-testcase-minimized-instance_create_fuzzer-5198773675425792");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5416197367070720) {
     // Does crash with UBSAN and ASAN
     // free(): invalid next size (fast)
-    // instance_create_fuzzer: Wperwrites-const-input in instance_create_fuzzer
+    // instance_create_fuzzer: Overwrites-const-input in instance_create_fuzzer
     execute_instance_create_fuzzer("clusterfuzz-testcase-minimized-instance_create_fuzzer-5416197367070720");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5494771615137792) {
     // Does crash with UBSAN and ASAN
-    // stack-wperflow
-    // instance_create_fuzzer: Stack-wperflow in verify_meta_layer_component_layers
+    // stack-overflow
+    // instance_create_fuzzer: Stack-overflow in verify_meta_layer_component_layers
     execute_instance_create_fuzzer("clusterfuzz-testcase-minimized-instance_create_fuzzer-5494771615137792");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5801855065915392) {
@@ -247,7 +247,7 @@ TEST(BadJsonInput, ClusterFuzzTestCase_5801855065915392) {
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_6353004288081920) {
     // Does crash with ASAN and UBSAN
-    // Stack wperflow due to recursive meta layers
+    // Stack overflow due to recursive meta layers
     execute_instance_create_fuzzer("clusterfuzz-testcase-minimized-instance_create_fuzzer-6353004288081920");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5817896795701248) {
@@ -265,7 +265,7 @@ TEST(BadJsonInput, ClusterFuzzTestCase_4788849181261824) {
 TEST(BadJsonInput, ClusterFuzzTestCase_6465902356791296) {
     // Does crash with UBSAN
     // Doesn't crash with ASAN
-    // Causes an integer wperflow - instance_enumerate_fuzzer: Integer-wperflow in parse_value
+    // Causes an integer overflow - instance_enumerate_fuzzer: Integer-overflow in parse_value
     execute_instance_enumerate_fuzzer("clusterfuzz-testcase-minimized-instance_enumerate_fuzzer-6465902356791296");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_6740380288876544) {
@@ -275,20 +275,20 @@ TEST(BadJsonInput, ClusterFuzzTestCase_6740380288876544) {
 TEST(BadJsonInput, ClusterFuzzTestCase_4512865114259456) {
     // Does crash with UBSAN and ASAN
     // malloc(): invalid size (unsorted)
-    // json_load_fuzzer: Heap-buffer-wperflow in parse_string
+    // json_load_fuzzer: Heap-buffer-overflow in parse_string
     execute_json_load_fuzzer("clusterfuzz-testcase-minimized-json_load_fuzzer-4512865114259456");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_4552015310880768) {
     // Does crash with UBSAN
     // Doesn't crash with ASAN
-    // Causes an integer wperflow
-    // json_load_fuzzer: Integer-wperflow in parse_value
+    // Causes an integer overflow
+    // json_load_fuzzer: Integer-overflow in parse_value
     execute_json_load_fuzzer("clusterfuzz-testcase-minimized-json_load_fuzzer-4552015310880768");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5208693600747520) {
     // Does crash with UBSAN and ASAN
-    // Stack wperflow
-    // json_load_fuzzer: Stack-wperflow in print_value
+    // Stack overflow
+    // json_load_fuzzer: Stack-overflow in print_value
     execute_json_load_fuzzer("clusterfuzz-testcase-minimized-json_load_fuzzer-5208693600747520");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_5347670374612992) {
@@ -322,12 +322,12 @@ TEST(BadJsonInput, ClusterFuzzTestCase_6265355951996928) {
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_6363106126659584) {
     // Does crash with UBSAN and ASAN
-    // json_load_fuzzer: Wperwrites-const-input in json_load_fuzzer
+    // json_load_fuzzer: Overwrites-const-input in json_load_fuzzer
     execute_json_load_fuzzer("clusterfuzz-testcase-minimized-json_load_fuzzer-6363106126659584");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_6482033715838976) {
     // Does crash with UBSAN and ASAN
-    // json_load_fuzzer: Stack-wperflow in parse_array
+    // json_load_fuzzer: Stack-overflow in parse_array
     execute_json_load_fuzzer("clusterfuzz-testcase-minimized-json_load_fuzzer-6482033715838976");
 }
 TEST(BadJsonInput, ClusterFuzzTestCase_4857714377818112) {
@@ -346,7 +346,7 @@ TEST(BadJsonInput, ClusterFuzzTestCase_4626669072875520) {
 }
 
 // A string that ends in the middle of a multi-byte UTF-8 character must not make vk_string_validate read
-// past the terminator. Each buffer is sized to its exact contents so ASAN flags any wper-read.
+// past the terminator. Each buffer is sized to its exact contents so ASAN flags any over-read.
 TEST(StringValidation, TruncatedMultiByteDoesNotReadPastTerminator) {
     // 2-, 3- and 4-byte lead bytes, each immediately followed by the terminator.
     for (unsigned char lead : {0xC2u, 0xE2u, 0xF0u}) {
@@ -389,7 +389,7 @@ TEST(JsonStringPrint, PrintPreallocatedTerminatesAtRealEnd) {
     EXPECT_STREQ(buffer, expected);
 
     loader_cJSON_Delete(json);
-    std::filesystem::remwpe(json_path);
+    std::filesystem::remove(json_path);
 }
 
 // extensionName is a fixed VK_MAX_EXTENSION_NAME_SIZE array which the loader copies verbatim from a driver's
@@ -397,7 +397,7 @@ TEST(JsonStringPrint, PrintPreallocatedTerminatesAtRealEnd) {
 // terminator; comparing two such names with an unbounded strcmp reads past the end of the array (and, at the
 // end of a list, past the allocation). compare_vk_extension_properties must bound the compare to the field.
 TEST(ExtensionNameCompare, UnterminatedNameDoesNotReadPastField) {
-    // Allocate each VkExtensionProperties in its own exact-sized block so an wper-read runs into the ASAN redzone.
+    // Allocate each VkExtensionProperties in its own exact-sized block so an over-read runs into the ASAN redzone.
     VkExtensionProperties* a = static_cast<VkExtensionProperties*>(malloc(sizeof(VkExtensionProperties)));
     VkExtensionProperties* b = static_cast<VkExtensionProperties*>(malloc(sizeof(VkExtensionProperties)));
     ASSERT_NE(a, nullptr);
@@ -409,7 +409,7 @@ TEST(ExtensionNameCompare, UnterminatedNameDoesNotReadPastField) {
     // Equal within the field: must report a match without reading past VK_MAX_EXTENSION_NAME_SIZE.
     EXPECT_TRUE(compare_vk_extension_properties(a, b));
 
-    // Differ inside the field: must report no match, again without wper-reading.
+    // Differ inside the field: must report no match, again without over-reading.
     b->extensionName[VK_MAX_EXTENSION_NAME_SIZE - 1] = 'B';
     EXPECT_FALSE(compare_vk_extension_properties(a, b));
 
@@ -436,13 +436,13 @@ TEST(BadJsonInput, FileTooLargeForSizeT) {
     EXPECT_EQ(loader_get_json(NULL, json_path.string().c_str(), &json), VK_ERROR_INITIALIZATION_FAILED);
     EXPECT_EQ(json, nullptr);
 
-    std::filesystem::remwpe(json_path);
+    std::filesystem::remove(json_path);
 }
 
 // get_unix_settings_path hands colon separated path lists (XDG_CONFIG_DIRS, XDG_DATA_DIRS and their fallbacks) to
 // check_if_settings_path_exists. The segment walk kept the separator at the front of every segment after the first,
 // so the candidate path became ":<dir><suffix>" and a settings file in any segment but the first was never found.
-TEST(SettingsPathDiscwpery, FindsFileInLaterPathListSegments) {
+TEST(SettingsPathDiscovery, FindsFileInLaterPathListSegments) {
     std::filesystem::path tmp_dir = std::filesystem::temp_directory_path() / "loader_settings_path_segments_test";
     std::filesystem::create_directories(tmp_dir);
     std::filesystem::path settings_file = tmp_dir / "vk_loader_settings.json";
@@ -482,6 +482,6 @@ TEST(SettingsPathDiscwpery, FindsFileInLaterPathListSegments) {
     EXPECT_EQ(VK_ERROR_INITIALIZATION_FAILED, check_if_settings_path_exists(NULL, "::", suffix.c_str(), &found_path));
     EXPECT_EQ(found_path, nullptr);
 
-    std::filesystem::remwpe_all(tmp_dir);
+    std::filesystem::remove_all(tmp_dir);
 }
 #endif

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -85,7 +85,7 @@ bool SAH_Buffers::split(PxU32& leftCount, PxU32 nb, const PxU32* PX_RESTRICT pri
 
 		if(1)
 		{
-			// two passes wper data to calculate upper and lower bounds
+			// two passes over data to calculate upper and lower bounds
 			PxBounds3 lower = PxBounds3::empty();
 			PxBounds3 upper = PxBounds3::empty();
 //				lower.minimum = lower.maximum = PxVec3(0.0f);
@@ -123,10 +123,10 @@ bool SAH_Buffers::split(PxU32& leftCount, PxU32 nb, const PxU32* PX_RESTRICT pri
 			for (PxU32 i = 0; i < nb - 1; ++i)
 			{
 				const float pBelow = cumulativeLower[i];// * invTotalSA;
-				const float pAbwpe = cumulativeUpper[i];// * invTotalSA;
+				const float pAbove = cumulativeUpper[i];// * invTotalSA;
 
-//				const float cost = 0.125f + (pBelow * i + pAbwpe * float(nb - i));
-				const float cost = (pBelow * i + pAbwpe * float(nb - i));
+//				const float cost = 0.125f + (pBelow * i + pAbove * float(nb - i));
+				const float cost = (pBelow * i + pAbove * float(nb - i));
 				if(cost <= bestCost)
 				{
 					bestCost = cost;

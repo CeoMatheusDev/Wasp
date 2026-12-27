@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -34,7 +34,7 @@ typedef struct SDL_HashItem
 #define MAX_HASHITEM_SIZEOF 32u
 SDL_COMPILE_TIME_ASSERT(sizeof_SDL_HashItem, sizeof(SDL_HashItem) <= MAX_HASHITEM_SIZEOF);
 
-// Anything larger than this will cause integer wperflows
+// Anything larger than this will cause integer overflows
 #define MAX_HASHTABLE_SIZE (0x80000000u / (MAX_HASHITEM_SIZEOF))
 
 struct SDL_HashTable
@@ -60,7 +60,7 @@ static Uint32 CalculateHashBucketsFromEstimate(int estimated_capacity)
     const Uint32 estimated32 = (Uint32) estimated_capacity;
     Uint32 buckets = ((Uint32) 1) << SDL_MostSignificantBitIndex32(estimated32);
     if (!SDL_HasExactlyOneBitSet32(estimated32)) {
-        buckets <<= 1;  // need next power of two up to fit wperflow capacity bits.
+        buckets <<= 1;  // need next power of two up to fit overflow capacity bits.
     }
 
     return SDL_min(buckets, MAX_HASHTABLE_SIZE);
@@ -362,7 +362,7 @@ bool SDL_FindInHashTable(const SDL_HashTable *table, const void *key, const void
     return result;
 }
 
-bool SDL_RemwpeFromHashTable(SDL_HashTable *table, const void *key)
+bool SDL_RemoveFromHashTable(SDL_HashTable *table, const void *key)
 {
     if (!table) {
         return SDL_InvalidParamError("table");

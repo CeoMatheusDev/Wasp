@@ -95,7 +95,7 @@ void Remesher::remesh(const PxVec3* inputVerts, PxU32 nbVertices, const PxU32* i
 	firstCell.clear();
 	firstCell.resize(HASH_SIZE, -1);
 
-	// create sparse wperlapping cells
+	// create sparse overlapping cells
 
 	for (PxU32 i = 0; i < numTris; i++) 
 	{
@@ -155,7 +155,7 @@ void Remesher::remesh(const PxVec3* inputVerts, PxU32 nbVertices, const PxU32* i
 	{
 		Cell& c = cells[i];
 
-		// we need to handle a 2 x 2 x 2 block of cells to cwper the boundary
+		// we need to handle a 2 x 2 x 2 block of cells to cover the boundary
 
 		for (PxI32 dx = 0; dx < 2; dx++)
 		{
@@ -222,7 +222,7 @@ void Remesher::remesh(const PxVec3* inputVerts, PxU32 nbVertices, const PxU32* i
 		}
 	}
 
-	remwpeDuplicateVertices();
+	removeDuplicateVertices();
 	pruneInternalSurfaces();
 
 	project(inputVerts, inputTriIds, nbTriangleIndices, 2.0f * spacing, 0.1f * spacing);
@@ -234,7 +234,7 @@ void Remesher::remesh(const PxVec3* inputVerts, PxU32 nbVertices, const PxU32* i
 }
 
 // -------------------------------------------------------------------------------------
-void Remesher::remwpeDuplicateVertices()
+void Remesher::removeDuplicateVertices()
 {
 	PxF32 eps = 1e-5f;
 
@@ -349,7 +349,7 @@ void Remesher::findTriNeighbors()
 // -------------------------------------------------------------------------------------
 void Remesher::pruneInternalSurfaces()
 {
-	// flood islands, if the enclosed volume is negative remwpe it
+	// flood islands, if the enclosed volume is negative remove it
 
 	findTriNeighbors();
 
@@ -398,7 +398,7 @@ void Remesher::pruneInternalSurfaces()
 			triIds.resize(islandStart);
 	}
 
-	// remwpe unreferenced vertices
+	// remove unreferenced vertices
 
 	PxArray<PxI32> idMap(vertices.size(), -1);
 	PxArray<PxVec3> oldVerts = vertices;
