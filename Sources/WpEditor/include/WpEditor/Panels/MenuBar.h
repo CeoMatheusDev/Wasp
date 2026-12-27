@@ -46,6 +46,7 @@ namespace WpEditor::Panels
 		void CreateActorsMenu();
 		void CreateResourcesMenu();
 		void CreateToolsMenu();
+		void CreatePluginsMenu();
 		void CreateSettingsMenu();
 		void CreateLayoutMenu();
 		void CreateHelpMenu();

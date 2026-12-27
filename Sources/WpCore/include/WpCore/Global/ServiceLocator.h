@@ -41,6 +41,42 @@ namespace WpCore::Global
 			return *std::any_cast<T*>(__SERVICES[typeid(T).hash_code()]);
 		}
 
+		/**
+		* Returns true if a service of the given type has been provided
+		*/
+		template<typename T>
+		static bool Has()
+		{
+			const auto found = __SERVICES.find(typeid(T).hash_code());
+
+			return found != __SERVICES.end() && found->second.has_value();
+		}
+
+		/**
+		* Returns a service of the given type, or nullptr if it has not been provided
+		*/
+		template<typename T>
+		static T* TryGet()
+		{
+			const auto found = __SERVICES.find(typeid(T).hash_code());
+
+			if (found == __SERVICES.end() || !found->second.has_value())
+			{
+				return nullptr;
+			}
+
+			return std::any_cast<T*>(found->second);
+		}
+
+		/**
+		* Remove a previously provided service (Does nothing when the service is unknown)
+		*/
+		template<typename T>
+		static void Revoke()
+		{
+			__SERVICES.erase(typeid(T).hash_code());
+		}
+
 	private:
 		static std::unordered_map<std::size_t, std::any> __SERVICES;
 	};

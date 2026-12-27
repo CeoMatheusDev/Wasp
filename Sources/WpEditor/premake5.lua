@@ -147,6 +147,8 @@ project "WpEditor"
 			"-Wl,--no-whole-archive",
 			"-Wl,--allow-multiple-definition",  -- Tracy and PhysX have some duplicate symbols
 			"-Wl,-rpath,'$$ORIGIN'",
+			-- Export the engine symbols so plugin libraries resolve them when they are loaded
+			"-rdynamic",
 		}
 
 		postbuildcommands {

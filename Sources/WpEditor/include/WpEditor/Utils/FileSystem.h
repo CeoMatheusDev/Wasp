@@ -19,4 +19,20 @@ namespace WpEditor::Utils::FileSystem
 	const std::filesystem::path kLayoutsFolderPath = kEditorDataPath / "Layouts";
 	const std::filesystem::path kSettingsFilePath = kEditorDataPath / "settings.ini";
 	const std::filesystem::path kProjectRegistryFilePath = kEditorDataPath / "projects.ini";
+
+	/**
+	* Returns the folder scanned for plugin libraries (Next to the executable, so a plugin build can
+	* drop its library there without touching the engine installation)
+	*/
+	inline std::filesystem::path GetPluginsFolderPath()
+	{
+		const std::filesystem::path executablePath = WpTools::Utils::SystemCalls::GetExecutablePath();
+
+		if (executablePath.empty())
+		{
+			return std::filesystem::path{ "Plugins" };
+		}
+
+		return executablePath.parent_path() / "Plugins";
+	}
 }

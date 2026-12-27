@@ -33,8 +33,10 @@
 #include "WpEditor/Panels/BuildReportPanel.h"
 #include "WpEditor/Panels/Console.h"
 #include "WpEditor/Panels/MenuBar.h"
+#include "WpEditor/Panels/PluginsPanel.h"
 #include "WpEditor/Panels/SceneView.h"
 #include "WpEditor/Settings/EditorSettings.h"
+#include "WpEditor/Utils/FileSystem.h"
 #include "WpEditor/Utils/ActorCreationMenu.h"
 #include "WpUI/Widgets/Selection/CheckBox.h"
 
@@ -51,6 +53,7 @@ WpEditor::Panels::MenuBar::MenuBar()
 	CreateActorsMenu();
 	CreateResourcesMenu();
 	CreateToolsMenu();
+	CreatePluginsMenu();
 	CreateSettingsMenu();
 	CreateLayoutMenu();
 	CreateHelpMenu();
@@ -267,6 +270,30 @@ void WpEditor::Panels::MenuBar::CreateToolsMenu()
 	auto& toolsMenu = CreateWidget<MenuList>("Tools");
 	toolsMenu.CreateWidget<MenuItem>("Open Profiler").ClickedEvent += EDITOR_BIND(OpenProfiler);
 #endif
+}
+
+void WpEditor::Panels::MenuBar::CreatePluginsMenu()
+{
+	auto& pluginsMenu = CreateWidget<MenuList>("Plugins");
+
+	pluginsMenu.CreateWidget<MenuItem>("Plugin Manager").ClickedEvent += []
+	{
+		auto& pluginsPanel = EDITOR_PANEL(Panels::PluginsPanel, "Plugins");
+		pluginsPanel.Open();
+		pluginsPanel.Focus();
+	};
+
+	pluginsMenu.CreateWidget<Visual::Separator>();
+
+	pluginsMenu.CreateWidget<MenuItem>("Open plugins folder").ClickedEvent += []
+	{
+		const auto pluginsFolder = WpEditor::Utils::FileSystem::GetPluginsFolderPath();
+
+		std::error_code folderError;
+		std::filesystem::create_directories(pluginsFolder, folderError);
+
+		WpTools::Utils::SystemCalls::ShowInExplorer(pluginsFolder.string());
+	};
 }
 
 void WpEditor::Panels::MenuBar::CreateSettingsMenu()

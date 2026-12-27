@@ -21,9 +21,15 @@
 #include <WpRendering/Entities/Camera.h>
 #include <WpUI/Modules/Canvas.h>
 
+namespace WpCore::Plugins
+{
+	class PluginManager;
+}
+
 namespace WpEditor::Panels
 {
 	class BuildReportPanel;
+	class PluginsPanel;
 }
 
 namespace WpEditor::Core
@@ -129,11 +135,22 @@ namespace WpEditor::Core
 		*/
 		LayoutManager& GetLayoutManager();
 
+		/**
+		* Returns the manager holding every plugin of the plugin folder
+		*/
+		WpCore::Plugins::PluginManager& GetPluginManager();
+
 	private:
 		/**
 		* Registers the tools and connects them to the editor services
 		*/
 		void SetupTools();
+
+		/**
+		* Creates the plugin manager, publishes the editor services to the plugins and loads the
+		* plugins enabled in the settings
+		*/
+		void SetupPlugins();
 
 	private:
 		uint64_t m_elapsedFrames = 0;
@@ -146,6 +163,8 @@ namespace WpEditor::Core
 		EditorToolRegistry m_toolRegistry;
 		LayoutManager m_layoutManager;
 		std::unique_ptr<EditorToolHost> m_toolHost;
+		std::unique_ptr<WpCore::Plugins::PluginManager> m_pluginManager;
+		Panels::PluginsPanel* m_pluginsPanel = nullptr;
 		Panels::BuildReportPanel* m_buildReportPanel = nullptr;
 		WpTools::Utils::OptRef<Panels::AView> m_lastFocusedView;
 		std::unique_ptr<WpEditor::Panels::ItemPicker> m_itemPicker;

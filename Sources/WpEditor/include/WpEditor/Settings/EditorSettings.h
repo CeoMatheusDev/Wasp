@@ -7,6 +7,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 #include <WpTools/Eventing/Event.h>
 #include <WpUI/Styling/EStyle.h>
@@ -77,6 +78,30 @@ namespace WpEditor::Settings
 		EditorSettings() = delete;
 
 		/**
+		* Returns the names of the plugins loaded at startup
+		*/
+		static std::vector<std::string> GetEnabledPluginNames();
+
+		/**
+		* Defines the names of the plugins loaded at startup
+		* @param p_names
+		*/
+		static void SetEnabledPluginNames(const std::vector<std::string>& p_names);
+
+		/**
+		* Returns true if the given plugin is loaded at startup
+		* @param p_name
+		*/
+		static bool IsPluginEnabledOnStartup(const std::string& p_name);
+
+		/**
+		* Defines if the given plugin is loaded at startup
+		* @param p_name
+		* @param p_enabled
+		*/
+		static void SetPluginEnabledOnStartup(const std::string& p_name, bool p_enabled);
+
+		/**
 		* Save the settings
 		*/
 		static void Save();
@@ -102,5 +127,7 @@ namespace WpEditor::Settings
 		inline static Property<bool> BetaDpiAwarenessDialogPresented = { false };
 		inline static Property<std::string> CodeEditorCommand = { "code {workdir} --goto {path}" };
 		inline static Property<bool> RegenerateScriptingProjectFilesOnStartup = { true };
+		inline static Property<bool> PluginsEnabled = { true };
+		inline static Property<std::string> EnabledPlugins = { "" };
 	};
 }

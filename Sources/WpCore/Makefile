@@ -141,6 +141,7 @@ GENERATED += $(OBJDIR)/NullScript.o
 GENERATED += $(OBJDIR)/NullScriptEngine.o
 GENERATED += $(OBJDIR)/PhysicsWrapper.o
 GENERATED += $(OBJDIR)/PingPongFramebuffer.o
+GENERATED += $(OBJDIR)/PluginManager.o
 GENERATED += $(OBJDIR)/PostProcessRenderPass.o
 GENERATED += $(OBJDIR)/PostProcessStack.o
 GENERATED += $(OBJDIR)/PrefabAsset.o
@@ -226,6 +227,7 @@ OBJECTS += $(OBJDIR)/NullScript.o
 OBJECTS += $(OBJDIR)/NullScriptEngine.o
 OBJECTS += $(OBJDIR)/PhysicsWrapper.o
 OBJECTS += $(OBJDIR)/PingPongFramebuffer.o
+OBJECTS += $(OBJDIR)/PluginManager.o
 OBJECTS += $(OBJDIR)/PostProcessRenderPass.o
 OBJECTS += $(OBJDIR)/PostProcessStack.o
 OBJECTS += $(OBJDIR)/PrefabAsset.o
@@ -496,6 +498,9 @@ $(OBJDIR)/PhysicsWrapper.o: src/WpCore/ECS/PhysicsWrapper.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/PingPongFramebuffer.o: src/WpCore/Rendering/PingPongFramebuffer.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/PluginManager.o: src/WpCore/Plugins/PluginManager.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/PostProcessRenderPass.o: src/WpCore/Rendering/PostProcessRenderPass.cpp

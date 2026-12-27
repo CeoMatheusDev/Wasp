@@ -9,8 +9,12 @@
 
 #include <filesystem>
 
+#include <WpDebug/Logger.h>
+
+#include <WpCore/Global/ServiceLocator.h>
 #include <WpCore/Helpers/GUIDrawer.h>
 #include <WpCore/Helpers/GUIHelpers.h>
+#include <WpCore/Plugins/PluginManager.h>
 
 #include <WpCore/ResourceManagement/MaterialManager.h>
 #include <WpCore/ResourceManagement/ModelManager.h>
@@ -37,6 +41,7 @@
 #include <WpEditor/Panels/Inspector.h>
 #include <WpEditor/Panels/MaterialEditor.h>
 #include <WpEditor/Panels/MenuBar.h>
+#include <WpEditor/Panels/PluginsPanel.h>
 #include <WpEditor/Panels/ProjectSettings.h>
 #include <WpEditor/Panels/SceneView.h>
 #include <WpEditor/Panels/TextureDebugger.h>
@@ -67,12 +72,23 @@ WpEditor::Core::Editor::Editor(Context& p_context) :
 	);
 
 	SetupTools();
+	SetupPlugins();
 
 	m_context.sceneManager.LoadDefaultScene();
 }
 
 WpEditor::Core::Editor::~Editor()
 {
+	/* Plugins must be unloaded before the editor services they use go away */
+	if (m_pluginManager)
+	{
+		m_pluginManager->UnloadAll();
+
+		WpCore::Global::ServiceLocator::Revoke<WpCore::Plugins::PluginManager>();
+		WpCore::Global::ServiceLocator::Revoke<EditorToolRegistry>();
+		WpCore::Global::ServiceLocator::Revoke<EditorToolHost>();
+	}
+
 	m_toolRegistry.DetachAll();
 	m_layoutManager.Shutdown();
 	Settings::EditorSettings::Save();
@@ -109,6 +125,39 @@ void WpEditor::Core::Editor::SetupTools()
 			m_buildReportPanel->Open();
 		}
 	});
+}
+
+void WpEditor::Core::Editor::SetupPlugins()
+{
+	m_pluginManager = std::make_unique<WpCore::Plugins::PluginManager>(Utils::FileSystem::GetPluginsFolderPath());
+
+	/* Editor services offered to the plugins (See WpCore/Plugins/PluginContext.h) */
+	WpCore::Global::ServiceLocator::Provide<WpCore::Plugins::PluginManager>(*m_pluginManager);
+	WpCore::Global::ServiceLocator::Provide<EditorToolHost>(*m_toolHost);
+	WpCore::Global::ServiceLocator::Provide<EditorToolRegistry>(m_toolRegistry);
+
+	std::error_code folderError;
+	std::filesystem::create_directories(m_pluginManager->GetPluginDirectory(), folderError);
+
+	if (folderError)
+	{
+		WPLOG_WARNING(
+			"Cannot create the plugin folder \"" + m_pluginManager->GetPluginDirectory().string() + "\": " + folderError.message()
+		);
+	}
+
+	if (!Settings::EditorSettings::PluginsEnabled.Get())
+	{
+		WPLOG_INFO("Plugins are disabled in the editor settings (Plugins > Plugin Manager)");
+		return;
+	}
+
+	m_pluginManager->Discover();
+
+	for (const auto& name : Settings::EditorSettings::GetEnabledPluginNames())
+	{
+		m_pluginManager->Load(name);
+	}
 }
 
 void WpEditor::Core::Editor::SetupUI()
@@ -251,8 +300,10 @@ void WpEditor::Core::Editor::SetupUI()
 	m_panelsManager.CreatePanel<Panels::AssetProperties>("Asset Properties", false, settings);
 	m_panelsManager.CreatePanel<Panels::TextureDebugger>("Texture Debugger", false, settings);
 	m_panelsManager.CreatePanel<Panels::BuildReportPanel>("Build Report", false, settings);
+	m_panelsManager.CreatePanel<Panels::PluginsPanel>("Plugins", false, settings);
 
 	m_buildReportPanel = &m_panelsManager.GetPanelAs<Panels::BuildReportPanel>("Build Report");
+	m_pluginsPanel = &m_panelsManager.GetPanelAs<Panels::PluginsPanel>("Plugins");
 
 	// Needs to be called after all panels got created, because some settings in this menu depend on other panels
 	m_panelsManager.GetPanelAs<Panels::MenuBar>("Menu Bar").InitializeSettingsMenu();
@@ -288,6 +339,11 @@ WpEditor::Core::LayoutManager& WpEditor::Core::Editor::GetLayoutManager()
 	return m_layoutManager;
 }
 
+WpCore::Plugins::PluginManager& WpEditor::Core::Editor::GetPluginManager()
+{
+	return *m_pluginManager;
+}
+
 void WpEditor::Core::Editor::PreUpdate()
 {
 	ZoneScopedN("Editor Pre-Update");
@@ -305,6 +361,18 @@ void WpEditor::Core::Editor::Update(float p_deltaTime)
 	RenderViews(p_deltaTime);
 	UpdateEditorPanels(p_deltaTime);
 	m_toolRegistry.Update(p_deltaTime);
+
+	/* Plugin actions are applied here: outside of the widget drawing phase */
+	if (m_pluginsPanel)
+	{
+		m_pluginsPanel->RefreshIfNeeded();
+	}
+
+	if (m_pluginManager)
+	{
+		m_pluginManager->Update(p_deltaTime);
+	}
+
 	RenderEditorUI(p_deltaTime);
 	m_editorActions.ExecuteDelayedActions();
 }
