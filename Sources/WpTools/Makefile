@@ -81,6 +81,7 @@ OBJECTS :=
 
 GENERATED += $(OBJDIR)/Clock.o
 GENERATED += $(OBJDIR)/Date.o
+GENERATED += $(OBJDIR)/DynamicLibrary.o
 GENERATED += $(OBJDIR)/IniFile.o
 GENERATED += $(OBJDIR)/PathParser.o
 GENERATED += $(OBJDIR)/Random.o
@@ -89,6 +90,7 @@ GENERATED += $(OBJDIR)/String.o
 GENERATED += $(OBJDIR)/SystemCalls.o
 OBJECTS += $(OBJDIR)/Clock.o
 OBJECTS += $(OBJDIR)/Date.o
+OBJECTS += $(OBJDIR)/DynamicLibrary.o
 OBJECTS += $(OBJDIR)/IniFile.o
 OBJECTS += $(OBJDIR)/PathParser.o
 OBJECTS += $(OBJDIR)/Random.o
@@ -162,6 +164,9 @@ $(OBJDIR)/Clock.o: src/WpTools/Time/Clock.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Date.o: src/WpTools/Time/Date.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/DynamicLibrary.o: src/WpTools/Utils/DynamicLibrary.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/IniFile.o: src/WpTools/Filesystem/IniFile.cpp
