@@ -1,0 +1,136 @@
+WASPENGINE - LISTA DE BUGS, ERROS, LIMITACOES E PROBLEMAS
+Data: 2026-12-27
+Branch: main
+
+============================================================
+1. CORRIGIDOS NESTA SESSAO
+============================================================
+
+1.1. Tela preta no Project Hub / editor
+- Sintoma: a janela "Wasp - Project Hub" abria, o Vulkan inicializava,
+  mas o conteudo ficava totalmente preto e o processo consumia ~80% de CPU.
+- Causa: UIManager::Render() so desenhava o ImGui quando ja existia um frame
+  Vulkan em gravacao. No Project Hub nenhuma view iniciava o frame, entao nada
+  era gravado nem apresentado.
+- Correcao: Sources/WpUI/src/WpUI/Core/UIManager.cpp agora chama
+  driver->GetCommandBuffer() antes de chamar EnsureRenderPassStarted() e
+  ImGui_ImplVulkan_RenderDrawData().
+- Validado em Debug e Release: a interface do Project Hub aparece normalmente
+  e o uso de CPU caiu para ~3-7%.
+
+1.2. Crash imediato (SIGSEGV) no build Release
+- Sintoma: o executavel Release inicializava o Vulkan, imprimia as informacoes
+  do driver/swapchain e falhava com segmentacao em vkWaitForFences.
+- Causa: o macro WPASSERT, quando NDEBUG esta definido, expandia para
+  static_cast<void>(0). Isso removia completamente a avaliacao da condicao,
+  incluindo chamadas Vulkan com efeito colateral feitas dentro do WPASSERT
+  (por exemplo vkCreateFence e vkAllocateCommandBuffers em CreateCommandRecorders).
+  Em Release as fences e command buffers nunca eram criados.
+- Correcao: Sources/WpDebug/include/WpDebug/Assertion.h agora expande WPASSERT
+  em Release para static_cast<void>(condition), mantendo a avaliacao da condicao.
+- Validado em Release: o editor abre, renderiza o Project Hub e permanece estavel.
+
+============================================================
+2. BUGS / PROBLEMAS PRIORITARIOS AINDA PENDENTES
+============================================================
+
+2.1. Abort no fechamento do editor (Debug)
+- Sintoma: ao encerrar o processo no build Debug aparece a assertiva:
+  "ImGui::Shutdown(): Assertion '(viewport->RendererUserData == __null &&
+  viewport->PlatformUserData == __null && viewport->PlatformHandle == __null)'
+  failed. Backend or app forgot to call DestroyPlatformWindows()?"
+- Detalhe: ImGui_ImplSDL3_InitForVulkan preenche main_viewport->PlatformHandle,
+  mas ImGui_ImplSDL3_Shutdown nao limpa esse campo antes de ImGui::DestroyContext().
+- Sugestao: limpar PlatformHandle/PlatformUserData da viewport principal antes
+  de destruir o contexto ImGui, ou ajustar a ordem/patch do backend ImGui.
+
+2.2. Falhas Vulkan silenciosas no Release
+- Muitas operacoes Vulkan sao validadas apenas com WPASSERT(condicao, mensagem).
+- Em Release o WPASSERT nao aborta nem registra erro; se uma chamada critica
+  falhar, o codigo tende a continuar com handles invalidos e pode crashar depois.
+- Sugestao: usar checagem explicita com log e retorno/fallback para operacoes
+  criticas, mantendo WPASSERT apenas como diagnostico de Debug.
+
+2.3. Executavel depende do diretorio atual (CWD)
+- UpdateWorkingDirectory(argv[0]) esta comentado em Sources/WpEditor/src/WpEditor/Main.cpp.
+- O Project Hub carrega a fonte em current_path() / "Data/Editor/Fonts/...".
+- Se o executavel for iniciado fora de Build/Release (atalho, launcher, caminho
+  absoluto a partir da raiz do repositorio), os recursos em Data/ podem nao ser
+  encontrados.
+- Sugestao: resolver caminhos a partir do diretorio do executavel (ou
+  implementar/reativar UpdateWorkingDirectory corretamente).
+
+2.4. Pre-requisitos de build Linux incompletos na documentacao
+- O README nao lista os pacotes de desenvolvimento X11 exigidos pelo SDL3.
+- O build falha em SDL_x11dyn.h por falta de X11/extensions/Xext.h.
+- No Fedora 45 foram necessarios:
+  libXext-devel, libXrandr-devel, libXi-devel, libXcursor-devel,
+  libXfixes-devel, libXScrnSaver-devel, libXtst-devel.
+- Sugestao: documentar os pacotes por distro (Fedora/Ubuntu) e validar em um
+  checkout limpo.
+
+============================================================
+3. BUILD / AMBIENTE / MANUTENCAO
+============================================================
+
+3.1. Shim de clang (Zig) no PATH quebra o link
+- Neste ambiente /home/matheus/.local/bin/clang e um script que executa o Zig cc.
+- O Zig injetou instrumentacao UBSan nos objetos C, e o link com /usr/bin/clang++
+  falhou com referencias indefinidas a __ubsan_handle_*.
+- Solucao usada: CC=/usr/bin/clang CXX=/usr/bin/clang++.
+- Sugestao: documentar isso ou fazer o Premake/scripts detectarem/evitarem
+  compiladores shim.
+
+3.2. gen_proj.sh gmake suja arquivos rastreados
+- Executar ./gen_proj.sh gmake modifica 22 Makefiles rastreados apenas por
+  mudanca de ordenacao gerada pelo Premake.
+- Sugestao: remover os Makefiles gerados do versionamento, ignora-los no
+  .gitignore ou garantir geracao deterministica.
+
+3.3. Dependencia do binario externo do Premake
+- O README informa que o Premake nao e vendorizado; o script usa o binario em
+  Dependencies/premake5/bin/premake5 e cai para premake5 do PATH se falhar.
+- Sugestao: alinhar documentacao/scripts e definir versao minima suportada.
+
+============================================================
+4. LIMITACOES CONHECIDAS / VALIDACAO PENDENTE
+============================================================
+
+4.1. Wayland nativo desabilitado
+- A configuracao do SDL3 desativa Wayland, KMSDRM e HIDAPI de proposito; em
+  sessao Wayland o editor depende de XWayland.
+- Sugestao: documentar claramente ou planejar suporte Wayland nativo.
+
+4.2. Fluxos do editor ainda nao validados
+- Foi validada apenas a abertura/renderizacao do Project Hub.
+- Ainda nao foram validados: criar/abrir projeto, renderizacao das views do
+  editor, redimensionar/minimizar, fechamento normal pela UI e execucao do WpGame.
+
+4.3. Bug menor de API na UI
+- UIManager::GetEditorLayoutAutosaveFrequency(float p_frequeny) ignora o
+  parametro e apenas retorna ImGui::GetIO().IniSavingRate.
+- Sugestao: remover o parametro ou transformar em getter/setter coerente.
+
+4.4. Nomenclatura confusa no Driver
+- GetRecordCommandBuffer(bool& p_isFrameBuffer) retorna true quando existe um
+  frame command buffer em gravacao, nao um framebuffer.
+- Sugestao: renomear para algo como p_isRecordingFrame ou refatorar a API.
+
+============================================================
+5. COMANDOS DE BUILD USADOS NESTE AMBIENTE
+============================================================
+
+# Gerar projetos (se necessario)
+./gen_proj.sh gmake
+
+# Debug
+CPATH=/tmp/opencode/sysroot/usr/include make config=debug_x64 \
+  -j"$(nproc)" CC=/usr/bin/clang CXX=/usr/bin/clang++
+
+# Release
+CPATH=/tmp/opencode/sysroot/usr/include make config=release_x64 \
+  -j"$(nproc)" CC=/usr/bin/clang CXX=/usr/bin/clang++
+
+Observacao: o CPATH apontava para os headers X11 extraidos localmente em
+/tmp/opencode/sysroot porque os pacotes -devel do sistema nao estavam instalados.
+Em uma maquina com os pacotes instalados, o CPATH nao e necessario.

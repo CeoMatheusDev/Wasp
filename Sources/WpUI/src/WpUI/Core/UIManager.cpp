@@ -273,11 +273,16 @@ void WpUI::Core::UIManager::Render()
 
 		if (auto* driver = WpRendering::Context::Driver::GetInstance())
 		{
-			bool isFramebuffer = false;
-			if (auto commandBuffer = driver->GetRecordCommandBuffer(isFramebuffer))
+			// Make sure a frame command buffer is recording even when no
+			// renderer/view started one this tick (e.g. the Project Hub).
+			if (driver->GetCommandBuffer() != VK_NULL_HANDLE)
 			{
-				driver->EnsureRenderPassStarted();
-				ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), commandBuffer);
+				bool isFramebuffer = false;
+				if (auto commandBuffer = driver->GetRecordCommandBuffer(isFramebuffer))
+				{
+					driver->EnsureRenderPassStarted();
+					ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), commandBuffer);
+				}
 			}
 		}
 	}

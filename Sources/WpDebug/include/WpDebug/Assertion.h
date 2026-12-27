@@ -10,7 +10,9 @@
 #include <string>
 
 #ifdef NDEBUG
-#define WPASSERT(condition, message) static_cast<void>(0)
+// Keep evaluating the condition in release builds: several call sites
+// perform Vulkan/API calls with side effects inside WPASSERT.
+#define WPASSERT(condition, message) static_cast<void>(condition)
 #else
 #define WPASSERT(condition, message) \
 	static_cast<bool>(condition) ? \
