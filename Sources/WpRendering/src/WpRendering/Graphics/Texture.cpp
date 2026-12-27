@@ -17,6 +17,7 @@
 #include <WpRendering/Graphics/Texture.h>
 #include <WpRendering/Utils/Conversions.h>
 #include <WpRendering/Utils/ResourceTracking.h>
+#include <WpRendering/Utils/VulkanResult.h>
 
 namespace WpRendering::Graphics
 {
@@ -158,7 +159,11 @@ namespace WpRendering::Graphics
 		m_mipChainUploaded = false;
 
 		auto* driver = Context::Driver::GetInstance();
-		WPASSERT(driver != nullptr, "Graphics::Texture used without a driver");
+		if (driver == nullptr)
+		{
+			WPLOG_ERROR(std::format("Graphics::Texture '{}' allocated without a driver.", m_debugName));
+			return;
+		}
 		const auto device = driver->GetVkDevice();
 
 		const uint32_t mipLevels = ComputeMipLevels();
@@ -178,8 +183,14 @@ namespace WpRendering::Graphics
 		imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
 		imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
 
-		WPASSERT(vkCreateImage(device, &imageInfo, nullptr, &m_image) == VK_SUCCESS,
-			std::format("Failed to create texture image ({})", m_debugName));
+		if (!Utils::VulkanResult::Check(
+			vkCreateImage(device, &imageInfo, nullptr, &m_image),
+			"vkCreateImage",
+			std::format("texture '{}' ({}x{})", m_debugName, p_desc.width, p_desc.height)))
+		{
+			// m_allocated stays false so IsValid() reports the failure
+			return;
+		}
 
 		VkMemoryRequirements memReq{};
 		vkGetImageMemoryRequirements(device, m_image, &memReq);
@@ -189,9 +200,21 @@ namespace WpRendering::Graphics
 		allocInfo.allocationSize = memReq.size;
 		allocInfo.memoryTypeIndex = driver->FindMemoryType(memReq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
-		WPASSERT(vkAllocateMemory(device, &allocInfo, nullptr, &m_memory) == VK_SUCCESS,
-			"Failed to allocate texture memory");
-		vkBindImageMemory(device, m_image, m_memory, 0);
+		if (!Utils::VulkanResult::Check(
+			vkAllocateMemory(device, &allocInfo, nullptr, &m_memory),
+			"vkAllocateMemory",
+			std::format("texture '{}' ({} bytes)", m_debugName, memReq.size)))
+		{
+			vkDestroyImage(device, m_image, nullptr);
+			m_image = VK_NULL_HANDLE;
+			return;
+		}
+
+		if (!Utils::VulkanResult::Check(vkBindImageMemory(device, m_image, m_memory, 0), "vkBindImageMemory",
+			std::format("texture '{}'", m_debugName)))
+		{
+			return;
+		}
 
 		m_allocated = true;
 		m_layout = VK_IMAGE_LAYOUT_UNDEFINED;
@@ -219,8 +242,13 @@ namespace WpRendering::Graphics
 		viewInfo.subresourceRange.baseArrayLayer = 0;
 		viewInfo.subresourceRange.layerCount = isCube ? 6 : 1;
 
-		WPASSERT(vkCreateImageView(device, &viewInfo, nullptr, &m_imageView) == VK_SUCCESS,
-			"Failed to create texture image view");
+		if (!Utils::VulkanResult::Check(
+			vkCreateImageView(device, &viewInfo, nullptr, &m_imageView),
+			"vkCreateImageView",
+			std::format("texture '{}'", m_debugName)))
+		{
+			m_imageView = VK_NULL_HANDLE;
+		}
 	}
 
 	void Texture::CreateSampler()
@@ -258,8 +286,13 @@ namespace WpRendering::Graphics
 
 		// @note Border colors are always transparent black (VK_EXT_custom_border_color not enabled).
 
-		WPASSERT(vkCreateSampler(device, &samplerInfo, nullptr, &m_sampler) == VK_SUCCESS,
-			"Failed to create texture sampler");
+		if (!Utils::VulkanResult::Check(
+			vkCreateSampler(device, &samplerInfo, nullptr, &m_sampler),
+			"vkCreateSampler",
+			std::format("texture '{}'", m_debugName)))
+		{
+			m_sampler = VK_NULL_HANDLE;
+		}
 	}
 
 	Types::ETextureType Texture::GetType() const
@@ -571,9 +604,13 @@ namespace WpRendering::Graphics
 		}
 
 		VkImageView view = VK_NULL_HANDLE;
-		WPASSERT(vkCreateImageView(device, &viewInfo, nullptr, &view) == VK_SUCCESS,
-			"Failed to create texture sub-view");
-		m_layerViews.emplace(key, view);
+		if (Utils::VulkanResult::Check(vkCreateImageView(device, &viewInfo, nullptr, &view),
+			"vkCreateImageView", "texture sub-view"))
+		{
+			m_layerViews.emplace(key, view);
+		}
+
+		// VK_NULL_HANDLE when the view could not be created (already logged)
 		return view;
 	}
 

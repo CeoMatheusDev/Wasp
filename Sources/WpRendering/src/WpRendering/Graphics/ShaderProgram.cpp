@@ -25,6 +25,7 @@
 #include <WpRendering/Context/Driver.h>
 #include <WpRendering/Graphics/ShaderProgram.h>
 #include <WpRendering/Graphics/Texture.h>
+#include <WpRendering/Utils/VulkanResult.h>
 
 namespace WpRendering::Graphics
 {
@@ -563,7 +564,12 @@ namespace WpRendering::Graphics
 	void ShaderProgram::CreatePipelineLayout()
 	{
 		auto* driver = Context::Driver::GetInstance();
-		WPASSERT(driver != nullptr, "ShaderProgram compiled without a driver");
+		if (driver == nullptr)
+		{
+			WPLOG_ERROR("ShaderProgram compiled without a driver.");
+			m_valid = false;
+			return;
+		}
 		const auto device = driver->GetVkDevice();
 
 		if (!m_materialBindings.empty() || true)
@@ -573,8 +579,15 @@ namespace WpRendering::Graphics
 			layoutInfo.bindingCount = static_cast<uint32_t>(m_materialBindings.size());
 			layoutInfo.pBindings = m_materialBindings.empty() ? nullptr : m_materialBindings.data();
 
-			WPASSERT(vkCreateDescriptorSetLayout(device, &layoutInfo, nullptr, &m_materialSetLayout) == VK_SUCCESS,
-				"Failed to create material descriptor set layout");
+			if (!Utils::VulkanResult::Check(
+				vkCreateDescriptorSetLayout(device, &layoutInfo, nullptr, &m_materialSetLayout),
+				"vkCreateDescriptorSetLayout",
+				"material set layout"))
+			{
+				m_materialSetLayout = VK_NULL_HANDLE;
+				m_valid = false;
+				return;
+			}
 		}
 
 		m_globalSetLayout = driver->GetGlobalSetLayout();
@@ -586,8 +599,14 @@ namespace WpRendering::Graphics
 		pipelineInfo.setLayoutCount = static_cast<uint32_t>(layouts.size());
 		pipelineInfo.pSetLayouts = layouts.data();
 
-		WPASSERT(vkCreatePipelineLayout(device, &pipelineInfo, nullptr, &m_pipelineLayout) == VK_SUCCESS,
-			"Failed to create pipeline layout");
+		if (!Utils::VulkanResult::Check(
+			vkCreatePipelineLayout(device, &pipelineInfo, nullptr, &m_pipelineLayout),
+			"vkCreatePipelineLayout"))
+		{
+			m_pipelineLayout = VK_NULL_HANDLE;
+			m_valid = false;
+			return;
+		}
 	}
 
 	bool ShaderProgram::IsValid() const
