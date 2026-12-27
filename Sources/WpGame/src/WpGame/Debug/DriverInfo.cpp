@@ -22,8 +22,8 @@ WpGame::Debug::DriverInfo::DriverInfo(WpRendering::Context::Driver& p_driver, Wp
 
 	CreateWidget<WpUI::Widgets::Texts::TextColored>("Vendor: "	+ vendor, WpUI::Types::Color::Yellow);
 	CreateWidget<WpUI::Widgets::Texts::TextColored>("Hardware: " + hardware, WpUI::Types::Color::Yellow);
-	CreateWidget<WpUI::Widgets::Texts::TextColored>("OpenGL Version: " + version, WpUI::Types::Color::Yellow);
-	CreateWidget<WpUI::Widgets::Texts::TextColored>("GLSL Version: " + shadingVersion, WpUI::Types::Color::Yellow);
+	CreateWidget<WpUI::Widgets::Texts::TextColored>("Vulkan Version: " + version, WpUI::Types::Color::Yellow);
+	CreateWidget<WpUI::Widgets::Texts::TextColored>("Shading Language: " + shadingVersion, WpUI::Types::Color::Yellow);
 }
 
 void WpGame::Debug::DriverInfo::Update() {

@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -I. -Icontrib -Icontrib/irrXML -Icontrib/unzip -Icontrib/pugixml/src -Icontrib/zlib -Icontrib/rapidjson/include -Icontrib/utf8cpp/source -Icode -Iinclude
+INCLUDES += -I. -Icontrib -Icontrib/unzip -Icontrib/pugixml/src -Icontrib/zlib -Icontrib/rapidjson/include -Icontrib/utf8cpp/source -Icode -Iinclude
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)

@@ -23,9 +23,9 @@ project "ImGui"
 	}
 
 filter { "system:windows" }
-	includedirs { dependdir .. "SDL3Project/windows" }
+	includedirs { premakedir .. "SDL3/windows" }
 filter { "system:linux" }
-	includedirs { dependdir .. "SDL3Project/linux" }
+	includedirs { premakedir .. "SDL3/linux" }
 filter {}
 
 	defines { "IMGUI_ENABLE_FREETYPE" }

@@ -23,6 +23,6 @@ WpEditor::Panels::HardwareInfo::HardwareInfo
 	// Display some static information about the graphics driver
 	CreateWidget<WpUI::Widgets::Texts::Text>("Vendor: " + std::string(driver.GetVendor()));
 	CreateWidget<WpUI::Widgets::Texts::Text>("Hardware: " + std::string(driver.GetHardware()));
-	CreateWidget<WpUI::Widgets::Texts::Text>("OpenGL Version: " + std::string(driver.GetVersion()));
-	CreateWidget<WpUI::Widgets::Texts::Text>("GLSL Version: " + std::string(driver.GetShadingLanguageVersion()));
+	CreateWidget<WpUI::Widgets::Texts::Text>("Vulkan Version: " + std::string(driver.GetVersion()));
+	CreateWidget<WpUI::Widgets::Texts::Text>("Shading Language: " + std::string(driver.GetShadingLanguageVersion()));
 }

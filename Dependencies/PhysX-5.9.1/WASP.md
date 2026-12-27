@@ -16,12 +16,12 @@ Multi-platform physics SDK used by the `WpPhysics` module for simulation and col
 
 ## Integration with Wasp
 
-The complete core SDK source is vendored directly in this directory. Wasp consumes public headers from `include/` and `source/common/include/`; the PhysX libraries are built separately and linked by `WpPhysics`.
+The complete core SDK source is vendored directly in this directory. Wasp consumes public headers from `include/` and `source/common/include/`; the CPU-only SDK is compiled in-workspace as a single static library by `premake/PhysX/premake5.lua` (GPU/CUDA and vehicle sources excluded, PVD/OmniPVD disabled) and linked by `WpPhysics`. No separate SDK build or install step is required.
 
 ## Integration guidelines
 
-- Build the SDK for the same target platform, architecture, compiler toolchain, and configuration used by Wasp.
-- Make the resulting PhysX libraries available to the linker before building the engine.
+- The Premake project builds the SDK for the same target platform, architecture, compiler toolchain, and configuration as the rest of the workspace; no manual SDK staging is needed.
+- When updating the vendored SDK, re-check `premake/PhysX/premake5.lua`: include directories move between PhysX releases (5.9.1 uses `include/foundation/unix` and `source/task/src`, for example), and `Scripts/Linux/CheckPremakePaths.py` flags stale paths.
 - The SDK's project-generation scripts may download binary packages through NVIDIA Packman; review platform documentation before invoking them.
 - Optional Blast, Flow, Omniverse extensions, and `wpphysx` integrations are intentionally excluded from this vendored copy.
 

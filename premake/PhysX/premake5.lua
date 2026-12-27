@@ -1,4 +1,7 @@
--- PhysX SDK (CPU only) built from the Dependencies/PhysX submodule.
+-- PhysX SDK 5.9.1 (CPU only) built from the Dependencies/PhysX-5.9.1 tree.
+-- Include paths below match the vendored 5.9.1 layout (foundation/unix,
+-- source/task/src, file buffers in source/pvd/src, ...); several of these
+-- directories moved or disappeared relative to older PhysX releases.
 -- The SDK is huge and ships its own CMake build system; this project compiles
 -- the CPU sources directly so that the whole workspace keeps building with
 -- premake, like every other dependency.
@@ -62,7 +65,7 @@ project "PhysX"
 		dependdir .. "PhysX-5.9.1/source/geomutils/src/pcm",
 		dependdir .. "PhysX-5.9.1/source/geomutils/src/sweep",
 		dependdir .. "PhysX-5.9.1/source/physxgpu/include",
-		dependdir .. "PhysX-5.9.1/source/immediatemode/include",
+		dependdir .. "PhysX-5.9.1/source/immediatemode/src",
 		dependdir .. "PhysX-5.9.1/source/lowlevel/api/include",
 		dependdir .. "PhysX-5.9.1/source/lowlevel/common/include",
 		dependdir .. "PhysX-5.9.1/source/lowlevel/common/include/collision",
@@ -74,7 +77,6 @@ project "PhysX"
 		dependdir .. "PhysX-5.9.1/source/lowleveldynamics/include",
 		dependdir .. "PhysX-5.9.1/source/lowleveldynamics/shared",
 		dependdir .. "PhysX-5.9.1/source/lowleveldynamics/src",
-		dependdir .. "PhysX-5.9.1/source/omnipvd",
 		dependdir .. "PhysX-5.9.1/source/physx/src",
 		dependdir .. "PhysX-5.9.1/source/physxextensions/src",
 		dependdir .. "PhysX-5.9.1/source/physxextensions/src/serialization/Binary",
@@ -83,11 +85,11 @@ project "PhysX"
 		dependdir .. "PhysX-5.9.1/source/physxmetadata/core/include",
 		dependdir .. "PhysX-5.9.1/source/physxmetadata/extensions/include",
 		dependdir .. "PhysX-5.9.1/source/pvd/include",
-		dependdir .. "PhysX-5.9.1/source/filebuf/include",
+		dependdir .. "PhysX-5.9.1/source/pvd/src", -- PsFileBuffer.h / PxFileBuf.h (was source/filebuf/include pre-5.9)
 		dependdir .. "PhysX-5.9.1/source/scenequery/include",
 		dependdir .. "PhysX-5.9.1/source/simulationcontroller/include",
 		dependdir .. "PhysX-5.9.1/source/simulationcontroller/src",
-		dependdir .. "PhysX-5.9.1/source/task/include",
+		dependdir .. "PhysX-5.9.1/source/task/src",
 	}
 
 	-- Definitions that only apply to a couple of translation units.
@@ -102,7 +104,7 @@ project "PhysX"
 			dependdir .. "PhysX-5.9.1/source/**/windows/**",
 		}
 		includedirs {
-			dependdir .. "PhysX-5.9.1/include/foundation/linux",
+			dependdir .. "PhysX-5.9.1/include/foundation/unix",
 		}
 		defines {
 			"_GLIBCXX_USE_CXX11_ABI=1",
@@ -136,11 +138,6 @@ project "PhysX"
 			dependdir .. "PhysX-5.9.1/include/foundation/windows",
 			dependdir .. "PhysX-5.9.1/source/common/include/windows",
 			dependdir .. "PhysX-5.9.1/source/common/src/windows",
-			dependdir .. "PhysX-5.9.1/source/lowlevel/software/include/windows",
-			dependdir .. "PhysX-5.9.1/source/lowlevel/common/include/pipeline/windows",
-			dependdir .. "PhysX-5.9.1/source/lowleveldynamics/include/windows",
-			dependdir .. "PhysX-5.9.1/source/lowlevelaabb/windows/include",
-			dependdir .. "PhysX-5.9.1/source/lowlevel/windows/include",
 		}
 		defines {
 			"WIN32",
